@@ -174,6 +174,8 @@ def route_rows(sql, args=()):
 
 def run_ref(a):
     """An unrecognized registry ID never gets passed to another execution mechanism."""
+    if type(a.run) is not bool:
+        raise Refusal("INPUT_INVALID", "Execution mode must be an explicit boolean.")
     # Bind each invocation row to one exact base record and one storage ID
     # in the same SQL snapshot; do not inspect paths from conflicting rows.
     select = """SELECT i.*,
@@ -247,6 +249,8 @@ def run_ref(a):
 
 
 def bound(route, arguments, run, kind=None, expected_idx=None):
+    if type(run) is not bool:
+        raise Refusal("INPUT_INVALID", "Execution mode must be an explicit boolean.")
     if not catalog_identity_valid(route):
         raise Refusal("INPUT_INVALID", "Bound route must have a nonblank text identity without controls.")
     if route.startswith("ultra."):

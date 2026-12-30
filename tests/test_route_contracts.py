@@ -353,3 +353,17 @@ class RouteContracts(unittest.TestCase):
         with patch.object(pocket,"DB",self.db.parent/"absent"),patch.object(pocket,"APP",app),patch.object(pocket,"mcp_call",return_value={"status":"PLANNED"}) as bridge,contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(pocket.bound("bound.fixture",None,False),0)
             bridge.assert_called_once()
+
+    def test_nonboolean_execution_mode_refused_at_direct_bound_interface(self):
+        for flag in ("false",1,None):
+            with self.subTest(flag=flag),patch.object(pocket,"DB",self.db),patch.object(pocket,"mcp_call",return_value={"status":"PLANNED"}) as bridge,contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaises(pocket.Refusal) as err:pocket.bound("bound.fixture",None,flag)
+                self.assertEqual(err.exception.code,"INPUT_INVALID")
+                bridge.assert_not_called()
+
+    def test_nonboolean_execution_mode_refused_before_registry_lookup(self):
+        a=self.args([]);a.id="3";a.run="false"
+        with patch.object(pocket,"rows") as rows,patch.object(activation,"inspect") as inspect,patch.object(activation,"smoke") as smoke:
+            with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
+            self.assertEqual(err.exception.code,"INPUT_INVALID")
+            rows.assert_not_called();inspect.assert_not_called();smoke.assert_not_called()
