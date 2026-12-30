@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Read-only structural reconciliation for an explicitly supplied, checkpointed catalog COPY.
+
+Not a migration, activation, license, or execution check. Returns aggregate counts only.
+"""
+import argparse
+from contextlib import closing
+import json
+import os
+from pathlib import Path
+import sqlite3
+import stat
+
+TABLES = {"records": {"idx", "kind", "name"},
+          "invoke_registry": {"idx", "kind", "name"},
+          "ref_install": {"idx"}}
+VALID = "typeof(idx)='integer' AND idx>=0"
+
+class AuditRefusal(ValueError):
+    pass
+
+def require(condition, reason):
+    if not condition:
+        raise AuditRefusal(reason)
+
+def snapshot(path):
+    require(path.resolve(strict=True) == path, "use a regular, non-symlink snapshot")
+    info = path.stat()
+    require(stat.S_ISREG(info.st_mode) and 0 < info.st_size <= 512 * 1024 * 1024,
+            "snapshot must be a regular file of at most 512 MiB")
+    require(not any(os.path.lexists(str(path) + suffix) for suffix in ("-wal", "-journal", "-shm")),
+            "snapshot must be a checkpointed offline copy")
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+def audit(filename):
+    path = Path(filename).absolute()
+    try:
+        before = snapshot(path)
+        with closing(sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)) as db:
+            db.execute("PRAGMA trusted_schema=OFF")
+            db.execute("PRAGMA query_only=ON")
+            db.execute("PRAGMA temp_store=MEMORY")
+            db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 16 * 1024 * 1024)
+            budget = iter(range(1000))
+            db.set_progress_handler(lambda: next(budget, None) is None, 50000)
+            kinds = dict(db.execute("SELECT name,type FROM pragma_table_list WHERE schema='main'"))
+            for table, columns in TABLES.items():
+                require(kinds.get(table) == "table", "required ordinary table missing")
+                actual = {r[1] for r in db.execute(f"PRAGMA table_info({table})")}
+                require(columns <= actual, "required columns missing")
+            counts = {}
+            for table in TABLES:
+                rows, distinct, invalid = db.execute(
+                    f"SELECT count(*),count(DISTINCT CASE WHEN {VALID} THEN idx END),"
+                    f"count(*) FILTER(WHERE NOT ({VALID}) OR idx IS NULL) FROM {table}").fetchone()
+                dup, surplus = db.execute(
+                    f"SELECT count(*),coalesce(sum(n-1),0) FROM (SELECT count(*) n FROM {table} "
+                    f"WHERE {VALID} GROUP BY idx HAVING count(*)>1)").fetchone()
+                row = {"rows": rows, "distinct_valid_ids": distinct, "invalid_id_rows": invalid,
+                       "duplicate_ids": dup, "duplicate_surplus_rows": surplus}
+                if table != "ref_install":
+                    row["invalid_identity_rows"] = db.execute(
+                        f"SELECT count(*) FROM {table} WHERE typeof(kind)!='text' OR trim(kind)='' "
+                        "OR typeof(name)!='text' OR trim(name)=''").fetchone()[0]
+                counts[table] = row
+            relations = {}
+            for child, label in (("invoke_registry", "invoke"), ("ref_install", "ref")):
+                relations[label + "_matched_ids"] = db.execute(
+                    f"SELECT count(*) FROM (SELECT idx FROM {child} WHERE {VALID} "
+                    f"INTERSECT SELECT idx FROM records WHERE {VALID})").fetchone()[0]
+                relations[label + "_orphan_ids"] = db.execute(
+                    f"SELECT count(*) FROM (SELECT idx FROM {child} WHERE {VALID} "
+                    f"EXCEPT SELECT idx FROM records WHERE {VALID})").fetchone()[0]
+            relations["records_without_invoke_ids"] = db.execute(
+                f"SELECT count(*) FROM (SELECT idx FROM records WHERE {VALID} "
+                f"EXCEPT SELECT idx FROM invoke_registry WHERE {VALID})").fetchone()[0]
+            relations["invoke_identity_mismatch_ids"] = db.execute(
+                "SELECT count(DISTINCT i.idx) FROM invoke_registry i JOIN records r ON r.idx=i.idx "
+                "WHERE typeof(i.idx)='integer' AND i.idx>=0 AND typeof(r.idx)='integer' "
+                "AND (CAST(i.kind AS BLOB) IS NOT CAST(r.kind AS BLOB) OR CAST(i.name AS BLOB) IS NOT CAST(r.name AS BLOB))").fetchone()[0]
+        require(snapshot(path) == before, "snapshot changed during audit")
+        issues = counts["records"]["rows"] == 0 or any(row.get(k,0) for row in counts.values()
+                     for k in ("invalid_id_rows","duplicate_ids","invalid_identity_rows"))
+        issues |= any(v for k,v in relations.items() if not k.endswith("_matched_ids"))
+        return {"schema_version": 1, "status": "REVIEW" if issues else "CONSISTENT",
+                "tables": counts, "relations": relations, "execution_verified": False,
+                "scope": "structural_snapshot_only"}
+    except AuditRefusal:
+        raise
+    except (OSError, sqlite3.Error, ValueError, RuntimeError, AttributeError):
+        raise AuditRefusal("snapshot unavailable, malformed, or audit budget exceeded") from None
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("snapshot", type=Path)
+    args = parser.parse_args()
+    try:
+        report = audit(args.snapshot)
+    except AuditRefusal as exc:
+        print(json.dumps({"schema_version": 1, "status": "REFUSED", "reason": str(exc)}))
+        return 4
+    print(json.dumps(report, sort_keys=True))
+    return 0 if report["status"] == "CONSISTENT" else 3
+
+if __name__ == "__main__":
+    raise SystemExit(main())

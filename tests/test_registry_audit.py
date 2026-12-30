@@ -1,0 +1,78 @@
+"""Synthetic, disposable catalog snapshots only."""
+import hashlib
+import pathlib
+import sqlite3
+import tempfile
+import unittest
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import registry_audit as audit
+
+class RegistryAudit(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = pathlib.Path(temp.name)
+        self.db = self.root / "catalog.sqlite"
+        self.write("""CREATE TABLE records(idx,kind,name);
+        CREATE TABLE invoke_registry(idx,kind,name);
+        CREATE TABLE ref_install(idx);
+        INSERT INTO records VALUES(1,'local','one'),(2,'remote','two');
+        INSERT INTO invoke_registry VALUES(1,'local','one'),(2,'remote','two');
+        INSERT INTO ref_install VALUES(2);""")
+    def write(self, sql):
+        db = sqlite3.connect(self.db)
+        try:
+            db.executescript(sql)
+            db.commit()
+        finally:
+            db.close()
+    def test_clean_and_unchanged_bytes(self):
+        before = hashlib.sha256(self.db.read_bytes()).digest()
+        r = audit.audit(self.db)
+        self.assertEqual(r["status"], "CONSISTENT")
+        self.assertEqual(r["tables"]["records"]["rows"], 2)
+        self.assertEqual(r["relations"]["invoke_matched_ids"], 2)
+        self.assertFalse(r["execution_verified"])
+        self.assertEqual(hashlib.sha256(self.db.read_bytes()).digest(), before)
+        self.assertEqual(list(self.root.iterdir()), [self.db])
+    def test_duplicates_orphan_mismatch(self):
+        self.write("""INSERT INTO ref_install VALUES(2),(77);
+        INSERT INTO invoke_registry VALUES(1,'local','different'),(99,'remote','orphan');
+        DELETE FROM invoke_registry WHERE idx=2;""")
+        r = audit.audit(self.db)
+        self.assertEqual(r["status"], "REVIEW")
+        self.assertEqual(r["tables"]["invoke_registry"]["duplicate_ids"], 1)
+        self.assertEqual(r["tables"]["ref_install"]["duplicate_ids"], 1)
+        self.assertEqual(r["relations"]["invoke_orphan_ids"], 1)
+        self.assertEqual(r["relations"]["ref_orphan_ids"], 1)
+        self.assertEqual(r["relations"]["records_without_invoke_ids"], 1)
+        self.assertEqual(r["relations"]["invoke_identity_mismatch_ids"], 1)
+    def test_invalid_ids_and_identity(self):
+        self.write("INSERT INTO records VALUES(NULL,'local','x'),('1','local','y'),(-2,'local','z'),(4,NULL,'');")
+        r = audit.audit(self.db)
+        self.assertEqual(r["status"], "REVIEW")
+        self.assertEqual(r["tables"]["records"]["invalid_id_rows"], 3)
+        self.assertEqual(r["tables"]["records"]["invalid_identity_rows"], 1)
+    def test_missing_table_refused(self):
+        self.write("DROP TABLE invoke_registry;")
+        with self.assertRaises(audit.AuditRefusal): audit.audit(self.db)
+    def test_view_refused(self):
+        self.write("DROP TABLE invoke_registry; CREATE VIEW invoke_registry AS SELECT * FROM records;")
+        with self.assertRaises(audit.AuditRefusal): audit.audit(self.db)
+    def test_symlink_and_sidecar_refused(self):
+        link = self.root / "alias.sqlite"
+        link.symlink_to(self.db)
+        with self.assertRaises(audit.AuditRefusal): audit.audit(link)
+        (self.root / "catalog.sqlite-wal").write_bytes(b"synthetic")
+        with self.assertRaises(audit.AuditRefusal): audit.audit(self.db)
+    def test_missing_file_not_created(self):
+        missing = self.root / "missing.sqlite"
+        with self.assertRaises(audit.AuditRefusal): audit.audit(missing)
+        self.assertFalse(missing.exists())
+    def test_empty_catalog_not_consistent(self):
+        self.write("DELETE FROM records; DELETE FROM invoke_registry; DELETE FROM ref_install;")
+        self.assertEqual(audit.audit(self.db)["status"], "REVIEW")
+    def test_case_sensitive_identity(self):
+        self.write("UPDATE invoke_registry SET name='ONE' WHERE idx=1;")
+        self.assertEqual(audit.audit(self.db)["relations"]["invoke_identity_mismatch_ids"], 1)
