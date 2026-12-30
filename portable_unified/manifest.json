@@ -8054,5 +8054,1141 @@
         "additionalProperties": false
       }
     }
+  ],
+  "image": [
+    {
+      "name": "image.png_crop",
+      "description": "Crop exact bounded decoded PNG pixels by half-open rectangle within source.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "png_base64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          },
+          "left": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 511
+          },
+          "top": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 511
+          },
+          "right": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "bottom": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          }
+        },
+        "required": [
+          "png_base64",
+          "left",
+          "top",
+          "right",
+          "bottom"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "image.png_resize_nearest",
+      "description": "Resize bounded PNG using explicit nearest-neighbor to preserve exact pixel palette.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "png_base64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          }
+        },
+        "required": [
+          "png_base64",
+          "width",
+          "height"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "image.png_pad",
+      "description": "Place PNG onto explicit RGBA canvas at fixed nonclipping coordinates; preserve source pixels.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "png_base64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "left": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 511
+          },
+          "top": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 511
+          },
+          "background_rgba": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          }
+        },
+        "required": [
+          "png_base64",
+          "width",
+          "height",
+          "left",
+          "top",
+          "background_rgba"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "image.png_alpha_composite",
+      "description": "RGBA source-over composition for equal-sized bounded PNGs; actual decoded pixels only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "base_png_base64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          },
+          "overlay_png_base64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          }
+        },
+        "required": [
+          "base_png_base64",
+          "overlay_png_base64"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "image.png_contact_sheet",
+      "description": "Place 2–6 bounded PNG tiles centered in explicit grid cells, no scaling or external resources.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "images": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 6,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100000
+            }
+          },
+          "columns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "cell_width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "cell_height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "gap": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 32
+          },
+          "background_rgba": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          }
+        },
+        "required": [
+          "images",
+          "columns",
+          "cell_width",
+          "cell_height",
+          "gap",
+          "background_rgba"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "image.png_palette_histogram",
+      "description": "Count exact decoded RGBA colors by decreasing frequency and deterministic tie order; not perceptual grouping.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "png_base64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 128
+          }
+        },
+        "required": [
+          "png_base64",
+          "limit"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "transforms": [
+    {
+      "name": "table.filter_conditions",
+      "description": "Typed all/any row filtering; no coercion or expressions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "object",
+            "properties": {
+              "headers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "maxItems": 40
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "maxItems": 40
+                },
+                "maxItems": 1000
+              }
+            },
+            "required": [
+              "headers",
+              "rows"
+            ],
+            "additionalProperties": false
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "eq",
+                    "ne",
+                    "lt",
+                    "le",
+                    "gt",
+                    "ge",
+                    "in",
+                    "is_null",
+                    "not_null"
+                  ]
+                },
+                "value": {}
+              },
+              "required": [
+                "field",
+                "op"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20
+          },
+          "combine": {
+            "type": "string",
+            "enum": [
+              "all",
+              "any"
+            ]
+          }
+        },
+        "required": [
+          "table",
+          "conditions",
+          "combine"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "table.sort_stable",
+      "description": "Stable multi-column typed sort with explicit null placement.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "object",
+            "properties": {
+              "headers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "maxItems": 40
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "maxItems": 40
+                },
+                "maxItems": 1000
+              }
+            },
+            "required": [
+              "headers",
+              "rows"
+            ],
+            "additionalProperties": false
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "number",
+                    "text",
+                    "bool"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                },
+                "nulls": {
+                  "type": "string",
+                  "enum": [
+                    "first",
+                    "last"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "type",
+                "direction",
+                "nulls"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "table",
+          "keys"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "table.derive_numeric",
+      "description": "Create a numeric column using fixed arithmetic and explicit zero policy.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "object",
+            "properties": {
+              "headers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "maxItems": 40
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "maxItems": 40
+                },
+                "maxItems": 1000
+              }
+            },
+            "required": [
+              "headers",
+              "rows"
+            ],
+            "additionalProperties": false
+          },
+          "left": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "right": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "op": {
+            "type": "string",
+            "enum": [
+              "add",
+              "subtract",
+              "multiply",
+              "divide"
+            ]
+          },
+          "output": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "zero_division": {
+            "type": "string",
+            "enum": [
+              "refuse",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "table",
+          "left",
+          "right",
+          "op",
+          "output",
+          "zero_division"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "table.group_running_sum",
+      "description": "Input-order cumulative group sums, explicit missing values.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "object",
+            "properties": {
+              "headers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "maxItems": 40
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "maxItems": 40
+                },
+                "maxItems": 1000
+              }
+            },
+            "required": [
+              "headers",
+              "rows"
+            ],
+            "additionalProperties": false
+          },
+          "group_by": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "maxItems": 40
+          },
+          "measure": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "output": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "missing": {
+            "type": "string",
+            "enum": [
+              "skip",
+              "propagate"
+            ]
+          }
+        },
+        "required": [
+          "table",
+          "group_by",
+          "measure",
+          "output",
+          "missing"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "table.group_rolling_summary",
+      "description": "Row-window group sum, mean, min or max with minimum observed samples.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "object",
+            "properties": {
+              "headers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "maxItems": 40
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "maxItems": 40
+                },
+                "maxItems": 1000
+              }
+            },
+            "required": [
+              "headers",
+              "rows"
+            ],
+            "additionalProperties": false
+          },
+          "group_by": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "maxItems": 40
+          },
+          "measure": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "output": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "missing": {
+            "type": "string",
+            "enum": [
+              "skip",
+              "propagate"
+            ]
+          },
+          "window": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "min_periods": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "statistic": {
+            "type": "string",
+            "enum": [
+              "sum",
+              "mean",
+              "min",
+              "max"
+            ]
+          }
+        },
+        "required": [
+          "table",
+          "group_by",
+          "measure",
+          "output",
+          "missing",
+          "window",
+          "min_periods",
+          "statistic"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "table.key_quality",
+      "description": "Exact typed duplicate-key and null-completeness audit with source indices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "object",
+            "properties": {
+              "headers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "maxItems": 40
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "maxItems": 40
+                },
+                "maxItems": 1000
+              }
+            },
+            "required": [
+              "headers",
+              "rows"
+            ],
+            "additionalProperties": false
+          },
+          "key_columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "maxItems": 40
+          },
+          "required_columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "maxItems": 40
+          }
+        },
+        "required": [
+          "table",
+          "key_columns",
+          "required_columns"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "diagram": [
+    {
+      "name": "diagram.degree_summary",
+      "description": "Count simple diagram degrees and isolated abstract labels.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "diagram": {
+            "type": "object",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "maxItems": 128
+              },
+              "edges": {
+                "type": "array",
+                "maxItems": 512,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "required": [
+              "nodes",
+              "edges"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "diagram"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "diagram.components",
+      "description": "Partition abstract undirected component diagrams.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "diagram": {
+            "type": "object",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "maxItems": 128
+              },
+              "edges": {
+                "type": "array",
+                "maxItems": 512,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "required": [
+              "nodes",
+              "edges"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "diagram"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "diagram.forest_summary",
+      "description": "Classify abstract simple diagram tree/forest and independent cycle count.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "diagram": {
+            "type": "object",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "maxItems": 128
+              },
+              "edges": {
+                "type": "array",
+                "maxItems": 512,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "required": [
+              "nodes",
+              "edges"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "diagram"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "diagram.adjacency_matrix",
+      "description": "Convert diagram edges to symmetric zero-one adjacency in input node order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "diagram": {
+            "type": "object",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "maxItems": 128
+              },
+              "edges": {
+                "type": "array",
+                "maxItems": 512,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "required": [
+              "nodes",
+              "edges"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "diagram"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "diagram.from_adjacency",
+      "description": "Convert symmetric zero-one adjacency with zero diagonal to simple diagram.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+            },
+            "maxItems": 128
+          },
+          "matrix": {
+            "type": "array",
+            "maxItems": 128,
+            "items": {
+              "type": "array",
+              "maxItems": 128,
+              "items": {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "nodes",
+          "matrix"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "diagram.compare_structure",
+      "description": "Exact added/removed abstract diagram nodes/edges independent of ordering.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "before": {
+            "type": "object",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "maxItems": 128
+              },
+              "edges": {
+                "type": "array",
+                "maxItems": 512,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "required": [
+              "nodes",
+              "edges"
+            ],
+            "additionalProperties": false
+          },
+          "after": {
+            "type": "object",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "maxItems": 128
+              },
+              "edges": {
+                "type": "array",
+                "maxItems": 512,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "required": [
+              "nodes",
+              "edges"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "before",
+          "after"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "utilities": [
+    {
+      "name": "text.reading_estimate",
+      "description": "Estimate reading time from explicit words per minute and documented token rule.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "words_per_minute": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 600
+          }
+        },
+        "required": [
+          "text",
+          "words_per_minute"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "text.ari_readability",
+      "description": "Heuristic English-oriented Automated Readability Index with explicit counts and exact coefficient arithmetic.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 20000
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "text.unicode_inventory",
+      "description": "Count literal Unicode codepoints and standard names/categories without normalization.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "math.integer_base_convert",
+      "description": "Convert bounded signed integer digit strings between bases 2–36, exact output.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "maxLength": 129
+          },
+          "from_base": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 36
+          },
+          "to_base": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 36
+          }
+        },
+        "required": [
+          "value",
+          "from_base",
+          "to_base"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "math.integer_to_english",
+      "description": "Render a bounded signed integer as US English cardinal number words.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "integer": {
+            "type": "integer",
+            "minimum": -999999999999,
+            "maximum": 999999999999
+          }
+        },
+        "required": [
+          "integer"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "math.combinatorics_counts",
+      "description": "Compute exact combinations, permutations and factorial as decimal strings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "k": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "n",
+          "k"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "text.literal_case_format",
+      "description": "Format caller-supplied explicit ASCII words into a literal case style.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "words": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "snake",
+              "kebab",
+              "camel",
+              "pascal",
+              "title",
+              "upper_snake"
+            ]
+          }
+        },
+        "required": [
+          "words",
+          "style"
+        ],
+        "additionalProperties": false
+      }
+    }
   ]
 }

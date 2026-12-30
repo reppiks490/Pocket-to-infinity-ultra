@@ -1,0 +1,291 @@
+[
+  {
+    "name": "diagram.degree_summary",
+    "description": "Count simple diagram degrees and isolated abstract labels.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "diagram": {
+          "type": "object",
+          "properties": {
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+              },
+              "maxItems": 128
+            },
+            "edges": {
+              "type": "array",
+              "maxItems": 512,
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          },
+          "required": [
+            "nodes",
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "diagram"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "diagram.components",
+    "description": "Partition abstract undirected component diagrams.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "diagram": {
+          "type": "object",
+          "properties": {
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+              },
+              "maxItems": 128
+            },
+            "edges": {
+              "type": "array",
+              "maxItems": 512,
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          },
+          "required": [
+            "nodes",
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "diagram"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "diagram.forest_summary",
+    "description": "Classify abstract simple diagram tree/forest and independent cycle count.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "diagram": {
+          "type": "object",
+          "properties": {
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+              },
+              "maxItems": 128
+            },
+            "edges": {
+              "type": "array",
+              "maxItems": 512,
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          },
+          "required": [
+            "nodes",
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "diagram"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "diagram.adjacency_matrix",
+    "description": "Convert diagram edges to symmetric zero-one adjacency in input node order.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "diagram": {
+          "type": "object",
+          "properties": {
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+              },
+              "maxItems": 128
+            },
+            "edges": {
+              "type": "array",
+              "maxItems": 512,
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          },
+          "required": [
+            "nodes",
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "diagram"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "diagram.from_adjacency",
+    "description": "Convert symmetric zero-one adjacency with zero diagonal to simple diagram.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+          },
+          "maxItems": 128
+        },
+        "matrix": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "array",
+            "maxItems": 128,
+            "items": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "nodes",
+        "matrix"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "diagram.compare_structure",
+    "description": "Exact added/removed abstract diagram nodes/edges independent of ordering.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "type": "object",
+          "properties": {
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+              },
+              "maxItems": 128
+            },
+            "edges": {
+              "type": "array",
+              "maxItems": 512,
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          },
+          "required": [
+            "nodes",
+            "edges"
+          ],
+          "additionalProperties": false
+        },
+        "after": {
+          "type": "object",
+          "properties": {
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+              },
+              "maxItems": 128
+            },
+            "edges": {
+              "type": "array",
+              "maxItems": 512,
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          },
+          "required": [
+            "nodes",
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

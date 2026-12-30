@@ -1,0 +1,785 @@
+[
+  {
+    "name": "infer.difference_interval",
+    "description": "Estimate mean difference X minus Y, Welch confidence limits and a two-one-sided equivalence test against a chosen symmetric margin.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0
+          },
+          "minItems": 2,
+          "maxItems": 512
+        },
+        "y": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0
+          },
+          "minItems": 2,
+          "maxItems": 512
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.999999
+        },
+        "margin": {
+          "type": "number",
+          "minimum": 1e-12,
+          "maximum": 1000000000000.0
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "confidence",
+        "margin"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "difference": {
+          "type": "number"
+        },
+        "df": {
+          "type": "number"
+        },
+        "standard_error": {
+          "type": "number"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "equivalence_p": {
+          "type": "number"
+        },
+        "equivalent": {
+          "type": "boolean"
+        },
+        "estimates": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "difference",
+        "df",
+        "standard_error",
+        "lower",
+        "upper",
+        "equivalence_p",
+        "equivalent",
+        "estimates"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "x": [
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0,
+        1,
+        2
+      ],
+      "confidence": 0.95,
+      "margin": 4
+    }
+  },
+  {
+    "name": "infer.variance_interval",
+    "description": "Compute a chi-square confidence interval for variance and standard deviation under independent normal sampling.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0
+          },
+          "minItems": 2,
+          "maxItems": 512
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.999999
+        }
+      },
+      "required": [
+        "values",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "variance": {
+          "type": "number"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "sd": {
+          "type": "number"
+        },
+        "sd_lower": {
+          "type": "number"
+        },
+        "sd_upper": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "variance",
+        "lower",
+        "upper",
+        "sd",
+        "sd_lower",
+        "sd_upper"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "confidence": 0.95
+    }
+  },
+  {
+    "name": "infer.variance_ratio",
+    "description": "Compare variances of two independent normal samples with a two-sided F test and an interval for variance X over variance Y.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0
+          },
+          "minItems": 2,
+          "maxItems": 512
+        },
+        "y": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0
+          },
+          "minItems": 2,
+          "maxItems": 512
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.999999
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "ratio": {
+          "type": "number"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "p_value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "ratio",
+        "lower",
+        "upper",
+        "p_value"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "x": [
+        2,
+        4,
+        6
+      ],
+      "y": [
+        1,
+        2,
+        3
+      ],
+      "confidence": 0.95
+    }
+  },
+  {
+    "name": "infer.pearson_interval",
+    "description": "Compute a Fisher transform confidence interval and two-sided zero-correlation test for paired, approximately bivariate normal data.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 4,
+          "maxItems": 512
+        },
+        "y": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 4,
+          "maxItems": 512
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.999999
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "r": {
+          "type": "number"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "p_value": {
+          "type": "number"
+        },
+        "n": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "r",
+        "lower",
+        "upper",
+        "p_value",
+        "n"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "x": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "y": [
+        2,
+        1,
+        4,
+        3
+      ],
+      "confidence": 0.95
+    }
+  },
+  {
+    "name": "infer.regression_bands",
+    "description": "Estimate mean-response confidence bands and wider individual prediction intervals for a simple homoscedastic Gaussian regression.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 3,
+          "maxItems": 512
+        },
+        "y": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 3,
+          "maxItems": 512
+        },
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 1,
+          "maxItems": 150
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.999999
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "at",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "slope": {
+          "type": "number"
+        },
+        "intercept": {
+          "type": "number"
+        },
+        "sigma": {
+          "type": "number"
+        },
+        "fitted": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "predictions": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "mean_intervals": {
+          "type": "array"
+        },
+        "prediction_intervals": {
+          "type": "array"
+        },
+        "extrapolated": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "slope",
+        "intercept",
+        "sigma",
+        "fitted",
+        "predictions",
+        "mean_intervals",
+        "prediction_intervals",
+        "extrapolated"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "x": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "y": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "at": [
+        0,
+        2.5
+      ],
+      "confidence": 0.95
+    }
+  },
+  {
+    "name": "infer.mean_power",
+    "description": "Plan balanced two-arm mean comparison sample sizes from a desired standardized effect using normal approximation and expected attrition.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "difference": {
+          "type": "number",
+          "minimum": 1e-12,
+          "maximum": 1000000000000.0
+        },
+        "sd": {
+          "type": "number",
+          "minimum": 1e-12,
+          "maximum": 1000000000000.0
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 0.3
+        },
+        "power": {
+          "type": "number",
+          "minimum": 0.51,
+          "maximum": 0.99999
+        },
+        "attrition": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.95
+        }
+      },
+      "required": [
+        "difference",
+        "sd",
+        "alpha",
+        "power",
+        "attrition"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "standardized_effect": {
+          "type": "number"
+        },
+        "analyzed_per_group": {
+          "type": "integer"
+        },
+        "enroll_per_group": {
+          "type": "integer"
+        },
+        "achieved_power": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "standardized_effect",
+        "analyzed_per_group",
+        "enroll_per_group",
+        "achieved_power"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "difference": 5,
+      "sd": 10,
+      "alpha": 0.05,
+      "power": 0.8,
+      "attrition": 0.1
+    }
+  },
+  {
+    "name": "infer.experiment_size",
+    "description": "Plan a two-sided independent conversion-rate comparison at a specified baseline, alternative and allocation ratio.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "control_rate": {
+          "type": "number",
+          "minimum": 1e-05,
+          "maximum": 0.99999
+        },
+        "treatment_rate": {
+          "type": "number",
+          "minimum": 1e-05,
+          "maximum": 0.99999
+        },
+        "ratio": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 20
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 0.3
+        },
+        "power": {
+          "type": "number",
+          "minimum": 0.51,
+          "maximum": 0.9999
+        }
+      },
+      "required": [
+        "control_rate",
+        "treatment_rate",
+        "ratio",
+        "alpha",
+        "power"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "control_n": {
+          "type": "integer"
+        },
+        "treatment_n": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "absolute_change": {
+          "type": "number"
+        },
+        "relative_change": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "control_n",
+        "treatment_n",
+        "total",
+        "absolute_change",
+        "relative_change"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "control_rate": 0.2,
+      "treatment_rate": 0.3,
+      "ratio": 1,
+      "alpha": 0.05,
+      "power": 0.8
+    }
+  },
+  {
+    "name": "infer.study_influence",
+    "description": "Assess leave-one-study-out sensitivity of an inverse-variance pooled estimate with a fixed supplied between-study variance.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0
+          },
+          "minItems": 2,
+          "maxItems": 512
+        },
+        "standard_errors": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 1e-08,
+            "maximum": 100000000.0
+          },
+          "minItems": 2,
+          "maxItems": 512
+        },
+        "tau_squared": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        }
+      },
+      "required": [
+        "effects",
+        "standard_errors",
+        "tau_squared"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "pooled": {
+          "type": "number"
+        },
+        "omitted": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "shifts": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "most_influential": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pooled",
+        "omitted",
+        "shifts",
+        "most_influential"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "effects": [
+        1,
+        1,
+        4
+      ],
+      "standard_errors": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "tau_squared": 0
+    }
+  },
+  {
+    "name": "infer.study_intervals",
+    "description": "Generate labeled normal-approximation intervals for independent effect estimates with a pooled row for forest plotting.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "minItems": 2,
+          "maxItems": 24
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 2,
+          "maxItems": 24
+        },
+        "standard_errors": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 1e-12,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 2,
+          "maxItems": 24
+        },
+        "pooled": {
+          "type": "number",
+          "minimum": -1000000000000.0,
+          "maximum": 1000000000000.0
+        },
+        "pooled_se": {
+          "type": "number",
+          "minimum": 1e-12,
+          "maximum": 1000000000000.0
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.999999
+        }
+      },
+      "required": [
+        "labels",
+        "effects",
+        "standard_errors",
+        "pooled",
+        "pooled_se",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "estimates": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "estimates",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "labels": [
+        "Site A",
+        "Site B"
+      ],
+      "effects": [
+        1,
+        2
+      ],
+      "standard_errors": [
+        0.5,
+        0.5
+      ],
+      "pooled": 1.5,
+      "pooled_se": 0.4,
+      "confidence": 0.95
+    }
+  }
+]

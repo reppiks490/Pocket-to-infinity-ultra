@@ -1,0 +1,894 @@
+[
+  {
+    "route": "corpus.bm25",
+    "description": "Rank supplied documents using Okapi BM25 with length normalization and term saturation.",
+    "args": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "query": "bus noon",
+      "limit": 3
+    },
+    "invalid": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "query": "...",
+      "limit": 3
+    },
+    "expected": {
+      "ranking": [
+        "m2",
+        "m1"
+      ],
+      "scores": [
+        {
+          "id": "m2",
+          "score": 1.076240195
+        },
+        {
+          "id": "m1",
+          "score": 0.827206387
+        }
+      ],
+      "total_matches": 2
+    }
+  },
+  {
+    "route": "corpus.tfidf_cosine",
+    "description": "Rank supplied documents by cosine similarity of full TF-IDF vectors, including query length and corpus rarity.",
+    "args": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "query": "bus noon",
+      "limit": 2
+    },
+    "invalid": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "query": "bus noon",
+      "limit": 0
+    },
+    "expected": {
+      "ranking": [
+        "m2",
+        "m1"
+      ],
+      "scores": [
+        {
+          "id": "m2",
+          "score": 0.487808924
+        },
+        {
+          "id": "m1",
+          "score": 0.328264485
+        }
+      ],
+      "total_matches": 2
+    }
+  },
+  {
+    "route": "corpus.boolean_filter",
+    "description": "Apply all, any and excluded term constraints to a supplied corpus.",
+    "args": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "include_all": "bus",
+      "include_any": "noon evening",
+      "exclude": "riders"
+    },
+    "invalid": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "include_all": "",
+      "include_any": "",
+      "exclude": ""
+    },
+    "expected": {
+      "ranking": [
+        "m2"
+      ]
+    }
+  },
+  {
+    "route": "corpus.phrase_concordance",
+    "description": "Find contiguous normalized phrase occurrences and return original source offsets and keyword-in-context windows.",
+    "args": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "query": "bus delays",
+      "radius": 2,
+      "limit": 5
+    },
+    "invalid": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "query": "bus delays",
+      "radius": -1,
+      "limit": 5
+    },
+    "expected": {
+      "hits": [
+        {
+          "id": "m2",
+          "start": 0,
+          "end": 10,
+          "quote": "Bus delays",
+          "left": "",
+          "right": " peaked at"
+        }
+      ],
+      "total_hits": 1
+    }
+  },
+  {
+    "route": "corpus.minimum_cover",
+    "description": "Find the tightest source span containing every query term, including required repetitions.",
+    "args": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "query": "bus noon",
+      "limit": 2
+    },
+    "invalid": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "query": "---",
+      "limit": 2
+    },
+    "expected": {
+      "spans": [
+        {
+          "id": "m2",
+          "start": 21,
+          "end": 34,
+          "quote": "noon. The bus",
+          "tokens": 3
+        },
+        {
+          "id": "m1",
+          "start": 28,
+          "end": 70,
+          "quote": "bus. Riders report fewer delays after noon",
+          "tokens": 7
+        }
+      ],
+      "matching_documents": 2
+    }
+  },
+  {
+    "route": "corpus.sentence_evidence",
+    "description": "Extract source sentences with the most query term coverage, breaking ties by supplied document rank and position.",
+    "args": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "query": "bus noon",
+      "ranking": [
+        "m2",
+        "m1"
+      ],
+      "limit": 2
+    },
+    "invalid": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "query": "bus noon",
+      "ranking": [
+        "missing"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "passages": [
+        {
+          "id": "m2",
+          "start": 0,
+          "end": 26,
+          "quote": "Bus delays peaked at noon."
+        },
+        {
+          "id": "m2",
+          "start": 27,
+          "end": 56,
+          "quote": "The bus recovered by evening."
+        }
+      ],
+      "total_candidates": 4
+    }
+  },
+  {
+    "route": "corpus.verify_excerpts",
+    "description": "Check exact excerpt text against document ID and half-open Unicode code point offsets.",
+    "args": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "passages": [
+        {
+          "id": "m2",
+          "start": 0,
+          "end": 26,
+          "quote": "Bus delays peaked at noon."
+        },
+        {
+          "id": "m2",
+          "start": 0,
+          "end": 25,
+          "quote": "Bus delays peaked at noon."
+        }
+      ]
+    },
+    "invalid": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "passages": [
+        {
+          "id": "m2",
+          "start": -1,
+          "end": 26,
+          "quote": "Bus delays peaked at noon."
+        }
+      ]
+    },
+    "expected": {
+      "checks": [
+        {
+          "index": 0,
+          "valid": true
+        },
+        {
+          "index": 1,
+          "valid": false
+        }
+      ],
+      "all_valid": false,
+      "count": 2
+    }
+  },
+  {
+    "route": "corpus.context_budget",
+    "description": "Fit verified source excerpts to a character budget in priority order and report duplicate or over-budget omissions.",
+    "args": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "passages": [
+        {
+          "id": "m2",
+          "start": 0,
+          "end": 26,
+          "quote": "Bus delays peaked at noon."
+        },
+        {
+          "id": "m2",
+          "start": 0,
+          "end": 26,
+          "quote": "Bus delays peaked at noon."
+        }
+      ],
+      "budget": 28
+    },
+    "invalid": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "passages": [
+        {
+          "id": "m2",
+          "start": 0,
+          "end": 26,
+          "quote": "fabricated"
+        }
+      ],
+      "budget": 28
+    },
+    "expected": {
+      "passages": [
+        {
+          "id": "m2",
+          "start": 0,
+          "end": 26,
+          "quote": "Bus delays peaked at noon."
+        }
+      ],
+      "used_characters": 26,
+      "remaining": 2,
+      "skipped_indices": [
+        1
+      ]
+    }
+  },
+  {
+    "route": "corpus.token_windows",
+    "description": "Split source documents into overlapping token windows with traceable source offsets and a total-window count.",
+    "args": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "window": 4,
+      "overlap": 1,
+      "limit": 2
+    },
+    "invalid": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "window": 4,
+      "overlap": 4,
+      "limit": 2
+    },
+    "expected": {
+      "passages": [
+        {
+          "id": "m1",
+          "start": 0,
+          "end": 19,
+          "quote": "Morning logs show a"
+        },
+        {
+          "id": "m1",
+          "start": 18,
+          "end": 39,
+          "quote": "a delayed bus. Riders"
+        }
+      ],
+      "total_windows": 9
+    }
+  },
+  {
+    "route": "corpus.duplicate_clusters",
+    "description": "Group connected near-duplicate documents by three-token shingle Jaccard similarity and retain the pairwise links.",
+    "args": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        },
+        {
+          "id": "m4",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        }
+      ],
+      "threshold": 0.7
+    },
+    "invalid": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        },
+        {
+          "id": "m4",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        }
+      ],
+      "threshold": 0
+    },
+    "expected": {
+      "groups": [
+        [
+          "m1"
+        ],
+        [
+          "m2",
+          "m4"
+        ],
+        [
+          "m3"
+        ]
+      ],
+      "links": [
+        {
+          "left": "m2",
+          "right": "m4",
+          "similarity": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "route": "corpus.rank_fusion",
+    "description": "Combine independent ranked ID lists with reciprocal rank fusion and deterministic tie breaking.",
+    "args": {
+      "rankings": [
+        [
+          "m2",
+          "m1"
+        ],
+        [
+          "m1",
+          "m3",
+          "m2"
+        ]
+      ],
+      "k": 10,
+      "limit": 3
+    },
+    "invalid": {
+      "rankings": [
+        [
+          "m1",
+          "m1"
+        ]
+      ],
+      "k": 10,
+      "limit": 3
+    },
+    "expected": {
+      "ranking": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "scores": [
+        {
+          "id": "m1",
+          "score": 0.174242424
+        },
+        {
+          "id": "m2",
+          "score": 0.167832168
+        },
+        {
+          "id": "m3",
+          "score": 0.083333333
+        }
+      ],
+      "total_matches": 3
+    }
+  },
+  {
+    "route": "corpus.evaluate_ranking",
+    "description": "Score a ranked list against graded relevance judgments using precision, recall, reciprocal rank and nDCG at a cutoff.",
+    "args": {
+      "ranking": [
+        "m1",
+        "m3",
+        "m2"
+      ],
+      "judgments": [
+        {
+          "id": "m1",
+          "grade": 1
+        },
+        {
+          "id": "m2",
+          "grade": 3
+        }
+      ],
+      "k": 3
+    },
+    "invalid": {
+      "ranking": [
+        "m1",
+        "m3",
+        "m2"
+      ],
+      "judgments": [
+        {
+          "id": "m1",
+          "grade": 5
+        }
+      ],
+      "k": 3
+    },
+    "expected": {
+      "precision_at_k": 0.666666667,
+      "recall_at_k": 1.0,
+      "reciprocal_rank_at_k": 1.0,
+      "ndcg_at_k": 0.589705337,
+      "unjudged": [
+        "m3"
+      ]
+    }
+  },
+  {
+    "route": "corpus.collocations",
+    "description": "Rank adjacent token pairs by positional pointwise mutual information within the supplied documents.",
+    "args": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "minimum_count": 1,
+      "limit": 3
+    },
+    "invalid": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "minimum_count": 0,
+      "limit": 3
+    },
+    "expected": {
+      "pairs": [
+        {
+          "first": "a",
+          "second": "delayed",
+          "count": 1,
+          "pmi_bits": 4.584962501
+        },
+        {
+          "first": "by",
+          "second": "evening",
+          "count": 1,
+          "pmi_bits": 4.584962501
+        },
+        {
+          "first": "changed",
+          "second": "on",
+          "count": 1,
+          "pmi_bits": 4.584962501
+        }
+      ],
+      "adjacencies": 24
+    }
+  },
+  {
+    "route": "corpus.feedback_terms",
+    "description": "Suggest corpus-specific expansion terms weighted by frequency in selected relevant documents and inverse document frequency.",
+    "args": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "query": "bus noon",
+      "seeds": [
+        "m2"
+      ],
+      "limit": 3
+    },
+    "invalid": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "query": "bus noon",
+      "seeds": [
+        "unknown"
+      ],
+      "limit": 3
+    },
+    "expected": {
+      "suggestions": [
+        {
+          "term": "at",
+          "score": 0.693147181
+        },
+        {
+          "term": "by",
+          "score": 0.693147181
+        },
+        {
+          "term": "evening",
+          "score": 0.693147181
+        }
+      ]
+    }
+  },
+  {
+    "route": "corpus.term_statistics",
+    "description": "Count document frequencies and token occurrences for query terms, retaining zero-count terms.",
+    "args": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "query": "bus noon unknown"
+    },
+    "invalid": {
+      "documents": [
+        {
+          "id": "m1",
+          "text": "Morning logs show a delayed bus. Riders report fewer delays after noon."
+        },
+        {
+          "id": "m2",
+          "text": "Bus delays peaked at noon. The bus recovered by evening."
+        },
+        {
+          "id": "m3",
+          "text": "Library hours changed on Monday."
+        }
+      ],
+      "query": "???"
+    },
+    "expected": {
+      "documents": 3,
+      "total_tokens": 27,
+      "terms": [
+        {
+          "term": "bus",
+          "occurrences": 3,
+          "documents": 2
+        },
+        {
+          "term": "noon",
+          "occurrences": 2,
+          "documents": 2
+        },
+        {
+          "term": "unknown",
+          "occurrences": 0,
+          "documents": 0
+        }
+      ]
+    }
+  }
+]

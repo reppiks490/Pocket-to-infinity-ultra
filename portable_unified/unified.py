@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One local interface for 201 reviewed static Pocket operations; no provider calls."""
+"""One local interface for 226 reviewed static Pocket operations; no provider calls."""
 import argparse,hashlib,json,os,pathlib,shutil,subprocess,sys,tempfile
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -18,6 +18,10 @@ GROUPS={
     'planning':('portable_planning/native_planning.py',6,400000,4000000),
     'html':('portable_html/native_html.py',5,400000,4000000),
     'measure':('portable_measure/native_measure.py',6,400000,4000000),
+    'utilities':('portable_utilities/native_utility.py',7,400000,4000000),
+    'diagram':('portable_diagram/native_diagram.py',6,400000,4000000),
+    'transforms':('portable_transforms/native_transform.py',6,400000,4000000),
+    'image':('portable_image/native_image.py',6,240000,1400000),
     'math':('portable_math/native_math.mjs',25,400000,4000000),
 }
 MAX_LINE=516096
@@ -34,10 +38,10 @@ def decode(raw):
     return json.loads(raw,object_pairs_hook=unique,parse_constant=invalid)
 def load():
     pins=decode((HERE/'source_pins.json').read_bytes())
-    if type(pins) is not dict or len(pins)!=174:raise ValueError('source pin count')
+    if type(pins) is not dict or len(pins)!=218:raise ValueError('source pin count')
     for rel,digest in pins.items():
         path=pathlib.PurePosixPath(rel)
-        if len(path.parts)<2 or path.parts[0] not in {'portable_native','portable_charts','portable_design','portable_raster','portable_pcm','portable_math','portable_research_art','portable_operations','portable_tables','portable_text','portable_config','portable_planning','portable_html','portable_measure','portable_unified','offline'} or '..' in path.parts or path.is_absolute():raise ValueError('source pin path')
+        if len(path.parts)<2 or path.parts[0] not in {'portable_native','portable_charts','portable_design','portable_raster','portable_pcm','portable_math','portable_research_art','portable_operations','portable_tables','portable_text','portable_config','portable_planning','portable_html','portable_measure','portable_image','portable_transforms','portable_diagram','portable_utilities','portable_unified','offline'} or '..' in path.parts or path.is_absolute():raise ValueError('source pin path')
         target=ROOT/path
         if not target.resolve().is_relative_to(ROOT) or target.is_symlink() or hashlib.sha256(target.read_bytes()).hexdigest()!=digest:raise ValueError('source pin mismatch')
     groups=decode((HERE/'manifest.json').read_bytes())

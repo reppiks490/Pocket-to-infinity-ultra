@@ -1,0 +1,768 @@
+[
+  {
+    "route": "learn.prepare",
+    "arguments": {
+      "train": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          null
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "predict": [
+        [
+          null,
+          8
+        ],
+        [
+          7,
+          2
+        ]
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "train": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "predict": [
+        [
+          0,
+          6.0
+        ],
+        [
+          2.0,
+          0.0
+        ]
+      ],
+      "medians": [
+        3.0,
+        2.0
+      ],
+      "scales": [
+        2.0,
+        1
+      ],
+      "imputed": 2,
+      "constant_iqr": [
+        1
+      ]
+    }
+  },
+  {
+    "route": "learn.prepare",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "learn.prepare",
+    "arguments": {
+      "train": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          null
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "predict": [
+        [
+          null,
+          8
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "learn.prepare",
+    "arguments": {
+      "train": null,
+      "predict": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "learn.ridge",
+    "arguments": {
+      "train": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "target": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "predict": [
+        [
+          1.5
+        ],
+        [
+          4
+        ]
+      ],
+      "penalty": 5
+    },
+    "status": "EXECUTED",
+    "result": {
+      "coefficients": [
+        0.9999999999999999
+      ],
+      "intercept": 2.5,
+      "predictions": [
+        4.0,
+        6.5
+      ],
+      "fitted": [
+        2.5,
+        3.5,
+        4.5,
+        5.5
+      ],
+      "residuals": [
+        -1.5,
+        -0.5,
+        0.5,
+        1.5
+      ],
+      "train_rmse": 1.118033988749895
+    }
+  },
+  {
+    "route": "learn.ridge",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "learn.ridge",
+    "arguments": {
+      "train": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "target": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "predict": [
+        [
+          1.5
+        ],
+        [
+          4
+        ]
+      ],
+      "penalty": 5,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "learn.ridge",
+    "arguments": {
+      "train": null,
+      "target": null,
+      "predict": null,
+      "penalty": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "learn.lasso",
+    "arguments": {
+      "train": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "target": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "predict": [
+        [
+          1.5
+        ],
+        [
+          4
+        ]
+      ],
+      "alpha": 1.25,
+      "sweeps": 30
+    },
+    "status": "EXECUTED",
+    "result": {
+      "coefficients": [
+        1.0
+      ],
+      "intercept": 2.5,
+      "active": [
+        0
+      ],
+      "predictions": [
+        4.0,
+        6.5
+      ],
+      "iterations": 2,
+      "converged": true
+    }
+  },
+  {
+    "route": "learn.lasso",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "learn.lasso",
+    "arguments": {
+      "train": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "target": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "predict": [
+        [
+          1.5
+        ],
+        [
+          4
+        ]
+      ],
+      "alpha": 1.25,
+      "sweeps": 30,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "learn.lasso",
+    "arguments": {
+      "train": null,
+      "target": null,
+      "predict": null,
+      "alpha": null,
+      "sweeps": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "learn.ridge",
+    "arguments": {
+      "train": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "target": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "predict": [
+        [
+          4
+        ]
+      ],
+      "penalty": 1
+    },
+    "status": "EXECUTED",
+    "result": {
+      "coefficients": [
+        0.8333333333333335
+      ],
+      "intercept": 1.2499999999999998,
+      "predictions": [
+        4.583333333333334
+      ],
+      "fitted": [
+        1.2499999999999998,
+        2.083333333333333,
+        2.916666666666667,
+        3.75
+      ],
+      "residuals": [
+        -0.24999999999999978,
+        -0.08333333333333304,
+        0.08333333333333304,
+        0.25
+      ],
+      "train_rmse": 0.18633899812498234
+    }
+  },
+  {
+    "route": "learn.ridge",
+    "arguments": {
+      "train": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "target": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "predict": [
+        [
+          4
+        ]
+      ],
+      "penalty": 2
+    },
+    "status": "EXECUTED",
+    "result": {
+      "coefficients": [
+        1.4285714285714284
+      ],
+      "intercept": 2.8571428571428577,
+      "predictions": [
+        8.571428571428571
+      ],
+      "fitted": [
+        2.8571428571428577,
+        4.2857142857142865,
+        5.714285714285714,
+        7.142857142857142
+      ],
+      "residuals": [
+        -0.8571428571428577,
+        -0.2857142857142865,
+        0.2857142857142856,
+        0.8571428571428577
+      ],
+      "train_rmse": 0.6388765649999403
+    }
+  },
+  {
+    "route": "learn.ridge",
+    "arguments": {
+      "train": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "target": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "predict": [
+        [
+          4
+        ]
+      ],
+      "penalty": 3
+    },
+    "status": "EXECUTED",
+    "result": {
+      "coefficients": [
+        1.8749999999999996
+      ],
+      "intercept": 4.687500000000001,
+      "predictions": [
+        12.1875
+      ],
+      "fitted": [
+        4.687500000000001,
+        6.5625,
+        8.4375,
+        10.3125
+      ],
+      "residuals": [
+        -1.6875000000000009,
+        -0.5625,
+        0.5625,
+        1.6875
+      ],
+      "train_rmse": 1.257788237343632
+    }
+  },
+  {
+    "route": "learn.ridge",
+    "arguments": {
+      "train": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "target": [
+        4,
+        8,
+        12,
+        16
+      ],
+      "predict": [
+        [
+          4
+        ]
+      ],
+      "penalty": 4
+    },
+    "status": "EXECUTED",
+    "result": {
+      "coefficients": [
+        2.2222222222222223
+      ],
+      "intercept": 6.666666666666666,
+      "predictions": [
+        15.555555555555555
+      ],
+      "fitted": [
+        6.666666666666666,
+        8.88888888888889,
+        11.11111111111111,
+        13.333333333333332
+      ],
+      "residuals": [
+        -2.666666666666666,
+        -0.8888888888888893,
+        0.8888888888888893,
+        2.666666666666668
+      ],
+      "train_rmse": 1.9876159799998134
+    }
+  },
+  {
+    "route": "learn.ridge",
+    "arguments": {
+      "train": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "target": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "predict": [
+        [
+          4
+        ]
+      ],
+      "penalty": 5
+    },
+    "status": "EXECUTED",
+    "result": {
+      "coefficients": [
+        2.5
+      ],
+      "intercept": 8.75,
+      "predictions": [
+        18.75
+      ],
+      "fitted": [
+        8.75,
+        11.25,
+        13.75,
+        16.25
+      ],
+      "residuals": [
+        -3.75,
+        -1.25,
+        1.25,
+        3.75
+      ],
+      "train_rmse": 2.7950849718747373
+    }
+  },
+  {
+    "route": "learn.ridge",
+    "arguments": {
+      "train": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "target": [
+        6,
+        12,
+        18,
+        24
+      ],
+      "predict": [
+        [
+          4
+        ]
+      ],
+      "penalty": 6
+    },
+    "status": "EXECUTED",
+    "result": {
+      "coefficients": [
+        2.7272727272727275
+      ],
+      "intercept": 10.909090909090908,
+      "predictions": [
+        21.81818181818182
+      ],
+      "fitted": [
+        10.909090909090908,
+        13.636363636363637,
+        16.363636363636363,
+        19.090909090909093
+      ],
+      "residuals": [
+        -4.909090909090908,
+        -1.6363636363636367,
+        1.6363636363636367,
+        4.9090909090909065
+      ],
+      "train_rmse": 3.6590203268178367
+    }
+  },
+  {
+    "route": "learn.ridge",
+    "arguments": {
+      "train": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "target": [
+        7,
+        14,
+        21,
+        28
+      ],
+      "predict": [
+        [
+          4
+        ]
+      ],
+      "penalty": 7
+    },
+    "status": "EXECUTED",
+    "result": {
+      "coefficients": [
+        2.916666666666667
+      ],
+      "intercept": 13.125,
+      "predictions": [
+        24.791666666666668
+      ],
+      "fitted": [
+        13.125,
+        16.041666666666668,
+        18.958333333333336,
+        21.875
+      ],
+      "residuals": [
+        -6.125,
+        -2.041666666666668,
+        2.0416666666666643,
+        6.125
+      ],
+      "train_rmse": 4.565305454062071
+    }
+  },
+  {
+    "route": "learn.ridge",
+    "arguments": {
+      "train": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "target": [
+        8,
+        16,
+        24,
+        32
+      ],
+      "predict": [
+        [
+          4
+        ]
+      ],
+      "penalty": 8
+    },
+    "status": "EXECUTED",
+    "result": {
+      "coefficients": [
+        3.0769230769230775
+      ],
+      "intercept": 15.384615384615383,
+      "predictions": [
+        27.692307692307693
+      ],
+      "fitted": [
+        15.384615384615383,
+        18.46153846153846,
+        21.53846153846154,
+        24.615384615384617
+      ],
+      "residuals": [
+        -7.384615384615383,
+        -2.46153846153846,
+        2.46153846153846,
+        7.384615384615383
+      ],
+      "train_rmse": 5.50416732923025
+    }
+  }
+]

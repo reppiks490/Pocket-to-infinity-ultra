@@ -1,0 +1,706 @@
+[
+  {
+    "name": "prob.poisson_binomial",
+    "description": "Combine unequal independent Bernoulli probabilities into the full count distribution and a minimum-success probability.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "probabilities": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 1,
+          "maxItems": 320
+        },
+        "minimum": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 320
+        }
+      },
+      "required": [
+        "probabilities",
+        "minimum"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "mass": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "at_least": {
+          "type": "number"
+        },
+        "expected": {
+          "type": "number"
+        },
+        "variance": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "mass",
+        "at_least",
+        "expected",
+        "variance"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "probabilities": [
+        0.2,
+        0.5,
+        0.8
+      ],
+      "minimum": 2
+    }
+  },
+  {
+    "name": "prob.multinomial",
+    "description": "Evaluate an exact categorical count composition and full count covariance matrix under multinomial sampling.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "minItems": 2,
+          "maxItems": 40
+        },
+        "probabilities": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 40
+        }
+      },
+      "required": [
+        "counts",
+        "probabilities"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "mass": {
+          "type": "number"
+        },
+        "log_mass": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "expected": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "covariance": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "mass",
+        "log_mass",
+        "expected",
+        "covariance"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "counts": [
+        1,
+        1,
+        2
+      ],
+      "probabilities": [
+        0.25,
+        0.25,
+        0.5
+      ]
+    }
+  },
+  {
+    "name": "prob.geometric_wait",
+    "description": "Estimate the number of attempts to first success at a required reliability and the chance of success within a fixed number.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "number",
+          "minimum": 1e-09,
+          "maximum": 1
+        },
+        "trials": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000000
+        },
+        "reliability": {
+          "type": "number",
+          "minimum": 1e-10,
+          "maximum": 0.9999999999
+        }
+      },
+      "required": [
+        "success",
+        "trials",
+        "reliability"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "within": {
+          "type": "number"
+        },
+        "attempts_needed": {
+          "type": "integer"
+        },
+        "expected": {
+          "type": "number"
+        },
+        "still_waiting": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "within",
+        "attempts_needed",
+        "expected",
+        "still_waiting"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "success": 0.25,
+      "trials": 2,
+      "reliability": 0.9
+    }
+  },
+  {
+    "name": "prob.consecutive_run",
+    "description": "Calculate the chance and first-completion distribution of a run of consecutive successes within a fixed horizon.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "run": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 80
+        },
+        "trials": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600
+        }
+      },
+      "required": [
+        "probability",
+        "run",
+        "trials"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "reached": {
+          "type": "number"
+        },
+        "still_waiting": {
+          "type": "number"
+        },
+        "first_completion": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "reached",
+        "still_waiting",
+        "first_completion"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "probability": 0.5,
+      "run": 2,
+      "trials": 3
+    }
+  },
+  {
+    "name": "prob.bayes_evidence",
+    "description": "Update mutually exclusive hypotheses with conditionally independent observations given a prior and likelihood vectors.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "prior": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 40
+        },
+        "likelihoods": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 2,
+            "maxItems": 40
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "prior",
+        "likelihoods"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "posterior": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "history": {
+          "type": "array"
+        },
+        "log_evidence": {
+          "type": "number"
+        },
+        "leading_index": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "posterior",
+        "history",
+        "log_evidence",
+        "leading_index"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "prior": [
+        0.75,
+        0.25
+      ],
+      "likelihoods": [
+        [
+          0.2,
+          0.6
+        ],
+        [
+          0.4,
+          0.8
+        ]
+      ]
+    }
+  },
+  {
+    "name": "prob.gamma_poisson",
+    "description": "Update a gamma shape-rate prior with Poisson event counts and exposure. Report a credible rate interval and next-exposure predictive moments.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "events": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "exposure": {
+          "type": "number",
+          "minimum": 1e-12,
+          "maximum": 1000000000000.0
+        },
+        "prior_shape": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10000
+        },
+        "prior_rate": {
+          "type": "number",
+          "minimum": 1e-12,
+          "maximum": 1000000000000.0
+        },
+        "future_exposure": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.999999
+        }
+      },
+      "required": [
+        "events",
+        "exposure",
+        "prior_shape",
+        "prior_rate",
+        "future_exposure",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "type": "number"
+        },
+        "rate": {
+          "type": "number"
+        },
+        "posterior_mean": {
+          "type": "number"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "expected_events": {
+          "type": "number"
+        },
+        "predictive_variance": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "shape",
+        "rate",
+        "posterior_mean",
+        "lower",
+        "upper",
+        "expected_events",
+        "predictive_variance"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "events": 8,
+      "exposure": 3,
+      "prior_shape": 2,
+      "prior_rate": 2,
+      "future_exposure": 10,
+      "confidence": 0.95
+    }
+  },
+  {
+    "name": "prob.beta_superiority",
+    "description": "Compute the exact finite-sum chance that one independent beta-distributed rate exceeds another, for positive integer shapes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "a_left": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3000
+        },
+        "b_left": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3000
+        },
+        "a_right": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3000
+        },
+        "b_right": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3000
+        }
+      },
+      "required": [
+        "a_left",
+        "b_left",
+        "a_right",
+        "b_right"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "left_higher": {
+          "type": "number"
+        },
+        "right_higher": {
+          "type": "number"
+        },
+        "expected_difference": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "left_higher",
+        "right_higher",
+        "expected_difference"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "a_left": 2,
+      "b_left": 1,
+      "a_right": 1,
+      "b_right": 1
+    }
+  },
+  {
+    "name": "prob.mutual_information",
+    "description": "Measure dependence of two categories from their joint count table using mutual information in bits and directional conditional entropies.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000.0
+            },
+            "minItems": 2,
+            "maxItems": 50
+          },
+          "minItems": 2,
+          "maxItems": 50
+        }
+      },
+      "required": [
+        "counts"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "bits": {
+          "type": "number"
+        },
+        "entropy_x": {
+          "type": "number"
+        },
+        "entropy_y": {
+          "type": "number"
+        },
+        "x_given_y": {
+          "type": "number"
+        },
+        "y_given_x": {
+          "type": "number"
+        },
+        "normalized": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "bits",
+        "entropy_x",
+        "entropy_y",
+        "x_given_y",
+        "y_given_x",
+        "normalized"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "counts": [
+        [
+          10,
+          0
+        ],
+        [
+          0,
+          10
+        ]
+      ]
+    }
+  },
+  {
+    "name": "prob.weibull_life",
+    "description": "Evaluate a Weibull lifetime model, conditional survival over the next operating interval, mean life and median.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 30
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 1e-12,
+          "maximum": 1000000000000.0
+        },
+        "age": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "additional": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        }
+      },
+      "required": [
+        "shape",
+        "scale",
+        "age",
+        "additional"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "survival": {
+          "type": "number"
+        },
+        "conditional_survival": {
+          "type": "number"
+        },
+        "mean_life": {
+          "type": "number"
+        },
+        "median_life": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "survival",
+        "conditional_survival",
+        "mean_life",
+        "median_life"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "shape": 1,
+      "scale": 1000,
+      "age": 1000,
+      "additional": 1000
+    }
+  },
+  {
+    "name": "prob.compound_counts",
+    "description": "Aggregate a Poisson number of independent nonnegative integer losses by Panjer recursion, with explicit truncated mass.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "severity": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 100
+        },
+        "maximum": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      },
+      "required": [
+        "rate",
+        "severity",
+        "maximum"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "mass": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "overflow": {
+          "type": "number"
+        },
+        "mean": {
+          "type": "number"
+        },
+        "variance": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "mass",
+        "overflow",
+        "mean",
+        "variance"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "rate": 2,
+      "severity": [
+        0,
+        1
+      ],
+      "maximum": 2
+    }
+  }
+]

@@ -1,0 +1,1679 @@
+[
+  {
+    "route": "infer.mean_interval",
+    "arguments": {
+      "values": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "null_mean": 10,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mean": 10.0,
+      "standard_error": 0.7071067811865476,
+      "df": 4,
+      "t": 0.0,
+      "p_value": 1.0,
+      "lower": 8.036756838522445,
+      "upper": 11.963243161477555
+    }
+  },
+  {
+    "route": "infer.mean_interval",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.mean_interval",
+    "arguments": {
+      "values": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "null_mean": 10,
+      "confidence": 0.95,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.mean_interval",
+    "arguments": {
+      "values": null,
+      "null_mean": null,
+      "confidence": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.pooled_proportions",
+    "arguments": {
+      "count_a": 20,
+      "size_a": 100,
+      "count_b": 30,
+      "size_b": 100
+    },
+    "status": "EXECUTED",
+    "result": {
+      "rate_a": 0.2,
+      "rate_b": 0.3,
+      "difference": -0.09999999999999998,
+      "pooled": 0.25,
+      "z": -1.6329931618554518,
+      "p_value": 0.10247043485975205,
+      "small_counts": false
+    }
+  },
+  {
+    "route": "infer.pooled_proportions",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.pooled_proportions",
+    "arguments": {
+      "count_a": 20,
+      "size_a": 100,
+      "count_b": 30,
+      "size_b": 100,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.pooled_proportions",
+    "arguments": {
+      "count_a": null,
+      "size_a": null,
+      "count_b": null,
+      "size_b": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.binomial_exact",
+    "arguments": {
+      "trials": 10,
+      "successes": 2,
+      "null_probability": 0.5
+    },
+    "status": "EXECUTED",
+    "result": {
+      "p_value": 0.10937499999999997,
+      "null_mass": 0.043945312500000035,
+      "included_outcomes": 6,
+      "observed_rate": 0.2
+    }
+  },
+  {
+    "route": "infer.binomial_exact",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.binomial_exact",
+    "arguments": {
+      "trials": 10,
+      "successes": 2,
+      "null_probability": 0.5,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.binomial_exact",
+    "arguments": {
+      "trials": null,
+      "successes": null,
+      "null_probability": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.poisson_rate",
+    "arguments": {
+      "events": 0,
+      "exposure": 20,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "estimate": 0.0,
+      "lower": 0,
+      "upper": 0.18444397270569676
+    }
+  },
+  {
+    "route": "infer.poisson_rate",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.poisson_rate",
+    "arguments": {
+      "events": 0,
+      "exposure": 20,
+      "confidence": 0.95,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.poisson_rate",
+    "arguments": {
+      "events": null,
+      "exposure": null,
+      "confidence": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.goodness_of_fit",
+    "arguments": {
+      "counts": [
+        15,
+        25,
+        20
+      ],
+      "expected_proportions": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fitted_parameters": 0
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 2.5,
+      "df": 2,
+      "p_value": 0.2865047968601908,
+      "expected": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "contributions": [
+        1.25,
+        1.25,
+        0.0
+      ],
+      "small_expected": 0
+    }
+  },
+  {
+    "route": "infer.goodness_of_fit",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.goodness_of_fit",
+    "arguments": {
+      "counts": [
+        15,
+        25,
+        20
+      ],
+      "expected_proportions": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fitted_parameters": 0,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.goodness_of_fit",
+    "arguments": {
+      "counts": null,
+      "expected_proportions": null,
+      "fitted_parameters": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.independence",
+    "arguments": {
+      "table": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          10
+        ]
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 6.666666666666667,
+      "df": 1,
+      "p_value": 0.009823274507519124,
+      "expected": [
+        [
+          15.0,
+          15.0
+        ],
+        [
+          15.0,
+          15.0
+        ]
+      ],
+      "adjusted_residuals": [
+        [
+          -2.581988897471611,
+          2.581988897471611
+        ],
+        [
+          2.581988897471611,
+          -2.581988897471611
+        ]
+      ],
+      "sparse": false,
+      "total": 60
+    }
+  },
+  {
+    "route": "infer.independence",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.independence",
+    "arguments": {
+      "table": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          10
+        ]
+      ],
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.independence",
+    "arguments": {
+      "table": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.jarque_bera",
+    "arguments": {
+      "values": [
+        -1,
+        -1,
+        1,
+        1
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "skew": 0.0,
+      "excess_kurtosis": -2.0,
+      "statistic": 0.6666666666666666,
+      "asymptotic_p": 0.7165313105737893,
+      "small_sample": true
+    }
+  },
+  {
+    "route": "infer.jarque_bera",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.jarque_bera",
+    "arguments": {
+      "values": [
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.jarque_bera",
+    "arguments": {
+      "values": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.durbin_watson",
+    "arguments": {
+      "residuals": [
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 3.0,
+      "numerator": 12,
+      "denominator": 4
+    }
+  },
+  {
+    "route": "infer.durbin_watson",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.durbin_watson",
+    "arguments": {
+      "residuals": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.durbin_watson",
+    "arguments": {
+      "residuals": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.order_interval",
+    "arguments": {
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "lower": 2,
+      "upper": 9,
+      "coverage": 0.978515625,
+      "lower_rank": 2,
+      "upper_rank": 9
+    }
+  },
+  {
+    "route": "infer.order_interval",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.order_interval",
+    "arguments": {
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "confidence": 0.95,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.order_interval",
+    "arguments": {
+      "values": null,
+      "confidence": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.mean_interval",
+    "arguments": {
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "null_mean": 2,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mean": 3.2,
+      "standard_error": 0.8602325267042626,
+      "df": 4,
+      "t": 1.3949716649258317,
+      "p_value": 0.23549636025944565,
+      "lower": 0.8116116119000232,
+      "upper": 5.588388388099977
+    }
+  },
+  {
+    "route": "infer.binomial_exact",
+    "arguments": {
+      "trials": 20,
+      "successes": 1,
+      "null_probability": 0.42
+    },
+    "status": "EXECUTED",
+    "result": {
+      "p_value": 0.0003863378693457051,
+      "null_mass": 0.00026878879712598284,
+      "included_outcomes": 6,
+      "observed_rate": 0.05
+    }
+  },
+  {
+    "route": "infer.poisson_rate",
+    "arguments": {
+      "events": 1,
+      "exposure": 2,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "estimate": 0.5,
+      "lower": 0.012658903992144954,
+      "upper": 2.7858216954694486
+    }
+  },
+  {
+    "route": "infer.goodness_of_fit",
+    "arguments": {
+      "counts": [
+        1,
+        2,
+        3
+      ],
+      "expected_proportions": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fitted_parameters": 0
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 1.0,
+      "df": 2,
+      "p_value": 0.6065306597126339,
+      "expected": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "contributions": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "small_expected": 3
+    }
+  },
+  {
+    "route": "infer.independence",
+    "arguments": {
+      "table": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 0.25396825396825395,
+      "df": 1,
+      "p_value": 0.6142946646634837,
+      "expected": [
+        [
+          3.5,
+          3.5
+        ],
+        [
+          4.5,
+          4.5
+        ]
+      ],
+      "adjusted_residuals": [
+        [
+          -0.5039526306789696,
+          0.5039526306789696
+        ],
+        [
+          0.5039526306789696,
+          -0.5039526306789696
+        ]
+      ],
+      "sparse": true,
+      "total": 16
+    }
+  },
+  {
+    "route": "infer.jarque_bera",
+    "arguments": {
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "skew": 0.3958703373438166,
+      "excess_kurtosis": -1.005478451424397,
+      "statistic": 0.3412167108820067,
+      "asymptotic_p": 0.843151724601802,
+      "small_sample": true
+    }
+  },
+  {
+    "route": "infer.mean_interval",
+    "arguments": {
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        11
+      ],
+      "null_mean": 4,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mean": 6.2,
+      "standard_error": 1.5620499351813308,
+      "df": 4,
+      "t": 1.4084056792618558,
+      "p_value": 0.2317857662148588,
+      "lower": 1.8630541033912689,
+      "upper": 10.536945896608731
+    }
+  },
+  {
+    "route": "infer.binomial_exact",
+    "arguments": {
+      "trials": 20,
+      "successes": 2,
+      "null_probability": 0.42
+    },
+    "status": "EXECUTED",
+    "result": {
+      "p_value": 0.002749456447662683,
+      "null_mass": 0.0018490815526425364,
+      "included_outcomes": 8,
+      "observed_rate": 0.1
+    }
+  },
+  {
+    "route": "infer.poisson_rate",
+    "arguments": {
+      "events": 2,
+      "exposure": 2,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "estimate": 1.0,
+      "lower": 0.1211046392719826,
+      "upper": 3.612343833861977
+    }
+  },
+  {
+    "route": "infer.goodness_of_fit",
+    "arguments": {
+      "counts": [
+        2,
+        4,
+        6
+      ],
+      "expected_proportions": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fitted_parameters": 0
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 2.0,
+      "df": 2,
+      "p_value": 0.3678794411714428,
+      "expected": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "contributions": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "small_expected": 3
+    }
+  },
+  {
+    "route": "infer.independence",
+    "arguments": {
+      "table": [
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 0.0,
+      "df": 1,
+      "p_value": 1,
+      "expected": [
+        [
+          4.0,
+          4.0
+        ],
+        [
+          5.0,
+          5.0
+        ]
+      ],
+      "adjusted_residuals": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "sparse": true,
+      "total": 18
+    }
+  },
+  {
+    "route": "infer.jarque_bera",
+    "arguments": {
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        11
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "skew": 0.2077975592353556,
+      "excess_kurtosis": -1.1609110454178981,
+      "statistic": 0.3167570328895753,
+      "asymptotic_p": 0.8535266469444467,
+      "small_sample": true
+    }
+  },
+  {
+    "route": "infer.mean_interval",
+    "arguments": {
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        16
+      ],
+      "null_mean": 6,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mean": 9.2,
+      "standard_error": 2.2671568097509267,
+      "df": 4,
+      "t": 1.4114594924519386,
+      "p_value": 0.2309504214538507,
+      "lower": 2.9053635728512015,
+      "upper": 15.494636427148798
+    }
+  },
+  {
+    "route": "infer.binomial_exact",
+    "arguments": {
+      "trials": 20,
+      "successes": 3,
+      "null_probability": 0.42
+    },
+    "status": "EXECUTED",
+    "result": {
+      "p_value": 0.020897221168979643,
+      "null_mass": 0.008033940539067566,
+      "included_outcomes": 11,
+      "observed_rate": 0.15
+    }
+  },
+  {
+    "route": "infer.poisson_rate",
+    "arguments": {
+      "events": 3,
+      "exposure": 2,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "estimate": 1.5,
+      "lower": 0.30933606144780107,
+      "upper": 4.383636534871162
+    }
+  },
+  {
+    "route": "infer.goodness_of_fit",
+    "arguments": {
+      "counts": [
+        3,
+        6,
+        9
+      ],
+      "expected_proportions": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fitted_parameters": 0
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 3.0,
+      "df": 2,
+      "p_value": 0.22313016014843068,
+      "expected": [
+        6.0,
+        6.0,
+        6.0
+      ],
+      "contributions": [
+        1.5,
+        0.0,
+        1.5
+      ],
+      "small_expected": 0
+    }
+  },
+  {
+    "route": "infer.independence",
+    "arguments": {
+      "table": [
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 0.20202020202020204,
+      "df": 1,
+      "p_value": 0.653095114932183,
+      "expected": [
+        [
+          4.5,
+          4.5
+        ],
+        [
+          5.5,
+          5.5
+        ]
+      ],
+      "adjusted_residuals": [
+        [
+          0.4494665749754947,
+          -0.4494665749754947
+        ],
+        [
+          -0.4494665749754948,
+          0.4494665749754948
+        ]
+      ],
+      "sparse": true,
+      "total": 20
+    }
+  },
+  {
+    "route": "infer.jarque_bera",
+    "arguments": {
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        16
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "skew": 0.14004753718881144,
+      "excess_kurtosis": -1.2105633696195244,
+      "statistic": 0.3216493588656632,
+      "asymptotic_p": 0.8514413331998587,
+      "small_sample": true
+    }
+  },
+  {
+    "route": "infer.mean_interval",
+    "arguments": {
+      "values": [
+        4,
+        8,
+        12,
+        16,
+        21
+      ],
+      "null_mean": 8,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mean": 12.2,
+      "standard_error": 2.973213749463701,
+      "df": 4,
+      "t": 1.412612867392256,
+      "p_value": 0.23063570619713403,
+      "lower": 3.9450352385947376,
+      "upper": 20.45496476140526
+    }
+  },
+  {
+    "route": "infer.binomial_exact",
+    "arguments": {
+      "trials": 20,
+      "successes": 4,
+      "null_probability": 0.42
+    },
+    "status": "EXECUTED",
+    "result": {
+      "p_value": 0.0672819688587909,
+      "null_mass": 0.02472514459006143,
+      "included_outcomes": 13,
+      "observed_rate": 0.2
+    }
+  },
+  {
+    "route": "infer.poisson_rate",
+    "arguments": {
+      "events": 4,
+      "exposure": 2,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "estimate": 2.0,
+      "lower": 0.544932686813163,
+      "upper": 5.120794337701845
+    }
+  },
+  {
+    "route": "infer.goodness_of_fit",
+    "arguments": {
+      "counts": [
+        4,
+        8,
+        12
+      ],
+      "expected_proportions": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fitted_parameters": 0
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 4.0,
+      "df": 2,
+      "p_value": 0.1353352832366126,
+      "expected": [
+        8.0,
+        8.0,
+        8.0
+      ],
+      "contributions": [
+        2.0,
+        0.0,
+        2.0
+      ],
+      "small_expected": 0
+    }
+  },
+  {
+    "route": "infer.independence",
+    "arguments": {
+      "table": [
+        [
+          6,
+          4
+        ],
+        [
+          5,
+          7
+        ]
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 0.7333333333333333,
+      "df": 1,
+      "p_value": 0.39180485461851167,
+      "expected": [
+        [
+          5.0,
+          5.0
+        ],
+        [
+          6.0,
+          6.0
+        ]
+      ],
+      "adjusted_residuals": [
+        [
+          0.8563488385776753,
+          -0.8563488385776753
+        ],
+        [
+          -0.8563488385776753,
+          0.8563488385776753
+        ]
+      ],
+      "sparse": false,
+      "total": 22
+    }
+  },
+  {
+    "route": "infer.jarque_bera",
+    "arguments": {
+      "values": [
+        4,
+        8,
+        12,
+        16,
+        21
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "skew": 0.10546657154738613,
+      "excess_kurtosis": -1.2344085911426876,
+      "statistic": 0.32672028348806553,
+      "asymptotic_p": 0.8492852702525365,
+      "small_sample": true
+    }
+  },
+  {
+    "route": "infer.mean_interval",
+    "arguments": {
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        26
+      ],
+      "null_mean": 10,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mean": 15.2,
+      "standard_error": 3.67967389859482,
+      "df": 4,
+      "t": 1.413168705516474,
+      "p_value": 0.23048419024060518,
+      "lower": 4.983587415522342,
+      "upper": 25.416412584477655
+    }
+  },
+  {
+    "route": "infer.binomial_exact",
+    "arguments": {
+      "trials": 20,
+      "successes": 5,
+      "null_probability": 0.42
+    },
+    "status": "EXECUTED",
+    "result": {
+      "p_value": 0.17318127777782236,
+      "null_mass": 0.05729412815352156,
+      "included_outcomes": 15,
+      "observed_rate": 0.25
+    }
+  },
+  {
+    "route": "infer.poisson_rate",
+    "arguments": {
+      "events": 5,
+      "exposure": 2,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "estimate": 2.5,
+      "lower": 0.8117431950592109,
+      "upper": 5.834166039661335
+    }
+  },
+  {
+    "route": "infer.goodness_of_fit",
+    "arguments": {
+      "counts": [
+        5,
+        10,
+        15
+      ],
+      "expected_proportions": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fitted_parameters": 0
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 5.0,
+      "df": 2,
+      "p_value": 0.08208499862389873,
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "contributions": [
+        2.5,
+        0.0,
+        2.5
+      ],
+      "small_expected": 0
+    }
+  },
+  {
+    "route": "infer.independence",
+    "arguments": {
+      "table": [
+        [
+          7,
+          4
+        ],
+        [
+          5,
+          8
+        ]
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 1.5104895104895104,
+      "df": 1,
+      "p_value": 0.2190644066110108,
+      "expected": [
+        [
+          5.5,
+          5.5
+        ],
+        [
+          6.5,
+          6.5
+        ]
+      ],
+      "adjusted_residuals": [
+        [
+          1.2290197355980539,
+          -1.2290197355980539
+        ],
+        [
+          -1.2290197355980539,
+          1.2290197355980539
+        ]
+      ],
+      "sparse": false,
+      "total": 24
+    }
+  },
+  {
+    "route": "infer.jarque_bera",
+    "arguments": {
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        26
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "skew": 0.08453963452498872,
+      "excess_kurtosis": -1.2483096203818649,
+      "statistic": 0.3305968140750813,
+      "asymptotic_p": 0.8476407243868684,
+      "small_sample": true
+    }
+  },
+  {
+    "route": "infer.mean_interval",
+    "arguments": {
+      "values": [
+        6,
+        12,
+        18,
+        24,
+        31
+      ],
+      "null_mean": 12,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mean": 18.2,
+      "standard_error": 4.386342439892262,
+      "df": 4,
+      "t": 1.4134783330214147,
+      "p_value": 0.23039983187718438,
+      "lower": 6.021561003039798,
+      "upper": 30.3784389969602
+    }
+  },
+  {
+    "route": "infer.binomial_exact",
+    "arguments": {
+      "trials": 20,
+      "successes": 6,
+      "null_probability": 0.42
+    },
+    "status": "EXECUTED",
+    "result": {
+      "p_value": 0.3663986598046137,
+      "null_mass": 0.10372212855378894,
+      "included_outcomes": 17,
+      "observed_rate": 0.3
+    }
+  },
+  {
+    "route": "infer.poisson_rate",
+    "arguments": {
+      "events": 6,
+      "exposure": 2,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "estimate": 3.0,
+      "lower": 1.1009471267454258,
+      "upper": 6.529737011259343
+    }
+  },
+  {
+    "route": "infer.goodness_of_fit",
+    "arguments": {
+      "counts": [
+        6,
+        12,
+        18
+      ],
+      "expected_proportions": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fitted_parameters": 0
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 6.0,
+      "df": 2,
+      "p_value": 0.0497870683678639,
+      "expected": [
+        12.0,
+        12.0,
+        12.0
+      ],
+      "contributions": [
+        3.0,
+        0.0,
+        3.0
+      ],
+      "small_expected": 0
+    }
+  },
+  {
+    "route": "infer.independence",
+    "arguments": {
+      "table": [
+        [
+          8,
+          4
+        ],
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 2.4761904761904763,
+      "df": 1,
+      "p_value": 0.1155818999513859,
+      "expected": [
+        [
+          6.0,
+          6.0
+        ],
+        [
+          7.0,
+          7.0
+        ]
+      ],
+      "adjusted_residuals": [
+        [
+          1.5735915849388862,
+          -1.5735915849388862
+        ],
+        [
+          -1.5735915849388862,
+          1.5735915849388862
+        ]
+      ],
+      "sparse": false,
+      "total": 26
+    }
+  },
+  {
+    "route": "infer.jarque_bera",
+    "arguments": {
+      "values": [
+        6,
+        12,
+        18,
+        24,
+        31
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "skew": 0.07052698543142218,
+      "excess_kurtosis": -1.2573845635176202,
+      "statistic": 0.3335233673476192,
+      "asymptotic_p": 0.8464012985515093,
+      "small_sample": true
+    }
+  },
+  {
+    "route": "infer.mean_interval",
+    "arguments": {
+      "values": [
+        7,
+        14,
+        21,
+        28,
+        36
+      ],
+      "null_mean": 14,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mean": 21.2,
+      "standard_error": 5.0931326312987375,
+      "df": 4,
+      "t": 1.4136682708307982,
+      "p_value": 0.2303480983350228,
+      "lower": 7.05919683570748,
+      "upper": 35.34080316429252
+    }
+  },
+  {
+    "route": "infer.binomial_exact",
+    "arguments": {
+      "trials": 20,
+      "successes": 7,
+      "null_probability": 0.42
+    },
+    "status": "EXECUTED",
+    "result": {
+      "p_value": 0.6525644666557082,
+      "null_mass": 0.15021825514686687,
+      "included_outcomes": 19,
+      "observed_rate": 0.35
+    }
+  },
+  {
+    "route": "infer.poisson_rate",
+    "arguments": {
+      "events": 7,
+      "exposure": 2,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "estimate": 3.5,
+      "lower": 1.407181525759933,
+      "upper": 7.211337680851188
+    }
+  },
+  {
+    "route": "infer.goodness_of_fit",
+    "arguments": {
+      "counts": [
+        7,
+        14,
+        21
+      ],
+      "expected_proportions": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fitted_parameters": 0
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 7.0,
+      "df": 2,
+      "p_value": 0.030197383422318473,
+      "expected": [
+        14.0,
+        14.0,
+        14.0
+      ],
+      "contributions": [
+        3.5,
+        0.0,
+        3.5
+      ],
+      "small_expected": 0
+    }
+  },
+  {
+    "route": "infer.independence",
+    "arguments": {
+      "table": [
+        [
+          9,
+          4
+        ],
+        [
+          5,
+          10
+        ]
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 3.58974358974359,
+      "df": 1,
+      "p_value": 0.05813721278698095,
+      "expected": [
+        [
+          6.5,
+          6.5
+        ],
+        [
+          7.5,
+          7.5
+        ]
+      ],
+      "adjusted_residuals": [
+        [
+          1.8946618668626838,
+          -1.8946618668626838
+        ],
+        [
+          -1.8946618668626838,
+          1.8946618668626838
+        ]
+      ],
+      "sparse": false,
+      "total": 28
+    }
+  },
+  {
+    "route": "infer.jarque_bera",
+    "arguments": {
+      "values": [
+        7,
+        14,
+        21,
+        28,
+        36
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "skew": 0.060492358543646485,
+      "excess_kurtosis": -1.2637647878474083,
+      "statistic": 0.3357789043274369,
+      "asymptotic_p": 0.845447291887626,
+      "small_sample": true
+    }
+  },
+  {
+    "route": "infer.mean_interval",
+    "arguments": {
+      "values": [
+        8,
+        16,
+        24,
+        32,
+        41
+      ],
+      "null_mean": 16,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mean": 24.2,
+      "standard_error": 5.8,
+      "df": 4,
+      "t": 1.4137931034482758,
+      "p_value": 0.23031410386111417,
+      "lower": 8.096618389852818,
+      "upper": 40.303381610147184
+    }
+  },
+  {
+    "route": "infer.binomial_exact",
+    "arguments": {
+      "trials": 20,
+      "successes": 8,
+      "null_probability": 0.42
+    },
+    "status": "EXECUTED",
+    "result": {
+      "p_value": 1,
+      "null_mass": 0.17676544678920095,
+      "included_outcomes": 21,
+      "observed_rate": 0.4
+    }
+  },
+  {
+    "route": "infer.poisson_rate",
+    "arguments": {
+      "events": 8,
+      "exposure": 2,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "estimate": 4.0,
+      "lower": 1.7269160883742511,
+      "upper": 7.881594610096655
+    }
+  },
+  {
+    "route": "infer.goodness_of_fit",
+    "arguments": {
+      "counts": [
+        8,
+        16,
+        24
+      ],
+      "expected_proportions": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fitted_parameters": 0
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 8.0,
+      "df": 2,
+      "p_value": 0.018315638888734168,
+      "expected": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "contributions": [
+        4.0,
+        0.0,
+        4.0
+      ],
+      "small_expected": 0
+    }
+  },
+  {
+    "route": "infer.independence",
+    "arguments": {
+      "table": [
+        [
+          10,
+          4
+        ],
+        [
+          5,
+          11
+        ]
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "statistic": 4.821428571428571,
+      "df": 1,
+      "p_value": 0.028108040147151476,
+      "expected": [
+        [
+          7.0,
+          7.0
+        ],
+        [
+          8.0,
+          8.0
+        ]
+      ],
+      "adjusted_residuals": [
+        [
+          2.1957751641342,
+          -2.1957751641342
+        ],
+        [
+          -2.1957751641342,
+          2.1957751641342
+        ]
+      ],
+      "sparse": false,
+      "total": 30
+    }
+  },
+  {
+    "route": "infer.jarque_bera",
+    "arguments": {
+      "values": [
+        8,
+        16,
+        24,
+        32,
+        41
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "skew": 0.05295420066423399,
+      "excess_kurtosis": -1.2684912361564922,
+      "statistic": 0.33755970951620357,
+      "asymptotic_p": 0.8446948384684664,
+      "small_sample": true
+    }
+  }
+]
