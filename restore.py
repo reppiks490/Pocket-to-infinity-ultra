@@ -250,9 +250,10 @@ def unpack(stream, root, links, max_bytes, max_members):
     return {"members": count, "file_bytes": size, "links": link_count}
 
 
-def check_files(directory, name, root, limit):
+def check_files(directory, name, root, limit, pin=None):
     """Check a separate, trusted list of individual files relative to the body."""
     require(ASSET.fullmatch(name), "use a file manifest inside --parts-dir")
+    require(pin is None or DIGEST.fullmatch(pin), "invalid file manifest SHA-256 pin")
     checks = 0
     digest = hashlib.sha256()
     # Keep duplicate detection off the Python heap even for large manifests.
@@ -281,7 +282,9 @@ def check_files(directory, name, root, limit):
                     measured.update(block)
             require(measured.hexdigest() == expected, f"hash mismatch file check {checks}")
     require(checks, "empty file manifest")
-    return {"listed_files": checks, "file_manifest_sha256": digest.hexdigest()}
+    measured = digest.hexdigest()
+    require(pin is None or pin.lower() == measured, "file manifest SHA-256 mismatch")
+    return {"listed_files": checks, "file_manifest_sha256": measured}
 
 
 def check_registry(root, expected):
@@ -304,6 +307,9 @@ def check_registry(root, expected):
                             "count(*) FILTER(WHERE kind='local'), "
                             "count(*) FILTER(WHERE kind='remote') FROM records").fetchone()
         require(counts[0] == counts[1], "duplicate or missing record IDs")
+        require(db.execute("SELECT count(*) FROM records WHERE typeof(idx)!=\'integer\' OR idx<0 "
+                           "OR typeof(kind)!=\'text\' OR trim(kind)=\'\'").fetchone()[0] == 0,
+                "invalid record ID or kind")
         result = dict(zip(("total", "local", "remote"), (counts[0], counts[2], counts[3])))
         for key, value in expected.items():
             if value is not None:
@@ -340,7 +346,7 @@ def restore(a):
             with decoded(archive, name) as stream, tempfile.TemporaryFile("w+t", dir=work) as links:
                 report.update(unpack(stream, root, links, a.max_bytes, a.max_members))
         if a.files_sums:
-            report.update(check_files(directory, a.files_sums, root, a.max_members))
+            report.update(check_files(directory, a.files_sums, root, a.max_members, a.files_manifest_sha256))
         counts = {"total": a.expect_records, "local": a.expect_local, "remote": a.expect_remote}
         if any(v is not None for v in counts.values()):
             report["registry"] = check_registry(root, counts)
@@ -357,12 +363,15 @@ def main():
     mode.add_argument("--dest", type=Path, help="new directory in an existing trusted parent")
     mode.add_argument("--verify-only", action="store_true", help="just verify both checksum levels")
     parser.add_argument("--files-sums", help="optional trusted SHA256SUMS for staged body files")
+    parser.add_argument("--files-manifest-sha256", help="out-of-band digest of --files-sums")
     parser.add_argument("--max-bytes", type=int, default=128 << 30)
     parser.add_argument("--max-members", type=int, default=2_000_000)
     parser.add_argument("--expect-records", type=int)
     parser.add_argument("--expect-local", type=int)
     parser.add_argument("--expect-remote", type=int)
     a = parser.parse_args()
+    if a.files_manifest_sha256 is not None and not a.files_sums:
+        parser.error("--files-manifest-sha256 requires --files-sums")
     if a.verify_only and a.files_sums:
         parser.error("individual file checks require --dest")
     if a.verify_only and any(v is not None for v in (a.expect_records, a.expect_local, a.expect_remote)):
