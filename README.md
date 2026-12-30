@@ -4,7 +4,7 @@ A portable research toolkit, local MCP server and read-only client for the Pocke
 
 ## Try a clean checkout
 
-Python 3.10 or newer is sufficient for the nine built-in research operations and one composed workflow. No keys, database, installation, network or model subscription is required.
+Python 3.11 or newer is sufficient for the nine built-in research operations and one composed workflow. No keys, database, installation, network or model subscription is required.
 
 ```sh
 python3 -IB pocket.py counts
@@ -16,6 +16,21 @@ python3 -IB pocket.py execute study.forecast_review - < examples/forecast-review
 ```
 
 The example compares competing forecasts against first releases and revised data. Read the [methods and limitations](reports/LOCAL-RESEARCH.md) before using its results. Configure a local MCP client to run an absolute Python path with arguments `-I`, `-B`, the absolute path to `pocket.py`, and `serve`. Use `pocket_discover` then `pocket_research`. This interface has no activation, trading, credential, file or provider tool.
+
+## Combined offline tools
+
+Place a trusted Node.js 22+ on PATH for the [83 offline calculations](reports/ULTRA-OFFLINE.md). No npm packages are needed. The common `serve` server discovers both sets. The specialized `mcp` server supports the offline batch and workflow tools.
+
+```sh
+python3 -IB pocket.py doctor
+python3 -IB pocket.py suggest "compare forecast accuracy using RMSE"
+python3 -IB pocket.py get ultra.validation.point
+python3 -IB pocket.py invoke ultra.validation.point --run --args '{"actual":[10,12],"predicted":[9,13]}'
+python3 -IB pocket.py workflow - < examples/compare.json
+python3 -IB pocket.py workflow - --run < examples/compare.json
+```
+
+Expect MAE and RMSE of 1 and mean error of 0 for this point forecast. Run `bash tests/verify.sh` for the full Linux checks, then `python3 -IBS tests/check_combined.py` for MCP discovery, planning, execution and replay. Compare with [the combined results](reports/receipts/combined.json). To check a verified copy of the registry, use `python3 -IB pocket.py queue --body DIR`. The [static audit](reports/SKILL-AUDIT.md) and [inventory comparison](reports/SKILL-REVIEW.md) never authorize activation.
 
 ## Optional components
 

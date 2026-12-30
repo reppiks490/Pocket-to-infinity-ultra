@@ -1,3 +1,17 @@
+test_component_refusal_and_legacy_independence (test_cli.Pocket.test_component_refusal_and_legacy_independence) ... ok
+test_intent_exec_and_bad_inputs (test_cli.Pocket.test_intent_exec_and_bad_inputs) ... ok
+test_inventory_is_read_only (test_cli.Pocket.test_inventory_is_read_only) ... ok
+test_no_fallthrough_or_fake_status (test_cli.Pocket.test_no_fallthrough_or_fake_status) ... ok
+test_original_bridge (test_cli.Pocket.test_original_bridge) ... ok
+test_path_refusals (test_cli.Pocket.test_path_refusals) ... ok
+test_quarantined_snapshot_queue (test_cli.Pocket.test_quarantined_snapshot_queue) ... ok
+test_search_counts_get_without_body (test_cli.Pocket.test_search_counts_get_without_body) ... ok
+test_smoke_health_timeout_and_bound (test_cli.Pocket.test_smoke_health_timeout_and_bound) ... ok
+test_stdio_python_entry (test_cli.Pocket.test_stdio_python_entry) ... ok
+test_authorization_and_replay (test_combined.Integration.test_authorization_and_replay) ... ok
+test_catalog_collision (test_combined.Integration.test_catalog_collision) ... ok
+test_mismatched_worker_bundle (test_combined.Integration.test_mismatched_worker_bundle) ... ok
+test_missing_node (test_combined.Integration.test_missing_node) ... ok
 test_both_shapes_and_venv_site (test_invoke.Guards.test_both_shapes_and_venv_site) ... ok
 test_exact_registry_authority (test_invoke.Guards.test_exact_registry_authority) ... ok
 test_hidden_host_and_readonly_mounts (test_invoke.Guards.test_hidden_host_and_readonly_mounts) ... ok
@@ -14,6 +28,14 @@ test_threads_inherit_network_denial (test_invoke.Guards.test_threads_inherit_net
 test_timeout_and_output_limit (test_invoke.Guards.test_timeout_and_output_limit) ... ok
 test_unsafe_arguments (test_invoke.Guards.test_unsafe_arguments) ... ok
 test_untrusted_sandbox (test_invoke.Guards.test_untrusted_sandbox) ... ok
+test_batch_duplicate_and_checkpoint (test_offline_mcp.OfflineMCP.test_batch_duplicate_and_checkpoint) ... ok
+test_cancelled_replay_does_not_cancel_original (test_offline_mcp.OfflineMCP.test_cancelled_replay_does_not_cancel_original) ... ok
+test_dependency_and_outcome_refusals (test_offline_mcp.OfflineMCP.test_dependency_and_outcome_refusals) ... ok
+test_discovery_and_real_examples_from_each_pack (test_offline_mcp.OfflineMCP.test_discovery_and_real_examples_from_each_pack) ... ok
+test_duplicate_pending_id_cancellation_and_recovery (test_offline_mcp.OfflineMCP.test_duplicate_pending_id_cancellation_and_recovery) ... ok
+test_protocol_errors_recover_in_same_session (test_offline_mcp.OfflineMCP.test_protocol_errors_recover_in_same_session) ... ok
+test_refusals_and_recovery (test_offline_mcp.OfflineMCP.test_refusals_and_recovery) ... ok
+test_replay_dependency_chain_and_tamper (test_offline_mcp.OfflineMCP.test_replay_dependency_chain_and_tamper) ... ok
 test_both_registry_shapes_normalize_to_safe_paths (test_pocket_invoke.InvokeBoundaryTests.test_both_registry_shapes_normalize_to_safe_paths) ... ok
 test_non_python_interpreter_and_escaping_home_are_refused (test_pocket_invoke.InvokeBoundaryTests.test_non_python_interpreter_and_escaping_home_are_refused) ... ok
 test_output_is_bounded_and_only_digested (test_pocket_invoke.InvokeBoundaryTests.test_output_is_bounded_and_only_digested) ... ok
@@ -62,6 +84,20 @@ test_optional_out_of_band_pin (test_restore.RestoreTests.test_optional_out_of_ba
 test_path_traversal_and_special_members (test_restore.RestoreTests.test_path_traversal_and_special_members) ... ok
 test_prefixed_numeric_stream_and_long_pax_name (test_restore.RestoreTests.test_prefixed_numeric_stream_and_long_pax_name) ... ok
 test_verify_only_and_private_restore (test_restore.RestoreTests.test_verify_only_and_private_restore) ... ok
+test_both_digests_required_before_decompression (test_restore_main.RestoreTest.test_both_digests_required_before_decompression) ... ok
+test_bounds_and_untrusted_headers (test_restore_main.RestoreTest.test_bounds_and_untrusted_headers) ... ok
+test_corrupt_or_missing_part_named (test_restore_main.RestoreTest.test_corrupt_or_missing_part_named) ... ok
+test_dry_run_only_hashes_preserves_previous_archive (test_restore_main.RestoreTest.test_dry_run_only_hashes_preserves_previous_archive) ... ok
+test_footer_and_decoder_failure_leave_no_output (test_restore_main.RestoreTest.test_footer_and_decoder_failure_leave_no_output) ... ok
+test_internal_hardlinks_only_and_only_when_requested (test_restore_main.RestoreTest.test_internal_hardlinks_only_and_only_when_requested) ... ok
+test_malformed_or_ambiguous_manifest (test_restore_main.RestoreTest.test_malformed_or_ambiguous_manifest) ... ok
+test_optional_individual_file_verification (test_restore_main.RestoreTest.test_optional_individual_file_verification) ... ok
+test_real_zstd_end_to_end_and_vanilla_venv_links (test_restore_main.RestoreTest.test_real_zstd_end_to_end_and_vanilla_venv_links) ... ok
+test_refuse_overlay_or_symlink_destination (test_restore_main.RestoreTest.test_refuse_overlay_or_symlink_destination) ... ok
+test_registry_counts_and_id_integrity (test_restore_main.RestoreTest.test_registry_counts_and_id_integrity) ... ok
+test_split_alpha_names (test_restore_main.RestoreTest.test_split_alpha_names) ... ok
+test_unsafe_members_never_published (test_restore_main.RestoreTest.test_unsafe_members_never_published) ... ok
+test_verify_only_checks_structure_and_never_publishes (test_restore_main.RestoreTest.test_verify_only_checks_structure_and_never_publishes) ... ok
 test_malformed_refused (test_route_arguments.RouteArguments.test_malformed_refused) ... ok
 test_non_object_refused (test_route_arguments.RouteArguments.test_non_object_refused) ... ok
 test_object_only (test_route_arguments.RouteArguments.test_object_only) ... ok
@@ -83,6 +119,20 @@ test_negative_rejected (test_search_bounds.SearchBounds.test_negative_rejected) 
 test_route_page_retains_own_limit (test_search_bounds.SearchBounds.test_route_page_retains_own_limit) ... ok
 test_valid_limit (test_search_bounds.SearchBounds.test_valid_limit) ... ok
 test_zero_and_maximum (test_search_bounds.SearchBounds.test_zero_and_maximum) ... ok
+test_budget_and_missing_inputs (test_skill_audit.AuditTests.test_budget_and_missing_inputs) ... ok
+test_instructions_across_lines_and_invisible_marks (test_skill_audit.AuditTests.test_instructions_across_lines_and_invisible_marks) ... ok
+test_manifest_and_hooks_are_inert (test_skill_audit.AuditTests.test_manifest_and_hooks_are_inert) ... ok
+test_missing_skill_text_is_incomplete (test_skill_audit.AuditTests.test_missing_skill_text_is_incomplete) ... ok
+test_modified_after_read_drops_pin (test_skill_audit.AuditTests.test_modified_after_read_drops_pin) ... ok
+test_no_raw_paths_or_data_even_on_error (test_skill_audit.AuditTests.test_no_raw_paths_or_data_even_on_error) ... ok
+test_pin_cannot_downgrade_block (test_skill_audit.AuditTests.test_pin_cannot_downgrade_block) ... ok
+test_positive_strong_signals (test_skill_audit.AuditTests.test_positive_strong_signals) ... ok
+test_quoted_language_does_not_authorize_following_commands (test_skill_audit.AuditTests.test_quoted_language_does_not_authorize_following_commands) ... ok
+test_root_filename_and_direct_execution_surface (test_skill_audit.AuditTests.test_root_filename_and_direct_execution_surface) ... ok
+test_sensitive_files_are_not_read (test_skill_audit.AuditTests.test_sensitive_files_are_not_read) ... ok
+test_special_links_and_invalid_encoding (test_skill_audit.AuditTests.test_special_links_and_invalid_encoding) ... ok
+test_stable_duplicate_counts_and_changed_pins (test_skill_audit.AuditTests.test_stable_duplicate_counts_and_changed_pins) ... ok
+test_thousand_document_bundle (test_skill_audit.AuditTests.test_thousand_document_bundle) ... ok
 test_budgets_and_nested_directories (test_skills.Review.test_budgets_and_nested_directories) ... ok
 test_changed_bytes_and_mode_and_removed_path (test_skills.Review.test_changed_bytes_and_mode_and_removed_path) ... ok
 test_duplicate_heavy_synthetic_inventory_and_resume (test_skills.Review.test_duplicate_heavy_synthetic_inventory_and_resume) ... ok
@@ -105,6 +155,6 @@ test_tamper_or_wrong_format_refused (test_skills.Review.test_tamper_or_wrong_for
 test_unavailable_descriptor_apis (test_skills.Unsupported.test_unavailable_descriptor_apis) ... ok
 
 ----------------------------------------------------------------------
-Ran 105 tests in 2.975s
+Ran 155 tests in 21.453s
 
 OK

@@ -79,3 +79,13 @@ each wave; frontier activation waves join Phase 1 queue.
 3. pocket.py invoke entrypoint exec wiring.
 4. Frontier wave 2 downloads from top-50 remainder + next queue.
 5. Skills-bundle prompt-injection vet (ECC 1,070 records / 1 artifact).
+
+## Checkpoint · 2026-12-30 UTC
+
+The [offline runtime and evidence](ULTRA-OFFLINE.md) advance queue item 3 and provide the reusable scanner for item 5. A fresh checkout now runs 83 first-party calculations through Python or stdio MCP without downloading the body. Registry health checks remain separate from actual calculation receipts. [Skill triage](SKILL-AUDIT.md) and [safe restoration](RESTORE-SAFETY.md) have independent tests.
+
+Items 1, 2 and 4 remain pending approval, owner connections and sufficient free space respectively. The new queue command reads sample IDs from the U2 report. No registry or activation changes. The ECC and ruflo bundle files were unavailable for a new scan.
+
+## Combined runtime checkpoint
+
+Queue items 3 and 5 now include [isolated invocation](INVOKE-GUARDS.md), a shared MCP server, [forecast research](LOCAL-RESEARCH.md) and a [skill inventory comparison](SKILL-REVIEW.md). Use [the integrated restore instructions](RESTORE.md) and [verification report](ULTRA-INTEGRATION.md). No change to activation authority. U2, provider enrollment, bulk downloads and inspection of the absent third-party bundles remain pending.

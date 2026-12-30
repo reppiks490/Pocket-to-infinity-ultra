@@ -4,7 +4,7 @@ This implements queue 5 from the ULTRA program. The scanner inventories an expli
 
 ## Review one directory
 
-From the trusted checkout run `python3 -I -B pocket.py vet-skills skill` to inspect the project's skill. Replace `skill` with a dedicated bundle directory. Keep the selected bundle outside the import path. Do not run the command from inside an untrusted bundle. Exit status 0 means REVIEW and 4 means INCOMPLETE or unavailable input.
+From the trusted checkout run `python3 -I -B pocket.py review-skills skill` to inspect the project's skill. Replace `skill` with a dedicated bundle directory. Keep the selected bundle outside the import path. Do not run the command from inside an untrusted bundle. Exit status 0 means REVIEW and 4 means INCOMPLETE or unavailable input.
 
 For direct Python integration the following command prints the same project inventory.
 
@@ -27,7 +27,7 @@ PY
 
 ## Resume a review
 
-Keep the first inventory outside the bundle. With the first full JSON result saved as `review.json`, use `python3 -I -B pocket.py vet-skills skill --previous review.json`. This returns a comparison. Save a fresh full inventory for the next comparison.
+Keep the first inventory outside the bundle. With the first full JSON result saved as `review.json`, use `python3 -I -B pocket.py review-skills skill --previous review.json`. This returns a comparison. Save a fresh full inventory for the next comparison.
 
 For the Python API, run `scan(root)` again after changes. Pass the two complete parsed inventory objects to `ultra.skills.diff(previous, current)`. It recomputes counts, review order and digests and raises `ValueError` for inconsistent receipts. `review_first` prioritizes added or changed files. `unchanged` includes only paths with identical content and findings. When either inventory is incomplete, missing paths are reported under `unseen` and no deletion is inferred.
 
@@ -41,7 +41,7 @@ env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 python3 -I -B tests/test_s
 
 On Python 3.13.5 all 20 authored tests passed with a scrubbed environment. The synthetic scale fixture contained 1,062 SKILL.md files plus two manifest surfaces. The scanner identified 931 distinct skill contents and 131 copies. After two edits, one addition and one removal, the diff reported all four paths correctly and 1,061 unchanged files. The suite also covers multiline instructions, Unicode normalization, duplicate and deeply nested JSON, file changes during reads, symlinks, hard links, special files, excluded sensitive names, malformed data, budget exhaustion, receipt tampering and unsupported platforms.
 
-The [current skill receipt](receipts/skill.json) covers the revised 3,042-byte project skill. It returned REVIEW with two contextual mentions of credentials, no priority findings, no coverage issues and no activation. This is a static reading of the project skill. The external ECC collection was unavailable. Rerun after any file change.
+The [current skill receipt](receipts/skill.json) covers the revised project skill. It returned REVIEW with two contextual mentions of credentials, no priority findings, no coverage issues and no activation. This is a static reading of the project skill. The external ECC collection was unavailable. Rerun after any file change.
 
 The earlier ECC and other bundle counts in `ultra/skills-bundle-vet.md` describe a different historical review. Those external artifacts were not scanned in this run.
 

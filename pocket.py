@@ -8,6 +8,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+import offline_cli as core
+import skill_audit
+from collections import Counter
 from ultra import invoke, registry, runtime
 from ultra.common import Refusal, bounded_file, parse, require
 from ultra.portable import Portable, exchange, verify_receipt
@@ -36,7 +39,10 @@ def options():
     p.add_argument("--portable", type=Path, help="Exact W08 portable/Pocket.zip")
     p.add_argument("--node", type=Path, help="Explicit absolute path to trusted Node 24+ for spreadsheet routes")
     sub = p.add_subparsers(dest="cmd",required=True)
-    for name in ("counts","doctor","refs","queue","serve"):
+    sub.add_parser("queue").add_argument("--body", type=Path, default=ROOT)
+    core.configure(sub)
+    skill_audit.configure_parser(sub)
+    for name in ("counts","refs","serve"):
         sub.add_parser(name)
     for name in ("routes","search","routes-list"):
         s = sub.add_parser(name)
@@ -55,7 +61,7 @@ def options():
     x.add_argument("route")
     x.add_argument("arguments",help="JSON object, or - to read standard input")
     x.add_argument("--plan",action="store_true")
-    z = sub.add_parser("vet-skills")
+    z = sub.add_parser("review-skills")
     z.add_argument("directory",type=Path)
     z.add_argument("--previous",type=Path,help="Compare against a complete prior JSON report")
     return p.parse_args()
@@ -67,16 +73,24 @@ def dispatch(a):
             raise UsageError("search limit must be 0 to 1000")
         if a.limit == 0:
             return [],0
+    elif a.cmd=="routes-list":
+        if not 1 <= a.limit <= 500:
+            raise UsageError("listing limit must be 1 to 500")
     elif hasattr(a,"limit") and not 1 <= a.limit <= 100:
         raise UsageError("route limit must be 1 to 100")
     if a.cmd == "execute":
         try:
-            data = parse(sys.stdin.buffer.read(524289) if a.arguments=="-" else a.arguments)
+            limit = core.LIMIT if a.route.startswith("ultra.") else 524288
+            data = parse(sys.stdin.buffer.read(limit+1) if a.arguments=="-" else a.arguments, limit)
         except Refusal as exc:
             raise UsageError("execute requires valid bounded JSON") from exc
         if type(data) is not dict:
             raise UsageError("execute requires a JSON object")
-    if a.cmd == "vet-skills":
+    if hasattr(a,"handler"):
+        return None,a.handler(a)
+    if a.cmd in ("suggest","workflow","verify-workflow","batch","mcp"):
+        return None,core.command(a)
+    if a.cmd == "review-skills":
         from ultra.skills import scan, diff
         result = scan(a.directory)
         if a.previous:
@@ -85,26 +99,43 @@ def dispatch(a):
     if a.cmd == "queue":
         from ultra.queue import report
         out = report(ROOT)
-        return out,0 if out["ok"] else 4
+        if not out["ok"]:
+            return out,4
+        import readiness
+        return dict(readiness.audit(a.body),snapshot=out),0
     if a.node:
         require(a.node.is_absolute() and a.node.name=="node" and a.node.is_file(), "invalid Node path")
     app = ROOT/"app"
     installed = (app/"MCPLaunch.py").is_file() and not app.is_symlink()
     rt = runtime.Runtime(Portable(a.portable,a.node) if a.portable else None)
     if a.cmd=="serve":
-        runtime.serve(rt)
+        from ultra.combined import Combined
+        runtime.serve(Combined(rt.app))
         return None,0
-    if a.cmd=="doctor":
-        reg = registry.doctor(ROOT)
-        return dict(registry=reg, local_runtime=rt.counts(), installed_launcher_present=installed,
-                    installed_launcher_exercised=False, trading_authorized=False), 4 if reg["status"]=="REVIEW" else 0
-    if a.cmd=="counts":
-        return dict(registry.counts(ROOT), local_runtime=rt.counts()),0
+    if a.cmd in ("doctor","counts"):
+        manifest = core.manifest()
+        meta = dict(registered=len(manifest["tools"]), node_on_path=bool(core.node_runtime()),
+                    source_sha256=manifest["digest"],packs=dict(Counter(t["pack"] for t in manifest["tools"])))
+        stats = dict(total=None, executable=None, references=None)
+        stats.update(registry.counts(ROOT))
+        stats.update(offline=meta, local_runtime=rt.counts(), installed_launcher_present=installed,
+                     installed_launcher_exercised=False, trading_authorized=False)
+        if a.cmd=="doctor" or registry.available(ROOT):
+            stats["registry"] = registry.doctor(ROOT)
+            if stats["registry"]["status"]=="REVIEW":
+                return stats,4
+        return stats,0
     if a.cmd=="refs":
         return registry.references(ROOT),0
-    if a.cmd=="get":
+    if a.cmd in ("get","describe"):
+        if a.cmd=="describe":
+            a.name=a.id
+        if a.name.startswith("ultra."):
+            return None,core.local("offline.describe",{"id":a.name})
         if a.name in rt.catalog:
             return rt.discover(route=a.name),0
+        if not registry.available(ROOT):
+            return dict(status="REFUSED",error_code="CATALOG_UNAVAILABLE"),4
         records = registry.catalog(ROOT,a.name,exact=True)
         require(records, "no matching record")
         return records,0
@@ -115,18 +146,45 @@ def dispatch(a):
             kind = {"local_compute":"local","public_read":"remote"}.get(r["kind"],r["kind"])
             if (not a.kind or a.kind==kind) and (kind!="remote" or not a.invocable):
                 bound.append(dict(name=name,kind=kind,state="plan_only" if kind=="remote" else "local"))
+        if (a.kind is None or a.kind=="local") and (not a.invocable or core.node_runtime()):
+            bound += [dict(name=t["id"],kind="local",state="node_required") for t in core.manifest()["tools"]]
         return (refs+bound)[:a.limit],0
     if a.cmd=="invoke":
-        refs = registry.lookup(ROOT,a.id)
-        if refs:
-            return invoke.handle(ROOT,refs,a.rest)
-        require(a.id in rt.catalog,"unknown ID or missing registry, no launch attempted")
-        require(not a.rest,"use execute with explicit arguments for a calculation")
-        return rt.discover(route=a.id),0
+        # Registry values never determine which first-party module runs.
+        route=a.id
+        if not route.startswith("ultra.") and route not in rt.catalog:
+            refs = registry.lookup(ROOT,route)
+            if refs:
+                return invoke.handle(ROOT,refs,a.rest)
+            matches=registry.catalog(ROOT,route,exact=True)
+            require(not a.portable and len(matches)==1 and matches[0]["kind"] in ("local","remote"),
+                    "unknown ID or missing registry, no launch attempted")
+            route=matches[0]["name"]
+            require(not route.startswith("ultra.") and route not in rt.catalog, "ambiguous local name")
+        opts=Parser(add_help=False,allow_abbrev=False)
+        opts.add_argument("--args")
+        opts.add_argument("--run",action="store_true")
+        flags=opts.parse_args(a.rest)
+        if not flags.run and flags.args is None:
+            if route.startswith("ultra."):
+                return None,core.local("offline.describe",{"id":route})
+            if route in rt.catalog:
+                return rt.discover(route=route),0
+        return dispatch(argparse.Namespace(cmd="execute",node=a.node,portable=a.portable,
+                                           route=route,arguments=flags.args if flags.args is not None else "{}",
+                                           plan=not flags.run))
     if a.cmd in ("search","routes"):
         candidates = [d for d in rt.catalog.values() if not getattr(a,"kind",None) or
                       a.kind=={"local_compute":"local","public_read":"remote"}.get(d["kind"],d["kind"])]
         hits = runtime.ranked(candidates,a.query,a.limit,maximum=1000 if a.cmd=="search" else 100)
+        if not getattr(a,"kind",None) or a.kind=="local":
+            # Preserve whole-word matching from the project-only inventory.
+            words=a.query.casefold().split()
+            extra=[dict(name=t["id"],route=t["id"],description=t["title"],kind="local",
+                        origin="ultra_offline",permission="local_compute")
+                   for t in core.manifest()["tools"]
+                   if all(w in (t["id"]+" "+t["title"]).casefold() for w in words)]
+            hits=(extra+hits if a.query.startswith("ultra.") else hits+extra)[:a.limit]
         if a.cmd=="search":
             rows = registry.catalog(ROOT,a.query,a.kind,a.limit)
             return (hits+rows)[:a.limit],0
@@ -136,6 +194,8 @@ def dispatch(a):
         return out,0
     if a.cmd=="execute":
         mode = "plan" if a.plan else "execute"
+        if a.route.startswith("ultra."):
+            return None,core.local("offline.call",dict(id=a.route,args=data,mode=mode))
         if a.route in rt.catalog:
             r = rt.call(a.route,data,mode)
         else:
@@ -149,6 +209,8 @@ def dispatch(a):
 def main():
     try:
         out, code = dispatch(options())
+    except core.Refusal as exc:
+        out,code = dict(status="REFUSED",error_code=exc.code,detail=str(exc)),exc.status
     except UsageError as exc:
         out,code = dict(status="REFUSED",reason=str(exc)),2
     except Refusal as exc:

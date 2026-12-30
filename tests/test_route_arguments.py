@@ -45,7 +45,7 @@ class RouteArguments(unittest.TestCase):
     def test_refuse_before_optional_zip_access(self):
         with patch.object(pocket, "Portable",side_effect=AssertionError):
             with self.assertRaises(pocket.UsageError):
-                pocket.dispatch(type("Args",(),dict(cmd="execute",node=None,arguments="[1]",portable="unused")))
+                pocket.dispatch(type("Args",(),dict(cmd="execute",route="fixture-route",node=None,arguments="[1]",portable="unused")))
 
 
 if __name__=="__main__":

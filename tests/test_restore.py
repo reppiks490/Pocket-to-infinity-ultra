@@ -99,7 +99,7 @@ class RestoreTests(unittest.TestCase):
         self.assertFalse(verified["executed"])
         self.check_private()
         result = self.restore()
-        self.assertEqual(result["status"], "RESTORED")
+        self.assertEqual(result["status"], "RESTORED_QUARANTINED")
         self.assertEqual((self.dest / "bin/alias").read_bytes(), b"one")
         self.assertEqual((self.dest / "bin/two").read_bytes(), b"two")
         self.assertEqual((self.dest / "app/a.py").stat().st_mode & 0o7777, 0o600)
@@ -123,7 +123,7 @@ class RestoreTests(unittest.TestCase):
     def test_bad_whole_or_part_blocks_before_decoder(self):
         with patch.object(restore, "decode", side_effect=AssertionError):
             self.sums.write_text(self.sums.read_text().replace(self.expected,"f"*64))
-            with self.assertRaisesRegex(restore.Refused, "whole archive hash mismatch"):
+            with self.assertRaisesRegex(restore.Refused, "whole-archive hash mismatch"):
                 self.restore()
             (self.parts / "part-001").write_bytes(b"bad")
             with self.assertRaisesRegex(restore.Refused, "hash mismatch for part part-001"):

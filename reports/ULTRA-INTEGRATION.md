@@ -6,12 +6,14 @@ The initial GitHub checkout was `4817512a95f8b2997182c30ae8e22b25722d3fc2`. This
 
 The first verified integration was `3c6465afe904a76d948d63a488322da507d6acc1`. A follow-up incorporates search limits from `ebc9018ab9d9cb3a3e273d38325a7cb2a896d06b` and JSON argument validation from `3083803f1ebb662d896c9e6d931973d465391fe8`. The search CLI accepts 0 through 1,000 results. A zero limit avoids opening the database. MCP and route discovery retain the tighter 1 through 100 page size. Malformed or non-object argument JSON returns exit 2 before the CLI opens an optional portable ZIP or dispatches an MCP call.
 
+The next checkpoint joins `6ae8fba44b0d465722f35972a2091b0cf1410d0e` with main at `d30885696f23abf1211669cf86f540d6bcd985e0`. Main supplied the 83 Node calculations, specialized MCP and workflow commands, body readiness, static audit and archive checks. The unified CLI retains these entry points. The restricted sandbox in `ultra/invoke.py` handles registry execution. `activation.py` classifies records only. The historic skill instructions are available at the pinned main revision. The current skill documents the integrated commands and current permission boundary.
+
 For a clean integration, fetch the branch and inspect the compare view against your current main. Preserve local modifications in a separate worktree. The invocation tests now use the public CLI with temporary SQLite records. Keep the new `ultra/` Python modules together with `pocket.py`. Run all tests from a trusted source checkout before merging. No command here requires deployment or modifying an existing body.
 
 ```sh
 git fetch origin main codex/ultra-research-runtime
 git log -1 --format='%H %P %s' origin/codex/ultra-research-runtime
-git diff --name-status 4e67ec94450582a5bab0185fc563567b12493dec origin/codex/ultra-research-runtime
+git diff --name-status d30885696f23abf1211669cf86f540d6bcd985e0 origin/codex/ultra-research-runtime
 python3 -IBS -m unittest discover -s tests -v
 python3 -IBS pocket.py doctor
 python3 -IBS pocket.py queue
@@ -30,16 +32,18 @@ python3 -IBS pocket.py queue
 
 | Evidence | Result |
 | --- | --- |
-| Python 3.12.14 and 3.13.5, Linux x86-64 | Same 105 tests passed on each, no skips. See [3.12](receipts/qa-312.log) and [3.13](receipts/qa-313.log). |
-| Clean clone | Nine research routes and one workflow. [Example output](receipts/study.json) and [doctor](receipts/doctor.json). |
+| Python 3.12.14 and 3.13.5, Linux x86-64 | Same 155 tests passed on each, no skips. See [3.12](receipts/qa-312.log) and [3.13](receipts/qa-313.log). |
+| Clean clone | Nine Python routes and one workflow. With Node 22+, 83 additional IDs from main. [Example output](receipts/study.json) and [doctor](receipts/doctor.json). |
+| Shared MCP | [92 calculations and one workflow](receipts/combined.json) with example inputs, explicit plan review and 93 duplicate request replays over stdio. |
+| Offline controls | [83 executions and 83 refused requests](OFFLINE-SWEEP.json) reproduced the per-route ledger. |
 | Optional W08 replay | [1,386 plans and 1,093 executed local examples](receipts/w08.json). No public reads executed. |
 | Skill scan | [One complete project skill](receipts/skill.json) with two contextual references. No activation. |
 | Registry | Tested read-only database snapshots with real temporary SQLite files. The Muse body was unavailable. No live registry count claimed. |
-| Restore | Seventeen tests on local synthetic split archives. No published release was visible. Real archive totals, per-artifact hashes and restored venv compatibility remain unknown. |
+| Restore | Thirty-one tests on local synthetic split archives. No published release was visible. Real archive totals, per-artifact hashes and restored venv compatibility remain unknown. |
 
 Research uses the standard library only. Sandbox checks used Bubblewrap 0.12.0 and libseccomp.so.2 on Linux. Archive checks used zstd 1.5.7. Spreadsheet replay used an explicitly selected host Node 24.22.3. No packages were installed or vendored. No new third-party licenses are required by the first-party additions. External runtimes and the optional W08 package retain their own notices and terms.
 
-The nine operation IDs are distinct from the W08 inventory. With that exact optional package attached, the local interface exposes 1,102 calculation IDs and 293 plan-only public IDs, plus the workflow. These are identifiers. Cross-catalog semantic uniqueness has not been audited against the unavailable Muse registry. The workflow, repetitions, smoke scripts, references, states and MCP methods count as zero additional calculations. Historical Muse counts do not enter this total.
+The combined MCP inventory has 92 calculation IDs, including a known overlap between `research.purged_folds` and `ultra.validation.purge`. With Node and the exact optional W08 package attached, the combined server registers 1,185 local calculation IDs (83 + 9 + 1,093), 293 plan-only public IDs and one workflow. The W08 replay used the pinned bridge separately. These totals measure identifiers only. Cross-catalog semantic uniqueness has not been audited against the unavailable Muse registry. The workflow, repetitions, smoke scripts, references, states and MCP methods count as zero additional calculations. Historical Muse counts do not enter this total.
 
 ## Paired measurements
 
@@ -65,8 +69,10 @@ Equal weighting is still preferable in the last two scenario families. The workf
 python3 -IBS tests/research_benchmark.py
 python3 -IBS tests/rolling_benchmark.py
 python3 -IBS pocket.py execute study.forecast_review - < examples/forecast-review.json
-python3 -IBS pocket.py vet-skills skill
+python3 -IBS pocket.py review-skills skill
+bash tests/verify.sh
+python3 -IBS tests/check_combined.py
 python3 -IBS tests/check_portable.py /path/to/portable/Pocket.zip /absolute/path/to/node
 ```
 
-Only the final command requires the optional package. The replay compares normalized input digests between plan and execution, validates result digests and reports a combined digest. This checks message handling and execution, not every mathematical formula independently. Timings, free disk space, time-dependent outputs and version-dependent numerical details can vary.
+The Linux verification script requires Node 22+, gzip, zstd, Bubblewrap, libseccomp and user and network namespace support. The combined sweep requires Node 22+. Only the final command requires the optional package. The replay compares normalized input digests between plan and execution, validates result digests and reports a combined digest. This checks message handling and execution, not every mathematical formula independently. Timings, free disk space, time-dependent outputs and version-dependent numerical details can vary.

@@ -12,6 +12,8 @@ c7c2c3f1faef2175c22bbf5efe6648a4f93b4ff6.
 The follow-up to 3c6465afe904a76d948d63a488322da507d6acc1 integrates
 ebc9018ab9d9cb3a3e273d38325a7cb2a896d06b (search limits) and
 3083803f1ebb662d896c9e6d931973d465391fe8 (JSON request checks).
+The next integration joins 6ae8fba44b0d465722f35972a2091b0cf1410d0e
+with main at d30885696f23abf1211669cf86f540d6bcd985e0.
 The optional Muse body includes the SQLite catalog and
 activated environments. The GitHub release listing was empty at the December
 30 integration check. Do not assume an archive, live registry, profile or
@@ -21,8 +23,11 @@ connector is present. Use `python3 -IB pocket.py doctor` first.
 
 Read [the integration report](reports/ULTRA-INTEGRATION.md) for exact bases,
 tests and outstanding work. Earlier inventory figures below describe the
-Muse workspace. A clean clone has nine first-party local operations and a
-composed forecast workflow. The optional W08 portable package adds access
+Muse workspace. A clean clone has nine Python calculations and a
+composed forecast workflow. Node 22+ adds the 83 first-party tools from
+[the offline checkpoint](reports/ULTRA-OFFLINE.md). Use the common MCP
+server to discover both sets. Count identifiers separately from distinct
+methods. Two purged validation tools have related functionality. The optional W08 portable package adds access
 to 1,093 local routes and 293 plan-only public entries. Do not add the W08,
 Muse, guide, smoke and reference counts together.
 
@@ -31,6 +36,15 @@ Muse, guide, smoke and reference counts together.
   No U2 installation, download, activation or registry change occurred.
 - Run `python3 -IB pocket.py serve` for the local research MCP interface.
   The [skill](skill/SKILL.md) describes discovery, review and execution.
+- Use `python3 -IB pocket.py mcp` for offline workflow and batch tools.
+  Use `queue --body DIR` for a read-only catalog check. The dated inventory
+  is under `snapshot`. Wave U2 still requires separate explicit approval.
+- Both `vet-skills DIR` and `review-skills DIR` treat skill files as data.
+  The latter compares complete inventories with `--previous JSON`.
+- Follow [the integrated restore procedure](reports/RESTORE.md) where it
+  supersedes RESTORE-SAFETY.md. Use `python3 -IB restore.py --parts-dir DIR
+  --verify-only` to check digests and structure. Supply `--dest NEW_DIR`
+  instead for quarantine extraction. No automatic activation or execution.
 - Invocation uses Bubblewrap and libseccomp together. The original 110-record
   smoke results predate these restrictions. Repeat verification on reviewed
   local activations before relying on them.
@@ -198,47 +212,59 @@ built locally; GitHub MCP connector has NO release-create/asset-upload
 tool (only list/get releases), so Release upload needs Dà/other model
 with gh CLI or web UI, or a connector with release write access.
 
-## Integrated path ledger relative to 4e67ec9
+## Integrated path ledger relative to d308856
 
-Use the branch commit hash in the GitHub link or run `git rev-parse HEAD` after checkout. The separate downloadable handoff includes a revision record for offline use. A means added and M means modified.
+Run `git rev-parse HEAD` in a checkout or use the exact commit in the GitHub download link. The separate handoff includes a revision record for offline use. A means added and M means modified. All of main's offline calculation packs are retained unchanged.
 
-- A  `.gitignore`
+- M  `.gitignore`
 - M  `HANDOFF.md`
 - M  `README.md`
+- M  `activation.py`
 - A  `examples/forecast-review.json`
+- M  `offline_cli.py`
 - M  `pocket.py`
 - A  `reports/INVOKE-GUARDS.md`
 - A  `reports/LOCAL-RESEARCH.md`
 - A  `reports/QUEUE.md`
 - A  `reports/RESTORE.md`
+- M  `reports/SKILL-AUDIT.md`
 - A  `reports/SKILL-REVIEW.md`
 - A  `reports/ULTRA-INTEGRATION.md`
+- M  `reports/ULTRA-PROGRAM.md`
+- A  `reports/receipts/combined.json`
 - A  `reports/receipts/doctor.json`
 - A  `reports/receipts/forecast-81599.json`
 - A  `reports/receipts/qa-312.log`
 - A  `reports/receipts/qa-313.log`
 - A  `reports/receipts/queue-summary.json`
 - A  `reports/receipts/rolling-94118.json`
+- A  `reports/receipts/skill-audit.json`
 - A  `reports/receipts/skill.json`
 - A  `reports/receipts/study.json`
 - A  `reports/receipts/w08.json`
 - M  `restore.py`
 - M  `skill/SKILL.md`
+- A  `tests/check_combined.py`
 - A  `tests/check_portable.py`
 - A  `tests/research_benchmark.py`
 - A  `tests/rolling_benchmark.py`
+- M  `tests/test_cli.py`
+- A  `tests/test_combined.py`
 - A  `tests/test_invoke.py`
 - A  `tests/test_pocket_invoke.py`
 - A  `tests/test_queue.py`
 - A  `tests/test_registry_uri.py`
 - A  `tests/test_research.py`
-- A  `tests/test_restore.py`
+- M  `tests/test_restore.py`
+- A  `tests/test_restore_main.py`
 - A  `tests/test_route_arguments.py`
 - A  `tests/test_runtime.py`
 - A  `tests/test_search_bounds.py`
 - A  `tests/test_skills.py`
+- M  `tests/verify.sh`
 - M  `ultra/REPORT-INVOKE-EXEC.md`
 - A  `ultra/__init__.py`
+- A  `ultra/combined.py`
 - A  `ultra/common.py`
 - A  `ultra/invoke.py`
 - A  `ultra/portable.py`

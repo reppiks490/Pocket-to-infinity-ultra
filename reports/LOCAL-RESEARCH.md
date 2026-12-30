@@ -1,6 +1,6 @@
 # Running a local forecast study
 
-A clean checkout runs with Python 3.10+ and the standard library. Input is JSON, with no expressions, URLs, credentials or file-reading tools. Use `-` to read the argument object from stdin. Inspect a route with `python3 -IB pocket.py get research.block_gain` to see the schema, an example, its permission and its output fields.
+A clean checkout runs with Python 3.11+ and the standard library. Input is JSON, with no expressions, URLs, credentials or file-reading tools. Use `-` to read the argument object from stdin. Inspect a route with `python3 -IB pocket.py get research.block_gain` to see the schema, an example, its permission and its output fields.
 
 ```sh
 python3 -IB pocket.py routes "delayed feedback"
@@ -11,6 +11,10 @@ python3 -IB pocket.py execute study.forecast_review - < examples/forecast-review
 The example file is synthetic. Each row of predictions belongs to one model. Each column is a chronological forecast origin. The baseline must have been available at each origin. Supply the first published observations as feedback, plus the later revised observations as final targets. Delay is in whole observation steps, and rate is the inverse scale of absolute error. The tools do not independently verify timestamps supplied by a caller.
 
 The workflow uses the first releases available by each prediction time to combine forecasts. It then compares the new series with the baseline under the initial and final observations. It estimates an interval on the final MAE gain and tests the best positive gain across the supplied panel plus the combined forecast. Each step has an input and result digest. Three separate outputs must agree on the combined forecast's final gain. The full example response is in [study.json](receipts/study.json).
+
+## Working across the offline sets
+
+With Node 22+ on PATH the same `serve` session also handles the 83 calculations listed in [the offline runtime](ULTRA-OFFLINE.md). Its review digest binds the route, component version, arguments and worker input digest. Execution must return the expected bundle and a validated output. The worker digest and the recomputed transport digest use their respective JSON number encodings. The specialized `mcp` server also offers batch and workflow commands. The research study runs without Node. See [combined replay evidence](receipts/combined.json).
 
 ## What each operation computes
 

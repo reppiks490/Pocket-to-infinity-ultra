@@ -2,8 +2,7 @@
 
 Run `python3 -B pocket.py queue` at the repository root. Run the independent
 checks with `python3 -I -B -S tests/test_queue.py -v`. Both use the Python
-standard library. The queue command only reads four project reports and
-checks free space on the filesystem containing the project root.
+standard library. The `snapshot` field reads four project reports and checks free space on the filesystem containing the project root. The outer report also checks the local body if available. Select a verified copy with `queue --body DIR`. The following fields and scope refer to `snapshot`.
 
 ## Reading the output
 
