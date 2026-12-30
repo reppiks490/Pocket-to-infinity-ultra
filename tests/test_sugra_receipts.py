@@ -120,4 +120,17 @@ class ConnectorReceipts(unittest.TestCase):
             with self.assertRaises(SystemExit) as err:m.fetch("/fixture",auth=False)
             self.assertEqual(err.exception.code,1)
             self.assertEqual(json.loads(out.getvalue()),{"error_code":"INVALID_RESPONSE"})
+    def test_adapter_non_string_keys_cannot_create_duplicate_json_fields(self):
+        for value in ({1:"private", "1":"fixture"},{"nested":{True:"private","true":"fixture"}}):
+            with self.subTest(value=type(value).__name__):
+                self.assertEqual(self.fake(value),(1,{"error_code":"INVALID_RESPONSE"}))
+    def test_adapter_depth_and_scalar_type_bounds(self):
+        deep=0
+        for i in range(41):deep=[deep]
+        self.assertEqual(self.fake(deep),(1,{"error_code":"INVALID_RESPONSE"}))
+        self.assertEqual(self.fake({"value":("not","JSON")}),(1,{"error_code":"INVALID_RESPONSE"}))
+    def test_adapter_node_budget_is_bounded(self):
+        code,value=self.fake({"data":[0]*8000})
+        self.assertEqual(code,1)
+        self.assertEqual(value["error_code"],"OUTPUT_LIMIT")
 if __name__=="__main__": unittest.main()

@@ -17,6 +17,47 @@ HOSTS = ["sugra.ai", "mcp.sugra.ai"]
 class RedirectRefused(RuntimeError):
     pass
 
+class PayloadLimit(ValueError):
+    pass
+
+def encode_response(value):
+    # The adapter already owns the read; bound our additional serialization
+    # work and require ordinary JSON values, never coerced object keys.
+    budget = 8000
+    pending = [(value, 0)]
+    while pending:
+        item, depth = pending.pop()
+        if depth > 40:
+            raise ValueError("response depth")
+        budget -= 1
+        if budget < 0:
+            raise PayloadLimit()
+        if type(item) is str:
+            if len(item) > 8000:
+                raise PayloadLimit()
+        elif type(item) is dict:
+            if len(item) > budget - len(pending):
+                raise PayloadLimit()
+            for key, child in item.items():
+                if type(key) is not str:
+                    raise ValueError("nontext response key")
+                if len(key) > 8000:
+                    raise PayloadLimit()
+                pending.append((child, depth + 1))
+        elif type(item) is list:
+            if len(item) > budget - len(pending):
+                raise PayloadLimit()
+            pending.extend((child, depth + 1) for child in item)
+        elif type(item) not in (int, float, bool, type(None)):
+            raise ValueError("non-JSON response value")
+    parts=[]; length=0
+    for part in json.JSONEncoder(indent=1, ensure_ascii=True, allow_nan=False).iterencode(value):
+        length += len(part)
+        if length > 8000:
+            raise PayloadLimit()
+        parts.append(part)
+    return "".join(parts)
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
         raise RedirectRefused("redirect refused")
@@ -58,7 +99,7 @@ def fetch(path, auth):
         # must never become a raw command diagnostic or a second receipt.
         payload = None
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
-            payload = json.dumps(read_json_response(r), indent=1, ensure_ascii=True, allow_nan=False)
+            payload = encode_response(read_json_response(r))
         if payload is None:
             raise ValueError("missing response")
     except urllib.error.HTTPError as e:
@@ -73,6 +114,9 @@ def fetch(path, auth):
         sys.exit(1)
     except (urllib.error.URLError, OSError):
         print(json.dumps({"error_code": "TRANSPORT_UNAVAILABLE"}))
+        sys.exit(1)
+    except PayloadLimit:
+        print(json.dumps({"error_code": "OUTPUT_LIMIT", "detail": "Request a smaller result."}))
         sys.exit(1)
     except (Exception, SystemExit):
         print(json.dumps({"error_code": "INVALID_RESPONSE"}))
