@@ -118,3 +118,22 @@ class BridgeBound(unittest.TestCase):
         self.assertEqual(self.fake_reply(initialized+b"\n"+valid),{"ok":True})
         self.assertEqual(self.fake_reply(valid),{"ok":True})
         with self.assertRaises(pocket.Refusal):self.fake_reply(initialized+b"\n"+initialized+b"\n"+valid)
+
+    def test_nonfinite_or_unserializable_request_refused_before_process(self):
+        from unittest.mock import patch
+        app=pathlib.Path(self.root)/"app";app.mkdir()
+        (app/"MCPLaunch.py").write_text("# inert fixture")
+        for value in (float("nan"),object(),float("inf")):
+            with self.subTest(value=type(value).__name__),patch.object(pocket,"APP",app),patch.object(pocket,"bounded_bridge") as runner:
+                with self.assertRaises(pocket.Refusal) as err:
+                    pocket.mcp_call("fixture",{"value":value})
+                self.assertEqual(err.exception.code,"INPUT_INVALID")
+                runner.assert_not_called()
+
+    def test_non_utf8_reply_refused(self):
+        reply='{"jsonrpc":"2.0","id":2,"result":{"structuredContent":{"ok":true}}}'
+        for encoding in ("utf-16","utf-32"):
+            with self.subTest(encoding=encoding),self.assertRaises(pocket.Refusal) as err:
+                self.fake_reply(reply.encode(encoding))
+            self.assertEqual(err.exception.code,"INVALID_RESPONSE")
+        self.assertEqual(self.fake_reply(reply.encode("utf-8")),{"ok":True})

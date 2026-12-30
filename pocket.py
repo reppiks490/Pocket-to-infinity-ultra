@@ -118,6 +118,11 @@ def strict_bridge_json(data):
     def constant(_):
         raise Refusal("INVALID_RESPONSE", "Bridge JSON contains a nonfinite number.", 4)
 
+    if isinstance(data, bytes):
+        try:
+            data = data.decode("utf-8", errors="strict")
+        except UnicodeError:
+            raise Refusal("INVALID_RESPONSE", "Bridge response must be UTF-8.") from None
     value = json.loads(data, object_pairs_hook=unique, parse_constant=constant)
     try:
         json.dumps(value, allow_nan=False)
@@ -138,7 +143,10 @@ def mcp_call(tool, arguments):
         {"jsonrpc": "2.0", "method": "notifications/initialized"},
         {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": tool, "arguments": arguments}},
     ]
-    data = "".join(json.dumps(m) + "\n" for m in msgs).encode()
+    try:
+        data = "".join(json.dumps(m, allow_nan=False) + "\n" for m in msgs).encode("utf-8")
+    except (ValueError, TypeError, OverflowError, RecursionError):
+        raise Refusal("INPUT_INVALID", "Bridge request must be finite serializable JSON.") from None
     if len(data) > core.LIMIT:
         raise Refusal("INPUT_LIMIT", "Bridge request too large.")
     # Use a private disposable home, including when the host has cloud config files.
