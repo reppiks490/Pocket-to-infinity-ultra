@@ -1,0 +1,145 @@
+{
+  "scope": "Existing public metadata verification, no new route",
+  "pinned_ultra_main": "214a03c1fe5c2b2a7428ce06b13d3ddde56e71ec",
+  "live_site_registered_routes": 1006,
+  "source_doc": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/",
+  "inputs": {
+    "station": "9447130"
+  },
+  "data": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "noaa_coops.station",
+      "attempted": true,
+      "input_sha256": "006de51c1d05389dd764d2743ea38819a6f7b6706f2eb1d3f709075526ac595c",
+      "result_sha256": "e99fc2b84a9843f0d20fc36702f66ac052a4124e687c433b67af3c60c4b26142",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 51,
+      "result": {
+        "source_url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9447130.json?units=metric",
+        "source_provider": "api.tidesandcurrents.noaa.gov",
+        "records": [
+          {
+            "id": "9447130",
+            "name": "Seattle",
+            "lat": 47.60264,
+            "lng": -122.3393,
+            "state": "WA",
+            "timezone": "PST",
+            "tidal": true
+          }
+        ],
+        "returned_count": 1
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "noaa_coops.datums",
+      "attempted": true,
+      "input_sha256": "006de51c1d05389dd764d2743ea38819a6f7b6706f2eb1d3f709075526ac595c",
+      "result_sha256": "18b666759e698e357579613cbda1f715c21ee7cb36566050f7ea5ece429f8d58",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 529,
+      "result": {
+        "source_url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9447130/datums.json?units=metric",
+        "source_provider": "api.tidesandcurrents.noaa.gov",
+        "records": {
+          "accepted": "Apr 17 2003",
+          "epoch": "1983-2001",
+          "units": "meters",
+          "datums": [
+            {
+              "name": "STND",
+              "description": "Station Datum",
+              "value": 0
+            },
+            {
+              "name": "MHHW",
+              "description": "Mean Higher-High Water",
+              "value": 5.882
+            },
+            {
+              "name": "MHW",
+              "description": "Mean High Water",
+              "value": 5.618
+            },
+            {
+              "name": "DTL",
+              "description": "Mean Diurnal Tide Level",
+              "value": 4.151
+            },
+            {
+              "name": "MTL",
+              "description": "Mean Tide Level",
+              "value": 4.451
+            },
+            {
+              "name": "MSL",
+              "description": "Mean Sea Level",
+              "value": 4.443
+            },
+            {
+              "name": "MLW",
+              "description": "Mean Low Water",
+              "value": 3.284
+            },
+            {
+              "name": "MLLW",
+              "description": "Mean Lower-Low Water",
+              "value": 2.419
+            },
+            {
+              "name": "GT",
+              "description": "Great Diurnal Range",
+              "value": 3.462
+            },
+            {
+              "name": "MN",
+              "description": "Mean Range of Tide",
+              "value": 2.334
+            },
+            {
+              "name": "DHQ",
+              "description": "Mean Diurnal High Water Inequality",
+              "value": 0.264
+            },
+            {
+              "name": "DLQ",
+              "description": "Mean Diurnal Low Water Inequality",
+              "value": 0.864
+            },
+            {
+              "name": "HWI",
+              "description": "Greenwich High Water Interval (in hours)",
+              "value": 0.401
+            },
+            {
+              "name": "LWI",
+              "description": "Greenwich Low Water Interval (in hours)",
+              "value": 6.638
+            },
+            {
+              "name": "NAVD88",
+              "description": "North American Vertical Datum of 1988",
+              "value": 3.134
+            }
+          ],
+          "OrthometricDatum": "NAVD88"
+        },
+        "returned_count": 1
+      }
+    }
+  ],
+  "conclusions": [
+    "Exact station identity 9447130 returned Seattle, WA; datum endpoint fixed station and metric units.",
+    "Epoch 1983–2001 and accepted date April 17 2003 preserved; historical reference values, not live readings.",
+    "HWI and LWI are intervals in hours as their source descriptions explicitly say; response-level meters is not appropriate to those two fields. Retain descriptions and add explicit per-field unit for intervals in a future reviewed projection; do not silently relabel source values.",
+    "No provider additions or live-site mutations."
+  ]
+}
