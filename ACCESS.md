@@ -7,7 +7,6 @@ Snapshot `snapshot-20261230T021838Z`, 25GB archive, 501 chunks of 50MiB (part000
 1. Download ALL 501 chunks.
 2. `cat pocket-archive.tar.zst.part* > pocket-archive.tar.zst`
 3. Verify whole-archive SHA-256 = `8372747c24e623d11dc57e05561082c39f74b6a2387a3e4b55e51f608d0c4bc7` — mismatch = stop, report, do not unpack.
-   Generated chunk + whole-archive manifest: [SHA256SUMS.snapshot-20261230T021838Z](SHA256SUMS.snapshot-20261230T021838Z).
 4. Restore per HANDOFF.md / restore.py.
 5. **T-001 owner:** upload parts to GitHub Releases before link expiry. 0 Releases currently is expected — Muse's GitHub connector cannot create releases or upload release assets; the T-001 workspace with `gh` CLI + owner auth does that step after downloading.
 
@@ -514,3 +513,10 @@ Snapshot `snapshot-20261230T021838Z`, 25GB archive, 501 chunks of 50MiB (part000
 - pocket-archive.tar.zst.part0498 (expires 2027-01-01T13:30:51+00:00): https://muse.ai/files/1411454692051886/1161582419824094/3l0b4jqezzwbelmyyealyjah/pocket-archive.tar.zst.part0498
 - pocket-archive.tar.zst.part0499 (expires 2027-01-01T13:30:53+00:00): https://muse.ai/files/1411454692051886/1551711136773809/f8gtk4mac7x9z7nyakq1q4pe/pocket-archive.tar.zst.part0499
 - pocket-archive.tar.zst.part0500 (expires 2027-01-01T13:30:55+00:00): https://muse.ai/files/1411454692051886/2308322326730502/bw9psofrp71j5dlqoe1ojcuy/pocket-archive.tar.zst.part0500
+
+## Delta archive 2026-12-30 (post-snapshot growth)
+55MB tar.zst: ultra/ (manifests incl. 54MB MCP manifest), index/catalog.sqlite (15,183 records), root reports/scripts, export-stage, site-fix, activated smoke.py+requirements (venvs excluded, rebuildable). Whole sha256 `32e1c8ea69392414072b838593d3f813c6cd6b27eb7d4ac69b4c9f433b86bca9`. Links expire 2027-01-01 ~21:17-21:21 UTC; anyone with link can download. Reassemble: `cat pocket-delta-20261230.tar.zst.part* > pocket-delta-20261230.tar.zst`, verify hash, unpack over restored snapshot.
+- [part0000](https://muse.ai/files/1411454692051886/1492737619734410/f4hfv5e2tfot87ylkmpzsi1q/pocket-delta-20261230.tar.zst.part0000) expires 2027-01-01T21:17:16+00:00
+- [part0001](https://muse.ai/files/1411454692051886/1527571469321399/vga8uz350n29qgcq9rm8eedv/pocket-delta-20261230.tar.zst.part0001) expires 2027-01-01T21:21:29+00:00
+- [SHA256SUMS](https://muse.ai/files/1411454692051886/1180749624943729/ayurfzn5m3wzoetvq847fsfk/SHA256SUMS) expires 2027-01-01T21:21:33+00:00
+NOT in delta: frontier/reference download bytes added since Dec 29 snapshot (waves 3-4, new-horizons, deferred, broadening downloads) — manifests in git/ultra, bytes only on Muse VM pending next full snapshot + T-001 Releases move before link expiry.
