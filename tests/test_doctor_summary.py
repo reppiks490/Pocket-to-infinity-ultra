@@ -35,4 +35,32 @@ class DoctorSummary(unittest.TestCase):
         self.assertIn("Bridge: missing",out)
         self.assertIn("Node unavailable",out)
         self.assertIn("Registration is not a completed invocation.",out)
+    def test_portable_root_with_spaces_and_unicode_is_read_only(self):
+        import hashlib,os,shutil,subprocess,tempfile
+        if not shutil.which("node"):
+            self.skipTest("installed Node runtime not available")
+        source=pathlib.Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as d:
+            base=pathlib.Path(d);root=base/"portable test Ω";root.mkdir()
+            other=base/"unrelated";other.mkdir()
+            for name in ("pocket.py","offline_cli.py","activation.py","readiness.py","skill_audit.py"):
+                shutil.copyfile(source/name,root/name)
+            shutil.copytree(source/"offline",root/"offline")
+            def state():
+                return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
+                        for p in root.rglob("*") if p.is_file()}
+            before=state()
+            env={"PATH":os.environ["PATH"],"HOME":str(base),"TMPDIR":str(base),"LANG":"C.UTF-8"}
+            def run(*args):
+                result=subprocess.run([sys.executable,"-I","-B",str(root/"pocket.py"),*args],
+                                      cwd=other,env=env,capture_output=True,timeout=30)
+                self.assertEqual(result.returncode,0,result.stderr[:160])
+                return result.stdout
+            summary=run("doctor","--summary")
+            self.assertIn(b"Catalog: missing",summary)
+            self.assertIn(b"Registration is not a completed invocation.",summary)
+            first=run("suggest","calculus","--limit","2")
+            self.assertEqual(first,run("suggest","calculus","--limit","2"))
+            self.assertEqual(before,state())
+            self.assertFalse((root/"index").exists())
 if __name__=="__main__":unittest.main()
