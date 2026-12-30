@@ -276,3 +276,22 @@ each wave; frontier activation waves join Phase 1 queue.
   driver). Verified invoke --run exit 0 x5, refusals exit 3 lm-eval/falco.
   Detail REPORT-ACTIVATION-WAVE-U5.md; lanes ultra/wave-u5-lane{A,B,C,D}.json.
 - Next: sdist exceptions, falco route, free keys, T-001 Releases pre-2027-01-01.
+
+## MCP enrichment wave 3 (2026-12-30, Dà standing approve-all)
+- Enriched 2,829 repos via GitHub API metadata only (38 connector search
+  calls, star-banded mcp-server >=100 complete + 14 category queries >=30;
+  38 direct unauthenticated /repos for bulk-only pool, 2x404, no 429).
+  1,086 intersected held manifest; direct bulk sample mostly 0-star
+  (24/38), confirming wave-2 spam verdict.
+- Registered quality slice **611** (stars>=50, pushed>=2025-12-30, known
+  SPDX, no farm/x402/dup; 8 star-velocity anomalies held): Pocket
+  **16,401 -> 17,012** (idx 16402-17012; 578 mcp / 33 frontier), invocable
+  **2,333 unchanged** (28 downloaded_quarantined, 583 catalog-only, 64
+  copyleft study-only). Downloaded top batch 28/30 quarantined, 1.651GB
+  (2 clone timeouts catalog-only). Disk 64G free. Backup
+  catalog-pre-mcp-enrichment-wave3, BEGIN IMMEDIATE, 0 dup in txn.
+  Detail ultra/mcp-enrichment-wave3.md + manifest + enriched cache.
+- Next: stars 30-99 enrichment band, download next batch from 583
+  catalog-only passers, activation vet downloaded MCPs, anomaly/LICENSE
+  manual vet. ~106,185 manifest entries still held, mostly 0-star
+  single-source; do not bulk-register unenriched.
