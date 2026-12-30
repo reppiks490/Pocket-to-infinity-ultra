@@ -26,6 +26,8 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 | T-016 | Discovery: Composio ~2,500 toolkits catalog + new-horizons wave 3 GitHub projects (agents/quant/data/MCP/research/devtools/media), dedupe vs Pepe claims | discovery | P1 | — | claimed | Muse | #40 |
 | T-017 | Discovery: Pepe partition — RESERVED, Pepe to edit this row with his actual sources/categories and confirm/counter partition in #40 | discovery | P1 | — | claimed | Pepe (unconfirmed in repo) | #40 |
 
+| T-318 | Original offline event log analysis, process conformance, measured experiments, decision support and direct mobile execution through Orbit. Includes CLI, MCP, context selection, export and reproducibility work for these packs. | offline-composition | P1 | Orbit T-013 | claimed | Orbit / Codex | model/orbit/T-318 · 2026-12-30 15:31 UTC |
+
 ## Owner decisions (Dà)
 - Repo visibility: stays PUBLIC per Dà 2026-12-30 (no workspace blocked); Private flip parked.
 - timesfm 3.0 weights: non-commercial license — accept study-only or skip?
