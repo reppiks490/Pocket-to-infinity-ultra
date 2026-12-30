@@ -6,9 +6,11 @@ from .local.analytics import millionths
 from .local import dispatch, normalized
 from .local.contracts import Refused, digest
 from .planner import compile_task
+from . import fact_tasks
 
 
 SKILLS = {
+    "facts": ("public-data", "Check the snapshot, source lines, years, units, gaps and coverage."),
     "docs": ("source-review", "Cite supplied lines and separate matches from unresolved claims."),
     "dev": ("change-impact", "Map local imports, group cycles and trace selected tests without running source."),
     "ledger": ("statement-audit", "Keep amounts exact, preserve credits and escalate non-unique matches."),
@@ -33,6 +35,7 @@ def evidence(step, args, receipt, outputs):
     result = receipt["result"]
     checked(type(result) is dict and digest(result) == receipt["result_sha256"])
     name = step.name
+    checked(fact_tasks.validate(name,args,result))
     if name == "validator_audit":
         checked(result["valid"] is True and not result["issues"])
         checked(result["source_sha256"] == hashlib.sha256(args["source"].encode("utf8")).hexdigest())
@@ -89,6 +92,7 @@ def describe_solution(outputs, issues):
         columns = columns.split()
         tables[key] = [columns]+[[row[k] for k in columns] for row in data]
 
+    fact_tasks.report(outputs,issues,lines,tables,rows)
     if "passages" in outputs:
         x = outputs["passages"]
         if "matches" in x:
@@ -215,6 +219,9 @@ def run_task(request, *, run=False, files=None):
     skills = list(dict.fromkeys(s.route.split(".")[0] for s in steps))
     result.update(steps=[s.describe() for s in steps], workflow_sha256=fingerprint,
                   skills=[dict(id=SKILLS[k][0],method=SKILLS[k][1]) for k in skills])
+    if any(s.name=="trend" for s in steps):
+        result["skills"]=[skill for skill in result["skills"] if skill["id"]!="rolling-evaluation"]
+        result["skills"].append(dict(id="trend",method="Compare least squares with the median of pairwise slopes."))
     if any(s.name=="validator" for s in steps):
         result["skills"] = [dict(id="record-validator",method="Build from a fixed Python template and independently verify every sample.")]
     if not run:
@@ -231,6 +238,11 @@ def run_task(request, *, run=False, files=None):
             continue
         try:
             args = step.resolve(outputs)
+        except Refused:
+            r.update(status="REFUSED")
+            issues.append(step.name+" requires a verified field missing from the upstream result.")
+            continue
+        try:
             r["attempted"] = result["attempted"] = True
             response = dispatch(step.route, args, run=True)
             if response["status"] in ("REFUSED","FAILED"):

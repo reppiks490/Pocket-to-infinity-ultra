@@ -1,9 +1,9 @@
 """Only explicitly bound, first-party local operations are callable here."""
-from . import analytics, validator_build, doc_retrieval, ledger_tools, source_graph, visualization_artifacts, visualization_advanced
+from . import analytics, facts, validator_build, doc_retrieval, ledger_tools, source_graph, visualization_artifacts, visualization_advanced
 from .contracts import Refused, canonical, digest, fields, inspect_input
 
 ROUTES = {}
-for module in (analytics, validator_build, doc_retrieval, ledger_tools, source_graph, visualization_artifacts, visualization_advanced):
+for module in (analytics, facts, validator_build, doc_retrieval, ledger_tools, source_graph, visualization_artifacts, visualization_advanced):
     for name, op in module.routes().items():
         if op.kind != "local_compute" or name in ROUTES:
             raise RuntimeError("Invalid local binding")

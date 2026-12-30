@@ -22,7 +22,9 @@ def arguments():
                     allow_abbrev=False)
     sub = parser.add_subparsers(dest="command", required=True)
     task = sub.add_parser("task", allow_abbrev=False, help="Read a JSON task with goal and inputs on stdin")
-    task.add_argument("--example", metavar="NAME", help="Use a bundled task instead of stdin")
+    source = task.add_mutually_exclusive_group()
+    source.add_argument("--ask", metavar="QUESTION", help="Ask about the pinned offline knowledge tables")
+    source.add_argument("--example", metavar="NAME", help="Use a bundled task instead of stdin")
     task.add_argument("--run", action="store_true", help="Authorize local execution, default plan only")
     task.add_argument("--bundle", type=Path, help="Create a new ZIP with verified receipt and reports")
     sub.add_parser("examples", help="Show task examples").add_argument("name", nargs="?")
@@ -49,7 +51,10 @@ def emit(result):
 
 
 def task(args):
-    request = examples(args.example) if args.example is not None else read_object()
+    if args.ask is not None:
+        request = {"goal":args.ask, "inputs":{}}
+    else:
+        request = examples(args.example) if args.example is not None else read_object()
     if args.run:
         if request.setdefault("execute_authorized", True) is not True:
             return {"status": "TASK_BLOCKED", "attempted": False,

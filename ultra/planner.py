@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import re
 
 from .local import ROUTES, normalized
+from . import fact_tasks
 from .local.contracts import Refused, canonical, digest, fields, inspect_input
 
 
@@ -169,7 +170,10 @@ def compile_task(request):
                 "Specify import mapping, build order or change impact. Files are analyzed as text.")
         require(not re.search(r"\b(?:fix|implement|rewrite|generate|compile|build (?:a|my|this|the))\b",goal),
                 "This workflow analyzes source and selects tests. Supply a static analysis goal.")
-    if "schema" in a or "records" in a:
+    if (not a or {"quantity","amount","places","month"} & a.keys() or
+            set(a)=={"start","end"} or ("points" in a and not charts)):
+        fact_tasks.plan(a,goal,add,Ref,charts)
+    elif "schema" in a or "records" in a:
         require(not charts and re.search(r"\b(?:validator|validation|validate|check records)\b",goal)
                 and not re.search(r"\b(?:javascript|java|typescript|ruby|csharp|rust|kotlin|scala)\b",goal),
                 "Specify a Python record validator with a schema and sample records.")
@@ -209,6 +213,8 @@ def compile_task(request):
         add("chart","viz."+charts[0],a)
     require(steps,"Supply supported inputs. Use examples for the exact fields.")
     plan={"version":1,"goal":goal,"inputs":a,"permissions":permissions,"steps":[s.describe() for s in steps]}
+    if any(s.route.startswith("facts.") for s in steps):
+        plan["dataset_manifest"]=fact_tasks.facts.MANIFEST
     workflow_sha256=digest(plan)
     if "reviewed_workflow_sha256" in request:
         require(request["reviewed_workflow_sha256"]==workflow_sha256,"The reviewed plan changed. Plan again.")

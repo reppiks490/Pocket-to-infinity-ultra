@@ -50,7 +50,9 @@ TOOLS = [
          'Plan an offline task, e.g. {"goal":"Report totals by team","inputs":{"csv":'
          '"team,hours\\nA,2\\nB,3","group":"team","value":"hours"}}. Supply documents plus query '
          'for a cited brief, files + changed + tests for static impact, values for projections, '
-         'left + right for reconciliation. Set execute_authorized true to compute. Review partial '
+         'left + right for reconciliation, schema + records for a Python validator. For US CPI, '
+         'US state population, CODATA and Mauna Loa CO2, use a dated question with inputs {}. '
+         'Set execute_authorized true to compute. Review partial '
          'results before use. Use pocket_solve_routes for examples. No external actions.'),
      "inputSchema": object_schema(TASK_INPUTS, ("goal", "inputs"))},
     {"name": "pocket_solve_routes",
