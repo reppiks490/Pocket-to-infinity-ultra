@@ -1,7 +1,7 @@
 {
   "routes": 6,
   "positive_controls": 15,
-  "refusal_controls": 26,
+  "refusal_controls": 27,
   "checks": [
     "CSV typed values",
     "quoted comma and CRLF",
@@ -24,6 +24,7 @@
     "leading-zero numeric coercion",
     "invalid boolean",
     "numeric bound",
+    "nonzero numeric underflow",
     "duplicate header",
     "unexpected text after quote",
     "input bound",
@@ -45,9 +46,12 @@
     "unknown fields table.unpivot",
     "unregistered route"
   ],
-  "scope": "Direct isolated V8 algorithm execution, not Node/MCP integration",
-  "status": "ALGORITHMS_VERIFIED_NATIVE_ADMISSION_PENDING",
-  "base": "f69852965fad99dcdfe720eaf48883c0ae90115c",
-  "native_node_test": false,
-  "unified_mcp_test": false
+  "scope": "Fixed bounded table operations and independent synthetic controls",
+  "status": "NATIVE_CLI_AND_UNIFIED_VERIFIED",
+  "native_node_test": true,
+  "unified_mcp_test": true,
+  "initial_v8_controls": {
+    "positive": 15,
+    "refusals": 26
+  }
 }
