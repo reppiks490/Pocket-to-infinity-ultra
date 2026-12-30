@@ -1,0 +1,126 @@
+[
+  {
+    "name": "locale.decimal_format",
+    "description": "Format a bounded decimal string with exact rounding and explicit locale conventions, optionally as percent.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 38
+        },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "en-US",
+            "de-DE",
+            "fr-FR",
+            "hi-IN"
+          ]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "decimal",
+            "percent"
+          ]
+        },
+        "places": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "grouping": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "value",
+        "locale",
+        "style",
+        "places",
+        "grouping"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "locale.decimal_parse",
+    "description": "Parse a localized decimal or percent string; reject invalid grouping and mixed separators.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "en-US",
+            "de-DE",
+            "fr-FR",
+            "hi-IN"
+          ]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "decimal",
+            "percent"
+          ]
+        }
+      },
+      "required": [
+        "text",
+        "locale",
+        "style"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "locale.byte_size",
+    "description": "Convert exact byte counts to SI or IEC display units with explicit locale and rounding.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "bytes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "en-US",
+            "de-DE",
+            "fr-FR",
+            "hi-IN"
+          ]
+        },
+        "system": {
+          "type": "string",
+          "enum": [
+            "SI",
+            "IEC"
+          ]
+        },
+        "places": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        }
+      },
+      "required": [
+        "bytes",
+        "locale",
+        "system",
+        "places"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

@@ -1,0 +1,5 @@
+# Staged 1,101-route candidate
+Three exact formatting/parsing tools for four explicit locale conventions, including percent and SI/IEC byte sizes. 1,267 independent Decimal positives and 29 refusals pass across Python/JS/Worker/built browser; 120 additional Intl checks pass. All 1,098 old descriptors and 805 prior local examples preserved. Galaxy lists 1,101 / 808 local, Atlas check passes.
+ 
+## Portable launcher repair
+A clean extraction of the previous archive failed to import existing W82 runtime packages and omitted registry schemas. Added a closed, reviewed dependency allowlist to the existing public archive producer; no unrelated archives, fixtures, private content or cache files. Clean extraction of the repaired exact generated download verified 326 SHA-256 entries, all 1,101 route contracts, and actual execution of all 808 local examples with network disabled. This is an offline runtime proof, not evidence of platform permissions or live provider execution. No public deployment.
