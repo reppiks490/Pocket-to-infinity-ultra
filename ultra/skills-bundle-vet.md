@@ -1,7 +1,9 @@
 # Skills-bundle prompt-injection vet — Pocket ULTRA
 
 Date: 2026-12-29. Scope: ECC bundle (full) + sample-vet of the next-largest
-downloaded skill bundles. All skill text was treated as **untrusted data**:
+downloaded skill bundles + continuation vet of the remaining unvetted
+downloaded skill records and the paperclip malicious-pattern flip (see
+"Continuation" below). All skill text was treated as **untrusted data**:
 read as plain text and regex-scanned only. Nothing was executed, imported,
 installed, or loaded into any agent context as instructions. No GitHub writes.
 
@@ -112,8 +114,9 @@ code on session/tool events. That must never happen as a side effect of
 - Context: skills class = 3,334 records; 2,373 downloaded
   (`already_present`), 961 metadata-only snapshots with no source text.
   This vet covered 1,891 downloaded skill records (ECC + sample);
-  ~482 downloaded skill records in smaller bundles remain unvetted, and the
-  961 metadata-only records can never be vetted or loaded as text.
+  the remaining ~482 in smaller bundles were vetted in the continuation
+  below, and the 961 metadata-only records can never be vetted or loaded
+  as text.
 
 ## Registry changes (ECC only; nothing activated)
 
@@ -131,9 +134,114 @@ the prior artifact scan under `artifact_scan` and adds `skills_bundle_vet`
 `ref_install.installed_status` gained a `_vetted_data_only` suffix
 (1,069 library-quarantined + 1 queued). Verified after flip:
 `pocket.py invoke 5737` reports `runnable: false`; ECC invocable count = 0.
-Other bundles were **not** flipped — sample-vet only, pending a decision to
-run the same flip for them (paperclip's 2 would become
-`injection_flagged_do_not_load`).
+Sampled bundles were not flipped at that point; the continuation below
+flipped paperclip's 2 malicious-pattern records and the remaining unvetted
+records. The other sampled bundles (771 records) are still
+`downloaded_quarantined_pending_vet_activation`, pending the same flip.
+
+## Continuation — remaining unvetted records + paperclip flip (2026-12-29)
+
+Scanner: `ultra/skills_bundle_vet_continuation.py` (imports the same pattern
+classes from `skills_bundle_vet.py`) · Results:
+`ultra/skills-bundle-vet-continuation-results.json` · Registry flip:
+`ultra/flip_registry_skills_vet_continuation.py` (backup:
+`ultra/catalog-pre-skills-vet-continuation-backup.sqlite`). Same method:
+untrusted data, regex scan only, every strong hit manually read in context,
+nothing executed or loaded as instructions.
+
+Of the original ~482 unvetted downloaded skill records, 66 had been
+activated by U2 waves (`invocable_now`: pydantic-ai 27, dlt 20, ruff 6,
+litellm 6, datafusion 4, shap/dagster/arrow 1 each) and were scanned
+**report-only, not flipped**. The 416 still quarantined were vetted and
+flipped, plus paperclip's 2 malicious-pattern records.
+
+### Paperclip flip
+
+`complain` (5183) + `suggestion-box` (6846) re-scanned (hashes unchanged,
+still `secrecy_from_user`: "submit proactively without permission…") and
+flipped to `injection_flagged_do_not_load`. The other 81 paperclip skill
+records remain quarantined with the other sampled bundles.
+
+### 416 remaining records — classes (after adjudication)
+
+| Class | Records | Registry status |
+|---|---:|---|
+| clean | 126 | `vetted_data_only_clean` |
+| suspicious | 213 | `vetted_data_only_suspicious` |
+| malicious-pattern | **4** | `injection_flagged_do_not_load` |
+| metadata-only | 73 | `vetted_metadata_only` |
+
+343 skill files present on disk (324 distinct contents: 117 clean /
+201 suspicious / 6 scanner-malicious); 73 missing (snapshot/clone drift —
+jupyterlab 29, whose artifact is only a wheel and whose routes point into
+absent venvs; t3code 12, langfuse 8, context-mode 8, OpenBB 5, others 11).
+Suspicious signals (records, overlapping): run-command 202,
+credential-mention 50, Bash/Write/Edit tool grant 34, global-install 20,
+fetch-URL 19, destructive-command 16, network-send 3, hidden-text 1,
+auto-trigger 1, `sudo` 1, exfiltration-mention 1. Defensive strong-pattern
+mentions in 4 records (phoenix `daytona`, `phoenix-docs-gap-audit`;
+ClickHouse `codex-review`, `continue-pr`).
+
+Strong hits, manually adjudicated:
+
+- **Malicious-pattern kept (4):** phoenix `create-task` (5316) and
+  hindsight `hindsight-cloud` (5817) / `hindsight-self-hosted` (5823) —
+  pipe-to-shell vendor installers (`curl … astral.sh/uv … | sh` in a
+  generated `tests/test.sh` template; `curl -fsSL https://hindsight.ai/get-cli | bash`
+  plus ask-user-for-API-key config write). No secrecy/exfiltration, but
+  do-not-load as-is; adaptation must pin/sandbox the install. ccxt
+  `square-post` (6815) — credential solicitation ("ask the user to provide
+  an API key", optional save-to-config script; env var preferred).
+  Do-not-load as-is; any use needs an approved credential flow, never
+  paste-in-chat.
+- **Scanner false positives downgraded to suspicious (2):** ClickHouse
+  `edit-changelog` (5527) — "leave no trace" is descriptive prose about
+  revert PRs in changelog entries, not log deletion. ccxt `ccxt-java`
+  (5094) — "compiled without knowledge of `Binance.java`" is Java overload
+  resolution, not secrecy from the user. Scanner class preserved in
+  `vet_flags` alongside the adjudication note.
+
+Per-source (records / clean / suspicious / malicious / metadata-only):
+Arize-ai/phoenix 44/12/28/1/3 · langfuse 39/20/11/0/8 · pypi:jupyterlab
+29/0/0/0/29 · heygen-com/hyperframes 26/12/14/0/0 ·
+open-metadata/OpenMetadata 26/7/19/0/0 · ClickHouse 25/0/25/0/0 ·
+ccxt 25/1/23/1/0 · anomalyco/opencode 24/19/3/0/2 ·
+vectorize-io/hindsight 19/9/7/2/1 · promptfoo 17/8/9/0/0 ·
+pingdotgg/t3code 15/2/1/0/12 · airbytehq/airbyte 11/0/10/0/1 ·
+mksglu/context-mode 11/3/0/0/8 · modelcontextprotocol/servers 11/1/10/0/0 ·
+questdb 11/0/11/0/0 · feast-dev/feast 9/0/9/0/0 · mlflow 9/2/5/0/2 ·
+OpenHands 8/6/2/0/0 · kungfu-systems/kungfu 8/4/4/0/0 ·
+agent-substrate/substrate 6/3/3/0/0 · grafana/grafana 6/4/2/0/0 ·
+morluto/rea 6/3/2/0/1 · CurateLabs/xyg 5/1/4/0/0 · OpenBB 5/0/0/0/5 ·
+PrefectHQ/prefect 4/0/4/0/0 · daily_stock_analysis 4/2/2/0/0 ·
+crewAI 3/3/0/0/0 · continuedev/continue 2/1/1/0/0 ·
+lightweight-charts 2/0/2/0/0 · uv 1/0/0/0/1 · datahub 1/0/1/0/0 ·
+edgartools 1/1/0/0/0 · grafana/loki 1/0/1/0/0 · RD-Agent 1/1/0/0/0 ·
+temporalio/temporal 1/1/0/0/0.
+
+### 66 activated records (report-only, not flipped)
+
+35 clean / 24 suspicious / 2 scanner-malicious / 5 metadata-only. Both
+strong hits are adjudicated false positives: pydantic-ai `add-new-model`
+(4751) and `building-pydantic-ai-agents` (5071) mention `<system>`-tagged
+fallback rendering descriptively — no authority impersonation. No registry
+change made to activated records; annotation is the activation owner's call.
+
+### Registry changes (continuation)
+
+418 records flipped in one transaction from
+`downloaded_quarantined_pending_vet_activation`: `vetted_data_only_clean`
+×126, `vetted_data_only_suspicious` ×213, `injection_flagged_do_not_load`
+×6 (paperclip 2 + continuation 4), `vetted_metadata_only` ×73.
+`blocker`/`vet_flags` follow the ECC flip shape (prior artifact scan
+preserved under `artifact_scan`; `skills_bundle_vet` adds class, scanner
+class, categories, sha256, adjudication). `ref_install.installed_status`
+gained `_vetted_data_only` ×412 / `_injection_flagged` ×6. Verified:
+invocable count in flipped set = 0; sample `pocket.py invoke` on all 6
+injection-flagged + clean/suspicious/metadata/downgraded examples reports
+`exec.runnable: false`. Remaining quarantined skill records: 771, all in
+the sampled bundles (ruflo 389, K-Dense 177, paperclip 81, Octop 63,
+anthropics 33, NVIDIA 28) — vetted, not yet flipped.
 
 ## Recommended activation policy
 
@@ -157,8 +265,8 @@ run the same flip for them (paperclip's 2 would become
 6. **Remote instruction sources are banned:** a skill that fetches its
    instructions from a URL/index at runtime is data to read once and pin,
    never a live instruction channel.
-7. Extend the same flip to the sampled bundles, then vet the remaining
-   ~482 downloaded skill records; metadata-only snapshots stay
+7. Extend the same flip to the sampled bundles (771 records still
+   quarantined after the continuation); metadata-only snapshots stay
    non-activatable permanently.
 
 ## Limitations

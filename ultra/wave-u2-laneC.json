@@ -1,0 +1,92 @@
+[
+ {
+  "artifact": "Aider-AI/aider",
+  "dir": "aider-chat",
+  "package": "aider-chat",
+  "status": "pass",
+  "stage": "done",
+  "pinned": [
+   "aider-chat==0.86.2"
+  ],
+  "smoke_output": "PASS aider-chat 0.86.2 0.86.2",
+  "error": "",
+  "smoke_sandboxed": true,
+  "seconds": 1006.9
+ },
+ {
+  "artifact": "browser-use/browser-use",
+  "dir": "browser-use",
+  "package": "browser-use",
+  "status": "pass",
+  "stage": "done",
+  "pinned": [
+   "browser-use==1.0.12"
+  ],
+  "smoke_output": "PASS browser-use 1.0.12 constructed Tools+Browser('chromium',headless=True) not started Tools Browser",
+  "error": "",
+  "smoke_sandboxed": true,
+  "seconds": 58.7
+ },
+ {
+  "artifact": "getzep/graphiti",
+  "dir": "graphiti-core",
+  "package": "graphiti-core",
+  "status": "pass",
+  "stage": "done",
+  "pinned": [
+   "graphiti-core==1.0.1"
+  ],
+  "smoke_output": "PASS graphiti-core 1.0.1 constructed EntityNode",
+  "error": "",
+  "smoke_sandboxed": true,
+  "seconds": 277.9
+ },
+ {
+  "artifact": "huggingface/smolagents",
+  "dir": "smolagents",
+  "package": "smolagents",
+  "status": "pass",
+  "stage": "done",
+  "pinned": [
+   "smolagents==1.26.2"
+  ],
+  "smoke_output": "PASS smolagents 1.26.2 dummy-agent out=42",
+  "error": "",
+  "smoke_sandboxed": true,
+  "seconds": 177.3
+ },
+ {
+  "artifact": "dagster-io/dagster",
+  "dir": "dagster",
+  "package": "dagster",
+  "status": "pass",
+  "stage": "done",
+  "pinned": [
+   "dagster==1.13.35"
+  ],
+  "smoke_output": "PASS dagster 1.13.35 doubled 42",
+  "error": "",
+  "smoke_sandboxed": true,
+  "seconds": 99.5
+ },
+ {
+  "artifact": "TauricResearch/TradingAgents",
+  "dir": "tradingagents",
+  "package": "tradingagents (TypeScript, private)",
+  "status": "pass",
+  "stage": "done",
+  "pinned": [
+   "tradingagents@1.0.4",
+   "node v24.22.1",
+   "engines {'node': '>=22'}"
+  ],
+  "smoke_output": "Usage:\n  tradingagents                               start a session in this terminal\n  tradingagents -p \"question\"                 answer one question and print the answer\n  tradingagents -p \"question\" --json          print every event as a JSON line instead\n  tradingagents --continue                    continue the latest session (with -p too)\n  tradingagents --resume <id>                 continue a session, here or in your Tauric account (with -p too)\n  tradingagents --limit key=value             set a limit for this run, such as question.time=20m (repeatable)\n  tradingagents sessions                      list sessions, newest first, with those in your Tauric account when sync is on\n  tradingagents sessions delete <id> [--yes]  delete a session (and its copy in your Tauric account)\n  tradingagents sync on|off|status            sync sessions with your Tauric account\n  tradingagents key <name>                    store a key: tauric, model (a server's), or a provider's (typed hidden, or piped in)\n  tradingagents --model provider/id           use this model for this run\n  tradingagents --reasoning level             how hard the model reasons this run: none to max\n  tradingagents login chatgpt                 use your ChatGPT plan's models (prints an address to open)\n  tradingagents logout chatgpt                sign out of ChatGPT\n  tradingagents update                        update to the newest release\n  tradingagents --version",
+  "error": "",
+  "node_version": "v24.22.1",
+  "npm_ci_tail": "added 203 packages in 2m",
+  "build_tail": "> tradingagents@1.0.4 build\n> tsc -p tsconfig.build.json",
+  "smoke_sandboxed": true,
+  "smoke_rc": 0,
+  "seconds": 194.0
+ }
+]

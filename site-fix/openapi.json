@@ -1,0 +1,130 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Pocket to Infinity public registry API",
+  "version": "0.22.0",
+  "description": "Read-only Pocket to Infinity registry API. Verified 2026-12-29. Execution is in the desktop plugin (/pocket.zip), not this API. NOTE: POST /api/invoke timed out in verification \u2014 fix server-side or remove."
+ },
+ "servers": [
+  {
+   "url": "https://pocket-to-infinity.orange-cake-1541.chatgpt.site"
+  }
+ ],
+ "paths": {
+  "/api/galaxy": {
+   "get": {
+    "operationId": "pocketGalaxy",
+    "summary": "Download the complete numbered public index. Row 1 is PTI-00001. Local and remote rows include sample inputs.",
+    "responses": {
+     "200": {
+      "description": "Fields, counts and compact rows"
+     }
+    }
+   }
+  },
+  "/api/overview": {
+   "get": {
+    "operationId": "pocketOverview",
+    "summary": "Registry counts and endpoint details",
+    "responses": {
+     "200": {
+      "description": "Registry overview"
+     }
+    }
+   }
+  },
+  "/api/search": {
+   "get": {
+    "operationId": "pocketSearch",
+    "summary": "Search capability records",
+    "parameters": [
+     {
+      "name": "offset",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 50000
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "kind",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 100
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Matching records"
+     }
+    }
+   }
+  },
+  "/api/invoke": {
+   "post": {
+    "operationId": "pocketToInfinity",
+    "summary": "Invoke the read-only Pocket to Infinity lookup tool",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "operation": {
+          "type": "string",
+          "enum": [
+           "overview",
+           "search",
+           "get",
+           "list",
+           "guide"
+          ]
+         },
+         "query": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string"
+         },
+         "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000
+         },
+         "limit": {
+          "type": "integer",
+          "maximum": 100
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Tool result"
+     }
+    }
+   }
+  }
+ }
+}

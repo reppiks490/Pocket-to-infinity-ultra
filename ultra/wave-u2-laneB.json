@@ -1,0 +1,92 @@
+[
+ {
+  "artifact": "apache/datafusion",
+  "dir": "datafusion",
+  "package": "datafusion",
+  "status": "pass",
+  "stage": "done",
+  "pinned": [
+   "datafusion==56.0.0"
+  ],
+  "smoke_output": "PASS datafusion 56.0.0 [{'sym': 'ES', 'm': 101.0}, {'sym': 'NQ', 'm': 200.0}]",
+  "error": null,
+  "smoke_sandboxed": true,
+  "seconds": 234.0,
+  "venv_mb": 376.3
+ },
+ {
+  "artifact": "scipy/scipy",
+  "dir": "scipy",
+  "package": "scipy",
+  "status": "pass",
+  "stage": "done",
+  "pinned": [
+   "scipy==1.18.1"
+  ],
+  "smoke_output": "PASS scipy 1.18.1 [2.0, -1.0] slope 2.0",
+  "error": null,
+  "smoke_sandboxed": true,
+  "seconds": 206.5,
+  "venv_mb": 247.3
+ },
+ {
+  "artifact": "unit8co/darts",
+  "dir": "darts",
+  "package": "darts",
+  "status": "pass",
+  "stage": "done",
+  "pinned": [
+   "darts==0.48.1"
+  ],
+  "smoke_output": "PASS darts 0.48.1 naive-mean forecast [103.5, 103.5, 103.5] series mean 103.5",
+  "error": null,
+  "smoke_sandboxed": true,
+  "seconds": 491.9,
+  "venv_mb": 797.3
+ },
+ {
+  "artifact": "mem0ai/mem0",
+  "dir": "mem0ai",
+  "package": "mem0ai",
+  "status": "pass",
+  "stage": "done",
+  "pinned": [
+   "mem0ai==2.2.1"
+  ],
+  "smoke_output": "PASS mem0ai 2.2.1 Memory class importable, MemoryConfig fields ['custom_instructions', 'embedder', 'history_db_path', 'llm', 'reranker', 'vector_store', 'version'] no Memory() constructed, no keys, no network\n/home/hatch/workspace/pocket-to-infinity/activated/mem0ai/smoke.py:14: PydanticDeprecatedSince211: Accessing the 'model_fields' attribute on the instance is deprecated. Instead, you should access this attribute from the model class. Deprecated in Pydantic V2.11 to be removed in V3.0.\n  fields = getattr(cfg, \"model_fields\", None) or getattr(cfg, \"__fields__\", {})",
+  "error": null,
+  "smoke_sandboxed": true,
+  "seconds": 315.2,
+  "venv_mb": 213.5
+ },
+ {
+  "artifact": "apache/arrow",
+  "dir": "pyarrow",
+  "package": "pyarrow",
+  "status": "pass",
+  "stage": "done",
+  "pinned": [
+   "pyarrow==27.0.0"
+  ],
+  "smoke_output": "PASS pyarrow 27.0.0 ipc roundtrip rows 3 group means [101.0, 200.0]",
+  "error": null,
+  "smoke_sandboxed": true,
+  "seconds": 96.0,
+  "venv_mb": 234.1
+ },
+ {
+  "artifact": "astral-sh/ruff",
+  "dir": "ruff",
+  "package": "ruff",
+  "status": "pass",
+  "stage": "done",
+  "pinned": [
+   "ruff==0.17.8"
+  ],
+  "smoke_output": "PASS ruff 0.17.8 exit 1 found F401 on synthetic snippet\nF401 [*] `os` imported but unused\n --> activated/ruff/snippet.py:1:8\n  |\n1 | import os\n  |        ^^\n2 |\n3 | x = 1\n  |\nhelp: Remove unused import: `os`\n  |\n  - import os\n1 |\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`.",
+  "error": null,
+  "smoke_sandboxed": true,
+  "seconds": 68.2,
+  "venv_mb": 62.5
+ }
+]

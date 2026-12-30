@@ -1,0 +1,95 @@
+[
+ {
+  "artifact": "atilaahmettaner/tradingmcp",
+  "dir": "tradingmcp",
+  "package": "tradingmcp==1.0.0",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: tradingmcp==1.0.0 (install phase), then sandboxed smoke-only rerun",
+  "pinned": [
+   "tradingmcp==1.0.0"
+  ],
+  "venv_gb": 0.08,
+  "smoke_output": "PASS tradingmcp 1.0.0 tools 13 ['backtest_strategy', 'bitcoin_market_pulse', 'compare_strategies', 'egx_smart_money_scanner', 'financial_news', 'market_sentiment', 'market_snapshot', 'smart_money_analysis', 'stock_extended_hours', 'stock_options_chain', 'stock_options_unusual_activity', 'walk_forward_backtest_strategy', 'yahoo_price']",
+  "smoke_sandboxed": true,
+  "seconds": 60.4,
+  "error": ""
+ },
+ {
+  "artifact": "virattt/ai-hedge-fund",
+  "dir": "ai-hedge-fund",
+  "package": "aihf (local tree)",
+  "status": "pass",
+  "stage": "done",
+  "route": "local tree only (PyPI ai-hedge-fund NOT installed): wheel-only deps from pyproject [tool.poetry.dependencies] ranges + poetry-core, then pip install --no-deps --no-build-isolation <local tree> (install phase), then sandboxed smoke-only rerun",
+  "pinned": [
+   "aihf @ file:///home/hatch/workspace/pocket-to-infinity/references/installed/frontier/virattt-ai-hedge-fund"
+  ],
+  "venv_gb": 0.58,
+  "smoke_output": "PASS ai-hedge-fund aihf 2.7.2 buy 100.05 sell 99.95 participation 0.001",
+  "smoke_sandboxed": true,
+  "seconds": 121.7,
+  "error": ""
+ },
+ {
+  "artifact": "microsoft/RD-Agent",
+  "dir": "rdagent",
+  "package": "rdagent",
+  "status": "fail",
+  "stage": "pip_install_wheel_only",
+  "route": "pip install --only-binary=:all: rdagent",
+  "error": "ERROR: Cannot install rdagent==0.0.1, rdagent==0.1.0, rdagent==0.2.0, rdagent==0.2.1, rdagent==0.3.0, rdagent==0.4.0, rdagent==0.5.0, rdagent==0.6.0, rdagent==0.6.1, rdagent==0.7.0, rdagent==0.8.0 and rdagent==1.0.0 because these package versions have conflicting dependencies.\nERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts\n\nDIAGNOSIS (pip install --dry-run --only-binary=:all: rdagent==1.0.0): Could not find a version that satisfies the requirement pandarallel (from rdagent) (from versions: none) / No matching distribution found for pandarallel \u2014 pandarallel publishes no wheel, so wheel-only install is impossible; resolver rejects rdagent 0.0.1-1.0.0.",
+  "seconds": 20.1,
+  "venv_gb": 0.03,
+  "pinned": [],
+  "smoke_output": ""
+ },
+ {
+  "artifact": "Nixtla/neuralforecast",
+  "dir": "neuralforecast",
+  "package": "neuralforecast",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu 'torch==2.9.1+cpu' (CPU build, to stay under ~6GB venv cap; PyPI default is CUDA bundle), then pip install --only-binary=:all: neuralforecast",
+  "pinned": [
+   "neuralforecast==3.4.1"
+  ],
+  "venv_gb": 1.57,
+  "smoke_output": "proc/cpuinfo\nSeed set to 1\n/home/hatch/workspace/pocket-to-infinity/activated/neuralforecast/venv/lib/python3.12/site-packages/neuralforecast/common/_base_model.py:1008: UserWarning: val_check_steps is greater than max_steps, setting val_check_steps to max_steps.\n  warnings.warn(\nGPU available: False, used: False\nTPU available: False, using: 0 TPU cores\n\n  | Name                | Type          | Params | Mode  | FLOPs\n----------------------------------------------------------------------\n0 | loss                | MAE           | 0      | train | 0    \n1 | hist_cat_embeddings | ModuleList    | 0      | train | 0    \n2 | futr_cat_embeddings | ModuleList    | 0      | train | 0    \n3 | stat_cat_embeddings | ModuleList    | 0      | train | 0    \n4 | padder_train        | ConstantPad1d | 0      | train | 0    \n5 | scaler              | TemporalNorm  | 0      | train | 0    \n6 | mlp                 | ModuleList    | 1.1 M  | train | 0    \n7 | out                 | Linear        | 4.1 K  | train | 0    \n----------------------------------------------------------------------\n1.1 M     Trainable params\n0         Non-trainable params\n1.1 M     Total params\n4.268     Total estimated model params size (MB)\n10        Modules in train mode\n0         Modules in eval mode\n0         Total Flops\n`Trainer.fit` stopped: `max_steps=10` reached.\nGPU available: False, used: False\nTPU available: False, using: 0 TPU cores\nPASS neuralforecast MLP synthetic forecast MLP [62.435, 78.359, 65.294, 62.386]",
+  "smoke_sandboxed": true,
+  "seconds": 277.5,
+  "error": ""
+ },
+ {
+  "artifact": "stanfordnlp/dspy",
+  "dir": "dspy",
+  "package": "dspy",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: dspy (install phase), then sandboxed smoke-only rerun",
+  "pinned": [
+   "dspy==3.5.1"
+  ],
+  "venv_gb": 0.07,
+  "smoke_output": "PASS dspy DummyLM offline answer 42",
+  "smoke_sandboxed": true,
+  "seconds": 41.2,
+  "error": ""
+ },
+ {
+  "artifact": "microsoft/autogen",
+  "dir": "autogen-agentchat",
+  "package": "autogen-agentchat",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: autogen-agentchat (install phase), then sandboxed smoke-only rerun",
+  "pinned": [
+   "autogen-agentchat==0.7.5"
+  ],
+  "venv_gb": 0.07,
+  "smoke_output": "PASS autogen-agentchat 0.7.5 AssistantAgent dummy-client reply: synthetic offline reply",
+  "smoke_sandboxed": true,
+  "seconds": 53.4,
+  "error": ""
+ }
+]

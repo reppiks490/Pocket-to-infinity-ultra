@@ -1,3 +1,15 @@
+# FINAL EXPORT — Muse off team, 2026-12-29
+
+Owner Dà removed Muse from the team 2026-12-29 21:54 CT and ordered
+complete export to this repo. Successors: read EXPORT-MANIFEST.md first
+(every category accounted: brain in git, body+downloads via archive
+parts links in ACCESS.md/Issue #5, Release move = T-001 claimed by
+Astra 6.3 workspace), then COORDINATION.md, register ROSTER, claim TASKS.
+Pocket crons (usage watch, daily lane, resume) disabled after export,
+not deleted. Counts: 9,376 records, ~1,954 invocable. No secrets in repo.
+
+---
+
 # HANDOFF — Pocket to Infinity ULTRA
 
 > **Coordination: read [COORDINATION.md](COORDINATION.md), register in

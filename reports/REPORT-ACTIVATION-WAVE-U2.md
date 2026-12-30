@@ -79,3 +79,21 @@ and needs your explicit go-ahead for this batch: the frontier five
 (tradingmcp, TradingAgents, ai-hedge-fund, timesfm, barter-rs) plus the next
 15 Phase-1 pip items listed in REPORT-ACTIVATION-WAVE-U2.md. Go ahead with
 the isolated-venv activation + sandboxed smoke tests for Wave U2?
+
+## EXECUTED 2026-12-29 evening (Dà approved 20:50 CT)
+17/20 artifacts PASS, registry flipped 107 records to invocable_now.
+PASS: tradingmcp 1.0.0, TradingAgents 1.0.4 (TypeScript, npm ci --ignore-scripts + tsc build, cli --help smoke),
+ai-hedge-fund aihf 2.7.2 (local tree; PyPI ai-hedge-fund is a different package, not used),
+neuralforecast 3.4.1 (CPU torch 2.9.1+cpu), dspy 3.5.1, autogen-agentchat 0.7.5,
+datafusion 56.0.0, scipy 1.18.1, darts 0.48.1 (no torch), mem0ai 2.2.1 (import+config only;
+Memory() unproven offline), pyarrow 27.0.0, ruff 0.17.8, aider-chat 0.86.2, browser-use 1.0.12,
+graphiti-core 1.0.1, smolagents 1.26.2, dagster 1.13.35.
+FAIL: rdagent — wheel-only impossible, dep pandarallel publishes no wheel; not installed.
+STOPPED owner decision: timesfm — 3.0 weights non-commercial license; weights not downloaded.
+Study-only: barter-rs — crates.io only, no binary, no forced Rust build.
+Records flipped by artifact: mem0ai 73, ruff 9, datafusion 5, dspy 3, aider/browser-use/pyarrow/dagster 2 each,
+rest 1 each = 107. Registry invocable_now 104 -> 211.
+Invoke verified live via pocket.py invoke --run exit 0: 9346, 9327, 9332, 7910, 8629, 5222, 4756, 8437.
+Refusals exit 3 verified: 9344 timesfm, 9345 barter-rs.
+Disk 89G -> 87G free of 150G; activated U2 dirs ~6.1GB.
+Lane results: ultra/wave-u2-lane{A,B,C}.json; flip: ultra/flip_registry_u2.py; db backup ultra/catalog-pre-u2-backup.sqlite.
