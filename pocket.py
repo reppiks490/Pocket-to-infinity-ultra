@@ -250,7 +250,20 @@ def main():
     if a.cmd == "queue":
         return output(readiness.audit(a.body))
     if a.cmd in ("counts", "doctor"):
-        return output(inventory())
+        result = inventory()
+        if a.cmd == "doctor" and a.summary:
+            offline = result["offline"]
+            node = "Node on PATH (version not tested)" if offline["node_on_path"] else "Node unavailable"
+            catalog = result.get("catalog_status")
+            if catalog not in {"ready", "invalid", "missing"}:
+                catalog = "present" if result["catalog_available"] else "missing"
+            bridge = "present; not a connectivity test" if result["bridge_present"] else "missing"
+            print(f"Offline tools: {offline['registered']} registered; {node}")
+            print(f"Catalog: {catalog}")
+            print(f"Bridge: {bridge}")
+            print("Registration is not a completed invocation.")
+            return 0
+        return output(result)
     if a.cmd == "refs":
         return output(rows("SELECT class,installed_status,count(*) n FROM ref_install GROUP BY class,installed_status"))
     if a.cmd == "get":

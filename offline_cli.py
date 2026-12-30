@@ -99,7 +99,8 @@ def local(name, args=None):
 
 
 def configure(sub):
-    sub.add_parser("doctor", help="Read-only runtime and inventory check")
+    doctor = sub.add_parser("doctor", help="Read-only runtime and inventory check")
+    doctor.add_argument("--summary", action="store_true", help="Human-readable inventory summary (default JSON)")
     sub.add_parser("mcp", help="Serve only the first-party offline tools over stdio")
     sub.add_parser("describe").add_argument("id")
     finder = sub.add_parser("suggest")
