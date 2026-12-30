@@ -1,55 +1,383 @@
 #!/usr/bin/env python3
-"""Restore Pocket to Infinity body from GitHub Release parts.
+"""Verify local Pocket release parts and optionally restore to a NEW directory.
 
-Downloads parts listed in SHA256SUMS (local file or release asset),
-verifies per-part SHA-256, reassembles, verifies whole-archive hash,
-only then unpacks. Fails closed naming the exact bad part.
-Usage: python3 restore.py --parts-dir DIR --dest DIR [--sums SHA256SUMS]
-Parts must already be downloaded (gh release download) into --parts-dir;
-this script never handles credentials.
+No downloads, package entrypoints, startup files or activation steps. Provide
+a trusted SHA256SUMS or pin its digest separately. See reports/RESTORE-SAFETY.md.
 """
-import argparse, hashlib, pathlib, subprocess, sys
+import argparse
+import ctypes
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import sqlite3
+import stat
+import subprocess
+import sys
+import tarfile
+import tempfile
+from contextlib import closing, contextmanager
 
-def sha256(p):
-    h = hashlib.sha256()
-    with open(p, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+CHUNK = 1 << 20
+DIGEST = re.compile(r"[0-9a-fA-F]{64}")
+ASSET = re.compile(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,230}")
+PYTHON = r"python(?:3(?:\.\d{1,2})?)?"
+
+
+class Refusal(ValueError):
+    """Only authors of these messages can include values in error reports."""
+
+
+def require(ok, message):
+    if not ok:
+        raise Refusal(message)
+
+
+def regular(path):
+    """Never follow a final symlink or block opening a substituted pipe."""
+    require(stat.S_ISREG(path.lstat().st_mode), "expected a regular input file")
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        require(stat.S_ISREG(os.fstat(fd).st_mode), "input file changed")
+    except BaseException:
+        os.close(fd)
+        raise
+    return os.fdopen(fd, "rb")
+
+
+def sums_line(line):
+    match = re.fullmatch(r"([a-fA-F0-9]{64})[ \t]+\*?(.+)", line)
+    require(match, "invalid SHA256SUMS line")
+    return match[2], match[1].lower()
+
+
+def manifest(directory, name, pin):
+    require(ASSET.fullmatch(name), "use a manifest filename inside --parts-dir")
+    with regular(directory / name) as f:
+        data = f.read(CHUNK + 1)
+    require(len(data) <= CHUNK, "oversized release manifest")
+    digest = hashlib.sha256(data).hexdigest()
+    if pin is not None:
+        require(DIGEST.fullmatch(pin) and pin.lower() == digest, "manifest SHA-256 mismatch")
+    entries = {}
+    for line in data.decode("utf8").splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        asset, checksum = sums_line(line)
+        require(ASSET.fullmatch(asset) and asset != name, "invalid release asset name")
+        require(asset not in entries, f"duplicate manifest entry {asset}")
+        entries[asset] = checksum
+    whole = [n for n in entries if n.endswith((".tar.zst", ".tar.gz"))]
+    require(len(whole) == 1, "expected exactly one whole .tar.zst or .tar.gz checksum")
+    filename = whole[0]
+    expected = entries.pop(filename)
+    require(0 < len(entries) <= 1000, "expected 1 to 1000 archive parts")
+    # Numeric ordering also supports unpadded names. Never join unrelated stems.
+    parts = {}
+    prefixes = set()
+    for asset, checksum in entries.items():
+        match = re.fullmatch(r"((?:.+\.)?part[._-]?)([0-9]{1,9}|[a-z]{2,4})", asset)
+        require(match, f"unexpected part name {asset}")
+        suffix = match[2]
+        if suffix.isdigit():
+            prefixes.add((match[1], 0))
+            i = int(suffix)
+        else:
+            prefixes.add((match[1], len(suffix)))
+            i = 0
+            for char in suffix:
+                i = 26 * i + ord(char) - ord("a")
+        require(i not in parts, f"duplicate part number {i}")
+        parts[i] = (asset, checksum)
+    require(len(prefixes) == 1, "mixed part prefixes")
+    start = min(parts)
+    require(start == 0 or (start == 1 and next(iter(prefixes))[1] == 0), "first part must be numbered 0 or 1")
+    for i in range(start, max(parts) + 1):
+        require(i in parts, f"missing part number {i}")
+    return digest, filename, expected, [parts[i] for i in sorted(parts)]
+
+
+def verify(directory, pieces, expected, output):
+    """Hash exactly the bytes later decoded, in a private anonymous file."""
+    total = hashlib.sha256()
+    size = 0
+    for name, checksum in pieces:
+        part = hashlib.sha256()
+        try:
+            with regular(directory / name) as source:
+                while chunk := source.read(CHUNK):
+                    part.update(chunk)
+                    total.update(chunk)
+                    size += len(chunk)
+                    if output is not None:
+                        output.write(chunk)
+        except FileNotFoundError:
+            raise Refusal(f"missing part {name}") from None
+        except ValueError:
+            raise Refusal(f"not a regular part {name}") from None
+        require(part.hexdigest() == checksum, f"hash mismatch part {name}")
+    require(size and total.hexdigest() == expected, "whole-archive hash mismatch")
+    return size
+
+
+@contextmanager
+def decoded(archive, filename):
+    """No shell, no inherited archive options, no decoder running after a refusal."""
+    command = (["/usr/bin/zstd", "-dqc", "-M128MB"] if filename.endswith(".zst")
+               else ["/usr/bin/gzip", "-dc"])
+    archive.seek(0)
+    with subprocess.Popen(command, stdin=archive, stdout=subprocess.PIPE,
+                          stderr=subprocess.DEVNULL, cwd="/",
+                          env={"PATH": "/usr/bin:/bin", "LANG": "C"}) as process:
+        try:
+            yield process.stdout
+            require(process.wait() == 0, "decompression failed")
+        finally:
+            if process.poll() is None:
+                process.kill()
+
+
+class StrictMember(tarfile.TarInfo):
+    """tarfile normally tolerates some corrupt headers after the first one."""
+    @classmethod
+    def fromtarfile(cls, archive):
+        try:
+            return super().fromtarfile(archive)
+        except tarfile.EOFHeaderError:
+            raise
+        except tarfile.HeaderError:
+            raise Refusal("invalid or missing tar header") from None
+
+    def _proc_member(self, archive):
+        # Cap extension reads *before* tarfile allocates PAX or GNU long names.
+        if self.type in (tarfile.XHDTYPE, tarfile.GNUTYPE_LONGNAME,
+                         tarfile.GNUTYPE_LONGLINK, tarfile.SOLARIS_XHDTYPE):
+            level = getattr(archive, "_extensions", 0)
+            require(level < 4 and 0 <= self.size <= 65536, "oversized tar metadata")
+            archive._extensions = level + 1
+            try:
+                return super()._proc_member(archive)
+            finally:
+                archive._extensions = level
+        require(self.type in (tarfile.REGTYPE, tarfile.AREGTYPE, tarfile.DIRTYPE,
+                              tarfile.SYMTYPE, tarfile.LNKTYPE), "unsupported tar member")
+        require(self.size >= 0, "negative member size")
+        return super()._proc_member(archive)
+
+    def _proc_gnusparse_10(self, *args):
+        raise Refusal("sparse storage unsupported")
+
+
+def relative(name):
+    path = PurePosixPath(name)
+    require(0 < len(name) <= 4096 and "\\" not in name and "\0" not in name
+            and not path.is_absolute() and ".." not in path.parts
+            and len(path.parts) <= 128, "unsafe member path")
+    return path
+
+
+def check_symlink(path, target):
+    require(0 < len(target) <= 4096 and "\\" not in target and "\0" not in target,
+            "invalid link target")
+    dest = PurePosixPath(target)
+    if dest.is_absolute():
+        # Permit only the standard interpreter link inside an activated venv.
+        require(re.fullmatch(rf"activated/[^/]+/venv/bin/{PYTHON}", str(path))
+                and re.fullmatch(rf"/usr/(?:local/)?bin/{PYTHON}", target),
+                "external link target")
+        return
+    # Dot-dot is allowed only at the front. A later dot-dot could traverse
+    # a directory link and escape despite a superficially safe lexical path.
+    depth = len(path.parent.parts)
+    for component in dest.parts:
+        if component != "..":
+            depth = -1
+        else:
+            require(depth > 0, "unsafe relative symlink")
+            depth -= 1
+
+
+def unpack(stream, root, links, max_bytes, max_members):
+    count = size = link_count = 0
+    with tarfile.open(mode="r|", fileobj=stream, tarinfo=StrictMember) as archive:
+        while member := archive.next():
+            archive.members.clear()  # keep no in-memory directory of the body
+            count += 1
+            require(count <= max_members, "too many members")
+            path = relative(member.name)
+            require(member.sparse is None and 0 <= member.size <= max_bytes - size,
+                    "invalid size, sparse member or storage limit exceeded")
+            require(member.isfile() or member.size == 0, "unexpected member payload")
+            dest = root / path
+            dest.parent.mkdir(mode=0o700, exist_ok=True, parents=True)
+            if member.isdir():
+                dest.mkdir(mode=0o700, exist_ok=True)
+            elif member.issym():
+                check_symlink(path, member.linkname)
+                # Store on disk. Never traverse archive symlinks while writing.
+                links.write(json.dumps([str(path), member.linkname]) + "\n")
+                link_count += 1
+            elif member.islnk():
+                target = root / relative(member.linkname)
+                require(target.is_file(), "hard link requires earlier regular member")
+                os.link(target, dest, follow_symlinks=False)
+                link_count += 1
+            elif member.isfile():
+                size += member.size
+                with archive.extractfile(member) as data, dest.open("xb") as out:
+                    while block := data.read(CHUNK):
+                        out.write(block)
+                    require(out.tell() == member.size, "truncated member")
+                dest.chmod(0o700 if member.mode & 0o111 else 0o600)
+            else:
+                raise Refusal("unsupported member")
+        # One zero header was consumed by next(). Require the second and drain
+        # any padding, ensuring the decoder checks its checksum and terminates.
+        require(count and archive.fileobj.read(512) == bytes(512), "missing tar footer")
+        padding = 0
+        while chunk := archive.fileobj.read(CHUNK):
+            padding += len(chunk)
+            require(padding <= 16 * CHUNK and not chunk.strip(b"\0"), "invalid tar padding")
+        require(padding % 512 == 0, "partial tar block")
+    links.seek(0)
+    for row in links:
+        name, target = json.loads(row)
+        dest = root / name
+        # Parents were created as directories before installing any links.
+        # An existing file or directory cannot be replaced by symlink_to.
+        dest.symlink_to(target)
+    return {"members": count, "file_bytes": size, "links": link_count}
+
+
+def check_files(directory, name, root, limit):
+    """Check a separate, trusted list of individual files relative to the body."""
+    require(ASSET.fullmatch(name), "use a file manifest inside --parts-dir")
+    checks = 0
+    digest = hashlib.sha256()
+    # Keep duplicate detection off the Python heap even for large manifests.
+    with regular(directory / name) as source, closing(
+            sqlite3.connect(root.parent / "checked.sqlite")) as db:
+        db.execute("CREATE TABLE seen(path TEXT PRIMARY KEY) WITHOUT ROWID")
+        while raw := source.readline(4352):
+            digest.update(raw)
+            require(len(raw) < 4352, "oversized file manifest line")
+            line = raw.decode("utf-8").rstrip("\r\n")
+            if not line.strip() or line.startswith("#"):
+                continue
+            checks += 1
+            require(checks <= limit, "file manifest exceeds member budget")
+            member, expected = sums_line(line)
+            path = relative(member)
+            try:
+                db.execute("INSERT INTO seen VALUES (?)", (str(path),))
+            except sqlite3.IntegrityError:
+                raise Refusal(f"duplicate file check {checks}") from None
+            item = root / path
+            require(item.resolve(strict=True) == item, f"link in file check {checks}")
+            measured = hashlib.sha256()
+            with regular(item) as f:
+                while block := f.read(CHUNK):
+                    measured.update(block)
+            require(measured.hexdigest() == expected, f"hash mismatch file check {checks}")
+    require(checks, "empty file manifest")
+    return {"listed_files": checks, "file_manifest_sha256": digest.hexdigest()}
+
+
+def check_registry(root, expected):
+    path = root / "index/catalog.sqlite"
+    require(path.resolve(strict=True) == path and path.is_file(), "not a regular registry")
+    require(not any(os.path.lexists(str(path) + suffix) for suffix in ("-wal", "-journal")),
+            "snapshot registry must be checkpointed")
+    require(path.stat().st_size <= 512 * CHUNK, "registry exceeds 512 MiB")
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)) as db:
+        db.execute("PRAGMA trusted_schema=OFF")
+        if hasattr(db, "setlimit"):
+            db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 16 * CHUNK)
+        budget = iter(range(1000))
+        db.set_progress_handler(lambda: next(budget, None) is None, 100000)
+        db.execute("PRAGMA query_only=ON")
+        require(db.execute("SELECT type FROM pragma_table_list "
+                           "WHERE schema='main' AND name='records'").fetchone() == ("table",),
+                "missing records table")
+        counts = db.execute("SELECT count(*), count(DISTINCT idx), "
+                            "count(*) FILTER(WHERE kind='local'), "
+                            "count(*) FILTER(WHERE kind='remote') FROM records").fetchone()
+        require(counts[0] == counts[1], "duplicate or missing record IDs")
+        result = dict(zip(("total", "local", "remote"), (counts[0], counts[2], counts[3])))
+        for key, value in expected.items():
+            if value is not None:
+                require(result[key] == value, f"registry {key} count mismatch")
+        return result
+
+
+def publish(stage, dest):
+    # No check-then-replace race, including with an empty destination directory.
+    libc = ctypes.CDLL(None, use_errno=True)
+    require(sys.platform.startswith("linux") and hasattr(libc, "renameat2"),
+            "safe publication requires Linux renameat2")
+    if libc.renameat2(-100, os.fsencode(stage), -100, os.fsencode(dest), 1) != 0:
+        raise OSError(ctypes.get_errno(), "destination changed or unavailable")
+
+
+def restore(a):
+    directory = a.parts_dir.resolve(strict=True)
+    digest, name, expected, pieces = manifest(directory, a.sums, a.manifest_sha256)
+    report = {"manifest_sha256": digest, "archive_sha256": expected, "parts": len(pieces),
+              "activated": False, "executed": False}
+    if a.verify_only:
+        report["archive_bytes"] = verify(directory, pieces, expected, None)
+        return {**report, "status": "VERIFIED_DIGESTS"}
+    dest = a.dest.absolute()
+    require(dest.name not in ("", ".", "..") and not os.path.lexists(dest),
+            "destination must be a new path")
+    dest = dest.parent.resolve(strict=True) / dest.name
+    with tempfile.TemporaryDirectory(prefix=".pocket-stage-", dir=dest.parent) as work:
+        root = Path(work) / "body"
+        root.mkdir(mode=0o700)
+        with tempfile.TemporaryFile(dir=work) as archive:
+            report["archive_bytes"] = verify(directory, pieces, expected, archive)
+            with decoded(archive, name) as stream, tempfile.TemporaryFile("w+t", dir=work) as links:
+                report.update(unpack(stream, root, links, a.max_bytes, a.max_members))
+        if a.files_sums:
+            report.update(check_files(directory, a.files_sums, root, a.max_members))
+        counts = {"total": a.expect_records, "local": a.expect_local, "remote": a.expect_remote}
+        if any(v is not None for v in counts.values()):
+            report["registry"] = check_registry(root, counts)
+        publish(root, dest)
+    return {**report, "status": "RESTORED_QUARANTINED"}
+
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--parts-dir", required=True)
-    ap.add_argument("--dest", required=True)
-    ap.add_argument("--sums", default="SHA256SUMS")
-    a = ap.parse_args()
-    parts_dir, dest = pathlib.Path(a.parts_dir), pathlib.Path(a.dest)
-    sums = {}
-    for line in (parts_dir / a.sums).read_text().splitlines():
-        line = line.strip()
-        if not line or line.startswith("#"):
-            continue
-        digest, name = line.split(None, 1)
-        sums[name.lstrip("*")] = digest
-    part_names = sorted(n for n in sums if ".part" in n)
-    whole = [n for n in sums if ".part" not in n]
-    if not part_names:
-        sys.exit("FAIL: no parts listed in SHA256SUMS")
-    for name in part_names:
-        p = parts_dir / name
-        if not p.exists():
-            sys.exit(f"FAIL: missing part {name}")
-        if sha256(p) != sums[name]:
-            sys.exit(f"FAIL: hash mismatch part {name} — re-download only this part")
-    archive = parts_dir / "pocket-archive.tar.zst"
-    with open(archive, "wb") as out:
-        for name in part_names:
-            out.write((parts_dir / name).read_bytes())
-    if whole and sha256(archive) != sums[whole[0]]:
-        sys.exit("FAIL: whole-archive hash mismatch — do not unpack")
-    dest.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["tar", "--zstd", "-xf", str(archive), "-C", str(dest)], check=True)
-    print(f"OK: restored to {dest}. Verify: python3 pocket.py counts; smoke invoke one route.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--parts-dir", type=Path, required=True)
+    parser.add_argument("--sums", default="SHA256SUMS")
+    parser.add_argument("--manifest-sha256", help="out-of-band digest of SHA256SUMS")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--dest", type=Path, help="new directory in an existing trusted parent")
+    mode.add_argument("--verify-only", action="store_true", help="just verify both checksum levels")
+    parser.add_argument("--files-sums", help="optional trusted SHA256SUMS for staged body files")
+    parser.add_argument("--max-bytes", type=int, default=128 << 30)
+    parser.add_argument("--max-members", type=int, default=2_000_000)
+    parser.add_argument("--expect-records", type=int)
+    parser.add_argument("--expect-local", type=int)
+    parser.add_argument("--expect-remote", type=int)
+    a = parser.parse_args()
+    if a.verify_only and a.files_sums:
+        parser.error("individual file checks require --dest")
+    if a.verify_only and any(v is not None for v in (a.expect_records, a.expect_local, a.expect_remote)):
+        parser.error("record counts require --dest")
+    os.umask(0o077)
+    try:
+        print(json.dumps(restore(a), sort_keys=True))
+    except (ValueError, tarfile.TarError, OSError, RuntimeError, sqlite3.Error,
+            OverflowError, EOFError, IndexError, TypeError) as exc:
+        # Do not print attacker-controlled member paths, registry text or payloads.
+        message = str(exc) if isinstance(exc, Refusal) else type(exc).__name__
+        print(json.dumps({"status": "REFUSED", "reason": message}), file=sys.stderr)
+        return 1
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
