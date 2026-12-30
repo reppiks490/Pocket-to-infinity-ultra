@@ -110,6 +110,17 @@ def audit(filename):
                         f"SELECT count(*) FROM {table} WHERE NOT valid_identity(kind) "
                         "OR NOT valid_identity(name)").fetchone()[0]
                 counts[table] = row
+            # Current numeric CLI lookup accepts at most 18 ASCII digits.
+            # SQLite can store larger valid IDs; report addressability without
+            # classifying those storage identities as invalid or executing them.
+            max_numeric_id = 999999999999999999
+            above = {}
+            for table, label in (("records", "record"), ("invoke_registry", "invoke")):
+                above[label+"_ids_above_limit"] = db.execute(
+                    f"SELECT count(DISTINCT idx) FROM {table} WHERE {VALID} AND idx>?",
+                    (max_numeric_id,)).fetchone()[0]
+            numeric_lookup = {"max_ascii_digits": 18, **above,
+                              "status": "limited" if any(above.values()) else "within_limit"}
             relations = {}
             for child, label in (("invoke_registry", "invoke"), ("ref_install", "ref")):
                 relations[label + "_matched_ids"] = db.execute(
@@ -165,6 +176,7 @@ def audit(filename):
         return {"schema_version": 1, "snapshot_sha256": measured, "snapshot_bytes": before[2], "status": "REVIEW" if issues else "CONSISTENT",
                 "tables": counts, "relations": relations, "coverage": coverage, "name_resolution": name_resolution, "execution_verified": False,
                 "scope": "structural_snapshot_only",
+                "numeric_lookup": numeric_lookup,
                 "foreign_key_scope": {"declared_constraints": fk_constraints,
                                       "status": "checked" if fk_constraints else "none_declared"},
                 # Read-only SQLite integrity_check does not certify arbitrary CHECK constraints.

@@ -280,3 +280,18 @@ class RegistryAudit(unittest.TestCase):
         self.assertEqual(second["foreign_key_scope"],{"declared_constraints":2,"status":"checked"})
         self.assertEqual(second["sqlite_checks"]["foreign_key_check"],"ok")
         self.assertFalse(second["execution_verified"])
+
+    def test_numeric_lookup_ceiling_is_separate_from_storage_identity(self):
+        self.write("INSERT INTO records VALUES(999999999999999999,'local','within'),"
+                   "(1000000000000000000,'remote','above');"
+                   "INSERT INTO invoke_registry VALUES(999999999999999999,'local','within'),"
+                   "(1000000000000000000,'remote','above');")
+        report=audit.audit(self.db)
+        self.assertEqual(report["status"],"CONSISTENT")
+        self.assertEqual(report["numeric_lookup"],{"max_ascii_digits":18,"record_ids_above_limit":1,
+                            "invoke_ids_above_limit":1,"status":"limited"})
+        self.assertEqual(report["tables"]["records"]["invalid_id_rows"],0)
+        self.write("DELETE FROM records WHERE idx=1000000000000000000;"
+                   "DELETE FROM invoke_registry WHERE idx=1000000000000000000;")
+        self.assertEqual(audit.audit(self.db)["numeric_lookup"],{"max_ascii_digits":18,
+                              "record_ids_above_limit":0,"invoke_ids_above_limit":0,"status":"within_limit"})
