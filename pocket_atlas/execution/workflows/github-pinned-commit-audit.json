@@ -1,0 +1,8 @@
+{
+  "id": "github-pinned-commit-audit",
+  "title": "Verify a pinned public commit and fingerprint it locally",
+  "steps": [
+    {"id": "commit", "route": "github.commit", "args": {"repo": "langchain-ai/langgraph", "ref": "b792412387b682fae4e5468f39e197d6bafccd52"}},
+    {"id": "fingerprint", "route": "math.sha256", "args": {"text": {"$ref": "commit/result/sha"}}}
+  ]
+}

@@ -1,0 +1,619 @@
+{
+  "clinicaltrials.version": {
+    "origin": "https://clinicaltrials.gov",
+    "path": "/api/v2/version",
+    "fields": {},
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "apiVersion",
+      "dataTimestamp"
+    ],
+    "sample": {},
+    "accept": "application/json",
+    "description": "Read the ClinicalTrials.gov API version and dataset update timestamp."
+  },
+  "clinicaltrials.study": {
+    "origin": "https://clinicaltrials.gov",
+    "path": "/api/v2/studies/{nct_id}",
+    "fields": {
+      "nct_id": {
+        "type": "string",
+        "max": 11,
+        "pattern": "NCT[0-9]{8}"
+      }
+    },
+    "query": {
+      "fields": "NCTId,BriefTitle,OverallStatus,StudyType,EnrollmentCount,Condition,StartDate"
+    },
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "protocolSection.identificationModule.nctId",
+      "protocolSection.identificationModule.briefTitle",
+      "protocolSection.statusModule.overallStatus",
+      "protocolSection.designModule.studyType",
+      "protocolSection.designModule.enrollmentInfo.count",
+      "protocolSection.conditionsModule.conditions",
+      "protocolSection.statusModule.startDateStruct.date"
+    ],
+    "sample": {
+      "nct_id": "NCT04368728"
+    },
+    "accept": "application/json",
+    "description": "Read public trial registration metadata by NCT identifier; registration is not a clinical outcome or recommendation."
+  },
+  "clinicaltrials.search": {
+    "origin": "https://clinicaltrials.gov",
+    "path": "/api/v2/studies",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 180
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "query.cond": "$query",
+      "pageSize": "$limit",
+      "fields": "NCTId,BriefTitle,OverallStatus,StudyType,EnrollmentCount,Condition,StartDate",
+      "countTotal": "true"
+    },
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "totalCount",
+      "studies",
+      "nextPageToken"
+    ],
+    "sample": {
+      "query": "asthma",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Search the first bounded page of public trial registrations by condition, with total count and continuation token; not clinical advice."
+  },
+  "clinicaltrials.search_areas": {
+    "origin": "https://clinicaltrials.gov",
+    "path": "/api/v2/studies/search-areas",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 5,
+        "default": 2
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "name",
+      "areas"
+    ],
+    "sample": {
+      "limit": 2
+    },
+    "accept": "application/json",
+    "description": "Inspect public ClinicalTrials.gov query field and search-area metadata."
+  },
+  "nws.point": {
+    "origin": "https://api.weather.gov",
+    "path": "/points/{latitude},{longitude}",
+    "fields": {
+      "latitude": {
+        "type": "string",
+        "max": 10,
+        "pattern": "-?(?:[0-8]?[0-9](?:\\.[0-9]{1,4})?|90(?:\\.0{1,4})?)"
+      },
+      "longitude": {
+        "type": "string",
+        "max": 11,
+        "pattern": "-?(?:(?:[0-9]|[1-9][0-9]|1[0-7][0-9])(?:\\.[0-9]{1,4})?|180(?:\\.0{1,4})?)"
+      }
+    },
+    "query": {},
+    "pointer": "/properties",
+    "kind": "object",
+    "pick": [
+      "gridId",
+      "gridX",
+      "gridY",
+      "forecast",
+      "forecastHourly",
+      "observationStations",
+      "timeZone",
+      "relativeLocation.properties.city",
+      "relativeLocation.properties.state"
+    ],
+    "sample": {
+      "latitude": "39.7456",
+      "longitude": "-97.0892"
+    },
+    "accept": "application/json",
+    "description": "Map latitude and longitude to the National Weather Service forecast grid and observation station directory."
+  },
+  "nws.station": {
+    "origin": "https://api.weather.gov",
+    "path": "/stations/{station}",
+    "fields": {
+      "station": {
+        "type": "string",
+        "max": 8,
+        "pattern": "[A-Z0-9]{3,8}"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "geometry.coordinates",
+      "properties.stationIdentifier",
+      "properties.name",
+      "properties.timeZone",
+      "properties.elevation"
+    ],
+    "sample": {
+      "station": "KTOP"
+    },
+    "accept": "application/json",
+    "description": "Read National Weather Service station identity, elevation, location and time zone."
+  },
+  "nws.latest_observation": {
+    "origin": "https://api.weather.gov",
+    "path": "/stations/{station}/observations/latest",
+    "fields": {
+      "station": {
+        "type": "string",
+        "max": 8,
+        "pattern": "[A-Z0-9]{3,8}"
+      }
+    },
+    "query": {},
+    "pointer": "/properties",
+    "kind": "object",
+    "pick": [
+      "timestamp",
+      "temperature",
+      "dewpoint",
+      "windDirection",
+      "windSpeed",
+      "barometricPressure",
+      "relativeHumidity",
+      "visibility",
+      "textDescription"
+    ],
+    "sample": {
+      "station": "KTOP"
+    },
+    "accept": "application/json",
+    "description": "Read the latest reported weather station observation, including original units and timestamp."
+  },
+  "nws.observation_history": {
+    "origin": "https://api.weather.gov",
+    "path": "/stations/{station}/observations",
+    "fields": {
+      "station": {
+        "type": "string",
+        "max": 8,
+        "pattern": "[A-Z0-9]{3,8}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "limit": "$limit"
+    },
+    "pointer": "/features",
+    "kind": "list",
+    "pick": [
+      "properties.timestamp",
+      "properties.temperature",
+      "properties.dewpoint",
+      "properties.windDirection",
+      "properties.windSpeed",
+      "properties.barometricPressure",
+      "properties.relativeHumidity",
+      "properties.visibility",
+      "properties.textDescription"
+    ],
+    "sample": {
+      "station": "KTOP",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Read a bounded recent observation series for an NWS weather station."
+  },
+  "nws.forecast": {
+    "origin": "https://api.weather.gov",
+    "path": "/gridpoints/{office}/{x},{y}/forecast",
+    "fields": {
+      "office": {
+        "type": "string",
+        "max": 3,
+        "pattern": "[A-Z]{3}"
+      },
+      "x": {
+        "type": "integer",
+        "min": 0,
+        "max": 500
+      },
+      "y": {
+        "type": "integer",
+        "min": 0,
+        "max": 500
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {},
+    "pointer": "/properties/periods",
+    "kind": "list",
+    "pick": [
+      "number",
+      "name",
+      "startTime",
+      "endTime",
+      "isDaytime",
+      "temperature",
+      "temperatureUnit",
+      "probabilityOfPrecipitation",
+      "windSpeed",
+      "windDirection",
+      "shortForecast"
+    ],
+    "sample": {
+      "office": "TOP",
+      "x": 31,
+      "y": 80,
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Read the National Weather Service forecast periods for a specified office and grid cell."
+  },
+  "nws.hourly_forecast": {
+    "origin": "https://api.weather.gov",
+    "path": "/gridpoints/{office}/{x},{y}/forecast/hourly",
+    "fields": {
+      "office": {
+        "type": "string",
+        "max": 3,
+        "pattern": "[A-Z]{3}"
+      },
+      "x": {
+        "type": "integer",
+        "min": 0,
+        "max": 500
+      },
+      "y": {
+        "type": "integer",
+        "min": 0,
+        "max": 500
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {},
+    "pointer": "/properties/periods",
+    "kind": "list",
+    "pick": [
+      "number",
+      "name",
+      "startTime",
+      "endTime",
+      "isDaytime",
+      "temperature",
+      "temperatureUnit",
+      "probabilityOfPrecipitation",
+      "windSpeed",
+      "windDirection",
+      "shortForecast"
+    ],
+    "sample": {
+      "office": "TOP",
+      "x": 31,
+      "y": 80,
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Read bounded hourly National Weather Service forecast periods for a specified office and grid cell."
+  },
+  "openfda.food_enforcement": {
+    "origin": "https://api.fda.gov",
+    "path": "/food/enforcement.json",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 160
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 5,
+        "default": 2
+      }
+    },
+    "query": {
+      "search": "$query",
+      "limit": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "recall_number",
+      "classification",
+      "report_date",
+      "recall_initiation_date",
+      "reason_for_recall",
+      "product_description",
+      "recalling_firm",
+      "voluntary_mandated"
+    ],
+    "sample": {
+      "query": "classification:\"Class II\"",
+      "limit": 2
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 600,
+    "description": "Search historical public FDA food enforcement report metadata. Not a current recall alert or medical recommendation."
+  },
+  "openfda.drug_enforcement": {
+    "origin": "https://api.fda.gov",
+    "path": "/drug/enforcement.json",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 160
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 5,
+        "default": 2
+      }
+    },
+    "query": {
+      "search": "$query",
+      "limit": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "recall_number",
+      "classification",
+      "report_date",
+      "recall_initiation_date",
+      "reason_for_recall",
+      "product_description",
+      "recalling_firm",
+      "voluntary_mandated"
+    ],
+    "sample": {
+      "query": "classification:\"Class II\"",
+      "limit": 2
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 600,
+    "description": "Search historical public FDA drug enforcement report metadata. Not a current recall alert or medical recommendation."
+  },
+  "openfda.device_clearance": {
+    "origin": "https://api.fda.gov",
+    "path": "/device/510k.json",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 160
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 5,
+        "default": 2
+      }
+    },
+    "query": {
+      "search": "$query",
+      "limit": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "k_number",
+      "device_name",
+      "decision_date",
+      "decision_description",
+      "product_code",
+      "applicant",
+      "clearance_type"
+    ],
+    "sample": {
+      "query": "advisory_committee:cv",
+      "limit": 2
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 600,
+    "description": "Search public FDA 510(k) administrative clearance records, not an assessment of device suitability."
+  },
+  "openfda.drug_label_metadata": {
+    "origin": "https://api.fda.gov",
+    "path": "/drug/label.json",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 160
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 5,
+        "default": 1
+      }
+    },
+    "query": {
+      "search": "$query",
+      "limit": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "id",
+      "set_id",
+      "version",
+      "effective_time",
+      "openfda.generic_name",
+      "openfda.brand_name",
+      "openfda.product_ndc",
+      "openfda.product_type",
+      "openfda.route"
+    ],
+    "sample": {
+      "query": "openfda.generic_name:ibuprofen",
+      "limit": 1
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 600,
+    "description": "Read public drug label version and identification metadata only; not clinical guidance."
+  },
+  "ncbi.entrez_search": {
+    "origin": "https://eutils.ncbi.nlm.nih.gov",
+    "path": "/entrez/eutils/esearch.fcgi",
+    "fields": {
+      "database": {
+        "type": "string",
+        "max": 10,
+        "pattern": "(?:pubmed|pmc|gene|protein|nuccore|taxonomy)"
+      },
+      "query": {
+        "type": "string",
+        "max": 180
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      },
+      "offset": {
+        "type": "integer",
+        "min": 0,
+        "max": 9900,
+        "default": 0
+      }
+    },
+    "query": {
+      "db": "$database",
+      "term": "$query",
+      "retmode": "json",
+      "retmax": "$limit",
+      "retstart": "$offset"
+    },
+    "pointer": "/esearchresult",
+    "kind": "object",
+    "pick": [
+      "count",
+      "retmax",
+      "retstart",
+      "idlist",
+      "querytranslation"
+    ],
+    "sample": {
+      "database": "pubmed",
+      "query": "asthma",
+      "limit": 3,
+      "offset": 0
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 600,
+    "description": "Search public NCBI Entrez database records and return bounded IDs with count and offset."
+  },
+  "ncbi.database_info": {
+    "origin": "https://eutils.ncbi.nlm.nih.gov",
+    "path": "/entrez/eutils/einfo.fcgi",
+    "fields": {
+      "database": {
+        "type": "string",
+        "max": 10,
+        "pattern": "(?:pubmed|pmc|gene|protein|nuccore|taxonomy)"
+      }
+    },
+    "query": {
+      "db": "$database",
+      "retmode": "json"
+    },
+    "pointer": "/einforesult/dbinfo",
+    "kind": "list",
+    "pick": [
+      "dbname",
+      "menuname",
+      "description",
+      "count",
+      "lastupdate"
+    ],
+    "sample": {
+      "database": "pubmed"
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 600,
+    "description": "Read public NCBI Entrez database identity, record count and update timestamp."
+  },
+  "ncbi.related_records": {
+    "origin": "https://eutils.ncbi.nlm.nih.gov",
+    "path": "/entrez/eutils/elink.fcgi",
+    "fields": {
+      "source_db": {
+        "type": "string",
+        "max": 10,
+        "pattern": "(?:pubmed|pmc|gene|protein|nuccore|taxonomy)"
+      },
+      "target_db": {
+        "type": "string",
+        "max": 10,
+        "pattern": "(?:pubmed|pmc|gene|protein|nuccore|taxonomy)"
+      },
+      "identifier": {
+        "type": "string",
+        "max": 15,
+        "pattern": "[1-9][0-9]{0,14}"
+      }
+    },
+    "query": {
+      "dbfrom": "$source_db",
+      "db": "$target_db",
+      "id": "$identifier",
+      "retmode": "json"
+    },
+    "pointer": "/linksets",
+    "kind": "list",
+    "pick": [
+      "dbfrom",
+      "ids",
+      "linksetdbs"
+    ],
+    "sample": {
+      "source_db": "pubmed",
+      "target_db": "pmc",
+      "identifier": "31452104"
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 600,
+    "description": "Read public NCBI Entrez record links between reviewed databases; metadata and record IDs only."
+  }
+}

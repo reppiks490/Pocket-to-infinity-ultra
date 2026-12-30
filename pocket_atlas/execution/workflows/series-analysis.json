@@ -1,0 +1,9 @@
+{
+  "id": "series-analysis",
+  "title": "Transform a sample series and summarize it",
+  "steps": [
+    {"id": "cumulative", "route": "math.cumulative", "args": {"values": [12, 15, 13, 20]}},
+    {"id": "summary", "route": "math.summary", "args": {"values": {"$ref": "cumulative/result/values"}}},
+    {"id": "interval", "route": "stats.bootstrap_mean_ci", "args": {"values": {"$ref": "cumulative/result/values"}, "alpha": 0.05, "replicates": 250, "seed": 20260417}}
+  ]
+}

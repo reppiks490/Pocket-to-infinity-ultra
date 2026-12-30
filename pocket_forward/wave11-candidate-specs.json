@@ -1,0 +1,924 @@
+{
+  "rubygems.package": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v1/gems/{name}.json",
+    "fields": {
+      "name": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "name",
+      "version",
+      "info",
+      "downloads",
+      "version_downloads",
+      "licenses",
+      "dependencies",
+      "homepage_uri",
+      "project_uri"
+    ],
+    "sample": {
+      "name": "rake"
+    },
+    "accept": "application/json"
+  },
+  "rubygems.search": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v1/search.json",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 120
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "query": "$query"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "name",
+      "version",
+      "info",
+      "downloads",
+      "version_downloads",
+      "licenses",
+      "dependencies",
+      "homepage_uri",
+      "project_uri"
+    ],
+    "sample": {
+      "query": "rake"
+    },
+    "accept": "application/json"
+  },
+  "rubygems.versions": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v1/versions/{name}.json",
+    "fields": {
+      "name": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "number",
+      "platform",
+      "created_at",
+      "sha",
+      "licenses",
+      "ruby_version",
+      "downloads_count",
+      "prerelease"
+    ],
+    "sample": {
+      "name": "rake"
+    },
+    "accept": "application/json"
+  },
+  "rubygems.latest": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v1/versions/{name}/latest.json",
+    "fields": {
+      "name": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "version"
+    ],
+    "sample": {
+      "name": "rake"
+    },
+    "accept": "application/json"
+  },
+  "rubygems.version": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v2/rubygems/{name}/versions/{version}.json",
+    "fields": {
+      "name": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+"
+      },
+      "version": {
+        "type": "string",
+        "max": 60,
+        "pattern": "[A-Za-z0-9_.+-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "name",
+      "version",
+      "info",
+      "downloads",
+      "version_downloads",
+      "licenses",
+      "dependencies",
+      "homepage_uri",
+      "project_uri"
+    ],
+    "sample": {
+      "name": "rake",
+      "version": "13.2.1"
+    },
+    "accept": "application/json"
+  },
+  "rubygems.downloads": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v1/downloads/{name}-{version}.json",
+    "fields": {
+      "name": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+"
+      },
+      "version": {
+        "type": "string",
+        "max": 60,
+        "pattern": "[A-Za-z0-9_.+-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "total_downloads",
+      "version_downloads"
+    ],
+    "sample": {
+      "name": "rake",
+      "version": "13.2.1"
+    },
+    "accept": "application/json"
+  },
+  "rubygems.new_packages": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v1/activity/latest.json",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "name",
+      "version",
+      "info",
+      "downloads",
+      "version_downloads",
+      "licenses",
+      "dependencies",
+      "homepage_uri",
+      "project_uri"
+    ],
+    "sample": {},
+    "accept": "application/json"
+  },
+  "rubygems.updated_packages": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v1/activity/just_updated.json",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "name",
+      "number",
+      "version",
+      "sha",
+      "created_at",
+      "summary",
+      "platform"
+    ],
+    "sample": {},
+    "accept": "application/json"
+  },
+  "depsdev.package": {
+    "origin": "https://api.deps.dev",
+    "path": "/v3/systems/{system}/packages/{name}",
+    "fields": {
+      "system": {
+        "type": "string",
+        "max": 10,
+        "pattern": "npm|pypi|cargo|go|maven|nuget|rubygems"
+      },
+      "name": {
+        "type": "string",
+        "max": 180,
+        "pattern": "[A-Za-z0-9@_.:/+-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "packageKey",
+      "versions"
+    ],
+    "sample": {
+      "system": "npm",
+      "name": "lodash"
+    },
+    "accept": "application/json"
+  },
+  "depsdev.version": {
+    "origin": "https://api.deps.dev",
+    "path": "/v3/systems/{system}/packages/{name}/versions/{version}",
+    "fields": {
+      "system": {
+        "type": "string",
+        "max": 10,
+        "pattern": "npm|pypi|cargo|go|maven|nuget|rubygems"
+      },
+      "name": {
+        "type": "string",
+        "max": 180,
+        "pattern": "[A-Za-z0-9@_.:/+-]+"
+      },
+      "version": {
+        "type": "string",
+        "max": 60,
+        "pattern": "[A-Za-z0-9_.+-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "versionKey",
+      "licenses",
+      "publishedAt",
+      "isDefault",
+      "links",
+      "advisoryKeys",
+      "relatedProjects"
+    ],
+    "sample": {
+      "system": "npm",
+      "name": "lodash",
+      "version": "4.17.21"
+    },
+    "accept": "application/json"
+  },
+  "depsdev.requirements": {
+    "origin": "https://api.deps.dev",
+    "path": "/v3/systems/{system}/packages/{name}/versions/{version}:requirements",
+    "fields": {
+      "system": {
+        "type": "string",
+        "max": 10,
+        "pattern": "npm|pypi|cargo|go|maven|nuget|rubygems"
+      },
+      "name": {
+        "type": "string",
+        "max": 180,
+        "pattern": "[A-Za-z0-9@_.:/+-]+"
+      },
+      "version": {
+        "type": "string",
+        "max": 60,
+        "pattern": "[A-Za-z0-9_.+-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "versionKey",
+      "npm",
+      "pypi",
+      "cargo",
+      "go",
+      "maven",
+      "nuget",
+      "rubygems"
+    ],
+    "sample": {
+      "system": "npm",
+      "name": "express",
+      "version": "4.21.2"
+    },
+    "accept": "application/json"
+  },
+  "depsdev.download_stats": {
+    "origin": "https://api.deps.dev",
+    "path": "/v3/systems/{system}/packages/{name}:downloadStats",
+    "fields": {
+      "system": {
+        "type": "string",
+        "max": 10,
+        "pattern": "npm|pypi|cargo|go|maven|nuget|rubygems"
+      },
+      "name": {
+        "type": "string",
+        "max": 180,
+        "pattern": "[A-Za-z0-9@_.:/+-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "packageKey",
+      "observed",
+      "totalDownloads",
+      "downloads30Days"
+    ],
+    "sample": {
+      "system": "npm",
+      "name": "lodash"
+    },
+    "accept": "application/json"
+  },
+  "depsdev.project": {
+    "origin": "https://api.deps.dev",
+    "path": "/v3/projects/{project}",
+    "fields": {
+      "project": {
+        "type": "string",
+        "max": 180,
+        "pattern": "(?:github\\.com|gitlab\\.com|bitbucket\\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "projectKey",
+      "starsCount",
+      "forksCount",
+      "openIssuesCount",
+      "license",
+      "displayName",
+      "description",
+      "homepage"
+    ],
+    "sample": {
+      "project": "github.com/facebook/react"
+    },
+    "accept": "application/json"
+  },
+  "depsdev.project_versions": {
+    "origin": "https://api.deps.dev",
+    "path": "/v3/projects/{project}:packageversions",
+    "fields": {
+      "project": {
+        "type": "string",
+        "max": 180,
+        "pattern": "(?:github\\.com|gitlab\\.com|bitbucket\\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "projectKey",
+      "versions"
+    ],
+    "sample": {
+      "project": "github.com/facebook/react"
+    },
+    "accept": "application/json"
+  },
+  "debian.source_tree": {
+    "origin": "https://sources.debian.org",
+    "path": "/api/src/{package}/{version}/",
+    "fields": {
+      "package": {
+        "type": "string",
+        "max": 100,
+        "pattern": "[a-z0-9][a-z0-9+.-]+"
+      },
+      "version": {
+        "type": "string",
+        "max": 90,
+        "pattern": "[A-Za-z0-9.+:~_-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "package",
+      "version",
+      "content",
+      "directory",
+      "path"
+    ],
+    "sample": {
+      "package": "hello",
+      "version": "2.10-3"
+    },
+    "accept": "application/json"
+  },
+  "gitlab.project": {
+    "origin": "https://gitlab.com",
+    "path": "/api/v4/projects/{id}",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "id",
+      "name",
+      "path_with_namespace",
+      "description",
+      "web_url",
+      "default_branch",
+      "star_count",
+      "forks_count",
+      "visibility"
+    ],
+    "sample": {
+      "id": "gitlab-org/gitlab"
+    },
+    "accept": "application/json"
+  },
+  "gitlab.project_search": {
+    "origin": "https://gitlab.com",
+    "path": "/api/v4/projects",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 120
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "search": "$query",
+      "per_page": "$limit",
+      "visibility": "public"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "id",
+      "name",
+      "path_with_namespace",
+      "description",
+      "web_url",
+      "default_branch",
+      "star_count",
+      "visibility"
+    ],
+    "sample": {
+      "query": "gitlab"
+    },
+    "accept": "application/json"
+  },
+  "gitlab.branches": {
+    "origin": "https://gitlab.com",
+    "path": "/api/v4/projects/{id}/repository/branches",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "per_page": "$limit"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "name",
+      "merged",
+      "protected",
+      "default",
+      "commit.id",
+      "commit.title",
+      "commit.committed_date"
+    ],
+    "sample": {
+      "id": "gitlab-org/gitlab"
+    },
+    "accept": "application/json"
+  },
+  "gitlab.tags": {
+    "origin": "https://gitlab.com",
+    "path": "/api/v4/projects/{id}/repository/tags",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "per_page": "$limit"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "name",
+      "message",
+      "target",
+      "commit.id",
+      "commit.committed_date",
+      "protected"
+    ],
+    "sample": {
+      "id": "gitlab-org/gitlab"
+    },
+    "accept": "application/json"
+  },
+  "gitlab.commits": {
+    "origin": "https://gitlab.com",
+    "path": "/api/v4/projects/{id}/repository/commits",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "per_page": "$limit"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "id",
+      "short_id",
+      "title",
+      "committed_date",
+      "web_url"
+    ],
+    "sample": {
+      "id": "gitlab-org/gitlab"
+    },
+    "accept": "application/json"
+  },
+  "gitlab.tree": {
+    "origin": "https://gitlab.com",
+    "path": "/api/v4/projects/{id}/repository/tree",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "per_page": "$limit"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "id",
+      "name",
+      "type",
+      "path",
+      "mode"
+    ],
+    "sample": {
+      "id": "gitlab-org/gitlab"
+    },
+    "accept": "application/json"
+  },
+  "gitlab.branch": {
+    "origin": "https://gitlab.com",
+    "path": "/api/v4/projects/{id}/repository/branches/{branch}",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*"
+      },
+      "branch": {
+        "type": "string",
+        "max": 80,
+        "pattern": "[A-Za-z0-9_.-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "name",
+      "merged",
+      "protected",
+      "default",
+      "commit.id",
+      "commit.title"
+    ],
+    "sample": {
+      "id": "gitlab-org/gitlab",
+      "branch": "master"
+    },
+    "accept": "application/json"
+  },
+  "nasa.image_search": {
+    "origin": "https://images-api.nasa.gov",
+    "path": "/search",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 120
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "q": "$query",
+      "media_type": "image",
+      "page_size": "$limit"
+    },
+    "pointer": "/collection/items",
+    "kind": "list",
+    "pick": [
+      "href",
+      "data",
+      "links"
+    ],
+    "sample": {
+      "query": "Andromeda"
+    },
+    "accept": "application/json"
+  },
+  "nasa.asset_manifest": {
+    "origin": "https://images-api.nasa.gov",
+    "path": "/asset/{id}",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 100,
+        "pattern": "[A-Za-z0-9_-]+"
+      }
+    },
+    "query": {},
+    "pointer": "/collection/items",
+    "kind": "list",
+    "pick": [
+      "href"
+    ],
+    "sample": {
+      "id": "as11-40-5874"
+    },
+    "accept": "application/json"
+  },
+  "nasa.metadata_location": {
+    "origin": "https://images-api.nasa.gov",
+    "path": "/metadata/{id}",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 100,
+        "pattern": "[A-Za-z0-9_-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "location"
+    ],
+    "sample": {
+      "id": "as11-40-5874"
+    },
+    "accept": "application/json"
+  },
+  "worldbank.regions": {
+    "origin": "https://api.worldbank.org",
+    "path": "/v2/region",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json",
+      "per_page": "$limit"
+    },
+    "pointer": "/1",
+    "kind": "list",
+    "pick": [
+      "id",
+      "code",
+      "iso2code",
+      "name"
+    ],
+    "sample": {},
+    "accept": "application/json"
+  },
+  "worldbank.income_levels": {
+    "origin": "https://api.worldbank.org",
+    "path": "/v2/incomelevel",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json",
+      "per_page": "$limit"
+    },
+    "pointer": "/1",
+    "kind": "list",
+    "pick": [
+      "id",
+      "iso2code",
+      "value"
+    ],
+    "sample": {},
+    "accept": "application/json"
+  },
+  "worldbank.lending_types": {
+    "origin": "https://api.worldbank.org",
+    "path": "/v2/lendingtype",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json",
+      "per_page": "$limit"
+    },
+    "pointer": "/1",
+    "kind": "list",
+    "pick": [
+      "id",
+      "iso2code",
+      "value"
+    ],
+    "sample": {},
+    "accept": "application/json"
+  },
+  "worldbank.topics": {
+    "origin": "https://api.worldbank.org",
+    "path": "/v2/topic",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json",
+      "per_page": "$limit"
+    },
+    "pointer": "/1",
+    "kind": "list",
+    "pick": [
+      "id",
+      "value",
+      "sourceNote"
+    ],
+    "sample": {},
+    "accept": "application/json"
+  },
+  "loc.collections": {
+    "origin": "https://www.loc.gov",
+    "path": "/collections/",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "fo": "json",
+      "at": "results",
+      "c": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "title",
+      "id",
+      "date",
+      "url",
+      "online_format",
+      "subject"
+    ],
+    "sample": {},
+    "accept": "application/json"
+  },
+  "loc.item": {
+    "origin": "https://www.loc.gov",
+    "path": "/item/{id}/",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 80,
+        "pattern": "[A-Za-z0-9_.-]+"
+      }
+    },
+    "query": {
+      "fo": "json",
+      "at": "item"
+    },
+    "pointer": "/item",
+    "kind": "object",
+    "pick": [
+      "title",
+      "id",
+      "date",
+      "url",
+      "subject",
+      "online_format",
+      "rights_advisory"
+    ],
+    "sample": {
+      "id": "2004672508"
+    },
+    "accept": "application/json"
+  }
+}

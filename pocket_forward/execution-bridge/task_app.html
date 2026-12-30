@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Pocket</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:#172f30;font:16px/1.55 system-ui,sans-serif}
+main{margin:clamp(2rem,8vw,6rem) auto;width:min(94%,60rem)}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08;letter-spacing:-.05em;margin:.5em 0;overflow-wrap:anywhere}
+small{color:#176957;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+#status{color:#34605e;font-variant-numeric:tabular-nums}
+nav,form{display:flex;align-items:center;gap:.65rem;margin:1rem 0;flex-wrap:wrap}
+input,button{font:inherit;padding:.65rem 1rem;border:1px solid #b9cbc9;border-radius:.6rem}
+input{min-width:0;flex:1 1 12rem;accent-color:#14695a}
+input[type=checkbox]{width:1.35rem;height:1.35rem;vertical-align:middle}
+label{display:flex;align-items:center;gap:.45rem}
+label input[type=checkbox]{flex:0 0 auto}
+button{background:#105f52;color:white;cursor:pointer;font-weight:600;border-color:transparent}
+button:hover{filter:brightness(1.2)}
+button:focus-visible,input:focus-visible{outline:3px solid #d77c37;outline-offset:2px}
+section{background:white;border-radius:1rem;overflow:auto;border:1px solid #d7e0dc;box-shadow:0 6px 18px #163f3007}
+table{border-collapse:collapse;width:100%;text-align:left}
+th{background:#e2ece8;white-space:nowrap}
+th button,td button{background:transparent;color:#1a5452;padding:0}
+th,td{padding:.9rem 1.2rem;border-bottom:1px solid #edf1ee}
+td{max-width:30rem;overflow-wrap:anywhere;white-space:pre-wrap}
+td:last-child{width:1%;white-space:nowrap}
+tr.done td:nth-child(2){text-decoration:line-through;color:#667c79}
+tr:hover{background:#f5faf8}
+footer{font-size:.88rem;color:#496764;margin-top:1.3rem}
+[hidden]{display:none}
+</style>
+<main>
+<small>Pocket &nbsp; / &nbsp; Offline workspace</small>
+<h1></h1>
+<p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+<form id="add" hidden><input required id="task" maxlength="240" aria-label="New task" placeholder="What needs doing?"><button>Add task</button></form>
+<nav aria-label="Table controls">
+  <input type="search" id="search" aria-label="Filter all rows" placeholder="Filter all rows">
+  <button type="button" id="export-visible">Export visible JSON</button>
+  <button type="button" id="export-all">Export all JSON</button>
+  <label id="persist-option" hidden><input type="checkbox" id="persist">Keep edits on this device</label>
+  <button type="button" id="reset" hidden>Reset task edits</button>
+</nav>
+<section><table><thead><tr></tr></thead><tbody></tbody></table></section>
+<footer>Everything stays on this device. Local task saving is optional. Export all JSON to keep a copy of every row; the visible export contains only the current filter.</footer>
+</main>
+<script type="application/json" id="model">__POCKET_MODEL__</script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const model = JSON.parse($("#model").textContent);
+const {columns, tracker, title} = model;
+const originalRows = JSON.parse(JSON.stringify(model.rows));
+let rows = JSON.parse(JSON.stringify(model.rows));
+document.title = $("h1").textContent = title;
+let sort, direction = 1, visible = [];
+let statusNote = "";
+const collator = new Intl.Collator("en", {numeric:true, sensitivity:"base"});
+const cell = (row, key) => Object.hasOwn(row,key) ? String(row[key] ?? "") : "";
+function el(tag, parent, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function fingerprint(text) {
+  // A two-lane deterministic key keeps saved edits separate by task input.
+  // It is only a storage namespace, not a security or authenticity check.
+  let a = 2166136261, b = 2246822519;
+  for (let i = 0; i < text.length; i++) {
+    const n = text.charCodeAt(i);
+    a = Math.imul(a ^ n, 16777619);
+    b = Math.imul(b ^ (n + i), 3266489917);
+  }
+  return (a >>> 0).toString(16).padStart(8, "0") + (b >>> 0).toString(16).padStart(8, "0") + "-" + text.length;
+}
+const storageSource = JSON.stringify({title, columns, tracker, rows: originalRows});
+const storageKey = "pocket.task.v1." + fingerprint(storageSource);
+function validSavedRows(value) {
+  return Array.isArray(value) && value.length <= 5000 && value.every(row =>
+    row && typeof row === "object" && !Array.isArray(row) &&
+    Object.keys(row).length === 2 && typeof row.Done === "boolean" &&
+    typeof row.Task === "string" && row.Task.length <= 240 && row.Task.trim());
+}
+function setNote(note) {
+  statusNote = note;
+  render();
+}
+function saveRows() {
+  if (!tracker || !$("#persist").checked) return;
+  try {
+    if (!validSavedRows(rows)) throw new Error("Task save limit reached");
+    const value = JSON.stringify({version:1, source:storageKey, rows});
+    if (new TextEncoder().encode(value).byteLength > 1_000_000) throw new Error("Task save limit reached");
+    localStorage.setItem(storageKey, value);
+    statusNote = " · saved on this device";
+  } catch {
+    try { localStorage.removeItem(storageKey); } catch {}
+    $("#persist").checked = false;
+    statusNote = " · local saving is unavailable; this tab still works";
+  }
+  render();
+}
+function restoreRows() {
+  if (!tracker) return;
+  try {
+    const text = localStorage.getItem(storageKey);
+    if (!text) return;
+    const saved = JSON.parse(text);
+    if (saved?.version !== 1 || saved.source !== storageKey || !validSavedRows(saved.rows)) {
+      localStorage.removeItem(storageKey);
+      statusNote = " · an invalid saved copy was cleared";
+      return;
+    }
+    rows = saved.rows;
+    $("#persist").checked = true;
+    statusNote = " · restored saved edits from this device";
+  } catch {
+    statusNote = " · saved edits could not be read; this tab still works";
+  }
+}
+function downloadRows(data, filename) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),1000);
+}
+function render() {
+  const query = $("#search").value.trim().toLowerCase();
+  visible = rows.filter(r => columns.some(k => cell(r,k).toLowerCase().includes(query)));
+  if (sort) visible.sort((a,b) => {
+    const x = cell(a,sort), y = cell(b,sort);
+    const numeric = x.trim() && y.trim() && Number.isFinite(+x) && Number.isFinite(+y);
+    return direction * (numeric ? +x - +y : collator.compare(x,y));
+  });
+  const head = $("thead tr"), body = $("tbody");
+  head.replaceChildren();
+  body.replaceChildren();
+  for (const k of columns) {
+    const th = el("th",head);
+    th.setAttribute("aria-sort", k === sort ? direction === 1 ? "ascending" : "descending" : "none");
+    el("button",th,k + (sort === k ? direction === 1 ? " ↑" : " ↓" : " ↕")).onclick = () => {
+      direction = sort === k ? -direction : 1;
+      sort = k;
+      render();
+    };
+  }
+  if (tracker) el("th",head,"Actions");
+  for (const r of visible) {
+    const tr = el("tr",body);
+    if (!tracker) {
+      for (const k of columns) el("td",tr,cell(r,k));
+      continue;
+    }
+    if (r.Done) tr.className = "done";
+    const tick = el("input",el("td",tr));
+    tick.type = "checkbox";
+    tick.checked = r.Done;
+    tick.setAttribute("aria-label","Complete " + r.Task);
+    tick.onchange = () => { r.Done = tick.checked; if (tracker && $("#persist").checked) saveRows(); else render(); };
+    el("td",tr,r.Task);
+    el("button",el("td",tr),"Remove").onclick = () => {
+      rows.splice(rows.indexOf(r),1);
+      if ($("#persist").checked) saveRows(); else render();
+    };
+  }
+  $("#status").textContent = visible.length + " of " + rows.length + (tracker ?
+    " tasks shown · " + rows.filter(r => r.Done).length + " complete" :
+    " rows shown · " + columns.length + " columns") + statusNote;
+}
+$("#add").hidden = !tracker;
+$("#persist-option").hidden = !tracker;
+$("#reset").hidden = !tracker;
+$("#add").onsubmit = event => {
+  event.preventDefault();
+  const task = $("#task").value.trim();
+  if (!task) return;
+  if (rows.length >= 5000) {
+    setNote(" · task limit reached; export all JSON to keep this list");
+    return;
+  }
+  rows.push({Done:false, Task:task});
+  $("#task").value = $("#search").value = "";
+  if ($("#persist").checked) saveRows(); else render();
+  $("#task").focus();
+};
+$("#search").oninput = render;
+$("#export-visible").onclick = () => {
+  downloadRows(visible, tracker ? "tasks-visible.json" : "selection-visible.json");
+};
+$("#export-all").onclick = () => {
+  downloadRows(rows, tracker ? "tasks-all.json" : "data-all.json");
+};
+$("#persist").onchange = () => {
+  if ($("#persist").checked) {
+    statusNote = " · local saving enabled";
+    saveRows();
+  } else {
+    try {
+      localStorage.removeItem(storageKey);
+      setNote(" · saved edits cleared; current tab changes remain");
+    } catch {
+      $("#persist").checked = true;
+      setNote(" · saved edits could not be cleared");
+    }
+  }
+};
+$("#reset").onclick = () => {
+  rows = JSON.parse(JSON.stringify(originalRows));
+  $("#search").value = "";
+  $("#persist").checked = false;
+  try {
+    localStorage.removeItem(storageKey);
+    setNote(" · original tasks restored; saved edits cleared");
+  } catch {
+    setNote(" · original tasks restored, but saved edits could not be cleared");
+  }
+};
+restoreRows();
+render();
+</script>
+</html>

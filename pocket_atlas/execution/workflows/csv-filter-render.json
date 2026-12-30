@@ -1,0 +1,9 @@
+{
+  "id": "csv-filter-render",
+  "title": "Parse, filter and render CSV",
+  "steps": [
+    {"id": "parse", "route": "data.csv_parse", "args": {"text": "team,status,score\nA,keep,8\nB,drop,4\nA,keep,10\n"}},
+    {"id": "filter", "route": "data.filter", "args": {"rows": {"$ref": "parse/result/rows"}, "key": "status", "equals": "keep"}},
+    {"id": "render", "route": "data.csv_render", "args": {"rows": {"$ref": "filter/result/rows"}, "columns": {"$ref": "parse/result/columns"}}}
+  ]
+}

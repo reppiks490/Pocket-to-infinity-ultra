@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import{writeFile}from'node:fs/promises';import worker from '../dist/server/index.js';
+const env={POCKET_EXECUTION_ENABLED:'true',POCKET_EXECUTION_OWNER_EMAIL:'owner@example.test'};
+const r=await worker.fetch(new Request('https://pocket.test/mcp',{method:'POST',headers:{'content-type':'application/json','oai-authenticated-user-email':'owner@example.test','oai-authenticated-user-id':'p01f-local'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'pocket_execution',arguments:{operation:'execute',route:'pypi.index',arguments:{package:'pandas'}}}})}),env,{});
+const out=JSON.parse((await r.json()).result.content[0].text);await writeFile('../p01f-live-worker.json',JSON.stringify(out,null,2));console.log(out.status,out.result?.records?.versions?.length,out.result_sha256??out.detail);

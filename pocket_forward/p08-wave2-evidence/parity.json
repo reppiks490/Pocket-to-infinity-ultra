@@ -1,0 +1,2167 @@
+[
+  {
+    "route": "research.identifiers",
+    "arguments": {
+      "identifiers": [
+        {
+          "kind": "doi",
+          "value": "https://doi.org/10.1000/ABC"
+        },
+        {
+          "kind": "pmid",
+          "value": "42"
+        },
+        {
+          "kind": "pmcid",
+          "value": "PMC42"
+        },
+        {
+          "kind": "orcid",
+          "value": "0000-0002-1825-0097"
+        },
+        {
+          "kind": "issn",
+          "value": "1234-5679"
+        },
+        {
+          "kind": "isbn13",
+          "value": "9780306406157"
+        }
+      ]
+    },
+    "expected": {
+      "canonical_ids": [
+        "doi:10.1000/abc",
+        "pmid:42",
+        "pmcid:PMC42",
+        "orcid:0000-0002-1825-0097",
+        "issn:1234-5679",
+        "isbn13:9780306406157"
+      ],
+      "evidence_scope": "syntax_and_checksum_only"
+    }
+  },
+  {
+    "route": "research.bibliography_collision",
+    "arguments": {
+      "results": [
+        {
+          "source_url": "https://api.crossref.org/works?query.bibliographic=Attention+is+all+you+need+Vaswani&rows=2",
+          "source_provider": "api.crossref.org",
+          "records": [
+            {
+              "DOI": "10.65215/r5bs2d54",
+              "title": [
+                "Attention Is All You Need"
+              ],
+              "published": {
+                "date-parts": [
+                  [
+                    2025,
+                    11,
+                    13
+                  ]
+                ]
+              },
+              "type": "posted-content",
+              "publisher": "Shenzhen Medical Academy of Research and Translation",
+              "URL": "https://doi.org/10.65215/r5bs2d54",
+              "is-referenced-by-count": 34
+            },
+            {
+              "DOI": "10.65215/ysbyhc05",
+              "title": [
+                "Attention Is All You Need"
+              ],
+              "published": {
+                "date-parts": [
+                  [
+                    2025,
+                    8,
+                    23
+                  ]
+                ]
+              },
+              "type": "posted-content",
+              "publisher": "Shenzhen Medical Academy of Research and Translation",
+              "URL": "https://doi.org/10.65215/ysbyhc05",
+              "is-referenced-by-count": 29
+            }
+          ],
+          "returned_count": 2
+        }
+      ]
+    },
+    "expected": {
+      "collisions": [
+        {
+          "normalized_title": "attention is all you need",
+          "distinct_dois": [
+            "10.65215/r5bs2d54",
+            "10.65215/ysbyhc05"
+          ],
+          "observations": [
+            {
+              "doi": "10.65215/r5bs2d54",
+              "title": "Attention Is All You Need",
+              "journal": "",
+              "year": 2025,
+              "citation_count": 34,
+              "provider": "api.crossref.org",
+              "source_url": "https://api.crossref.org/works?query.bibliographic=Attention+is+all+you+need+Vaswani&rows=2",
+              "provider_id": "10.65215/r5bs2d54",
+              "record_index": 0
+            },
+            {
+              "doi": "10.65215/ysbyhc05",
+              "title": "Attention Is All You Need",
+              "journal": "",
+              "year": 2025,
+              "citation_count": 29,
+              "provider": "api.crossref.org",
+              "source_url": "https://api.crossref.org/works?query.bibliographic=Attention+is+all+you+need+Vaswani&rows=2",
+              "provider_id": "10.65215/ysbyhc05",
+              "record_index": 1
+            }
+          ]
+        }
+      ],
+      "records_examined": 2,
+      "identity_rule": "title_collision_is_not_identity",
+      "evidence_scope": "caller_supplied_metadata_not_authenticated"
+    }
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "2020-02-15T00:00:00Z",
+      "publications": [
+        "2019",
+        "2020-02",
+        "2020-02-29",
+        "2020-02-15T00:00:00Z"
+      ]
+    },
+    "expected": {
+      "cutoff": "2020-02-15T00:00:00Z",
+      "intervals": [
+        {
+          "index": 0,
+          "earliest": "2019-01-01T00:00:00Z",
+          "latest": "2019-12-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 1,
+          "earliest": "2020-02-01T00:00:00Z",
+          "latest": "2020-02-29T23:59:59Z",
+          "status": "straddles_cutoff"
+        },
+        {
+          "index": 2,
+          "earliest": "2020-02-29T00:00:00Z",
+          "latest": "2020-02-29T23:59:59Z",
+          "status": "after_cutoff"
+        },
+        {
+          "index": 3,
+          "earliest": "2020-02-15T00:00:00Z",
+          "latest": "2020-02-15T00:00:00Z",
+          "status": "at_or_before_cutoff"
+        }
+      ],
+      "evidence_scope": "declared_date_precision_not_availability_proof"
+    }
+  },
+  {
+    "route": "research.attestation_history",
+    "arguments": {
+      "observations": [
+        {
+          "identifier": {
+            "kind": "doi",
+            "value": "10.1000/abc"
+          },
+          "source": "Crossref",
+          "observed_at": "2020-02-03T00:00:00Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "identifier": {
+            "kind": "doi",
+            "value": "10.1000/abc"
+          },
+          "source": "Crossref",
+          "observed_at": "2020-02-01T00:00:00Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "identifier": {
+            "kind": "doi",
+            "value": "10.1000/abc"
+          },
+          "source": "Crossref",
+          "observed_at": "2020-02-02T00:00:00Z",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "identifier": {
+            "kind": "doi",
+            "value": "10.1000/abc"
+          },
+          "source": "Crossref",
+          "observed_at": "2020-02-04T00:00:00Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "identifier": {
+            "kind": "doi",
+            "value": "10.1000/abc"
+          },
+          "source": "Crossref",
+          "observed_at": "2020-02-04T00:00:00Z",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "identifier": {
+            "kind": "doi",
+            "value": "10.1000/abc"
+          },
+          "source": "Crossref",
+          "observed_at": "2020-02-05T00:00:00Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "identifier": {
+            "kind": "doi",
+            "value": "10.1000/abc"
+          },
+          "source": "EPMC",
+          "observed_at": "2020-02-03T00:00:00Z",
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ]
+    },
+    "expected": {
+      "histories": [
+        {
+          "identifier": "doi:10.1000/abc",
+          "source": "Crossref",
+          "ticks": [
+            {
+              "observed_at": "2020-02-01T00:00:00Z",
+              "status": "first_or_after_conflict",
+              "observations": [
+                {
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "index": 1
+                }
+              ]
+            },
+            {
+              "observed_at": "2020-02-02T00:00:00Z",
+              "status": "changed",
+              "observations": [
+                {
+                  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "index": 2
+                }
+              ]
+            },
+            {
+              "observed_at": "2020-02-03T00:00:00Z",
+              "status": "reappearance",
+              "observations": [
+                {
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "index": 0
+                }
+              ]
+            },
+            {
+              "observed_at": "2020-02-04T00:00:00Z",
+              "status": "conflict",
+              "observations": [
+                {
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "index": 3
+                },
+                {
+                  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "index": 4
+                }
+              ]
+            },
+            {
+              "observed_at": "2020-02-05T00:00:00Z",
+              "status": "reappearance",
+              "observations": [
+                {
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "index": 5
+                }
+              ]
+            }
+          ],
+          "conflicts": 1,
+          "reappearances": 2
+        },
+        {
+          "identifier": "doi:10.1000/abc",
+          "source": "EPMC",
+          "ticks": [
+            {
+              "observed_at": "2020-02-03T00:00:00Z",
+              "status": "first_or_after_conflict",
+              "observations": [
+                {
+                  "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                  "index": 6
+                }
+              ]
+            }
+          ],
+          "conflicts": 0,
+          "reappearances": 0
+        }
+      ],
+      "evidence_scope": "caller_supplied_digests_and_times_not_authenticated"
+    }
+  },
+  {
+    "route": "research.citation_coverage",
+    "arguments": {
+      "bibliography": [
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "pmid",
+          "value": "42"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "pmcid",
+          "value": "PMC42"
+        }
+      ],
+      "known": [
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "pmid",
+          "value": "42"
+        },
+        {
+          "kind": "pmid",
+          "value": "42"
+        }
+      ]
+    },
+    "expected": {
+      "resolved": [
+        {
+          "identifier": "doi:10.1000/abc",
+          "indices": [
+            0,
+            2
+          ]
+        },
+        {
+          "identifier": "pmid:42",
+          "indices": [
+            1
+          ]
+        }
+      ],
+      "unresolved": [
+        {
+          "identifier": "pmcid:PMC42",
+          "indices": [
+            3
+          ]
+        }
+      ],
+      "unique_total": 3,
+      "unique_resolved": 2,
+      "mentions_total": 4,
+      "mentions_resolved": 3,
+      "evidence_scope": "exact_identifier_match_only_no_inference"
+    }
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "9999-12-31T23:59:59Z",
+      "publications": [
+        "1900-01",
+        "1900-02",
+        "1900-03",
+        "1900-04",
+        "1900-05",
+        "1900-06",
+        "1900-07",
+        "1900-08",
+        "1900-09",
+        "1900-10",
+        "1900-11",
+        "1900-12"
+      ]
+    },
+    "expected": {
+      "cutoff": "9999-12-31T23:59:59Z",
+      "intervals": [
+        {
+          "index": 0,
+          "earliest": "1900-01-01T00:00:00Z",
+          "latest": "1900-01-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 1,
+          "earliest": "1900-02-01T00:00:00Z",
+          "latest": "1900-02-28T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 2,
+          "earliest": "1900-03-01T00:00:00Z",
+          "latest": "1900-03-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 3,
+          "earliest": "1900-04-01T00:00:00Z",
+          "latest": "1900-04-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 4,
+          "earliest": "1900-05-01T00:00:00Z",
+          "latest": "1900-05-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 5,
+          "earliest": "1900-06-01T00:00:00Z",
+          "latest": "1900-06-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 6,
+          "earliest": "1900-07-01T00:00:00Z",
+          "latest": "1900-07-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 7,
+          "earliest": "1900-08-01T00:00:00Z",
+          "latest": "1900-08-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 8,
+          "earliest": "1900-09-01T00:00:00Z",
+          "latest": "1900-09-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 9,
+          "earliest": "1900-10-01T00:00:00Z",
+          "latest": "1900-10-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 10,
+          "earliest": "1900-11-01T00:00:00Z",
+          "latest": "1900-11-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 11,
+          "earliest": "1900-12-01T00:00:00Z",
+          "latest": "1900-12-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        }
+      ],
+      "evidence_scope": "declared_date_precision_not_availability_proof"
+    }
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "9999-12-31T23:59:59Z",
+      "publications": [
+        "1999-01",
+        "1999-02",
+        "1999-03",
+        "1999-04",
+        "1999-05",
+        "1999-06",
+        "1999-07",
+        "1999-08",
+        "1999-09",
+        "1999-10",
+        "1999-11",
+        "1999-12"
+      ]
+    },
+    "expected": {
+      "cutoff": "9999-12-31T23:59:59Z",
+      "intervals": [
+        {
+          "index": 0,
+          "earliest": "1999-01-01T00:00:00Z",
+          "latest": "1999-01-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 1,
+          "earliest": "1999-02-01T00:00:00Z",
+          "latest": "1999-02-28T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 2,
+          "earliest": "1999-03-01T00:00:00Z",
+          "latest": "1999-03-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 3,
+          "earliest": "1999-04-01T00:00:00Z",
+          "latest": "1999-04-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 4,
+          "earliest": "1999-05-01T00:00:00Z",
+          "latest": "1999-05-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 5,
+          "earliest": "1999-06-01T00:00:00Z",
+          "latest": "1999-06-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 6,
+          "earliest": "1999-07-01T00:00:00Z",
+          "latest": "1999-07-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 7,
+          "earliest": "1999-08-01T00:00:00Z",
+          "latest": "1999-08-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 8,
+          "earliest": "1999-09-01T00:00:00Z",
+          "latest": "1999-09-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 9,
+          "earliest": "1999-10-01T00:00:00Z",
+          "latest": "1999-10-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 10,
+          "earliest": "1999-11-01T00:00:00Z",
+          "latest": "1999-11-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 11,
+          "earliest": "1999-12-01T00:00:00Z",
+          "latest": "1999-12-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        }
+      ],
+      "evidence_scope": "declared_date_precision_not_availability_proof"
+    }
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "9999-12-31T23:59:59Z",
+      "publications": [
+        "2000-01",
+        "2000-02",
+        "2000-03",
+        "2000-04",
+        "2000-05",
+        "2000-06",
+        "2000-07",
+        "2000-08",
+        "2000-09",
+        "2000-10",
+        "2000-11",
+        "2000-12"
+      ]
+    },
+    "expected": {
+      "cutoff": "9999-12-31T23:59:59Z",
+      "intervals": [
+        {
+          "index": 0,
+          "earliest": "2000-01-01T00:00:00Z",
+          "latest": "2000-01-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 1,
+          "earliest": "2000-02-01T00:00:00Z",
+          "latest": "2000-02-29T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 2,
+          "earliest": "2000-03-01T00:00:00Z",
+          "latest": "2000-03-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 3,
+          "earliest": "2000-04-01T00:00:00Z",
+          "latest": "2000-04-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 4,
+          "earliest": "2000-05-01T00:00:00Z",
+          "latest": "2000-05-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 5,
+          "earliest": "2000-06-01T00:00:00Z",
+          "latest": "2000-06-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 6,
+          "earliest": "2000-07-01T00:00:00Z",
+          "latest": "2000-07-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 7,
+          "earliest": "2000-08-01T00:00:00Z",
+          "latest": "2000-08-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 8,
+          "earliest": "2000-09-01T00:00:00Z",
+          "latest": "2000-09-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 9,
+          "earliest": "2000-10-01T00:00:00Z",
+          "latest": "2000-10-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 10,
+          "earliest": "2000-11-01T00:00:00Z",
+          "latest": "2000-11-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 11,
+          "earliest": "2000-12-01T00:00:00Z",
+          "latest": "2000-12-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        }
+      ],
+      "evidence_scope": "declared_date_precision_not_availability_proof"
+    }
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "9999-12-31T23:59:59Z",
+      "publications": [
+        "2004-01",
+        "2004-02",
+        "2004-03",
+        "2004-04",
+        "2004-05",
+        "2004-06",
+        "2004-07",
+        "2004-08",
+        "2004-09",
+        "2004-10",
+        "2004-11",
+        "2004-12"
+      ]
+    },
+    "expected": {
+      "cutoff": "9999-12-31T23:59:59Z",
+      "intervals": [
+        {
+          "index": 0,
+          "earliest": "2004-01-01T00:00:00Z",
+          "latest": "2004-01-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 1,
+          "earliest": "2004-02-01T00:00:00Z",
+          "latest": "2004-02-29T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 2,
+          "earliest": "2004-03-01T00:00:00Z",
+          "latest": "2004-03-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 3,
+          "earliest": "2004-04-01T00:00:00Z",
+          "latest": "2004-04-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 4,
+          "earliest": "2004-05-01T00:00:00Z",
+          "latest": "2004-05-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 5,
+          "earliest": "2004-06-01T00:00:00Z",
+          "latest": "2004-06-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 6,
+          "earliest": "2004-07-01T00:00:00Z",
+          "latest": "2004-07-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 7,
+          "earliest": "2004-08-01T00:00:00Z",
+          "latest": "2004-08-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 8,
+          "earliest": "2004-09-01T00:00:00Z",
+          "latest": "2004-09-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 9,
+          "earliest": "2004-10-01T00:00:00Z",
+          "latest": "2004-10-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 10,
+          "earliest": "2004-11-01T00:00:00Z",
+          "latest": "2004-11-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 11,
+          "earliest": "2004-12-01T00:00:00Z",
+          "latest": "2004-12-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        }
+      ],
+      "evidence_scope": "declared_date_precision_not_availability_proof"
+    }
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "9999-12-31T23:59:59Z",
+      "publications": [
+        "2100-01",
+        "2100-02",
+        "2100-03",
+        "2100-04",
+        "2100-05",
+        "2100-06",
+        "2100-07",
+        "2100-08",
+        "2100-09",
+        "2100-10",
+        "2100-11",
+        "2100-12"
+      ]
+    },
+    "expected": {
+      "cutoff": "9999-12-31T23:59:59Z",
+      "intervals": [
+        {
+          "index": 0,
+          "earliest": "2100-01-01T00:00:00Z",
+          "latest": "2100-01-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 1,
+          "earliest": "2100-02-01T00:00:00Z",
+          "latest": "2100-02-28T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 2,
+          "earliest": "2100-03-01T00:00:00Z",
+          "latest": "2100-03-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 3,
+          "earliest": "2100-04-01T00:00:00Z",
+          "latest": "2100-04-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 4,
+          "earliest": "2100-05-01T00:00:00Z",
+          "latest": "2100-05-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 5,
+          "earliest": "2100-06-01T00:00:00Z",
+          "latest": "2100-06-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 6,
+          "earliest": "2100-07-01T00:00:00Z",
+          "latest": "2100-07-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 7,
+          "earliest": "2100-08-01T00:00:00Z",
+          "latest": "2100-08-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 8,
+          "earliest": "2100-09-01T00:00:00Z",
+          "latest": "2100-09-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 9,
+          "earliest": "2100-10-01T00:00:00Z",
+          "latest": "2100-10-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 10,
+          "earliest": "2100-11-01T00:00:00Z",
+          "latest": "2100-11-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 11,
+          "earliest": "2100-12-01T00:00:00Z",
+          "latest": "2100-12-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        }
+      ],
+      "evidence_scope": "declared_date_precision_not_availability_proof"
+    }
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "9999-12-31T23:59:59Z",
+      "publications": [
+        "2400-01",
+        "2400-02",
+        "2400-03",
+        "2400-04",
+        "2400-05",
+        "2400-06",
+        "2400-07",
+        "2400-08",
+        "2400-09",
+        "2400-10",
+        "2400-11",
+        "2400-12"
+      ]
+    },
+    "expected": {
+      "cutoff": "9999-12-31T23:59:59Z",
+      "intervals": [
+        {
+          "index": 0,
+          "earliest": "2400-01-01T00:00:00Z",
+          "latest": "2400-01-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 1,
+          "earliest": "2400-02-01T00:00:00Z",
+          "latest": "2400-02-29T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 2,
+          "earliest": "2400-03-01T00:00:00Z",
+          "latest": "2400-03-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 3,
+          "earliest": "2400-04-01T00:00:00Z",
+          "latest": "2400-04-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 4,
+          "earliest": "2400-05-01T00:00:00Z",
+          "latest": "2400-05-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 5,
+          "earliest": "2400-06-01T00:00:00Z",
+          "latest": "2400-06-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 6,
+          "earliest": "2400-07-01T00:00:00Z",
+          "latest": "2400-07-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 7,
+          "earliest": "2400-08-01T00:00:00Z",
+          "latest": "2400-08-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 8,
+          "earliest": "2400-09-01T00:00:00Z",
+          "latest": "2400-09-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 9,
+          "earliest": "2400-10-01T00:00:00Z",
+          "latest": "2400-10-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 10,
+          "earliest": "2400-11-01T00:00:00Z",
+          "latest": "2400-11-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 11,
+          "earliest": "2400-12-01T00:00:00Z",
+          "latest": "2400-12-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        }
+      ],
+      "evidence_scope": "declared_date_precision_not_availability_proof"
+    }
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "9999-12-31T23:59:59Z",
+      "publications": [
+        "9999-01",
+        "9999-02",
+        "9999-03",
+        "9999-04",
+        "9999-05",
+        "9999-06",
+        "9999-07",
+        "9999-08",
+        "9999-09",
+        "9999-10",
+        "9999-11",
+        "9999-12"
+      ]
+    },
+    "expected": {
+      "cutoff": "9999-12-31T23:59:59Z",
+      "intervals": [
+        {
+          "index": 0,
+          "earliest": "9999-01-01T00:00:00Z",
+          "latest": "9999-01-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 1,
+          "earliest": "9999-02-01T00:00:00Z",
+          "latest": "9999-02-28T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 2,
+          "earliest": "9999-03-01T00:00:00Z",
+          "latest": "9999-03-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 3,
+          "earliest": "9999-04-01T00:00:00Z",
+          "latest": "9999-04-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 4,
+          "earliest": "9999-05-01T00:00:00Z",
+          "latest": "9999-05-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 5,
+          "earliest": "9999-06-01T00:00:00Z",
+          "latest": "9999-06-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 6,
+          "earliest": "9999-07-01T00:00:00Z",
+          "latest": "9999-07-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 7,
+          "earliest": "9999-08-01T00:00:00Z",
+          "latest": "9999-08-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 8,
+          "earliest": "9999-09-01T00:00:00Z",
+          "latest": "9999-09-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 9,
+          "earliest": "9999-10-01T00:00:00Z",
+          "latest": "9999-10-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 10,
+          "earliest": "9999-11-01T00:00:00Z",
+          "latest": "9999-11-30T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "index": 11,
+          "earliest": "9999-12-01T00:00:00Z",
+          "latest": "9999-12-31T23:59:59Z",
+          "status": "at_or_before_cutoff"
+        }
+      ],
+      "evidence_scope": "declared_date_precision_not_availability_proof"
+    }
+  },
+  {
+    "route": "research.identifiers",
+    "arguments": {
+      "identifiers": [
+        {
+          "kind": "orcid",
+          "value": "0000-0002-1825-0098"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.identifiers",
+    "arguments": {
+      "identifiers": [
+        {
+          "kind": "issn",
+          "value": "1234-5670"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.identifiers",
+    "arguments": {
+      "identifiers": [
+        {
+          "kind": "isbn13",
+          "value": "9780306406158"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.identifiers",
+    "arguments": {
+      "identifiers": [
+        {
+          "kind": "pmid",
+          "value": "042"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.identifiers",
+    "arguments": {
+      "identifiers": [
+        {
+          "kind": "pmcid",
+          "value": "PMC0"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.identifiers",
+    "arguments": {
+      "identifiers": [
+        {
+          "kind": "doi",
+          "value": "10.1000/bad%XX"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.identifiers",
+    "arguments": {
+      "identifiers": [
+        {
+          "kind": "doi",
+          "value": "10.1000/abc\n"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.identifiers",
+    "arguments": {
+      "identifiers": [
+        {
+          "kind": "bogus",
+          "value": "foo"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "2020-02-15T00:00:00Z",
+      "publications": [
+        "2019-02-29"
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "2020-02-15T00:00:00Z",
+      "publications": [
+        "2020-02-30"
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "2020-02-15T00:00:00Z",
+      "publications": [
+        "2020-00"
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "2020-02-15T00:00:00Z",
+      "publications": [
+        "2020-13"
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "2020-02-15T00:00:00Z",
+      "publications": [
+        "999"
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "2020-02-15T00:00:00Z",
+      "publications": [
+        "2020-01-01T24:00:00Z"
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "2020-02-15T00:00:00Z",
+      "publications": [
+        "2020-02\n"
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.identifiers",
+    "arguments": {
+      "identifiers": [
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.identifiers",
+    "arguments": {
+      "identifiers": [
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        }
+      ],
+      "extra": 1
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.attestation_history",
+    "arguments": {
+      "observations": [
+        {
+          "identifier": {
+            "kind": "doi",
+            "value": "10.1000/abc"
+          },
+          "source": "Crossref",
+          "observed_at": "2020-02-01T00:00:00Z",
+          "sha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.attestation_history",
+    "arguments": {
+      "observations": [
+        {
+          "identifier": {
+            "kind": "doi",
+            "value": "10.1000/abc"
+          },
+          "source": "https://evil.test",
+          "observed_at": "2020-02-01T00:00:00Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.bibliography_collision",
+    "arguments": {
+      "results": [
+        {
+          "source_url": "https://api.crossref.org.evil.test/works",
+          "source_provider": "api.crossref.org",
+          "records": {
+            "DOI": "10.1000/ABC",
+            "title": [
+              "A study"
+            ],
+            "published": {
+              "date-parts": [
+                [
+                  2020,
+                  1,
+                  1
+                ]
+              ]
+            },
+            "container-title": [
+              "Journal A"
+            ],
+            "is-referenced-by-count": 12
+          },
+          "returned_count": 1
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.citation_coverage",
+    "arguments": {
+      "bibliography": [],
+      "known": []
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.citation_coverage",
+    "arguments": {
+      "bibliography": [
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        }
+      ],
+      "known": [
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/abc"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  }
+]

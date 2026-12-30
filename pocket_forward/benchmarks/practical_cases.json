@@ -1,0 +1,640 @@
+[
+  {
+    "id": "D01",
+    "domain": "data",
+    "prompt": "Match inventory rows to supplier records with a left join",
+    "route": "data.join",
+    "arguments": {
+      "left": [
+        {
+          "sku": "A",
+          "qty": 2
+        },
+        {
+          "sku": "B",
+          "qty": 4
+        }
+      ],
+      "right": [
+        {
+          "sku": "A",
+          "supplier": "X"
+        }
+      ],
+      "key": "sku",
+      "kind": "left"
+    },
+    "expect": {
+      "rows": [
+        {
+          "left": {
+            "sku": "A",
+            "qty": 2
+          },
+          "right": {
+            "sku": "A",
+            "supplier": "X"
+          }
+        },
+        {
+          "left": {
+            "sku": "B",
+            "qty": 4
+          },
+          "right": null
+        }
+      ]
+    },
+    "paraphrase": null
+  },
+  {
+    "id": "D02",
+    "domain": "data",
+    "prompt": "Find records that fail our required table schema",
+    "route": "data.schema_validate",
+    "arguments": {
+      "rows": [
+        {
+          "id": 3,
+          "name": "Jane"
+        },
+        {
+          "id": "4",
+          "extra": 1
+        }
+      ],
+      "schema": {
+        "id": {
+          "type": "integer",
+          "required": true,
+          "nullable": false
+        },
+        "name": {
+          "type": "string",
+          "required": false,
+          "nullable": true
+        }
+      },
+      "allow_extra": false
+    },
+    "expect": {
+      "valid": false,
+      "error_count": 2
+    },
+    "paraphrase": null
+  },
+  {
+    "id": "D03",
+    "domain": "engineering",
+    "prompt": "Compare dependency lockfile integrity drift when version remains unchanged",
+    "route": "dev.lock_diff",
+    "arguments": {
+      "before": [
+        [
+          "lib",
+          "2.0.0",
+          "hash-a"
+        ],
+        [
+          "old",
+          "1.0.0",
+          "m"
+        ]
+      ],
+      "after": [
+        [
+          "lib",
+          "2.0.0",
+          "hash-b"
+        ],
+        [
+          "new",
+          "1.0.0",
+          "n"
+        ]
+      ]
+    },
+    "expect": {
+      "same_version_integrity_changed": [
+        "lib"
+      ],
+      "added": [
+        "new"
+      ],
+      "removed": [
+        "old"
+      ]
+    },
+    "paraphrase": "Audit lockfile integrity drift in two releases"
+  },
+  {
+    "id": "D04",
+    "domain": "engineering",
+    "prompt": "Find breaking API signature changes across two versions",
+    "route": "dev.api_contract_diff",
+    "arguments": {
+      "before": [
+        [
+          "load",
+          "function",
+          "(id)"
+        ],
+        [
+          "legacy",
+          "constant",
+          "string"
+        ]
+      ],
+      "after": [
+        [
+          "load",
+          "function",
+          "(id,opts)"
+        ],
+        [
+          "save",
+          "function",
+          "(id)"
+        ]
+      ]
+    },
+    "expect": {
+      "removed": [
+        "legacy"
+      ],
+      "changed": [
+        "load"
+      ],
+      "added": [
+        "save"
+      ],
+      "compatibility": "REVIEW_REQUIRED"
+    },
+    "paraphrase": "Review public API signature changes before release"
+  },
+  {
+    "id": "D05",
+    "domain": "engineering",
+    "prompt": "Find incompatible dependency version requirements in this supplied set",
+    "route": "dev.semver_conflict_core",
+    "arguments": {
+      "versions": [
+        "1.0.0",
+        "2.0.0",
+        "3.0.0"
+      ],
+      "requirements": [
+        [
+          "app",
+          "<2.0.0"
+        ],
+        [
+          "worker",
+          ">=2.0.0"
+        ]
+      ],
+      "include_prerelease": false
+    },
+    "expect": {
+      "status": "NO_MATCH_IN_SUPPLIED_SET",
+      "selected": null,
+      "conflict_core": [
+        [
+          "app",
+          "<2.0.0"
+        ],
+        [
+          "worker",
+          ">=2.0.0"
+        ]
+      ]
+    },
+    "paraphrase": "Locate dependency version conflicts in supplied candidates"
+  },
+  {
+    "id": "D06",
+    "domain": "engineering",
+    "prompt": "Check filenames for Windows portability issues before packaging",
+    "route": "dev.path_portability_audit",
+    "arguments": {
+      "paths": [
+        "Assets/Logo.svg",
+        "assets/logo.svg",
+        "CON.txt"
+      ]
+    },
+    "expect": {
+      "portable": false,
+      "invalid_indices": [
+        2
+      ],
+      "case_or_duplicate_groups": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "paraphrase": "Audit Windows filename portability in a bundle"
+  },
+  {
+    "id": "D07",
+    "domain": "research",
+    "prompt": "Which paper dates straddle my research cutoff date?",
+    "route": "research.publication_interval",
+    "arguments": {
+      "cutoff": "2024-02-16T00:00:00Z",
+      "publications": [
+        "2023",
+        "2024-02",
+        "2024-03-01",
+        "2024-02-16T00:00:00Z"
+      ]
+    },
+    "expect": {
+      "intervals": [
+        {
+          "status": "at_or_before_cutoff"
+        },
+        {
+          "status": "straddles_cutoff"
+        },
+        {
+          "status": "after_cutoff"
+        },
+        {
+          "status": "at_or_before_cutoff"
+        }
+      ],
+      "evidence_scope": "declared_date_precision_not_availability_proof"
+    },
+    "paraphrase": "Check research cutoff date uncertainty for published records"
+  },
+  {
+    "id": "D08",
+    "domain": "research",
+    "prompt": "Find unresolved bibliography references in my verified identifier list",
+    "route": "research.citation_coverage",
+    "arguments": {
+      "bibliography": [
+        {
+          "kind": "doi",
+          "value": "10.1000/a"
+        },
+        {
+          "kind": "doi",
+          "value": "10.1000/a"
+        },
+        {
+          "kind": "pmid",
+          "value": "123"
+        }
+      ],
+      "known": [
+        {
+          "kind": "doi",
+          "value": "10.1000/a"
+        }
+      ]
+    },
+    "expect": {
+      "unique_total": 2,
+      "unique_resolved": 1,
+      "mentions_total": 3,
+      "mentions_resolved": 2
+    },
+    "paraphrase": "Measure unresolved bibliography identifiers"
+  },
+  {
+    "id": "D09",
+    "domain": "research",
+    "prompt": "Compare overlap between two scholarly search result lists",
+    "route": "research.query_overlap",
+    "arguments": {
+      "left": {
+        "source": "a",
+        "query_id": "q",
+        "observed_at": "2026-01-01T00:00:00Z",
+        "identifiers": [
+          {
+            "kind": "doi",
+            "value": "10.1000/a"
+          },
+          {
+            "kind": "doi",
+            "value": "10.1000/b"
+          }
+        ]
+      },
+      "right": {
+        "source": "b",
+        "query_id": "q",
+        "observed_at": "2026-01-02T00:00:00Z",
+        "identifiers": [
+          {
+            "kind": "doi",
+            "value": "10.1000/b"
+          },
+          {
+            "kind": "doi",
+            "value": "10.1000/c"
+          }
+        ]
+      }
+    },
+    "expect": {
+      "intersection": [
+        "doi:10.1000/b"
+      ],
+      "left_only": [
+        "doi:10.1000/a"
+      ],
+      "right_only": [
+        "doi:10.1000/c"
+      ],
+      "jaccard": {
+        "numerator": 1,
+        "denominator": 3
+      }
+    },
+    "paraphrase": "Measure scholarly search result overlap across indexes"
+  },
+  {
+    "id": "D10",
+    "domain": "planning",
+    "prompt": "Estimate the critical path for this project schedule",
+    "route": "graph.critical_path",
+    "arguments": {
+      "durations": [
+        3,
+        5,
+        2,
+        1
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "expect": {
+      "duration": 9,
+      "path": [
+        0,
+        1,
+        3
+      ]
+    },
+    "paraphrase": null
+  },
+  {
+    "id": "D11",
+    "domain": "planning",
+    "prompt": "Find a minimum cost assignment of three technicians to jobs",
+    "route": "optimize.assignment",
+    "arguments": {
+      "costs": [
+        [
+          2,
+          9,
+          6
+        ],
+        [
+          8,
+          1,
+          7
+        ],
+        [
+          4,
+          5,
+          3
+        ]
+      ]
+    },
+    "expect": {
+      "assignment": [
+        0,
+        1,
+        2
+      ],
+      "cost": 6
+    },
+    "paraphrase": null
+  },
+  {
+    "id": "D12",
+    "domain": "writing",
+    "prompt": "Count words and characters in my short newsletter draft",
+    "route": "text.metrics",
+    "arguments": {
+      "text": "Hello team.\nReady now."
+    },
+    "expect": {
+      "words": 4,
+      "characters": 22,
+      "bytes": 22,
+      "lines": 2
+    },
+    "paraphrase": "Measure word count and characters in a draft"
+  },
+  {
+    "id": "W01",
+    "domain": "data",
+    "prompt": "Read my CSV and infer its column types",
+    "steps": [
+      {
+        "id": "parse",
+        "intent": "parse csv",
+        "arguments": {
+          "text": "sku,qty\nA,2\nB,4\n"
+        }
+      },
+      {
+        "id": "schema",
+        "intent": "infer table schema",
+        "arguments": {
+          "rows": {
+            "$ref": "parse",
+            "path": "/rows"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "row_count": 2,
+      "columns": [
+        {
+          "name": "qty",
+          "types": [
+            "string"
+          ],
+          "missing": 0,
+          "nulls": 0
+        },
+        {
+          "name": "sku",
+          "types": [
+            "string"
+          ],
+          "missing": 0,
+          "nulls": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "W02",
+    "domain": "data",
+    "prompt": "Deduplicate a list and export its records as CSV",
+    "steps": [
+      {
+        "id": "unique",
+        "intent": "deduplicate rows",
+        "arguments": {
+          "items": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ]
+        }
+      },
+      {
+        "id": "export",
+        "intent": "rows to csv",
+        "arguments": {
+          "rows": {
+            "$ref": "unique",
+            "path": "/items"
+          },
+          "columns": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "text": "id\nA\nB\n"
+    }
+  },
+  {
+    "id": "W03",
+    "domain": "planning",
+    "prompt": "Estimate forecast errors, then summarize the error metrics",
+    "steps": [
+      {
+        "id": "score",
+        "intent": "forecast error",
+        "arguments": {
+          "actual": [
+            4,
+            6,
+            8
+          ],
+          "predicted": [
+            6,
+            4,
+            8
+          ]
+        }
+      },
+      {
+        "id": "summary",
+        "intent": "average numbers",
+        "arguments": {
+          "values": [
+            {
+              "$ref": "score",
+              "path": "/mae"
+            },
+            {
+              "$ref": "score",
+              "path": "/rmse"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "mean": 1.4831632475943928,
+      "count": 2
+    }
+  },
+  {
+    "id": "W04",
+    "domain": "engineering",
+    "prompt": "Render release inventory to CSV and calculate its SHA-256",
+    "steps": [
+      {
+        "id": "report",
+        "intent": "rows to csv",
+        "arguments": {
+          "rows": [
+            {
+              "file": "a.txt"
+            },
+            {
+              "file": "b.txt"
+            }
+          ],
+          "columns": [
+            "file"
+          ]
+        }
+      },
+      {
+        "id": "digest",
+        "intent": "hash text",
+        "arguments": {
+          "text": {
+            "$ref": "report",
+            "path": "/text"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "sha256": "51b569d817019b4cb704ec77412a2f1997c2bd8b712ab7edbf37fe29d701ef04",
+      "bytes": 17
+    }
+  },
+  {
+    "id": "P01",
+    "domain": "public information",
+    "prompt": "Retrieve public GitHub repository metadata for pallets/flask",
+    "route": "github.repository",
+    "arguments": {
+      "repo": "pallets/flask"
+    },
+    "public": true
+  },
+  {
+    "id": "P02",
+    "domain": "public information",
+    "prompt": "Find earthquake events for January 1 through 2, 2024",
+    "route": "usgs.earthquake_query",
+    "arguments": {
+      "start": "2024-01-01",
+      "end": "2024-01-02"
+    },
+    "public": true
+  }
+]

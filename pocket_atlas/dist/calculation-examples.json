@@ -1,0 +1,1996 @@
+[
+  {
+    "record": "PTI-00062",
+    "name": "Holt trend forecast",
+    "route": "forecast.holt",
+    "input": {
+      "values": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "alpha": 0.5,
+      "beta": 0.4,
+      "horizon": 3
+    },
+    "result": {
+      "forecast": [
+        11,
+        13,
+        15
+      ],
+      "level": 9,
+      "trend": 2
+    }
+  },
+  {
+    "record": "PTI-00072",
+    "name": "Shortest path",
+    "route": "graph.shortest_path",
+    "input": {
+      "nodes": 4,
+      "edges": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          6
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ],
+      "start": 0,
+      "end": 3
+    },
+    "result": {
+      "path": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cost": 4,
+      "reachable": true
+    }
+  },
+  {
+    "record": "PTI-00082",
+    "name": "Frequency spectrum",
+    "route": "signal.spectrum",
+    "input": {
+      "values": [
+        1,
+        0,
+        -1,
+        0
+      ],
+      "sample_hz": 8
+    },
+    "result": {
+      "frequency_hz": [
+        0,
+        2,
+        4
+      ],
+      "amplitude": [
+        0,
+        1,
+        6.123233995736766e-17
+      ]
+    }
+  },
+  {
+    "record": "PTI-00013",
+    "name": "Linear regression",
+    "route": "math.linear_fit",
+    "input": {
+      "x": [
+        0,
+        1
+      ],
+      "y": [
+        -2,
+        1
+      ]
+    },
+    "result": {
+      "slope": 3,
+      "intercept": -2,
+      "r_squared": 1
+    }
+  },
+  {
+    "record": "PTI-00077",
+    "name": "Great-circle distance",
+    "route": "geo.great_circle",
+    "input": {
+      "from": [
+        0,
+        0
+      ],
+      "to": [
+        0,
+        90
+      ]
+    },
+    "result": {
+      "distance_km": 10007.55722101796,
+      "initial_bearing_degrees": 90
+    }
+  },
+  {
+    "record": "PTI-00085",
+    "name": "Capacitor voltage",
+    "route": "physics.rc_step",
+    "input": {
+      "ohm": 1000,
+      "farad": 0.001,
+      "initial_v": 0,
+      "supply_v": 5,
+      "seconds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "result": {
+      "time_constant_s": 1,
+      "voltage_v": [
+        0,
+        3.1606027941427883,
+        4.323323583816936
+      ]
+    }
+  },
+  {
+    "record": "PTI-00084",
+    "name": "Peak detection",
+    "route": "signal.peaks",
+    "input": {
+      "values": [
+        1,
+        3,
+        3,
+        1,
+        2,
+        0,
+        6,
+        0
+      ],
+      "threshold": 3
+    },
+    "result": {
+      "indices": [
+        1,
+        6
+      ],
+      "heights": [
+        3,
+        6
+      ]
+    }
+  },
+  {
+    "record": "PTI-00015",
+    "name": "Histogram",
+    "route": "math.histogram",
+    "input": {
+      "values": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "edges": [
+        0,
+        1,
+        2
+      ]
+    },
+    "result": {
+      "edges": [
+        0,
+        1,
+        2
+      ],
+      "counts": [
+        1,
+        5
+      ],
+      "outside": 0
+    }
+  },
+  {
+    "record": "PTI-00001",
+    "name": "Catalog overview",
+    "route": "pocket.overview",
+    "input": {},
+    "result": {
+      "counts": {
+        "tool": 3484,
+        "skill": 3334,
+        "repository": 153,
+        "plugin": 400,
+        "mcp": 38,
+        "ecosystem": 82,
+        "model": 16,
+        "space": 0,
+        "dataset": 0,
+        "workflow": 7,
+        "adapter": 89,
+        "recipe": 1,
+        "frontier": 68,
+        "plugin_lead": 654
+      }
+    }
+  },
+  {
+    "record": "PTI-00002",
+    "name": "Search the catalog",
+    "route": "pocket.search",
+    "input": {
+      "query": "Serena",
+      "kind": "adapter",
+      "limit": 2
+    },
+    "result": [
+      {
+        "id": "PTI-07697",
+        "name": "Serena",
+        "description": "Trace symbol references across a codebase before making a targeted edit.",
+        "route": "uv tool install -p 3.13 serena-agent==2.1.0 && serena init",
+        "require": null,
+        "license": "GPL-3.0-or-later for Serena application; SolidLSP component MIT",
+        "url": "https://github.com/oraios/serena",
+        "rev": "2.1.0",
+        "note": "official README says install via uv and avoid stale marketplace command; source-reviewed, install not run"
+      }
+    ]
+  },
+  {
+    "record": "PTI-00003",
+    "name": "Find an exact entry",
+    "route": "pocket.get",
+    "input": {
+      "query": "Serena",
+      "kind": "adapter"
+    },
+    "result": [
+      {
+        "id": "PTI-07697",
+        "name": "Serena",
+        "description": "Trace symbol references across a codebase before making a targeted edit.",
+        "route": "uv tool install -p 3.13 serena-agent==2.1.0 && serena init",
+        "require": null,
+        "license": "GPL-3.0-or-later for Serena application; SolidLSP component MIT",
+        "url": "https://github.com/oraios/serena",
+        "rev": "2.1.0",
+        "note": "official README says install via uv and avoid stale marketplace command; source-reviewed, install not run"
+      }
+    ]
+  },
+  {
+    "record": "PTI-00009",
+    "name": "Descriptive statistics",
+    "route": "math.summary",
+    "input": {
+      "values": [
+        1,
+        4,
+        6,
+        9,
+        10
+      ]
+    },
+    "result": {
+      "count": 5,
+      "sum": 30,
+      "mean": 6,
+      "median": 6,
+      "min": 1,
+      "max": 10,
+      "standard_deviation": 3.286335345030997
+    }
+  },
+  {
+    "record": "PTI-00010",
+    "name": "SHA-256 checksum",
+    "route": "math.sha256",
+    "input": {
+      "text": "Pocket to Infinity"
+    },
+    "result": {
+      "sha256": "8823c99b2d334e896c15dd159201088ae37004a0080821fa6fee4bc0bdb83a35"
+    }
+  },
+  {
+    "record": "PTI-00011",
+    "name": "Quantile",
+    "route": "math.quantile",
+    "input": {
+      "values": [
+        0,
+        2
+      ],
+      "q": 0.25
+    },
+    "result": {
+      "quantile": 0.5
+    }
+  },
+  {
+    "record": "PTI-00012",
+    "name": "Correlation",
+    "route": "math.correlation",
+    "input": {
+      "x": [
+        0,
+        1
+      ],
+      "y": [
+        -5,
+        -8
+      ]
+    },
+    "result": {
+      "correlation": -1
+    }
+  },
+  {
+    "record": "PTI-00014",
+    "name": "Investment returns",
+    "route": "math.returns",
+    "input": {
+      "values": [
+        100,
+        101,
+        100
+      ],
+      "kind": "simple"
+    },
+    "result": {
+      "returns": [
+        0.010000000000000009,
+        -0.00990099009900991
+      ]
+    }
+  },
+  {
+    "record": "PTI-00016",
+    "name": "JSON pointer",
+    "route": "data.json_pointer",
+    "input": {
+      "value": {
+        "a/b": {
+          "~x": [
+            0,
+            1
+          ]
+        }
+      },
+      "pointer": "/a~1b/~0x/1"
+    },
+    "result": {
+      "value": 1
+    }
+  },
+  {
+    "record": "PTI-00017",
+    "name": "Compare JSON",
+    "route": "data.json_diff",
+    "input": {
+      "left": {
+        "a": 1,
+        "b": 1
+      },
+      "right": {
+        "a": 2,
+        "c": 2
+      }
+    },
+    "result": {
+      "changes": [
+        {
+          "path": "/a",
+          "change": "changed",
+          "before": 1,
+          "after": 2
+        },
+        {
+          "path": "/b",
+          "change": "removed",
+          "before": 1
+        },
+        {
+          "path": "/c",
+          "change": "added",
+          "after": 2
+        }
+      ]
+    }
+  },
+  {
+    "record": "PTI-00018",
+    "name": "Deduplicate",
+    "route": "data.deduplicate",
+    "input": {
+      "items": [
+        1,
+        1,
+        2,
+        {
+          "x": 1
+        },
+        {
+          "x": 1
+        }
+      ]
+    },
+    "result": {
+      "items": [
+        1,
+        2,
+        {
+          "x": 1
+        }
+      ]
+    }
+  },
+  {
+    "record": "PTI-00019",
+    "name": "Group count",
+    "route": "data.group_count",
+    "input": {
+      "rows": [
+        {
+          "k": "a"
+        },
+        {
+          "k": "b"
+        },
+        {
+          "k": "b"
+        }
+      ],
+      "key": "k"
+    },
+    "result": {
+      "groups": [
+        {
+          "value": "a",
+          "count": 1
+        },
+        {
+          "value": "b",
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "record": "PTI-00020",
+    "name": "Join",
+    "route": "data.join",
+    "input": {
+      "left": [
+        {
+          "id": 1,
+          "a": 1
+        },
+        {
+          "id": 2,
+          "a": 2
+        }
+      ],
+      "right": [
+        {
+          "id": 1,
+          "b": 3
+        }
+      ],
+      "key": "id",
+      "kind": "left"
+    },
+    "result": {
+      "rows": [
+        {
+          "left": {
+            "id": 1,
+            "a": 1
+          },
+          "right": {
+            "id": 1,
+            "b": 3
+          }
+        },
+        {
+          "left": {
+            "id": 2,
+            "a": 2
+          },
+          "right": null
+        }
+      ]
+    }
+  },
+  {
+    "record": "PTI-00021",
+    "name": "Text statistics",
+    "route": "text.metrics",
+    "input": {
+      "text": "abc "
+    },
+    "result": {
+      "characters": 4,
+      "words": 1,
+      "lines": 1,
+      "bytes": 4
+    }
+  },
+  {
+    "record": "PTI-00022",
+    "name": "Lines",
+    "route": "text.lines",
+    "input": {
+      "text": "0",
+      "start": 1,
+      "limit": 1
+    },
+    "result": {
+      "lines": [
+        "0"
+      ],
+      "total": 1
+    }
+  },
+  {
+    "record": "PTI-00031",
+    "name": "Cumulative",
+    "route": "math.cumulative",
+    "input": {
+      "values": [
+        1,
+        2,
+        -1
+      ]
+    },
+    "result": {
+      "sums": [
+        1,
+        3,
+        2
+      ]
+    }
+  },
+  {
+    "record": "PTI-00032",
+    "name": "Moving average",
+    "route": "math.moving_average",
+    "input": {
+      "values": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "window": 2
+    },
+    "result": {
+      "averages": [
+        2,
+        4,
+        6
+      ]
+    }
+  },
+  {
+    "record": "PTI-00033",
+    "name": "Exponential moving average",
+    "route": "math.ema",
+    "input": {
+      "values": [
+        1,
+        5,
+        9
+      ],
+      "alpha": 0.5
+    },
+    "result": {
+      "ema": [
+        1,
+        3,
+        6
+      ]
+    }
+  },
+  {
+    "record": "PTI-00034",
+    "name": "Normalize",
+    "route": "math.normalize",
+    "input": {
+      "values": [
+        1,
+        3,
+        9
+      ]
+    },
+    "result": {
+      "normalized": [
+        0,
+        0.25,
+        1
+      ]
+    }
+  },
+  {
+    "record": "PTI-00035",
+    "name": "Standard scores",
+    "route": "math.zscore",
+    "input": {
+      "values": [
+        0,
+        2
+      ]
+    },
+    "result": {
+      "z_scores": [
+        -1,
+        1
+      ]
+    }
+  },
+  {
+    "record": "PTI-00036",
+    "name": "Covariance",
+    "route": "math.covariance",
+    "input": {
+      "x": [
+        1,
+        3
+      ],
+      "y": [
+        3,
+        9
+      ]
+    },
+    "result": {
+      "covariance": 3
+    }
+  },
+  {
+    "record": "PTI-00037",
+    "name": "Dot",
+    "route": "math.dot",
+    "input": {
+      "x": [
+        1,
+        2,
+        -1
+      ],
+      "y": [
+        3,
+        4,
+        1
+      ]
+    },
+    "result": {
+      "dot": 10
+    }
+  },
+  {
+    "record": "PTI-00038",
+    "name": "Matrix multiply",
+    "route": "math.matrix_multiply",
+    "input": {
+      "left": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "right": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    "result": {
+      "product": [
+        [
+          5,
+          2
+        ],
+        [
+          11,
+          4
+        ]
+      ]
+    }
+  },
+  {
+    "record": "PTI-00039",
+    "name": "Drawdown",
+    "route": "math.drawdown",
+    "input": {
+      "values": [
+        101,
+        121,
+        111,
+        131
+      ]
+    },
+    "result": {
+      "drawdown": [
+        0,
+        0,
+        -0.0826446280991735,
+        0
+      ],
+      "max_drawdown": 0.0826446280991735
+    }
+  },
+  {
+    "record": "PTI-00040",
+    "name": "Lag",
+    "route": "math.lag",
+    "input": {
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "period": 1
+    },
+    "result": {
+      "lagged": [
+        null,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "record": "PTI-00041",
+    "name": "Difference",
+    "route": "math.difference",
+    "input": {
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "period": 1
+    },
+    "result": {
+      "differences": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "record": "PTI-00042",
+    "name": "Rolling min and max",
+    "route": "math.rolling_minmax",
+    "input": {
+      "values": [
+        4,
+        1,
+        3
+      ],
+      "window": 2
+    },
+    "result": {
+      "min": [
+        1,
+        1
+      ],
+      "max": [
+        4,
+        3
+      ]
+    }
+  },
+  {
+    "record": "PTI-00043",
+    "name": "Weighted mean",
+    "route": "math.weighted_mean",
+    "input": {
+      "values": [
+        1,
+        5
+      ],
+      "weights": [
+        1,
+        3
+      ]
+    },
+    "result": {
+      "weighted_mean": 4
+    }
+  },
+  {
+    "record": "PTI-00044",
+    "name": "Rank",
+    "route": "math.rank",
+    "input": {
+      "values": [
+        4,
+        1,
+        4,
+        2
+      ]
+    },
+    "result": {
+      "ranks": [
+        3.5,
+        1,
+        3.5,
+        2
+      ]
+    }
+  },
+  {
+    "record": "PTI-00045",
+    "name": "Select",
+    "route": "data.select",
+    "input": {
+      "rows": [
+        {
+          "id": 1,
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "keys": [
+        "id",
+        "y"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "id": 1,
+          "y": 3
+        }
+      ]
+    }
+  },
+  {
+    "record": "PTI-00046",
+    "name": "Filter",
+    "route": "data.filter",
+    "input": {
+      "rows": [
+        {
+          "k": 1,
+          "x": 1
+        },
+        {
+          "k": 2
+        },
+        {
+          "k": 1,
+          "x": 2
+        }
+      ],
+      "key": "k",
+      "equals": 1
+    },
+    "result": {
+      "rows": [
+        {
+          "k": 1,
+          "x": 1
+        },
+        {
+          "k": 1,
+          "x": 2
+        }
+      ]
+    }
+  },
+  {
+    "record": "PTI-00047",
+    "name": "Sort",
+    "route": "data.sort",
+    "input": {
+      "rows": [
+        {
+          "k": 3
+        },
+        {
+          "k": 1
+        },
+        {
+          "k": 2
+        }
+      ],
+      "key": "k",
+      "descending": false
+    },
+    "result": {
+      "rows": [
+        {
+          "k": 1
+        },
+        {
+          "k": 2
+        },
+        {
+          "k": 3
+        }
+      ]
+    }
+  },
+  {
+    "record": "PTI-00048",
+    "name": "Aggregate",
+    "route": "data.aggregate",
+    "input": {
+      "rows": [
+        {
+          "k": "a",
+          "v": 1
+        },
+        {
+          "k": "b",
+          "v": 2
+        },
+        {
+          "k": "a",
+          "v": 3
+        }
+      ],
+      "group": "k",
+      "value": "v"
+    },
+    "result": {
+      "groups": [
+        {
+          "group": "a",
+          "count": 2,
+          "sum": 4,
+          "mean": 2
+        },
+        {
+          "group": "b",
+          "count": 1,
+          "sum": 2,
+          "mean": 2
+        }
+      ]
+    }
+  },
+  {
+    "record": "PTI-00049",
+    "name": "Parse CSV",
+    "route": "data.csv_parse",
+    "input": {
+      "text": "id,label\r\n1,\"a,b\"\r\n2,\"say \"\"hi\"\"\"\r\n"
+    },
+    "result": {
+      "columns": [
+        "id",
+        "label"
+      ],
+      "rows": [
+        {
+          "id": "1",
+          "label": "a,b"
+        },
+        {
+          "id": "2",
+          "label": "say \"hi\""
+        }
+      ]
+    }
+  },
+  {
+    "record": "PTI-00050",
+    "name": "Create CSV",
+    "route": "data.csv_render",
+    "input": {
+      "rows": [
+        {
+          "id": 1,
+          "label": "a,b"
+        },
+        {
+          "id": 2,
+          "label": "say \"hi\""
+        }
+      ],
+      "columns": [
+        "id",
+        "label"
+      ]
+    },
+    "result": {
+      "text": "id,label\r\n1,\"a,b\"\r\n2,\"say \"\"hi\"\"\""
+    }
+  },
+  {
+    "record": "PTI-00051",
+    "name": "Pivot",
+    "route": "data.pivot",
+    "input": {
+      "rows": [
+        {
+          "r": "a",
+          "c": "x",
+          "v": 1
+        },
+        {
+          "r": "a",
+          "c": "y",
+          "v": 2
+        },
+        {
+          "r": "b",
+          "c": "x",
+          "v": 3
+        }
+      ],
+      "row": "r",
+      "column": "c",
+      "value": "v"
+    },
+    "result": {
+      "columns": [
+        "r",
+        "x",
+        "y"
+      ],
+      "rows": [
+        {
+          "r": "a",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "r": "b",
+          "x": 3
+        }
+      ]
+    }
+  },
+  {
+    "record": "PTI-00052",
+    "name": "Unpivot",
+    "route": "data.unpivot",
+    "input": {
+      "rows": [
+        {
+          "id": 1,
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "id_key": "id",
+      "columns": [
+        "x",
+        "y"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "id": 1,
+          "column": "x",
+          "value": 2
+        },
+        {
+          "id": 1,
+          "column": "y",
+          "value": 3
+        }
+      ]
+    }
+  },
+  {
+    "record": "PTI-00053",
+    "name": "Find",
+    "route": "text.find",
+    "input": {
+      "text": "xabxab",
+      "query": "ab"
+    },
+    "result": {
+      "count": 2,
+      "offsets": [
+        1,
+        4
+      ]
+    }
+  },
+  {
+    "record": "PTI-00054",
+    "name": "Replace",
+    "route": "text.replace",
+    "input": {
+      "text": "az",
+      "old": "a",
+      "new": "b",
+      "limit": 1
+    },
+    "result": {
+      "text": "bz",
+      "count": 1
+    }
+  },
+  {
+    "record": "PTI-00055",
+    "name": "Ngrams",
+    "route": "text.ngrams",
+    "input": {
+      "text": "abc",
+      "n": 2
+    },
+    "result": {
+      "counts": {
+        "ab": 1,
+        "bc": 1
+      }
+    }
+  },
+  {
+    "record": "PTI-00056",
+    "name": "Topological sort",
+    "route": "graph.toposort",
+    "input": {
+      "nodes": [
+        "a1",
+        "b",
+        "c"
+      ],
+      "edges": [
+        [
+          "a1",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ]
+    },
+    "result": {
+      "order": [
+        "a1",
+        "b",
+        "c"
+      ]
+    }
+  },
+  {
+    "record": "PTI-00057",
+    "name": "Wilson interval",
+    "route": "stats.wilson",
+    "input": {
+      "successes": 5,
+      "trials": 10
+    },
+    "result": {
+      "rate": 0.5,
+      "lower": 0.23659309051256927,
+      "upper": 0.7634069094874307,
+      "confidence": 0.95
+    }
+  },
+  {
+    "record": "PTI-00058",
+    "name": "Shannon entropy",
+    "route": "stats.entropy",
+    "input": {
+      "counts": [
+        2,
+        2,
+        0,
+        4
+      ]
+    },
+    "result": {
+      "bits": 1.5,
+      "effective_categories": 2.8284271247461903
+    }
+  },
+  {
+    "record": "PTI-00059",
+    "name": "Classification",
+    "route": "stats.classification",
+    "input": {
+      "actual": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "predicted": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "result": {
+      "accuracy": 0.6,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666,
+      "tp": 2,
+      "fp": 1,
+      "tn": 1,
+      "fn": 1
+    }
+  },
+  {
+    "record": "PTI-00060",
+    "name": "Spearman",
+    "route": "stats.spearman",
+    "input": {
+      "x": [
+        3,
+        1,
+        1,
+        2
+      ],
+      "y": [
+        0,
+        3,
+        3,
+        1
+      ]
+    },
+    "result": {
+      "spearman": -1
+    }
+  },
+  {
+    "record": "PTI-00061",
+    "name": "Outlier detection",
+    "route": "stats.outliers",
+    "input": {
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        100
+      ]
+    },
+    "result": {
+      "indices": [
+        4
+      ],
+      "outliers": [
+        100
+      ],
+      "lower": -1,
+      "upper": 7
+    }
+  },
+  {
+    "record": "PTI-00063",
+    "name": "Seasonal naive",
+    "route": "forecast.seasonal_naive",
+    "input": {
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "period": 3,
+      "horizon": 5
+    },
+    "result": {
+      "forecast": [
+        3,
+        4,
+        5,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "record": "PTI-00064",
+    "name": "Forecast errors",
+    "route": "forecast.errors",
+    "input": {
+      "actual": [
+        1,
+        4,
+        3
+      ],
+      "predicted": [
+        2,
+        2,
+        4
+      ]
+    },
+    "result": {
+      "mae": 1.3333333333333333,
+      "rmse": 1.4142135623730951,
+      "bias": 0
+    }
+  },
+  {
+    "record": "PTI-00065",
+    "name": "Autocorrelation",
+    "route": "forecast.autocorrelation",
+    "input": {
+      "values": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lags": 3
+    },
+    "result": {
+      "autocorrelation": [
+        1,
+        0.25,
+        -0.3,
+        -0.45
+      ]
+    }
+  },
+  {
+    "record": "PTI-00066",
+    "name": "Split mean",
+    "route": "forecast.split_mean",
+    "input": {
+      "values": [
+        2,
+        2,
+        2,
+        8,
+        8
+      ],
+      "min_segment": 2
+    },
+    "result": {
+      "index": 3,
+      "before": 2,
+      "after": 8,
+      "gain": 43.199999999999996
+    }
+  },
+  {
+    "record": "PTI-00067",
+    "name": "Trapezoidal integration",
+    "route": "numerics.integrate",
+    "input": {
+      "x": [
+        0,
+        1,
+        3
+      ],
+      "y": [
+        1,
+        3,
+        7
+      ]
+    },
+    "result": {
+      "integral": 12
+    }
+  },
+  {
+    "record": "PTI-00068",
+    "name": "Gradient",
+    "route": "numerics.gradient",
+    "input": {
+      "values": [
+        0,
+        1,
+        4,
+        9,
+        16
+      ],
+      "spacing": 1
+    },
+    "result": {
+      "gradient": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ]
+    }
+  },
+  {
+    "record": "PTI-00069",
+    "name": "Interpolate",
+    "route": "numerics.interpolate",
+    "input": {
+      "x": [
+        0,
+        1,
+        3
+      ],
+      "y": [
+        2,
+        5,
+        9
+      ],
+      "points": [
+        0,
+        0.25,
+        2,
+        3
+      ]
+    },
+    "result": {
+      "values": [
+        2,
+        2.75,
+        7,
+        9
+      ]
+    }
+  },
+  {
+    "record": "PTI-00070",
+    "name": "Linear equation solver",
+    "route": "numerics.solve",
+    "input": {
+      "matrix": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "rhs": [
+        4,
+        7
+      ]
+    },
+    "result": {
+      "solution": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "record": "PTI-00071",
+    "name": "Principal axis",
+    "route": "numerics.principal_axis",
+    "input": {
+      "x": [
+        -1,
+        0,
+        1
+      ],
+      "y": [
+        -1,
+        0,
+        1
+      ]
+    },
+    "result": {
+      "center": [
+        0,
+        0
+      ],
+      "angle_degrees": 45,
+      "variances": [
+        1.3333333333333333,
+        0
+      ]
+    }
+  },
+  {
+    "record": "PTI-00073",
+    "name": "Components",
+    "route": "graph.components",
+    "input": {
+      "nodes": 6,
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    "result": {
+      "count": 3,
+      "components": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          4
+        ]
+      ]
+    }
+  },
+  {
+    "record": "PTI-00074",
+    "name": "Spanning tree",
+    "route": "graph.spanning_tree",
+    "input": {
+      "nodes": 3,
+      "edges": [
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ]
+    },
+    "result": {
+      "cost": 3,
+      "edges": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "record": "PTI-00075",
+    "name": "Matching",
+    "route": "graph.matching",
+    "input": {
+      "left": 2,
+      "right": 2,
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "result": {
+      "pairs": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "size": 2
+    }
+  },
+  {
+    "record": "PTI-00076",
+    "name": "Critical path",
+    "route": "graph.critical_path",
+    "input": {
+      "durations": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "result": {
+      "duration": 7,
+      "critical_path": [
+        0,
+        2,
+        3
+      ],
+      "start": [
+        0,
+        2,
+        2,
+        6
+      ],
+      "finish": [
+        2,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  {
+    "record": "PTI-00078",
+    "name": "Map tile coordinates",
+    "route": "geo.map_tile",
+    "input": {
+      "lat": 0,
+      "lon": 0,
+      "zoom": 6
+    },
+    "result": {
+      "x": 32,
+      "y": 32,
+      "zoom": 6
+    }
+  },
+  {
+    "record": "PTI-00079",
+    "name": "Polygon",
+    "route": "geometry.polygon",
+    "input": {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "result": {
+      "area": 12,
+      "perimeter": 14,
+      "centroid": [
+        2,
+        1.5
+      ]
+    }
+  },
+  {
+    "record": "PTI-00080",
+    "name": "Convex hull",
+    "route": "geometry.convex_hull",
+    "input": {
+      "points": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "result": {
+      "hull": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "record": "PTI-00081",
+    "name": "Nearest path",
+    "route": "geometry.nearest_path",
+    "input": {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "point": [
+        4,
+        3
+      ]
+    },
+    "result": {
+      "projection": [
+        2,
+        3
+      ],
+      "distance": 2,
+      "segment": 1,
+      "distance_along_path": 5
+    }
+  },
+  {
+    "record": "PTI-00083",
+    "name": "Signal convolution",
+    "route": "signal.convolve",
+    "input": {
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "kernel": [
+        1,
+        -1
+      ]
+    },
+    "result": {
+      "output": [
+        1,
+        1,
+        1,
+        -3
+      ]
+    }
+  },
+  {
+    "record": "PTI-00086",
+    "name": "Heat flow through a wall",
+    "route": "physics.wall_heat",
+    "input": {
+      "layers": [
+        [
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.1
+        ]
+      ],
+      "area_m2": 6,
+      "inside_c": 25,
+      "outside_c": 10
+    },
+    "result": {
+      "resistance_m2_k_per_w": 3,
+      "flux_w_per_m2": 5,
+      "heat_flow_w": 30
+    }
+  },
+  {
+    "record": "PTI-00087",
+    "name": "Knapsack optimizer",
+    "route": "optimize.knapsack",
+    "input": {
+      "weights": [
+        10,
+        20,
+        30
+      ],
+      "values": [
+        60,
+        100,
+        120
+      ],
+      "capacity": 50
+    },
+    "result": {
+      "value": 220,
+      "weight": 50,
+      "indices": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "record": "PTI-00088",
+    "name": "Schedule",
+    "route": "optimize.schedule",
+    "input": {
+      "jobs": [
+        [
+          0,
+          2,
+          5
+        ],
+        [
+          0,
+          5,
+          7
+        ],
+        [
+          2,
+          4,
+          5
+        ],
+        [
+          3,
+          5,
+          1
+        ]
+      ]
+    },
+    "result": {
+      "value": 10,
+      "indices": [
+        0,
+        2
+      ]
+    }
+  },
+  {
+    "record": "PTI-00089",
+    "name": "Union",
+    "route": "interval.union",
+    "input": {
+      "intervals": [
+        [
+          1,
+          3
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          6,
+          8
+        ]
+      ]
+    },
+    "result": {
+      "intervals": [
+        [
+          1,
+          4
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "coverage": 6
+    }
+  },
+  {
+    "record": "PTI-00090",
+    "name": "Edit distance",
+    "route": "text.edit_distance",
+    "input": {
+      "left": "kitten",
+      "right": "sitting"
+    },
+    "result": {
+      "distance": 3
+    }
+  },
+  {
+    "record": "PTI-00091",
+    "name": "Common substring",
+    "route": "text.common_substring",
+    "input": {
+      "left": "blue sky",
+      "right": "night sky"
+    },
+    "result": {
+      "substring": " sky",
+      "length": 4,
+      "left_offset": 4,
+      "right_offset": 5
+    }
+  }
+]

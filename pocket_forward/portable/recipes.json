@@ -1,0 +1,2320 @@
+[
+  {
+    "route": "workflow.csv_excel",
+    "description": "Turn a CSV into an editable Excel workbook. Text and leading zeroes are preserved.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "table",
+          "route": "data.csv_parse",
+          "arguments": {
+            "text": "Site,Depth,Reading\nCliff,25,19.8\nReef,30,21.2\nCove,15,20.7\n"
+          }
+        },
+        {
+          "id": "export",
+          "route": "doc.xlsx_create",
+          "arguments": {
+            "headers": {
+              "$ref": "table",
+              "path": "/columns"
+            },
+            "rows": {
+              "$ref": "table",
+              "path": "/rows"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "table.text"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.csv_report",
+    "description": "Cast measurements, summarise each site and turn the grouped results into a printable table.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "table",
+          "route": "data.csv_parse",
+          "arguments": {
+            "text": "Site,Count\nNorth,10\nNorth,2\nSouth,8\n"
+          }
+        },
+        {
+          "id": "cast",
+          "route": "data.cast_columns",
+          "arguments": {
+            "rows": {
+              "$ref": "table",
+              "path": "/rows"
+            },
+            "types": {
+              "Count": "number"
+            }
+          }
+        },
+        {
+          "id": "totals",
+          "route": "data.aggregate",
+          "arguments": {
+            "rows": {
+              "$ref": "cast",
+              "path": "/rows"
+            },
+            "group": "Site",
+            "value": "Count"
+          }
+        },
+        {
+          "id": "report",
+          "route": "doc.web_table",
+          "arguments": {
+            "title": "Site totals",
+            "headers": [
+              "key",
+              "count",
+              "sum",
+              "mean"
+            ],
+            "rows": {
+              "$ref": "totals",
+              "path": "/groups"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text",
+        "types",
+        "group",
+        "value"
+      ],
+      "bindings": {
+        "text": [
+          "table.text"
+        ],
+        "types": [
+          "cast.types"
+        ],
+        "group": [
+          "totals.group"
+        ],
+        "value": [
+          "totals.value"
+        ],
+        "title": [
+          "report.title"
+        ],
+        "headers": [
+          "report.headers"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.code_inventory",
+    "description": "Turn Python import statements into a spreadsheet without running the supplied code.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "parse",
+          "route": "source.python_imports",
+          "arguments": {
+            "code": "from collections import Counter\nimport math as m\n"
+          }
+        },
+        {
+          "id": "file",
+          "route": "doc.xlsx_create",
+          "arguments": {
+            "sheet": "Dependencies",
+            "headers": {
+              "$ref": "parse",
+              "path": "/columns"
+            },
+            "rows": {
+              "$ref": "parse",
+              "path": "/imports"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "code"
+      ],
+      "bindings": {
+        "code": [
+          "parse.code"
+        ],
+        "sheet": [
+          "file.sheet"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.swatch_book",
+    "description": "Generate a color ramp and build an Adobe Swatch Exchange file.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "gradient",
+          "route": "palette.gradient",
+          "arguments": {
+            "stops": [
+              "#081D37",
+              "#20C4DC",
+              "#FDE5A0"
+            ],
+            "steps": 9
+          }
+        },
+        {
+          "id": "file",
+          "route": "palette.ase",
+          "arguments": {
+            "colors": {
+              "$ref": "gradient",
+              "path": "/colors"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "stops"
+      ],
+      "bindings": {
+        "stops": [
+          "gradient.stops"
+        ],
+        "steps": [
+          "gradient.steps"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.notes_brief",
+    "description": "Extract key sentences from notes and create an editable Word brief.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "extract",
+          "route": "retrieve.summarize",
+          "arguments": {
+            "sentences": [
+              "Oxygen sensor A passed calibration.",
+              "Sensor B needs calibration.",
+              "The team will retest sensor B on Monday."
+            ],
+            "k": 2
+          }
+        },
+        {
+          "id": "report",
+          "route": "doc.docx_create",
+          "arguments": {
+            "title": "Field notes",
+            "paragraphs": [
+              {
+                "$ref": "extract",
+                "path": "/summary"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "sentences",
+        "title"
+      ],
+      "bindings": {
+        "sentences": [
+          "extract.sentences"
+        ],
+        "k": [
+          "extract.k"
+        ],
+        "title": [
+          "report.title"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.code_review",
+    "description": "Read a registered tool's Python source and inspect the signature without executing it.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "read",
+          "route": "rea.source",
+          "arguments": {
+            "route": "ml.adjusted_rand"
+          }
+        },
+        {
+          "id": "analyze",
+          "route": "source.python_signatures",
+          "arguments": {
+            "code": {
+              "$ref": "read",
+              "path": "/source"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "route"
+      ],
+      "bindings": {
+        "route": [
+          "read.route"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.stock_policy",
+    "description": "Estimate demand and dispersion from observations, then calculate a replenishment trigger.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "daily",
+          "route": "math.summary",
+          "arguments": {
+            "values": [
+              10,
+              8,
+              12,
+              11,
+              14,
+              9,
+              6
+            ]
+          }
+        },
+        {
+          "id": "order",
+          "route": "stock.reorder_point",
+          "arguments": {
+            "days": 5,
+            "service": 0.95,
+            "daily_mean": {
+              "$ref": "daily",
+              "path": "/mean"
+            },
+            "daily_sd": {
+              "$ref": "daily",
+              "path": "/population_stddev"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "values",
+        "days",
+        "service"
+      ],
+      "bindings": {
+        "values": [
+          "daily.values"
+        ],
+        "days": [
+          "order.days"
+        ],
+        "service": [
+          "order.service"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.sheet_plan",
+    "description": "Lay out parts on sheets with gaps and rotation, then draw the placements as a dimensioned SVG.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "nest",
+          "route": "layout.nest",
+          "arguments": {
+            "sheet": [
+              240,
+              120
+            ],
+            "parts": [
+              [
+                115,
+                70
+              ],
+              [
+                100,
+                50
+              ],
+              [
+                90,
+                50
+              ],
+              [
+                70,
+                42
+              ],
+              [
+                66,
+                60
+              ],
+              [
+                45,
+                36
+              ]
+            ],
+            "gap": 2
+          }
+        },
+        {
+          "id": "render",
+          "route": "layout.sheet_svg",
+          "arguments": {
+            "sheet": {
+              "$ref": "nest",
+              "path": "/sheet"
+            },
+            "placements": {
+              "$ref": "nest",
+              "path": "/placements"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "sheet",
+        "parts"
+      ],
+      "bindings": {
+        "sheet": [
+          "nest.sheet"
+        ],
+        "parts": [
+          "nest.parts"
+        ],
+        "gap": [
+          "nest.gap"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.carton_plan",
+    "description": "Pack a carton with full support and draw an isometric study of the result.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "pack",
+          "route": "layout.cargo",
+          "arguments": {
+            "carton": [
+              10,
+              8,
+              8
+            ],
+            "boxes": [
+              [
+                6,
+                4,
+                4
+              ],
+              [
+                4,
+                4,
+                4
+              ],
+              [
+                5,
+                4,
+                4
+              ],
+              [
+                5,
+                4,
+                4
+              ],
+              [
+                7,
+                3,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "render",
+          "route": "layout.cargo_svg",
+          "arguments": {
+            "carton": {
+              "$ref": "pack",
+              "path": "/carton"
+            },
+            "placements": {
+              "$ref": "pack",
+              "path": "/placements"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "carton",
+        "boxes"
+      ],
+      "bindings": {
+        "carton": [
+          "pack.carton"
+        ],
+        "boxes": [
+          "pack.boxes"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.cluster_quality",
+    "description": "Assign data points to clusters, then measure separation independently with pointwise silhouettes.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "fit",
+          "route": "learn.kmeans",
+          "arguments": {
+            "x": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                9,
+                9
+              ],
+              [
+                10,
+                9
+              ],
+              [
+                11,
+                10
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "k": 2
+          }
+        },
+        {
+          "id": "score",
+          "route": "learn.silhouette",
+          "arguments": {
+            "x": {
+              "$ref": "fit",
+              "path": "/samples"
+            },
+            "labels": {
+              "$ref": "fit",
+              "path": "/labels"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "x",
+        "k"
+      ],
+      "bindings": {
+        "x": [
+          "fit.x"
+        ],
+        "k": [
+          "fit.k"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.csv_heatmap",
+    "description": "Parse CSV, type a measure, pivot across two dimensions and draw a heatmap. Missing combinations use zero.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "input",
+          "route": "data.csv_parse",
+          "arguments": {
+            "text": "Port,Month,Tonnes\nNorth,May,14\nPier,May,35\nPort,May,24\nNorth,June,26\nPier,June,19\nNorth,May,7\nPort,June,13\nNorth,July,40\nPort,July,16\nPier,July,31"
+          }
+        },
+        {
+          "id": "typed",
+          "route": "table.normalize",
+          "arguments": {
+            "headers": {
+              "$ref": "input",
+              "path": "/columns"
+            },
+            "rows": {
+              "$ref": "input",
+              "path": "/rows"
+            },
+            "types": {
+              "Tonnes": "number"
+            },
+            "trim": true
+          }
+        },
+        {
+          "id": "cross",
+          "route": "table.pivot",
+          "arguments": {
+            "headers": {
+              "$ref": "typed",
+              "path": "/headers"
+            },
+            "rows": {
+              "$ref": "typed",
+              "path": "/rows"
+            },
+            "index": [
+              "Port"
+            ],
+            "column": "Month",
+            "value": "Tonnes",
+            "aggregate": "sum",
+            "fill_zero": true
+          }
+        },
+        {
+          "id": "draw",
+          "route": "plot.heatmap",
+          "arguments": {
+            "rows": {
+              "$ref": "cross",
+              "path": "/labels"
+            },
+            "columns": {
+              "$ref": "cross",
+              "path": "/categories"
+            },
+            "values": {
+              "$ref": "cross",
+              "path": "/values"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text",
+        "types",
+        "index",
+        "column",
+        "value"
+      ],
+      "bindings": {
+        "text": [
+          "input.text"
+        ],
+        "types": [
+          "typed.types"
+        ],
+        "trim": [
+          "typed.trim"
+        ],
+        "index": [
+          "cross.index"
+        ],
+        "column": [
+          "cross.column"
+        ],
+        "value": [
+          "cross.value"
+        ],
+        "aggregate": [
+          "cross.aggregate"
+        ],
+        "fill_zero": [
+          "cross.fill_zero"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.csv_crosstab",
+    "description": "Roll up CSV by dimension and export an editable Excel cross-tab. Check the fill rule for missing groups.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "input",
+          "route": "data.csv_parse",
+          "arguments": {
+            "text": "Port,Month,Tonnes\nNorth,May,14\nPier,May,35\nPort,May,24\nNorth,June,26\nPier,June,19\nNorth,May,7\nPort,June,13\nNorth,July,40\nPort,July,16\nPier,July,31"
+          }
+        },
+        {
+          "id": "typed",
+          "route": "table.normalize",
+          "arguments": {
+            "headers": {
+              "$ref": "input",
+              "path": "/columns"
+            },
+            "rows": {
+              "$ref": "input",
+              "path": "/rows"
+            },
+            "types": {
+              "Tonnes": "number"
+            },
+            "trim": true
+          }
+        },
+        {
+          "id": "cross",
+          "route": "table.pivot",
+          "arguments": {
+            "headers": {
+              "$ref": "typed",
+              "path": "/headers"
+            },
+            "rows": {
+              "$ref": "typed",
+              "path": "/rows"
+            },
+            "index": [
+              "Port"
+            ],
+            "column": "Month",
+            "value": "Tonnes",
+            "aggregate": "sum",
+            "fill_zero": true
+          }
+        },
+        {
+          "id": "export",
+          "route": "doc.xlsx_create",
+          "arguments": {
+            "headers": {
+              "$ref": "cross",
+              "path": "/headers"
+            },
+            "rows": {
+              "$ref": "cross",
+              "path": "/rows"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text",
+        "types",
+        "index",
+        "column",
+        "value"
+      ],
+      "bindings": {
+        "text": [
+          "input.text"
+        ],
+        "types": [
+          "typed.types"
+        ],
+        "trim": [
+          "typed.trim"
+        ],
+        "index": [
+          "cross.index"
+        ],
+        "column": [
+          "cross.column"
+        ],
+        "value": [
+          "cross.value"
+        ],
+        "aggregate": [
+          "cross.aggregate"
+        ],
+        "fill_zero": [
+          "cross.fill_zero"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.monthly_report",
+    "description": "Convert units and rates, group a CSV, calculate multiple measures and save as an ODS report.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "imported",
+          "route": "data.csv_parse",
+          "arguments": {
+            "text": "Region,Rate,Units\nSouth,10%,80\nSouth,50%,90\nNorth,25%,66\nNorth,14%,15"
+          }
+        },
+        {
+          "id": "types",
+          "route": "table.normalize",
+          "arguments": {
+            "headers": {
+              "$ref": "imported",
+              "path": "/columns"
+            },
+            "rows": {
+              "$ref": "imported",
+              "path": "/rows"
+            },
+            "types": {
+              "Rate": "percent",
+              "Units": "integer"
+            }
+          }
+        },
+        {
+          "id": "report",
+          "route": "table.summarize",
+          "arguments": {
+            "headers": {
+              "$ref": "types",
+              "path": "/headers"
+            },
+            "rows": {
+              "$ref": "types",
+              "path": "/rows"
+            },
+            "group": [
+              "Region"
+            ],
+            "measures": [
+              [
+                "Rate",
+                "mean",
+                "Mean rate"
+              ],
+              [
+                "Units",
+                "sum",
+                "Units"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "export",
+          "route": "doc.ods_create",
+          "arguments": {
+            "headers": {
+              "$ref": "report",
+              "path": "/headers"
+            },
+            "rows": {
+              "$ref": "report",
+              "path": "/rows"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text",
+        "types",
+        "group",
+        "measures"
+      ],
+      "bindings": {
+        "text": [
+          "imported.text"
+        ],
+        "types": [
+          "types.types"
+        ],
+        "group": [
+          "report.group"
+        ],
+        "measures": [
+          "report.measures"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.audit_records",
+    "description": "Check inventory types, bounds and unique IDs. Export only the flagged records as guarded CSV.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "checks",
+          "route": "table.quality",
+          "arguments": {
+            "headers": [
+              "ID",
+              "Qty"
+            ],
+            "rows": [
+              [
+                "01",
+                1
+              ],
+              [
+                "02",
+                -3
+              ],
+              [
+                "01",
+                4
+              ],
+              [
+                "03",
+                0
+              ]
+            ],
+            "keys": [
+              "ID"
+            ],
+            "rules": {
+              "Qty": {
+                "type": "integer",
+                "min": 0,
+                "required": true
+              }
+            }
+          }
+        },
+        {
+          "id": "export",
+          "route": "doc.delimited_file",
+          "arguments": {
+            "headers": {
+              "$ref": "checks",
+              "path": "/headers"
+            },
+            "rows": {
+              "$ref": "checks",
+              "path": "/rows"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "headers",
+        "rows",
+        "keys",
+        "rules"
+      ],
+      "bindings": {
+        "headers": [
+          "checks.headers"
+        ],
+        "rows": [
+          "checks.rows"
+        ],
+        "keys": [
+          "checks.keys"
+        ],
+        "rules": [
+          "checks.rules"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.variance_sheet",
+    "description": "Compare two inventories by ID and export additions, removals and cell deltas to Excel.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "changes",
+          "route": "table.reconcile",
+          "arguments": {
+            "headers": [
+              "ID",
+              "Units"
+            ],
+            "rows": [
+              [
+                "01",
+                3
+              ],
+              [
+                "02",
+                5
+              ],
+              [
+                "04",
+                10
+              ]
+            ],
+            "keys": [
+              "ID"
+            ],
+            "right_headers": [
+              "ID",
+              "Units"
+            ],
+            "right_rows": [
+              [
+                "02",
+                6
+              ],
+              [
+                "03",
+                7
+              ],
+              [
+                "04",
+                10
+              ]
+            ]
+          }
+        },
+        {
+          "id": "export",
+          "route": "doc.xlsx_create",
+          "arguments": {
+            "headers": {
+              "$ref": "changes",
+              "path": "/headers"
+            },
+            "rows": {
+              "$ref": "changes",
+              "path": "/rows"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "headers",
+        "rows",
+        "keys",
+        "right_headers",
+        "right_rows"
+      ],
+      "bindings": {
+        "headers": [
+          "changes.headers"
+        ],
+        "rows": [
+          "changes.rows"
+        ],
+        "keys": [
+          "changes.keys"
+        ],
+        "right_headers": [
+          "changes.right_headers"
+        ],
+        "right_rows": [
+          "changes.right_rows"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.enrich_orders",
+    "description": "Match orders to a reference table with a checked many-to-one join, then export a Markdown table.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "combine",
+          "route": "table.join",
+          "arguments": {
+            "headers": [
+              "Code",
+              "Count"
+            ],
+            "rows": [
+              [
+                "A1",
+                30
+              ],
+              [
+                "C2",
+                1
+              ],
+              [
+                "A1",
+                15
+              ]
+            ],
+            "keys": [
+              "Code"
+            ],
+            "right_headers": [
+              "Code",
+              "Product"
+            ],
+            "right_rows": [
+              [
+                "A1",
+                "Fabric"
+              ],
+              [
+                "C2",
+                "Thread"
+              ]
+            ],
+            "how": "left",
+            "cardinality": "many_to_one"
+          }
+        },
+        {
+          "id": "write",
+          "route": "doc.markdown_table",
+          "arguments": {
+            "headers": {
+              "$ref": "combine",
+              "path": "/headers"
+            },
+            "rows": {
+              "$ref": "combine",
+              "path": "/rows"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "headers",
+        "rows",
+        "keys",
+        "right_headers",
+        "right_rows"
+      ],
+      "bindings": {
+        "headers": [
+          "combine.headers"
+        ],
+        "rows": [
+          "combine.rows"
+        ],
+        "keys": [
+          "combine.keys"
+        ],
+        "right_headers": [
+          "combine.right_headers"
+        ],
+        "right_rows": [
+          "combine.right_rows"
+        ],
+        "how": [
+          "combine.how"
+        ],
+        "cardinality": [
+          "combine.cardinality"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.pendulum_lab",
+    "description": "Simulate a damped nonlinear pendulum and chart its trajectory, angle and angular speed together.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "simulation",
+          "route": "dynamics.pendulum_motion",
+          "arguments": {
+            "length_m": 1.3,
+            "angle_deg": 65,
+            "duration_s": 12,
+            "samples": 144,
+            "drag_per_s": 0.16
+          }
+        },
+        {
+          "id": "diagram",
+          "route": "dynamics.phase_svg",
+          "arguments": {
+            "rows": {
+              "$ref": "simulation",
+              "path": "/rows"
+            },
+            "x_label": "Angle (deg)",
+            "y_label": "Rate (rad/s)",
+            "time_label": "Time (s)"
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "length_m",
+        "angle_deg",
+        "duration_s"
+      ],
+      "bindings": {
+        "length_m": [
+          "simulation.length_m"
+        ],
+        "angle_deg": [
+          "simulation.angle_deg"
+        ],
+        "duration_s": [
+          "simulation.duration_s"
+        ],
+        "samples": [
+          "simulation.samples"
+        ],
+        "x_label": [
+          "diagram.x_label"
+        ],
+        "y_label": [
+          "diagram.y_label"
+        ],
+        "time_label": [
+          "diagram.time_label"
+        ],
+        "drag_per_s": [
+          "simulation.drag_per_s"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.solar_ledger",
+    "description": "Model a solar water heater from weather and draw-off data, then export time, temperatures and energy flows to Excel.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "collector",
+          "route": "dynamics.solar_collector",
+          "arguments": {
+            "area_m2": 2,
+            "storage_l": 125,
+            "initial_c": [
+              20,
+              20
+            ],
+            "weather": [
+              [
+                1800,
+                800,
+                18,
+                0,
+                15
+              ],
+              [
+                3600,
+                350,
+                17,
+                0.01,
+                15
+              ],
+              [
+                7200,
+                0,
+                16,
+                0.002,
+                15
+              ]
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "route": "doc.xlsx_create",
+          "arguments": {
+            "headers": {
+              "$ref": "collector",
+              "path": "/columns"
+            },
+            "rows": {
+              "$ref": "collector",
+              "path": "/rows"
+            },
+            "sheet": "Thermal balance"
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "area_m2",
+        "storage_l",
+        "initial_c",
+        "weather"
+      ],
+      "bindings": {
+        "area_m2": [
+          "collector.area_m2"
+        ],
+        "storage_l": [
+          "collector.storage_l"
+        ],
+        "initial_c": [
+          "collector.initial_c"
+        ],
+        "weather": [
+          "collector.weather"
+        ],
+        "sheet": [
+          "write.sheet"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.orbit_plot",
+    "description": "Compute a two-star orbit and draw the primary trajectory and both position components over time.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "orbit",
+          "route": "dynamics.binary_orbit",
+          "arguments": {
+            "primary_solar": 1.4,
+            "secondary_solar": 0.8,
+            "axis_au": 3,
+            "eccentricity": 0.54,
+            "samples": 120
+          }
+        },
+        {
+          "id": "plot",
+          "route": "dynamics.phase_svg",
+          "arguments": {
+            "rows": {
+              "$ref": "orbit",
+              "path": "/rows"
+            },
+            "x_label": "Primary X (AU)",
+            "y_label": "Primary Y (AU)",
+            "time_label": "Years"
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "primary_solar",
+        "secondary_solar",
+        "axis_au",
+        "eccentricity"
+      ],
+      "bindings": {
+        "primary_solar": [
+          "orbit.primary_solar"
+        ],
+        "secondary_solar": [
+          "orbit.secondary_solar"
+        ],
+        "axis_au": [
+          "orbit.axis_au"
+        ],
+        "eccentricity": [
+          "orbit.eccentricity"
+        ],
+        "samples": [
+          "orbit.samples"
+        ],
+        "x_label": [
+          "plot.x_label"
+        ],
+        "y_label": [
+          "plot.y_label"
+        ],
+        "time_label": [
+          "plot.time_label"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.water_budget",
+    "description": "Simulate tank inflows, gravity drainage and spill events and save all water balance columns as CSV.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "flow",
+          "route": "dynamics.reservoir",
+          "arguments": {
+            "base_m2": 2,
+            "rim_m2": 4,
+            "height_m": 1.25,
+            "initial_m": 0.1,
+            "outlet_m2": 0.02,
+            "inflows": [
+              [
+                5,
+                0.6
+              ],
+              [
+                12,
+                0.33
+              ],
+              [
+                30,
+                0
+              ],
+              [
+                65,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "id": "export",
+          "route": "doc.delimited_file",
+          "arguments": {
+            "headers": {
+              "$ref": "flow",
+              "path": "/columns"
+            },
+            "rows": {
+              "$ref": "flow",
+              "path": "/rows"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "base_m2",
+        "rim_m2",
+        "height_m",
+        "initial_m",
+        "outlet_m2",
+        "inflows"
+      ],
+      "bindings": {
+        "base_m2": [
+          "flow.base_m2"
+        ],
+        "rim_m2": [
+          "flow.rim_m2"
+        ],
+        "height_m": [
+          "flow.height_m"
+        ],
+        "initial_m": [
+          "flow.initial_m"
+        ],
+        "outlet_m2": [
+          "flow.outlet_m2"
+        ],
+        "inflows": [
+          "flow.inflows"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.evidence_digest",
+    "description": "Extract sentences under a word budget and verify every cited span against the same source documents.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "digest",
+          "route": "knowledge.focused_digest",
+          "arguments": {
+            "documents": [
+              "Flood gates closed on Monday. Water levels fell by Tuesday.",
+              "A maintenance team checked the gates. A second team inspected the bridge."
+            ],
+            "query": "gates water",
+            "budget": 18
+          }
+        },
+        {
+          "id": "check",
+          "route": "knowledge.verify_citations",
+          "arguments": {
+            "documents": [
+              "Flood gates closed on Monday. Water levels fell by Tuesday.",
+              "A maintenance team checked the gates. A second team inspected the bridge."
+            ],
+            "citations": {
+              "$ref": "digest",
+              "path": "/citations"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "documents",
+        "query",
+        "budget"
+      ],
+      "bindings": {
+        "documents": [
+          "digest.documents",
+          "check.documents"
+        ],
+        "query": [
+          "digest.query"
+        ],
+        "budget": [
+          "digest.budget"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.pixel_vector",
+    "description": "Quantize a color grid, trace pixel boundaries and export an editable SVG with exact cell edges.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "palette",
+          "route": "raster.quantize",
+          "arguments": {
+            "colors": [
+              [
+                "#12364A",
+                "#12364A",
+                "#12364A",
+                "#1BA6A1",
+                "#1BA6A1",
+                "#12364A",
+                "#12364A",
+                "#12364A",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#12364A",
+                "#1BA6A1",
+                "#FFE6AD",
+                "#FFE6AD",
+                "#1BA6A1",
+                "#12364A",
+                "#12364A",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#1BA6A1",
+                "#FFE6AD",
+                "#FA756E",
+                "#FA756E",
+                "#FFE6AD",
+                "#1BA6A1",
+                "#12364A",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#1BA6A1",
+                "#FFE6AD",
+                "#FA756E",
+                "#FA756E",
+                "#FFE6AD",
+                "#1BA6A1",
+                "#12364A",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#12364A",
+                "#1BA6A1",
+                "#FFE6AD",
+                "#FFE6AD",
+                "#1BA6A1",
+                "#12364A",
+                "#12364A",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#12364A",
+                "#12364A",
+                "#C1E9DD",
+                "#C1E9DD",
+                "#12364A",
+                "#1BA6A1",
+                "#12364A",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#1BA6A1",
+                "#1BA6A1",
+                "#C1E9DD",
+                "#C1E9DD",
+                "#1BA6A1",
+                "#1BA6A1",
+                "#1BA6A1",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#1BA6A1",
+                "#12364A",
+                "#C1E9DD",
+                "#C1E9DD",
+                "#12364A",
+                "#12364A",
+                "#12364A",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#12364A",
+                "#12364A",
+                "#C1E9DD",
+                "#C1E9DD",
+                "#12364A",
+                "#12364A",
+                "#12364A",
+                "#12364A"
+              ]
+            ],
+            "count": 5
+          }
+        },
+        {
+          "id": "vector",
+          "route": "art.trace_svg",
+          "arguments": {
+            "palette": {
+              "$ref": "palette",
+              "path": "/palette"
+            },
+            "pixels": {
+              "$ref": "palette",
+              "path": "/pixels"
+            },
+            "scale": 32
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "colors",
+        "count"
+      ],
+      "bindings": {
+        "colors": [
+          "palette.colors"
+        ],
+        "count": [
+          "palette.count"
+        ],
+        "scale": [
+          "vector.scale"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.stitch_sampler",
+    "description": "Reduce a color grid to a thread palette and create a printable cross-stitch chart with a key.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "palette",
+          "route": "raster.quantize",
+          "arguments": {
+            "colors": [
+              [
+                "#12364A",
+                "#12364A",
+                "#12364A",
+                "#1BA6A1",
+                "#1BA6A1",
+                "#12364A",
+                "#12364A",
+                "#12364A",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#12364A",
+                "#1BA6A1",
+                "#FFE6AD",
+                "#FFE6AD",
+                "#1BA6A1",
+                "#12364A",
+                "#12364A",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#1BA6A1",
+                "#FFE6AD",
+                "#FA756E",
+                "#FA756E",
+                "#FFE6AD",
+                "#1BA6A1",
+                "#12364A",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#1BA6A1",
+                "#FFE6AD",
+                "#FA756E",
+                "#FA756E",
+                "#FFE6AD",
+                "#1BA6A1",
+                "#12364A",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#12364A",
+                "#1BA6A1",
+                "#FFE6AD",
+                "#FFE6AD",
+                "#1BA6A1",
+                "#12364A",
+                "#12364A",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#12364A",
+                "#12364A",
+                "#C1E9DD",
+                "#C1E9DD",
+                "#12364A",
+                "#1BA6A1",
+                "#12364A",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#1BA6A1",
+                "#1BA6A1",
+                "#C1E9DD",
+                "#C1E9DD",
+                "#1BA6A1",
+                "#1BA6A1",
+                "#1BA6A1",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#1BA6A1",
+                "#12364A",
+                "#C1E9DD",
+                "#C1E9DD",
+                "#12364A",
+                "#12364A",
+                "#12364A",
+                "#12364A"
+              ],
+              [
+                "#12364A",
+                "#12364A",
+                "#12364A",
+                "#C1E9DD",
+                "#C1E9DD",
+                "#12364A",
+                "#12364A",
+                "#12364A",
+                "#12364A"
+              ]
+            ],
+            "count": 5
+          }
+        },
+        {
+          "id": "design",
+          "route": "art.cross_stitch",
+          "arguments": {
+            "palette": {
+              "$ref": "palette",
+              "path": "/palette"
+            },
+            "pixels": {
+              "$ref": "palette",
+              "path": "/pixels"
+            },
+            "fabric_count": 14
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "colors",
+        "count"
+      ],
+      "bindings": {
+        "colors": [
+          "palette.colors"
+        ],
+        "count": [
+          "palette.count"
+        ],
+        "fabric_count": [
+          "design.fabric_count"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.track_map",
+    "description": "Draw a scalable SVG map of a GPX track, respecting breaks in the trail.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "track.gpx_read",
+          "arguments": {
+            "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx xmlns=\"http://www.topografix.com/GPX/1/1\" version=\"1.1\" creator=\"Pocket\">\n<trk><name>Ridge walk</name><trkseg>\n<trkpt lat=\"37.771\" lon=\"-122.420\"><ele>126</ele><time>2026-03-05T09:00:00Z</time></trkpt>\n<trkpt lat=\"37.773\" lon=\"-122.419\"><ele>163</ele><time>2026-03-05T09:04:00Z</time></trkpt>\n<trkpt lat=\"37.774\" lon=\"-122.416\"><ele>150</ele><time>2026-03-05T09:07:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.417\"><ele>218</ele><time>2026-03-05T09:13:00Z</time></trkpt>\n<trkpt lat=\"37.778\" lon=\"-122.413\"><ele>193</ele><time>2026-03-05T09:17:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.411\"><ele>145</ele><time>2026-03-05T09:20:00Z</time></trkpt>\n</trkseg></trk></gpx>"
+          }
+        },
+        {
+          "id": "plot",
+          "route": "track.map_svg",
+          "arguments": {
+            "segments": {
+              "$ref": "source",
+              "path": "/segments"
+            },
+            "title": "Trail map"
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ],
+        "title": [
+          "plot.title"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.track_profile",
+    "description": "Plot the GPX elevation profile against cumulative distance.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "track.gpx_read",
+          "arguments": {
+            "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx xmlns=\"http://www.topografix.com/GPX/1/1\" version=\"1.1\" creator=\"Pocket\">\n<trk><name>Ridge walk</name><trkseg>\n<trkpt lat=\"37.771\" lon=\"-122.420\"><ele>126</ele><time>2026-03-05T09:00:00Z</time></trkpt>\n<trkpt lat=\"37.773\" lon=\"-122.419\"><ele>163</ele><time>2026-03-05T09:04:00Z</time></trkpt>\n<trkpt lat=\"37.774\" lon=\"-122.416\"><ele>150</ele><time>2026-03-05T09:07:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.417\"><ele>218</ele><time>2026-03-05T09:13:00Z</time></trkpt>\n<trkpt lat=\"37.778\" lon=\"-122.413\"><ele>193</ele><time>2026-03-05T09:17:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.411\"><ele>145</ele><time>2026-03-05T09:20:00Z</time></trkpt>\n</trkseg></trk></gpx>"
+          }
+        },
+        {
+          "id": "plot",
+          "route": "track.profile_svg",
+          "arguments": {
+            "segments": {
+              "$ref": "source",
+              "path": "/segments"
+            },
+            "title": "Elevation profile"
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ],
+        "title": [
+          "plot.title"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.trim_track",
+    "description": "Remove GPX legs near the endpoints, timestamps and elevations. Other coordinates remain visible.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "track.gpx_read",
+          "arguments": {
+            "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx xmlns=\"http://www.topografix.com/GPX/1/1\" version=\"1.1\" creator=\"Pocket\">\n<trk><name>Ridge walk</name><trkseg>\n<trkpt lat=\"37.771\" lon=\"-122.420\"><ele>126</ele><time>2026-03-05T09:00:00Z</time></trkpt>\n<trkpt lat=\"37.773\" lon=\"-122.419\"><ele>163</ele><time>2026-03-05T09:04:00Z</time></trkpt>\n<trkpt lat=\"37.774\" lon=\"-122.416\"><ele>150</ele><time>2026-03-05T09:07:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.417\"><ele>218</ele><time>2026-03-05T09:13:00Z</time></trkpt>\n<trkpt lat=\"37.778\" lon=\"-122.413\"><ele>193</ele><time>2026-03-05T09:17:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.411\"><ele>145</ele><time>2026-03-05T09:20:00Z</time></trkpt>\n</trkseg></trk></gpx>"
+          }
+        },
+        {
+          "id": "trim",
+          "route": "track.trim_ends",
+          "arguments": {
+            "segments": {
+              "$ref": "source",
+              "path": "/segments"
+            },
+            "radius_m": 100
+          }
+        },
+        {
+          "id": "export",
+          "route": "track.gpx_write",
+          "arguments": {
+            "segments": {
+              "$ref": "trim",
+              "path": "/segments"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ],
+        "radius_m": [
+          "trim.radius_m"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.track_excel",
+    "description": "Turn GPX coordinates and measurements into an editable Excel workbook.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "track.gpx_read",
+          "arguments": {
+            "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx xmlns=\"http://www.topografix.com/GPX/1/1\" version=\"1.1\" creator=\"Pocket\">\n<trk><name>Ridge walk</name><trkseg>\n<trkpt lat=\"37.771\" lon=\"-122.420\"><ele>126</ele><time>2026-03-05T09:00:00Z</time></trkpt>\n<trkpt lat=\"37.773\" lon=\"-122.419\"><ele>163</ele><time>2026-03-05T09:04:00Z</time></trkpt>\n<trkpt lat=\"37.774\" lon=\"-122.416\"><ele>150</ele><time>2026-03-05T09:07:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.417\"><ele>218</ele><time>2026-03-05T09:13:00Z</time></trkpt>\n<trkpt lat=\"37.778\" lon=\"-122.413\"><ele>193</ele><time>2026-03-05T09:17:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.411\"><ele>145</ele><time>2026-03-05T09:20:00Z</time></trkpt>\n</trkseg></trk></gpx>"
+          }
+        },
+        {
+          "id": "table",
+          "route": "track.table",
+          "arguments": {
+            "segments": {
+              "$ref": "source",
+              "path": "/segments"
+            }
+          }
+        },
+        {
+          "id": "export",
+          "route": "doc.xlsx_create",
+          "arguments": {
+            "headers": {
+              "$ref": "table",
+              "path": "/headers"
+            },
+            "rows": {
+              "$ref": "table",
+              "path": "/rows"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.calendar_excel",
+    "description": "Turn calendar events and their UTC times into an editable Excel workbook.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "agenda.ics_read",
+          "arguments": {
+            "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pocket//Example//EN\r\nBEGIN:VEVENT\r\nUID:1\r\nDTSTART:20260319T093000Z\r\nDTEND:20260319T103000Z\r\nSUMMARY:Studio review\r\nLOCATION:East wing\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:2\r\nDTSTART:20260319T100000Z\r\nDURATION:PT1H30M\r\nSUMMARY:Fieldwork\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+          }
+        },
+        {
+          "id": "table",
+          "route": "agenda.table",
+          "arguments": {
+            "events": {
+              "$ref": "source",
+              "path": "/events"
+            }
+          }
+        },
+        {
+          "id": "export",
+          "route": "doc.xlsx_create",
+          "arguments": {
+            "headers": {
+              "$ref": "table",
+              "path": "/headers"
+            },
+            "rows": {
+              "$ref": "table",
+              "path": "/rows"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.calendar_conflicts",
+    "description": "Find scheduling conflicts in an ICS calendar.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "agenda.ics_read",
+          "arguments": {
+            "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pocket//Example//EN\r\nBEGIN:VEVENT\r\nUID:1\r\nDTSTART:20260319T093000Z\r\nDTEND:20260319T103000Z\r\nSUMMARY:Studio review\r\nLOCATION:East wing\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:2\r\nDTSTART:20260319T100000Z\r\nDURATION:PT1H30M\r\nSUMMARY:Fieldwork\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+          }
+        },
+        {
+          "id": "result",
+          "route": "agenda.conflicts",
+          "arguments": {
+            "events": {
+              "$ref": "source",
+              "path": "/events"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.calendar_agenda",
+    "description": "Create a printable agenda from an ICS calendar. Times are UTC.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "agenda.ics_read",
+          "arguments": {
+            "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pocket//Example//EN\r\nBEGIN:VEVENT\r\nUID:1\r\nDTSTART:20260319T093000Z\r\nDTEND:20260319T103000Z\r\nSUMMARY:Studio review\r\nLOCATION:East wing\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:2\r\nDTSTART:20260319T100000Z\r\nDURATION:PT1H30M\r\nSUMMARY:Fieldwork\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+          }
+        },
+        {
+          "id": "result",
+          "route": "agenda.print",
+          "arguments": {
+            "events": {
+              "$ref": "source",
+              "path": "/events"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.calendar_busy_only",
+    "description": "Export busy time blocks without event descriptions or titles from a UTC calendar.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "agenda.ics_read",
+          "arguments": {
+            "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pocket//Example//EN\r\nBEGIN:VEVENT\r\nUID:1\r\nDTSTART:20260319T093000Z\r\nDTEND:20260319T103000Z\r\nSUMMARY:Studio review\r\nLOCATION:East wing\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:2\r\nDTSTART:20260319T100000Z\r\nDURATION:PT1H30M\r\nSUMMARY:Fieldwork\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+          }
+        },
+        {
+          "id": "result",
+          "route": "agenda.freebusy_ics",
+          "arguments": {
+            "events": {
+              "$ref": "source",
+              "path": "/events"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.calendar_free",
+    "description": "Find free slots of a chosen length during 09:00–17:00 UTC from an ICS calendar.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "agenda.ics_read",
+          "arguments": {
+            "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pocket//Example//EN\r\nBEGIN:VEVENT\r\nUID:1\r\nDTSTART:20260319T093000Z\r\nDTEND:20260319T103000Z\r\nSUMMARY:Studio review\r\nLOCATION:East wing\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:2\r\nDTSTART:20260319T100000Z\r\nDURATION:PT1H30M\r\nSUMMARY:Fieldwork\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+          }
+        },
+        {
+          "id": "slots",
+          "route": "agenda.free_windows",
+          "arguments": {
+            "events": {
+              "$ref": "source",
+              "path": "/events"
+            },
+            "minutes": 30
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ],
+        "minutes": [
+          "slots.minutes"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.png_vector",
+    "description": "Sample a PNG, reduce it to a palette and trace the indexed pixels to SVG.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "raster.png_read",
+          "arguments": {
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAMAAABFaP0WAAAABlBMVEUAAAD///+l2Z/dAAAADElEQVR42mNgYARCAAAMAAMVnhj8AAAAAElFTkSuQmCC",
+            "matte": "#FFFFFF",
+            "max_pixels": 2400
+          }
+        },
+        {
+          "id": "indexed",
+          "route": "raster.quantize",
+          "arguments": {
+            "colors": {
+              "$ref": "source",
+              "path": "/colors"
+            },
+            "count": 8,
+            "dither": "none"
+          }
+        },
+        {
+          "id": "trace",
+          "route": "art.trace_svg",
+          "arguments": {
+            "pixels": {
+              "$ref": "indexed",
+              "path": "/pixels"
+            },
+            "palette": {
+              "$ref": "indexed",
+              "path": "/palette"
+            },
+            "scale": 16
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "data"
+      ],
+      "bindings": {
+        "data": [
+          "source.data"
+        ],
+        "count": [
+          "indexed.count"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.spreadsheet_insights",
+    "description": "Build an interactive HTML data quality report from stored Excel sheet values.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "doc.xlsx_read",
+          "arguments": {
+            "data": "UEsDBBQAAAAIAAAAISgcSfe+pAAAABYBAAALAAAAX3JlbHMvLnJlbHONz8EOwiAMBuBXIb07pgdjzNguxmRXMx8AWcfIBiWAOt9ejs548Nj0/7+mVbPYmT0wRENOwLYogaFT1BunBVy78+YATV1dcJYpJ+JofGS54qKAMSV/5DyqEa2MBXl0eTNQsDLlMWjupZqkRr4ryz0PnwasTdb2AkLbb4F1L4//2DQMRuGJ1N2iSz9OfCWyLIPGJGCZ+ZPCdCOaiowCryu+erB+A1BLAwQUAAAACAAAACEo9xU7R60AAAAIAQAADwAAAHhsL3dvcmtib29rLnhtbI2Puw6DMAxFfyXyXkI7VBXisaBK7O0HpGAggsTITh+f3wjK3sn2tX3sm1cfN6sXsljyBRyTFBT6ljrrhwLut+vhAlWZv4mnB9Gk4rSXAsYQlkxraUd0RhJa0MdOT+xMiCUPWhZG08mIGNysT2l61s5YDxsh438Y1Pe2xZrap0MfNgjjbEL8VUa7CJT5ekF+UXnjsIDaBANqVZoumgLFmY0JN90RdJnrfUnvvsovUEsDBBQAAAAIAAAAISjwpmKBpgAAABcBAAAaAAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHONz0sKwjAQANCrhNnbaV2ISNNuROhW6gFCOk1Kmw9J/N3e4EIsuHA1zO8NU7cPs7AbhTg5y6EqSmBkpRsmqzhc+tNmD21Tn2kRKU9EPfnI8oqNHHRK/oAYpSYjYuE82dwZXTAi5TQo9ELOQhFuy3KH4duAtcm6gUPohgpY//T0j+3GcZJ0dPJqyKYfJ/Duwhw1UcqoCIoSh08p4jtURVYBmxpXHzYvUEsDBBQAAAAIAAAAISid8HAWcAEAAEMDAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1slZNda8IwFIb/Ssj9TK0whrQVdcgGuxi4j+vYnmowHyU5Vt2v30mV4kQY3rQn5+N93jRpNjkYzVrwQTmb8+Eg4Qxs6Spl1zn//Fg8PPFJke2d34YNADJqtyHnG8RmLEQoN2BkGLgGLFVq541EWvq1CI0HWXVDRos0SR6FkcryIquUARt5zEOd8+lwPBtxUWRd75eCfbiIWUSvnNvGxWuV84QUGmmBHZeNVkieOUPXvEGNc9Ca9FLOZImqhXdqy/nKIToT65wFlEip2rsfsJEpetBlTAZKp09PZpTtIEYeuvdeVbihiDDlLpD09zkR9fqB9DyQ/jMgTqAO/SxRFpl3e+ZjldRiMI0bzLmyWllYoqe8oonuKMahkSVtiL51AN8CL5YKIRNIwrFJlGeR2V0ic7ez+FdFkK3eW9p7S++RncnjLWsnjXgz2mKYZqK9QRz1xNE9xBel9S3k6AKZXBHFxVnIHbqF0gj+6q6K/o8ofgFQSwMEFAAAAAgAAAAhKL1c/ZDyAAAAHAIAABMAAABbQ29udGVudF9UeXBlc10ueG1srZG9TsMwEMdfxfJaxU47IISSdCh0BIbyAIdzSaz4Sz63hLfHSQsDKrAwnez/x+9kV9vJGnbCSNq7mq9FyRk65Vvt+pq/HPbFLd821eE9ILFsdVTzIaVwJyWpAS2Q8AFdVjofLaR8jL0MoEboUW7K8kYq7xK6VKS5gzfVPXZwNIk9TPn6jI1oiLPd2Tizag4hGK0gZV2eXPuNUlwIIicXDw060CobuLxKmJWfAZfcU36HqFtkzxDTI9jskpORbz6Or96P4veSK1v6rtMKW6+ONkcEhYjQ0oCYrBHLFBa0W/3NX8wkl7H+50W++j/3kMt3Nx9QSwECFAMUAAAACAAAACEoHEn3vqQAAAAWAQAACwAAAAAAAAAAAAAAgAEAAAAAX3JlbHMvLnJlbHNQSwECFAMUAAAACAAAACEo9xU7R60AAAAIAQAADwAAAAAAAAAAAAAAgAHNAAAAeGwvd29ya2Jvb2sueG1sUEsBAhQDFAAAAAgAAAAhKPCmYoGmAAAAFwEAABoAAAAAAAAAAAAAAIABpwEAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQDFAAAAAgAAAAhKJ3wcBZwAQAAQwMAABgAAAAAAAAAAAAAAIABhQIAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbFBLAQIUAxQAAAAIAAAAISi9XP2Q8gAAABwCAAATAAAAAAAAAAAAAACAASsEAABbQ29udGVudF9UeXBlc10ueG1sUEsFBgAAAAAFAAUARQEAAE4FAAAAAA=="
+          }
+        },
+        {
+          "id": "records",
+          "route": "table.sheet_records",
+          "arguments": {
+            "headers": {
+              "$ref": "source",
+              "path": "/headers"
+            },
+            "rows": {
+              "$ref": "source",
+              "path": "/rows"
+            }
+          }
+        },
+        {
+          "id": "csv",
+          "route": "data.csv_render",
+          "arguments": {
+            "rows": {
+              "$ref": "records",
+              "path": "/rows"
+            },
+            "columns": {
+              "$ref": "records",
+              "path": "/columns"
+            }
+          }
+        },
+        {
+          "id": "report",
+          "route": "insights.csv_report",
+          "arguments": {
+            "text": {
+              "$ref": "csv",
+              "path": "/text"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "data"
+      ],
+      "bindings": {
+        "data": [
+          "source.data"
+        ]
+      }
+    }
+  }
+]

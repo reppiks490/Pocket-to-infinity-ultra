@@ -1,0 +1,73 @@
+{
+  "context": "local built Worker, fault injections using mocked network; separate prior actual live tests",
+  "observations": [
+    {
+      "test": "bounded in-flight provider requests",
+      "pass": true,
+      "provider_calls": 2,
+      "suppressed_calls": 1
+    },
+    {
+      "test": "429 cooldown no repeated calls",
+      "pass": true,
+      "provider_calls": 1,
+      "suppressed_calls": 1
+    },
+    {
+      "test": "provider recovery after bounded cooldown",
+      "pass": true,
+      "clock": "fixture advanced 31 seconds"
+    },
+    {
+      "test": "network failure circuit",
+      "pass": true,
+      "provider_calls": 3,
+      "suppressed_calls": 1
+    },
+    {
+      "test": "oversized response rejected",
+      "pass": true
+    },
+    {
+      "test": "malformed JSON refused",
+      "pass": true
+    },
+    {
+      "test": "private provider response refused",
+      "pass": true
+    },
+    {
+      "test": "clean response resumes service",
+      "pass": true
+    },
+    {
+      "test": "disabled execution",
+      "pass": true
+    },
+    {
+      "test": "unauthenticated request",
+      "pass": true
+    },
+    {
+      "test": "unbound route",
+      "pass": true
+    },
+    {
+      "test": "URL injection",
+      "pass": true
+    },
+    {
+      "test": "excessive inputs",
+      "pass": true
+    },
+    {
+      "test": "all real catalog identities retained",
+      "pass": true,
+      "records": 3484
+    },
+    {
+      "test": "local compute survives provider failure",
+      "pass": true
+    }
+  ]
+}

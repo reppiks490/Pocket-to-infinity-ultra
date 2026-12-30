@@ -1,0 +1,168 @@
+{
+  "nhtsa_vpic.make_types": {
+    "origin": "https://vpic.nhtsa.dot.gov",
+    "path": "/api/vehicles/GetVehicleTypesForMakeId/{make_id}",
+    "fields": {
+      "make_id": {
+        "type": "integer",
+        "min": 1,
+        "max": 100000
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json"
+    },
+    "pointer": "/Results",
+    "kind": "list",
+    "pick": [
+      "MakeId",
+      "MakeName",
+      "VehicleTypeId",
+      "VehicleTypeName"
+    ],
+    "sample": {
+      "make_id": 450,
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "NHTSA manufacturer-reported vehicle type catalogue for a make ID; no VIN or owner data.",
+    "minimum_interval_ms": 6000
+  },
+  "nhtsa_vpic.make_year_models": {
+    "origin": "https://vpic.nhtsa.dot.gov",
+    "path": "/api/vehicles/GetModelsForMakeIdYear/makeId/{make_id}/modelyear/{year}",
+    "fields": {
+      "make_id": {
+        "type": "integer",
+        "min": 1,
+        "max": 100000
+      },
+      "year": {
+        "type": "integer",
+        "min": 1996,
+        "max": 2030
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json"
+    },
+    "pointer": "/Results",
+    "kind": "list",
+    "pick": [
+      "Make_ID",
+      "Make_Name",
+      "Model_ID",
+      "Model_Name"
+    ],
+    "sample": {
+      "make_id": 474,
+      "year": 2015,
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "NHTSA vehicle model catalogue for an exact make ID and model year; bounded returned sample, no vehicle identity.",
+    "minimum_interval_ms": 6000
+  },
+  "nhtsa.recall_vehicle_metadata": {
+    "origin": "https://api.nhtsa.gov",
+    "path": "/recalls/recallsByVehicle",
+    "fields": {
+      "make": {
+        "type": "string",
+        "max": 40,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9 .-]{0,39}"
+      },
+      "model": {
+        "type": "string",
+        "max": 40,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9 .-]{0,39}"
+      },
+      "year": {
+        "type": "integer",
+        "min": 1980,
+        "max": 2030
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {
+      "make": "$make",
+      "model": "$model",
+      "modelYear": "$year"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "NHTSACampaignNumber",
+      "Manufacturer",
+      "ReportReceivedDate",
+      "Component",
+      "Make",
+      "Model",
+      "ModelYear"
+    ],
+    "sample": {
+      "make": "acura",
+      "model": "rdx",
+      "year": 2012,
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "NHTSA published vehicle make/model/year recall campaign metadata; bounded returned sample, not a VIN-specific open recall determination or safety certification.",
+    "minimum_interval_ms": 6000
+  },
+  "nhtsa.recall_campaign_metadata": {
+    "origin": "https://api.nhtsa.gov",
+    "path": "/recalls/campaignNumber",
+    "fields": {
+      "campaign": {
+        "type": "string",
+        "max": 9,
+        "pattern": "[0-9]{2}[A-Z][0-9]{6}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {
+      "campaignNumber": "$campaign"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "NHTSACampaignNumber",
+      "Manufacturer",
+      "ReportReceivedDate",
+      "Component",
+      "Make",
+      "Model",
+      "ModelYear"
+    ],
+    "sample": {
+      "campaign": "12V176000",
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "NHTSA exact public campaign metadata and affected make/model records; sample only, not current repair status or safety certification.",
+    "minimum_interval_ms": 6000
+  }
+}

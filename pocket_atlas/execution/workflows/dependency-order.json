@@ -1,0 +1,7 @@
+{
+  "id": "dependency-order",
+  "title": "Order a task dependency graph",
+  "steps": [
+    {"id": "plan", "route": "graph.toposort", "args": {"nodes": ["ingest", "clean", "analyze", "publish"], "edges": [["ingest", "clean"], ["clean", "analyze"], ["analyze", "publish"]]}}
+  ]
+}

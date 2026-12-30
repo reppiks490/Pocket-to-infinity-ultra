@@ -1,0 +1,7248 @@
+{
+  "positive": [
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [
+          {
+            "a": true,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          }
+        ],
+        "keys": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "duplicate_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          }
+        ],
+        "distinct_valid_keys": 3
+      }
+    },
+    {
+      "route": "data.functional_dependency",
+      "args": {
+        "rows": [
+          {
+            "a": true,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          }
+        ],
+        "determinants": [
+          "a",
+          "b"
+        ],
+        "dependents": [
+          "c"
+        ]
+      },
+      "expected": {
+        "holds": false,
+        "conflicting_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          }
+        ],
+        "distinct_determinants": 3
+      }
+    },
+    {
+      "route": "data.foreign_key_check",
+      "args": {
+        "child": [
+          {
+            "a": true,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          }
+        ],
+        "parent": [
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": true,
+            "cat": "x"
+          },
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": "1",
+            "cat": "y"
+          },
+          {
+            "id": null,
+            "cat": "x"
+          },
+          {}
+        ],
+        "child_keys": [
+          "a",
+          "b"
+        ],
+        "parent_keys": [
+          "id",
+          "cat"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "matches": [
+          [
+            2,
+            3
+          ]
+        ],
+        "orphan_rows": [
+          1
+        ],
+        "ambiguous_rows": [
+          3
+        ],
+        "invalid_child": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          }
+        ],
+        "invalid_parent": [
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "MISSING"
+          }
+        ],
+        "duplicate_parent_groups": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 4,
+        "columns": [
+          {
+            "name": "a",
+            "values": [
+              true,
+              2,
+              "1",
+              1
+            ],
+            "missing_indices": []
+          },
+          {
+            "name": "b",
+            "values": [
+              null,
+              "x",
+              "y",
+              "x"
+            ],
+            "missing_indices": [
+              0
+            ]
+          },
+          {
+            "name": "c",
+            "values": [
+              7,
+              "7",
+              "7",
+              "7"
+            ],
+            "missing_indices": []
+          }
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "a": true,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": "1",
+            "s": 3,
+            "e": 6
+          },
+          {
+            "g": "1",
+            "s": 1,
+            "e": 4
+          },
+          {
+            "g": true,
+            "s": -3,
+            "e": -2
+          },
+          {
+            "g": true,
+            "s": 1,
+            "e": 3
+          },
+          {
+            "g": true,
+            "s": -3,
+            "e": 0
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      },
+      "expected": {
+        "valid": false,
+        "overlapping_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "interval_count": 5,
+        "boundary": "half_open"
+      }
+    },
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [
+          {
+            "a": "1",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          }
+        ],
+        "keys": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "duplicate_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 4,
+            "code": "NULL"
+          }
+        ],
+        "distinct_valid_keys": 3
+      }
+    },
+    {
+      "route": "data.functional_dependency",
+      "args": {
+        "rows": [
+          {
+            "a": "1",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          }
+        ],
+        "determinants": [
+          "a",
+          "b"
+        ],
+        "dependents": [
+          "c"
+        ]
+      },
+      "expected": {
+        "holds": false,
+        "conflicting_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 4,
+            "code": "NULL"
+          }
+        ],
+        "distinct_determinants": 2
+      }
+    },
+    {
+      "route": "data.foreign_key_check",
+      "args": {
+        "child": [
+          {
+            "a": "1",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          }
+        ],
+        "parent": [
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": true,
+            "cat": "x"
+          },
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": "1",
+            "cat": "y"
+          },
+          {
+            "id": null,
+            "cat": "x"
+          },
+          {}
+        ],
+        "child_keys": [
+          "a",
+          "b"
+        ],
+        "parent_keys": [
+          "id",
+          "cat"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "matches": [
+          [
+            3,
+            1
+          ]
+        ],
+        "orphan_rows": [
+          1,
+          2
+        ],
+        "ambiguous_rows": [],
+        "invalid_child": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 4,
+            "code": "NULL"
+          }
+        ],
+        "invalid_parent": [
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "MISSING"
+          }
+        ],
+        "duplicate_parent_groups": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 5,
+        "columns": [
+          {
+            "name": "a",
+            "values": [
+              "1",
+              1,
+              true,
+              true,
+              2
+            ],
+            "missing_indices": []
+          },
+          {
+            "name": "b",
+            "values": [
+              null,
+              "y",
+              "y",
+              "x",
+              null
+            ],
+            "missing_indices": [
+              0
+            ]
+          },
+          {
+            "name": "c",
+            "values": [
+              7,
+              "7",
+              7,
+              null,
+              7
+            ],
+            "missing_indices": []
+          }
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "a": "1",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": true,
+            "s": -5,
+            "e": -2
+          },
+          {
+            "g": 1,
+            "s": -5,
+            "e": -2
+          },
+          {
+            "g": true,
+            "s": 0,
+            "e": 4
+          },
+          {
+            "g": 1,
+            "s": 4,
+            "e": 6
+          },
+          {
+            "g": true,
+            "s": 5,
+            "e": 6
+          },
+          {
+            "g": true,
+            "s": -4,
+            "e": -2
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      },
+      "expected": {
+        "valid": false,
+        "overlapping_pairs": [
+          [
+            0,
+            5
+          ]
+        ],
+        "interval_count": 6,
+        "boundary": "half_open"
+      }
+    },
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [
+          {
+            "a": "1",
+            "c": null
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          }
+        ],
+        "keys": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "duplicate_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          }
+        ],
+        "distinct_valid_keys": 3
+      }
+    },
+    {
+      "route": "data.functional_dependency",
+      "args": {
+        "rows": [
+          {
+            "a": "1",
+            "c": null
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          }
+        ],
+        "determinants": [
+          "a",
+          "b"
+        ],
+        "dependents": [
+          "c"
+        ]
+      },
+      "expected": {
+        "holds": false,
+        "conflicting_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          }
+        ],
+        "distinct_determinants": 2
+      }
+    },
+    {
+      "route": "data.foreign_key_check",
+      "args": {
+        "child": [
+          {
+            "a": "1",
+            "c": null
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          }
+        ],
+        "parent": [
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": true,
+            "cat": "x"
+          },
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": "1",
+            "cat": "y"
+          },
+          {
+            "id": null,
+            "cat": "x"
+          },
+          {}
+        ],
+        "child_keys": [
+          "a",
+          "b"
+        ],
+        "parent_keys": [
+          "id",
+          "cat"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "matches": [
+          [
+            1,
+            1
+          ]
+        ],
+        "orphan_rows": [
+          4
+        ],
+        "ambiguous_rows": [
+          2
+        ],
+        "invalid_child": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          }
+        ],
+        "invalid_parent": [
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "MISSING"
+          }
+        ],
+        "duplicate_parent_groups": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 6,
+        "columns": [
+          {
+            "name": "a",
+            "values": [
+              "1",
+              true,
+              1,
+              1,
+              "1",
+              1
+            ],
+            "missing_indices": []
+          },
+          {
+            "name": "b",
+            "values": [
+              null,
+              "x",
+              "x",
+              null,
+              "x",
+              null
+            ],
+            "missing_indices": [
+              0
+            ]
+          },
+          {
+            "name": "c",
+            "values": [
+              null,
+              "7",
+              7,
+              7,
+              null,
+              7
+            ],
+            "missing_indices": []
+          }
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "a": "1",
+            "c": null
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": true,
+            "s": 5,
+            "e": 8
+          },
+          {
+            "g": "1",
+            "s": -3,
+            "e": 0
+          },
+          {
+            "g": 1,
+            "s": 1,
+            "e": 5
+          },
+          {
+            "g": "1",
+            "s": 5,
+            "e": 9
+          },
+          {
+            "g": "1",
+            "s": -1,
+            "e": 1
+          },
+          {
+            "g": "1",
+            "s": -1,
+            "e": 2
+          },
+          {
+            "g": 1,
+            "s": 5,
+            "e": 6
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      },
+      "expected": {
+        "valid": false,
+        "overlapping_pairs": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "interval_count": 7,
+        "boundary": "half_open"
+      }
+    },
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [
+          {
+            "a": 2,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": "7"
+          }
+        ],
+        "keys": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "duplicate_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          }
+        ],
+        "distinct_valid_keys": 2
+      }
+    },
+    {
+      "route": "data.functional_dependency",
+      "args": {
+        "rows": [
+          {
+            "a": 2,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": "7"
+          }
+        ],
+        "determinants": [
+          "a",
+          "b"
+        ],
+        "dependents": [
+          "c"
+        ]
+      },
+      "expected": {
+        "holds": false,
+        "conflicting_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          }
+        ],
+        "distinct_determinants": 2
+      }
+    },
+    {
+      "route": "data.foreign_key_check",
+      "args": {
+        "child": [
+          {
+            "a": 2,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": "7"
+          }
+        ],
+        "parent": [
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": true,
+            "cat": "x"
+          },
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": "1",
+            "cat": "y"
+          },
+          {
+            "id": null,
+            "cat": "x"
+          },
+          {}
+        ],
+        "child_keys": [
+          "a",
+          "b"
+        ],
+        "parent_keys": [
+          "id",
+          "cat"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "matches": [],
+        "orphan_rows": [
+          3,
+          6
+        ],
+        "ambiguous_rows": [],
+        "invalid_child": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          }
+        ],
+        "invalid_parent": [
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "MISSING"
+          }
+        ],
+        "duplicate_parent_groups": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 7,
+        "columns": [
+          {
+            "name": "a",
+            "values": [
+              2,
+              1,
+              "1",
+              1,
+              2,
+              true,
+              "1"
+            ],
+            "missing_indices": []
+          },
+          {
+            "name": "b",
+            "values": [
+              null,
+              null,
+              null,
+              "y",
+              null,
+              null,
+              "x"
+            ],
+            "missing_indices": [
+              0
+            ]
+          },
+          {
+            "name": "c",
+            "values": [
+              null,
+              7,
+              null,
+              7,
+              7,
+              7,
+              "7"
+            ],
+            "missing_indices": []
+          }
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "a": 2,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": "7"
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": true,
+            "s": 2,
+            "e": 6
+          },
+          {
+            "g": "1",
+            "s": -1,
+            "e": 2
+          },
+          {
+            "g": true,
+            "s": -2,
+            "e": -1
+          },
+          {
+            "g": "1",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": 1,
+            "s": 2,
+            "e": 5
+          },
+          {
+            "g": true,
+            "s": -1,
+            "e": 3
+          },
+          {
+            "g": 1,
+            "s": 5,
+            "e": 9
+          },
+          {
+            "g": "1",
+            "s": -3,
+            "e": 1
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      },
+      "expected": {
+        "valid": false,
+        "overlapping_pairs": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "interval_count": 8,
+        "boundary": "half_open"
+      }
+    },
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [
+          {
+            "a": 2,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 1,
+            "c": null
+          }
+        ],
+        "keys": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "duplicate_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          },
+          {
+            "row": 6,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          }
+        ],
+        "distinct_valid_keys": 1
+      }
+    },
+    {
+      "route": "data.functional_dependency",
+      "args": {
+        "rows": [
+          {
+            "a": 2,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 1,
+            "c": null
+          }
+        ],
+        "determinants": [
+          "a",
+          "b"
+        ],
+        "dependents": [
+          "c"
+        ]
+      },
+      "expected": {
+        "holds": false,
+        "conflicting_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          },
+          {
+            "row": 6,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          }
+        ],
+        "distinct_determinants": 1
+      }
+    },
+    {
+      "route": "data.foreign_key_check",
+      "args": {
+        "child": [
+          {
+            "a": 2,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 1,
+            "c": null
+          }
+        ],
+        "parent": [
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": true,
+            "cat": "x"
+          },
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": "1",
+            "cat": "y"
+          },
+          {
+            "id": null,
+            "cat": "x"
+          },
+          {}
+        ],
+        "child_keys": [
+          "a",
+          "b"
+        ],
+        "parent_keys": [
+          "id",
+          "cat"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "matches": [],
+        "orphan_rows": [
+          4
+        ],
+        "ambiguous_rows": [],
+        "invalid_child": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          },
+          {
+            "row": 6,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          }
+        ],
+        "invalid_parent": [
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "MISSING"
+          }
+        ],
+        "duplicate_parent_groups": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 8,
+        "columns": [
+          {
+            "name": "a",
+            "values": [
+              2,
+              "1",
+              true,
+              true,
+              1,
+              "1",
+              true,
+              1
+            ],
+            "missing_indices": []
+          },
+          {
+            "name": "b",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              "y",
+              null,
+              null,
+              null
+            ],
+            "missing_indices": [
+              0,
+              7
+            ]
+          },
+          {
+            "name": "c",
+            "values": [
+              7,
+              null,
+              null,
+              "7",
+              7,
+              7,
+              7,
+              null
+            ],
+            "missing_indices": []
+          }
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "a": 2,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 1,
+            "c": null
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": "1",
+            "s": 5,
+            "e": 9
+          },
+          {
+            "g": 1,
+            "s": 2,
+            "e": 3
+          },
+          {
+            "g": "1",
+            "s": 3,
+            "e": 6
+          },
+          {
+            "g": true,
+            "s": -3,
+            "e": -2
+          },
+          {
+            "g": true,
+            "s": 2,
+            "e": 6
+          },
+          {
+            "g": "1",
+            "s": 2,
+            "e": 6
+          },
+          {
+            "g": "1",
+            "s": 5,
+            "e": 7
+          },
+          {
+            "g": true,
+            "s": 0,
+            "e": 2
+          },
+          {
+            "g": true,
+            "s": 2,
+            "e": 6
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      },
+      "expected": {
+        "valid": false,
+        "overlapping_pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "interval_count": 9,
+        "boundary": "half_open"
+      }
+    },
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [
+          {
+            "a": 2,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": true,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          }
+        ],
+        "keys": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "duplicate_groups": [
+          [
+            4,
+            8
+          ]
+        ],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 6,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          }
+        ],
+        "distinct_valid_keys": 3
+      }
+    },
+    {
+      "route": "data.functional_dependency",
+      "args": {
+        "rows": [
+          {
+            "a": 2,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": true,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          }
+        ],
+        "determinants": [
+          "a",
+          "b"
+        ],
+        "dependents": [
+          "c"
+        ]
+      },
+      "expected": {
+        "holds": false,
+        "conflicting_groups": [
+          [
+            [
+              4
+            ],
+            [
+              8
+            ]
+          ]
+        ],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          },
+          {
+            "row": 6,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          }
+        ],
+        "distinct_determinants": 2
+      }
+    },
+    {
+      "route": "data.foreign_key_check",
+      "args": {
+        "child": [
+          {
+            "a": 2,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": true,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          }
+        ],
+        "parent": [
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": true,
+            "cat": "x"
+          },
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": "1",
+            "cat": "y"
+          },
+          {
+            "id": null,
+            "cat": "x"
+          },
+          {}
+        ],
+        "child_keys": [
+          "a",
+          "b"
+        ],
+        "parent_keys": [
+          "id",
+          "cat"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "matches": [
+          [
+            4,
+            3
+          ],
+          [
+            8,
+            3
+          ]
+        ],
+        "orphan_rows": [
+          3,
+          5
+        ],
+        "ambiguous_rows": [],
+        "invalid_child": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 6,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          }
+        ],
+        "invalid_parent": [
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "MISSING"
+          }
+        ],
+        "duplicate_parent_groups": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 9,
+        "columns": [
+          {
+            "name": "a",
+            "values": [
+              2,
+              1,
+              1,
+              2,
+              "1",
+              2,
+              true,
+              true,
+              "1"
+            ],
+            "missing_indices": []
+          },
+          {
+            "name": "b",
+            "values": [
+              null,
+              null,
+              null,
+              "x",
+              "y",
+              "y",
+              null,
+              null,
+              "y"
+            ],
+            "missing_indices": [
+              0,
+              7
+            ]
+          },
+          {
+            "name": "c",
+            "values": [
+              null,
+              7,
+              7,
+              7,
+              7,
+              null,
+              "7",
+              7,
+              "7"
+            ],
+            "missing_indices": []
+          }
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "a": 2,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": true,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": 1,
+            "s": 5,
+            "e": 9
+          },
+          {
+            "g": 1,
+            "s": -5,
+            "e": -4
+          },
+          {
+            "g": 1,
+            "s": -5,
+            "e": -4
+          },
+          {
+            "g": "1",
+            "s": 1,
+            "e": 5
+          },
+          {
+            "g": true,
+            "s": -3,
+            "e": -1
+          },
+          {
+            "g": "1",
+            "s": -3,
+            "e": -1
+          },
+          {
+            "g": "1",
+            "s": -1,
+            "e": 1
+          },
+          {
+            "g": true,
+            "s": 4,
+            "e": 6
+          },
+          {
+            "g": true,
+            "s": -3,
+            "e": -1
+          },
+          {
+            "g": true,
+            "s": -3,
+            "e": -2
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      },
+      "expected": {
+        "valid": false,
+        "overlapping_pairs": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "interval_count": 10,
+        "boundary": "half_open"
+      }
+    },
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [
+          {
+            "a": true,
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": "7"
+          }
+        ],
+        "keys": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "duplicate_groups": [
+          [
+            3,
+            6
+          ]
+        ],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 8,
+            "code": "NULL"
+          },
+          {
+            "row": 9,
+            "code": "NULL"
+          }
+        ],
+        "distinct_valid_keys": 3
+      }
+    },
+    {
+      "route": "data.functional_dependency",
+      "args": {
+        "rows": [
+          {
+            "a": true,
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": "7"
+          }
+        ],
+        "determinants": [
+          "a",
+          "b"
+        ],
+        "dependents": [
+          "c"
+        ]
+      },
+      "expected": {
+        "holds": false,
+        "conflicting_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 8,
+            "code": "NULL"
+          },
+          {
+            "row": 9,
+            "code": "NULL"
+          }
+        ],
+        "distinct_determinants": 3
+      }
+    },
+    {
+      "route": "data.foreign_key_check",
+      "args": {
+        "child": [
+          {
+            "a": true,
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": "7"
+          }
+        ],
+        "parent": [
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": true,
+            "cat": "x"
+          },
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": "1",
+            "cat": "y"
+          },
+          {
+            "id": null,
+            "cat": "x"
+          },
+          {}
+        ],
+        "child_keys": [
+          "a",
+          "b"
+        ],
+        "parent_keys": [
+          "id",
+          "cat"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "matches": [
+          [
+            5,
+            3
+          ]
+        ],
+        "orphan_rows": [
+          2,
+          3,
+          6
+        ],
+        "ambiguous_rows": [],
+        "invalid_child": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 8,
+            "code": "NULL"
+          },
+          {
+            "row": 9,
+            "code": "NULL"
+          }
+        ],
+        "invalid_parent": [
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "MISSING"
+          }
+        ],
+        "duplicate_parent_groups": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 10,
+        "columns": [
+          {
+            "name": "a",
+            "values": [
+              true,
+              "1",
+              2,
+              true,
+              1,
+              "1",
+              true,
+              "1",
+              1,
+              2
+            ],
+            "missing_indices": []
+          },
+          {
+            "name": "b",
+            "values": [
+              null,
+              null,
+              "x",
+              "y",
+              null,
+              "y",
+              "y",
+              null,
+              null,
+              null
+            ],
+            "missing_indices": [
+              0,
+              7
+            ]
+          },
+          {
+            "name": "c",
+            "values": [
+              "7",
+              null,
+              "7",
+              null,
+              null,
+              "7",
+              "7",
+              null,
+              null,
+              "7"
+            ],
+            "missing_indices": []
+          }
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "a": true,
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": "7"
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": 1,
+            "s": -4,
+            "e": -3
+          },
+          {
+            "g": "1",
+            "s": 5,
+            "e": 8
+          },
+          {
+            "g": "1",
+            "s": -4,
+            "e": -3
+          },
+          {
+            "g": 1,
+            "s": 1,
+            "e": 5
+          },
+          {
+            "g": "1",
+            "s": -3,
+            "e": -1
+          },
+          {
+            "g": "1",
+            "s": 0,
+            "e": 3
+          },
+          {
+            "g": "1",
+            "s": -4,
+            "e": -3
+          },
+          {
+            "g": true,
+            "s": -4,
+            "e": -1
+          },
+          {
+            "g": "1",
+            "s": -5,
+            "e": -1
+          },
+          {
+            "g": true,
+            "s": -1,
+            "e": 0
+          },
+          {
+            "g": true,
+            "s": -3,
+            "e": -2
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      },
+      "expected": {
+        "valid": false,
+        "overlapping_pairs": [
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            10
+          ]
+        ],
+        "interval_count": 11,
+        "boundary": "half_open"
+      }
+    },
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [
+          {
+            "a": 1,
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          }
+        ],
+        "keys": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "duplicate_groups": [
+          [
+            1,
+            6
+          ]
+        ],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 10,
+            "code": "NULL"
+          }
+        ],
+        "distinct_valid_keys": 5
+      }
+    },
+    {
+      "route": "data.functional_dependency",
+      "args": {
+        "rows": [
+          {
+            "a": 1,
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          }
+        ],
+        "determinants": [
+          "a",
+          "b"
+        ],
+        "dependents": [
+          "c"
+        ]
+      },
+      "expected": {
+        "holds": false,
+        "conflicting_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 10,
+            "code": "NULL"
+          }
+        ],
+        "distinct_determinants": 5
+      }
+    },
+    {
+      "route": "data.foreign_key_check",
+      "args": {
+        "child": [
+          {
+            "a": 1,
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          }
+        ],
+        "parent": [
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": true,
+            "cat": "x"
+          },
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": "1",
+            "cat": "y"
+          },
+          {
+            "id": null,
+            "cat": "x"
+          },
+          {}
+        ],
+        "child_keys": [
+          "a",
+          "b"
+        ],
+        "parent_keys": [
+          "id",
+          "cat"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "matches": [
+          [
+            4,
+            1
+          ]
+        ],
+        "orphan_rows": [
+          1,
+          2,
+          6,
+          8,
+          9
+        ],
+        "ambiguous_rows": [],
+        "invalid_child": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 10,
+            "code": "NULL"
+          }
+        ],
+        "invalid_parent": [
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "MISSING"
+          }
+        ],
+        "duplicate_parent_groups": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 11,
+        "columns": [
+          {
+            "name": "a",
+            "values": [
+              1,
+              1,
+              2,
+              1,
+              true,
+              "1",
+              1,
+              1,
+              true,
+              "1",
+              2
+            ],
+            "missing_indices": []
+          },
+          {
+            "name": "b",
+            "values": [
+              null,
+              "y",
+              "x",
+              null,
+              "x",
+              null,
+              "y",
+              null,
+              "y",
+              "x",
+              null
+            ],
+            "missing_indices": [
+              0,
+              7
+            ]
+          },
+          {
+            "name": "c",
+            "values": [
+              "7",
+              null,
+              "7",
+              null,
+              7,
+              7,
+              7,
+              "7",
+              7,
+              "7",
+              7
+            ],
+            "missing_indices": []
+          }
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "a": 1,
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": "1",
+            "s": -4,
+            "e": 0
+          },
+          {
+            "g": true,
+            "s": -1,
+            "e": 2
+          },
+          {
+            "g": true,
+            "s": -5,
+            "e": -2
+          },
+          {
+            "g": "1",
+            "s": 4,
+            "e": 6
+          },
+          {
+            "g": "1",
+            "s": 3,
+            "e": 7
+          },
+          {
+            "g": true,
+            "s": -2,
+            "e": 1
+          },
+          {
+            "g": true,
+            "s": 2,
+            "e": 5
+          },
+          {
+            "g": true,
+            "s": 1,
+            "e": 3
+          },
+          {
+            "g": "1",
+            "s": -1,
+            "e": 1
+          },
+          {
+            "g": 1,
+            "s": 5,
+            "e": 8
+          },
+          {
+            "g": 1,
+            "s": -1,
+            "e": 1
+          },
+          {
+            "g": true,
+            "s": -5,
+            "e": -3
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      },
+      "expected": {
+        "valid": false,
+        "overlapping_pairs": [
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "interval_count": 12,
+        "boundary": "half_open"
+      }
+    },
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [
+          {
+            "a": 1,
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 1,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          }
+        ],
+        "keys": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "duplicate_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          },
+          {
+            "row": 6,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 8,
+            "code": "NULL"
+          },
+          {
+            "row": 9,
+            "code": "NULL"
+          },
+          {
+            "row": 10,
+            "code": "NULL"
+          }
+        ],
+        "distinct_valid_keys": 3
+      }
+    },
+    {
+      "route": "data.functional_dependency",
+      "args": {
+        "rows": [
+          {
+            "a": 1,
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 1,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          }
+        ],
+        "determinants": [
+          "a",
+          "b"
+        ],
+        "dependents": [
+          "c"
+        ]
+      },
+      "expected": {
+        "holds": false,
+        "conflicting_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          },
+          {
+            "row": 6,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 8,
+            "code": "NULL"
+          },
+          {
+            "row": 9,
+            "code": "NULL"
+          },
+          {
+            "row": 10,
+            "code": "NULL"
+          }
+        ],
+        "distinct_determinants": 3
+      }
+    },
+    {
+      "route": "data.foreign_key_check",
+      "args": {
+        "child": [
+          {
+            "a": 1,
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 1,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          }
+        ],
+        "parent": [
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": true,
+            "cat": "x"
+          },
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": "1",
+            "cat": "y"
+          },
+          {
+            "id": null,
+            "cat": "x"
+          },
+          {}
+        ],
+        "child_keys": [
+          "a",
+          "b"
+        ],
+        "parent_keys": [
+          "id",
+          "cat"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "matches": [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "orphan_rows": [],
+        "ambiguous_rows": [
+          11
+        ],
+        "invalid_child": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 1,
+            "code": "NULL"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "NULL"
+          },
+          {
+            "row": 6,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 8,
+            "code": "NULL"
+          },
+          {
+            "row": 9,
+            "code": "NULL"
+          },
+          {
+            "row": 10,
+            "code": "NULL"
+          }
+        ],
+        "invalid_parent": [
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "MISSING"
+          }
+        ],
+        "duplicate_parent_groups": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 12,
+        "columns": [
+          {
+            "name": "a",
+            "values": [
+              1,
+              "1",
+              true,
+              "1",
+              true,
+              "1",
+              2,
+              1,
+              "1",
+              2,
+              2,
+              1
+            ],
+            "missing_indices": []
+          },
+          {
+            "name": "b",
+            "values": [
+              null,
+              null,
+              null,
+              "y",
+              "x",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "x"
+            ],
+            "missing_indices": [
+              0,
+              7
+            ]
+          },
+          {
+            "name": "c",
+            "values": [
+              null,
+              "7",
+              null,
+              "7",
+              7,
+              null,
+              null,
+              7,
+              "7",
+              7,
+              "7",
+              "7"
+            ],
+            "missing_indices": []
+          }
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "a": 1,
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 1,
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": true,
+            "s": 1,
+            "e": 4
+          },
+          {
+            "g": "1",
+            "s": 4,
+            "e": 7
+          },
+          {
+            "g": "1",
+            "s": 1,
+            "e": 3
+          },
+          {
+            "g": "1",
+            "s": 5,
+            "e": 7
+          },
+          {
+            "g": true,
+            "s": 2,
+            "e": 3
+          },
+          {
+            "g": "1",
+            "s": -1,
+            "e": 3
+          },
+          {
+            "g": "1",
+            "s": -5,
+            "e": -2
+          },
+          {
+            "g": true,
+            "s": -3,
+            "e": 1
+          },
+          {
+            "g": 1,
+            "s": 2,
+            "e": 5
+          },
+          {
+            "g": 1,
+            "s": -4,
+            "e": -1
+          },
+          {
+            "g": true,
+            "s": 0,
+            "e": 4
+          },
+          {
+            "g": true,
+            "s": -1,
+            "e": 0
+          },
+          {
+            "g": true,
+            "s": -2,
+            "e": -1
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      },
+      "expected": {
+        "valid": false,
+        "overlapping_pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ]
+        ],
+        "interval_count": 13,
+        "boundary": "half_open"
+      }
+    },
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [
+          {
+            "a": "1",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 2,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          }
+        ],
+        "keys": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "duplicate_groups": [
+          [
+            1,
+            12
+          ]
+        ],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 9,
+            "code": "NULL"
+          },
+          {
+            "row": 10,
+            "code": "NULL"
+          }
+        ],
+        "distinct_valid_keys": 8
+      }
+    },
+    {
+      "route": "data.functional_dependency",
+      "args": {
+        "rows": [
+          {
+            "a": "1",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 2,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          }
+        ],
+        "determinants": [
+          "a",
+          "b"
+        ],
+        "dependents": [
+          "c"
+        ]
+      },
+      "expected": {
+        "holds": false,
+        "conflicting_groups": [],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 6,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 9,
+            "code": "NULL"
+          },
+          {
+            "row": 10,
+            "code": "NULL"
+          },
+          {
+            "row": 12,
+            "code": "NULL"
+          }
+        ],
+        "distinct_determinants": 6
+      }
+    },
+    {
+      "route": "data.foreign_key_check",
+      "args": {
+        "child": [
+          {
+            "a": "1",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 2,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          }
+        ],
+        "parent": [
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": true,
+            "cat": "x"
+          },
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": "1",
+            "cat": "y"
+          },
+          {
+            "id": null,
+            "cat": "x"
+          },
+          {}
+        ],
+        "child_keys": [
+          "a",
+          "b"
+        ],
+        "parent_keys": [
+          "id",
+          "cat"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "matches": [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "orphan_rows": [
+          1,
+          2,
+          6,
+          8,
+          11,
+          12
+        ],
+        "ambiguous_rows": [
+          5
+        ],
+        "invalid_child": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 9,
+            "code": "NULL"
+          },
+          {
+            "row": 10,
+            "code": "NULL"
+          }
+        ],
+        "invalid_parent": [
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "MISSING"
+          }
+        ],
+        "duplicate_parent_groups": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 13,
+        "columns": [
+          {
+            "name": "a",
+            "values": [
+              "1",
+              1,
+              true,
+              true,
+              "1",
+              1,
+              "1",
+              2,
+              2,
+              1,
+              2,
+              2,
+              1
+            ],
+            "missing_indices": []
+          },
+          {
+            "name": "b",
+            "values": [
+              null,
+              "y",
+              "y",
+              "x",
+              "y",
+              "x",
+              "x",
+              null,
+              "x",
+              null,
+              null,
+              "y",
+              "y"
+            ],
+            "missing_indices": [
+              0,
+              7
+            ]
+          },
+          {
+            "name": "c",
+            "values": [
+              null,
+              7,
+              7,
+              null,
+              "7",
+              "7",
+              null,
+              7,
+              7,
+              7,
+              "7",
+              "7",
+              null
+            ],
+            "missing_indices": []
+          }
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "a": "1",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 2,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": 1,
+            "s": 1,
+            "e": 4
+          },
+          {
+            "g": true,
+            "s": -1,
+            "e": 0
+          },
+          {
+            "g": "1",
+            "s": 4,
+            "e": 8
+          },
+          {
+            "g": true,
+            "s": 3,
+            "e": 5
+          },
+          {
+            "g": true,
+            "s": -5,
+            "e": -4
+          },
+          {
+            "g": true,
+            "s": -2,
+            "e": 2
+          },
+          {
+            "g": "1",
+            "s": -2,
+            "e": 0
+          },
+          {
+            "g": "1",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": true,
+            "s": -5,
+            "e": -3
+          },
+          {
+            "g": 1,
+            "s": -4,
+            "e": -1
+          },
+          {
+            "g": true,
+            "s": 0,
+            "e": 3
+          },
+          {
+            "g": 1,
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "1",
+            "s": 4,
+            "e": 6
+          },
+          {
+            "g": "1",
+            "s": 1,
+            "e": 5
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      },
+      "expected": {
+        "valid": false,
+        "overlapping_pairs": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "interval_count": 14,
+        "boundary": "half_open"
+      }
+    },
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [
+          {
+            "a": "1",
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          }
+        ],
+        "keys": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "duplicate_groups": [
+          [
+            1,
+            4
+          ],
+          [
+            8,
+            12
+          ]
+        ],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 6,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 13,
+            "code": "NULL"
+          }
+        ],
+        "distinct_valid_keys": 6
+      }
+    },
+    {
+      "route": "data.functional_dependency",
+      "args": {
+        "rows": [
+          {
+            "a": "1",
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          }
+        ],
+        "determinants": [
+          "a",
+          "b"
+        ],
+        "dependents": [
+          "c"
+        ]
+      },
+      "expected": {
+        "holds": false,
+        "conflicting_groups": [
+          [
+            [
+              1
+            ],
+            [
+              4
+            ]
+          ]
+        ],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 6,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 8,
+            "code": "NULL"
+          },
+          {
+            "row": 12,
+            "code": "NULL"
+          },
+          {
+            "row": 13,
+            "code": "NULL"
+          }
+        ],
+        "distinct_determinants": 5
+      }
+    },
+    {
+      "route": "data.foreign_key_check",
+      "args": {
+        "child": [
+          {
+            "a": "1",
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          }
+        ],
+        "parent": [
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": true,
+            "cat": "x"
+          },
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": "1",
+            "cat": "y"
+          },
+          {
+            "id": null,
+            "cat": "x"
+          },
+          {}
+        ],
+        "child_keys": [
+          "a",
+          "b"
+        ],
+        "parent_keys": [
+          "id",
+          "cat"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "matches": [
+          [
+            10,
+            1
+          ]
+        ],
+        "orphan_rows": [
+          1,
+          4,
+          5,
+          9,
+          11
+        ],
+        "ambiguous_rows": [
+          8,
+          12
+        ],
+        "invalid_child": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 2,
+            "code": "NULL"
+          },
+          {
+            "row": 3,
+            "code": "NULL"
+          },
+          {
+            "row": 6,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 13,
+            "code": "NULL"
+          }
+        ],
+        "invalid_parent": [
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "MISSING"
+          }
+        ],
+        "duplicate_parent_groups": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 14,
+        "columns": [
+          {
+            "name": "a",
+            "values": [
+              "1",
+              2,
+              2,
+              true,
+              2,
+              2,
+              2,
+              2,
+              1,
+              1,
+              true,
+              "1",
+              1,
+              1
+            ],
+            "missing_indices": []
+          },
+          {
+            "name": "b",
+            "values": [
+              null,
+              "x",
+              null,
+              null,
+              "x",
+              "y",
+              null,
+              null,
+              "x",
+              "y",
+              "x",
+              "x",
+              "x",
+              null
+            ],
+            "missing_indices": [
+              0,
+              7
+            ]
+          },
+          {
+            "name": "c",
+            "values": [
+              "7",
+              "7",
+              null,
+              null,
+              7,
+              7,
+              7,
+              null,
+              null,
+              "7",
+              7,
+              "7",
+              null,
+              null
+            ],
+            "missing_indices": []
+          }
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "a": "1",
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": true,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": null,
+            "c": 7
+          },
+          {
+            "a": 2,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": null,
+            "c": null
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": true,
+            "s": -2,
+            "e": 2
+          },
+          {
+            "g": true,
+            "s": -4,
+            "e": -1
+          },
+          {
+            "g": "1",
+            "s": -4,
+            "e": -1
+          },
+          {
+            "g": 1,
+            "s": 4,
+            "e": 7
+          },
+          {
+            "g": "1",
+            "s": -1,
+            "e": 3
+          },
+          {
+            "g": "1",
+            "s": -2,
+            "e": -1
+          },
+          {
+            "g": true,
+            "s": 0,
+            "e": 2
+          },
+          {
+            "g": 1,
+            "s": 1,
+            "e": 5
+          },
+          {
+            "g": true,
+            "s": 2,
+            "e": 4
+          },
+          {
+            "g": true,
+            "s": 5,
+            "e": 9
+          },
+          {
+            "g": "1",
+            "s": -5,
+            "e": -2
+          },
+          {
+            "g": true,
+            "s": 2,
+            "e": 4
+          },
+          {
+            "g": 1,
+            "s": 0,
+            "e": 4
+          },
+          {
+            "g": 1,
+            "s": -4,
+            "e": 0
+          },
+          {
+            "g": "1",
+            "s": 5,
+            "e": 8
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      },
+      "expected": {
+        "valid": false,
+        "overlapping_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        "interval_count": 15,
+        "boundary": "half_open"
+      }
+    },
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [
+          {
+            "a": true,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "c": null
+          }
+        ],
+        "keys": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "duplicate_groups": [
+          [
+            1,
+            4,
+            9
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            5,
+            10,
+            11,
+            12
+          ]
+        ],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 14,
+            "code": "MISSING"
+          }
+        ],
+        "distinct_valid_keys": 6
+      }
+    },
+    {
+      "route": "data.functional_dependency",
+      "args": {
+        "rows": [
+          {
+            "a": true,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "c": null
+          }
+        ],
+        "determinants": [
+          "a",
+          "b"
+        ],
+        "dependents": [
+          "c"
+        ]
+      },
+      "expected": {
+        "holds": false,
+        "conflicting_groups": [
+          [
+            [
+              5,
+              11
+            ],
+            [
+              10
+            ]
+          ]
+        ],
+        "invalid_rows": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 9,
+            "code": "NULL"
+          },
+          {
+            "row": 12,
+            "code": "NULL"
+          },
+          {
+            "row": 13,
+            "code": "NULL"
+          },
+          {
+            "row": 14,
+            "code": "MISSING"
+          }
+        ],
+        "distinct_determinants": 6
+      }
+    },
+    {
+      "route": "data.foreign_key_check",
+      "args": {
+        "child": [
+          {
+            "a": true,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "c": null
+          }
+        ],
+        "parent": [
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": true,
+            "cat": "x"
+          },
+          {
+            "id": 1,
+            "cat": "x"
+          },
+          {
+            "id": "1",
+            "cat": "y"
+          },
+          {
+            "id": null,
+            "cat": "x"
+          },
+          {}
+        ],
+        "child_keys": [
+          "a",
+          "b"
+        ],
+        "parent_keys": [
+          "id",
+          "cat"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "matches": [
+          [
+            2,
+            3
+          ]
+        ],
+        "orphan_rows": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          9,
+          13
+        ],
+        "ambiguous_rows": [
+          5,
+          10,
+          11,
+          12
+        ],
+        "invalid_child": [
+          {
+            "row": 0,
+            "code": "MISSING"
+          },
+          {
+            "row": 7,
+            "code": "MISSING"
+          },
+          {
+            "row": 14,
+            "code": "MISSING"
+          }
+        ],
+        "invalid_parent": [
+          {
+            "row": 4,
+            "code": "NULL"
+          },
+          {
+            "row": 5,
+            "code": "MISSING"
+          }
+        ],
+        "duplicate_parent_groups": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 15,
+        "columns": [
+          {
+            "name": "a",
+            "values": [
+              true,
+              1,
+              "1",
+              2,
+              1,
+              1,
+              2,
+              "1",
+              true,
+              1,
+              1,
+              1,
+              1,
+              2,
+              1
+            ],
+            "missing_indices": []
+          },
+          {
+            "name": "b",
+            "values": [
+              null,
+              "y",
+              "y",
+              "y",
+              "y",
+              "x",
+              "x",
+              null,
+              "y",
+              "y",
+              "x",
+              "x",
+              "x",
+              "y",
+              null
+            ],
+            "missing_indices": [
+              0,
+              7,
+              14
+            ]
+          },
+          {
+            "name": "c",
+            "values": [
+              null,
+              7,
+              7,
+              7,
+              null,
+              7,
+              "7",
+              "7",
+              "7",
+              null,
+              "7",
+              7,
+              null,
+              null,
+              null
+            ],
+            "missing_indices": []
+          }
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "a": true,
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": "1",
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 2,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": "1",
+            "c": "7"
+          },
+          {
+            "a": true,
+            "b": "y",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": "7"
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": 7
+          },
+          {
+            "a": 1,
+            "b": "x",
+            "c": null
+          },
+          {
+            "a": 2,
+            "b": "y",
+            "c": null
+          },
+          {
+            "a": 1,
+            "c": null
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": true,
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "1",
+            "s": 3,
+            "e": 7
+          },
+          {
+            "g": true,
+            "s": 5,
+            "e": 6
+          },
+          {
+            "g": true,
+            "s": 3,
+            "e": 5
+          },
+          {
+            "g": 1,
+            "s": -2,
+            "e": 0
+          },
+          {
+            "g": true,
+            "s": -5,
+            "e": -3
+          },
+          {
+            "g": 1,
+            "s": -4,
+            "e": -2
+          },
+          {
+            "g": true,
+            "s": -2,
+            "e": 1
+          },
+          {
+            "g": "1",
+            "s": -4,
+            "e": -3
+          },
+          {
+            "g": true,
+            "s": 4,
+            "e": 8
+          },
+          {
+            "g": "1",
+            "s": 1,
+            "e": 2
+          },
+          {
+            "g": "1",
+            "s": -5,
+            "e": -2
+          },
+          {
+            "g": 1,
+            "s": -5,
+            "e": -4
+          },
+          {
+            "g": true,
+            "s": -2,
+            "e": 2
+          },
+          {
+            "g": 1,
+            "s": -4,
+            "e": -1
+          },
+          {
+            "g": "1",
+            "s": -3,
+            "e": 0
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      },
+      "expected": {
+        "valid": false,
+        "overlapping_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            11,
+            15
+          ]
+        ],
+        "interval_count": 16,
+        "boundary": "half_open"
+      }
+    },
+    {
+      "route": "data.schema_compatibility",
+      "args": {
+        "writer": {
+          "x": {
+            "type": "integer",
+            "required": true,
+            "nullable": false
+          }
+        },
+        "reader": {
+          "x": {
+            "type": "number",
+            "required": true,
+            "nullable": false
+          }
+        },
+        "writer_allow_extra": false,
+        "reader_allow_extra": false
+      },
+      "expected": {
+        "compatible": true,
+        "direction": "writer_to_reader",
+        "reasons": []
+      }
+    },
+    {
+      "route": "data.schema_compatibility",
+      "args": {
+        "writer": {
+          "x": {
+            "type": "number",
+            "required": false,
+            "nullable": true
+          }
+        },
+        "reader": {
+          "x": {
+            "type": "integer",
+            "required": true,
+            "nullable": false
+          }
+        },
+        "writer_allow_extra": false,
+        "reader_allow_extra": false
+      },
+      "expected": {
+        "compatible": false,
+        "direction": "writer_to_reader",
+        "reasons": [
+          {
+            "field": "x",
+            "code": "REQUIRED_NOT_GUARANTEED"
+          },
+          {
+            "field": "x",
+            "code": "NULL_NOT_ACCEPTED"
+          },
+          {
+            "field": "x",
+            "code": "TYPE_NOT_ACCEPTED"
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.schema_compatibility",
+      "args": {
+        "writer": {
+          "x": {
+            "type": "integer",
+            "required": true,
+            "nullable": false
+          }
+        },
+        "reader": {
+          "y": {
+            "type": "number",
+            "required": true,
+            "nullable": false
+          }
+        },
+        "writer_allow_extra": false,
+        "reader_allow_extra": false
+      },
+      "expected": {
+        "compatible": false,
+        "direction": "writer_to_reader",
+        "reasons": [
+          {
+            "field": "y",
+            "code": "REQUIRED_NOT_GUARANTEED"
+          },
+          {
+            "field": "x",
+            "code": "WRITER_FIELD_NOT_ACCEPTED"
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.schema_compatibility",
+      "args": {
+        "writer": {
+          "x": {
+            "type": "integer",
+            "required": true,
+            "nullable": false
+          }
+        },
+        "reader": {
+          "x": {
+            "type": "number",
+            "required": true,
+            "nullable": false
+          },
+          "y": {
+            "type": "string",
+            "required": false,
+            "nullable": false
+          }
+        },
+        "writer_allow_extra": true,
+        "reader_allow_extra": true
+      },
+      "expected": {
+        "compatible": false,
+        "direction": "writer_to_reader",
+        "reasons": [
+          {
+            "field": "y",
+            "code": "UNCONSTRAINED_WRITER_FIELD"
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.schema_compatibility",
+      "args": {
+        "writer": {
+          "x": {
+            "type": "integer",
+            "required": true,
+            "nullable": false
+          }
+        },
+        "reader": {
+          "x": {
+            "type": "number",
+            "required": true,
+            "nullable": false
+          }
+        },
+        "writer_allow_extra": true,
+        "reader_allow_extra": false
+      },
+      "expected": {
+        "compatible": false,
+        "direction": "writer_to_reader",
+        "reasons": [
+          {
+            "field": null,
+            "code": "UNCONSTRAINED_WRITER_EXTRAS"
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.schema_compatibility",
+      "args": {
+        "writer": {
+          "x": {
+            "type": "integer",
+            "required": true,
+            "nullable": false
+          },
+          "z": {
+            "type": "boolean",
+            "required": true,
+            "nullable": false
+          }
+        },
+        "reader": {
+          "x": {
+            "type": "number",
+            "required": true,
+            "nullable": false
+          }
+        },
+        "writer_allow_extra": false,
+        "reader_allow_extra": true
+      },
+      "expected": {
+        "compatible": true,
+        "direction": "writer_to_reader",
+        "reasons": []
+      }
+    },
+    {
+      "route": "data.schema_compatibility",
+      "args": {
+        "writer": {
+          "x": {
+            "type": "integer",
+            "required": true,
+            "nullable": false
+          }
+        },
+        "reader": {
+          "x": {
+            "type": "number",
+            "required": true,
+            "nullable": false
+          },
+          "y": {
+            "type": "boolean",
+            "required": false,
+            "nullable": false
+          }
+        },
+        "writer_allow_extra": false,
+        "reader_allow_extra": false
+      },
+      "expected": {
+        "compatible": true,
+        "direction": "writer_to_reader",
+        "reasons": []
+      }
+    },
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [
+          {
+            "x": 1
+          },
+          {
+            "x": true
+          },
+          {
+            "x": "1"
+          }
+        ],
+        "keys": [
+          "x"
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "duplicate_groups": [],
+        "invalid_rows": [],
+        "distinct_valid_keys": 3
+      }
+    },
+    {
+      "route": "data.foreign_key_check",
+      "args": {
+        "child": [
+          {
+            "x": 1
+          }
+        ],
+        "parent": [
+          {
+            "y": 1
+          }
+        ],
+        "child_keys": [
+          "x"
+        ],
+        "parent_keys": [
+          "y"
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "matches": [
+          [
+            0,
+            0
+          ]
+        ],
+        "orphan_rows": [],
+        "ambiguous_rows": [],
+        "invalid_child": [],
+        "invalid_parent": [],
+        "duplicate_parent_groups": []
+      }
+    },
+    {
+      "route": "data.functional_dependency",
+      "args": {
+        "rows": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "determinants": [
+          "x"
+        ],
+        "dependents": [
+          "y"
+        ]
+      },
+      "expected": {
+        "holds": true,
+        "conflicting_groups": [],
+        "invalid_rows": [],
+        "distinct_determinants": 1
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": "a",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "a",
+            "s": 1,
+            "e": 2
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      },
+      "expected": {
+        "valid": true,
+        "overlapping_pairs": [],
+        "interval_count": 2,
+        "boundary": "half_open"
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 0,
+        "columns": [
+          {
+            "name": "a",
+            "values": [],
+            "missing_indices": []
+          }
+        ]
+      },
+      "expected": {
+        "rows": []
+      }
+    }
+  ],
+  "negative": [
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [],
+        "keys": [
+          "x",
+          "x"
+        ]
+      }
+    },
+    {
+      "route": "data.composite_unique",
+      "args": {
+        "rows": [
+          {
+            "constructor": 1
+          }
+        ],
+        "keys": [
+          "x"
+        ]
+      }
+    },
+    {
+      "route": "data.foreign_key_check",
+      "args": {
+        "child": [],
+        "parent": [],
+        "child_keys": [
+          "x"
+        ],
+        "parent_keys": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "route": "data.functional_dependency",
+      "args": {
+        "rows": [],
+        "determinants": [
+          "x"
+        ],
+        "dependents": [
+          "x"
+        ]
+      }
+    },
+    {
+      "route": "data.schema_compatibility",
+      "args": {
+        "writer": {
+          "x": {
+            "type": "array",
+            "required": true,
+            "nullable": false
+          }
+        },
+        "reader": {
+          "x": {
+            "type": "number",
+            "required": true,
+            "nullable": false
+          }
+        },
+        "writer_allow_extra": false,
+        "reader_allow_extra": false
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 1,
+        "columns": [
+          {
+            "name": "x",
+            "values": [
+              1
+            ],
+            "missing_indices": [
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 1,
+        "columns": [
+          {
+            "name": "x",
+            "values": [
+              null
+            ],
+            "missing_indices": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 1,
+        "columns": [
+          {
+            "name": "__proto__",
+            "values": [
+              null
+            ],
+            "missing_indices": []
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.decolumnarize",
+      "args": {
+        "row_count": 2,
+        "columns": [
+          {
+            "name": "x",
+            "values": [
+              null
+            ],
+            "missing_indices": []
+          }
+        ]
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": "x",
+            "s": 1,
+            "e": 1
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          },
+          {
+            "g": "x",
+            "s": 0,
+            "e": 1
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": "x",
+            "s": true,
+            "e": 2
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      }
+    },
+    {
+      "route": "data.interval_overlap_audit",
+      "args": {
+        "rows": [
+          {
+            "g": null,
+            "s": 0,
+            "e": 1
+          }
+        ],
+        "group_keys": [
+          "g"
+        ],
+        "start": "s",
+        "end": "e"
+      }
+    }
+  ]
+}

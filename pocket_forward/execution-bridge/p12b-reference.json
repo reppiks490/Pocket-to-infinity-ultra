@@ -1,0 +1,263 @@
+[
+  {
+    "route": "stats.mann_whitney",
+    "description": "Mann-Whitney U and tie-adjusted probability of superiority; no p-value.",
+    "args": {
+      "x": [
+        1,
+        2,
+        2,
+        5
+      ],
+      "y": [
+        2,
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "u": 4.0,
+      "probability": 0.3333333333333333,
+      "cliff_delta": -0.33333333333333337
+    },
+    "invalid": {
+      "x": [],
+      "y": [
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "route": "stats.welch_t",
+    "description": "Welch independent-sample t statistic and Satterthwaite degrees of freedom; no p-value; independent observations and finite sample variances.",
+    "args": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "y": [
+        10,
+        11,
+        12
+      ]
+    },
+    "expected": {
+      "t": -8.763560920082659,
+      "df": 5.882352941176469
+    },
+    "invalid": {
+      "x": [
+        2,
+        2
+      ],
+      "y": [
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "route": "stats.paired_t",
+    "description": "Paired-sample t statistic and degrees of freedom; paired independent differences; no p-value.",
+    "args": {
+      "x": [
+        1,
+        3,
+        4,
+        8
+      ],
+      "y": [
+        0,
+        2,
+        1,
+        4
+      ]
+    },
+    "expected": {
+      "t": 3.0,
+      "df": 3
+    },
+    "invalid": {
+      "x": [
+        1,
+        2
+      ],
+      "y": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "route": "stats.fisher_exact",
+    "description": "Two-sided Fisher exact test for bounded 2x2 counts, fixed margins under the null; null odds ratio when infinite or undefined.",
+    "args": {
+      "counts": [
+        1,
+        9,
+        11,
+        3
+      ]
+    },
+    "expected": {
+      "p_value": 0.0027594561852200836,
+      "odds_ratio": 0.030303030303030304
+    },
+    "invalid": {
+      "counts": [
+        1,
+        -1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "route": "stats.ljung_box",
+    "description": "Ljung-Box Q and sample autocorrelations; no p-value; equally spaced series, interpret with fitted model degrees of freedom.",
+    "args": {
+      "values": [
+        1,
+        4,
+        2,
+        3,
+        1,
+        4,
+        2,
+        3
+      ],
+      "lags": 3
+    },
+    "expected": {
+      "q": 12.317142857142859,
+      "acf": [
+        -0.725,
+        0.45,
+        -0.475
+      ],
+      "lags": 3
+    },
+    "invalid": {
+      "values": [
+        1,
+        1,
+        1
+      ],
+      "lags": 1
+    }
+  },
+  {
+    "route": "forecast.pinball",
+    "description": "Mean pinball quantile forecast loss with asymmetric penalties; paired actual and forecast arrays.",
+    "args": {
+      "actual": [
+        1,
+        4,
+        6
+      ],
+      "predicted": [
+        2,
+        2,
+        8
+      ],
+      "quantile": 0.75
+    },
+    "expected": {
+      "loss": 0.75,
+      "coverage": 0.6666666666666666,
+      "count": 3
+    },
+    "invalid": {
+      "actual": [
+        1,
+        4,
+        6
+      ],
+      "predicted": [
+        2,
+        2,
+        8
+      ],
+      "quantile": 1
+    }
+  },
+  {
+    "route": "forecast.ensemble_crps",
+    "description": "Empirical ensemble continuous ranked probability score for one observation; equal member weights.",
+    "args": {
+      "values": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "observation": 3
+    },
+    "expected": {
+      "crps": 0.625,
+      "observation_error": 1.5,
+      "spread_term": 0.875,
+      "members": 4
+    },
+    "invalid": {
+      "values": [],
+      "observation": 3
+    }
+  },
+  {
+    "route": "forecast.rolling_seasonal",
+    "description": "Causal seasonal-naive rolling-origin errors; forecast repeats final training cycle, never future observations.",
+    "args": {
+      "values": [
+        1,
+        4,
+        2,
+        5,
+        3,
+        6,
+        4,
+        7,
+        5,
+        8
+      ],
+      "period": 2,
+      "min_train": 4,
+      "horizon": 3
+    },
+    "expected": {
+      "origins": 4,
+      "mae": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "rmse": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    },
+    "invalid": {
+      "values": [
+        1,
+        4,
+        2,
+        5,
+        3,
+        6,
+        4,
+        7,
+        5,
+        8
+      ],
+      "period": 5,
+      "min_train": 4,
+      "horizon": 3
+    }
+  }
+]

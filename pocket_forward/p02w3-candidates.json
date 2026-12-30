@@ -1,0 +1,427 @@
+{
+  "ons.datasets": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "limit": "$limit"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "id",
+      "title",
+      "description",
+      "state",
+      "links.latest_version.href"
+    ],
+    "sample": {
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "UK Office for National Statistics public dataset catalogue; bounded first page",
+    "minimum_interval_ms": 1800
+  },
+  "ons.dataset": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets/{dataset}",
+    "fields": {
+      "dataset": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "id",
+      "title",
+      "description",
+      "state",
+      "links.latest_version.href",
+      "links.editions.href"
+    ],
+    "sample": {
+      "dataset": "cpih01"
+    },
+    "accept": "application/json",
+    "description": "UK ONS dataset identity, coverage and latest published version link",
+    "minimum_interval_ms": 1800
+  },
+  "ons.editions": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets/{dataset}/editions",
+    "fields": {
+      "dataset": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "limit": "$limit"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "edition",
+      "id",
+      "state",
+      "links.latest_version.href"
+    ],
+    "sample": {
+      "dataset": "cpih01",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "List a bounded page of published editions of a UK ONS dataset",
+    "minimum_interval_ms": 1800
+  },
+  "ons.edition": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets/{dataset}/editions/{edition}",
+    "fields": {
+      "dataset": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "edition": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "edition",
+      "id",
+      "state",
+      "links.latest_version.href",
+      "links.versions.href"
+    ],
+    "sample": {
+      "dataset": "cpih01",
+      "edition": "time-series"
+    },
+    "accept": "application/json",
+    "description": "Read a UK ONS dataset edition and version catalogue links",
+    "minimum_interval_ms": 1800
+  },
+  "ons.versions": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets/{dataset}/editions/{edition}/versions",
+    "fields": {
+      "dataset": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "edition": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "limit": "$limit"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "id",
+      "version",
+      "release_date",
+      "state",
+      "edition",
+      "links.version.href"
+    ],
+    "sample": {
+      "dataset": "cpih01",
+      "edition": "time-series",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "List a bounded page of UK ONS dataset version records",
+    "minimum_interval_ms": 1800
+  },
+  "ons.version": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets/{dataset}/editions/{edition}/versions/{version}",
+    "fields": {
+      "dataset": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "edition": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "version": {
+        "type": "string",
+        "pattern": "[1-9][0-9]{0,5}",
+        "max": 6
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "id",
+      "edition",
+      "version",
+      "release_date",
+      "state",
+      "dimensions",
+      "links.metadata.href"
+    ],
+    "sample": {
+      "dataset": "cpih01",
+      "edition": "time-series",
+      "version": "6"
+    },
+    "accept": "application/json",
+    "description": "Read a pinned UK ONS published dataset version, release date, and dimensions",
+    "minimum_interval_ms": 1800
+  },
+  "ons.dimensions": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets/{dataset}/editions/{edition}/versions/{version}/dimensions",
+    "fields": {
+      "dataset": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "edition": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "version": {
+        "type": "string",
+        "pattern": "[1-9][0-9]{0,5}",
+        "max": 6
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "limit": "$limit"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "id",
+      "name",
+      "label",
+      "description",
+      "links.options.href"
+    ],
+    "sample": {
+      "dataset": "cpih01",
+      "edition": "time-series",
+      "version": "6",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "UK ONS dataset version dimensions, bounded first page",
+    "minimum_interval_ms": 1800
+  },
+  "ons.metadata": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets/{dataset}/editions/{edition}/versions/{version}/metadata",
+    "fields": {
+      "dataset": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "edition": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "version": {
+        "type": "string",
+        "pattern": "[1-9][0-9]{0,5}",
+        "max": 6
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "title",
+      "description",
+      "release_date",
+      "version",
+      "edition",
+      "id",
+      "keywords"
+    ],
+    "sample": {
+      "dataset": "cpih01",
+      "edition": "time-series",
+      "version": "6"
+    },
+    "accept": "application/json",
+    "description": "Read UK ONS metadata for a specific dataset edition and version",
+    "minimum_interval_ms": 1800
+  },
+  "bls.series": {
+    "origin": "https://api.bls.gov",
+    "path": "/publicAPI/v1/timeseries/data/{series}",
+    "fields": {
+      "series": {
+        "type": "string",
+        "pattern": "[A-Z0-9]{3,48}",
+        "max": 48
+      }
+    },
+    "query": {},
+    "pointer": "/Results/series/0/data",
+    "kind": "list",
+    "pick": [
+      "year",
+      "period",
+      "periodName",
+      "value",
+      "footnotes",
+      "latest"
+    ],
+    "sample": {
+      "series": "CUUR0000SA0"
+    },
+    "accept": "application/json",
+    "description": "Read recent published BLS single-series observations, max 20 returned; preserve units as source series and period labels, not a current market quote",
+    "minimum_interval_ms": 2500
+  },
+  "maven.search": {
+    "origin": "https://search.maven.org",
+    "path": "/solrsearch/select",
+    "fields": {
+      "query": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_.-]{1,80}",
+        "max": 81
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "q": "$query",
+      "rows": "$limit",
+      "wt": "json"
+    },
+    "pointer": "/response/docs",
+    "kind": "list",
+    "pick": [
+      "id",
+      "g",
+      "a",
+      "latestVersion",
+      "p",
+      "timestamp",
+      "versionCount"
+    ],
+    "sample": {
+      "query": "guice",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Search Maven Central public artifact metadata; no downloads or execution",
+    "minimum_interval_ms": 1800
+  },
+  "goproxy.latest": {
+    "origin": "https://proxy.golang.org",
+    "path": "/{module}/@latest",
+    "fields": {
+      "module": {
+        "type": "string",
+        "pattern": "[a-z0-9][a-z0-9._-]*(?:/[a-z0-9][a-z0-9._-]*){1,5}",
+        "max": 160
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "Version",
+      "Time",
+      "Origin.Hash",
+      "Origin.Ref"
+    ],
+    "sample": {
+      "module": "golang.org/x/text"
+    },
+    "accept": "application/json",
+    "description": "Read Go public module proxy latest metadata only; lowercase public modules, no source download",
+    "minimum_interval_ms": 1800
+  },
+  "goproxy.version": {
+    "origin": "https://proxy.golang.org",
+    "path": "/{module}/@v/{version}.info",
+    "fields": {
+      "module": {
+        "type": "string",
+        "pattern": "[a-z0-9][a-z0-9._-]*(?:/[a-z0-9][a-z0-9._-]*){1,5}",
+        "max": 160
+      },
+      "version": {
+        "type": "string",
+        "pattern": "v[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-z0-9.-]+)?",
+        "max": 50
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "Version",
+      "Time",
+      "Origin.Hash",
+      "Origin.Ref"
+    ],
+    "sample": {
+      "module": "golang.org/x/text",
+      "version": "v0.3.2"
+    },
+    "accept": "application/json",
+    "description": "Read specific Go public module proxy release metadata; no source download",
+    "minimum_interval_ms": 1800
+  }
+}

@@ -1,0 +1,516 @@
+[
+  {
+    "route": "worldbank.country",
+    "args": {
+      "country": "us"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "id": "USA",
+          "iso2Code": "US",
+          "name": "United States"
+        }
+      ]
+    ],
+    "good": true,
+    "label": "matching ISO2 insensitive",
+    "expected": [
+      {
+        "id": "USA",
+        "iso2Code": "US",
+        "name": "United States"
+      }
+    ]
+  },
+  {
+    "route": "worldbank.country",
+    "args": {
+      "country": "USA"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "id": "USA",
+          "iso2Code": "US",
+          "name": "United States"
+        }
+      ]
+    ],
+    "good": true,
+    "label": "matching ISO3",
+    "expected": [
+      {
+        "id": "USA",
+        "iso2Code": "US",
+        "name": "United States"
+      }
+    ]
+  },
+  {
+    "route": "worldbank.country",
+    "args": {
+      "country": "WLD"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "id": "WLD",
+          "iso2Code": "1W",
+          "name": "World"
+        }
+      ]
+    ],
+    "good": true,
+    "label": "legal aggregate code",
+    "expected": [
+      {
+        "id": "WLD",
+        "iso2Code": "1W",
+        "name": "World"
+      }
+    ]
+  },
+  {
+    "route": "worldbank.country",
+    "args": {
+      "country": "ALL"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "id": "USA",
+          "iso2Code": "US",
+          "name": "United States"
+        },
+        {
+          "id": "CAN",
+          "iso2Code": "CA",
+          "name": "Canada"
+        }
+      ]
+    ],
+    "good": true,
+    "label": "explicit ALL multi-row",
+    "expected": [
+      {
+        "id": "USA",
+        "iso2Code": "US",
+        "name": "United States"
+      },
+      {
+        "id": "CAN",
+        "iso2Code": "CA",
+        "name": "Canada"
+      }
+    ]
+  },
+  {
+    "route": "worldbank.country",
+    "args": {
+      "country": "US"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "id": "CAN",
+          "iso2Code": "CA",
+          "name": "Canada"
+        }
+      ]
+    ],
+    "good": false,
+    "label": "wrong country",
+    "expected": [
+      {
+        "id": "CAN",
+        "iso2Code": "CA",
+        "name": "Canada"
+      }
+    ]
+  },
+  {
+    "route": "worldbank.country",
+    "args": {
+      "country": "US"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      []
+    ],
+    "good": false,
+    "label": "empty exact lookup",
+    "expected": []
+  },
+  {
+    "route": "worldbank.country",
+    "args": {
+      "country": "US"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "id": "USA",
+          "iso2Code": "US",
+          "name": "United States"
+        },
+        {
+          "id": "CAN",
+          "iso2Code": "CA",
+          "name": "Canada"
+        }
+      ]
+    ],
+    "good": false,
+    "label": "unexpected multi-row",
+    "expected": [
+      {
+        "id": "USA",
+        "iso2Code": "US",
+        "name": "United States"
+      },
+      {
+        "id": "CAN",
+        "iso2Code": "CA",
+        "name": "Canada"
+      }
+    ]
+  },
+  {
+    "route": "worldbank.country",
+    "args": {
+      "country": "US"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "iso2Code": "US",
+          "name": "United States"
+        }
+      ]
+    ],
+    "good": false,
+    "label": "missing canonical ID",
+    "expected": [
+      {
+        "iso2Code": "US",
+        "name": "United States"
+      }
+    ]
+  },
+  {
+    "route": "worldbank.country",
+    "args": {
+      "country": "US"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "id": "USA",
+          "iso2Code": "US",
+          "name": " "
+        }
+      ]
+    ],
+    "good": false,
+    "label": "blank country name",
+    "expected": [
+      {
+        "id": "USA",
+        "iso2Code": "US",
+        "name": " "
+      }
+    ]
+  },
+  {
+    "route": "worldbank.country",
+    "args": {
+      "country": "US"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "id": 123,
+          "iso2Code": "US",
+          "name": "United States"
+        }
+      ]
+    ],
+    "good": false,
+    "label": "nonstring ID",
+    "expected": [
+      {
+        "id": 123,
+        "iso2Code": "US",
+        "name": "United States"
+      }
+    ]
+  },
+  {
+    "route": "worldbank.country",
+    "args": {
+      "country": "ALL"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "id": "USA",
+          "iso2Code": "US",
+          "name": "United States"
+        },
+        {
+          "id": "USA",
+          "iso2Code": "US",
+          "name": "United States"
+        }
+      ]
+    ],
+    "good": false,
+    "label": "duplicate canonical ID",
+    "expected": [
+      {
+        "id": "USA",
+        "iso2Code": "US",
+        "name": "United States"
+      },
+      {
+        "id": "USA",
+        "iso2Code": "US",
+        "name": "United States"
+      }
+    ]
+  },
+  {
+    "route": "worldbank.country",
+    "args": {
+      "country": "ALL"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "name": "Only label"
+        }
+      ]
+    ],
+    "good": false,
+    "label": "ALL incomplete identity",
+    "expected": [
+      {
+        "name": "Only label"
+      }
+    ]
+  },
+  {
+    "route": "crossref.member",
+    "args": {
+      "id": "78"
+    },
+    "body": {
+      "message": {
+        "id": 78,
+        "primary-name": "Member"
+      }
+    },
+    "good": true,
+    "label": "numeric canonical member",
+    "expected": {
+      "id": 78,
+      "primary-name": "Member"
+    }
+  },
+  {
+    "route": "crossref.member",
+    "args": {
+      "id": "00078"
+    },
+    "body": {
+      "message": {
+        "id": "78",
+        "primary-name": "Member"
+      }
+    },
+    "good": true,
+    "label": "leading zero normalized ID",
+    "expected": {
+      "id": "78",
+      "primary-name": "Member"
+    }
+  },
+  {
+    "route": "crossref.member",
+    "args": {
+      "id": "78"
+    },
+    "body": {
+      "message": {
+        "id": 78.0,
+        "primary-name": "Member"
+      }
+    },
+    "good": true,
+    "label": "JSON numeric integral member",
+    "expected": {
+      "id": 78.0,
+      "primary-name": "Member"
+    }
+  },
+  {
+    "route": "crossref.member",
+    "args": {
+      "id": "78"
+    },
+    "body": {
+      "message": {
+        "id": 79,
+        "primary-name": "Member"
+      }
+    },
+    "good": false,
+    "label": "wrong member",
+    "expected": {
+      "id": 79,
+      "primary-name": "Member"
+    }
+  },
+  {
+    "route": "crossref.member",
+    "args": {
+      "id": "78"
+    },
+    "body": {
+      "message": {
+        "primary-name": "Member"
+      }
+    },
+    "good": false,
+    "label": "missing member identity",
+    "expected": {
+      "primary-name": "Member"
+    }
+  },
+  {
+    "route": "crossref.member",
+    "args": {
+      "id": "78"
+    },
+    "body": {
+      "message": {
+        "id": 78,
+        "primary-name": "  "
+      }
+    },
+    "good": false,
+    "label": "blank primary name",
+    "expected": {
+      "id": 78,
+      "primary-name": "  "
+    }
+  },
+  {
+    "route": "crossref.member",
+    "args": {
+      "id": "78"
+    },
+    "body": {
+      "message": {
+        "id": true,
+        "primary-name": "Member"
+      }
+    },
+    "good": false,
+    "label": "boolean member",
+    "expected": {
+      "id": true,
+      "primary-name": "Member"
+    }
+  },
+  {
+    "route": "crossref.member",
+    "args": {
+      "id": "78"
+    },
+    "body": {
+      "message": {
+        "id": 78.5,
+        "primary-name": "Member"
+      }
+    },
+    "good": false,
+    "label": "fractional member",
+    "expected": {
+      "id": 78.5,
+      "primary-name": "Member"
+    }
+  },
+  {
+    "route": "crossref.member",
+    "args": {
+      "id": "78"
+    },
+    "body": {
+      "message": {
+        "id": "78.0",
+        "primary-name": "Member"
+      }
+    },
+    "good": false,
+    "label": "nondigit member string",
+    "expected": {
+      "id": "78.0",
+      "primary-name": "Member"
+    }
+  },
+  {
+    "route": "crossref.member",
+    "args": {
+      "id": "0"
+    },
+    "body": {
+      "message": {
+        "id": 0,
+        "primary-name": "Member"
+      }
+    },
+    "good": false,
+    "label": "zero invalid identity",
+    "expected": {
+      "id": 0,
+      "primary-name": "Member"
+    }
+  }
+]

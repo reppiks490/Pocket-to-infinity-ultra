@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070912">
+  <meta name="description" content="Explore 8,506 capabilities, try interactive missions and combine local tools with public data in Studio.">
+  <title>Pocket to Infinity · Star Atlas</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/andromeda.webp">
+  <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
+  <link rel="preload" as="fetch" href="catalog.json" crossorigin>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="sky-upgrades.css">
+  <link rel="stylesheet" href="missions.css">
+  <link rel="stylesheet" href="lookups.css">
+  <link rel="stylesheet" href="finder.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="repo-lab.css">
+</head>
+<body>
+  <header id="mast">
+    <button id="brand" aria-label="Pocket to Infinity home">
+      <img src="mark.svg" alt="" width="46" height="30"><span>Pocket <span>to</span> Infinity</span>
+    </button>
+    <nav id="spaces" aria-label="View">
+      <button id="galaxy" class="nav-item" aria-pressed="true" aria-label="Galaxy" data-icon="orbit"><span>Galaxy</span></button>
+      <button id="missions" class="nav-item" aria-pressed="false" aria-label="Missions" data-icon="compass"><span>Missions</span></button>
+      <button id="studio" class="nav-item" aria-pressed="false" aria-label="Studio" data-icon="mix"><span>Studio</span></button>
+      <button id="repo-lab-open" class="nav-item" aria-pressed="false" aria-expanded="false" aria-controls="repo-lab" aria-label="Repository execution lab" data-icon="code"><span>Repo lab</span></button>
+      <button id="tours" class="nav-item" aria-pressed="false" aria-label="Guided tours" data-icon="route"><span>Guided tours</span></button>
+      <button id="saved" class="nav-item" aria-pressed="false" aria-label="Saved" data-icon="bookmark"><span>Saved</span><span id="saved-count" hidden></span></button>
+    </nav>
+    <div class="utilities">
+      <button id="command-open" aria-label="Find tools, missions, and recipes" title="Search everything (Ctrl or ⌘ K)" data-icon="search"><kbd>⌘ K</kbd></button>
+      <button id="access" data-icon="code" aria-label="AI access" title="AI access"><span>AI access</span></button>
+      <button id="download" data-icon="download" aria-label="Downloads" title="Downloads"><span>Download</span></button>
+      <i></i>
+      <button id="motion" class="plain" data-icon="pause" aria-label="Pause motion" title="Pause motion"></button>
+      <button id="expand" class="plain" data-icon="expand" aria-label="Full screen" title="Full screen (F)"></button>
+    </div>
+    <button id="menu" class="plain" aria-label="More options" data-icon="more"></button>
+  </header>
+  <main id="workspace">
+    <aside id="library" aria-label="Capability library">
+      <button id="sheet" aria-label="Expand library" aria-expanded="false"><span></span></button>
+      <div id="library-head">
+        <div class="heading">
+          <h1 id="library-name">Explore</h1><span id="result-count" aria-live="polite" aria-atomic="true"></span>
+        </div>
+        <div id="tools">
+          <label class="search" for="query">
+            <span data-icon="search"></span><input id="query" type="search" placeholder="Search the galaxy" aria-label="Search the galaxy" autocomplete="off" spellcheck="false"><kbd>/</kbd>
+          </label>
+          <button id="filters-toggle" class="square" data-icon="sliders" aria-controls="filters" aria-expanded="false" aria-label="Filter capabilities"></button>
+          <div id="filters">
+            <label><select id="category" aria-label="Category"><option value="">All categories</option></select><span data-icon="down"></span></label>
+            <label><select id="kind" aria-label="Type of capability"><option value="">All types</option><option value="runnable">Runs here</option><option value="online">Live lookups</option><option value="handoff">Needs a host</option></select><span data-icon="down"></span></label>
+          </div>
+        </div>
+        <div id="active-filter" hidden><span id="matches"></span><button class="text-button clear">Clear filters</button></div>
+      </div>
+      <div id="saved-projects" hidden></div>
+      <div id="catalog" tabindex="0" role="listbox" aria-label="Capabilities"><div id="rows"></div></div>
+      <section id="no-results" hidden>
+        <div class="zero-icon" data-icon="search"></div>
+        <h2></h2><p></p><button class="secondary clear">Clear filters</button>
+      </section>
+      <section id="journeys" hidden aria-label="Guided tours"></section>
+      <footer id="library-foot">
+        <span id="position"></span>
+        <button id="shortcuts" data-icon="keyboard">Shortcuts</button>
+      </footer>
+    </aside>
+
+    <section id="space" aria-label="Interactive star map">
+      <div id="sky">
+        <div id="nebula"></div>
+        <canvas id="stars" aria-hidden="true"></canvas>
+        <canvas id="shimmer" aria-hidden="true"></canvas>
+        <svg id="routes" aria-hidden="true"></svg>
+        <div id="worlds" role="group" aria-label="Featured planets"></div>
+        <div id="star-tip" hidden></div>
+      </div>
+      <div id="map-top">
+        <button id="show-library" class="glass" data-icon="library" hidden>Show library</button>
+        <button id="journey-tag" class="glass" data-icon="route" hidden></button>
+        <div id="hint" aria-hidden="true"><span data-icon="drag"></span>Drag to explore<span class="middot">·</span>Scroll to zoom</div>
+      </div>
+      <button id="mobile-expand" class="glass square" data-icon="expand" aria-label="Expand map"></button>
+      <div id="zoom" aria-label="Map controls">
+        <button id="zoom-in" data-icon="plus" aria-label="Zoom in" title="Zoom in (+)"></button>
+        <button id="zoom-out" data-icon="minus" aria-label="Zoom out" title="Zoom out (−)"></button>
+        <button id="center" data-icon="target" aria-label="Recenter galaxy" title="Recenter galaxy (0)"></button>
+      </div>
+      <div id="selection" hidden>
+        <div id="legend"><span id="topic"></span><span class="dot"></span><span id="type"></span></div>
+        <h2 id="headline" aria-live="polite">NeuralGCM</h2>
+        <p id="intro"></p>
+        <div id="selection-buttons">
+          <button id="explore" class="primary"><span data-icon="compass"></span><span id="call-to-action">Explore capability</span></button>
+          <button id="combine" class="glass" data-icon="mix" title="Combine in Studio" aria-label="Combine in Studio"><span>Combine</span></button>
+          <button id="star" class="glass circle" aria-label="Save capability" aria-pressed="false" data-icon="bookmark" title="Save capability (S)"></button>
+          <button id="share" class="glass circle" aria-label="Copy link" data-icon="link" title="Copy link"></button>
+        </div>
+      </div>
+      <div id="pager" hidden>
+        <button id="surprise" class="glass" data-icon="shuffle" title="Surprise me (R)" aria-label="Surprise me"><span>Surprise me</span></button>
+        <div class="duo glass">
+          <button id="prev" data-icon="previous" aria-label="Previous capability" title="Previous capability"></button>
+          <button id="next" data-icon="next" aria-label="Next capability" title="Next capability"></button>
+        </div>
+      </div>
+      <div id="loading" role="status">Loading the galaxy…</div>
+    </section>
+  </main>
+  <main id="missions-root" aria-label="Missions" hidden></main>
+  <main id="studio-root" aria-label="Studio" hidden></main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div id="dialog-body"></div>
+    <button id="close" class="circle glass" aria-label="Close" data-icon="x" autofocus></button>
+  </dialog>
+  <section id="repo-lab" hidden role="dialog" aria-modal="true" aria-labelledby="repo-lab-title">
+    <header class="repo-lab-head">
+      <div class="repo-brand">
+        <span class="repo-kicker">STAR ATLAS / REA FIELD SYSTEM</span>
+        <h1 id="repo-lab-title">Repository Run Deck</h1>
+        <p>150 substantial open-source codebases, inspected at a pinned GitHub revision. A setup note is not a run receipt.</p>
+      </div>
+      <div class="repo-head-actions">
+        <span class="repo-total"><b id="repo-total">150</b><span>repos</span></span>
+        <button id="repo-lab-close" class="circle glass" type="button" aria-label="Close repository run deck" data-icon="x"></button>
+      </div>
+    </header>
+    <section class="repo-brief" aria-label="Execution notes">
+      <div class="repo-brief-mark" aria-hidden="true">REA</div>
+      <p><strong>Execution status follows run evidence.</strong> These upstream projects are marked setup required until their pinned source is actually invoked. README commands and Codespaces links are setup references, not execution proof.</p>
+      <a href="https://docs.github.com/en/codespaces" target="_blank" rel="noopener noreferrer">How Codespaces works <span aria-hidden="true">↗</span></a>
+    </section>
+    <div class="repo-controls">
+      <label class="repo-search">
+        <span data-icon="search"></span>
+        <input id="repo-query" type="search" autocomplete="off" spellcheck="false" placeholder="Find a codebase, system, or task" aria-label="Search repositories">
+        <kbd>/</kbd>
+      </label>
+      <label class="repo-select-wrap">
+        <span class="sr-only">Filter by domain</span>
+        <select id="repo-category" aria-label="Filter by domain"><option value="">All 10 domains</option></select>
+        <span data-icon="down"></span>
+      </label>
+      <span id="repo-count" role="status" aria-live="polite">150 repositories</span>
+    </div>
+    <div class="repo-main">
+      <div id="repo-grid" class="repo-grid" role="list" aria-label="Curated repositories"></div>
+      <div id="repo-empty" class="repo-empty" hidden>
+        <span data-icon="search"></span><h2>No matching codebases</h2><p>Try a shorter search or clear the domain filter.</p>
+      </div>
+    </div>
+    <aside id="repo-detail" class="repo-detail" hidden aria-labelledby="repo-detail-title">
+      <div id="repo-detail-content"></div>
+    </aside>
+    <div id="repo-toast" class="repo-toast" role="status" aria-live="polite" hidden></div>
+  </section>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>Enable JavaScript to use the star atlas.</noscript>
+  <script src="common.js"></script>
+  <script src="library.js"></script>
+  <script src="compute.js"></script>
+  <script src="charts.js"></script>
+  <script src="sky.js"></script>
+  <script src="map-export.js"></script>
+  <script src="details.js"></script>
+  <script src="observations.js"></script>
+  <script src="sphere.js"></script>
+  <script src="science.js"></script>
+  <script src="provider-samples.js"></script>
+  <script src="providers.js"></script>
+  <script src="flow.js"></script>
+  <script src="recipes.js"></script>
+  <script src="results.js"></script>
+  <script src="studio.js"></script>
+  <script src="finder.js"></script>
+  <script src="missions.js"></script>
+  <script src="app.js"></script>
+  <script src="repo-lab.js"></script>
+</body>
+</html>

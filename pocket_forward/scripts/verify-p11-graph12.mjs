@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import{readFileSync}from'node:fs';import worker from '../dist/server/index.js';
+const ref=JSON.parse(readFileSync('p11w12-reference.json','utf8')),env={POCKET_EXECUTION_ENABLED:'true',POCKET_EXECUTION_OWNER_EMAIL:'p11@example.test'};let calls=0,id=0;
+const native=globalThis.fetch;globalThis.fetch=async()=>{calls++;throw Error('network forbidden')};
+async function call(a,auth=true){const r=await worker.fetch(new Request('https://pocket.test/mcp',{method:'POST',headers:auth?{'oai-authenticated-user-email':'p11@example.test','oai-authenticated-user-id':'p11'}:{},body:JSON.stringify({jsonrpc:'2.0',id:++id,method:'tools/call',params:{name:'pocket_execution',arguments:a}})}),env,{});return JSON.parse((await r.json()).result.content[0].text)}
+try{
+ for(const[route,a,want]of ref.matrix){assert.equal((await call({operation:'plan',route,arguments:a})).status,'READY_TO_TEST');const r=await call({operation:'execute',route,arguments:a});assert.equal(r.status,'EXECUTED',JSON.stringify(r));assert.deepEqual(r.result,want);assert.equal((await call({operation:'execute',route,arguments:a},false)).status,'REFUSED')}
+ for(const[route,a]of ref.negative)assert.equal((await call({operation:'execute',route,arguments:a})).status,'REFUSED',JSON.stringify(a))
+ for(const x of ref.workflows){const p=await call({operation:'recommend',query:'Build planning handoff',arguments:x.intents});assert.equal(p.status,'INTENT_WORKFLOW_PLANNED');assert.deepEqual(p.steps,x.steps);const r=await call({operation:'workflow_execute',steps:p.steps,controls:x.controls});assert.equal(r.status,'WORKFLOW_EXECUTED');assert.deepEqual(r.outputs,x.receipt.outputs);assert.equal((await call({operation:'workflow_execute',steps:p.steps,controls:x.controls},false)).status,'REFUSED')}
+ assert.equal(calls,0);console.log(JSON.stringify({positive:ref.matrix.length,negative:ref.negative.length,workflows:ref.workflows.length,owner_refusals:ref.matrix.length+ref.workflows.length,network_dispatch:calls}))
+}finally{globalThis.fetch=native}

@@ -1,0 +1,24 @@
+{
+  "source": "actual authorized public host read; reduced fields only. Replay is not a fresh provider call.",
+  "observed_at": "2026-12-28T18:52:42.877Z",
+  "base": "7bc3e86a6d642b8a5af68347b5f09c733c1f521a",
+  "declaration": "declare const tools: { mcp__codex_apps__github_fetch_issue(args: {\n  // Issue number in the repository.\n  issue_number: number;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name?: string | null;\n  // Numeric GitHub repository ID, such as `1296269`. Use this only when the stable repository `id` from a GitHub repository object is available: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_id?: number | null;\n  // GitHub repository URL, or a nested repository URL such as a pull request, issue, branch, or file URL. Examples: `https://github.com/octocat/Hello-World/pull/123`, `https://api.github.com/repos/octocat/Hello-World`, `https://github.example.com/api/v3/repos/octo/repo`. Supports GitHub Enterprise Server custom hostnames and GHE.com API hosts. Docs: https://docs.github.com/en/rest/repos/repos#get-a-repository and https://docs.github.com/en/enterprise-server@latest/rest/using-the-rest-api/getting-started-with-the-rest-api and https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency#api-access\n  repository_url?: string | null;\n}): Promise<CallToolResult<{\n  // Display title for this GitHub issue.\n  display_title: string;\n  // Browser URL for this GitHub issue; empty when unavailable.\n  display_url: string;\n  // Fetched GitHub issue payload.\n  issue: { [key: string]: unknown; };\n  // Title of the GitHub issue.\n  title?: string | null;\n  // Canonical URL for the GitHub issue.\n  url?: string | null;\n}>>; };",
+  "request": {
+    "repository_full_name": "octocat/Hello-World",
+    "issue_number": 7
+  },
+  "result": {
+    "isError": false,
+    "structuredContent": {
+      "url": "https://github.com/octocat/Hello-World/issues/7",
+      "display_url": "https://github.com/octocat/Hello-World/issues/7",
+      "issue": {
+        "id": 2637744,
+        "url": "https://github.com/octocat/Hello-World/issues/7",
+        "display_url": "https://github.com/octocat/Hello-World/issues/7",
+        "issue_number": 7,
+        "state": "closed"
+      }
+    }
+  }
+}

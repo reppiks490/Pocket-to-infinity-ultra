@@ -1,0 +1,146 @@
+{
+  "govuk.guidance_search": {
+    "origin": "https://www.gov.uk",
+    "path": "/api/search.json",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9 .,'&()/-]{0,119}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {
+      "q": "$query",
+      "count": "$limit",
+      "fields": "title,link,public_timestamp,format"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "title",
+      "link",
+      "public_timestamp",
+      "format"
+    ],
+    "sample": {
+      "query": "renew passport",
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "Search published GOV.UK guidance titles and source paths; official metadata only, not legal advice.",
+    "minimum_interval_ms": 5000
+  },
+  "govuk.content_metadata": {
+    "origin": "https://www.gov.uk",
+    "path": "/api/content/{slug}",
+    "fields": {
+      "slug": {
+        "type": "string",
+        "max": 100,
+        "pattern": "[a-z0-9]+(?:-[a-z0-9]+)*"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "title",
+      "base_path",
+      "public_updated_at",
+      "document_type",
+      "locale",
+      "publishing_app"
+    ],
+    "sample": {
+      "slug": "vat-rates"
+    },
+    "accept": "application/json",
+    "description": "Read GOV.UK canonical top-level page metadata and update timestamp; not page body or policy interpretation.",
+    "minimum_interval_ms": 5000
+  },
+  "govuk.bank_holidays": {
+    "origin": "https://www.gov.uk",
+    "path": "/bank-holidays.json",
+    "fields": {},
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "england-and-wales.events",
+      "scotland.events",
+      "northern-ireland.events"
+    ],
+    "sample": {},
+    "accept": "application/json",
+    "description": "Official published bank-holiday calendar dates for England and Wales, Scotland, and Northern Ireland; source schedule, not inferred business hours.",
+    "minimum_interval_ms": 5000
+  },
+  "nws.zone_metadata": {
+    "origin": "https://api.weather.gov",
+    "path": "/zones/forecast/{zone}",
+    "fields": {
+      "zone": {
+        "type": "string",
+        "max": 6,
+        "pattern": "[A-Z]{2}Z[0-9]{3}"
+      }
+    },
+    "query": {},
+    "pointer": "/properties",
+    "kind": "object",
+    "pick": [
+      "id",
+      "name",
+      "type",
+      "state",
+      "effectiveDate",
+      "expirationDate",
+      "forecastOffice",
+      "timeZone"
+    ],
+    "sample": {
+      "zone": "KSZ039"
+    },
+    "accept": "application/json",
+    "description": "NWS public forecast zone identity and effective metadata; no geometry or emergency alert interpretation.",
+    "minimum_interval_ms": 5000
+  },
+  "nws.zone_forecast": {
+    "origin": "https://api.weather.gov",
+    "path": "/zones/forecast/{zone}/forecast",
+    "fields": {
+      "zone": {
+        "type": "string",
+        "max": 6,
+        "pattern": "[A-Z]{2}Z[0-9]{3}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {},
+    "pointer": "/properties/periods",
+    "kind": "list",
+    "pick": [
+      "number",
+      "name",
+      "detailedForecast"
+    ],
+    "sample": {
+      "zone": "KSZ039",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "NWS published zone narrative forecast periods, bounded sample; not an emergency alert or proof of current conditions.",
+    "minimum_interval_ms": 5000
+  }
+}

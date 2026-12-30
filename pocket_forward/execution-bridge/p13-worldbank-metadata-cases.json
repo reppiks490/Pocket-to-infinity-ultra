@@ -1,0 +1,852 @@
+[
+  {
+    "label": "ordinary dated observation",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "value": 123.5,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": true,
+    "expected": [
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.CD",
+          "value": "GDP"
+        },
+        "country": {
+          "id": "US",
+          "value": "United States"
+        },
+        "countryiso3code": "USA",
+        "date": "2024",
+        "value": 123.5,
+        "unit": "",
+        "obs_status": ""
+      }
+    ]
+  },
+  {
+    "label": "null observation preserved",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "value": null,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": true,
+    "expected": [
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.CD",
+          "value": "GDP"
+        },
+        "country": {
+          "id": "US",
+          "value": "United States"
+        },
+        "countryiso3code": "USA",
+        "date": "2024",
+        "value": null,
+        "unit": "",
+        "obs_status": ""
+      }
+    ]
+  },
+  {
+    "label": "zero observation preserved",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "value": 0,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": true,
+    "expected": [
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.CD",
+          "value": "GDP"
+        },
+        "country": {
+          "id": "US",
+          "value": "United States"
+        },
+        "countryiso3code": "USA",
+        "date": "2024",
+        "value": 0,
+        "unit": "",
+        "obs_status": ""
+      }
+    ]
+  },
+  {
+    "label": "three character country",
+    "route": "worldbank.series",
+    "args": {
+      "country": "USA",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "value": 123.5,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": true,
+    "expected": [
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.CD",
+          "value": "GDP"
+        },
+        "country": {
+          "id": "US",
+          "value": "United States"
+        },
+        "countryiso3code": "USA",
+        "date": "2024",
+        "value": 123.5,
+        "unit": "",
+        "obs_status": ""
+      }
+    ]
+  },
+  {
+    "label": "lower country normalization",
+    "route": "worldbank.series",
+    "args": {
+      "country": "us",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "value": 123.5,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": true,
+    "expected": [
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.CD",
+          "value": "GDP"
+        },
+        "country": {
+          "id": "US",
+          "value": "United States"
+        },
+        "countryiso3code": "USA",
+        "date": "2024",
+        "value": 123.5,
+        "unit": "",
+        "obs_status": ""
+      }
+    ]
+  },
+  {
+    "label": "all country query",
+    "route": "worldbank.series",
+    "args": {
+      "country": "all",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "value": 123.5,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": true,
+    "expected": [
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.CD",
+          "value": "GDP"
+        },
+        "country": {
+          "id": "US",
+          "value": "United States"
+        },
+        "countryiso3code": "USA",
+        "date": "2024",
+        "value": 123.5,
+        "unit": "",
+        "obs_status": ""
+      }
+    ]
+  },
+  {
+    "label": "empty provider series",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      []
+    ],
+    "good": true,
+    "expected": []
+  },
+  {
+    "label": "missing value",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "missing date",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "value": 123.5,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "missing indicator",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "value": 123.5,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "missing country",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "value": 123.5,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "mismatched value123.5",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "value": "123.5",
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "mismatched valueTrue",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "value": true,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "mismatched dateNone",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": null,
+          "value": 123.5,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "mismatched date",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "",
+          "value": 123.5,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "mismatched indicator{'id': 'SP.POP.TOTL', 'value': 'Population'}",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "SP.POP.TOTL",
+            "value": "Population"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "value": 123.5,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "mismatched country{'id': 'CA', 'value': 'Canada'}",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "CA",
+            "value": "Canada"
+          },
+          "countryiso3code": "CAN",
+          "date": "2024",
+          "value": 123.5,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "mixed valid and wrong date row",
+    "route": "worldbank.series",
+    "args": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "value": 123.5,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.CD",
+            "value": "GDP"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": null,
+          "value": 123.5,
+          "unit": "",
+          "obs_status": "",
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "ordinary indicator",
+    "route": "worldbank.indicator",
+    "args": {
+      "indicator": "NY.GDP.MKTP.CD"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "id": "NY.GDP.MKTP.CD",
+          "name": "GDP",
+          "unit": "",
+          "source": {
+            "id": "2",
+            "value": "World Development Indicators"
+          },
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": true,
+    "expected": [
+      {
+        "id": "NY.GDP.MKTP.CD",
+        "name": "GDP",
+        "unit": "",
+        "source": {
+          "id": "2",
+          "value": "World Development Indicators"
+        }
+      }
+    ]
+  },
+  {
+    "label": "empty indicator list",
+    "route": "worldbank.indicator",
+    "args": {
+      "indicator": "NY.GDP.MKTP.CD"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      []
+    ],
+    "good": true,
+    "expected": []
+  },
+  {
+    "label": "indicator missing id",
+    "route": "worldbank.indicator",
+    "args": {
+      "indicator": "NY.GDP.MKTP.CD"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "name": "GDP",
+          "unit": "",
+          "source": {
+            "id": "2",
+            "value": "World Development Indicators"
+          },
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "indicator missing name",
+    "route": "worldbank.indicator",
+    "args": {
+      "indicator": "NY.GDP.MKTP.CD"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "id": "NY.GDP.MKTP.CD",
+          "unit": "",
+          "source": {
+            "id": "2",
+            "value": "World Development Indicators"
+          },
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "wrong indicator code",
+    "route": "worldbank.indicator",
+    "args": {
+      "indicator": "NY.GDP.MKTP.CD"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "id": "SP.POP.TOTL",
+          "name": "GDP",
+          "unit": "",
+          "source": {
+            "id": "2",
+            "value": "World Development Indicators"
+          },
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "invalid name",
+    "route": "worldbank.indicator",
+    "args": {
+      "indicator": "NY.GDP.MKTP.CD"
+    },
+    "body": [
+      {
+        "page": 1
+      },
+      [
+        {
+          "id": "NY.GDP.MKTP.CD",
+          "name": null,
+          "unit": "",
+          "source": {
+            "id": "2",
+            "value": "World Development Indicators"
+          },
+          "unused": "omit"
+        }
+      ]
+    ],
+    "good": false,
+    "expected": null
+  }
+]

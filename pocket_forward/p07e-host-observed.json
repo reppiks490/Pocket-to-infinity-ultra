@@ -1,0 +1,25 @@
+{
+  "source": "actual authorized public host read; reduced fields; replay not fresh call",
+  "observed_at": "2026-12-28T19:22:10.087Z",
+  "base": "1e22de0710ba9c7b9fe6d823759519df8de09b52",
+  "declaration": "declare const tools: { mcp__codex_apps__github_fetch_pr(args: {\n  // Pull request number in the repository.\n  pr_number: number;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n}): Promise<CallToolResult<{\n  // Pull request comments included in the response, when requested.\n  comments?: Array<{ [key: string]: unknown; }> | null;\n  // Unified diff for the pull request, when requested.\n  diff?: string | null;\n  // Display title for this GitHub pull request.\n  display_title: string;\n  // Browser URL for this GitHub pull request; empty when unavailable.\n  display_url: string;\n  // Fetched GitHub pull request payload.\n  pull_request: { [key: string]: unknown; };\n  // Title of the pull request.\n  title?: string | null;\n  // Canonical URL for the pull request.\n  url?: string | null;\n}>>; };",
+  "request": {
+    "repo_full_name": "octocat/Hello-World",
+    "pr_number": 1
+  },
+  "result": {
+    "isError": false,
+    "structuredContent": {
+      "url": "https://github.com/octocat/Hello-World/pull/1",
+      "display_url": "https://github.com/octocat/Hello-World/pull/1",
+      "pull_request": {
+        "number": 1,
+        "state": "closed",
+        "merged": false,
+        "draft": false,
+        "url": "https://github.com/octocat/Hello-World/pull/1",
+        "display_url": "https://github.com/octocat/Hello-World/pull/1"
+      }
+    }
+  }
+}

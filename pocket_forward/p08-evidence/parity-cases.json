@@ -1,0 +1,703 @@
+[
+  {
+    "route": "research.reconcile",
+    "arguments": {
+      "results": [
+        {
+          "source_url": "https://api.crossref.org/works/10.1038%2Fnature12373",
+          "source_provider": "api.crossref.org",
+          "records": {
+            "DOI": "10.1038/nature12373",
+            "title": [
+              "Nanometre-scale thermometry in a living cell"
+            ],
+            "published": {
+              "date-parts": [
+                [
+                  2013,
+                  7,
+                  31
+                ]
+              ]
+            },
+            "container-title": [
+              "Nature"
+            ],
+            "type": "journal-article",
+            "publisher": "Springer Science and Business Media LLC",
+            "URL": "https://doi.org/10.1038/nature12373",
+            "is-referenced-by-count": 1893
+          },
+          "returned_count": 1
+        },
+        {
+          "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1038%2Fnature12373&pageSize=3&format=json",
+          "source_provider": "www.ebi.ac.uk",
+          "records": [
+            {
+              "id": "23903748",
+              "source": "MED",
+              "doi": "10.1038/nature12373",
+              "title": "Nanometre-scale thermometry in a living cell.",
+              "authorString": "Kucsko G, Maurer PC, Yao NY, Kubo M, Noh HJ, Lo PK, Park H, Lukin MD.",
+              "journalTitle": "Nature",
+              "pubYear": "2013",
+              "citedByCount": 734,
+              "isOpenAccess": "N"
+            }
+          ],
+          "returned_count": 1
+        }
+      ]
+    },
+    "expected": {
+      "works": [
+        {
+          "doi": "10.1038/nature12373",
+          "observation_count": 2,
+          "observations": [
+            {
+              "doi": "10.1038/nature12373",
+              "title": "Nanometre-scale thermometry in a living cell",
+              "journal": "Nature",
+              "year": 2013,
+              "citation_count": 1893,
+              "provider": "api.crossref.org",
+              "source_url": "https://api.crossref.org/works/10.1038%2Fnature12373",
+              "provider_id": "10.1038/nature12373",
+              "record_index": 0
+            },
+            {
+              "doi": "10.1038/nature12373",
+              "title": "Nanometre-scale thermometry in a living cell.",
+              "journal": "Nature",
+              "year": 2013,
+              "citation_count": 734,
+              "provider": "www.ebi.ac.uk",
+              "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1038%2Fnature12373&pageSize=3&format=json",
+              "provider_id": "MED:23903748",
+              "record_index": 0
+            }
+          ],
+          "conflicts": [],
+          "citation_counts": [
+            1893,
+            734
+          ]
+        }
+      ],
+      "identity_rule": "exact_doi_only",
+      "citation_count_note": "provider scopes differ; never sum counts",
+      "evidence_scope": "caller_supplied_metadata_not_authenticated"
+    }
+  },
+  {
+    "route": "research.citation_links",
+    "arguments": {
+      "results": [
+        {
+          "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23903748/references?format=json&pageSize=3",
+          "source_provider": "www.ebi.ac.uk",
+          "records": [
+            {
+              "id": "21574616",
+              "source": "MED",
+              "title": "Quantum dot nano thermometers reveal heterogeneous local thermogenesis in living cells.",
+              "authorString": "Yang JM, Yang H, Lin L.",
+              "journalAbbreviation": "ACS Nano"
+            },
+            {
+              "id": "21967343",
+              "source": "MED",
+              "title": "Localized temperature and chemical reaction control in nanoscale space by nanowire array.",
+              "authorString": "Jin CY, Li Z, Williams RS, Lee KC, Park I.",
+              "journalAbbreviation": "Nano Lett"
+            },
+            {
+              "id": "22394124",
+              "source": "MED",
+              "title": "Mapping intracellular temperature using green fluorescent protein.",
+              "authorString": "Donner JS, Thompson SA, Kreuzer MP, Baffou G, Quidant R.",
+              "journalAbbreviation": "Nano Lett"
+            }
+          ],
+          "returned_count": 3
+        },
+        {
+          "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23903748/citations?format=json&pageSize=3",
+          "source_provider": "www.ebi.ac.uk",
+          "records": [
+            {
+              "id": "42955633",
+              "source": "MED",
+              "title": "Cell Labeling with Fluorescent Nanodiamonds for Visualization and Manipulation.",
+              "authorString": "Le TN, Chang HC.",
+              "journalAbbreviation": "Methods Mol Biol",
+              "pubYear": 2027
+            },
+            {
+              "id": "42926025",
+              "source": "MED",
+              "title": "The evolving role of diamond materials in neuroscience and neuroengineering.",
+              "authorString": "Parker LM, Najafabadi AH, Kang H, Schirhagl R.",
+              "journalAbbreviation": "Acta Biomater",
+              "pubYear": 2026
+            },
+            {
+              "id": "42695354",
+              "source": "MED",
+              "title": "Optical multi-physical field imaging within single cells.",
+              "authorString": "Xu Y, Ji C, Tan J, Feng J.",
+              "journalAbbreviation": "Chem Soc Rev",
+              "pubYear": 2026
+            }
+          ],
+          "returned_count": 3
+        }
+      ]
+    },
+    "expected": {
+      "edges": [
+        {
+          "citing": "MED:23903748",
+          "cited": "MED:21574616",
+          "observations": 1,
+          "provenance": [
+            {
+              "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23903748/references?format=json&pageSize=3",
+              "record_index": 0
+            }
+          ]
+        },
+        {
+          "citing": "MED:23903748",
+          "cited": "MED:21967343",
+          "observations": 1,
+          "provenance": [
+            {
+              "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23903748/references?format=json&pageSize=3",
+              "record_index": 1
+            }
+          ]
+        },
+        {
+          "citing": "MED:23903748",
+          "cited": "MED:22394124",
+          "observations": 1,
+          "provenance": [
+            {
+              "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23903748/references?format=json&pageSize=3",
+              "record_index": 2
+            }
+          ]
+        },
+        {
+          "citing": "MED:42955633",
+          "cited": "MED:23903748",
+          "observations": 1,
+          "provenance": [
+            {
+              "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23903748/citations?format=json&pageSize=3",
+              "record_index": 0
+            }
+          ]
+        },
+        {
+          "citing": "MED:42926025",
+          "cited": "MED:23903748",
+          "observations": 1,
+          "provenance": [
+            {
+              "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23903748/citations?format=json&pageSize=3",
+              "record_index": 1
+            }
+          ]
+        },
+        {
+          "citing": "MED:42695354",
+          "cited": "MED:23903748",
+          "observations": 1,
+          "provenance": [
+            {
+              "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23903748/citations?format=json&pageSize=3",
+              "record_index": 2
+            }
+          ]
+        }
+      ],
+      "self_links": 0,
+      "missing_ids": 0,
+      "evidence_scope": "caller_supplied_partial_pages_not_authenticated"
+    }
+  },
+  {
+    "route": "research.revision_diff",
+    "arguments": {
+      "previous": {
+        "source_url": "https://api.crossref.org/works/10.1038%2Fnature12373",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "DOI": "10.1038/nature12373",
+          "title": [
+            "Nanometre-scale thermometry in a living cell"
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2013,
+                7,
+                31
+              ]
+            ]
+          },
+          "container-title": [
+            "Nature"
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "URL": "https://doi.org/10.1038/nature12373",
+          "is-referenced-by-count": 1893
+        },
+        "returned_count": 1
+      },
+      "current": {
+        "source_url": "https://api.crossref.org/works/10.1038%2Fnature12373",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "DOI": "10.1038/nature12373",
+          "title": [
+            "Nanometre-scale thermometry in a living cell"
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2013,
+                7,
+                31
+              ]
+            ]
+          },
+          "container-title": [
+            "Nature"
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "URL": "https://doi.org/10.1038/nature12373",
+          "is-referenced-by-count": 1893
+        },
+        "returned_count": 1
+      }
+    },
+    "expected": {
+      "doi": "10.1038/nature12373",
+      "provider": "api.crossref.org",
+      "changed": [],
+      "previous": {
+        "doi": "10.1038/nature12373",
+        "title": "Nanometre-scale thermometry in a living cell",
+        "journal": "Nature",
+        "year": 2013,
+        "citation_count": 1893,
+        "provider": "api.crossref.org",
+        "source_url": "https://api.crossref.org/works/10.1038%2Fnature12373",
+        "provider_id": "10.1038/nature12373",
+        "record_index": 0
+      },
+      "current": {
+        "doi": "10.1038/nature12373",
+        "title": "Nanometre-scale thermometry in a living cell",
+        "journal": "Nature",
+        "year": 2013,
+        "citation_count": 1893,
+        "provider": "api.crossref.org",
+        "source_url": "https://api.crossref.org/works/10.1038%2Fnature12373",
+        "provider_id": "10.1038/nature12373",
+        "record_index": 0
+      },
+      "note": "metadata difference only; version time and true availability unproven"
+    }
+  },
+  {
+    "route": "research.query_plan",
+    "arguments": {
+      "terms": [
+        "nanometre-scale",
+        "thermometry"
+      ],
+      "limit": 3
+    },
+    "expected": {
+      "steps": [
+        {
+          "id": "crossref",
+          "route": "crossref.search",
+          "arguments": {
+            "query": "nanometre-scale thermometry",
+            "limit": 3
+          }
+        },
+        {
+          "id": "europepmc",
+          "route": "europepmc.search",
+          "arguments": {
+            "query": "TITLE_ABS:\"nanometre-scale\" AND TITLE_ABS:\"thermometry\"",
+            "limit": 3
+          }
+        },
+        {
+          "id": "reconcile",
+          "route": "research.reconcile",
+          "arguments": {
+            "results": [
+              {
+                "$ref": "crossref",
+                "path": ""
+              },
+              {
+                "$ref": "europepmc",
+                "path": ""
+              }
+            ]
+          }
+        }
+      ],
+      "note": "review plan before explicit dispatch; providers use different indexes"
+    }
+  },
+  {
+    "route": "research.cutoff",
+    "arguments": {
+      "cutoff": "2026-12-28T17:30:00Z",
+      "observations": [
+        {
+          "published_at": "2013-07-31",
+          "observed_at": "2026-12-28T17:27:00Z"
+        },
+        {
+          "published_at": "2027",
+          "observed_at": "2026-12-28T17:30:00Z"
+        },
+        {
+          "published_at": "2026-12-28T17:20:00Z",
+          "observed_at": "2026-12-28T17:40:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "assessments": [
+        {
+          "index": 0,
+          "status": "ambiguous_publication_precision"
+        },
+        {
+          "index": 1,
+          "status": "ambiguous_publication_precision"
+        },
+        {
+          "index": 2,
+          "status": "not_observed_before_cutoff"
+        }
+      ],
+      "evidence_scope": "caller_supplied_timestamps_not_authenticated",
+      "cutoff": "2026-12-28T17:30:00Z"
+    }
+  },
+  {
+    "route": "research.reconcile",
+    "arguments": {
+      "results": [
+        {
+          "source_url": "https://api.crossref.org@evil.test/works",
+          "source_provider": "api.crossref.org",
+          "records": {
+            "DOI": "10.1000/ABC",
+            "title": [
+              "A study"
+            ],
+            "published": {
+              "date-parts": [
+                [
+                  2020,
+                  1,
+                  1
+                ]
+              ]
+            },
+            "container-title": [
+              "Journal A"
+            ],
+            "is-referenced-by-count": 12
+          },
+          "returned_count": 1
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.reconcile",
+    "arguments": {
+      "results": [
+        {
+          "source_url": "http://api.crossref.org/works",
+          "source_provider": "api.crossref.org",
+          "records": {
+            "DOI": "10.1000/ABC",
+            "title": [
+              "A study"
+            ],
+            "published": {
+              "date-parts": [
+                [
+                  2020,
+                  1,
+                  1
+                ]
+              ]
+            },
+            "container-title": [
+              "Journal A"
+            ],
+            "is-referenced-by-count": 12
+          },
+          "returned_count": 1
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.reconcile",
+    "arguments": {
+      "results": [
+        {
+          "source_url": "https://api.crossref.org/works/10.1000%2Fabc",
+          "source_provider": "api.crossref.org",
+          "records": {
+            "DOI": "10.1000/ABC",
+            "title": [
+              "A study"
+            ],
+            "published": {
+              "date-parts": [
+                [
+                  2020,
+                  1,
+                  1
+                ]
+              ]
+            },
+            "container-title": [
+              "Journal A"
+            ],
+            "is-referenced-by-count": 12
+          },
+          "returned_count": 99
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.reconcile",
+    "arguments": {
+      "results": [
+        {
+          "source_url": "https://api.crossref.org/works/10.1000%2Fabc",
+          "source_provider": "api.crossref.org",
+          "records": {
+            "DOI": "doi:bad",
+            "title": [
+              "A study"
+            ],
+            "published": {
+              "date-parts": [
+                [
+                  2020,
+                  1,
+                  1
+                ]
+              ]
+            },
+            "container-title": [
+              "Journal A"
+            ],
+            "is-referenced-by-count": 12
+          },
+          "returned_count": 1
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.query_plan",
+    "arguments": {
+      "terms": [
+        "x OR *"
+      ],
+      "limit": 2
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.query_plan",
+    "arguments": {
+      "terms": [
+        "a"
+      ],
+      "limit": 21
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.query_plan",
+    "arguments": {
+      "terms": [
+        "a"
+      ],
+      "limit": true
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.cutoff",
+    "arguments": {
+      "cutoff": "2026-12-28T17:30:00+00:00",
+      "observations": [
+        {
+          "published_at": "2026",
+          "observed_at": "2026-12-28T17:20:00Z"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.cutoff",
+    "arguments": {
+      "cutoff": "2026-02-29T17:30:00Z",
+      "observations": [
+        {
+          "published_at": "2026",
+          "observed_at": "2026-12-28T17:20:00Z"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.cutoff",
+    "arguments": {
+      "cutoff": "2026-12-28T17:30:00Z",
+      "observations": [
+        {
+          "published_at": "2026-04-31",
+          "observed_at": "2026-12-28T17:20:00Z"
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.revision_diff",
+    "arguments": {
+      "previous": {
+        "source_url": "https://api.crossref.org/works/10.1000%2Fabc",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "DOI": "10.1000/ABC",
+          "title": [
+            "A study"
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2020,
+                1,
+                1
+              ]
+            ]
+          },
+          "container-title": [
+            "Journal A"
+          ],
+          "is-referenced-by-count": 12
+        },
+        "returned_count": 1
+      },
+      "current": {
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=abc",
+        "source_provider": "www.ebi.ac.uk",
+        "records": [
+          {
+            "id": "42",
+            "source": "MED",
+            "doi": "10.1000/abc",
+            "title": "A study.",
+            "pubYear": "2020",
+            "journalTitle": "Journal B",
+            "citedByCount": 7
+          }
+        ],
+        "returned_count": 1
+      }
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.citation_links",
+    "arguments": {
+      "results": [
+        {
+          "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/1/search",
+          "source_provider": "www.ebi.ac.uk",
+          "records": [
+            {
+              "id": "21574616",
+              "source": "MED",
+              "title": "Quantum dot nano thermometers reveal heterogeneous local thermogenesis in living cells.",
+              "authorString": "Yang JM, Yang H, Lin L.",
+              "journalAbbreviation": "ACS Nano"
+            },
+            {
+              "id": "21967343",
+              "source": "MED",
+              "title": "Localized temperature and chemical reaction control in nanoscale space by nanowire array.",
+              "authorString": "Jin CY, Li Z, Williams RS, Lee KC, Park I.",
+              "journalAbbreviation": "Nano Lett"
+            },
+            {
+              "id": "22394124",
+              "source": "MED",
+              "title": "Mapping intracellular temperature using green fluorescent protein.",
+              "authorString": "Donner JS, Thompson SA, Kreuzer MP, Baffou G, Quidant R.",
+              "journalAbbreviation": "Nano Lett"
+            }
+          ],
+          "returned_count": 3
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  },
+  {
+    "route": "research.citation_links",
+    "arguments": {
+      "results": [
+        {
+          "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23903748/references?format=json&pageSize=3",
+          "source_provider": "www.ebi.ac.uk",
+          "records": [
+            {
+              "id": "../2",
+              "source": "MED"
+            }
+          ],
+          "returned_count": 1
+        }
+      ]
+    },
+    "expected_status": "REFUSED"
+  }
+]

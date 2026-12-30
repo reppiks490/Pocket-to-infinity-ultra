@@ -1,0 +1,129 @@
+{
+  "crossref.journal": {
+    "origin": "https://api.crossref.org",
+    "path": "/journals/{issn}",
+    "fields": {
+      "issn": {
+        "type": "string",
+        "max": 9,
+        "pattern": "[0-9]{4}-[0-9Xx]{4}"
+      }
+    },
+    "query": {},
+    "pointer": "/message",
+    "kind": "object",
+    "pick": [
+      "title",
+      "publisher",
+      "ISSN",
+      "subjects",
+      "counts"
+    ],
+    "sample": {
+      "issn": "0028-0836"
+    },
+    "accept": "application/json",
+    "probe": {
+      "status": "FAILED",
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  "crossref.prefix": {
+    "origin": "https://api.crossref.org",
+    "path": "/prefixes/{prefix}",
+    "fields": {
+      "prefix": {
+        "type": "string",
+        "max": 20,
+        "pattern": "10\\.[0-9]{4,9}"
+      }
+    },
+    "query": {},
+    "pointer": "/message",
+    "kind": "object",
+    "pick": [
+      "name",
+      "prefix",
+      "member"
+    ],
+    "sample": {
+      "prefix": "10.1038"
+    },
+    "accept": "application/json",
+    "probe": {
+      "status": "FAILED",
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  "datacite.search": {
+    "origin": "https://api.datacite.org",
+    "path": "/dois",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 300
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "query": "$query",
+      "page[size]": "$limit"
+    },
+    "pointer": "/data",
+    "kind": "list",
+    "pick": [
+      "id",
+      "attributes.doi",
+      "attributes.titles",
+      "attributes.publisher",
+      "attributes.publicationYear",
+      "attributes.types",
+      "attributes.url"
+    ],
+    "sample": {
+      "query": "climate",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "probe": {
+      "status": "FAILED",
+      "error": "The read operation timed out"
+    }
+  },
+  "datacite.doi": {
+    "origin": "https://api.datacite.org",
+    "path": "/dois/{doi}",
+    "fields": {
+      "doi": {
+        "type": "string",
+        "max": 260,
+        "pattern": "10\\.[0-9]{4,9}/[A-Za-z0-9._;()/:+%-]+"
+      }
+    },
+    "query": {},
+    "pointer": "/data",
+    "kind": "object",
+    "pick": [
+      "id",
+      "attributes.doi",
+      "attributes.titles",
+      "attributes.publisher",
+      "attributes.publicationYear",
+      "attributes.types",
+      "attributes.url"
+    ],
+    "sample": {
+      "doi": "10.5281/zenodo.1000000"
+    },
+    "accept": "application/json",
+    "probe": {
+      "status": "FAILED",
+      "error": "HTTP Error 404: Not Found"
+    }
+  }
+}
