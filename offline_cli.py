@@ -58,11 +58,23 @@ def manifest():
             raise ValueError()
         if not {"host.mjs", "runtime.mjs", "engine.mjs"} <= files.keys():
             raise ValueError()
+        remaining = LIMIT
         for name, digest in files.items():
             p = CORE / name
             if not re.fullmatch(r"(?:forge/(?:packs/)?)?[a-z-]+\.mjs", name) or p.resolve() != p or not p.is_file():
                 raise ValueError()
-            if hashlib.sha256(p.read_bytes()).hexdigest() != digest:
+            # Bound aggregate source verification, not just the manifest itself.
+            source_hash = hashlib.sha256()
+            with p.open("rb") as src:
+                while True:
+                    block = src.read(min(65536, remaining + 1))
+                    if not block:
+                        break
+                    remaining -= len(block)
+                    if remaining < 0:
+                        raise ValueError()
+                    source_hash.update(block)
+            if source_hash.hexdigest() != digest:
                 raise ValueError()
         tools = data["tools"]
         if not isinstance(tools, list) or not tools:

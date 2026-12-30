@@ -65,3 +65,19 @@ class InventoryBinding(unittest.TestCase):
         with self.assertRaises(core.Refusal) as err:
             core.manifest()
         self.assertEqual(err.exception.code,"COMPONENT_INVALID")
+
+    def test_matching_oversize_source_refused(self):
+        source = self.root / "host.mjs"
+        content = b" "*(core.LIMIT+1)
+        source.write_bytes(content)
+        self.data["files"]["host.mjs"] = hashlib.sha256(content).hexdigest()
+        self.data["digest"] = hashlib.sha256(json.dumps(self.data["files"],sort_keys=True,separators=(",",":")).encode()).hexdigest()
+        self.rejected()
+
+    def test_matching_aggregate_oversize_source_refused(self):
+        content = b" "*(core.LIMIT//2+1)
+        for name in ("host.mjs","runtime.mjs"):
+            (self.root/name).write_bytes(content)
+            self.data["files"][name] = hashlib.sha256(content).hexdigest()
+        self.data["digest"] = hashlib.sha256(json.dumps(self.data["files"],sort_keys=True,separators=(",",":")).encode()).hexdigest()
+        self.rejected()
