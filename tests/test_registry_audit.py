@@ -177,3 +177,25 @@ class RegistryAudit(unittest.TestCase):
         self.assertIn("foreign key",str(err.exception))
         self.write("INSERT INTO parent VALUES(99)")
         self.assertEqual(audit.audit(self.db)["status"],"CONSISTENT")
+
+    def test_stale_index_cannot_pass_structural_audit(self):
+        self.write("CREATE TABLE ancillary(x TEXT); INSERT INTO ancillary VALUES('alpha');"
+                   "CREATE INDEX ancillary_x ON ancillary(x);")
+        self.assertEqual(audit.audit(self.db)["status"],"CONSISTENT")
+        from contextlib import closing
+        with closing(sqlite3.connect(self.db)) as db:
+            page_size=db.execute("PRAGMA page_size").fetchone()[0]
+            rootpage=db.execute("SELECT rootpage FROM sqlite_master WHERE name='ancillary_x'").fetchone()[0]
+        with self.db.open("r+b") as file:
+            offset=(rootpage-1)*page_size
+            file.seek(offset)
+            page=file.read(page_size)
+            self.assertEqual(page.count(b"alpha"),1)
+            file.seek(offset)
+            file.write(page.replace(b"alpha",b"omega"))
+        with closing(sqlite3.connect(self.db)) as db:
+            self.assertEqual(db.execute("PRAGMA quick_check(1)").fetchall(),[("ok",)])
+            self.assertNotEqual(db.execute("PRAGMA integrity_check(1)").fetchall(),[("ok",)])
+        with self.assertRaises(audit.AuditRefusal) as err:
+            audit.audit(self.db)
+        self.assertIn("integrity",str(err.exception))

@@ -78,8 +78,9 @@ def audit(filename):
                 actual = {r[1] for r in db.execute(f"PRAGMA table_info({table})")}
                 require(columns <= actual, "required columns missing")
             # Required-table counts can agree while an unread page is corrupt.
-            # Read-only quick_check is bounded and not full constraint/index validation.
-            require(db.execute("PRAGMA quick_check(1)").fetchall() == [("ok",)],
+            # A structurally valid index page can still reference the wrong key.
+            # The existing progress budget also bounds the full index check.
+            require(db.execute("PRAGMA integrity_check(1)").fetchall() == [("ok",)],
                     "snapshot integrity check failed")
             # Check declared relationships without returning table names, row IDs
             # or the full list of violations from a malformed database.
