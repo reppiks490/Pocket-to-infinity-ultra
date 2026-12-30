@@ -1,0 +1,109 @@
+{
+  "date_utc": "2026-12-30",
+  "scope": "NASA POWER daily parameter metadata, three 2m temperature definitions and literal Celsius unit only. No actual temperature observations, no derivation that extrema equal mean or provider calculation methodology.",
+  "receipts": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "nasa_power.daily_parameters",
+      "attempted": true,
+      "input_sha256": "83257ad06e55df41d385819ff574d6b25218a2b02e2b922172d71909120903d4",
+      "result_sha256": "0459831a8f7a4a2f00e765529221279016db8917b0bd33c146c6851b7cb55a22",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 377,
+      "request_id": "08f2ae27-7709-47fc-8f99-2e782ac206cb",
+      "result": {
+        "source_url": "https://power.larc.nasa.gov/api/system/manager/parameters?community=AG&temporal=DAILY&parameter=T2M",
+        "source_provider": "power.larc.nasa.gov",
+        "records": {
+          "code": "T2M",
+          "community": "AG",
+          "temporal": "DAILY",
+          "name": "Temperature at 2 Meters",
+          "units": "C",
+          "type": "METEOROLOGY",
+          "calculated": false,
+          "source_attribution": "NASA Langley Research Center POWER Project",
+          "referencing_guide": "https://power.larc.nasa.gov/docs/referencing/"
+        },
+        "returned_count": 1
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "nasa_power.daily_parameters",
+      "attempted": true,
+      "input_sha256": "96d0416bb509373ddcd4bf4f6190c3d903f520b01f748208757c1b3655dc829c",
+      "result_sha256": "385026e483da5ef705eb4d66ccdb5e07bd21de3064d105bd146abab4bd605c65",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 386,
+      "request_id": "8d74e2f7-cd0f-4d64-8bfd-a35b1774637d",
+      "result": {
+        "source_url": "https://power.larc.nasa.gov/api/system/manager/parameters?community=AG&temporal=DAILY&parameter=T2M_MAX",
+        "source_provider": "power.larc.nasa.gov",
+        "records": {
+          "code": "T2M_MAX",
+          "community": "AG",
+          "temporal": "DAILY",
+          "name": "Temperature at 2 Meters Maximum",
+          "units": "C",
+          "type": "METEOROLOGY",
+          "calculated": false,
+          "source_attribution": "NASA Langley Research Center POWER Project",
+          "referencing_guide": "https://power.larc.nasa.gov/docs/referencing/"
+        },
+        "returned_count": 1
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "nasa_power.daily_parameters",
+      "attempted": true,
+      "input_sha256": "06b7434ff9f02447c772a99836ff6c621a9c3ccc1d7189ffaf24155802658af9",
+      "result_sha256": "7fa3ba2cec9703b1f5414e52ac875139c67430c28cfd2f96cd912a6bd32e2d13",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 6022,
+      "request_id": "e16e039e-fc1f-46cb-8d8b-180770748f8d",
+      "result": {
+        "source_url": "https://power.larc.nasa.gov/api/system/manager/parameters?community=AG&temporal=DAILY&parameter=T2M_MIN",
+        "source_provider": "power.larc.nasa.gov",
+        "records": {
+          "code": "T2M_MIN",
+          "community": "AG",
+          "temporal": "DAILY",
+          "name": "Temperature at 2 Meters Minimum",
+          "units": "C",
+          "type": "METEOROLOGY",
+          "calculated": false,
+          "source_attribution": "NASA Langley Research Center POWER Project",
+          "referencing_guide": "https://power.larc.nasa.gov/docs/referencing/"
+        },
+        "returned_count": 1
+      }
+    }
+  ],
+  "negative": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "REFUSED",
+    "route": "nasa_power.daily_parameters",
+    "attempted": false,
+    "detail": "Invalid public query identifier"
+  },
+  "checks": {
+    "exact_distinct_parameters": true,
+    "same_context": true,
+    "distinct_definitions": true,
+    "provider_boolean_preserved": true,
+    "invalid_code_refused": true
+  }
+}
