@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One local interface for 382 reviewed static Pocket operations; no provider calls."""
+"""One local interface for 385 reviewed static Pocket operations; no provider calls."""
 import argparse,hashlib,json,os,pathlib,shutil,subprocess,sys,tempfile
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -22,7 +22,7 @@ GROUPS={
     'diagram':('portable_diagram/native_diagram.py',6,400000,4000000),
     'transforms':('portable_transforms/native_transform.py',6,400000,4000000),
     'image':('portable_image/native_image.py',6,240000,1400000),
-    'maker':('maker/cli.mjs',115,500_000,8_000_000),
+    'maker':('maker/cli.mjs',118,500_000,8_000_000),
     'signal':('signal_lab/portable.mjs',41,500_000,4_000_000),
     'math':('portable_math/native_math.mjs',25,400000,4000000),
 }
@@ -40,7 +40,7 @@ def decode(raw):
     return json.loads(raw,object_pairs_hook=unique,parse_constant=invalid)
 def load():
     pins=decode((HERE/'source_pins.json').read_bytes())
-    if type(pins) is not dict or len(pins)!=241:raise ValueError('source pin count')
+    if type(pins) is not dict or len(pins)!=244:raise ValueError('source pin count')
     for rel,digest in pins.items():
         path=pathlib.PurePosixPath(rel)
         if len(path.parts)<2 or path.parts[0] not in {'portable_native','portable_charts','portable_design','portable_raster','portable_pcm','portable_math','portable_research_art','portable_operations','portable_tables','portable_text','portable_config','portable_planning','portable_html','portable_measure','portable_image','maker','signal_lab','portable_transforms','portable_diagram','portable_utilities','portable_unified','offline'} or '..' in path.parts or path.is_absolute():raise ValueError('source pin path')

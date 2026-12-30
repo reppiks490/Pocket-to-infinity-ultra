@@ -1,7 +1,7 @@
 // Digest-check every response. Ignore all requests outside this exact static set.
-const files={"manifest.webmanifest":"7c97888a1f4a94e49ee3f12485c9c3cb91ec036140512aa3bb03731d57857f17","icon.png":"d6eba547ffcaa97e806004f8e8db5ef7adca78b06c15e17cf37ed2e5d962305a","icon.svg":"0a6cc240395d5bdadb615837b762d013bcaef30fa5b8f43c0538006096ae0cd5","index.html":"fb0007f04c7744b53bbb265a1d8f840dc473479bb9ca9f1f5b2d8009667d16aa"}
+const files={"manifest.webmanifest":"7c97888a1f4a94e49ee3f12485c9c3cb91ec036140512aa3bb03731d57857f17","icon.png":"d6eba547ffcaa97e806004f8e8db5ef7adca78b06c15e17cf37ed2e5d962305a","icon.svg":"0a6cc240395d5bdadb615837b762d013bcaef30fa5b8f43c0538006096ae0cd5","index.html":"4709456ba5e7ccde6ca403de465d1a99b055b5cb015d592db126fa2281f17d26"}
 const prefix='pocket-maker-'+self.registration.scope+'-'
-const name=prefix+'d2c1acd80aa70f3adb9aa547'
+const name=prefix+'e6e3a1aef491008a2d603c81'
 const root=new URL(self.registration.scope)
 const key=path=>new URL(path,root).href
 async function valid(response,path){

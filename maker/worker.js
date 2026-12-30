@@ -12,17 +12,28 @@ async function restore(bytes){
  check(decode.decode(bytes.subarray(30,42))==='project.json',why)
  const restored=strictJSON(decode.decode(bytes.subarray(42,42+size)))
  const made=await deliver(restored)
- const same=await digest(bytes)===await digest(binary(made.download.base64))
+ const same=bytes.length===made.download.bytes&&base64(bytes)===made.download.base64
  check(same,'ZIP did not reproduce exactly. Check the source or open a trusted project.json separately.')
  return {made,restored}
 }
 self.onmessage=async event=>{
  const {mode,data}=event.data
  try{
-  if(mode==='catalog')return self.postMessage({value:catalog})
+  if(mode==='catalog')return self.postMessage({value:catalog,icons:symbols})
   if(mode==='search')return self.postMessage({matches:search(data).map(t=>t.id),query:data})
-  if(mode==='parse')return self.postMessage({plan:strictJSON(data)})
-  const built=mode==='restore'?await restore(data):{made:await deliver(data)}
+  let plan=data
+  if(mode==='parse'){
+   check(typeof data==='string'&&data.length<=2100000,'Use a project up to 2.1 MB.')
+   plan=strictJSON(data)
+  }
+  if(mode==='edit'){
+   // Each control supplies a single value. A nested field cannot introduce
+   // additional fields or steps through concatenated JSON syntax.
+   const args=Object.fromEntries(data.fields.map(([key,raw])=>[key,strictJSON(raw)]))
+   plan=data.plan
+   plan.steps[data.index].args=args
+  }
+  const built=mode==='restore'?await restore(data):{made:await deliver(plan),plan}
   self.postMessage({...built,flat:drawing(built.made.result),model:surface(built.made.result)})
  }catch(e){self.postMessage({error:e.message})}
 }

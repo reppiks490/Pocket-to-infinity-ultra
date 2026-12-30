@@ -4,30 +4,53 @@ const el=(tag,text)=>{const node=document.createElement(tag);if(text!=null)node.
 const button=(label,action)=>{const b=el('button',label);b.type='button';b.onclick=action;return b}
 const pretty=k=>k.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/_/g,' ').replace(/^./,x=>x.toUpperCase())
 const fmt=n=>typeof n==='number'?Number(n.toPrecision(6)).toLocaleString('en-US',{maximumSignificantDigits:6}):String(n)
-let worker,timer,tools=[],pending,current,view='model',yaw=-.4,pitch=.78,zoom=1,urls=[],undos=[],group='',matches=[]
+let artwork={},worker,timer,tools=[],pending,current,view='model',yaw=-.4,pitch=.78,zoom=1,urls=[],undos=[],group='',matches=[]
 const canvas=$('canvas'),ctx=canvas.getContext('2d')
 const lookup=id=>tools.find(t=>t.id===id)
 const say=msg=>$('notice').textContent=msg
-const status=busy=>{$('cancel').hidden=!busy;$('run').disabled=busy;$('run').textContent=busy?'Building…':'Build'}
+let dirty=false,editIndex=0
+function markDirty(value=true){
+ dirty=value
+ $('exports').hidden=dirty
+ $('keep').disabled=dirty
+ $('unsaved').hidden=!dirty
+ if(dirty)document.documentElement.dataset.dirty='true'
+ else delete document.documentElement.dataset.dirty
+}
+$('fields').oninput=()=>markDirty()
+$('source').oninput=()=>markDirty()
+function status(busy){
+ $('cancel').hidden=!busy
+ $('run').disabled=busy
+ $('run').textContent=busy?'Building…':'Build'
+ for(const id of ['source','apply','step','reset','open','choose'])$(id).disabled=busy
+ $('fields').inert=busy
+ $('actions').inert=busy
+ $('exports').inert=busy
+}
 function boot(){
  const url=URL.createObjectURL(new Blob([workerText],{type:'text/javascript'}))
  worker=new Worker(url)
  URL.revokeObjectURL(url)
+ const live=worker
  worker.onmessage=({data:r})=>{
+  if(live!==worker)return
   if(r.error){finish();say(r.error);return}
   if(r.matches){if(r.query===$('query').value){matches=r.matches;library()}return}
   if(r.value){
-   tools=r.value;matches=tools.map(t=>t.id)
+   artwork=r.icons;tools=r.value;matches=tools.map(t=>t.id)
    if(!current)select(lookup(location.hash.slice(1))?location.hash.slice(1):'project.gear')
    return
   }
-  if(Object.hasOwn(r,'plan')){build(r.plan);return}
+  if(!pending)return
   const {back}=pending
-  const plan=r.restored||pending.plan
+  const plan=r.restored||r.plan
   finish()
   if(back)undos.pop()
   else if(current){undos.push(current.plan);if(undos.length>8)undos.shift()}
   current={...r,plan}
+  markDirty(false)
+  editIndex=plan.steps.length-1
   const last=plan.steps.at(-1)
   $('stageEditor').hidden=plan.steps.length===1
   $('step').replaceChildren(...plan.steps.map((s,i)=>new Option((i+1)+' · '+lookup(s.id).title,i)))
@@ -46,18 +69,101 @@ function boot(){
 }
 function finish(){clearTimeout(timer);pending=null;status(false)}
 function stop(message){worker.terminate();finish();boot();say(message)}
-function build(plan,back=false,zip=null){
- if(!zip&&(!plan||!Array.isArray(plan.steps))){say("Open a Maker project with a steps list.");return}
+function submit(mode,data,back=false){
  if(pending)return
- say('');status(true);pending={plan,back}
+ say('');status(true);pending={back}
  timer=setTimeout(()=>stop('Calculation stopped after 12 seconds. Try less detail.'),12000)
- if(zip)worker.postMessage({mode:'restore',data:zip},[zip.buffer])
- else worker.postMessage({mode:'build',data:plan})
+ worker.postMessage({mode,data},mode==='restore'?[data.buffer]:[])
+}
+function build(plan,back=false){
+ submit('build',plan,back)
 }
 function select(id){
  if(pending)return
+ if(dirty&&!confirm('Discard unbuilt edits and open another tool?'))return
  $('library').close()
  build({steps:[{id,args:lookup(id).example}]})
+}
+// Build the gallery only from the reviewed, bundled geometric records.
+// User input supplies a slug from that set and never an element or attribute.
+const iconHints={
+ audio:'mic headphones speaker volume music radio',sound:'mic headphones speaker volume music radio',
+ light:'sun bulb zap moon',electrical:'power zap battery activity',computer:'cpu monitor laptop hard-drive',
+ safety:'alert shield lock',workshop:'tool settings scissors',weather:'cloud wind sun thermometer',
+ up:'upload',home:'house',photography:'aperture camera image',photo:'camera image aperture'
+}
+function tile(name,action,position){
+ const b=button('',action)
+ b.className='symbol';b.dataset.icon=name
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg')
+ for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.7,
+   'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v)
+ for(const [tag,attrs] of artwork[name]){
+  const shape=document.createElementNS(ns,tag)
+  for(const [k,v] of Object.entries(attrs))shape.setAttribute(k,v)
+  svg.append(shape)
+ }
+ b.append(svg,el('span',(position?position+' · ':'')+name))
+ return b
+}
+function chooseIcon(onPick,selected){
+ const query=$('symbolQuery'),list=$('symbolMatches'),dialog=$('symbolBox')
+ function render(){
+  const filter=query.value.trim().toLowerCase().split(/\s+/)
+  const visible=Object.keys(artwork).filter(name=>filter.every(word=>
+    name.includes(word)||(Object.hasOwn(iconHints,word)&&iconHints[word].split(' ').some(term=>name.includes(term)))))
+  list.replaceChildren(...visible.map(name=>{
+   const b=tile(name,()=>{dialog.close();onPick(name)})
+   b.setAttribute('aria-pressed',name===selected)
+   return b
+  }))
+  if(!visible.length)list.textContent='No symbols match. Try another word.'
+  list.scrollTop=0
+  $('symbolCount').textContent=visible.length+' of '+Object.keys(artwork).length+' Feather symbols'
+ }
+ query.value='';query.oninput=render;render()
+ dialog.showModal()
+}
+$('symbolClose').onclick=()=>$('symbolBox').close()
+for(const [id,title] of [['symbol','Symbol'],['plate','Sign'],['panel','Switch panel']])
+ $('markTools').append(button(title,()=>select('mark.'+id)))
+function controlsForSymbols(t){
+ if(!t.id.startsWith('mark.'))return
+ const fields=$('fields')
+ const input=fields.querySelector('[name=icon],[name=icons]')
+ if(!input)return
+ const panel=input.name==='icons'
+ input.parentElement.hidden=true
+ const group=el('div')
+ group.className='wide'
+ const slots=el('div')
+ slots.className='stations'
+ group.append(el('small',panel?'Stations in row order · tap to replace':'Tap to replace the symbol'),slots)
+ fields.prepend(group)
+ const items=panel?JSON.parse(input.value):[input.value]
+ function update(){
+  let count=1
+  if(panel){
+   const size=k=>Number(fields.querySelector('[name='+k+']')?.value)
+   const boundRows=!fields.querySelector('[name=rows]'),boundColumns=!fields.querySelector('[name=columns]')
+   const rows=boundRows?1:size('rows'),columns=boundColumns?items.length:size('columns')
+   const bound=boundRows||boundColumns
+   count=bound?items.length:Number.isInteger(rows)&&Number.isInteger(columns)&&rows>0&&columns>0?rows*columns:0
+   if(!Number.isInteger(count)||count<1||count>64){
+    slots.textContent='Choose whole rows and columns with 1–64 stations.'
+    return
+   }
+   while(items.length<count)items.push('power')
+   input.value=JSON.stringify(items.slice(0,count))
+   slots.style.gridTemplateColumns='repeat('+(bound?3:Math.min(3,columns))+',minmax(0,1fr))'
+  }else input.value=items[0]
+  slots.replaceChildren(...items.slice(0,count).map((name,i)=>tile(name,()=>chooseIcon(next=>{
+   items[i]=next;markDirty();update()
+   slots.children[i].focus({preventScroll:true})
+  },name),panel?i+1:null)))
+ }
+ for(const node of fields.querySelectorAll('[name=rows],[name=columns]'))node.oninput=update
+ update()
 }
 function show(id,args,bind){
  document.documentElement.dataset.tool=id
@@ -87,10 +193,12 @@ function show(id,args,bind){
   }
   $('fields').append(label)
  }
+ controlsForSymbols(t)
 }
 for(const [name,plan] of Object.entries(samples)){
  const item=button(pretty(name.replaceAll('-',' ')),()=>{
   if(pending)return
+  if(dirty&&!confirm('Discard unbuilt edits and open a starter project?'))return
   $('ideas').open=false
   build(plan)
  })
@@ -98,7 +206,14 @@ for(const [name,plan] of Object.entries(samples)){
  $('samples').append(item)
 }
 $('step').onchange=()=>{
- const entry=current.plan.steps[Number($('step').value)]
+ if(dirty&&!confirm('Discard unbuilt edits and switch steps?')){
+  $('step').value=String(editIndex)
+  return
+ }
+ editIndex=Number($('step').value)
+ markDirty(false)
+ $('source').value=JSON.stringify(current.plan)
+ const entry=current.plan.steps[editIndex]
  const active=document.documentElement.dataset.tool
  show(entry.id,entry.args||{},entry.bind||{})
  // The preview and exports still represent the final stage until a successful rebuild.
@@ -115,14 +230,12 @@ $('params').onsubmit=e=>{
   const type=t.input.properties[input.name].type
   if(input.value===''&&!input.required)continue
   const value=type==='string'?JSON.stringify(input.value):input.value
-  fields.push(JSON.stringify(input.name)+':'+value)
+  fields.push([input.name,value])
  }
- // Use the worker's duplicate-aware parser for nested JSON fields too.
- const changed='{"id":'+JSON.stringify(s.id)+',"args":{'+fields.join(',')+'},"bind":'+JSON.stringify(s.bind||{})+'}'
- const encoded=steps.map((item,i)=>i===index?changed:JSON.stringify(item))
- worker.postMessage({mode:'parse',data:'{"steps":['+encoded.join(',')+']}'})
+ submit('edit',{plan:current.plan,index,fields})
 }
-$('apply').onclick=()=>!pending&&worker.postMessage({mode:'parse',data:$('source').value})
+$('apply').onclick=()=>submit('parse',$('source').value)
+$('discard').onclick=()=>current&&build(current.plan)
 $('reset').onclick=()=>select(current.plan.steps.at(-1).id)
 $('undo').onclick=()=>undos.length&&build(undos.at(-1),true)
 $('cancel').onclick=()=>stop('Cancelled. Your last successful design is still open.')
@@ -173,19 +286,22 @@ function metrics(){
  $('stats').replaceChildren(...items.slice(0,3).map(([k,v])=>{const d=el('div');d.append(el('small',k),v);return d}))
 }
 function links(){
- for(const u of urls)URL.revokeObjectURL(u)
+ const old=urls,files=[]
  urls=[]
  const {download,outputs}=current.made
  $('exports').replaceChildren(...[download,...outputs].map((f,i)=>{
   const a=el('a',i?f.name.split('.').pop().toUpperCase():'Save project ZIP')
-  const bytes=Uint8Array.from(atob(f.base64),c=>c.charCodeAt(0))
-  a.href=URL.createObjectURL(new Blob([bytes],{type:i?'application/octet-stream':'application/zip'}))
+  const raw=atob(f.base64),bytes=new Uint8Array(raw.length)
+  for(let pos=0;pos<raw.length;pos++)bytes[pos]=raw.charCodeAt(pos)
+  const payload=new File([bytes],f.name,{type:i?'application/octet-stream':'application/zip'})
+  if(!i)files.push(payload)
+  a.href=URL.createObjectURL(payload)
   urls.push(a.href);a.download=f.name
   if(!i){a.id='save';a.className='primary'}
   return a
  }))
+ for(const u of old)URL.revokeObjectURL(u)
  if(navigator.canShare&&navigator.share){
-  const files=[new File([Uint8Array.from(atob(download.base64),c=>c.charCodeAt(0))],download.name,{type:'application/zip'})]
   if(navigator.canShare({files}))$('exports').append(button('Share ZIP',async()=>{
    try{await navigator.share({files})}
    catch(e){if(e.name!=='AbortError')say('Use Save project ZIP if sharing is unavailable.')}
@@ -202,8 +318,8 @@ function library(){
  $('count').textContent=list.length+' of '+tools.length+' tools · Select to load a working example'
  for(const b of $('picks').children)b.setAttribute('aria-pressed',b.dataset.group===group)
 }
-for(const g of ['','project','sketch','solid','shop','letter','ref','cad']){
- const b=button(({project:'Projects',ref:'Science',cad:'Files'})[g]||pretty(g)||'All',()=>{group=g;library()})
+for(const g of ['','project','sketch','solid','shop','letter','mark','ref','cad']){
+ const b=button(({project:'Projects',ref:'Science',mark:'Symbols',cad:'Files'})[g]||pretty(g)||'All',()=>{group=g;library()})
  b.dataset.group=g;$('picks').append(b)
 }
 $('choose').onclick=()=>{library();$('library').showModal();$('query').focus()}
@@ -213,11 +329,12 @@ $('open').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
  const f=e.target.files[0];e.target.value=''
  if(!f||pending)return
+ if(dirty&&!confirm('Discard unbuilt edits and open this file?'))return
  try{
   const ext=f.name.split('.').pop().toLowerCase()
   if(ext==='zip'){
    if(f.size>24000000)throw Error('Choose a Maker ZIP up to 24 MB.')
-   return build(null,false,new Uint8Array(await f.arrayBuffer()))
+   return submit('restore',new Uint8Array(await f.arrayBuffer()))
   }
   if(f.size>2100000)throw Error('Choose a file up to 2.1 MB.')
   if(ext==='stl'){
@@ -227,7 +344,7 @@ $('file').onchange=async e=>{
    build({steps:[{id:'cad.read_stl',args:{base64:btoa(raw)}}]})
   }else{
    const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())
-   if(ext==='json')worker.postMessage({mode:'parse',data:text})
+   if(ext==='json')submit('parse',text)
    else build({steps:[{id:'cad.read_'+ext,args:{text}}]})
   }
  }catch(e){say(e.message)}
@@ -324,7 +441,7 @@ function renderPlan({outlines,folds},w,h,r){
  ctx.fillStyle='#67e5ce27';ctx.fill('evenodd');ctx.strokeStyle=color;ctx.lineWidth=1.4;ctx.stroke()
  ctx.beginPath()
  for(const p of folds)p.forEach(([x,y],i)=>i?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y)))
- ctx.setLineDash(outlines.length&&!current.plan.steps.at(-1).id.startsWith('letter.')?[5,3]:[])
+ ctx.setLineDash(outlines.length&&r.guide!=='engrave'&&!current.plan.steps.at(-1).id.startsWith('letter.')?[5,3]:[])
  ctx.strokeStyle='#ffc56b';ctx.stroke();ctx.setLineDash([])
  if(r.placements&&r.sheetPitch){
   ctx.textAlign='center';ctx.font='11px system-ui';ctx.fillStyle='#e3edff'

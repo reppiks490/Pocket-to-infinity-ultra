@@ -76,6 +76,7 @@ function openTool(id){
  if(!entry)return
  previous=document.activeElement
  if(active!==id){
+  if($('app').contentDocument?.documentElement?.dataset.dirty&&!confirm('Discard unbuilt edits and open another tool?'))return
   watcher?.disconnect()
   $('app').srcdoc=packs[entry.pack].replaceAll('location.hash.slice(1)',JSON.stringify(id))
   active=id
@@ -105,7 +106,7 @@ $('home').onclick=()=>{
 }
 $('maker').onclick=()=>openTool('project.gear')
 $('signal').onclick=()=>openTool('lab.report')
-const labels={project:'Projects',sketch:'Sketch',solid:'3D',shop:'Workshop',ref:'Science',letter:'Lettering',cad:'Files'}
+const labels={project:'Projects',sketch:'Sketch',solid:'3D',shop:'Workshop',ref:'Science',letter:'Lettering',mark:'Symbols',cad:'Files'}
 function render(){
  const tokens=$('query').value.toLowerCase().trim().split(/\s+/)
  const found=entries.filter(t=>(filter==='All'||(filter==='Pinned'?pins.has(t.id):filter===t.group))&&tokens.every(w=>t.text.includes(w)))

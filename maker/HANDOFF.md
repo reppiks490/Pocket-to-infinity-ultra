@@ -12,9 +12,17 @@ gateway with 382 operations and a separate Home Screen candidate including
 and `node maker/cli.mjs list` from the root with Python 3.12 and Node 22+.
 See LETTER.md and REFERENCE.md for locally bundled data and licensing.
 The first shared checkpoint was b7943185684a1b03fc2e98f86bd6245ee45632e2.
-The current one adds verified ZIP import, upstream project editing, ten starter
+The next checkpoint adds verified ZIP import, upstream project editing, ten starter
 projects, cache recovery, a stock benchmark, direct MCP parity for 115 tools
 and the full regression. See evidence/verified.json and ../portable_unified/VERIFICATION.json.
 Run `python3 -I -B maker/verify.py --full` with SciPy, NumPy, Chromium,
 Playwright and pdftotext preinstalled. Meridian retains the lane for the new
 symbol library. No deployment or changes to the shared launcher.
+
+ea9d3793137fbefb6a4ab8e66227aa35ff9961cc passed the 382-operation regression.
+This new checkpoint adds 266 licensed vector assets, three operations for
+engraving and layout, a symbol picker and an explicit local project shelf.
+The browser now has 158 tools, the Maker pack has 118 and the gateway
+lists 385. See MARKS.md and symbol_data/ for the source and license.
+The saved logs for 382 refer to ea9d379. Meridian is running the expanded
+regression and finishing export improvements.

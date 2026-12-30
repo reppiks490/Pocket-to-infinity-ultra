@@ -26,3 +26,7 @@ Checkpoint 4 passed the 382-operation regression in a scrubbed, offline
 environment. Added verified project ZIP reopening, upstream step editing,
 starter projects, corrupt cache detection and the stock benchmark.
 New work in the same design lane will extend engraved drawings with symbols.
+Checkpoint 5 adds local project saves and 266 MIT-licensed symbols in
+three new drawing operations. All 118 browser examples executed. Editor
+checks cover reload, failed storage, damaged saves, malformed fields and an
+actual panel ZIP export. Meridian owns validation and job sheet delivery.

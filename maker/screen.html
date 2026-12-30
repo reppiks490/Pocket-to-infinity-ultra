@@ -44,6 +44,15 @@ dialog::backdrop{background:#040716c9}#matches{overflow:auto;max-height:49dvh;ma
 #exports{margin:12px 0}#exports a{font-size:13px}#facts{margin:0 10px 14px 0;line-height:1.55}
 footer{margin:32px auto;padding:20px 0;border-top:1px solid var(--line)}
 @media(max-width:780px){body{padding-inline:12px}main{grid-template-columns:100%;gap:15px;padding-top:12px}header{padding:10px 0}.brand{font-size:16px}.brand span{display:none}#stage{margin-top:9px}canvas{height:clamp(235px,36svh,380px)}aside{padding:14px}.bar{flex-wrap:wrap}#stats{margin:10px 0}.row button,.row a{padding-inline:10px}h1{font-size:23px}#exports{margin:8px 0}#save{flex-basis:100%}#exports a:not(#save){flex:1;padding-inline:4px}#stats div{font-size:14px}header button{padding-inline:10px}}
+#symbolMatches,.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+#symbolMatches{overflow:auto;height:54dvh;align-content:start;margin:12px 0}
+#symbolQuery{margin-top:12px;font-size:16px}.symbol{display:flex;flex-direction:column;gap:5px;padding:8px 4px;font-size:12px;overflow-wrap:anywhere;min-height:78px;max-width:100%}
+.symbol svg{color:var(--mint);width:30px;height:30px;flex:none}.stations{margin:8px 0}
+#symbolBox{width:min(94vw,680px)}
+#stageEditor{margin-bottom:12px}
+#localName{flex:1 0 120px;font-size:16px}.snapshot{margin-top:7px;border-top:1px solid var(--line);padding-top:7px}
+.snapshot button:first-child{display:block;flex:1;text-align:left;overflow-wrap:anywhere}
+.snapshot small{display:block;font-size:11px;font-weight:400;margin:5px 0 0}#saved,#localNotice{font-size:14px;margin-block:10px;color:#b8c7df}
 </style>
 </head>
 <body>
@@ -60,10 +69,16 @@ footer{margin:32px auto;padding:20px 0;border-top:1px solid var(--line)}
 </div>
 <div id="stats"></div>
 <div id="notice" role="status"></div>
+<div id="unsaved" hidden><span>Preview shows the last successful build. Build your edits or run the JSON steps to save them.</span> <button id="discard">Discard edits</button></div>
 <div id="exports" class="row"></div>
 <div id="actions" class="row"></div>
 </section>
 <aside>
+<details id="shelf"><summary>Saved on this device</summary>
+<p>Keep an editable copy of the last successful build in this browser. It can include imported data. Clearing site data removes these copies. Save a ZIP for backup.</p>
+<div class="row"><input id="localName" maxlength="60" placeholder="Project name" aria-label="Local project name"><button id="keep">Save a copy</button></div>
+<div id="localNotice" role="status"></div><div id="saved"></div>
+</details>
 <details id="ideas"><summary>Starter projects</summary><div class="row" id="samples"></div></details>
 <div id="history"></div>
 <label id="stageEditor" hidden>Edit a step and rebuild the whole project<select id="step"></select></label>
@@ -73,6 +88,9 @@ footer{margin:32px auto;padding:20px 0;border-top:1px solid var(--line)}
 <div class="row"><button class="primary" id="run" type="submit">Build</button><button id="cancel" type="button" hidden>Cancel</button><button id="undo" type="button">Undo</button></div></form>
 <details><summary>Calculation and receipt</summary><pre id="record"></pre></details>
 <details><summary>Project steps · JSON</summary><textarea id="source" aria-label="Project steps"></textarea><button id="apply">Run steps</button></details>
+<details><summary>Symbols and lettering</summary>
+<p>Choose a design. Tap a symbol to replace it, then Build. Green outlines mark cuts. Gold strokes mark engravings. Dimensions use millimeters.</p>
+<div class="row" id="markTools"></div></details>
 <details><summary>Working with files</summary>
 <p>Open an original Maker ZIP, a saved project JSON, triangular OBJ, binary STL or Maker DXF. ZIPs must rebuild byte for byte. If a different browser produces slightly different numbers, open a trusted project.json separately. Files stay on this device unless you share them. Start with millimeters. Export your project before closing the page.</p>
 <p>Inspect the model and check units before use. A closed mesh can still intersect itself. For full-size templates, print at 100% and measure the 50 mm line.</p></details>
@@ -80,6 +98,11 @@ footer{margin:32px auto;padding:20px 0;border-top:1px solid var(--line)}
 <dialog id="library"><div class="bar"><h2>Find a tool</h2><button id="close" aria-label="Close library">✕</button></div>
 <input id="query" placeholder="Try shelving, gears or repair…" type="search" aria-label="Search tools" maxlength="200">
 <div id="picks"></div><div id="matches"></div><small id="count"></small></dialog>
+<dialog id="symbolBox" aria-labelledby="symbolTitle">
+<div class="bar"><h2 id="symbolTitle">Choose a symbol</h2><button id="symbolClose" aria-label="Close symbols">✕</button></div>
+<input id="symbolQuery" type="search" placeholder="Try camera, power, audio…" aria-label="Find a symbol">
+<div id="symbolMatches"></div><small id="symbolCount" role="status"></small>
+</dialog>
 <input id="file" type="file" accept=".zip,.json,.obj,.stl,.dxf" hidden>
 <footer>Local calculations · Millimeters by default · Save a ZIP to keep the design, results, exports and verification receipt together.</footer>
 <script>

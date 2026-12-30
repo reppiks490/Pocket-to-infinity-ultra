@@ -1,3 +1,4 @@
+import {marks} from './marks.mjs'
 import {check,validate} from './schema.mjs'
 import {utf8,archive,file,binary} from './files.mjs'
 import {strictJSON} from '../signal_lab/strict.mjs'
@@ -10,7 +11,7 @@ import {letter} from './letter.mjs'
 import {exchange} from './exchange.mjs'
 
 const registry=new Map()
-for(const t of [...projects,...sketch,...solid,...shop,...reference,...letter,...exchange]){
+for(const t of [...projects,...sketch,...solid,...shop,...reference,...letter,...marks,...exchange]){
  check(!registry.has(t.id)&&/^[a-z]+\.[a-z0-9_]+$/.test(t.id),'Conflicting operation')
  registry.set(t.id,t)
 }
@@ -71,6 +72,9 @@ const hints=[
  ['cabinet shelving shelf plywood panels furniture wood bookshelves','project.bookcase'],
  ['cog wheel pinion toothed gears shaft','project.gear'],
  ['inspect manifold watertight defects broken holes','solid.audit'],
+ ['engrave sign plaque emblem signboard signage label','mark.plate'],
+ ['control switches dials audio amplifier mixer switchboard','mark.panel'],
+ ['pictogram artwork stencil vector icon shapes','mark.symbol'],
  ['printer slicing additive manufacturing','cad.three_mf'],
  ['flatpack package packaging box paper cardboard','shop.carton'],
  ['laser cut cnc vector','cad.dxf'],

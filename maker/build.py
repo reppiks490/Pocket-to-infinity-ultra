@@ -15,7 +15,8 @@ def bundle():
     for name, expose in [
         ('../signal_lab/strict',None),('schema',None),('files',None),
         ('sketch','sketch'),('solid','solid'),('shop','shop'),
-        ('reference','reference'),('letter','letter'),('exchange','exchange'),('projects','projects'),('engine',None)]:
+        ('reference','reference'),('letter','letter'),('symbols',None),
+        ('glyphs','strokes'),('marks','marks'),('exchange','exchange'),('projects','projects'),('engine',None)]:
         body=read(name+'.mjs')
         body=re.sub(r"^import \{[\w, ]+\} from '[.\w/]+'\n",'',body,flags=re.M)
         body=re.sub(r'^export (?=(?:async )?(?:function|const) )','',body,flags=re.M)
@@ -25,7 +26,7 @@ def bundle():
             body='const '+expose+'=(()=>{\n'+body+'\nreturn '+expose+'})();'
         parts.append(body)
     worker="'use strict';\n"+'\n'.join(parts)+'\n'+read('worker.js')
-    ui=read('ui.js')
+    ui=read('ui.js')+'\n'+read('shelf.js')
     if '</script' in ui.lower():raise ValueError('Invalid closing tag')
     samples={p.stem:json.loads(p.read_bytes()) for p in sorted((ROOT/'examples').glob('*.json'))}
     encoded=json.dumps(samples,ensure_ascii=True,separators=(',',':')).replace('<',r'\u003c')

@@ -34,13 +34,15 @@ report = {
 def suite(name,*cmd):
     print('Checking', name, file=sys.stderr, flush=True)
     report['checks'][name] = json.loads(run(*cmd))
-for name in ('sketch','solid','shop','letter','reference','projects','transport'):
+for name in ('sketch','solid','shop','letter','reference','projects','glyphs','marks','transport'):
     suite(name,'node','tests/'+name+'.mjs',*(['--reference'] if args.full and name=='sketch' else []))
 suite('examples','node','examples/smoke.mjs')
 report['stockReplay'] = run('node','tests/stock_bench.mjs','--check')
 if args.full:
     suite('formats',*py,'tests/files.py')
+    suite('glyphGeometry',*py,'tests/glyph_reference.py')
     suite('touch',*py,'tests/touch.py')
+    suite('editor',*py,'tests/editor.py')
     suite('home',*py,'tests/home.py',*(['--isolated'] if args.isolated else []))
     assert report['checks']['touch']['exampleCalls']==len(json.loads((ROOT/'manifest.json').read_bytes()))
     assert report['checks']['home']['homeTools']==len(json.loads((ROOT/'home-entry.json').read_bytes())['tools'])

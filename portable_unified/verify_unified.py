@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory(prefix='pocket-unified-qa-') as work:
     with subprocess.Popen(CMD+['mcp'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,encoding='utf8') as p:
         try:
             got=request(p,direct('tools/list',{}))['result']['tools'];expected=[x for group in GROUPS.values() for x in group]
-            assert len({x["name"] for x in got})==382
+            assert len({x["name"] for x in got})==385
             assert got==expected
             for i,(name,args) in enumerate([('unknown',{}),('../native_design.py',{}),('pocket_native_chart',[]),('pocket_native_chart',{'command':'echo invalid'})],2):
                 assert 'error' in request(p,direct('tools/call',{'name':name,'arguments':args},i))
@@ -145,4 +145,4 @@ with tempfile.TemporaryDirectory(prefix='pocket-unified-qa-') as work:
     result['utilities_transport']=json.loads(subprocess.check_output([sys.executable,'-I','-B',str(ROOT/'portable_utilities/verify_utility_transport.py')],cwd=work,text=True,timeout=120))
     r=subprocess.run(CMD+['mcp'],input=b' '*516097+b'\n',stdout=subprocess.PIPE,check=True,timeout=10)
     assert json.loads(r.stdout)['error']['code']==-32600
-    print(json.dumps({'entrypoints':382,'suites':result,'gateway_boundary_controls':8,'scope':'Fresh local repository source, no remote host activation, no installs'},indent=2))
+    print(json.dumps({'entrypoints':385,'suites':result,'gateway_boundary_controls':8,'scope':'Fresh local repository source, no remote host activation, no installs'},indent=2))
