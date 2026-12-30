@@ -99,7 +99,8 @@ def inventory():
         return result
     try:
         counts = {r["kind"]: r["n"] for r in rows("SELECT kind,count(*) n FROM records GROUP BY kind")}
-        if any(not isinstance(k, str) or k in result for k in counts):
+        if any(not isinstance(k, str) or not k.strip() or k in result
+               or any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in k) for k in counts):
             raise ValueError("Invalid catalog kind")
         refs = rows("SELECT idx,name,installed_path,invoke_status,entrypoint FROM invoke_registry")
         classes = Counter(activation.category(r) for r in refs)

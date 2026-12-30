@@ -30,4 +30,17 @@ class CatalogHealth(unittest.TestCase):
             self.assertTrue(x["catalog_available"]);self.assertEqual(x["catalog_status"],"ready")
             self.assertEqual((x["total"],x["executable"],x["references"]),(2,1,1));self.assertEqual(x["offline"]["registered"],1)
             self.assertEqual(p.read_bytes(),before)
+    def test_blank_or_control_kind_does_not_publish_partial_counts(self):
+        for kind in ("", " ", "\t", "\u00a0", "local\x00alias"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as d:
+                p=pathlib.Path(d)/"catalog.sqlite"
+                with closing(sqlite3.connect(p)) as db, db:
+                    db.executescript("CREATE TABLE records(kind TEXT); CREATE TABLE invoke_registry(idx INTEGER,name TEXT,installed_path TEXT,invoke_status TEXT,entrypoint TEXT);")
+                    db.executemany("INSERT INTO records VALUES (?)",[("local",),(kind,)])
+                before=p.read_bytes();x=self.inventory(p)
+                self.assertEqual(x["catalog_status"],"invalid")
+                self.assertFalse(x["catalog_available"])
+                self.assertIsNone(x["total"])
+                self.assertEqual(x["offline"]["registered"],1)
+                self.assertEqual(p.read_bytes(),before)
 if __name__=="__main__": unittest.main()
