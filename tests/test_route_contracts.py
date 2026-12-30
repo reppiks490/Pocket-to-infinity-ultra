@@ -418,3 +418,24 @@ class RouteContracts(unittest.TestCase):
         with patch.object(activation,"DENIED",{"fixture-denied","deny-marker"}),patch.object(pocket,"DB",self.db),patch.object(pocket,"parse",return_value=a),contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(pocket.main(),0)
         self.assertEqual([r["idx"] for r in json.loads(out.getvalue())],[4])
+
+    def test_extreme_smoke_timeout_never_reaches_inspection_or_process(self):
+        for timeout in (10**400,True,0,901,float("nan"),float("inf")):
+            a=self.args([]);a.id="3";a.run=True;a.timeout=timeout
+            with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect",return_value={"dir":"fixture"}) as inspect,patch.object(activation,"smoke") as smoke:
+                with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
+                self.assertEqual(err.exception.code,"TIMEOUT_INVALID")
+                inspect.assert_not_called();smoke.assert_not_called()
+            with patch.object(activation.subprocess,"Popen") as spawn:
+                with self.assertRaises(ValueError):activation.smoke({},timeout,[])
+                spawn.assert_not_called()
+
+    def test_route_query_identity_utf8_budget_before_registry_or_offline_call(self):
+        for key in ("x"*4097,"é"*2049,chr(0xd800),"ultra."+chr(0xd800)):
+            a=self.args([]);a.id=key
+            with patch.object(pocket,"rows",return_value=[]) as rows,patch.object(pocket.core,"local") as local,patch.object(pocket,"mcp_call") as bridge:
+                with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
+                self.assertEqual(err.exception.code,"INPUT_INVALID")
+                with self.assertRaises(pocket.Refusal) as err:pocket.bound(key,None,False)
+                self.assertEqual(err.exception.code,"INPUT_INVALID")
+                rows.assert_not_called();local.assert_not_called();bridge.assert_not_called()

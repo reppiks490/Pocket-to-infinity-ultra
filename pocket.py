@@ -29,6 +29,15 @@ def catalog_identity_valid(value):
                and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value))
 
 
+def route_input_valid(value):
+    if not isinstance(value, str) or len(value) > 4096 or not catalog_identity_valid(value):
+        return False
+    try:
+        return len(value.encode("utf-8")) <= 4096
+    except UnicodeError:
+        return False
+
+
 def route_label_valid(value):
     return int(value is None or (isinstance(value, str)
                and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value)))
@@ -195,7 +204,7 @@ def run_ref(a):
        AND r.kind COLLATE BINARY=i.kind AND r.name COLLATE BINARY=i.name) AS _identity_count,
       (SELECT count(*) FROM invoke_registry other WHERE other.idx=i.idx) AS _invoke_count
       FROM invoke_registry i WHERE """
-    if not catalog_identity_valid(a.id):
+    if not route_input_valid(a.id):
         raise Refusal("INPUT_INVALID", "Registry route must have a nonblank text identity without controls.")
     numeric = a.id.isdecimal()
     if numeric:
@@ -233,7 +242,7 @@ def run_ref(a):
             raise Refusal("INPUT_INVALID", "Only reviewed smoke display flags are accepted.")
         if a.arguments is not None:
             raise Refusal("INPUT_INVALID", "Smoke checks do not take calculation arguments.")
-        if type(a.timeout) not in (int, float) or not math.isfinite(a.timeout) or not 0 < a.timeout <= 900:
+        if not activation.smoke_timeout_valid(a.timeout):
             raise Refusal("TIMEOUT_INVALID", "Use a finite smoke timeout above zero up to 900 seconds.")
     act = activation.inspect(rec, ACTIVATED) if active else None
     runnable = bool(not ambiguous and act and not act.get("broken"))
@@ -262,7 +271,7 @@ def run_ref(a):
 def bound(route, arguments, run, kind=None, expected_idx=None):
     if type(run) is not bool:
         raise Refusal("INPUT_INVALID", "Execution mode must be an explicit boolean.")
-    if not catalog_identity_valid(route):
+    if not route_input_valid(route):
         raise Refusal("INPUT_INVALID", "Bound route must have a nonblank text identity without controls.")
     if route.startswith("ultra."):
         if expected_idx is not None:
@@ -429,7 +438,7 @@ def main():
             args.append(a.kind)
         return output(route_rows(sql + " ORDER BY i.idx LIMIT ?", args + [a.limit]))
     if a.cmd == "invoke":
-        if not math.isfinite(a.timeout) or not 0 < a.timeout <= 900:
+        if not activation.smoke_timeout_valid(a.timeout):
             raise Refusal("TIMEOUT_INVALID", "Use a finite smoke timeout above zero up to 900 seconds.")
         if a.id.startswith("ultra."):
             if a.extra:
