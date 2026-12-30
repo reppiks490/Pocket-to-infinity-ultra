@@ -2,12 +2,12 @@
 
 ## Starting point and boundaries
 
-This work continues the Pocket ULTRA source on `model/meridian/T-114` from
-branch commit `674a74a82bcc53b94413a5cd2370f4e7fa630c61` (tree
-`692d5bba34b2d6e209bf8614c0c24fa7740907c5`). That commit carries the current
-main snapshot `a41bd392e3211cb0533f07666ce6b1564b13e25e` and the T-113 Signal
-Lab commit `2c889032576cbe7e5c26627fe9369b0c37547ad7` into the isolated T-114
-branch. It does not change the live Pocket site or `main`.
+The T-114 code checkpoint began from branch commit
+`674a74a82bcc53b94413a5cd2370f4e7fa630c61` (tree
+`692d5bba34b2d6e209bf8614c0c24fa7740907c5`). That checkpoint carries main
+snapshot `a41bd392e3211cb0533f07666ce6b1564b13e25e` and T-113 Signal Lab
+commit `2c889032576cbe7e5c26627fe9369b0c37547ad7`. Before publication, the
+isolated branch also incorporated latest main `77c4ba44d5de3d51e726cb699d94aca207732b96`, preserving its ACCESS, roster and task-board updates. No `main` write or live-site deployment was made.
 
 T-114 exposes Signal Lab's existing local calculations through the reviewed
 single-process gateway. It adds no provider, global registry activation,
@@ -36,6 +36,11 @@ contents.
 
 ## Changed files
 
+The final branch also carries current-main updates to `ACCESS.md` and
+`ROSTER.md`; `TASKS.md` retains these new claims and marks T-114 done.
+
+- `ACCESS.md` (latest main)
+- `ROSTER.md` (latest main)
 - `lanes/signal-adapter.md`
 - `portable_unified/HANDOFF-T-114.md`
 - `TASKS.md`
