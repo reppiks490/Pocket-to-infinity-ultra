@@ -1,0 +1,625 @@
+[
+  {
+    "name": "infer.mean_interval",
+    "description": "Estimate a normal population mean from an independent sample with a Student t confidence interval and one-sample test.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0
+          },
+          "minItems": 2,
+          "maxItems": 512
+        },
+        "null_mean": {
+          "type": "number",
+          "minimum": -1000000000000.0,
+          "maximum": 1000000000000.0
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.999999
+        }
+      },
+      "required": [
+        "values",
+        "null_mean",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "mean": {
+          "type": "number"
+        },
+        "standard_error": {
+          "type": "number"
+        },
+        "df": {
+          "type": "integer"
+        },
+        "t": {
+          "type": "number"
+        },
+        "p_value": {
+          "type": "number"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "mean",
+        "standard_error",
+        "df",
+        "t",
+        "p_value",
+        "lower",
+        "upper"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "values": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "null_mean": 10,
+      "confidence": 0.95
+    }
+  },
+  {
+    "name": "infer.pooled_proportions",
+    "description": "Test equality of two independent proportions with a pooled normal score and low-expected-count warning.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "count_a": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "size_a": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000
+        },
+        "count_b": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "size_b": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000
+        }
+      },
+      "required": [
+        "count_a",
+        "size_a",
+        "count_b",
+        "size_b"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "rate_a": {
+          "type": "number"
+        },
+        "rate_b": {
+          "type": "number"
+        },
+        "difference": {
+          "type": "number"
+        },
+        "pooled": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "p_value": {
+          "type": "number"
+        },
+        "small_counts": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rate_a",
+        "rate_b",
+        "difference",
+        "pooled",
+        "z",
+        "p_value",
+        "small_counts"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "count_a": 20,
+      "size_a": 100,
+      "count_b": 30,
+      "size_b": 100
+    }
+  },
+  {
+    "name": "infer.binomial_exact",
+    "description": "Perform an exact two-sided binomial test by summing outcomes no more probable than the observed count under a fixed null.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "trials": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "successes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "null_probability": {
+          "type": "number",
+          "minimum": 1e-09,
+          "maximum": 0.999999999
+        }
+      },
+      "required": [
+        "trials",
+        "successes",
+        "null_probability"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "p_value": {
+          "type": "number"
+        },
+        "null_mass": {
+          "type": "number"
+        },
+        "included_outcomes": {
+          "type": "integer"
+        },
+        "observed_rate": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "p_value",
+        "null_mass",
+        "included_outcomes",
+        "observed_rate"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "trials": 10,
+      "successes": 2,
+      "null_probability": 0.5
+    }
+  },
+  {
+    "name": "infer.poisson_rate",
+    "description": "Estimate a constant event rate per exposure with equal-tail exact Garwood confidence limits, including zero observed events.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "events": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24000
+        },
+        "exposure": {
+          "type": "number",
+          "minimum": 1e-12,
+          "maximum": 1000000000000.0
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.999999
+        }
+      },
+      "required": [
+        "events",
+        "exposure",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "estimate": {
+          "type": "number"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "estimate",
+        "lower",
+        "upper"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "events": 0,
+      "exposure": 20,
+      "confidence": 0.95
+    }
+  },
+  {
+    "name": "infer.goodness_of_fit",
+    "description": "Compare observed category counts with a specified multinomial distribution, allowing degrees of freedom for fitted parameters.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "minItems": 2,
+          "maxItems": 100
+        },
+        "expected_proportions": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 1e-12,
+            "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 100
+        },
+        "fitted_parameters": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 98
+        }
+      },
+      "required": [
+        "counts",
+        "expected_proportions",
+        "fitted_parameters"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "statistic": {
+          "type": "number"
+        },
+        "df": {
+          "type": "integer"
+        },
+        "p_value": {
+          "type": "number"
+        },
+        "expected": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "contributions": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "small_expected": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "statistic",
+        "df",
+        "p_value",
+        "expected",
+        "contributions",
+        "small_expected"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "counts": [
+        15,
+        25,
+        20
+      ],
+      "expected_proportions": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fitted_parameters": 0
+    }
+  },
+  {
+    "name": "infer.independence",
+    "description": "Test association in a contingency table with Pearson chi-square, adjusted standardized residuals and a sparse-cell warning.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000000
+            },
+            "minItems": 2,
+            "maxItems": 40
+          },
+          "minItems": 2,
+          "maxItems": 40
+        }
+      },
+      "required": [
+        "table"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "statistic": {
+          "type": "number"
+        },
+        "df": {
+          "type": "integer"
+        },
+        "p_value": {
+          "type": "number"
+        },
+        "expected": {
+          "type": "array"
+        },
+        "adjusted_residuals": {
+          "type": "array"
+        },
+        "sparse": {
+          "type": "boolean"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "statistic",
+        "df",
+        "p_value",
+        "expected",
+        "adjusted_residuals",
+        "sparse",
+        "total"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "table": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          10
+        ]
+      ]
+    }
+  },
+  {
+    "name": "infer.jarque_bera",
+    "description": "Check sample skew and excess kurtosis for departure from normality with an asymptotic Jarque\u2013Bera test and small-sample caution.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000000.0,
+            "maximum": 1000000000000.0
+          },
+          "minItems": 4,
+          "maxItems": 3000
+        }
+      },
+      "required": [
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "skew": {
+          "type": "number"
+        },
+        "excess_kurtosis": {
+          "type": "number"
+        },
+        "statistic": {
+          "type": "number"
+        },
+        "asymptotic_p": {
+          "type": "number"
+        },
+        "small_sample": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "skew",
+        "excess_kurtosis",
+        "statistic",
+        "asymptotic_p",
+        "small_sample"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "values": [
+        -1,
+        -1,
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "name": "infer.durbin_watson",
+    "description": "Measure lag-one structure in an ordered residual series using the Durbin\u2013Watson ratio. No distribution-free significance claim.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "residuals": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0
+          },
+          "minItems": 2,
+          "maxItems": 512
+        }
+      },
+      "required": [
+        "residuals"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "statistic": {
+          "type": "number"
+        },
+        "numerator": {
+          "type": "number"
+        },
+        "denominator": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "statistic",
+        "numerator",
+        "denominator"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "residuals": [
+        1,
+        -1,
+        1,
+        -1
+      ]
+    }
+  },
+  {
+    "name": "infer.order_interval",
+    "description": "Construct a distribution-free median interval from order statistics and exact binomial coverage for independent continuous observations.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0
+          },
+          "minItems": 2,
+          "maxItems": 512
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.999999
+        }
+      },
+      "required": [
+        "values",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "coverage": {
+          "type": "number"
+        },
+        "lower_rank": {
+          "type": "integer"
+        },
+        "upper_rank": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "lower",
+        "upper",
+        "coverage",
+        "lower_rank",
+        "upper_rank"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "confidence": 0.95
+    }
+  }
+]
