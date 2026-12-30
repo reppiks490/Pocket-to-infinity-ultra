@@ -1,5 +1,6 @@
 """Build a portable Home Screen from two verified offline releases, without a package manager."""
 import argparse
+import ast
 import base64
 import gzip
 import json
@@ -64,6 +65,33 @@ def parameters(recipe):
         examples[key]=next(s for s in steps if s["id"]==step)["arguments"][arg]
     return examples
 
+def studio_actions():
+    # Read only literal mappings and previously inspected spreads. Never
+    # import or execute the portable runtime to derive a UI option.
+    known={}
+    def literal(node):
+        if isinstance(node,ast.Name) and node.id in known:
+            return known[node.id]
+        if isinstance(node,ast.Constant) and isinstance(node.value,str):
+            return node.value
+        check(isinstance(node,ast.Dict),"Nonliteral Studio options")
+        item={}
+        for k,v in zip(node.keys,node.values):
+            values=literal(v) if k is None else {literal(k):literal(v)}
+            check(not item.keys()&values.keys(),"Repeated Studio option")
+            item.update(values)
+        return item
+    for src,names in (("local_studio.py",("EXPORTS",)),("local_exports.py",("TABLE","ACTIONS"))):
+        tree=ast.parse((ROOT/"pocket_forward"/"execution-bridge"/src).read_text())
+        for stmt in tree.body:
+            if isinstance(stmt,ast.Assign) and len(stmt.targets)==1:
+                name=getattr(stmt.targets[0],"id",None)
+                if name in names:
+                    known[name]=literal(stmt.value)
+    result=known["ACTIONS"]
+    check(len(result)==10 and sum(len(v)for v in result.values())==37,"Studio inventory changed")
+    return result
+
 def resources(offline):
     proof,archive,docs,routes,recipes=verify(offline)
     field=make_field()
@@ -89,7 +117,7 @@ def resources(offline):
         add(t["name"],t["description"],"field",t["example"],t["inputSchema"],t["group"])
     cfg={"proof":proof,"fieldCount":len(data["tools"]),"fieldSha256":digest(field),"catalog":list(entries.values()),
          "earth":"data:image/png;base64,"+base64.b64encode(globe).decode(),
-         "files":{},"kit":{}}
+         "files":{},"kit":{},"studio":studio_actions()}
     kit=extract_json(offline,"offline-kit")
     for kind in ("tools","sources","documents"):
         cfg["kit"][kind]={key:{k:t[k] for k in ("name","bytes","sha256")} for key,t in kit[kind].items()}
