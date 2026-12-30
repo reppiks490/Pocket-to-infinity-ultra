@@ -1,0 +1,81 @@
+{
+  "observed_at": "2026-12-30T13:52:00Z",
+  "purpose": "Verify bounded historical USGS search page and count use matching filters; do not conflate page, envelope and total.",
+  "executions": [
+    {
+      "route": "usgs_earthquake.historical_search",
+      "arguments": {
+        "start": "2020-01-01",
+        "end": "2020-01-02",
+        "min_magnitude": 5,
+        "limit": 3
+      },
+      "source": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2020-01-01&endtime=2020-01-02&minmagnitude=5&eventtype=earthquake&limit=3&orderby=time",
+      "input_sha256": "72c91306e18b683ba177529adf4945ec98fd69dd15f476f3334cdfd0f49b9638",
+      "result_sha256": "6b225ae8c47c14e362e651da0478d121eb945c8d13f0e2134841bca2b27ef146",
+      "records": {
+        "start": "2020-01-01",
+        "end": "2020-01-02",
+        "min_magnitude": 5,
+        "source_attribution": "USGS Earthquake Hazards Program / ComCat",
+        "source_scope": "HISTORICAL_CATALOG_NOT_ALERT_OR_FORECAST",
+        "items": [
+          {
+            "id": "us70006tcn",
+            "time_utc_ms": 1577920374126,
+            "magnitude": 5,
+            "depth_km": 10
+          },
+          {
+            "id": "us70006t8t",
+            "time_utc_ms": 1577908887231,
+            "magnitude": 5,
+            "depth_km": 10
+          },
+          {
+            "id": "us70006t8d",
+            "time_utc_ms": 1577906930580,
+            "magnitude": 5.4,
+            "depth_km": 10
+          }
+        ],
+        "returned": 3,
+        "may_be_truncated": true
+      },
+      "returned_count": 1
+    },
+    {
+      "route": "usgs_earthquake.historical_count",
+      "arguments": {
+        "start": "2020-01-01",
+        "end": "2020-01-02",
+        "min_magnitude": 5
+      },
+      "source": "https://earthquake.usgs.gov/fdsnws/event/1/count?format=geojson&starttime=2020-01-01&endtime=2020-01-02&minmagnitude=5&eventtype=earthquake",
+      "input_sha256": "b4df63f2efaf1d3a75a560312adb032fb0cdba1665ec606678b6e695c8d5e8dc",
+      "result_sha256": "95e2028861907f92034a6881d27b83b7eff6375734b42f148466acba761af1fd",
+      "records": {
+        "start": "2020-01-01",
+        "end": "2020-01-02",
+        "min_magnitude": 5,
+        "source_attribution": "USGS Earthquake Hazards Program / ComCat",
+        "source_scope": "HISTORICAL_CATALOG_NOT_ALERT_OR_FORECAST",
+        "count": 9,
+        "max_allowed": 20000
+      },
+      "returned_count": 1
+    }
+  ],
+  "checks": {
+    "matched_filters": true,
+    "total_catalog_count": 9,
+    "returned_events": 3,
+    "truncation_flag": true,
+    "returned_item_count": 3,
+    "unique_event_ids": true,
+    "all_magnitudes_meet_filter": true,
+    "descending_provider_time": true
+  },
+  "interpretation": "Same bounded historical filters returned 9 events from count, three rows from search with may_be_truncated=true, and one result envelope each. Do not claim exhaustive search, current conditions or safety forecasts; depth and timestamps are provider-projected fields.",
+  "scope": "Historical public environmental catalog only; no native count increase or deployment."
+}
