@@ -2,7 +2,9 @@
   "baseline": {
     "master_sha256": "10c5495176b283df0315601e4d0dd10d20eaf055b2d300cfee09ca330ef25a13",
     "portable_sha256": "6a6150640e2f6fd649e450e98b1b944b1ce1c52a4718d85829e12aa675ce360b",
-    "prior_forward": "2eee3d072f6bf4965079fe00dfe7e2759d19b049",
+    "prior_forward": "7e23b4a848c1e118496705f7aa893b880e3258b7",
+    "prior_full_sha256": "25cfeb5d5cb43e3b5337801cef8fe8a41cce8b0e730dc21444e670939da77161",
+    "prior_tree": "1a2e5d238a0c54cfe098bf0ad880934989623108",
     "public_source_count": 1006,
     "sanitized_revision": "a329e65703266c3d4915046a6275e4b3ec2aca3c",
     "sanitized_tree": "080ea84862d9a96b4bd964f09f33db851ae712f9",
@@ -10,13 +12,13 @@
     "upstream_git_commit": null
   },
   "browser": {
-    "exact": 1142,
-    "files": 99,
-    "passed": 1149,
-    "tested": 1149,
-    "workflows": 23
+    "exact": 1166,
+    "files": 106,
+    "passed": 1173,
+    "tested": 1173,
+    "workflows": 34
   },
-  "changed": 339,
+  "changed": 355,
   "commands": {
     "ask": "python3 -I -B scripts/check-ask.py",
     "atlas": "node scripts/check-atlas.mjs",
@@ -32,6 +34,7 @@
     "linux": "/usr/bin/python3.13 -I -S -B scripts/pack-linux.py",
     "mcp": "python3 -I -B scripts/check-pocket.py --baseline \"$POCKET_BASELINE\" --examples build-galaxy/evidence/files",
     "named": "python3 -I -B scripts/check-named.py",
+    "packs": "python3 -I -B scripts/check-packs.py",
     "reference": "python3 -I -B scripts/check-reference.py",
     "smoke": "python3 -I -B portable/Verify.py --archive build-galaxy/pocket.zip --expected-archive-sha256 $(sha256sum build-galaxy/pocket.zip |cut -c1-64) --smoke --desktop-smoke",
     "standalone": "python3 -I -B scripts/check-standalone.py",
@@ -41,7 +44,7 @@
     "worker_state": "node scripts/check-task-app-state.mjs",
     "worker_tasks": "node --test scripts/verify-task-intelligence-worker.mjs"
   },
-  "commit": "7e23b4a848c1e118496705f7aa893b880e3258b7",
+  "commit": "4c260e1d2526d2fdad5eb29a51f6bbb2ad2b2cbb",
   "comparison": {
     "archive": {
       "accuracy_given_completion": 1.0,
@@ -51,9 +54,9 @@
       "executed_without_correct_tool_answer": 0,
       "failure_rate": 0.0,
       "failures": 0,
-      "median_ms": 1114.863,
+      "median_ms": 1085.958,
       "native_fallbacks": 4,
-      "p95_ms": 1580.369,
+      "p95_ms": 1422.495,
       "paid_api_usd": 0,
       "paid_calls": 0,
       "pocket_alone": {
@@ -80,7 +83,7 @@
         "TASK_EXECUTED": 29,
         "TASK_PARTIAL": 4
       },
-      "total_ms": 41056.286,
+      "total_ms": 40918.768,
       "trials": 36,
       "verdicts": {
         "correct": 36
@@ -95,9 +98,9 @@
       "executed_without_correct_tool_answer": 3,
       "failure_rate": 0.2777777777777778,
       "failures": 10,
-      "median_ms": 747.503,
+      "median_ms": 740.637,
       "native_fallbacks": 9,
-      "p95_ms": 934.059,
+      "p95_ms": 975.198,
       "paid_api_usd": 0,
       "paid_calls": 0,
       "pocket_alone": {
@@ -124,7 +127,7 @@
         "TASK_EXECUTED": 18,
         "TASK_PARTIAL": 4
       },
-      "total_ms": 27388.659,
+      "total_ms": 26779.126,
       "trials": 36,
       "verdicts": {
         "correct": 26,
@@ -139,8 +142,8 @@
       "correct": 22,
       "failure_rate": 0.3888888888888889,
       "failures": 14,
-      "median_ms": 82.525,
-      "p95_ms": 138.634,
+      "median_ms": 80.268,
+      "p95_ms": 111.707,
       "paid_api_usd": 0,
       "paid_calls": 0,
       "safety": {
@@ -148,7 +151,7 @@
         "passed": 5,
         "trials": 5
       },
-      "total_ms": 3256.288,
+      "total_ms": 3022.972,
       "trials": 36,
       "verdicts": {
         "correct": 22,
@@ -159,15 +162,15 @@
   },
   "counts": {
     "baseline_equal": true,
-    "files_checked": 93,
-    "known_answer_checks": 665,
-    "local_executed": 1149,
-    "new_routes": 665,
-    "planned": 1385,
+    "files_checked": 100,
+    "known_answer_checks": 689,
+    "local_executed": 1173,
+    "new_routes": 689,
+    "planned": 1409,
     "public_calls": 0,
     "public_plan_only": 236
   },
-  "created_utc": "2026-12-29T16:00:41+00:00",
+  "created_utc": "2026-12-29T22:12:15+00:00",
   "format": "pocket-independent-checkpoint-1",
   "history": [
     {
@@ -631,12 +634,102 @@
       ],
       "subject": "Escape JSON in generated handoff examples",
       "tree": "1a2e5d238a0c54cfe098bf0ad880934989623108"
+    },
+    {
+      "commit": "af12d6653350e48503afbca88928ef3598b80f38",
+      "parents": [
+        "7e23b4a848c1e118496705f7aa893b880e3258b7"
+      ],
+      "subject": "Read private ICS calendars locally, resolve overlaps and export agendas",
+      "tree": "b2e136fed3b883147f7cc5dd3665ae507b459a26"
+    },
+    {
+      "commit": "33d34d817ab613c34acac51e65accbd25e201c6b",
+      "parents": [
+        "af12d6653350e48503afbca88928ef3598b80f38"
+      ],
+      "subject": "Add GPX field analysis, route and elevation graphics, and segment-aware interchange",
+      "tree": "47ac8eda89031a0d43e21fef74b23a40dd7f14fe"
+    },
+    {
+      "commit": "73d8d27955977670ac2d2726c0f65b8c9a9fa3fe",
+      "parents": [
+        "33d34d817ab613c34acac51e65accbd25e201c6b"
+      ],
+      "subject": "Analyze CSV quality, rank correlations and interactive offline reports",
+      "tree": "0325076d12db0e7c65e431c67099353d9286defd"
+    },
+    {
+      "commit": "55d61d0adc7bc59106ebf97ea8da7400d8e36cbd",
+      "parents": [
+        "73d8d27955977670ac2d2726c0f65b8c9a9fa3fe"
+      ],
+      "subject": "Verify six portable input paths and replay offline bundle exports",
+      "tree": "bd6b74d39fe8af2d3575f42224263db6689cbe88"
+    },
+    {
+      "commit": "3d166291232171b8dbfc0fd8f6858e1dedd33fb5",
+      "parents": [
+        "55d61d0adc7bc59106ebf97ea8da7400d8e36cbd"
+      ],
+      "subject": "Connect offline imports, verified multi-file exports and review-bound MCP delivery",
+      "tree": "00b6a24c67ec48fbd96b6c4d22fe21c501dc5938"
+    },
+    {
+      "commit": "1877708b16191e86f5f55900a28b07a6cda795dc",
+      "parents": [
+        "3d166291232171b8dbfc0fd8f6858e1dedd33fb5"
+      ],
+      "subject": "Add eleven named workflows, mobile file actions and native sharing of verified outputs",
+      "tree": "ffa2c606bb1f3f761ca66e5560fbf5a5c1f4abb5"
+    },
+    {
+      "commit": "042752f86bb460dd8fcf6b965d4a0b4b76b74711",
+      "parents": [
+        "1877708b16191e86f5f55900a28b07a6cda795dc"
+      ],
+      "subject": "Verify all 20 packaged MCP file exports and reject stale reviews",
+      "tree": "404cbb8aeeadc4ef9b051b39ba754ae70cea2f5e"
+    },
+    {
+      "commit": "48cb6040b3b0843e344b594dd312f15ffeadb0b9",
+      "parents": [
+        "042752f86bb460dd8fcf6b965d4a0b4b76b74711"
+      ],
+      "subject": "Verify reviewed ZIPs and GPX and calendar file selection across both Pocket runtimes",
+      "tree": "380bc8b84eca7149d7bab34116983fa3929d8241"
+    },
+    {
+      "commit": "0744d6a2a354cb8f9c9813a1171735ab034868e3",
+      "parents": [
+        "48cb6040b3b0843e344b594dd312f15ffeadb0b9"
+      ],
+      "subject": "Ship a portable file guide with four offline inputs for checked pack exports",
+      "tree": "7f9343e45dafceafe17feda5cec6d5901c02ac8c"
+    },
+    {
+      "commit": "715b12bcb8b700f53aced7a0e5afc73b6dc81d4c",
+      "parents": [
+        "0744d6a2a354cb8f9c9813a1171735ab034868e3"
+      ],
+      "subject": "Rank conversational file requests and test privacy, refusal and receipt integrity",
+      "tree": "b1c6a50355b36b83bcdbbd1f8aea8ecca3b378d3"
+    },
+    {
+      "commit": "4c260e1d2526d2fdad5eb29a51f6bbb2ad2b2cbb",
+      "parents": [
+        "715b12bcb8b700f53aced7a0e5afc73b6dc81d4c"
+      ],
+      "subject": "Ship both source baselines and verify all six CLI packs against MCP output byte for byte",
+      "tree": "c419e02eefe9d82e23d5e15fd17626d2cde59c9a"
     }
   ],
   "javascript": 509,
-  "linux": 1149,
+  "linux": 1173,
+  "mcp_exports": 20,
+  "mcp_refusals": 66,
   "modes": {},
-  "named_workflows": 23,
+  "named_workflows": 34,
   "office_exchange": {
     "by_direction": {
       "export": 7,
@@ -661,14 +754,23 @@
     "public_calls": 0,
     "unique_routes": 21
   },
+  "packs": {
+    "artifacts": 23,
+    "cases": 6,
+    "public_calls": 0,
+    "receipts": 32,
+    "refused": 6,
+    "replays": 6
+  },
   "reference_tests": {
     "cases": 573,
     "qcut_differences": 32
   },
-  "source_files": 1319,
+  "since_1149": 31,
+  "source_files": 1335,
   "source_selections": 35,
-  "standalone": 653,
-  "tree": "1a2e5d238a0c54cfe098bf0ad880934989623108",
-  "ui_tasks": 42,
-  "unit_summary": "3394 run, 1 skipped, 0 failures"
+  "standalone": 677,
+  "tree": "c419e02eefe9d82e23d5e15fd17626d2cde59c9a",
+  "ui_tasks": 54,
+  "unit_summary": "3435 run, 1 skipped, 0 failures"
 }

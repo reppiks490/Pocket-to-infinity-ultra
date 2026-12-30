@@ -182,6 +182,13 @@ SHAPES = {
     "doc.pptx_read": {"/text": "string", "/slides": "array"},
     "raster.png_read": {"/colors": "array"},
     "raster.quantize": {"/palette": "string_array", "/pixels": "array"},
+    "track.gpx_read": {"/segments":"array"},
+    "track.simplify": {"/segments":"array"},
+    "track.trim_ends": {"/segments":"array"},
+    "track.table": {"/headers":"string_array","/rows":"array"},
+    "agenda.ics_read": {"/events":"array"},
+    "agenda.table": {"/headers":"string_array","/rows":"array"},
+    "table.sheet_records": {"/columns":"string_array","/rows":"array"},
     "data.cast_columns": {"/rows": "array"},
     "data.columnarize": {"/columns/0/values": "array"},
     "text.replace": {"/text": "string", "/replaced": "integer"},
@@ -774,6 +781,19 @@ def receipts(plan, flow):
         row.update(id=ident, route=route)
         out["receipts"].append(row)
         if receipt["status"] != "EXECUTED":
+            hints = {
+                "agenda.ics_read":"Use an ICS calendar with UTC or all-day events. Expand repeats and convert local times to UTC before export.",
+                "agenda.free_windows":"Choose a UTC date range of at most 31 days.",
+                "track.gpx_read":"Choose a UTF-8 GPX track with 2–512 points and valid coordinates. Keep at least two points per segment.",
+                "track.profile_svg":"Use a moving track with elevation readings for every point.",
+                "track.trim_ends":"Choose a smaller endpoint radius so that a continuous section remains.",
+                "raster.png_read":"Use a still, non-interlaced PNG of up to 22 KiB and 4 megapixels.",
+                "insights.csv_report":"Use unique headers, at most 24 columns, 500 rows and 4,000 cells. Try a smaller extract.",
+                "table.sheet_records":"Choose a smaller sheet with unique, nonempty text headers.",
+            }
+            if route in hints and receipt["status"]!="DEPENDENCY_FAILED":
+                out["recovery"].append(hints[route])
+                continue
             if binding.kind == "public_read" and receipt.get("attempted"):
                 out["recovery"].append(f"{ident} was dispatched. Do not retry automatically. Review its receipt before a new request.")
             elif receipt["status"] == "DEPENDENCY_FAILED":
@@ -811,7 +831,9 @@ def receipts(plan, flow):
             source = "reviewed binding"
         out["evidence"].append({"step": ident, "grade": receipt["evidence_grade"], "source": source[:160]})
         size = len(canonical(result))
-        if size <= min(4096, budget):
+        if route in ("track.gpx_read","agenda.ics_read") and len(steps)>1:
+            row["result_omitted"]="source_file"
+        elif size <= min(4096, budget):
             row["result"] = result
             budget -= size
         else:
@@ -946,8 +968,9 @@ def render(plan, results):
             for f in result["findings"][:8]:
                 table.append(f'{display(f["dependency"])} requires {display(f["constraint"])}. {f["status"]}.')
         elif route == "data.csv_render":
-            artifact["csv"] = result["text"]
-            table.append("CSV output is included. Treat cells as untrusted text when importing.")
+            if step is plan.steps[-1]:
+                artifact["csv"] = result["text"]
+                table.append("CSV output is included. Treat cells as untrusted text when importing.")
         elif route in {"crossref.search", "europepmc.search"} and "reconcile" not in results:
             lines = ["## Unreconciled metadata", "Cross-check unavailable. Metadata does not establish study conclusions.",
                      "Source " + display(result["source_url"], 320)]
@@ -1078,6 +1101,7 @@ def run_task(executor, request: dict, mode: str = "plan", *, capture_flow=None, 
         request = validate(request, mode)
         inputs = request.get("inputs", {})
         plan = Plan(executor, request, out)
+        plan.local_delivery = local_delivery
         compose(plan, inputs)
         if out["status"] in ("OUT_OF_SCOPE", "REFERENCE_ONLY"):
             return out
@@ -1091,13 +1115,18 @@ def run_task(executor, request: dict, mode: str = "plan", *, capture_flow=None, 
         out["skill_references"] = select_skills(plan.goal, out["domains"], inventory, "REFERENCE_ONLY")
         out["artifact"]["sections"] = [HEADINGS[d] for d in out["domains"]]
         host_actions(plan)
-        if not preflight(plan, request):
+        ready = preflight(plan, request)
+        if local_delivery and "bundle" in out and out.get("workflow_sha256"):
+            from local_packs import review_id
+            out["review_sha256"] = review_id(out)
+        if not ready:
             return bounded(out)
         if local_delivery:
             if any(s["kind"]!="local_compute" for s in out["steps"]):
                 out.update(status="TASK_BLOCKED",next_action="Choose a local tool. External requests cannot run here.")
                 return bounded(out)
-            if request.get("reviewed_workflow_sha256",out["workflow_sha256"])!=out["workflow_sha256"]:
+            pin = out.get("review_sha256", out["workflow_sha256"])
+            if request.get("reviewed_workflow_sha256",pin)!=pin:
                 out.update(status="TASK_BLOCKED",next_action="The plan changed. Review the new steps before running.")
                 out["permission_gates"].append("reviewed_workflow_sha256")
                 return bounded(out)

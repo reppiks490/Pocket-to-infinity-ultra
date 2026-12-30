@@ -17,6 +17,10 @@ TOOLS=[
  {"name":"pocket_execute","description":"Plan or actually execute an approved read-only/local computation route. Defaults to plan; explicit mode=execute calls only a bound tool.","inputSchema":{"type":"object","properties":{"route":{"type":"string"},"arguments":{"type":"object"},"steps":{"type":"array","minItems":1,"maxItems":128,"items":{"type":"object","properties":{"id":{"type":"string"},"route":{"type":"string"},"arguments":{"type":"object"},"when":{"type":"object","properties":{"$ref":{"type":"string"},"path":{"type":"string"},"equals":{"anyOf":[{"type":"null"},{"type":"boolean"},{"type":"number"},{"type":"string"}]}},"required":["$ref","path","equals"],"additionalProperties":False}},"required":["id","route","arguments"],"additionalProperties":False}},"controls":{"type":"object","properties":{"max_new_steps":{"type":"integer","minimum":1,"maximum":128},"checkpoint":{"type":"object"},"cancel":{"type":"boolean"},"outputs":{"type":"array","minItems":1,"maxItems":16,"items":{"type":"object","properties":{"name":{"type":"string"},"step":{"type":"string"},"path":{"type":"string","maxLength":512}},"required":["name","step","path"],"additionalProperties":False}}},"additionalProperties":False},"mode":{"type":"string","enum":["plan","execute"]}},"required":[],"additionalProperties":False}}
  ,TASK_TOOL
 ]
+from local_exports import FILE_SCHEMA
+TOOLS[1]["inputSchema"]["properties"]["local_file"]=FILE_SCHEMA
+TOOLS[1]["description"]+=(" Or supply local_file alone and mode=plan for an offline export. "
+                          "Repeat with local_file.review set to review_sha256 and mode=execute to get verified file bytes.")
 def reply(r, *, task_flows=None):
     from security_boundary import valid_rpc
     if not valid_rpc(r):return {"jsonrpc":"2.0","id":None,"error":{"code":-32600,"message":"Invalid Request"}}
@@ -49,6 +53,13 @@ def reply(r, *, task_flows=None):
                 from routing import recommendation
                 out=recommendation(e,a["intent"],a.get("routing_options"))
             elif name=="pocket_execution_routes" and isinstance(a,dict) and set(a)<={"query","offset","limit"}:out=e.list_page(a.get("query",""),a.get("offset",0),a.get("limit",50))
+            elif name=="pocket_execute" and isinstance(a,dict) and "local_file" in a and set(a)<={"local_file","mode"}:
+                from local_exports import export
+                captured=[]
+                out=export(e,a["local_file"],a.get("mode","plan"),captured.append)
+                if journal and captured:
+                    try:out["journal_head_sha256"]=journal.append(captured[0])
+                    except Exception:out["journal_status"]="JOURNAL_FAILED_DO_NOT_REEXECUTE"
             elif name=="pocket_execute" and isinstance(a,dict) and set(a)<={"steps","mode","controls"} and "steps" in a:
                 if "controls" in a and not isinstance(a["controls"],dict):return {"jsonrpc":"2.0","id":i,"error":{"code":-32602,"message":"Invalid controls"}}
                 from workflow import run_workflow

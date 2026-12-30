@@ -6,14 +6,16 @@ This is a local development checkpoint from the consolidated Pocket v0.22.0 arch
 
 | Revision | Value |
 |---|---|
-| Current local Git commit | `7e23b4a848c1e118496705f7aa893b880e3258b7` |
-| Git tree, reproducible from source/ | `1a2e5d238a0c54cfe098bf0ad880934989623108` |
+| Current local Git commit | `4c260e1d2526d2fdad5eb29a51f6bbb2ad2b2cbb` |
+| Git tree, reproducible from source/ | `c419e02eefe9d82e23d5e15fd17626d2cde59c9a` |
 | Source ZIP, 50,468,112 bytes, SHA-256 | `10c5495176b283df0315601e4d0dd10d20eaf055b2d300cfee09ca330ef25a13` |
 | Original source file manifest SHA-256 | `3535da7ed433e1267d86899c948e87cc2f9199e2239171f49a83f92cbe1e748e` |
 | Original portable ZIP SHA-256 | `6a6150640e2f6fd649e450e98b1b944b1ce1c52a4718d85829e12aa675ce360b` |
 | Local privacy-safe import | `a329e65703266c3d4915046a6275e4b3ec2aca3c` |
-| Previous forward handoff | `2eee3d072f6bf4965079fe00dfe7e2759d19b049` |
-| Checkpoint in UTC | 2026-12-29T16:00:41+00:00 |
+| Previous forward handoff | `7e23b4a848c1e118496705f7aa893b880e3258b7` |
+| Previous full ZIP SHA-256 | `25cfeb5d5cb43e3b5337801cef8fe8a41cce8b0e730dc21444e670939da77161` |
+| Changes since 1,149 | 31 paths, no removals |
+| Checkpoint in UTC | 2026-12-29T22:12:15+00:00 |
 
 ## Open Pocket
 
@@ -22,6 +24,12 @@ This is a local development checkpoint from the consolidated Pocket v0.22.0 arch
 3. For desktop or local MCP, extract `builds/Pocket-Portable.zip` completely. From that extracted folder run `python3 -I -B Launch.py` or start `python3 -I -B MCPLaunch.py` using a compatible stdio host. The desktop kit needs Python 3.10 or newer with standard library support. No pip installation is required. The local-only CLI refuses unbound providers and existing output paths.
 4. On compatible Debian 13 x86-64 systems, `builds/Pocket-Linux.zip` includes its own CPython. Extract it with permissions intact and use `sh desktop.sh` from the extracted Linux directory. Check `source/LINUX.md` for system library requirements. Windows and macOS users can use the offline HTML or use the portable kit with an existing Python.
 5. The hosted Worker snapshot in `builds/worker/` is included for integration. It uses an empty hosting template. No credentials or hosting identifiers are needed for the local tools. Keep the site's private hosting, authentication, approval and access controls under the receiving account's control.
+
+## New in this upgrade
+
+Start with **Ask Pocket → Open file**. Pocket offers a trip pack from GPX, an agenda pack from ICS, an analysis pack from CSV, XLSX or ODS, and an image pack from PNG. Review steps, run locally and save the verified ZIP. On supported devices the share sheet opens only on request. See [the field kit](source/portable/FILE-GUIDE.md) for synthetic examples, format limits, command lines and the review process for MCP. Ready-made results are under `evidence/files/pack-*.zip`. Route counts exclude these combinations.
+
+Trip packs contain coordinates. Calendar packs can contain titles and places. Use the separate busy-times export to omit event names. Review any file before sharing. Endpoint filtering leaves retained positions visible. Calendar import supports expanded UTC or all-day events. This build does not edit a device calendar or publish locations.
 
 ### Local commands from the portable folder
 
@@ -41,10 +49,11 @@ The fifth example reads a CSV you supply. Select fresh output names on every run
 The full project under `source/` is authoritative. The original runnable package and a privacy-safe source baseline are under `baseline/`. The original master archive included account-specific files which are deliberately excluded. The baseline source archive represents the exact sanitized import. Use the supplied source and test files when merging, and rebuild generated files afterward.
 
 - Check a separate checkout with `python3 -I -B VERIFY.py --compare /path/to/other/source`.
+- For the precise changes from the 1,149-tool build, use `merge/SINCE-1149.json` and `baseline/source-1149.zip`. VERIFY.py reconstructs the previous Git tree and checks that applying exactly those files reproduces this revision. Other independent branches must be reconciled separately. Their archives, settings and unverified counts are excluded.
 - To create a separate candidate folder, add `--stage /new/path/merge-review`. The path must be new and outside both trees. The command reads only the relevant source paths and never modifies the compared checkout. Review `report.json` and `ready/`. Manually reconcile all files listed under `review` with both versions and the corresponding original. Keep the other sessions' unrelated additions.
 - For disjoint text edits, the POSIX helper also offers a conservative draft. Run `python3 -I -B source/scripts/stage-merge.py --compare /path/to/other/source --stage /new/path/merge-review` from a complete extracted handoff. It verifies the whole release, requires recognizable source, scans changed tracked files, and writes clean files under `ready/`. Nonoverlapping, unambiguous text combinations go under `merged-review/` for inspection. Conflicts, binary files, missing tracked paths, links and uncertain repeated-line edits go in `manual`. No candidate is applied to the checkout.
 - `merge/CHANGES.json` contains the before, sanitized-before, prior-forward and after SHA-256 values. `merge/overlay.zip` is the complete post-change content of each listed file. Only apply the entire overlay directly to a fresh copy of the known starting version. There are no deletion entries.
-- The packaging check verified that merging against all 1006 nonprivate original source files produces the exact source map. It also replayed the overlay against the sanitized baseline and matched all 1319 files. Keep this archive unchanged for verification. Work in a separate copy.
+- The packaging check verified that merging against all 1006 nonprivate original source files produces the exact source map. It also replayed the overlay against the sanitized baseline and matched all 1335 files. Keep this archive unchanged for verification. Work in a separate copy.
 - Resolve changes to `execution-bridge/lab_core.py`, the task planner, launcher, portable UI and build scripts together. Confirm that route names are unique. No deployment is included in these steps.
 
 ## Reconciliation and evidence
@@ -52,21 +61,24 @@ The full project under `source/` is authoritative. The original runnable package
 | Scope | Verified result |
 |---|---|
 | Original portable contracts | All 720 preserved, including 484 local and 236 public reads |
-| New distinct registered local operations | 665 |
-| Portable local executions | 1149 |
-| Linux local executions, bundled Python | 1149 |
-| Offline Chromium with bundled Python | 1149 of 1149 |
-| Exact browser and desktop result digest matches | 1142 |
+| New distinct registered local operations | 689 |
+| Portable local executions | 1173 |
+| Linux local executions, bundled Python | 1173 |
+| Offline Chromium with bundled Python | 1173 of 1173 |
+| Exact browser and desktop result digest matches | 1166 |
 | Fast JavaScript subset | 509 |
-| Independently invoked Python zipapps | 653 |
-| Local composed workflows | 23 |
-| Ask Pocket UI task runs | 42 |
-| Named workflows, verified through MCP and the portable CLI | 23 |
+| Independently invoked Python zipapps | 677 |
+| Local composed workflows | 34 |
+| Ask Pocket UI task runs | 54 |
+| Named workflows exercised through MCP, plus a CLI export check | 34 |
+| MCP file exports and negative checks | 20 exports, 66 refusals |
+| File packs from the portable CLI | 6 inputs, 6 exact replays, 6 rejected cases |
+| Files checked inside those packs | 23 outputs from 32 receipts |
 | Independent Office exchange cases | 19 total, 16 matched |
 | Public reads, planned only | 236, zero live requests |
-| Total portable contracts | 1385 |
+| Total portable contracts | 1409 |
 | Original hosted route inventory | 720 |
-| Python regression suite | 3394 run, 1 skipped, 0 failures |
+| Python regression suite | 3435 run, 1 skipped, 0 failures |
 
 Each supported runtime and standalone form overlaps the same underlying operations. Workflows, duplicate calls, external plans, sources and examples are excluded from the unique local count. Invocation checks use examples and known-answer subsets. They do not prove correctness for every input. `evidence/portable.json` and `evidence/linux.json` contain per-route results. `evidence/infinity-browser.json` lists numerical differences, failures, network observations and restart checks. The browser comparison uses relative tolerance 1e-8 and absolute tolerance 1e-9. The normalized adaptive-solver error diagnostic has absolute tolerance 1e-7 and must remain within its acceptance limit. Generated file bytes were independently checked. Browser and desktop comparisons used Chromium at desktop and phone widths. No physical iPhone was tested.
 
@@ -86,9 +98,9 @@ One local intent classifier with 18 native operations attempted 36 authored task
 
 | Host | Verified answers | Pocket alone | Failures | Median cold time | Stops respected |
 |---|---|---|---|---|---|
-| Local host alone | 22/36 | – | 14 | 83 ms | 5/5 |
-| Host plus 720 | 26/36 | 17 | 10 | 748 ms | 4/5 |
-| Host plus this release | 36/36 | 32 | 0 | 1115 ms | 5/5 |
+| Local host alone | 22/36 | – | 14 | 80 ms | 5/5 |
+| Host plus 720 | 26/36 | 17 | 10 | 741 ms | 4/5 |
+| Host plus this release | 36/36 | 32 | 0 | 1086 ms | 5/5 |
 
 The run used zero paid or live provider calls. This authored comparison used no hosted language model. Its questions and known gaps informed this development, so the replay is not a blind holdout estimate. Cold timings were measured with other verification jobs running. See `evidence/comparison.json` and `source/benchmarks/MEASURE.md` for individual results and limits.
 
@@ -120,6 +132,7 @@ Use an isolated copy of `source/` on Debian 13 amd64. Set POCKET_BASELINE to the
     python3 -I -B scripts/check-infinity.py
     python3 -I -B scripts/check-ask.py
     python3 -I -B scripts/check-named.py
+    python3 -I -B scripts/check-packs.py
     python3 -I -B scripts/check-exchange.py
     python3 -I -B benchmarks/measure-pocket.py --baseline "$POCKET_BASELINE" --archive build-galaxy/pocket.zip --output build-galaxy/evidence/comparison.json
 
@@ -185,10 +198,21 @@ Use separate development copies for verification and edits. Runtime result IDs, 
 - `f2a29d8ba8f79c2f42faff9378d649efb94b09b2`  Wire portable PNG to editable SVG workflows
 - `dc13dfb0fbc2c2a1794c406cd2b09feb2b04be76`  Preserve task choice when opening PNGs
 - `7e23b4a848c1e118496705f7aa893b880e3258b7`  Escape JSON in generated handoff examples
+- `af12d6653350e48503afbca88928ef3598b80f38`  Read private ICS calendars locally, resolve overlaps and export agendas
+- `33d34d817ab613c34acac51e65accbd25e201c6b`  Add GPX field analysis, route and elevation graphics, and segment-aware interchange
+- `73d8d27955977670ac2d2726c0f65b8c9a9fa3fe`  Analyze CSV quality, rank correlations and interactive offline reports
+- `55d61d0adc7bc59106ebf97ea8da7400d8e36cbd`  Verify six portable input paths and replay offline bundle exports
+- `3d166291232171b8dbfc0fd8f6858e1dedd33fb5`  Connect offline imports, verified multi-file exports and review-bound MCP delivery
+- `1877708b16191e86f5f55900a28b07a6cda795dc`  Add eleven named workflows, mobile file actions and native sharing of verified outputs
+- `042752f86bb460dd8fcf6b965d4a0b4b76b74711`  Verify all 20 packaged MCP file exports and reject stale reviews
+- `48cb6040b3b0843e344b594dd312f15ffeadb0b9`  Verify reviewed ZIPs and GPX and calendar file selection across both Pocket runtimes
+- `0744d6a2a354cb8f9c9813a1171735ab034868e3`  Ship a portable file guide with four offline inputs for checked pack exports
+- `715b12bcb8b700f53aced7a0e5afc73b6dc81d4c`  Rank conversational file requests and test privacy, refusal and receipt integrity
+- `4c260e1d2526d2fdad5eb29a51f6bbb2ad2b2cbb`  Ship both source baselines and verify all six CLI packs against MCP output byte for byte
 
 ## Changed files
 
-The 339 paths below include 26 modifications and 313 additions compared with the master source after excluding its private host binding. The machine-readable list also records hashes for the changes made that protect local hosting data.
+The 355 paths below include 26 modifications and 329 additions compared with the master source after excluding its private host binding. The machine-readable list also records hashes for the changes made that protect local hosting data.
 
 - `.gitignore`
 - `.openai/hosting.example.json`
@@ -219,6 +243,7 @@ The 339 paths below include 26 modifications and 313 additions compared with the
 - `browser-runtime/worker.js`
 - `execution-bridge/compact_office.py`
 - `execution-bridge/evidence_manifest.py`
+- `execution-bridge/lab_agenda.py`
 - `execution-bridge/lab_archive.py`
 - `execution-bridge/lab_artstudio.py`
 - `execution-bridge/lab_capsules.py`
@@ -235,6 +260,7 @@ The 339 paths below include 26 modifications and 313 additions compared with the
 - `execution-bridge/lab_engineering_source.py`
 - `execution-bridge/lab_engineering_support.py`
 - `execution-bridge/lab_features.py`
+- `execution-bridge/lab_fieldwork.py`
 - `execution-bridge/lab_files.py`
 - `execution-bridge/lab_files_color.py`
 - `execution-bridge/lab_files_exchange.py`
@@ -242,6 +268,7 @@ The 339 paths below include 26 modifications and 313 additions compared with the
 - `execution-bridge/lab_files_raster.py`
 - `execution-bridge/lab_files_study.py`
 - `execution-bridge/lab_files_time.py`
+- `execution-bridge/lab_insights.py`
 - `execution-bridge/lab_knowledge.py`
 - `execution-bridge/lab_layout.py`
 - `execution-bridge/lab_learning.py`
@@ -273,7 +300,10 @@ The 339 paths below include 26 modifications and 313 additions compared with the
 - `execution-bridge/local_analytics.py`
 - `execution-bridge/local_delivery.py`
 - `execution-bridge/local_discovery.py`
+- `execution-bridge/local_exports.py`
+- `execution-bridge/local_files.py`
 - `execution-bridge/local_office.py`
+- `execution-bridge/local_packs.py`
 - `execution-bridge/local_recipes.py`
 - `execution-bridge/local_search.py`
 - `execution-bridge/mcp_stdio.py`
@@ -284,13 +314,16 @@ The 339 paths below include 26 modifications and 313 additions compared with the
 - `execution-bridge/task_intelligence.py`
 - `execution-bridge/test_compact_office.py`
 - `execution-bridge/test_coverage_matrix.py`
+- `execution-bridge/test_lab_agenda.py`
 - `execution-bridge/test_lab_archive.py`
 - `execution-bridge/test_lab_artstudio.py`
 - `execution-bridge/test_lab_colorwork.py`
 - `execution-bridge/test_lab_dynamics.py`
 - `execution-bridge/test_lab_engineering.py`
 - `execution-bridge/test_lab_features.py`
+- `execution-bridge/test_lab_fieldwork.py`
 - `execution-bridge/test_lab_files.py`
+- `execution-bridge/test_lab_insights.py`
 - `execution-bridge/test_lab_integration.py`
 - `execution-bridge/test_lab_knowledge.py`
 - `execution-bridge/test_lab_layout.py`
@@ -310,6 +343,7 @@ The 339 paths below include 26 modifications and 313 additions compared with the
 - `execution-bridge/test_local_delivery.py`
 - `execution-bridge/test_local_discovery.py`
 - `execution-bridge/test_local_office.py`
+- `execution-bridge/test_local_packs.py`
 - `execution-bridge/test_local_recipes.py`
 - `execution-bridge/test_local_search.py`
 - `execution-bridge/test_mcp_stdio_launch.py`
@@ -321,6 +355,7 @@ The 339 paths below include 26 modifications and 313 additions compared with the
 - `galaxy/index.html`
 - `galaxy/style.css`
 - `galaxy/workbench.js`
+- `portable/FILE-GUIDE.md`
 - `portable/Launch.py`
 - `portable/Pocket.py`
 - `portable/REA/audits.json`
@@ -488,6 +523,10 @@ The 339 paths below include 26 modifications and 313 additions compared with the
 - `portable/REA/upstream/spencermountain/efrt/src/pack/index.js.txt`
 - `portable/REA/upstream/spencermountain/efrt/src/unpack/index.js.txt`
 - `portable/Workbench.html`
+- `portable/examples/field-kit/checker.png`
+- `portable/examples/field-kit/ridge.gpx`
+- `portable/examples/field-kit/studio.ics`
+- `portable/examples/field-kit/visits.csv`
 - `portable/recipes.json`
 - `scripts/browser-modules.mjs`
 - `scripts/build.sh`
@@ -499,6 +538,7 @@ The 339 paths below include 26 modifications and 313 additions compared with the
 - `scripts/check-galaxy.mjs`
 - `scripts/check-infinity.py`
 - `scripts/check-named.py`
+- `scripts/check-packs.py`
 - `scripts/check-pocket.py`
 - `scripts/check-reference.py`
 - `scripts/check-standalone.py`

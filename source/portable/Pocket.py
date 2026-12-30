@@ -58,8 +58,8 @@ def main():
     args.add_argument('--example',action='store_true',help='Run the shipped example for this name.')
     args.add_argument('--args',help='Public JSON input. Use stdin for private data.')
     args.add_argument('--input',type=Path,help='Local input file in the selected format.')
-    parser.add_argument('--format',choices=('json','text','csv','note','python','outline','numbers','passages','png',*OFFICE),default='json',
-                        help='Decode JSON, UTF-8 text, numbers, notes, outlines, PNG images (22 KiB) or Office data (23 KiB; supported OOXML templates up to 45 KiB).')
+    parser.add_argument('--format',choices=('json','text','csv','note','python','outline','numbers','passages','png','gpx','ics',*OFFICE),default='json',
+                        help='Decode JSON, UTF-8 text, CSV, GPX, ICS, numbers, notes, outlines, PNG images (22 KiB) or Office data (23 KiB; supported OOXML templates up to 45 KiB).')
     parser.add_argument('--plan',action='store_true')
     parser.add_argument('--out',type=Path,help='Save verified file bytes or result JSON to a new path.')
     parser.add_argument('--receipt',type=Path,help='Save the complete response to a new path.')

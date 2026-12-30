@@ -119,6 +119,17 @@ body:has(dialog[open]){overflow:hidden}
 #taskPackage{margin:10px 0;border:1px solid #354a6e;border-radius:12px;padding:14px;background:linear-gradient(120deg,#1d3150,#102238)}
 #taskPackage strong{color:#b5fff4;display:block;font-size:15px}
 #taskNext button{font-size:13px;padding:9px 12px}
+#taskNext{gap:6px}
+#taskNext button[aria-pressed=true]{color:#bafff1;border-color:#69d6d6;background:#183c48}
+#taskNext .packAction{flex:1 0 100%;text-align:left;display:flex;gap:6px;align-items:center;justify-content:space-between;border-color:#a896ef70;background:linear-gradient(115deg,#282e55,#233758);color:#e1ecff}
+#taskNext .packAction span{font-size:12px;color:#a7eede}
+.taskMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(105px,100%),1fr));gap:6px;margin:10px 0}
+.taskMetrics div{padding:9px;background:#1c2c47;border-radius:9px;color:#aabfd4;font-size:12px}
+.taskMetrics strong{color:#a3f1eb;display:block;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#taskPreview .packRow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.packRow span{color:var(--hint);font-size:12px}
+#taskPreview .eventRow{border-left:3px solid var(--ice);padding:4px 10px;margin-bottom:8px;background:#142843}
+#taskPreview .eventRow small{margin:2px 0}
 #assistant #taskSheet{margin-bottom:10px}
 #assistant #taskPreview .warning{color:#ffd899;font-size:13px;margin:6px 0 12px}
 #assistant .taskDoc{white-space:pre-wrap;font:15px/1.6 system-ui}
@@ -183,7 +194,7 @@ body:has(dialog[open]){overflow:hidden}
    </div>
    <textarea id="taskInput" aria-describedby="taskHint" aria-label="Local data for this task" rows="7" autocomplete="off" spellcheck="false"></textarea>
    <small id="taskHint"></small>
-   <div class="row"><input type="file" id="taskPick" accept=".json,.txt,.md,.csv,.py,.png,.docx,.pptx,.xlsx,.odt,.ods,text/*,application/json" hidden><button id="taskFile">Open file</button><button id="taskSave">Save request</button><button id="taskClear">Clear</button></div>
+   <div class="row"><input type="file" id="taskPick" accept=".json,.txt,.md,.csv,.py,.gpx,.ics,.png,.docx,.pptx,.xlsx,.odt,.ods,text/*,application/json,application/gpx+xml,text/calendar,image/png" hidden><button id="taskFile">Open file</button><button id="taskSave">Save request</button><button id="taskClear">Clear</button></div>
    <div class="row" id="taskActions"><button id="taskPlan">Review steps</button><button class="primary" id="taskRun">Run locally</button><button id="taskFind">Find tools</button><button id="taskStop" hidden>Stop</button></div>
   </section>
   <section id="taskReport">
@@ -191,7 +202,7 @@ body:has(dialog[open]){overflow:hidden}
    <p id="taskStatus" role="status"></p>
    <ol id="taskSteps"></ol>
    <div id="taskCandidates"></div><div id="taskPreview"></div>
-   <div id="taskDownloads" class="row"><button class="primary" id="taskGet" hidden></button><button id="taskContinue" hidden>Use this file</button><button id="taskReceipt" hidden>Save receipt</button></div>
+   <div id="taskDownloads" class="row"><button class="primary" id="taskGet" hidden></button><button id="taskShare" hidden>Share file…</button><button id="taskContinue" hidden>Use this file</button><button id="taskReceipt" hidden>Save receipt</button></div>
    <details id="taskRaw" hidden><summary>Evidence and checks</summary><pre id="taskProof"></pre></details>
    <div id="taskFoot"><div id="taskPlanHash"></div><small>Checks verify the operation, inputs and returned data. Review the content before relying on it. No data is published.</small></div>
   </section>
@@ -430,10 +441,24 @@ body:has(dialog[open]){overflow:hidden}
      ['Scheduling constraints','Assign time slots','json',use('solver.time_slots')],
      ['Color → contrast proof','Check my color palette','json',use('palette.audit')],
      ['Save a standalone tool','Download standalone tool layout.nest','json','{}'],
-     ['Save pinned source files','Get source ZIP for mapbox/lineclip','json','{}']
+     ['Save pinned source files','Get source ZIP for mapbox/lineclip','json','{}'],
+     ['CSV → analysis pack','Build an analysis pack','csv',JSON.parse(use('insights.csv_profile')).text],
+     ['GPX → trip pack','Build a trip pack','gpx',JSON.parse(use('track.gpx_read')).text],
+     ['Calendar → agenda pack','Build an agenda pack','ics',JSON.parse(use('agenda.ics_read')).text],
+     ['PNG → image pack','Build an image pack','png',JSON.parse(use('raster.png_read')).data]
    ];
    const hints={csv:'Include a header row. Quoted CSV fields are supported.',numbers:'Separate numbers with spaces, commas or line breaks.',text:'Paste plain text. Keep your input under 32 KiB.',note:'Put the title on the first line and the body below it.',python:'Imports are read from the code. The supplied program is never run.',outline:'Start with a title. Add one heading per slide and start each bullet with a dash and a space.',json:'Use a JSON object containing the fields for this request.',png:'Select a PNG up to 22 KiB. Pocket can read its colors or make an editable SVG.'};
-   let version=0,previewURL=null,review=null,busy=false,officePayload='';
+   hints.gpx='Use UTF-8 GPX tracks with at least two points per segment. The map stays on this device.';
+   hints.ics='Use a UTF-8 calendar with UTC times or all-day events. Expand repeats first.';
+   format.add(new Option('GPS track · GPX','gpx'));
+   format.add(new Option('Calendar · ICS','ics'));
+   const shortcuts={
+     csv:[['Analysis pack','Build an analysis pack','Report · Excel · 2 JSON'],['Interactive report','Create an analyst report'],['Flagged rows','Find CSV exceptions'],['Profile','Profile this CSV'],['Correlations','Find rank correlations'],['Excel','Turn this CSV into Excel']],
+     ics:[['Agenda pack','Build an agenda pack','Agenda · 3 JSON'],['Conflicts','Find conflicts'],['Free time','Find 30 minute free slots'],['Workload','Show workload'],['Printable agenda','Printable agenda'],['Excel','Export as Excel'],['Busy times only','Export freebusy']],
+     gpx:[['Trip pack','Build a trip pack','Map · GeoJSON · 2 JSON'],['Map','Map this track'],['Elevation','Draw elevation profile'],['Distance & speed','Track statistics'],['Splits','Show 1 km splits'],['Simplify','Simplify GPX by 10 m'],['Trim ends','Trim endpoints by 100 m'],['Excel','Export as Excel']],
+     png:[['Image pack','Build an image pack','SVG · PNG · colors'],['Read colors','Read colors from this PNG'],['Editable SVG','Trace this PNG to editable SVG'],['Indexed PNG','Reduce to 8 colors']]
+   };
+   let version=0,previewURL=null,review=null,busy=false,officePayload='',editedGoal=false;
    const sheet=$('taskSheet'),fileCard=$('taskPackage');
    for(const k of fileKinds){
      const option=new Option(k==='png'?'PNG image':k.toUpperCase()+' document',k);
@@ -441,17 +466,18 @@ body:has(dialog[open]){overflow:hidden}
    }
    function fileControls(){
      const k=format.value,isFile=fileKinds.includes(k),tabular=sheetKinds.includes(k);
-     data.hidden=isFile;fileCard.hidden=!isFile;$('taskSheetBox').hidden=!tabular;
-     if(!isFile){officePayload='';sheet.value='';return}
-     const length=officePayload.length/4*3-(officePayload.endsWith('==')?2:officePayload.endsWith('=')?1:0);
+     data.hidden=isFile;fileCard.hidden=!isFile&&!shortcuts[k];$('taskSheetBox').hidden=!tabular;
+     if(!isFile){officePayload='';sheet.value='';if(!shortcuts[k])return}
+     const length=isFile?officePayload.length/4*3-(officePayload.endsWith('==')?2:officePayload.endsWith('=')?1:0):new TextEncoder().encode(data.value).length;
      $('taskPkgInfo').textContent=k.toUpperCase()+'  ·  '+length.toLocaleString()+' bytes on this device';
-     $('taskPkgHelp').textContent=k==='png'?'PNG pixels are read locally. Tracing creates an editable SVG; it does not use an image service.':tabular?'Reads stored values. Formulas stay inactive. Exports use one sheet with a header row.':'Reads body text. New documents omit formatting, media and speaker notes.';
+     $('taskPkgHelp').textContent=shortcuts[k]?({png:'Transparency uses a white background. Larger images are sampled to 2,400 pixels.',ics:'Calendar outputs use UTC. The agenda includes event titles and locations.',gpx:'The trip pack contains coordinates. Distances exclude gaps between track segments.',csv:'Use a header row. The report includes all cells. The analysis pack supports up to 16,000 characters.'})[k]:tabular?'Reads stored values. Formulas stay inactive. Exports use one sheet with a header row.':'Reads body text. New documents omit formatting, media and speaker notes.';
      const next=$('taskNext');next.replaceChildren();
-     const options=k==='png'?[['Read colors','Read colors from this PNG'],['Editable SVG','Trace this PNG to editable SVG']]:tabular?[['Read sheet','Read this file'],['CSV','Export as CSV'],['Excel','Export as Excel'],['ODS','Export as ODS'],['Markdown','Export as Markdown']]:
-        [['Read text','Read this document'],['Summarize','Summarize this document to 120 words'],['PDF','Make a PDF'],['Word','Create a Word document'],['ODT','Export as ODT']];
-     for(const [label,prompt] of options){
+     const options=shortcuts[k]|| (tabular?[...shortcuts.csv.slice(0,2),['Read sheet','Read this file'],['CSV','Export as CSV'],['Excel','Export as Excel'],['ODS','Export as ODS'],['Markdown','Export as Markdown']]:
+        [['Read text','Read this document'],['Summarize','Summarize this document to 120 words'],['PDF','Make a PDF'],['Word','Create a Word document'],['ODT','Export as ODT']]);
+     for(const [label,prompt,contents] of options){
        const b=create('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',goal.value===prompt);
-       b.onclick=()=>{goal.value=prompt;choose.value='';reset()};next.append(b)
+       if(contents){b.className='packAction';const s=create('span');s.textContent=contents;b.append(s)}
+       b.onclick=()=>{goal.value=prompt;editedGoal=false;choose.value='';reset();next.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};next.append(b)
      }
    }
    const note=(text,kind='')=>{$('taskStatus').textContent=text;$('taskStatus').dataset.state=kind};
@@ -462,16 +488,17 @@ body:has(dialog[open]){overflow:hidden}
    };
    function reset(){
      ++version;review=null;lock(false);
-     for(const key of ['taskGet','taskContinue','taskReceipt','taskRaw']){$(key).hidden=true;$(key).onclick=null}
+     for(const key of ['taskGet','taskShare','taskContinue','taskReceipt','taskRaw']){$(key).hidden=true;$(key).onclick=null}
      $('taskRaw').open=false;$('taskProof').textContent=$('taskPlanHash').textContent='';
      if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null}
      $('taskStage').textContent='Execution plan';
      $('taskSteps').replaceChildren();$('taskPreview').replaceChildren();$('taskCandidates').replaceChildren();
      fileControls();
-     $('taskHint').textContent=officePayload?'Save request includes the file. Clear removes recent requests from this page.':hints[format.value]+' Open file accepts ODS and ODT up to 23 KiB, plus supported DOCX, PPTX and XLSX templates up to 45 KiB.';
+     $('taskHint').textContent=officePayload?'Save request includes the file. Clear removes recent requests from this page.':hints[format.value]+' Open CSV, GPX, ICS, PNG (22 KiB), or Office files (23 KiB, up to 45 KiB for supported templates).';
      note('Review the proposed steps or run the task now. Pocket will check the inputs first.')
    }
    function restore(input){
+     editedGoal=false;
      goal.value=input.goal;format.value=input.format;sheet.value=input.sheet||'';
      officePayload=fileKinds.includes(input.format)?input.text:'';
      data.value=officePayload?'':input.text;reset()
@@ -483,7 +510,7 @@ body:has(dialog[open]){overflow:hidden}
    samples.forEach((t,i)=>choose.add(new Option(t[0],String(i))));
    choose.onchange=()=>{if(choose.value!=='')sample(choose.value)};
    history.onchange=()=>{if(history.value!==''){choose.value='';restore(recent[Number(history.value)]);history.value=''}};
-   for(const control of [goal,data,format,sheet])control.oninput=()=>{choose.value='';reset()};
+   for(const control of [goal,data,format,sheet])control.oninput=()=>{if(control===goal)editedGoal=true;choose.value='';reset()};
    function message(){
      const goalText=goal.value.trim();
      if(!goalText)throw Error('Describe the result you want.');
@@ -502,7 +529,7 @@ body:has(dialog[open]){overflow:hidden}
        if(fileKinds.includes(fileType)){
          const src=await readPackage(f,fileType,true);
          if(ticket!==version)return;
-         const prompt=officePayload||!goal.value.trim()?(fileType==='png'?'Read colors from this PNG':'Read this file'):goal.value;
+         const prompt=editedGoal&&goal.value.trim()?goal.value:(fileType==='png'?'Read colors from this PNG':'Read this file');
          choose.value='';restore({goal:prompt,format:fileType,text:src});return
        }
        if(f.size>65536)throw Error('Choose a text file of up to 32 KiB or an exported Pocket request.');
@@ -520,6 +547,10 @@ body:has(dialog[open]){overflow:hidden}
          }
        }
        if(f.size>32768)throw Error('This task supports up to 32 KiB of UTF-8 input.');
+       if(['csv','ics','gpx'].includes(fileType)){
+         const prompt=editedGoal&&goal.value.trim()?goal.value:shortcuts[fileType][0][1];
+         choose.value='';restore({goal:prompt,format:fileType,text:raw});return
+       }
        if(officePayload)format.value='text';
        if(['json','csv','py'].includes(fileType))format.value=fileType==='py'?'python':fileType;
        data.value=raw;choose.value='';reset()
@@ -539,10 +570,46 @@ body:has(dialog[open]){overflow:hidden}
        steps.append(li)
      }
      $('taskPlanHash').textContent=res.workflow_sha256?'Plan SHA-256  '+res.workflow_sha256:'';
+     if(res.review_sha256)show('small','Review SHA-256  '+res.review_sha256,$('taskPlanHash'));
      if(res.import_receipt){
        const imp=res.import_receipt;
        show('small','Source SHA-256  '+imp.source_sha256,$('taskPlanHash'));
        show('small',imp.source_bytes+' bytes → '+imp.compact_bytes+' bytes for the reader. '+imp.removed_parts+' unused parts omitted.',$('taskPlanHash'))
+     }
+   }
+   function metrics(value){
+     if(!value)return;
+     const fields=[['distance_m','Distance',v=>(v/1000).toFixed(2)+' km'],['ascent_m','Climb',v=>Math.round(v)+' m'],['average_kmh','Mean speed',v=>v.toFixed(1)+' km/h'],
+       ['busy_seconds','Busy',v=>Math.round(v/60)+' min'],['overlap_seconds','Overlap',v=>Math.round(v/60)+' min'],['scheduled_seconds','Scheduled',v=>Math.round(v/60)+' min'],
+       ['row_count','Rows'],['column_count','Fields'],['flagged_rows','Flagged'],['source_width','Width',v=>v+' px'],['source_height','Height',v=>v+' px']];
+     const cards=create('div');cards.className='taskMetrics';
+     for(const [k,label,render] of fields){
+       if(!Number.isFinite(value[k]))continue;
+       const cell=show('div',label,cards);show('strong',render?render(value[k]):value[k].toLocaleString(),cell)
+     }
+     if(cards.children.length)$('taskPreview').append(cards)
+   }
+   function describeBundle(spec,verified){
+     metrics(verified?.metrics);
+     show('h3',spec.name);
+     for(const [key,name] of Object.entries(spec.outputs)){
+       const file=verified?.members.find(x=>x.step===key);
+       const row=create('div');row.className='packRow';
+       show('b',name,row);show('span',file?file.bytes.toLocaleString()+' bytes':pretty(key),row);
+       $('taskPreview').append(row)
+     }
+     show('small','Includes a step manifest and SHA-256 checksums. Open the ZIP in Files to extract it.')
+   }
+   function enableShare(blob,name){
+     const button=$('taskShare');
+     if(!navigator.share||!navigator.canShare||!window.File)return;
+     const files=[new File([blob],name,{type:blob.type})];
+     try{if(!navigator.canShare({files}))return}catch{return}
+     button.hidden=false;
+     button.onclick=async()=>{
+       const mine=version;
+       try{await navigator.share({files})}
+       catch(e){if(mine===version&&e.name!=='AbortError')note('Sharing unavailable. Use Save to download the file.','error')}
      }
    }
    async function present(res,ticket){
@@ -555,7 +622,7 @@ body:has(dialog[open]){overflow:hidden}
      $('taskRaw').hidden=false;
      $('taskProof').textContent=JSON.stringify(res,(k,v)=>k==='base64'?'[file bytes included in receipt]':v,2);
      for(const line of res.findings||[])show('div',line).className='warning';
-     if(plan){note('Ready. Run locally will use this exact plan.','ok');return}
+     if(plan){if(res.bundle)describeBundle(res.bundle);note('Ready. Run locally will use this exact plan.','ok');return}
      if(!good){
        const blockers=[...new Set([...(res.contradictions||[]),...(res.recovery||[]),...(res.missing_inputs||[]).map(x=>'Supply '+x)])];
        if(res.permission_gates?.includes('allow_public_reads'))blockers.unshift('Choose a local tool. Public reads are disabled here.');
@@ -568,18 +635,30 @@ body:has(dialog[open]){overflow:hidden}
        await checkDigest(bytes,f.sha256);
        if(ticket!==version)return;
        const name=f.file.name,blob=new Blob([bytes],{type:f.file.mime});
+       if(res.bundle)describeBundle(res.bundle,f);
+       enableShare(blob,name);
        if(['image/png','image/jpeg','image/svg+xml'].includes(f.file.mime)){
          previewURL=URL.createObjectURL(blob);const img=create('img');img.src=previewURL;img.alt='Preview of '+name;$('taskPreview').append(img)
        }
        get.textContent='Save '+name;get.onclick=()=>save(blob,name);
        const ext=name.split('.').pop().toLowerCase();
-       if(officeKinds.includes(ext)&&bytes.length<=officeLimit(ext)){
+       if(fileKinds.includes(ext)&&bytes.length<=officeLimit(ext)){
          const next=$('taskContinue');next.hidden=false;
-         next.onclick=()=>{choose.value='';restore({goal:'Read this file',format:ext,text:f.file.base64});goal.scrollIntoView({block:'nearest'})}
+         next.onclick=()=>{choose.value='';restore({goal:ext==='png'?'Read colors from this PNG':'Read this file',format:ext,text:f.file.base64});goal.scrollIntoView({block:'nearest'})}
        }
        note(f.bytes.toLocaleString()+' bytes · SHA-256 verified','ok')
      }else if(Object.hasOwn(art,'value')){
        const value=art.value,summary=value?.summary;
+       metrics(value);
+       if(format.value==='ics'){
+         const names=new Map((value?.titles||[]).map(x=>[x.event,x.title]));
+         const items=value?.windows||value?.conflicts||value?.events||[];
+         for(const e of items.slice(0,30)){
+           const row=create('div');row.className='eventRow';
+           show('b',e.title||e.events?.map(id=>names.get(id)||String(id)).join(' + ')||'Available',row);
+           show('small',e.start+' → '+e.end,row);$('taskPreview').append(row)
+         }
+       }
        const tabular=Array.isArray(value?.headers)&&Array.isArray(value.rows)&&value.rows.every(Array.isArray);
        const document=officePayload&&!tabular&&(summary||value?.text);
        if(tabular){
@@ -680,6 +759,8 @@ body:has(dialog[open]){overflow:hidden}
    data.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')act(true)};
    $('askClose').onclick=()=>dialog.close();
    open.hidden=false;open.onclick=()=>dialog.showModal();
+   const load=create('button');load.textContent='Open a file';load.id='openLocalFile';
+   load.onclick=()=>{dialog.showModal();$('taskPick').click()};open.after(load);
    choose.value='0';sample(0)
  }
 
@@ -811,11 +892,30 @@ body:has(dialog[open]){overflow:hidden}
      if(f.type==='numbers')c.className='short';
      c.value=f.type==='object'?JSON.stringify(v):Array.isArray(v)?v.join(f.type==='numbers'?', ':'\n'):v;
      c.oninput=refresh;
+     const sourceRoute=current.workflow?a.steps?.[0]?.route:id;
+     const fileType=f.field==='data'?(sourceRoute==='raster.png_read'?'png':officeKinds.find(k=>sourceRoute==='doc.'+k+'_read')):null;
+     if(fileType){
+       const pick=create('input'),note=create('small');
+       pick.type='file';pick.accept='.'+fileType;pick.id='choose-'+i;label.htmlFor=pick.id;
+       label.textContent='Open '+fileType.toUpperCase()+' · up to '+(fileType==='png'?22:23)+' KiB';
+       note.textContent='An example is ready. Choose your own file to replace it.';
+       pick.onchange=async()=>{
+         const file=pick.files[0];if(!file)return;
+         invalidate();const mine=ticket;$('run').disabled=true;
+         try{
+           if(file.size>officeLimit(fileType))throw Error('Choose a smaller file.');
+           const payload=await readPackage(file,fileType);
+           if(mine!==ticket||!pick.isConnected)return;
+           c.value=payload;refresh();note.textContent=file.size.toLocaleString()+' bytes loaded.';
+         }catch(err){if(ticket===mine){status(err.message,'error');note.textContent='Select a valid file or reset the example.'}}
+       };
+       panel.append(label,pick,note);continue
+     }
      panel.append(label,c);
      if(['long','csv','lines'].includes(f.type)){
        const load=create('input'),pick=create('button');
-       load.type='file';load.hidden=true;load.accept='.txt,.csv,.md,.py,.json,.tsv,text/*';
-       pick.textContent=f.type==='csv'?'Open CSV file':'Open text file';
+       load.type='file';load.hidden=true;load.accept='.txt,.csv,.md,.py,.json,.tsv,.ics,.gpx,text/*';
+       pick.textContent=sourceRoute==='track.gpx_read'?'Open GPX file':sourceRoute==='agenda.ics_read'?'Open ICS file':f.type==='csv'?'Open CSV file':'Open text file';
        pick.onclick=()=>load.click();
        load.onchange=async()=>{
          const file=load.files[0];if(!file)return;load.value='';

@@ -1,6 +1,6 @@
 {
-  "page_sha256": "ac8f0d9e70013998d9527899ac49b4951689c97aa2c7513217a55cf311000b53",
-  "archive_sha256": "6ce5acd3d49c89a8343304a7a1810e4e05fd8d076f941b1629f9743b3d6ec4f8",
+  "page_sha256": "be3c3df8b17459c03d55f986ffeb096bb68d001ef2905fd6f492425ea67eba95",
+  "archive_sha256": "0654fcd4af5ec1041354249f01b6fc7a5eaaa6ee467c1ead5490bf909f51d732",
   "runs": [
     {
       "mode": "desktop",
@@ -166,8 +166,8 @@
       "routes": [
         "rea.tool_bundle"
       ],
-      "bytes": 10423,
-      "sha256": "4e034e94b8737600acac449d591fcc1b763d02c011d438b80a1e040023323ee9"
+      "bytes": 10422,
+      "sha256": "7a1d5cb64d3f350622dc18f6604413b912fe2a9c0b3475218de5c5a40cd88ed0"
     },
     {
       "mode": "desktop",
@@ -177,6 +177,190 @@
       ],
       "bytes": 2893,
       "sha256": "424bdb761dd23c41e149e0224e9dcdd2be09ba83e5c3bd4925369a40b31f532a"
+    },
+    {
+      "mode": "desktop",
+      "goal": "Build an analysis pack",
+      "routes": [
+        "insights.csv_profile",
+        "insights.csv_exceptions",
+        "insights.csv_report",
+        "data.csv_parse",
+        "doc.xlsx_create"
+      ],
+      "bytes": 9861,
+      "sha256": "0424584ee2470106c6e2e04721555aa9ad0f235e06108cf0cd5d765e6dee5cf5",
+      "pack": "Pocket-Analysis.zip",
+      "review_sha256": "67c7b531e70832749909492d39e4c824a1343a3b53107500ab3370d2b1778574",
+      "workflow_sha256": "ae49233fff628e275498320170357d64f68e69ee35ffe87f74ae5d6063d8bec0",
+      "members": [
+        {
+          "bytes": 15217,
+          "name": "report.html",
+          "sha256": "c5aa0bbcd486c786e2e48e48c3a9c25dc4bfe5613540cba10db83927b9300e0d",
+          "step": "report"
+        },
+        {
+          "bytes": 671,
+          "name": "profile.json",
+          "sha256": "1d13459947203ab22a150f8b96afcbb8888c7c570d811724353cc97ab0b95b92",
+          "step": "profile"
+        },
+        {
+          "bytes": 264,
+          "name": "exceptions.json",
+          "sha256": "12c42b040731ff311652fbb95f875960803fe476ac3119ebc4982f03ca58c258",
+          "step": "exceptions"
+        },
+        {
+          "bytes": 1896,
+          "name": "values.xlsx",
+          "sha256": "07cefe993c304dd2117a178cbd84be5f83f069b08712d5d42f3e7c588699b3a1",
+          "step": "excel"
+        }
+      ]
+    },
+    {
+      "mode": "desktop",
+      "goal": "Build a trip pack",
+      "routes": [
+        "track.gpx_read",
+        "track.stats",
+        "track.quality",
+        "track.geojson",
+        "track.map_svg"
+      ],
+      "bytes": 2845,
+      "sha256": "9dae0f586e1e7790ac52e21741a31068f6f57ee5e788fbffb8b4886131f69f3f",
+      "pack": "Pocket-Trip.zip",
+      "review_sha256": "c3f106abba01b185b5cd1c6c5bc833bc089423d41f8d5a2fa765e1f5d3368e69",
+      "workflow_sha256": "4abeccbba6e54da3487f790d78b8f1ff721142c5490569bdbca4e031aff773ec",
+      "members": [
+        {
+          "bytes": 326,
+          "name": "summary.json",
+          "sha256": "53d7f1995deb2a755ea32cceb9d78f875028fe4886093253ec30683e709bffaf",
+          "step": "stats"
+        },
+        {
+          "bytes": 103,
+          "name": "quality.json",
+          "sha256": "98b833aea42f1b4d66c6012afe2089f6cfc4a0a385a518987702dd2115e0c945",
+          "step": "quality"
+        },
+        {
+          "bytes": 243,
+          "name": "track.geojson",
+          "sha256": "5beabed830273c68b05f3e4143fc579cb6d1a5269e884b138cfee88e316b6ea7",
+          "step": "geojson"
+        },
+        {
+          "bytes": 2023,
+          "name": "map.svg",
+          "sha256": "ac53dd416929727b08a1d7aed1b7c16bcb4880da9b94344464bc88326d38907c",
+          "step": "map_svg"
+        }
+      ]
+    },
+    {
+      "mode": "desktop",
+      "goal": "Build an agenda pack",
+      "routes": [
+        "agenda.ics_read",
+        "agenda.conflicts",
+        "agenda.resolve",
+        "agenda.workload",
+        "agenda.print"
+      ],
+      "bytes": 3103,
+      "sha256": "0a3015c89f500d7c3cb84e8df7fc4cfb0bbe3d923bc6d72c406af416ef6e5c5a",
+      "pack": "Pocket-Agenda.zip",
+      "review_sha256": "082c801054792cdc53150d55f0037c0ab34ccbb166db7be931afde9d279b0593",
+      "workflow_sha256": "4a75ccea15b595eddc6d50d2d4d6543f031b465eca36711ffb14748254cb11f5",
+      "members": [
+        {
+          "bytes": 219,
+          "name": "conflicts.json",
+          "sha256": "de387e24de0fe9d7f648b002150d8d816e8f08acf0def49a135ed9e03fafa203",
+          "step": "conflicts"
+        },
+        {
+          "bytes": 276,
+          "name": "selection.json",
+          "sha256": "4a5f87dd9448d02e662a1b0f21cec891617c3cde7e50568586a508aceb6cb2ed",
+          "step": "resolve"
+        },
+        {
+          "bytes": 194,
+          "name": "workload.json",
+          "sha256": "c4339f7ca54e6b707dbbf50b00631c72a9d4b42bed4bb12f9255538e8870b4aa",
+          "step": "workload"
+        },
+        {
+          "bytes": 1864,
+          "name": "agenda.html",
+          "sha256": "066e5d273f6f07b72761d0da335a11ae4cceafc5ad6290b417d6770265d0703e",
+          "step": "print"
+        }
+      ]
+    },
+    {
+      "mode": "desktop",
+      "goal": "Build an image pack",
+      "routes": [
+        "raster.png_read",
+        "raster.quantize",
+        "art.trace_svg"
+      ],
+      "bytes": 1821,
+      "sha256": "5862a25df104b36cfa6a3bceee0da9574d1f1f028080ab49182a9a60f6f2dcb2",
+      "pack": "Pocket-Image.zip",
+      "review_sha256": "ba85ff689772f8f9dd20e51c0f7d98521541d0fb735e0b1ce0d4c7ceecd98cc3",
+      "workflow_sha256": "9bfc022ea804b06a4e09b8e71da3b39a5aed4e26b60e3e7b1ef7b28e89258f40",
+      "members": [
+        {
+          "bytes": 87,
+          "name": "indexed.png",
+          "sha256": "453240a2020bece0c488d3f39dc676aaf5ba53fe2084b681c705a1cacdd6d8d2",
+          "step": "indexed"
+        },
+        {
+          "bytes": 355,
+          "name": "trace.svg",
+          "sha256": "fd574cd16abe49816ce9026f60fd02870bb45c3eb4dd7af7c84c42dcdf22d0b9",
+          "step": "trace"
+        },
+        {
+          "bytes": 151,
+          "name": "sampled-colors.json",
+          "sha256": "948f59a89a1869f199bc0a4a324af717cd979b7eb101d8987193318bb810a154",
+          "step": "image"
+        }
+      ]
+    },
+    {
+      "mode": "desktop",
+      "goal": "Draw elevation profile",
+      "routes": [
+        "track.gpx_read",
+        "track.profile_svg"
+      ],
+      "source_sha256": "cdebe2702b2ffcd421cf9ad8728a9b3b5efb85aaa879f75abc6dce06fb7743ca",
+      "bytes": 2182,
+      "sha256": "eee0f91e0757ebe72508c4da1d98b170fc8f68f39992c30a489f12da5d3af04e",
+      "workflow_sha256": "07eceef390a5380b464e3c1682597b240bf7f428fde88c5426696a420b91c8d5"
+    },
+    {
+      "mode": "desktop",
+      "goal": "Export freebusy",
+      "routes": [
+        "agenda.ics_read",
+        "agenda.freebusy_ics"
+      ],
+      "source_sha256": "14639f8cc317875b82484ddded06056940a85d0ee80ba8635ed29d15268b510d",
+      "bytes": 286,
+      "sha256": "ccee439f6b7d091f3b7bb442aa1fcedbf65e0651f04d40413463fe798261ad3c",
+      "workflow_sha256": "4cec1d7e331e8cb2f5b40083986853e69519cfe24f2373af732688cb76d9e806"
     },
     {
       "mode": "desktop",
@@ -365,8 +549,8 @@
       "routes": [
         "rea.tool_bundle"
       ],
-      "bytes": 10423,
-      "sha256": "4e034e94b8737600acac449d591fcc1b763d02c011d438b80a1e040023323ee9"
+      "bytes": 10422,
+      "sha256": "7a1d5cb64d3f350622dc18f6604413b912fe2a9c0b3475218de5c5a40cd88ed0"
     },
     {
       "mode": "browser-python",
@@ -376,6 +560,190 @@
       ],
       "bytes": 2893,
       "sha256": "424bdb761dd23c41e149e0224e9dcdd2be09ba83e5c3bd4925369a40b31f532a"
+    },
+    {
+      "mode": "browser-python",
+      "goal": "Build an analysis pack",
+      "routes": [
+        "insights.csv_profile",
+        "insights.csv_exceptions",
+        "insights.csv_report",
+        "data.csv_parse",
+        "doc.xlsx_create"
+      ],
+      "bytes": 9861,
+      "sha256": "0424584ee2470106c6e2e04721555aa9ad0f235e06108cf0cd5d765e6dee5cf5",
+      "pack": "Pocket-Analysis.zip",
+      "review_sha256": "67c7b531e70832749909492d39e4c824a1343a3b53107500ab3370d2b1778574",
+      "workflow_sha256": "ae49233fff628e275498320170357d64f68e69ee35ffe87f74ae5d6063d8bec0",
+      "members": [
+        {
+          "bytes": 15217,
+          "name": "report.html",
+          "sha256": "c5aa0bbcd486c786e2e48e48c3a9c25dc4bfe5613540cba10db83927b9300e0d",
+          "step": "report"
+        },
+        {
+          "bytes": 671,
+          "name": "profile.json",
+          "sha256": "1d13459947203ab22a150f8b96afcbb8888c7c570d811724353cc97ab0b95b92",
+          "step": "profile"
+        },
+        {
+          "bytes": 264,
+          "name": "exceptions.json",
+          "sha256": "12c42b040731ff311652fbb95f875960803fe476ac3119ebc4982f03ca58c258",
+          "step": "exceptions"
+        },
+        {
+          "bytes": 1896,
+          "name": "values.xlsx",
+          "sha256": "07cefe993c304dd2117a178cbd84be5f83f069b08712d5d42f3e7c588699b3a1",
+          "step": "excel"
+        }
+      ]
+    },
+    {
+      "mode": "browser-python",
+      "goal": "Build a trip pack",
+      "routes": [
+        "track.gpx_read",
+        "track.stats",
+        "track.quality",
+        "track.geojson",
+        "track.map_svg"
+      ],
+      "bytes": 2845,
+      "sha256": "9dae0f586e1e7790ac52e21741a31068f6f57ee5e788fbffb8b4886131f69f3f",
+      "pack": "Pocket-Trip.zip",
+      "review_sha256": "c3f106abba01b185b5cd1c6c5bc833bc089423d41f8d5a2fa765e1f5d3368e69",
+      "workflow_sha256": "4abeccbba6e54da3487f790d78b8f1ff721142c5490569bdbca4e031aff773ec",
+      "members": [
+        {
+          "bytes": 326,
+          "name": "summary.json",
+          "sha256": "53d7f1995deb2a755ea32cceb9d78f875028fe4886093253ec30683e709bffaf",
+          "step": "stats"
+        },
+        {
+          "bytes": 103,
+          "name": "quality.json",
+          "sha256": "98b833aea42f1b4d66c6012afe2089f6cfc4a0a385a518987702dd2115e0c945",
+          "step": "quality"
+        },
+        {
+          "bytes": 243,
+          "name": "track.geojson",
+          "sha256": "5beabed830273c68b05f3e4143fc579cb6d1a5269e884b138cfee88e316b6ea7",
+          "step": "geojson"
+        },
+        {
+          "bytes": 2023,
+          "name": "map.svg",
+          "sha256": "ac53dd416929727b08a1d7aed1b7c16bcb4880da9b94344464bc88326d38907c",
+          "step": "map_svg"
+        }
+      ]
+    },
+    {
+      "mode": "browser-python",
+      "goal": "Build an agenda pack",
+      "routes": [
+        "agenda.ics_read",
+        "agenda.conflicts",
+        "agenda.resolve",
+        "agenda.workload",
+        "agenda.print"
+      ],
+      "bytes": 3103,
+      "sha256": "0a3015c89f500d7c3cb84e8df7fc4cfb0bbe3d923bc6d72c406af416ef6e5c5a",
+      "pack": "Pocket-Agenda.zip",
+      "review_sha256": "082c801054792cdc53150d55f0037c0ab34ccbb166db7be931afde9d279b0593",
+      "workflow_sha256": "4a75ccea15b595eddc6d50d2d4d6543f031b465eca36711ffb14748254cb11f5",
+      "members": [
+        {
+          "bytes": 219,
+          "name": "conflicts.json",
+          "sha256": "de387e24de0fe9d7f648b002150d8d816e8f08acf0def49a135ed9e03fafa203",
+          "step": "conflicts"
+        },
+        {
+          "bytes": 276,
+          "name": "selection.json",
+          "sha256": "4a5f87dd9448d02e662a1b0f21cec891617c3cde7e50568586a508aceb6cb2ed",
+          "step": "resolve"
+        },
+        {
+          "bytes": 194,
+          "name": "workload.json",
+          "sha256": "c4339f7ca54e6b707dbbf50b00631c72a9d4b42bed4bb12f9255538e8870b4aa",
+          "step": "workload"
+        },
+        {
+          "bytes": 1864,
+          "name": "agenda.html",
+          "sha256": "066e5d273f6f07b72761d0da335a11ae4cceafc5ad6290b417d6770265d0703e",
+          "step": "print"
+        }
+      ]
+    },
+    {
+      "mode": "browser-python",
+      "goal": "Build an image pack",
+      "routes": [
+        "raster.png_read",
+        "raster.quantize",
+        "art.trace_svg"
+      ],
+      "bytes": 1821,
+      "sha256": "5862a25df104b36cfa6a3bceee0da9574d1f1f028080ab49182a9a60f6f2dcb2",
+      "pack": "Pocket-Image.zip",
+      "review_sha256": "ba85ff689772f8f9dd20e51c0f7d98521541d0fb735e0b1ce0d4c7ceecd98cc3",
+      "workflow_sha256": "9bfc022ea804b06a4e09b8e71da3b39a5aed4e26b60e3e7b1ef7b28e89258f40",
+      "members": [
+        {
+          "bytes": 87,
+          "name": "indexed.png",
+          "sha256": "453240a2020bece0c488d3f39dc676aaf5ba53fe2084b681c705a1cacdd6d8d2",
+          "step": "indexed"
+        },
+        {
+          "bytes": 355,
+          "name": "trace.svg",
+          "sha256": "fd574cd16abe49816ce9026f60fd02870bb45c3eb4dd7af7c84c42dcdf22d0b9",
+          "step": "trace"
+        },
+        {
+          "bytes": 151,
+          "name": "sampled-colors.json",
+          "sha256": "948f59a89a1869f199bc0a4a324af717cd979b7eb101d8987193318bb810a154",
+          "step": "image"
+        }
+      ]
+    },
+    {
+      "mode": "browser-python",
+      "goal": "Draw elevation profile",
+      "routes": [
+        "track.gpx_read",
+        "track.profile_svg"
+      ],
+      "source_sha256": "cdebe2702b2ffcd421cf9ad8728a9b3b5efb85aaa879f75abc6dce06fb7743ca",
+      "bytes": 2182,
+      "sha256": "eee0f91e0757ebe72508c4da1d98b170fc8f68f39992c30a489f12da5d3af04e",
+      "workflow_sha256": "07eceef390a5380b464e3c1682597b240bf7f428fde88c5426696a420b91c8d5"
+    },
+    {
+      "mode": "browser-python",
+      "goal": "Export freebusy",
+      "routes": [
+        "agenda.ics_read",
+        "agenda.freebusy_ics"
+      ],
+      "source_sha256": "14639f8cc317875b82484ddded06056940a85d0ee80ba8635ed29d15268b510d",
+      "bytes": 286,
+      "sha256": "ccee439f6b7d091f3b7bb442aa1fcedbf65e0651f04d40413463fe798261ad3c",
+      "workflow_sha256": "4cec1d7e331e8cb2f5b40083986853e69519cfe24f2373af732688cb76d9e806"
     },
     {
       "mode": "browser-python",
@@ -455,9 +823,23 @@
     "POST /api/local-task",
     "POST /api/local-task",
     "POST /api/local-task",
+    "POST /api/local-task",
+    "POST /api/local-task",
+    "POST /api/local-task",
+    "POST /api/local-task",
+    "memory",
+    "POST /api/local-task",
+    "POST /api/local-task",
+    "POST /api/local-task",
+    "POST /api/local-task",
+    "POST /api/local-task",
+    "POST /api/local-task",
+    "POST /api/local-task",
+    "POST /api/local-task",
     "memory",
     "POST /api/local-task",
     "GET /",
+    "memory",
     "memory",
     "memory",
     "memory",

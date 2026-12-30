@@ -61,6 +61,22 @@ _EQUIV = {term: group.split()[0] for group in _GROUPS for term in group.split()}
 # Index extra terminology that is absent from the public descriptions. This
 # only adds words to existing routes, never synthetic routes or examples.
 _TERMS = {
+    'workflow.track_map': 'gps trail hike walking cycling ride run path drawing plot route',
+    'workflow.track_excel': 'gps trail spreadsheet xlsx readings',
+    'workflow.track_profile': 'hike climbs hills elevation altitude ascent chart gps',
+    'workflow.trim_track': 'hide cut start finish locations gps privacy home endpoints trail run',
+    'track.stats': 'hike gps mileage route length pace trip',
+    'track.splits': 'laps pace km miles intervals running trip',
+    'track.quality': 'gaps gps bad samples jumps trip',
+    'workflow.calendar_conflicts': 'appointments meetings overlap overlapping clashes collision double booking flagged',
+    'workflow.calendar_free': 'available availability gaps holes between meetings appointments diary openings',
+    'workflow.calendar_busy_only': 'share availability without titles private schedule freebusy',
+    'workflow.calendar_agenda': 'print events diary appointments printable schedule',
+    'workflow.spreadsheet_insights': 'spreadsheet xlsx audit messy quality explore interactive dashboard',
+    'insights.csv_exceptions': 'unusual strange entries outliers messy issues mistakes suspect missing blank fields flag',
+    'insights.csv_associations': 'spearman relationships numeric columns rank correlations',
+    'insights.csv_report': 'explore filter chart messy audit',
+    'workflow.png_vector': 'convert pixel raster vector vectorize vectorise icon tracing',
     'finance.loan_schedule': 'repayment payment installment payoff amortization',
     'finance.xnpv': 'npv net present value',
     'finance.cash_runway': 'burn rate',

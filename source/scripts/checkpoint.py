@@ -22,7 +22,8 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 ORIGIN="a329e65703266c3d4915046a6275e4b3ec2aca3c"
-PRIOR="2eee3d072f6bf4965079fe00dfe7e2759d19b049"
+PRIOR="7e23b4a848c1e118496705f7aa893b880e3258b7"
+PRIOR_ZIP="25cfeb5d5cb43e3b5337801cef8fe8a41cce8b0e730dc21444e670939da77161"
 MASTER="10c5495176b283df0315601e4d0dd10d20eaf055b2d300cfee09ca330ef25a13"
 BASE="6a6150640e2f6fd649e450e98b1b944b1ce1c52a4718d85829e12aa675ce360b"
 SOURCE_LIST="3535da7ed433e1267d86899c948e87cc2f9199e2239171f49a83f92cbe1e748e"
@@ -49,6 +50,7 @@ JOBS={
     "infinity_browser": "python3 -I -B scripts/check-infinity.py",
     "ask": "python3 -I -B scripts/check-ask.py",
     "named": "python3 -I -B scripts/check-named.py",
+    "packs": "python3 -I -B scripts/check-packs.py",
     "exchange": "python3 -I -B scripts/check-exchange.py"
 }
 BUILDS={
@@ -126,7 +128,7 @@ def perform(stage,baseline,which=None):
     if 'pipeline' in jobs:
         post.append('pipeline')
     tasks=[['unit'],['everywhere','infinity',*post],['linux','mcp','reference','galaxy','atlas','worker_tasks','worker_state',
-                              'wave','smoke','workbench','atlas_browser'],['standalone']]
+                              'wave','smoke','workbench','atlas_browser'],['standalone','packs']]
     if 'benchmark' in jobs:
         tasks[0].append('benchmark')
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -251,6 +253,8 @@ This is a local development checkpoint from the consolidated Pocket v0.22.0 arch
 | Original portable ZIP SHA-256 | `{BASE}` |
 | Local privacy-safe import | `{ORIGIN}` |
 | Previous forward handoff | `{PRIOR}` |
+| Previous full ZIP SHA-256 | `{PRIOR_ZIP}` |
+| Changes since 1,149 | {meta['since_1149']} paths, no removals |
 | Checkpoint in UTC | {meta['created_utc']} |
 
 ## Open Pocket
@@ -260,6 +264,12 @@ This is a local development checkpoint from the consolidated Pocket v0.22.0 arch
 3. For desktop or local MCP, extract `builds/Pocket-Portable.zip` completely. From that extracted folder run `python3 -I -B Launch.py` or start `python3 -I -B MCPLaunch.py` using a compatible stdio host. The desktop kit needs Python 3.10 or newer with standard library support. No pip installation is required. The local-only CLI refuses unbound providers and existing output paths.
 4. On compatible Debian 13 x86-64 systems, `builds/Pocket-Linux.zip` includes its own CPython. Extract it with permissions intact and use `sh desktop.sh` from the extracted Linux directory. Check `source/LINUX.md` for system library requirements. Windows and macOS users can use the offline HTML or use the portable kit with an existing Python.
 5. The hosted Worker snapshot in `builds/worker/` is included for integration. It uses an empty hosting template. No credentials or hosting identifiers are needed for the local tools. Keep the site's private hosting, authentication, approval and access controls under the receiving account's control.
+
+## New in this upgrade
+
+Start with **Ask Pocket → Open file**. Pocket offers a trip pack from GPX, an agenda pack from ICS, an analysis pack from CSV, XLSX or ODS, and an image pack from PNG. Review steps, run locally and save the verified ZIP. On supported devices the share sheet opens only on request. See [the field kit](source/portable/FILE-GUIDE.md) for synthetic examples, format limits, command lines and the review process for MCP. Ready-made results are under `evidence/files/pack-*.zip`. Route counts exclude these combinations.
+
+Trip packs contain coordinates. Calendar packs can contain titles and places. Use the separate busy-times export to omit event names. Review any file before sharing. Endpoint filtering leaves retained positions visible. Calendar import supports expanded UTC or all-day events. This build does not edit a device calendar or publish locations.
 
 ### Local commands from the portable folder
 
@@ -279,6 +289,7 @@ The fifth example reads a CSV you supply. Select fresh output names on every run
 The full project under `source/` is authoritative. The original runnable package and a privacy-safe source baseline are under `baseline/`. The original master archive included account-specific files which are deliberately excluded. The baseline source archive represents the exact sanitized import. Use the supplied source and test files when merging, and rebuild generated files afterward.
 
 - Check a separate checkout with `python3 -I -B VERIFY.py --compare /path/to/other/source`.
+- For the precise changes from the 1,149-tool build, use `merge/SINCE-1149.json` and `baseline/source-1149.zip`. VERIFY.py reconstructs the previous Git tree and checks that applying exactly those files reproduces this revision. Other independent branches must be reconciled separately. Their archives, settings and unverified counts are excluded.
 - To create a separate candidate folder, add `--stage /new/path/merge-review`. The path must be new and outside both trees. The command reads only the relevant source paths and never modifies the compared checkout. Review `report.json` and `ready/`. Manually reconcile all files listed under `review` with both versions and the corresponding original. Keep the other sessions' unrelated additions.
 - For disjoint text edits, the POSIX helper also offers a conservative draft. Run `python3 -I -B source/scripts/stage-merge.py --compare /path/to/other/source --stage /new/path/merge-review` from a complete extracted handoff. It verifies the whole release, requires recognizable source, scans changed tracked files, and writes clean files under `ready/`. Nonoverlapping, unambiguous text combinations go under `merged-review/` for inspection. Conflicts, binary files, missing tracked paths, links and uncertain repeated-line edits go in `manual`. No candidate is applied to the checkout.
 - `merge/CHANGES.json` contains the before, sanitized-before, prior-forward and after SHA-256 values. `merge/overlay.zip` is the complete post-change content of each listed file. Only apply the entire overlay directly to a fresh copy of the known starting version. There are no deletion entries.
@@ -299,7 +310,10 @@ The full project under `source/` is authoritative. The original runnable package
 | Independently invoked Python zipapps | {stand} |
 | Local composed workflows | {browser['workflows']} |
 | Ask Pocket UI task runs | {meta['ui_tasks']} |
-| Named workflows, verified through MCP and the portable CLI | {meta['named_workflows']} |
+| Named workflows exercised through MCP, plus a CLI export check | {meta['named_workflows']} |
+| MCP file exports and negative checks | {meta['mcp_exports']} exports, {meta['mcp_refusals']} refusals |
+| File packs from the portable CLI | {meta['packs']['cases']} inputs, {meta['packs']['replays']} exact replays, {meta['packs']['refused']} rejected cases |
+| Files checked inside those packs | {meta['packs']['artifacts']} outputs from {meta['packs']['receipts']} receipts |
 | Independent Office exchange cases | {meta['office_exchange']['cases']} total, {meta['office_exchange']['matched']} matched |
 | Public reads, planned only | {n['public_plan_only']}, zero live requests |
 | Total portable contracts | {n['planned']} |
@@ -355,6 +369,13 @@ def seal(stage,output,baseline,master):
     out={'source/'+k:v for k,v in source.items()}
     out['VERIFY.py']=source.get('scripts/verify-handoff.py',(ROOT/'scripts/verify-handoff.py').read_bytes())
     out['baseline/source-720-sanitized.zip']=zipped(old)
+    previous=snapshot(PRIOR)
+    require(previous.keys()<=source.keys(),'Unexpected removal from 1149')
+    delta={name:dict(before=sha(previous[name]) if name in previous else None,after=sha(data))
+           for name,data in sorted(source.items()) if previous.get(name)!=data}
+    require(set(delta)<=changes.keys(),'Inconsistent change history')
+    out['baseline/source-1149.zip']=zipped(previous)
+    out['merge/SINCE-1149.json']=portable_json(delta)
     out['baseline/Pocket-720-Portable.zip']=baseline.read_bytes()
     require(sha(out['baseline/Pocket-720-Portable.zip'])==BASE,'Incorrect portable ZIP')
     out['merge/overlay.zip']=zipped({k:source[k] for k in changes})
@@ -412,7 +433,7 @@ def seal(stage,output,baseline,master):
             "Execution counts differ")
     require(not browser['failures'] and not browser['off_origin_requests'] and not browser['errors'] and browser.get('restarted_after_stop'),
             'Browser checks failed')
-    for tool in ['portable','standalone','infinity-browser','infinity','everywhere','workbench','linux','ask']:
+    for tool in ['portable','standalone','infinity-browser','infinity','everywhere','workbench','linux','ask','named','packs','exchange']:
         require(evidence(tool)['archive_sha256']==sha(out['builds/Pocket-Portable.zip']),"Receipt input mismatch "+tool)
     require(evidence('linux')['linux_sha256']==sha(out['builds/Pocket-Linux.zip']),'Linux package changed')
     require(evidence('infinity')['page_sha256']==browser['page_sha256']==evidence('ask')['page_sha256']==sha(out['builds/Pocket-Infinity.html']),'Browser page mismatch')
@@ -425,7 +446,10 @@ def seal(stage,output,baseline,master):
     reference=evidence('reference')
     meta=dict(format='pocket-independent-checkpoint-1',commit=commit,history=history,tree=revision(commit+'^{tree}'),modes={},
               created_utc=datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+              since_1149=len(delta),packs=evidence('packs')['summary'],
+              mcp_exports=len(evidence('named')['file_exports']),mcp_refusals=evidence('named')['summary']['file_refusals'],
               baseline=dict(sanitized_revision=ORIGIN,sanitized_tree=revision(ORIGIN+"^{tree}"),prior_forward=PRIOR,
+                            prior_tree=revision(PRIOR+"^{tree}"),prior_full_sha256=PRIOR_ZIP,
                             master_sha256=MASTER,portable_sha256=BASE,source_manifest_sha256=SOURCE_LIST,
                             upstream_git_commit=None,public_source_count=len(hashes)),
               commands=runinfo,source_files=len(source),changed=len(changes),counts=n,browser=browser['summary'],

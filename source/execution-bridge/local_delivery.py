@@ -29,7 +29,11 @@ def inputs_from_text(goal, text, kind):
     if kind in OFFICE:
         return {"office":package(kind,text)}
     if kind=="png":
-        return {"data":text}
+        if len(text)>4*((22*1024+2)//3) or len(base64.b64decode(text,validate=True))>22*1024:
+            raise ValueError()
+        return {"png":text}
+    if kind in ("gpx","ics"):
+        return {kind:text}
     if kind=="json":
         value=parse_frame(text.encode() or b"{}")
         if type(value) is not dict:
@@ -84,7 +88,10 @@ def deliver(plan, results):
     if not receipt.get("hash_verified") or receipt["result_sha256"]!=digest(final):
         raise ValueError()
     art=out["artifact"]
-    if isinstance(final,dict) and isinstance(final.get("file"),dict) and "base64" in final["file"]:
+    if "bundle" in out:
+        from local_packs import deliver_pack
+        art["file"]=deliver_pack(out,results)
+    elif isinstance(final,dict) and isinstance(final.get("file"),dict) and "base64" in final["file"]:
         f=final["file"]
         raw=base64.b64decode(f["base64"],validate=True)
         pin=hashlib.sha256(raw).hexdigest()
@@ -108,7 +115,7 @@ def deliver(plan, results):
         raise ValueError()
 
 
-def run_local_task(executor, message):
+def run_local_task(executor, message, *, capture_flow=None):
     """No provider permission or caller-supplied approval fields pass this boundary."""
     from task_intelligence import run_task
     try:
@@ -140,6 +147,8 @@ def run_local_task(executor, message):
             except (ValueError,TypeError,UnicodeError,RecursionError,OverflowError):
                 if message.get("format") in OFFICE:
                     return _fail("Use a small, unencrypted Office file. Plain XLSX, DOCX and PPTX templates can be up to 45 KiB if their checked content fits 23 KiB. ODS and ODT must fit 23 KiB.")
+                if message.get("format")=="png":
+                    return _fail("Choose a non-interlaced PNG image up to 22 KiB.")
                 return _fail("Check the selected input format, use UTF-8 and keep inputs below 32 KiB.")
         else:
             supplied=message.get("inputs",{})
@@ -147,23 +156,29 @@ def run_local_task(executor, message):
             if message.get("format") not in ("ods","xlsx") or type(message["sheet"]) is not str or len(message["sheet"])>128:
                 return _fail("Set a sheet name only for XLSX or ODS files.")
             supplied["sheet"]=message["sheet"]
+        # Normalize the single, closed privacy-preserving export instruction.
+        # Leave every broader negative or consequential instruction to the existing refusals.
+        if set(supplied)=={"ics"} and re.fullmatch(
+                r"(?:export|save|create) (?:my )?availability without (?:meeting |event )?(?:titles|names|details)[.!]?",
+                goal.strip(),re.I):
+            goal="Export freebusy"
         request={"goal":goal,"inputs":supplied,"execute_authorized":mode=="execute",
                  "permissions":{"allow_public_reads":False}}
         if "review" in message:
             if provenance:
                 prior=run_task(executor,{**request,"execute_authorized":False},"plan",local_delivery=True)
-                pin=prior.get("workflow_sha256")
+                pin=prior.get("review_sha256",prior.get("workflow_sha256"))
                 if (prior.get("status")!="TASK_PLANNED" or not pin or
                         message["review"]!=digest({"plan":pin,"source":provenance["source_sha256"]})):
                     return _fail("This file or workflow differs from the reviewed request. Review again.")
                 request["reviewed_workflow_sha256"]=pin
             else:
                 request["reviewed_workflow_sha256"]=message["review"]
-        result=run_task(executor,request,mode,local_delivery=True)
+        result=run_task(executor,request,mode,local_delivery=True,capture_flow=capture_flow)
         if provenance:
             result["import_receipt"]=provenance
             if result.get("workflow_sha256"):
-                result["review_sha256"]=digest({"plan":result["workflow_sha256"],"source":provenance["source_sha256"]})
+                result["review_sha256"]=digest({"plan":result.get("review_sha256",result["workflow_sha256"]),"source":provenance["source_sha256"]})
             result["findings"]=provenance["notices"]+result.get("findings",[])
         return result
     except (TypeError,ValueError,RecursionError,OverflowError):

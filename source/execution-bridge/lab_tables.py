@@ -149,6 +149,24 @@ def _convert(x, kind):
     raise ValueError
 
 
+@tool("table.sheet_records",
+      "Convert a rectangular sheet to keyed JSON records, preserving types and blank cells. "
+      "Optionally skip all-empty rows and return the original one-based data row numbers.",
+      {"headers":["Site","Reading"],"rows":[["North",0],[None,None],["West",3]],"skip_empty":True},
+      {"columns":["Site","Reading"],"rows":[{"Site":"North","Reading":0},{"Site":"West","Reading":3}],
+       "source_rows":[1,3]})
+def sheet_records(headers: list[str],rows: list,skip_empty: bool=False):
+    _bounds(len(headers),len(rows))
+    data=_frame(headers,rows)
+    require(not set(headers)&{"__proto__","constructor","prototype","$ref"}, "Choose ordinary header labels")
+    kept=[i for i,row in enumerate(data) if not skip_empty or any(x is not None and x!="" for x in row)]
+    require(sum(len(canonical(k))+2 for k in headers)*len(kept)<=MAX_INPUT,
+            "Shorten headers or use fewer rows for keyed records")
+    result={"columns":headers,"rows":[dict(zip(headers,data[i])) for i in kept],"source_rows":[i+1 for i in kept]}
+    require(len(canonical(result))<=MAX_INPUT-256,"Choose fewer cells for keyed records")
+    return result
+
+
 @tool("table.normalize",
       "Convert spreadsheet rows or CSV records by explicit column types. Unspecified IDs stay literal. "
       "Choose text, number, integer, percent (12% to 0.12), boolean, date (ISO), dmy/mdy (slashes), "

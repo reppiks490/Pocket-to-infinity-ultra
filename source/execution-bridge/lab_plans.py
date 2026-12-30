@@ -13,7 +13,6 @@ RULES=[
  (r"\b(?:palette audit|check (?:the |my )?(?:color |colour )?palette)\b","palette.audit"),
  (r"\b(?:parse css colou?rs?)\b","palette.parse_css"),
  (r"\b(?:ciede2000|delta e 2000)\b","palette.delta_e_2000"),
- (r"\b(?:read|inspect|trace|vectori[sz]e|convert) (?:this |the |my )?(?:png|image|bitmap)\b","raster.png_read"),
  (r"\b(?:image quanti[sz]ation|reduce (?:the |my )?(?:image |pixel )?colou?rs)\b","raster.quantize"),
  (r"\b(?:excel|xlsx)\b","doc.xlsx_create"),
  (r"\b(?:docx|word (?:document|report|file|brief))\b","doc.docx_create"),
@@ -117,6 +116,18 @@ def compose_local(plan,args,mentioned,selector):
         from local_office import compose_office
         compose_office(plan,args,explicit)
         return True
+    if not explicit and not selector:
+        from local_files import compose_file
+        if compose_file(plan,args):
+            return True
+    if explicit and set(args)=={"png"} and explicit=="raster.png_read":
+        args={"data":args["png"]}
+    if explicit and set(args)=={"gpx"} and explicit=="track.gpx_read":
+        args={"text":args["gpx"]}
+    if explicit and set(args)=={"ics"} and explicit=="agenda.ics_read":
+        args={"text":args["ics"]}
+    if explicit and set(args)=={"csv"} and explicit.startswith("insights.csv_"):
+        args={"text":args["csv"]}
     if explicit:
         if explicit not in TOOLS:
             return False
@@ -170,16 +181,6 @@ def compose_local(plan,args,mentioned,selector):
     def link(step,key):
         return {"$ref":step,"path":"/"+key}
     if not explicit:
-        if route=="raster.png_read" and re.search(r"\b(?:trace|vectori[sz]e|convert)\b.*\bsvg\b|\bsvg\b.*\b(?:trace|vectori[sz]e|convert)\b",goal):
-            if not isinstance(data.get("data"),str):
-                plan.missing("a PNG image file")
-                return True
-            read=plan.add("raster.png_read",{"data":data["data"],"matte":data.get("matte","#FFFFFF"),"max_pixels":data.get("max_pixels",2400)},"image")
-            count_match=re.search(r"\b(256|16|8|4|2)[ -]colou?rs?\b",goal)
-            count=int(count_match.group(1)) if count_match else 8
-            quantized=plan.add("raster.quantize",{"colors":link(read,"colors"),"count":count,"dither":"none"},"quantize")
-            data={"pixels":link(quantized,"pixels"),"palette":link(quantized,"palette"),"scale":16}
-            route="art.trace_svg"
         if route=="knowledge.compress" and "budget" not in data:
             m=re.search(r"\b(\d{1,4})[- ]words?\b",goal)
             if m:

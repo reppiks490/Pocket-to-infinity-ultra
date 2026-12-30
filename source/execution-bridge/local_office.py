@@ -53,6 +53,17 @@ def compose_office(plan,args,explicit=None):
         plan.missing("a content-only task. Extract values or text first for further editing")
         return
     summary=bool(re.search(r"\b(?:summary|summari[zs]e|condense|compress|digest)\b",goal))
+    if sheet and not explicit:
+        from local_files import insight_action, analytics, link
+        action=insight_action(goal)
+        if action:
+            plan.out["domains"]=["data","document"]
+            plan.out["findings"].append("One sheet of stored values. The first row supplies the column names.")
+            read=plan.add(route,{"data":info["data"],**({"sheet":args["sheet"]} if "sheet" in args else {})},"read")
+            table=plan.add("table.sheet_records",{"headers":link(read,"headers"),"rows":link(read,"rows")},"records")
+            csv=plan.add("data.csv_render",{"columns":link(table,"columns"),"rows":link(table,"rows")},"csv")
+            analytics(plan,action,link(csv,"text"),read)
+            return
     requested=_target(goal,kind) if not explicit else set()
     can_read=re.search(r"\b(?:read|inspect|extract|open|show|review|preview|view|list|display)\b",goal)
     if len(requested)>1 or (not requested and not (summary or can_read or explicit)):

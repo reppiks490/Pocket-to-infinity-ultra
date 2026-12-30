@@ -1,11 +1,1047 @@
 {
-  "archive_sha256": "6ce5acd3d49c89a8343304a7a1810e4e05fd8d076f941b1629f9743b3d6ec4f8",
+  "archive_sha256": "0654fcd4af5ec1041354249f01b6fc7a5eaaa6ee467c1ead5490bf909f51d732",
+  "file_exports": [
+    {
+      "bytes": 9504,
+      "format": "csv",
+      "input_sha256": "4daafae533899c5ac3e1d7d6fcb98481480bcd89f911c5e73b9af4822e4c4700",
+      "output": "analysis_zip",
+      "review_sha256": "e80ed83d653e11942e260c68d5014ad06eb0d4168cf1450c4e69fa30000893cd",
+      "sha256": "89ec7278b31dce7e6b13c9c65e5960bf252908f124f1fb4a94f34bb3321b2a56",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "profile",
+          "input_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "result_sha256": "12a377cf0c3a941cb5317296bca9de565c8f449daf5891a2f717f2d08121f8a5",
+          "route": "insights.csv_profile"
+        },
+        {
+          "id": "exceptions",
+          "input_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "result_sha256": "cbcba41ada18e1d01a510994fbfdc57c858fe3e9f0404d49f86a2b0526c0f475",
+          "route": "insights.csv_exceptions"
+        },
+        {
+          "id": "report",
+          "input_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "result_sha256": "d19a31e9266bd716e772c1d30ae2ce39e2a43b6922d70476769dc06439c0c1c4",
+          "route": "insights.csv_report"
+        },
+        {
+          "id": "parsed",
+          "input_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "result_sha256": "0cc00715939ae128f46f13e01c39a8e28e4f288cb28b5ffda16771c41ddc601a",
+          "route": "data.csv_parse"
+        },
+        {
+          "id": "excel",
+          "input_sha256": "31f6e17a1c4aa272bcbe4e529cb774eb828f075e0e107f745542ba315912679c",
+          "result_sha256": "113c583badf43b5eccc730530b3708816fe3a33cba11386088a7018a1789fa8c",
+          "route": "doc.xlsx_create"
+        }
+      ],
+      "workflow_sha256": "44f1a5409758a6c00caa9fa3d7d52497218abdb63b573d12e3b4f933ff3a1024"
+    },
+    {
+      "bytes": 14692,
+      "format": "csv",
+      "input_sha256": "4daafae533899c5ac3e1d7d6fcb98481480bcd89f911c5e73b9af4822e4c4700",
+      "output": "report_html",
+      "review_sha256": "ba813c009a899a6e3e8bd4a3bc41f6e606f0e2bb00a5fbc80e33e6454ca74bc7",
+      "sha256": "5fc4c4a871fc809eb95e1a5a7c4a7293728f83928c3f89dc6e05e1353ab00016",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "analysis",
+          "input_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "result_sha256": "d19a31e9266bd716e772c1d30ae2ce39e2a43b6922d70476769dc06439c0c1c4",
+          "route": "insights.csv_report"
+        }
+      ],
+      "workflow_sha256": "ba813c009a899a6e3e8bd4a3bc41f6e606f0e2bb00a5fbc80e33e6454ca74bc7"
+    },
+    {
+      "bytes": 1796,
+      "format": "csv",
+      "input_sha256": "4daafae533899c5ac3e1d7d6fcb98481480bcd89f911c5e73b9af4822e4c4700",
+      "output": "excel",
+      "review_sha256": "ea22165190dfdd824fbff6c10be2eeefd34aa24aa527b85704bb81b68c45291e",
+      "sha256": "b1ac98075558d675334b4b20c45d0ef5a244e9ea565cac9b366b0825c694ffe2",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "table",
+          "input_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "result_sha256": "0cc00715939ae128f46f13e01c39a8e28e4f288cb28b5ffda16771c41ddc601a",
+          "route": "data.csv_parse"
+        },
+        {
+          "id": "xlsx_create",
+          "input_sha256": "31f6e17a1c4aa272bcbe4e529cb774eb828f075e0e107f745542ba315912679c",
+          "result_sha256": "113c583badf43b5eccc730530b3708816fe3a33cba11386088a7018a1789fa8c",
+          "route": "doc.xlsx_create"
+        }
+      ],
+      "workflow_sha256": "ea22165190dfdd824fbff6c10be2eeefd34aa24aa527b85704bb81b68c45291e"
+    },
+    {
+      "bytes": 9664,
+      "format": "xlsx",
+      "input_sha256": "b1ac98075558d675334b4b20c45d0ef5a244e9ea565cac9b366b0825c694ffe2",
+      "output": "analysis_zip",
+      "review_sha256": "00d15a08b2f83668de87de25a87fd75bee25efc0cff666cce9dc5c708d9be7b6",
+      "sha256": "c363525bdd33d09cd2f2054dbab20a4c6577a8303b84c8546f8f2974e9aeab0d",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "read",
+          "input_sha256": "7c3a7e473abf2578e7428067a2158198e6b267c03062d833bcffebe064f00129",
+          "result_sha256": "d8894ce6102a1a290d35eb9cccac935962edadf592d2889059161691bb8f7c94",
+          "route": "doc.xlsx_read"
+        },
+        {
+          "id": "records",
+          "input_sha256": "e524d71a47a6358ac2b42587157934f7f994dbc96d6252ea1ba4ad6a5254a3ce",
+          "result_sha256": "a54452f7b156689528e95ca5c1aff39cac39ba190d4b74265b5359b3d7a54477",
+          "route": "table.sheet_records"
+        },
+        {
+          "id": "csv",
+          "input_sha256": "0cc00715939ae128f46f13e01c39a8e28e4f288cb28b5ffda16771c41ddc601a",
+          "result_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "route": "data.csv_render"
+        },
+        {
+          "id": "profile",
+          "input_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "result_sha256": "12a377cf0c3a941cb5317296bca9de565c8f449daf5891a2f717f2d08121f8a5",
+          "route": "insights.csv_profile"
+        },
+        {
+          "id": "exceptions",
+          "input_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "result_sha256": "cbcba41ada18e1d01a510994fbfdc57c858fe3e9f0404d49f86a2b0526c0f475",
+          "route": "insights.csv_exceptions"
+        },
+        {
+          "id": "report",
+          "input_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "result_sha256": "d19a31e9266bd716e772c1d30ae2ce39e2a43b6922d70476769dc06439c0c1c4",
+          "route": "insights.csv_report"
+        },
+        {
+          "id": "export",
+          "input_sha256": "e524d71a47a6358ac2b42587157934f7f994dbc96d6252ea1ba4ad6a5254a3ce",
+          "result_sha256": "113c583badf43b5eccc730530b3708816fe3a33cba11386088a7018a1789fa8c",
+          "route": "doc.xlsx_create"
+        }
+      ],
+      "workflow_sha256": "75ccec87d2e10615adec21dfcf22b529265092886d227482a85aa3e764897ef4"
+    },
+    {
+      "bytes": 14692,
+      "format": "xlsx",
+      "input_sha256": "b1ac98075558d675334b4b20c45d0ef5a244e9ea565cac9b366b0825c694ffe2",
+      "output": "report_html",
+      "review_sha256": "7d14a3df135846900136501f9fdcf52626aebc2d97a00af55b500e76ea117974",
+      "sha256": "5fc4c4a871fc809eb95e1a5a7c4a7293728f83928c3f89dc6e05e1353ab00016",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "read",
+          "input_sha256": "7c3a7e473abf2578e7428067a2158198e6b267c03062d833bcffebe064f00129",
+          "result_sha256": "d8894ce6102a1a290d35eb9cccac935962edadf592d2889059161691bb8f7c94",
+          "route": "doc.xlsx_read"
+        },
+        {
+          "id": "records",
+          "input_sha256": "e524d71a47a6358ac2b42587157934f7f994dbc96d6252ea1ba4ad6a5254a3ce",
+          "result_sha256": "a54452f7b156689528e95ca5c1aff39cac39ba190d4b74265b5359b3d7a54477",
+          "route": "table.sheet_records"
+        },
+        {
+          "id": "csv",
+          "input_sha256": "0cc00715939ae128f46f13e01c39a8e28e4f288cb28b5ffda16771c41ddc601a",
+          "result_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "route": "data.csv_render"
+        },
+        {
+          "id": "analysis",
+          "input_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "result_sha256": "d19a31e9266bd716e772c1d30ae2ce39e2a43b6922d70476769dc06439c0c1c4",
+          "route": "insights.csv_report"
+        }
+      ],
+      "workflow_sha256": "7d14a3df135846900136501f9fdcf52626aebc2d97a00af55b500e76ea117974"
+    },
+    {
+      "bytes": 127,
+      "format": "xlsx",
+      "input_sha256": "b1ac98075558d675334b4b20c45d0ef5a244e9ea565cac9b366b0825c694ffe2",
+      "output": "csv",
+      "review_sha256": "dc97cf4bb74b43301eb244cf019b0d304a8db690fc97ca0ffc1f633a73b526ca",
+      "sha256": "983730835c9490b7efd03d5d87f02caf87a412dd53f557ab68ec59c84fa3df8e",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "read",
+          "input_sha256": "7c3a7e473abf2578e7428067a2158198e6b267c03062d833bcffebe064f00129",
+          "result_sha256": "d8894ce6102a1a290d35eb9cccac935962edadf592d2889059161691bb8f7c94",
+          "route": "doc.xlsx_read"
+        },
+        {
+          "id": "export",
+          "input_sha256": "51c547071964d983df4c00adf1530bb9d4f2f2c554975cc33a4510905f9a1f42",
+          "result_sha256": "59ca4879864f617e5756a06f8cb0a07f40d6a11d08be3ada6391bf06176d5683",
+          "route": "doc.delimited_file"
+        }
+      ],
+      "workflow_sha256": "dc97cf4bb74b43301eb244cf019b0d304a8db690fc97ca0ffc1f633a73b526ca"
+    },
+    {
+      "bytes": 9668,
+      "format": "ods",
+      "input_sha256": "ccf308f4d478aed9b423713a3908cf3a946c24a276e36b965ab122eb021cf865",
+      "output": "analysis_zip",
+      "review_sha256": "606f97b2ef073f65fc5e07063763b22f0efcd1645f1b4919db545282b1742676",
+      "sha256": "5621884307639c9389d40ee26fbf435c77eb46cbb44313e64d51af8fb88db333",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "read",
+          "input_sha256": "0c89a599ff13d81228f988d03718ab63c971b84e136d523b14ac5b2175efedfa",
+          "result_sha256": "d8894ce6102a1a290d35eb9cccac935962edadf592d2889059161691bb8f7c94",
+          "route": "doc.ods_read"
+        },
+        {
+          "id": "records",
+          "input_sha256": "e524d71a47a6358ac2b42587157934f7f994dbc96d6252ea1ba4ad6a5254a3ce",
+          "result_sha256": "a54452f7b156689528e95ca5c1aff39cac39ba190d4b74265b5359b3d7a54477",
+          "route": "table.sheet_records"
+        },
+        {
+          "id": "csv",
+          "input_sha256": "0cc00715939ae128f46f13e01c39a8e28e4f288cb28b5ffda16771c41ddc601a",
+          "result_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "route": "data.csv_render"
+        },
+        {
+          "id": "profile",
+          "input_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "result_sha256": "12a377cf0c3a941cb5317296bca9de565c8f449daf5891a2f717f2d08121f8a5",
+          "route": "insights.csv_profile"
+        },
+        {
+          "id": "exceptions",
+          "input_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "result_sha256": "cbcba41ada18e1d01a510994fbfdc57c858fe3e9f0404d49f86a2b0526c0f475",
+          "route": "insights.csv_exceptions"
+        },
+        {
+          "id": "report",
+          "input_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "result_sha256": "d19a31e9266bd716e772c1d30ae2ce39e2a43b6922d70476769dc06439c0c1c4",
+          "route": "insights.csv_report"
+        },
+        {
+          "id": "export",
+          "input_sha256": "e524d71a47a6358ac2b42587157934f7f994dbc96d6252ea1ba4ad6a5254a3ce",
+          "result_sha256": "113c583badf43b5eccc730530b3708816fe3a33cba11386088a7018a1789fa8c",
+          "route": "doc.xlsx_create"
+        }
+      ],
+      "workflow_sha256": "0a13bc1c7734a5d00d2b7058c75a2551754ebcfb81a041281d38413d3bb999b7"
+    },
+    {
+      "bytes": 14692,
+      "format": "ods",
+      "input_sha256": "ccf308f4d478aed9b423713a3908cf3a946c24a276e36b965ab122eb021cf865",
+      "output": "report_html",
+      "review_sha256": "675e784d4743babc6e02937f205a6f487c039ec837da43d2e4f1fa54a7cd3d78",
+      "sha256": "5fc4c4a871fc809eb95e1a5a7c4a7293728f83928c3f89dc6e05e1353ab00016",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "read",
+          "input_sha256": "0c89a599ff13d81228f988d03718ab63c971b84e136d523b14ac5b2175efedfa",
+          "result_sha256": "d8894ce6102a1a290d35eb9cccac935962edadf592d2889059161691bb8f7c94",
+          "route": "doc.ods_read"
+        },
+        {
+          "id": "records",
+          "input_sha256": "e524d71a47a6358ac2b42587157934f7f994dbc96d6252ea1ba4ad6a5254a3ce",
+          "result_sha256": "a54452f7b156689528e95ca5c1aff39cac39ba190d4b74265b5359b3d7a54477",
+          "route": "table.sheet_records"
+        },
+        {
+          "id": "csv",
+          "input_sha256": "0cc00715939ae128f46f13e01c39a8e28e4f288cb28b5ffda16771c41ddc601a",
+          "result_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "route": "data.csv_render"
+        },
+        {
+          "id": "analysis",
+          "input_sha256": "c0b02b9feffe66db76f4604b83d46eefcc5375482838c55b1cbd2c6a3d8c051a",
+          "result_sha256": "d19a31e9266bd716e772c1d30ae2ce39e2a43b6922d70476769dc06439c0c1c4",
+          "route": "insights.csv_report"
+        }
+      ],
+      "workflow_sha256": "675e784d4743babc6e02937f205a6f487c039ec837da43d2e4f1fa54a7cd3d78"
+    },
+    {
+      "bytes": 127,
+      "format": "ods",
+      "input_sha256": "ccf308f4d478aed9b423713a3908cf3a946c24a276e36b965ab122eb021cf865",
+      "output": "csv",
+      "review_sha256": "7fe433bc59eb8be3be1a4a4ea45f97cbd4d3420534e4c8a9ff24f7333c83eb6f",
+      "sha256": "983730835c9490b7efd03d5d87f02caf87a412dd53f557ab68ec59c84fa3df8e",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "read",
+          "input_sha256": "0c89a599ff13d81228f988d03718ab63c971b84e136d523b14ac5b2175efedfa",
+          "result_sha256": "d8894ce6102a1a290d35eb9cccac935962edadf592d2889059161691bb8f7c94",
+          "route": "doc.ods_read"
+        },
+        {
+          "id": "export",
+          "input_sha256": "51c547071964d983df4c00adf1530bb9d4f2f2c554975cc33a4510905f9a1f42",
+          "result_sha256": "59ca4879864f617e5756a06f8cb0a07f40d6a11d08be3ada6391bf06176d5683",
+          "route": "doc.delimited_file"
+        }
+      ],
+      "workflow_sha256": "7fe433bc59eb8be3be1a4a4ea45f97cbd4d3420534e4c8a9ff24f7333c83eb6f"
+    },
+    {
+      "bytes": 3071,
+      "format": "ics",
+      "input_sha256": "2715913eb6bb39366ef0a9f42ba50c626d74d5fadadac3f64cb19555bf93c87a",
+      "output": "agenda_zip",
+      "review_sha256": "3093fd8d1de08ab604eede85cfe42f15dadf0983a1d12770b91523f26b578387",
+      "sha256": "f88b5a2b196c9c92f942695901e299356b9d5088d9bdb4067d78776a5b0d0814",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "source",
+          "input_sha256": "584b90e72983ae3679234c1eee16bc733bbd196844220a2a56dc424c76163492",
+          "result_sha256": "2b3296f91471838c6552dfb2457fe0247522f96888eca0d19a8293adb02a6a7d",
+          "route": "agenda.ics_read"
+        },
+        {
+          "id": "conflicts",
+          "input_sha256": "5a8e3cb9950acb07c0413c9b09a94dc7e239bcda56cfc93f4930d8b355f7a451",
+          "result_sha256": "e074ee7a4c7988175598e8a26306484ef6bf7da575ddd2ea897cfb425338a0d5",
+          "route": "agenda.conflicts"
+        },
+        {
+          "id": "resolve",
+          "input_sha256": "5a8e3cb9950acb07c0413c9b09a94dc7e239bcda56cfc93f4930d8b355f7a451",
+          "result_sha256": "7524c6f6aff3cc3a983214383198613c97ad50c019e93c621619791f118caf96",
+          "route": "agenda.resolve"
+        },
+        {
+          "id": "workload",
+          "input_sha256": "5a8e3cb9950acb07c0413c9b09a94dc7e239bcda56cfc93f4930d8b355f7a451",
+          "result_sha256": "ceaa5f40b00b9d1b9d4c92d5748d3852b9d28d74575509092e9a64845e34bd72",
+          "route": "agenda.workload"
+        },
+        {
+          "id": "print",
+          "input_sha256": "5a8e3cb9950acb07c0413c9b09a94dc7e239bcda56cfc93f4930d8b355f7a451",
+          "result_sha256": "9affe51d4b6d8a8ab258251af250956f1dba6b398bc4e3ec7d399d1da2ce4bf5",
+          "route": "agenda.print"
+        }
+      ],
+      "workflow_sha256": "697142c4f498cd09d4d5ab69e60aa663f3f8cb9f7322ad558a121c754f86e6a7"
+    },
+    {
+      "bytes": 286,
+      "format": "ics",
+      "input_sha256": "2715913eb6bb39366ef0a9f42ba50c626d74d5fadadac3f64cb19555bf93c87a",
+      "output": "busy_ics",
+      "review_sha256": "aa5f2ba2b77ffc5361805fc5113f73cdf8452baf32a0b0b8eef972b02e30a91a",
+      "sha256": "b991eda28eea80b23062ab6d6d800e071f9cda9d6b6a8e53fa27c30d12cdab40",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "source",
+          "input_sha256": "584b90e72983ae3679234c1eee16bc733bbd196844220a2a56dc424c76163492",
+          "result_sha256": "2b3296f91471838c6552dfb2457fe0247522f96888eca0d19a8293adb02a6a7d",
+          "route": "agenda.ics_read"
+        },
+        {
+          "id": "result",
+          "input_sha256": "5a8e3cb9950acb07c0413c9b09a94dc7e239bcda56cfc93f4930d8b355f7a451",
+          "result_sha256": "43aeeb8828bd8488a5422c63b84750614628df8b38ea1cfde2cc07ca18fa2244",
+          "route": "agenda.freebusy_ics"
+        }
+      ],
+      "workflow_sha256": "aa5f2ba2b77ffc5361805fc5113f73cdf8452baf32a0b0b8eef972b02e30a91a"
+    },
+    {
+      "bytes": 1837,
+      "format": "ics",
+      "input_sha256": "2715913eb6bb39366ef0a9f42ba50c626d74d5fadadac3f64cb19555bf93c87a",
+      "output": "agenda_html",
+      "review_sha256": "c13b90bc4001623d89ba93578492b8dbaf990da6331b220ec3bba3d9bf14ee44",
+      "sha256": "42f1172fa2e4496ae7e70c055d5b49b4c1c8f33636ec15a10d5892d80c6aa212",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "source",
+          "input_sha256": "584b90e72983ae3679234c1eee16bc733bbd196844220a2a56dc424c76163492",
+          "result_sha256": "2b3296f91471838c6552dfb2457fe0247522f96888eca0d19a8293adb02a6a7d",
+          "route": "agenda.ics_read"
+        },
+        {
+          "id": "result",
+          "input_sha256": "5a8e3cb9950acb07c0413c9b09a94dc7e239bcda56cfc93f4930d8b355f7a451",
+          "result_sha256": "9affe51d4b6d8a8ab258251af250956f1dba6b398bc4e3ec7d399d1da2ce4bf5",
+          "route": "agenda.print"
+        }
+      ],
+      "workflow_sha256": "c13b90bc4001623d89ba93578492b8dbaf990da6331b220ec3bba3d9bf14ee44"
+    },
+    {
+      "bytes": 1893,
+      "format": "ics",
+      "input_sha256": "2715913eb6bb39366ef0a9f42ba50c626d74d5fadadac3f64cb19555bf93c87a",
+      "output": "excel",
+      "review_sha256": "46504aa57e1ebdfa6c0f96fcbb2476c4968039829ed6f700af8155a87ed9e009",
+      "sha256": "4ef155209a910158f0757dce2408f88f0428507f5fef07773fae1c137b0d5408",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "source",
+          "input_sha256": "584b90e72983ae3679234c1eee16bc733bbd196844220a2a56dc424c76163492",
+          "result_sha256": "2b3296f91471838c6552dfb2457fe0247522f96888eca0d19a8293adb02a6a7d",
+          "route": "agenda.ics_read"
+        },
+        {
+          "id": "table",
+          "input_sha256": "5a8e3cb9950acb07c0413c9b09a94dc7e239bcda56cfc93f4930d8b355f7a451",
+          "result_sha256": "ac911488ed506fc6717522f8c47cd3488713ac7e8371cbca6899c92e2e4a23ce",
+          "route": "agenda.table"
+        },
+        {
+          "id": "export",
+          "input_sha256": "59588256550485b6894b8d0a5b78cb4946aa798c78ab7d0dcf2b5ed872486dc4",
+          "result_sha256": "bf779496a74784ff1907c1fc5c590ebc692c39ecb6a1996be212c584d7589d65",
+          "route": "doc.xlsx_create"
+        }
+      ],
+      "workflow_sha256": "46504aa57e1ebdfa6c0f96fcbb2476c4968039829ed6f700af8155a87ed9e009"
+    },
+    {
+      "bytes": 2775,
+      "format": "gpx",
+      "input_sha256": "38d0385b0488e9cba7f5d26c17aecef3c4590e183ee81cec8641779c52d01843",
+      "output": "trip_zip",
+      "review_sha256": "e55aab53cbe69ca10045729b61e107b92d08b53e8a852b817985992ba16c0651",
+      "sha256": "08e792beedd21b410126b924c5d00573fbce03a005659b524789ea6861e9a17b",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "source",
+          "input_sha256": "6e42ac22d104b7d16434e9d08e08a9bbbb6fa5f05c9d447cbf13f9272b13948a",
+          "result_sha256": "ff8a2ab64994e88031465b1fb6b09ceb189528e6a8474a38a0b10e6550ded579",
+          "route": "track.gpx_read"
+        },
+        {
+          "id": "stats",
+          "input_sha256": "76d63108d13369e09922c2c79b28dc4f0432a1076375a97782ab908442b799e1",
+          "result_sha256": "baea65494292af8a470dd846ca03692aa69555e2834d342eea8b7d8579284b62",
+          "route": "track.stats"
+        },
+        {
+          "id": "quality",
+          "input_sha256": "76d63108d13369e09922c2c79b28dc4f0432a1076375a97782ab908442b799e1",
+          "result_sha256": "55df7bd287ed4bebc5656bbc6e1ec6f5c344ba22621b9c38b25ecdf9dc5194d3",
+          "route": "track.quality"
+        },
+        {
+          "id": "geojson",
+          "input_sha256": "76d63108d13369e09922c2c79b28dc4f0432a1076375a97782ab908442b799e1",
+          "result_sha256": "f4e1c3588aaac7b3804a42fa9ca6b3b517fdec82bf02520c7d6d749a33329ec9",
+          "route": "track.geojson"
+        },
+        {
+          "id": "map_svg",
+          "input_sha256": "76d63108d13369e09922c2c79b28dc4f0432a1076375a97782ab908442b799e1",
+          "result_sha256": "fc90dbf1481dab56d163d0dafc8daddfd4f7a3b6be5aef05a70922ea84aefb85",
+          "route": "track.map_svg"
+        }
+      ],
+      "workflow_sha256": "3424bb822e3915231a6b936d5e04f4394ad23dd2d7f10fc56f528208fb6793d2"
+    },
+    {
+      "bytes": 1976,
+      "format": "gpx",
+      "input_sha256": "38d0385b0488e9cba7f5d26c17aecef3c4590e183ee81cec8641779c52d01843",
+      "output": "map_svg",
+      "review_sha256": "9e7f8493864155b408545884c66a8b7bb4d9c772bdaf3cf19c073db56a6d61a1",
+      "sha256": "e9682b3f8ff0c032fd3cea7914f118277375a2be1048b037a58882197cb1e8a3",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "source",
+          "input_sha256": "6e42ac22d104b7d16434e9d08e08a9bbbb6fa5f05c9d447cbf13f9272b13948a",
+          "result_sha256": "ff8a2ab64994e88031465b1fb6b09ceb189528e6a8474a38a0b10e6550ded579",
+          "route": "track.gpx_read"
+        },
+        {
+          "id": "result",
+          "input_sha256": "76d63108d13369e09922c2c79b28dc4f0432a1076375a97782ab908442b799e1",
+          "result_sha256": "fc90dbf1481dab56d163d0dafc8daddfd4f7a3b6be5aef05a70922ea84aefb85",
+          "route": "track.map_svg"
+        }
+      ],
+      "workflow_sha256": "9e7f8493864155b408545884c66a8b7bb4d9c772bdaf3cf19c073db56a6d61a1"
+    },
+    {
+      "bytes": 170,
+      "format": "gpx",
+      "input_sha256": "38d0385b0488e9cba7f5d26c17aecef3c4590e183ee81cec8641779c52d01843",
+      "output": "geojson",
+      "review_sha256": "ab089dbcdeb519c518b0464d29901e3b63a02abbb8501d785d5b3a4b86288f5e",
+      "sha256": "129cbe21493a36a49c9ef8e5f05af99f1ca714160c96958da3c3179c31b6a95f",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "source",
+          "input_sha256": "6e42ac22d104b7d16434e9d08e08a9bbbb6fa5f05c9d447cbf13f9272b13948a",
+          "result_sha256": "ff8a2ab64994e88031465b1fb6b09ceb189528e6a8474a38a0b10e6550ded579",
+          "route": "track.gpx_read"
+        },
+        {
+          "id": "result",
+          "input_sha256": "76d63108d13369e09922c2c79b28dc4f0432a1076375a97782ab908442b799e1",
+          "result_sha256": "f4e1c3588aaac7b3804a42fa9ca6b3b517fdec82bf02520c7d6d749a33329ec9",
+          "route": "track.geojson"
+        }
+      ],
+      "workflow_sha256": "ab089dbcdeb519c518b0464d29901e3b63a02abbb8501d785d5b3a4b86288f5e"
+    },
+    {
+      "bytes": 2078,
+      "format": "gpx",
+      "input_sha256": "38d0385b0488e9cba7f5d26c17aecef3c4590e183ee81cec8641779c52d01843",
+      "output": "elevation_svg",
+      "review_sha256": "e1d76072c6d571029a9ab4b34440b079653abc16a709c63227b8d9967883766e",
+      "sha256": "0654078bb79914a245d8d15406e1810c3cb26d08dd47e33bfebfec570ba8221e",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "source",
+          "input_sha256": "6e42ac22d104b7d16434e9d08e08a9bbbb6fa5f05c9d447cbf13f9272b13948a",
+          "result_sha256": "ff8a2ab64994e88031465b1fb6b09ceb189528e6a8474a38a0b10e6550ded579",
+          "route": "track.gpx_read"
+        },
+        {
+          "id": "result",
+          "input_sha256": "76d63108d13369e09922c2c79b28dc4f0432a1076375a97782ab908442b799e1",
+          "result_sha256": "3d7cd3d8d7f5f479bd750901b37c66b0a7cdd04e1e92f46bf2239b7d721c099c",
+          "route": "track.profile_svg"
+        }
+      ],
+      "workflow_sha256": "e1d76072c6d571029a9ab4b34440b079653abc16a709c63227b8d9967883766e"
+    },
+    {
+      "bytes": 1965,
+      "format": "gpx",
+      "input_sha256": "38d0385b0488e9cba7f5d26c17aecef3c4590e183ee81cec8641779c52d01843",
+      "output": "excel",
+      "review_sha256": "bba47e89009e0751c4e922ba44a599ba79bf86c2933bb63c14b1ff8bf9cf5d18",
+      "sha256": "9c096039ed23a735a63f1439a5338f4812da17a919c03775ef2fd2edc735c562",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "source",
+          "input_sha256": "6e42ac22d104b7d16434e9d08e08a9bbbb6fa5f05c9d447cbf13f9272b13948a",
+          "result_sha256": "ff8a2ab64994e88031465b1fb6b09ceb189528e6a8474a38a0b10e6550ded579",
+          "route": "track.gpx_read"
+        },
+        {
+          "id": "table",
+          "input_sha256": "76d63108d13369e09922c2c79b28dc4f0432a1076375a97782ab908442b799e1",
+          "result_sha256": "5c32bc0684cf7004b852f9e05ab2a73b8a92bf755e4065faf9fe23461ce80d2f",
+          "route": "track.table"
+        },
+        {
+          "id": "export",
+          "input_sha256": "3f2d39c17c3b7274ed26bf7c595ce2144a302424acfa14f1e3ed39f37aa28d9f",
+          "result_sha256": "cace8b759c3555b0a80d7543d1b958a8f5dc66b32a679db0a142677d589145f1",
+          "route": "doc.xlsx_create"
+        }
+      ],
+      "workflow_sha256": "bba47e89009e0751c4e922ba44a599ba79bf86c2933bb63c14b1ff8bf9cf5d18"
+    },
+    {
+      "bytes": 1849,
+      "format": "png",
+      "input_sha256": "284756cf67586253c2a3c973167ba3a0c0b1609ca42bbc7e022469da97db0fa9",
+      "output": "image_zip",
+      "review_sha256": "a8970da1c7106b299daa5967124cea5c93e9517553ee37e0877f02eff26e06d2",
+      "sha256": "e4060f8ea1fc0ad90c93554d5444c2ffbb10ff2990759072d431b53fedc926b3",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "image",
+          "input_sha256": "1cb1cc3013f534a4b7985810b47e8fc0681db6cbf378c715da57c7ad23dd1139",
+          "result_sha256": "e4a00d31222e295d6084f2b766b3001ea8abe92d1a3113de15788b662fac0246",
+          "route": "raster.png_read"
+        },
+        {
+          "id": "indexed",
+          "input_sha256": "9a98a84456ffe70f3ab22d756c6ad9e9cf4649dd52e162dbd6632da92cf51976",
+          "result_sha256": "8708b3cd23bbeb0727bf9dd5d20ae1fa8416818c656322fdc78e908f7a8ad8ec",
+          "route": "raster.quantize"
+        },
+        {
+          "id": "trace",
+          "input_sha256": "a2fd7b77fea8039b22266d73d917c824785a69f18a33b775774e3b5f8e8aab69",
+          "result_sha256": "d410a2adc26a0d2703a6a666fe9a7bf66a96aaec97eb28183039c243f0f4ea38",
+          "route": "art.trace_svg"
+        }
+      ],
+      "workflow_sha256": "bd4746a392a800f5c566b8f144c019c8e29aed8bd3c0427ba43a399a995f5d3b"
+    },
+    {
+      "bytes": 352,
+      "format": "png",
+      "input_sha256": "284756cf67586253c2a3c973167ba3a0c0b1609ca42bbc7e022469da97db0fa9",
+      "output": "trace_svg",
+      "review_sha256": "bd4746a392a800f5c566b8f144c019c8e29aed8bd3c0427ba43a399a995f5d3b",
+      "sha256": "1a2f01051ed58f17f8887da3c215edad03c384d1322c171492e9c589465edad8",
+      "status": "TASK_EXECUTED",
+      "steps": [
+        {
+          "id": "image",
+          "input_sha256": "1cb1cc3013f534a4b7985810b47e8fc0681db6cbf378c715da57c7ad23dd1139",
+          "result_sha256": "e4a00d31222e295d6084f2b766b3001ea8abe92d1a3113de15788b662fac0246",
+          "route": "raster.png_read"
+        },
+        {
+          "id": "indexed",
+          "input_sha256": "9a98a84456ffe70f3ab22d756c6ad9e9cf4649dd52e162dbd6632da92cf51976",
+          "result_sha256": "8708b3cd23bbeb0727bf9dd5d20ae1fa8416818c656322fdc78e908f7a8ad8ec",
+          "route": "raster.quantize"
+        },
+        {
+          "id": "trace",
+          "input_sha256": "a2fd7b77fea8039b22266d73d917c824785a69f18a33b775774e3b5f8e8aab69",
+          "result_sha256": "d410a2adc26a0d2703a6a666fe9a7bf66a96aaec97eb28183039c243f0f4ea38",
+          "route": "art.trace_svg"
+        }
+      ],
+      "workflow_sha256": "bd4746a392a800f5c566b8f144c019c8e29aed8bd3c0427ba43a399a995f5d3b"
+    }
+  ],
+  "file_refusals": [
+    {
+      "format": "csv",
+      "output": "analysis_zip",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "csv",
+      "output": "analysis_zip",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "csv",
+      "output": "report_html",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "csv",
+      "output": "report_html",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "csv",
+      "output": "report_html",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "csv",
+      "output": "excel",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "csv",
+      "output": "excel",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "csv",
+      "output": "excel",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "csv",
+      "output": "analysis_zip",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "csv",
+      "output": "trace_svg",
+      "reason": "unsupported_output",
+      "status": -32602
+    },
+    {
+      "format": "xlsx",
+      "output": "analysis_zip",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "xlsx",
+      "output": "analysis_zip",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "xlsx",
+      "output": "report_html",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "xlsx",
+      "output": "report_html",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "xlsx",
+      "output": "report_html",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "xlsx",
+      "output": "csv",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "xlsx",
+      "output": "csv",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "xlsx",
+      "output": "csv",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "xlsx",
+      "output": "analysis_zip",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "xlsx",
+      "output": "trace_svg",
+      "reason": "unsupported_output",
+      "status": -32602
+    },
+    {
+      "format": "ods",
+      "output": "analysis_zip",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ods",
+      "output": "analysis_zip",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ods",
+      "output": "report_html",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ods",
+      "output": "report_html",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ods",
+      "output": "report_html",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ods",
+      "output": "csv",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ods",
+      "output": "csv",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ods",
+      "output": "csv",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ods",
+      "output": "analysis_zip",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ods",
+      "output": "trace_svg",
+      "reason": "unsupported_output",
+      "status": -32602
+    },
+    {
+      "format": "ics",
+      "output": "agenda_zip",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ics",
+      "output": "agenda_zip",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ics",
+      "output": "busy_ics",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ics",
+      "output": "busy_ics",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ics",
+      "output": "busy_ics",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ics",
+      "output": "agenda_html",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ics",
+      "output": "agenda_html",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ics",
+      "output": "agenda_html",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ics",
+      "output": "excel",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ics",
+      "output": "excel",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ics",
+      "output": "excel",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ics",
+      "output": "agenda_zip",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "ics",
+      "output": "trace_svg",
+      "reason": "unsupported_output",
+      "status": -32602
+    },
+    {
+      "format": "gpx",
+      "output": "trip_zip",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "trip_zip",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "map_svg",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "map_svg",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "map_svg",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "geojson",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "geojson",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "geojson",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "elevation_svg",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "elevation_svg",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "elevation_svg",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "excel",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "excel",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "excel",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "trip_zip",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "gpx",
+      "output": "trace_svg",
+      "reason": "unsupported_output",
+      "status": -32602
+    },
+    {
+      "format": "png",
+      "output": "image_zip",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "png",
+      "output": "image_zip",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "png",
+      "output": "trace_svg",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "png",
+      "output": "trace_svg",
+      "reason": "missing_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "png",
+      "output": "trace_svg",
+      "reason": "wrong_review",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "png",
+      "output": "image_zip",
+      "reason": "changed_output",
+      "status": "TASK_BLOCKED"
+    },
+    {
+      "format": "png",
+      "output": "excel",
+      "reason": "unsupported_output",
+      "status": -32602
+    }
+  ],
   "format": "pocket-named-workflows-1",
   "public_calls": 0,
   "recipes": [
     {
       "plan_sha256": "2a2bbeb2f7234f4b8c520756406f71deb9e08db57bffa6ad0339d397129841c8",
-      "result_sha256": "93f6bd4bdc8410cfdb43897078bbfd0993010bb30b7816611249fc1c997e26e0",
+      "result_sha256": "f69ffcfd81b24dd60f0bc012de42208b8471bbb80882754f93202b6feaebe9e9",
       "route": "workflow.csv_excel",
       "steps": [
         {
@@ -20,7 +1056,7 @@
     },
     {
       "plan_sha256": "2b97ad68d55221cce72036d46160f4cd291ca9e494f7675b267ba22679552634",
-      "result_sha256": "6a0bf1d24527da35e4a8faf65b85c25e922f1bc6840b41c753bd0f8430a333f1",
+      "result_sha256": "81afdc4a88f8dda71792f527caa0be2f910d415ebfe2a0b4ea0a05b22d3f0ca4",
       "route": "workflow.csv_report",
       "steps": [
         {
@@ -43,7 +1079,7 @@
     },
     {
       "plan_sha256": "dc447677d82419b31581e83ee5d365c8a25d57db779bfedd88570b7dc70c1712",
-      "result_sha256": "fdc9d7563fac2902af8ba72b85ec80bcf4ab36a49e8628d6bcf66510b41dd845",
+      "result_sha256": "ee36af13d207f8498af3f847cca9004a30305ab8cfaf2baeb2719a42be3f5a59",
       "route": "workflow.code_inventory",
       "steps": [
         {
@@ -58,7 +1094,7 @@
     },
     {
       "plan_sha256": "5507c2e75542449462d0854023364d82b56dec57e205526c08b592ba933a043e",
-      "result_sha256": "3426cbc64c72b3a11710f1e7e91b54cc059630758808998d22b539f41e6fee18",
+      "result_sha256": "0d702cb860ebb221f69be2bcae7e29b34e6d3995d1e7ef4a634b6b0f808d814c",
       "route": "workflow.swatch_book",
       "steps": [
         {
@@ -73,7 +1109,7 @@
     },
     {
       "plan_sha256": "d13a4f6343c94f46616fd5c1eaf5b27f5450dad8b156be78486fa74a5c089400",
-      "result_sha256": "a492f29d61d704f1875cbb688d64ae5c2556ac213f169ae172dfd026b5ee9173",
+      "result_sha256": "bcc18a35474237b9fabdae6925e288eb43974186f42637fd71409602f4e33a84",
       "route": "workflow.notes_brief",
       "steps": [
         {
@@ -88,7 +1124,7 @@
     },
     {
       "plan_sha256": "46c6942aa9a5e5710588bfed7ae183bbc3064079f9833cae0b6eb20ec91d5fc3",
-      "result_sha256": "cb57c8cd5b826c3f538af54425eacd203074a656aab422e564b818d07a780357",
+      "result_sha256": "bfcfffdc3908dc5651586f4e1c787c385327627e90237c20a6a0b9cc9ca50877",
       "route": "workflow.code_review",
       "steps": [
         {
@@ -103,7 +1139,7 @@
     },
     {
       "plan_sha256": "9e8dadceb7ef4e7f52e7bc867bb48007ff08b8143f356fa4e3e4c72ccb17ba92",
-      "result_sha256": "38f7f3dbfae7036ae5397b28ce87857695d5712d518f9f996b92a6ca7e2687d9",
+      "result_sha256": "8cc33e524d69321c4aa8fb99beb32d0459e3b58252cc48440d9fe85d92672a84",
       "route": "workflow.stock_policy",
       "steps": [
         {
@@ -118,7 +1154,7 @@
     },
     {
       "plan_sha256": "9de432d967f46c5f44ec308456deb94bb124a723596c84a358e430b7df6adbee",
-      "result_sha256": "ee6fba15a92dfe20e7c93a430e6a04090d900681414597164a2d0b2f74943976",
+      "result_sha256": "076ff2620f25a8d87717babd0e442e3522a054a9d71a2e08613f07b5a3b9e198",
       "route": "workflow.sheet_plan",
       "steps": [
         {
@@ -133,7 +1169,7 @@
     },
     {
       "plan_sha256": "94c22f22f5a3ad181d1c849eea4a4ff7a3caaf6a829dde3f05ca06fa675414dc",
-      "result_sha256": "ec27bb59aab8b880793cd3432443e93d6fc5dab8bd558ee5d594ec818a1cb4a3",
+      "result_sha256": "c435ce483c7d14c7283cbc7a4c26e3181b6a8c0ee633d14c034c622710425814",
       "route": "workflow.carton_plan",
       "steps": [
         {
@@ -148,7 +1184,7 @@
     },
     {
       "plan_sha256": "9745149ab54816b8b86e911eac09bd72116b6524270cf49a0e5ceb1b91710390",
-      "result_sha256": "35be13af73ef9189e543f0d44752bff53af07b30a50919fe26509f47ee903012",
+      "result_sha256": "87dac369b8b4161a95d1826a5912de49f53a7fad16742b24f95203ccf55e9b94",
       "route": "workflow.cluster_quality",
       "steps": [
         {
@@ -163,7 +1199,7 @@
     },
     {
       "plan_sha256": "de436d0c891bf1a378917bbbf95ecfff9fb5c4586e6c3c5f40e501ece44e41d0",
-      "result_sha256": "c583269edcba6581d79d553748fe89801a2ac87f6956194709829c94c33b4ef0",
+      "result_sha256": "22225509b9484ca986565298476be81ba7b48aba7c9f79d87d051af0ee34e41b",
       "route": "workflow.csv_heatmap",
       "steps": [
         {
@@ -186,7 +1222,7 @@
     },
     {
       "plan_sha256": "877dd2773dc715b6b5d1cb5c2b3228f0d93d5d8209c4d3b4960c2f88d9937c19",
-      "result_sha256": "4608fd329c757754adc10e571a82b1551b62c1811dd0dbcb547e29b9e021617e",
+      "result_sha256": "eee7fb2eb39b8f5f0166ea88032c4e485e9b59c25b593381a8dec1d8ed6e3a8b",
       "route": "workflow.csv_crosstab",
       "steps": [
         {
@@ -209,7 +1245,7 @@
     },
     {
       "plan_sha256": "180ed6435fb27c1d706155cc45ad76569028bd44c8404b0c6e8e2d965b65d0aa",
-      "result_sha256": "5fe36aeb8aab63861241c4c0befb1fa2bc805caf5e49f93c4e6f72459a08848f",
+      "result_sha256": "a5fe5149cac48d12d0215b5883b2d24035cf4c843e4262f7c68605854d3ec7f4",
       "route": "workflow.monthly_report",
       "steps": [
         {
@@ -232,7 +1268,7 @@
     },
     {
       "plan_sha256": "34261ff8a6738231b4787948cad6fcd4b7c140462c8414785fe19bcb7dc0985c",
-      "result_sha256": "3dc5f1a17b2b9097beb8a975d6011cff958382b5d7cd93fb9e85042f7b07dbe4",
+      "result_sha256": "7964ffdeb48cf92398474b8963ae4cedf7c0a795eeb60fa3c84a49e9c5f1dbc0",
       "route": "workflow.audit_records",
       "steps": [
         {
@@ -247,7 +1283,7 @@
     },
     {
       "plan_sha256": "d9bf9eec5d3f96bdb870bb0a99d628bd7dc21753f67bbb5272b7ecc2bd5510dd",
-      "result_sha256": "1e483cd451ffe05fdd485e9dd13aedbcb3c7b1dd6f5b121b0b4870bcb560cfde",
+      "result_sha256": "9ac4011abe6b319988a0c2240a49c9605d3f9a92d1cd053a9e7ae5c3c08ed3f4",
       "route": "workflow.variance_sheet",
       "steps": [
         {
@@ -262,7 +1298,7 @@
     },
     {
       "plan_sha256": "24e1bfb9111c4a52fbbb60ea1c397b5cfe1a30cb372bc2672efa579e5dc5ebb0",
-      "result_sha256": "3bfdc1226ec484a371458b8ac727e90e0d8d91a7adce2de428c0204a51d84c7d",
+      "result_sha256": "103260a1f5825b5da0ead72ba0426d20cb63bfa37818831860ac2c4208adeb09",
       "route": "workflow.enrich_orders",
       "steps": [
         {
@@ -277,7 +1313,7 @@
     },
     {
       "plan_sha256": "0296d7011bdf3260a52a980b0ccf60ffcc56b67e9adb04489963e37de518b7de",
-      "result_sha256": "32c194432d6ec3d777974a514db19b1ffd38687d56fba175ba06887b705deb20",
+      "result_sha256": "ed62af0cc3894dedbb1405c68bd13195b04314ac07c21ef6a5374db2738b30fd",
       "route": "workflow.pendulum_lab",
       "steps": [
         {
@@ -292,7 +1328,7 @@
     },
     {
       "plan_sha256": "9cc178cec529b531d4c4f20a7d531fadc9692589ce45d8ea06b3c507ac657e2e",
-      "result_sha256": "fd4b578a0c51cd83b2ee9eb66a868d8f2986a1a74b3077b955d86b8968a65d3d",
+      "result_sha256": "b9fe350f7153465d378ca8d395dc34c6519fe73837db5bc5b7489681cd5c3007",
       "route": "workflow.solar_ledger",
       "steps": [
         {
@@ -307,7 +1343,7 @@
     },
     {
       "plan_sha256": "8d11e938770e8c64f67b087b089097b3637762d81c73908821103de10b44d007",
-      "result_sha256": "91d3ee6d80596aae919a0c6ece29dc24afbd68504bc38c41cbd33ee6306fd0d4",
+      "result_sha256": "c02e07b4e8143d604fdd2269e2d00ad39f5f7e1feefa09e3c7e87a411aec0630",
       "route": "workflow.orbit_plot",
       "steps": [
         {
@@ -322,7 +1358,7 @@
     },
     {
       "plan_sha256": "37c586bb6c9d7f6286f1e12f59f2a62b3f4de9b50f2c9d76e36a125b655edfd2",
-      "result_sha256": "312d5638858fcbc3796155019f16cb5cf1f7479f299c07d8ecdb3d136202e196",
+      "result_sha256": "22386b90288620db77ec742a5babd4533a5cfc227f42a41b6700577561d47911",
       "route": "workflow.water_budget",
       "steps": [
         {
@@ -337,7 +1373,7 @@
     },
     {
       "plan_sha256": "0ce452c2d5bf3d2767607a71adfcf68dc17fe977d920495b1aa9dc01e2343410",
-      "result_sha256": "121e7352b558481c44d8f496795d723df1a8c384b3741fd487151360e81d80ac",
+      "result_sha256": "92c743c75a45cf6eb5b92d4154e240051a9284f96a21eb4e5e3202176e8ef1ce",
       "route": "workflow.evidence_digest",
       "steps": [
         {
@@ -352,7 +1388,7 @@
     },
     {
       "plan_sha256": "565f0cb82a06ad847d7f143f62cd71943ca8d0a6346d8219978f1861b575e420",
-      "result_sha256": "3019337be75f23c2e1e6479834e0d4f52bb9deacae611d0fef3dba65530f3f9d",
+      "result_sha256": "bf15b52fe86a1b749e337efca595aa641d39842a06a207be72da4270e643b0f4",
       "route": "workflow.pixel_vector",
       "steps": [
         {
@@ -367,7 +1403,7 @@
     },
     {
       "plan_sha256": "b0b92390651158127ca5e9e3a01a37399e9c50737096c10dfaf39aa64b0cfb6a",
-      "result_sha256": "91cc2b94e3196d0a1a6ec049804068ce6a4dfc3d1b5549c0b89353a60ad42a33",
+      "result_sha256": "e2910d4224df913900662790202c64b18b31eac0dd348960150e8ea53f2a0ade",
       "route": "workflow.stitch_sampler",
       "steps": [
         {
@@ -379,16 +1415,207 @@
           "sha256": "2baa49204d4a855de1bd9849d6140e765e1f6e445d00f8f6966d361f4c571569"
         }
       ]
+    },
+    {
+      "plan_sha256": "b4e6abd9d66cc54ac5e6fcaacadaf6b583a6db33221e498f3a3169219aff44d5",
+      "result_sha256": "091b151a70f190a101aaa4c9d8654d36c34c7c616311e93af945b29e980d5100",
+      "route": "workflow.track_map",
+      "steps": [
+        {
+          "route": "track.gpx_read",
+          "sha256": "67450f0744f04bbb5619de7dc143daf1c209d48238e77459d6605fe9ff527811"
+        },
+        {
+          "route": "track.map_svg",
+          "sha256": "6c0f89e4c660f1f29ba844e73f3fa962340d6a25229404a94351751eaa965b40"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "8edecbb745c308e6be223a1d2320c5a4a5b1a413553b759c8b8f26366cbc666d",
+      "result_sha256": "5f1f7d05fe3c31b9dd43af2e84384eacafaa4a932f157f1a5971c5de5ae89005",
+      "route": "workflow.track_profile",
+      "steps": [
+        {
+          "route": "track.gpx_read",
+          "sha256": "67450f0744f04bbb5619de7dc143daf1c209d48238e77459d6605fe9ff527811"
+        },
+        {
+          "route": "track.profile_svg",
+          "sha256": "aee5c5ddb3068fceed1c91edcdd869ee9e3bc31acbfffffd1c3344796a830215"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "164a7705d86cc49e7efe5184519c00506b42617027d4ff3ea80dbb0fab931074",
+      "result_sha256": "3dd5564307b42f4b9efe4ef792d28dcad0b515c8b1d57beb8361cc132f5ca71a",
+      "route": "workflow.trim_track",
+      "steps": [
+        {
+          "route": "track.gpx_read",
+          "sha256": "67450f0744f04bbb5619de7dc143daf1c209d48238e77459d6605fe9ff527811"
+        },
+        {
+          "route": "track.trim_ends",
+          "sha256": "1455c40cb670739a2c833eedbcb3c8f809ca779eb80aa36e2842b5c6a01212eb"
+        },
+        {
+          "route": "track.gpx_write",
+          "sha256": "3e0f1f61667e2102129576240aa3057b6835ee707435d657eaf9f9266438abb8"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "51c8c45b4a40f73587667152852a2e12131272c946991d42dd21ef334332742f",
+      "result_sha256": "3fcd21de20d746b5d5e81d9156d1c6030dca438100ca44e4684b7594947c5371",
+      "route": "workflow.track_excel",
+      "steps": [
+        {
+          "route": "track.gpx_read",
+          "sha256": "67450f0744f04bbb5619de7dc143daf1c209d48238e77459d6605fe9ff527811"
+        },
+        {
+          "route": "track.table",
+          "sha256": "94197104802ebea379ea270e27501af2b3ebbe1571a45780f363dfa4f51b7ead"
+        },
+        {
+          "route": "doc.xlsx_create",
+          "sha256": "e6b173fb0f2682020230d3d4a6c9ca9918181d38b5e323febf6c5e9911db36d2"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "4207eeff32d1b9ec6f4c81642240004475b334b8e755039b04c49bf1e5e8da88",
+      "result_sha256": "0dac1c784e1ddb455ac42806dc12207c40ed4b018b5f5408b79be448908b50ae",
+      "route": "workflow.calendar_excel",
+      "steps": [
+        {
+          "route": "agenda.ics_read",
+          "sha256": "934b71fa4dcf66a3305398d057e8dae289b837f0c4646f0b32bca53f1bc10c43"
+        },
+        {
+          "route": "agenda.table",
+          "sha256": "697a537eab2e8187d5f72bcdb500b84208324dbdc0a1d1ceab3d022419da053c"
+        },
+        {
+          "route": "doc.xlsx_create",
+          "sha256": "6b834f8e0de3807c477332b2d68befeb9b84841e44e66939bfc259bae8b362c9"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "6b23ec0814d4b6618e977b3ecc4105612aba93d81c4e59fb4ba56121d7ce5a12",
+      "result_sha256": "eaf5e33d447c94e3ee31dfd00d66fe1799528b1fc608e84cd56c692985d00f23",
+      "route": "workflow.calendar_conflicts",
+      "steps": [
+        {
+          "route": "agenda.ics_read",
+          "sha256": "934b71fa4dcf66a3305398d057e8dae289b837f0c4646f0b32bca53f1bc10c43"
+        },
+        {
+          "route": "agenda.conflicts",
+          "sha256": "bf11edb15a92a831f9c1b49ed05549dfa948c7da7374f43eec40946e90a42306"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "12331c31b08389e46c249c0d7efbd836ad9e7cc1440fd7d0e0aecbb4b9413e1a",
+      "result_sha256": "70e0a5b95043accdb9c747fc8845921114b844464b35a4f947adf57dc5325c9c",
+      "route": "workflow.calendar_agenda",
+      "steps": [
+        {
+          "route": "agenda.ics_read",
+          "sha256": "934b71fa4dcf66a3305398d057e8dae289b837f0c4646f0b32bca53f1bc10c43"
+        },
+        {
+          "route": "agenda.print",
+          "sha256": "554176a75ce19263eb27e1a87fb4f89fd4b57474a0f4727995a0d3e6348dc5e4"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "2791038b4e0eecc3e539d4fa04108162f81fa3220d52342f6f56ddb972365778",
+      "result_sha256": "27523e1467146ab406982db1f184326459ccbac9b4d7e800eb1bd77a6c1db264",
+      "route": "workflow.calendar_busy_only",
+      "steps": [
+        {
+          "route": "agenda.ics_read",
+          "sha256": "934b71fa4dcf66a3305398d057e8dae289b837f0c4646f0b32bca53f1bc10c43"
+        },
+        {
+          "route": "agenda.freebusy_ics",
+          "sha256": "b98cc47c27efdfbd03aa2304bfdc476db5e9a369d66d9cf5827e79f29967d973"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "6d5a6c64d78456142e48d6531be0bccfed42ed69c848ecca8c121457389f0649",
+      "result_sha256": "4403d6cc6c5c265d54c8d35978f7d7eb27185dd64e6c6b90816a6033e9e5651f",
+      "route": "workflow.calendar_free",
+      "steps": [
+        {
+          "route": "agenda.ics_read",
+          "sha256": "934b71fa4dcf66a3305398d057e8dae289b837f0c4646f0b32bca53f1bc10c43"
+        },
+        {
+          "route": "agenda.free_windows",
+          "sha256": "bf7c2c935715d191b8553b0a7be4209cdbd79cc7a57cf87c6219257b77ccd3cd"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "bc6ebe522399003a6b0d5723e383b8e321c368fb6584e3b098680b0e860b4325",
+      "result_sha256": "8c1487f1017baf89f44e5f92c6fdfae0448afae3a08d91c8d45b7d9ebdfced5a",
+      "route": "workflow.png_vector",
+      "steps": [
+        {
+          "route": "raster.png_read",
+          "sha256": "03b050bd2f4918396c6d5964cf6f440ba6de3d3c46f644f48c4035e7d16ee559"
+        },
+        {
+          "route": "raster.quantize",
+          "sha256": "830bf0b203daaa49bdb3cbef0fe507919bb61add3099e92fdc71cfe40b18f265"
+        },
+        {
+          "route": "art.trace_svg",
+          "sha256": "ae033c147cef3e52afcf5d2ca01e2c008420a4f8308d472143b35eb9425e2ce4"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "550e4a5288580dc33f261ceb9659efebf0b14836abfbb11608381fa1f9a2fe50",
+      "result_sha256": "54138fc5eb3e6c8c759ed26b71c1308cab7e3f3e93a95350d416f2d6e2cf7590",
+      "route": "workflow.spreadsheet_insights",
+      "steps": [
+        {
+          "route": "doc.xlsx_read",
+          "sha256": "3608287ee157114f0591d2123059a69356e54ba085d1da14d90a2b39ec54af6f"
+        },
+        {
+          "route": "table.sheet_records",
+          "sha256": "85d3d87fdc5edbbd4e39a3170348c19a2d3953f353d2204ea9aabfd8252e4bb1"
+        },
+        {
+          "route": "data.csv_render",
+          "sha256": "9ca4d7e3ee5b58d481108e0192ec3786749d27c44235e8cdd483de317503abaa"
+        },
+        {
+          "route": "insights.csv_report",
+          "sha256": "d1624fb2d2c0f725feb84bc1c8630a6edede7e44ef75799e0ebea1b6b99fcca5"
+        }
+      ]
     }
   ],
   "summary": {
     "artifact_bytes": 596,
     "artifact_sha256": "48f9a9da716fbabefdf045bf8c08ea0334ccc908ce3d0cfae483d5b89778fdd8",
+    "file_exports": 20,
+    "file_refusals": 66,
     "local_search": "PASS",
-    "mcp_calls": 71,
+    "mcp_calls": 213,
     "portable_cli": "PASS",
-    "receipts": 54,
-    "recipes": 23,
-    "steps": 54
+    "receipts": 82,
+    "recipes": 34,
+    "steps": 82
   }
 }

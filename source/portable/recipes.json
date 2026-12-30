@@ -1816,5 +1816,505 @@
         ]
       }
     }
+  },
+  {
+    "route": "workflow.track_map",
+    "description": "Draw a scalable SVG map of a GPX track, respecting breaks in the trail.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "track.gpx_read",
+          "arguments": {
+            "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx xmlns=\"http://www.topografix.com/GPX/1/1\" version=\"1.1\" creator=\"Pocket\">\n<trk><name>Ridge walk</name><trkseg>\n<trkpt lat=\"37.771\" lon=\"-122.420\"><ele>126</ele><time>2026-03-05T09:00:00Z</time></trkpt>\n<trkpt lat=\"37.773\" lon=\"-122.419\"><ele>163</ele><time>2026-03-05T09:04:00Z</time></trkpt>\n<trkpt lat=\"37.774\" lon=\"-122.416\"><ele>150</ele><time>2026-03-05T09:07:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.417\"><ele>218</ele><time>2026-03-05T09:13:00Z</time></trkpt>\n<trkpt lat=\"37.778\" lon=\"-122.413\"><ele>193</ele><time>2026-03-05T09:17:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.411\"><ele>145</ele><time>2026-03-05T09:20:00Z</time></trkpt>\n</trkseg></trk></gpx>"
+          }
+        },
+        {
+          "id": "plot",
+          "route": "track.map_svg",
+          "arguments": {
+            "segments": {
+              "$ref": "source",
+              "path": "/segments"
+            },
+            "title": "Trail map"
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ],
+        "title": [
+          "plot.title"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.track_profile",
+    "description": "Plot the GPX elevation profile against cumulative distance.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "track.gpx_read",
+          "arguments": {
+            "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx xmlns=\"http://www.topografix.com/GPX/1/1\" version=\"1.1\" creator=\"Pocket\">\n<trk><name>Ridge walk</name><trkseg>\n<trkpt lat=\"37.771\" lon=\"-122.420\"><ele>126</ele><time>2026-03-05T09:00:00Z</time></trkpt>\n<trkpt lat=\"37.773\" lon=\"-122.419\"><ele>163</ele><time>2026-03-05T09:04:00Z</time></trkpt>\n<trkpt lat=\"37.774\" lon=\"-122.416\"><ele>150</ele><time>2026-03-05T09:07:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.417\"><ele>218</ele><time>2026-03-05T09:13:00Z</time></trkpt>\n<trkpt lat=\"37.778\" lon=\"-122.413\"><ele>193</ele><time>2026-03-05T09:17:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.411\"><ele>145</ele><time>2026-03-05T09:20:00Z</time></trkpt>\n</trkseg></trk></gpx>"
+          }
+        },
+        {
+          "id": "plot",
+          "route": "track.profile_svg",
+          "arguments": {
+            "segments": {
+              "$ref": "source",
+              "path": "/segments"
+            },
+            "title": "Elevation profile"
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ],
+        "title": [
+          "plot.title"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.trim_track",
+    "description": "Remove GPX legs near the endpoints, timestamps and elevations. Other coordinates remain visible.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "track.gpx_read",
+          "arguments": {
+            "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx xmlns=\"http://www.topografix.com/GPX/1/1\" version=\"1.1\" creator=\"Pocket\">\n<trk><name>Ridge walk</name><trkseg>\n<trkpt lat=\"37.771\" lon=\"-122.420\"><ele>126</ele><time>2026-03-05T09:00:00Z</time></trkpt>\n<trkpt lat=\"37.773\" lon=\"-122.419\"><ele>163</ele><time>2026-03-05T09:04:00Z</time></trkpt>\n<trkpt lat=\"37.774\" lon=\"-122.416\"><ele>150</ele><time>2026-03-05T09:07:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.417\"><ele>218</ele><time>2026-03-05T09:13:00Z</time></trkpt>\n<trkpt lat=\"37.778\" lon=\"-122.413\"><ele>193</ele><time>2026-03-05T09:17:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.411\"><ele>145</ele><time>2026-03-05T09:20:00Z</time></trkpt>\n</trkseg></trk></gpx>"
+          }
+        },
+        {
+          "id": "trim",
+          "route": "track.trim_ends",
+          "arguments": {
+            "segments": {
+              "$ref": "source",
+              "path": "/segments"
+            },
+            "radius_m": 100
+          }
+        },
+        {
+          "id": "export",
+          "route": "track.gpx_write",
+          "arguments": {
+            "segments": {
+              "$ref": "trim",
+              "path": "/segments"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ],
+        "radius_m": [
+          "trim.radius_m"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.track_excel",
+    "description": "Turn GPX coordinates and measurements into an editable Excel workbook.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "track.gpx_read",
+          "arguments": {
+            "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx xmlns=\"http://www.topografix.com/GPX/1/1\" version=\"1.1\" creator=\"Pocket\">\n<trk><name>Ridge walk</name><trkseg>\n<trkpt lat=\"37.771\" lon=\"-122.420\"><ele>126</ele><time>2026-03-05T09:00:00Z</time></trkpt>\n<trkpt lat=\"37.773\" lon=\"-122.419\"><ele>163</ele><time>2026-03-05T09:04:00Z</time></trkpt>\n<trkpt lat=\"37.774\" lon=\"-122.416\"><ele>150</ele><time>2026-03-05T09:07:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.417\"><ele>218</ele><time>2026-03-05T09:13:00Z</time></trkpt>\n<trkpt lat=\"37.778\" lon=\"-122.413\"><ele>193</ele><time>2026-03-05T09:17:00Z</time></trkpt>\n<trkpt lat=\"37.777\" lon=\"-122.411\"><ele>145</ele><time>2026-03-05T09:20:00Z</time></trkpt>\n</trkseg></trk></gpx>"
+          }
+        },
+        {
+          "id": "table",
+          "route": "track.table",
+          "arguments": {
+            "segments": {
+              "$ref": "source",
+              "path": "/segments"
+            }
+          }
+        },
+        {
+          "id": "export",
+          "route": "doc.xlsx_create",
+          "arguments": {
+            "headers": {
+              "$ref": "table",
+              "path": "/headers"
+            },
+            "rows": {
+              "$ref": "table",
+              "path": "/rows"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.calendar_excel",
+    "description": "Turn calendar events and their UTC times into an editable Excel workbook.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "agenda.ics_read",
+          "arguments": {
+            "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pocket//Example//EN\r\nBEGIN:VEVENT\r\nUID:1\r\nDTSTART:20260319T093000Z\r\nDTEND:20260319T103000Z\r\nSUMMARY:Studio review\r\nLOCATION:East wing\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:2\r\nDTSTART:20260319T100000Z\r\nDURATION:PT1H30M\r\nSUMMARY:Fieldwork\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+          }
+        },
+        {
+          "id": "table",
+          "route": "agenda.table",
+          "arguments": {
+            "events": {
+              "$ref": "source",
+              "path": "/events"
+            }
+          }
+        },
+        {
+          "id": "export",
+          "route": "doc.xlsx_create",
+          "arguments": {
+            "headers": {
+              "$ref": "table",
+              "path": "/headers"
+            },
+            "rows": {
+              "$ref": "table",
+              "path": "/rows"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.calendar_conflicts",
+    "description": "Find scheduling conflicts in an ICS calendar.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "agenda.ics_read",
+          "arguments": {
+            "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pocket//Example//EN\r\nBEGIN:VEVENT\r\nUID:1\r\nDTSTART:20260319T093000Z\r\nDTEND:20260319T103000Z\r\nSUMMARY:Studio review\r\nLOCATION:East wing\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:2\r\nDTSTART:20260319T100000Z\r\nDURATION:PT1H30M\r\nSUMMARY:Fieldwork\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+          }
+        },
+        {
+          "id": "result",
+          "route": "agenda.conflicts",
+          "arguments": {
+            "events": {
+              "$ref": "source",
+              "path": "/events"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.calendar_agenda",
+    "description": "Create a printable agenda from an ICS calendar. Times are UTC.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "agenda.ics_read",
+          "arguments": {
+            "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pocket//Example//EN\r\nBEGIN:VEVENT\r\nUID:1\r\nDTSTART:20260319T093000Z\r\nDTEND:20260319T103000Z\r\nSUMMARY:Studio review\r\nLOCATION:East wing\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:2\r\nDTSTART:20260319T100000Z\r\nDURATION:PT1H30M\r\nSUMMARY:Fieldwork\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+          }
+        },
+        {
+          "id": "result",
+          "route": "agenda.print",
+          "arguments": {
+            "events": {
+              "$ref": "source",
+              "path": "/events"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.calendar_busy_only",
+    "description": "Export busy time blocks without event descriptions or titles from a UTC calendar.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "agenda.ics_read",
+          "arguments": {
+            "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pocket//Example//EN\r\nBEGIN:VEVENT\r\nUID:1\r\nDTSTART:20260319T093000Z\r\nDTEND:20260319T103000Z\r\nSUMMARY:Studio review\r\nLOCATION:East wing\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:2\r\nDTSTART:20260319T100000Z\r\nDURATION:PT1H30M\r\nSUMMARY:Fieldwork\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+          }
+        },
+        {
+          "id": "result",
+          "route": "agenda.freebusy_ics",
+          "arguments": {
+            "events": {
+              "$ref": "source",
+              "path": "/events"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.calendar_free",
+    "description": "Find free slots of a chosen length during 09:00–17:00 UTC from an ICS calendar.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "agenda.ics_read",
+          "arguments": {
+            "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pocket//Example//EN\r\nBEGIN:VEVENT\r\nUID:1\r\nDTSTART:20260319T093000Z\r\nDTEND:20260319T103000Z\r\nSUMMARY:Studio review\r\nLOCATION:East wing\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:2\r\nDTSTART:20260319T100000Z\r\nDURATION:PT1H30M\r\nSUMMARY:Fieldwork\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+          }
+        },
+        {
+          "id": "slots",
+          "route": "agenda.free_windows",
+          "arguments": {
+            "events": {
+              "$ref": "source",
+              "path": "/events"
+            },
+            "minutes": 30
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "text"
+      ],
+      "bindings": {
+        "text": [
+          "source.text"
+        ],
+        "minutes": [
+          "slots.minutes"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.png_vector",
+    "description": "Sample a PNG, reduce it to a palette and trace the indexed pixels to SVG.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "raster.png_read",
+          "arguments": {
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAMAAABFaP0WAAAABlBMVEUAAAD///+l2Z/dAAAADElEQVR42mNgYARCAAAMAAMVnhj8AAAAAElFTkSuQmCC",
+            "matte": "#FFFFFF",
+            "max_pixels": 2400
+          }
+        },
+        {
+          "id": "indexed",
+          "route": "raster.quantize",
+          "arguments": {
+            "colors": {
+              "$ref": "source",
+              "path": "/colors"
+            },
+            "count": 8,
+            "dither": "none"
+          }
+        },
+        {
+          "id": "trace",
+          "route": "art.trace_svg",
+          "arguments": {
+            "pixels": {
+              "$ref": "indexed",
+              "path": "/pixels"
+            },
+            "palette": {
+              "$ref": "indexed",
+              "path": "/palette"
+            },
+            "scale": 16
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "data"
+      ],
+      "bindings": {
+        "data": [
+          "source.data"
+        ],
+        "count": [
+          "indexed.count"
+        ]
+      }
+    }
+  },
+  {
+    "route": "workflow.spreadsheet_insights",
+    "description": "Build an interactive HTML data quality report from stored Excel sheet values.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "source",
+          "route": "doc.xlsx_read",
+          "arguments": {
+            "data": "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"
+          }
+        },
+        {
+          "id": "records",
+          "route": "table.sheet_records",
+          "arguments": {
+            "headers": {
+              "$ref": "source",
+              "path": "/headers"
+            },
+            "rows": {
+              "$ref": "source",
+              "path": "/rows"
+            }
+          }
+        },
+        {
+          "id": "csv",
+          "route": "data.csv_render",
+          "arguments": {
+            "rows": {
+              "$ref": "records",
+              "path": "/rows"
+            },
+            "columns": {
+              "$ref": "records",
+              "path": "/columns"
+            }
+          }
+        },
+        {
+          "id": "report",
+          "route": "insights.csv_report",
+          "arguments": {
+            "text": {
+              "$ref": "csv",
+              "path": "/text"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true,
+    "parameters": {
+      "required": [
+        "data"
+      ],
+      "bindings": {
+        "data": [
+          "source.data"
+        ]
+      }
+    }
   }
 ]

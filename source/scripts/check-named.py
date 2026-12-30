@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Verify named local workflows in the portable CLI and MCP stdio runtime."""
+"""Verify named local workflows and review-bound exports in the portable CLI and MCP runtime."""
 import argparse
+import base64
+import csv
 import hashlib
+import io
 import json
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import tempfile
+from xml.etree import ElementTree as ET
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -16,6 +21,131 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def packed(value):return json.dumps(value,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(",",":")).encode()
 def need(ok,why):
     if not ok:raise AssertionError(why)
+
+EXPORTS={
+    "csv":("analysis_zip","report_html","excel"),
+    "xlsx":("analysis_zip","report_html","csv"),
+    "ods":("analysis_zip","report_html","csv"),
+    "ics":("agenda_zip","busy_ics","agenda_html","excel"),
+    "gpx":("trip_zip","map_svg","geojson","elevation_svg","excel"),
+    "png":("image_zip","trace_svg"),
+}
+
+
+def verify_single(fmt,output,raw,fixture,members):
+    """Compare individual downloads to the checked pack or their independent source records."""
+    packed_names={"report_html":"report.html","map_svg":"map.svg","geojson":"track.geojson",
+                  "trace_svg":"trace.svg","agenda_html":"agenda.html"}
+    if output in packed_names:
+        need(raw==members[packed_names[output]],"Single output differs from the checked ZIP member")
+    elif output=="csv":
+        rows=list(csv.reader(io.StringIO(raw.decode("utf-8-sig"),newline=""),strict=True))
+        need(rows==[fixture["HEADERS"],*fixture["ROWS"]],"Literal spreadsheet cells changed")
+    elif output=="busy_ics":
+        lines=raw.decode().split("\r\n")
+        need("BEGIN:VFREEBUSY" in lines and "END:VFREEBUSY" in lines and
+             [s for s in lines if s.startswith("FREEBUSY:")]==["FREEBUSY:20260402T080000Z/20260402T091500Z"]
+             and all(name not in raw for name in (b"Field visit",b"Debrief")), "Merged busy interval or omitted titles")
+    elif output=="elevation_svg":
+        doc=ET.fromstring(raw)
+        path=doc.find(".//{http://www.w3.org/2000/svg}polyline")
+        need(doc.tag=="{http://www.w3.org/2000/svg}svg" and path is not None,"Elevation plot missing")
+        points=[tuple(map(float,s.split(","))) for s in path.attrib["points"].split()]
+        need(len(points)==3 and points[0][0]<points[1][0]<points[2][0]
+             and points[1][1]<points[2][1]<points[0][1],"Elevation profile changed")
+    elif output=="excel":
+        with zipfile.ZipFile(io.BytesIO(raw)) as wb:
+            need(not wb.testzip(),"Workbook CRC")
+            doc=ET.fromstring(wb.read("xl/worksheets/sheet1.xml"))
+        rows=[["".join(c.itertext()) for c in r] for r in doc.findall(".//{*}row")]
+        if fmt=="csv":
+            need(rows==[fixture["HEADERS"],*fixture["ROWS"]],"Workbook changed source records")
+        elif fmt=="ics":
+            need([(r[0],r[3]) for r in rows[1:]]==[("Field visit","3600"),("Debrief","1800")],"Calendar workbook")
+        elif fmt=="gpx":
+            need([float(r[3]) for r in rows[1:]]==[36,46,42] and 222<float(rows[-1][5])<223,"GPX workbook")
+        else:raise AssertionError("Unexpected spreadsheet source")
+    else:raise AssertionError("Unchecked output "+output)
+
+
+def check_exports(root,call,rpc,report):
+    fixture=runpy.run_path(str(ROOT/"scripts/check-packs.py"))
+    ishash=fixture["VERIFY"]["ishash"]
+    inventory=json.loads((root/"ROUTE-INVENTORY.json").read_bytes())["routes"]
+    local={r["route"] for r in inventory if r["kind"]=="local_compute"}
+    advertised=rpc("tools/list",{})["result"]["tools"]
+    schema=next(t for t in advertised if t["name"]=="pocket_execute")["inputSchema"]["properties"]["local_file"]
+    props=schema["properties"]
+    need(set(props["format"]["enum"])==set(EXPORTS) and set(props["output"]["enum"])==set().union(*EXPORTS.values())
+         and set(schema["required"])=={"format","text","output"} and not schema["additionalProperties"],
+         "The packaged server advertises a different local_file schema")
+    sources={"csv":fixture["CSV"],"ics":fixture["ICS"],"gpx":fixture["GPX"],"png":fixture["png"]()}
+    for fmt in ("xlsx","ods"):
+        route="doc."+fmt+"_create"
+        need(route in local,"Office fixture unavailable locally")
+        r=call("pocket_execute",dict(route=route,mode="execute",
+            arguments=dict(headers=fixture["HEADERS"],rows=fixture["ROWS"])))
+        need(r["status"]=="EXECUTED" and r["route_kind"]=="local_compute" and
+             sha(packed(r["result"]))==r["result_sha256"],"Office fixture creation")
+        data=base64.b64decode(r["result"]["file"]["base64"],validate=True)
+        need(sha(data)==r["result"]["sha256"],"Office fixture hash")
+        sources[fmt]=data
+    exports,refusals=[],[]
+    def execute(req,mode):
+        return call("pocket_execute",dict(mode=mode,local_file=req))
+    def deny(req,reason):
+        rejected=execute(req,"execute")
+        error=rejected.get("rpc_error",{}).get("code")
+        need((error==-32602 or (rejected.get("status") in ("TASK_BLOCKED","REFUSED") and
+              rejected.get("attempted") is False)) and not rejected.get("receipts")
+              and "file" not in rejected.get("artifact",{}),"Failed to stop "+reason)
+        refusals.append(dict(format=req["format"],output=req["output"],reason=reason,
+                             status=rejected.get("status",error)))
+    for fmt,outputs in EXPORTS.items():
+        data=sources[fmt]
+        text=base64.b64encode(data).decode() if fmt in ("xlsx","ods","png") else data.decode()
+        members={}
+        for output in outputs:
+            label=fmt+" → "+output
+            req=dict(format=fmt,output=output,text=text)
+            plan=execute(req,"plan")
+            need(plan.get("status")=="TASK_PLANNED" and plan["attempted"] is False and
+                 not plan["receipts"] and "file" not in plan["artifact"],label+" planning")
+            review=plan["review_sha256"]
+            need(ishash(review) and ishash(plan["workflow_sha256"]) and plan["steps"] and
+                 all(s["kind"]=="local_compute" and s["route"] in local for s in plan["steps"]),label+" review")
+            deny(req,"missing_review")
+            deny(dict(req,review=("0" if review[0]!="0" else "1")+review[1:]),"wrong_review")
+            deny(dict(req,review=review,output=outputs[(outputs.index(output)+1)%len(outputs)]),"changed_output")
+            result=execute(dict(req,review=review),"execute")
+            need(result.get("status")=="TASK_EXECUTED" and result["attempted"] and result["review_sha256"]==review
+                 and result["workflow_sha256"]==plan["workflow_sha256"] and result["steps"]==plan["steps"],
+                 label+" execution")
+            receipts={r["id"]:r for r in result["receipts"]}
+            need(len(receipts)==len(result["receipts"])==len(plan["steps"]),label+" receipt count")
+            steps=[]
+            for step in plan["steps"]:
+                r=receipts[step["id"]]
+                need(r["status"]=="EXECUTED" and r["route"]==step["route"] and r["attempted"] and r["hash_verified"]
+                     and ishash(r["input_sha256"]) and ishash(r["result_sha256"]),label+" receipt")
+                if "result" in r:need(sha(packed(r["result"]))==r["result_sha256"],label+" embedded result")
+                steps.append({k:r[k] for k in ("id","route","input_sha256","result_sha256")})
+            art=result["artifact"]["file"]
+            raw=base64.b64decode(art["file"]["base64"],validate=True)
+            need(raw and len(raw)==art["bytes"] and sha(raw)==art["sha256"],label+" output integrity")
+            if output.endswith("_zip"):
+                fixture["validate"](fmt,plan,result,raw,local)
+                with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                    members={n:z.read(n) for n in z.namelist()}
+            else:
+                verify_single(fmt,output,raw,fixture,members)
+            exports.append(dict(format=fmt,output=output,input_sha256=sha(data),review_sha256=review,
+                workflow_sha256=plan["workflow_sha256"],status=result["status"],steps=steps,
+                bytes=len(raw),sha256=sha(raw)))
+        deny(dict(req,output="excel" if fmt=="png" else "trace_svg",review=review),"unsupported_output")
+    need(len(exports)==20,"Missing file export coverage")
+    report.update(file_exports=exports,file_refusals=refusals)
+
 
 def check(archive,output):
     sys.path.insert(0,str(ROOT/"portable"))
@@ -28,11 +158,14 @@ def check(archive,output):
         proc=subprocess.Popen([sys.executable,"-I","-B",str(root/"MCPLaunch.py")],cwd=root,
             stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding="utf-8")
         seq=0
-        def call(name,args):
+        def rpc(method,params):
             nonlocal seq
-            seq+=1;proc.stdin.write(json.dumps({"jsonrpc":"2.0","id":seq,"method":"tools/call",
-                "params":{"name":name,"arguments":args}},allow_nan=False)+"\n");proc.stdin.flush()
+            seq+=1;proc.stdin.write(json.dumps({"jsonrpc":"2.0","id":seq,"method":method,
+                "params":params},allow_nan=False)+"\n");proc.stdin.flush()
             row=json.loads(proc.stdout.readline());need(row.get("id")==seq and ("result" in row or "error" in row),"MCP response framing")
+            return row
+        def call(name,args):
+            row=rpc("tools/call",{"name":name,"arguments":args})
             if "error" in row:return {"rpc_error":row["error"]}
             return json.loads(row["result"]["content"][0]["text"])
         try:
@@ -59,6 +192,7 @@ def check(archive,output):
             need(denied.get("status") in ("TASK_BLOCKED","REFUSED","UNBOUND","READY_TO_TEST") and not denied.get("attempted"),"Provider operation ran")
             unknown=call("pocket_execute",{"route":"workflow.no_such_route","arguments":{},"mode":"execute"})
             need("rpc_error" in unknown,"Unknown route was accepted")
+            check_exports(root,call,rpc,report)
         finally:
             proc.stdin.close()
             try:proc.wait(timeout=15)
@@ -78,6 +212,7 @@ def check(archive,output):
         art=(root/"named.svg").read_bytes();receipt=json.loads((root/"named.json").read_bytes())
         need(b"<svg" in art and receipt["status"]=="WORKFLOW_EXECUTED","CLI named artifact")
         report["summary"]={"recipes":len(names),"steps":steps,"receipts":receipts,"mcp_calls":seq,"portable_cli":"PASS","local_search":"PASS","artifact_bytes":len(art),"artifact_sha256":sha(art)}
+        report["summary"].update(file_exports=len(report["file_exports"]),file_refusals=len(report["file_refusals"]))
     output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(report,sort_keys=True,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report["summary"],sort_keys=True))
 

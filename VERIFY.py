@@ -112,6 +112,38 @@ def validate_measurement(report,source_pin,base_pin,archive_pin):
     return report["summary"]
 
 
+def verify_packs(project,entries,meta,local):
+    data=json.loads(project['evidence/packs.json'].read_bytes())
+    named=json.loads(project['evidence/named.json'].read_bytes())
+    exports=named['file_exports']
+    require(len({(r['format'],r['output']) for r in exports})==len(exports)==meta['mcp_exports']==20 and
+            len(named['file_refusals'])==meta['mcp_refusals']==66,'Missing MCP file evidence')
+    require(all(r['status']=='TASK_EXECUTED' and r['bytes']>0 and
+            all(s['route'] in local for s in r['steps']) for r in exports),'Invalid file route evidence')
+    require(data['archive_sha256']==entries['builds/Pocket-Portable.zip'] and data['summary']==meta['packs']
+            and data['summary']['public_calls']==0 and len(data['cases'])==len(data['refusals'])==data['summary']['replays']==6
+            and {r['format'] for r in data['cases']}=={'csv','xlsx','ods','ics','png','gpx'},'Incomplete pack checks')
+    for row in data['cases']:
+        name='evidence/files/pack-'+row['format']+'.zip'
+        require(name=='evidence/'+row['sample'] and entries[name]==row['sha256'] and project[name].stat().st_size==row['bytes'],
+                'Pack sample mismatch')
+        matches=[r for r in exports if r['format']==row['format'] and r['output'].endswith('_zip')]
+        require(len(matches)==1 and all(matches[0][k]==row[k] for k in
+                ('input_sha256','sha256','bytes','workflow_sha256','review_sha256')),'CLI and MCP exports disagree')
+        pack=checked_zip(project[name])
+        checks=pack.pop('SHA256SUMS.txt')
+        require(checks=="".join(sha(v)+"  "+k+"\n" for k,v in sorted(pack.items())).encode(),'Bad pack checksums')
+        manifest=json.loads(pack.pop('manifest.json'))
+        require(manifest=={k:row[k] for k in ('schema','steps','files','workflow_sha256','review_sha256')} and
+                manifest['schema']=='pocket.delivery/1','Pack manifest mismatch')
+        steps={s['id'] for s in row['steps'] if s['route'] in local}
+        require(len(steps)==len(row['steps']) and {f['name'] for f in row['files']}==pack.keys() and len(pack)==len(row['files']),
+                'Unexpected pack content')
+        for f in row['files']:
+            b=pack[f['name']]
+            require(f['step'] in steps and sha(b)==f['sha256'] and len(b)==f['bytes'],'Bad pack output')
+
+
 def verify():
     project=files_at(BASE)
     entries=read_manifest(BASE/'SHA256SUMS.txt')
@@ -122,6 +154,15 @@ def verify():
     changes=json.loads(project['merge/CHANGES.json'].read_bytes())
     source={k[7:]:path.read_bytes() for k,path in project.items() if k.startswith("source/")}
     require(tree_hash(source,meta['modes'])==meta['tree'],'Source Git tree mismatch')
+    prior=checked_zip(project['baseline/source-1149.zip'])
+    require(tree_hash(prior,{})==meta['baseline']['prior_tree'] and prior.keys()<=source.keys(),'Previous Git tree mismatch')
+    delta=json.loads(project['merge/SINCE-1149.json'].read_bytes())
+    require(len(delta)==meta['since_1149'] and delta=={k:dict(before=sha(prior[k]) if k in prior else None,after=sha(v))
+            for k,v in source.items() if prior.get(k)!=v},'Incorrect 1149 changes')
+    for name,row in delta.items():
+        require(changes[name]['prior_forward']==row['before'],'Prior revision mismatch')
+        prior[name]=source[name]
+    require(source==prior,'Previous source replay failed')
     from_base=checked_zip(project['baseline/source-720-sanitized.zip'])
     require(tree_hash(from_base,{})==meta['baseline']['sanitized_tree'],'Sanitized Git tree mismatch')
     overlay=checked_zip(project['merge/overlay.zip'])
@@ -141,6 +182,7 @@ def verify():
     require(len(old)==720 and len(new)==len(routes) and all(routes.get(r['route'])==r for r in old),'Baseline contracts changed')
     local={k for k,r in routes.items() if r['kind']=='local_compute'}
     require(len(local)==meta['counts']['local_executed'],'Local count mismatch')
+    verify_packs(project,entries,meta,local)
     for name,checks in [('portable','receipts'),('linux','checks'),('infinity-browser','checks')]:
         data=json.loads(project['evidence/'+name+'.json'].read_bytes())
         require(data['archive_sha256']==entries['builds/Pocket-Portable.zip'],'Wrong archive in '+name)
