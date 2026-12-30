@@ -1,4 +1,5 @@
 """Bridge for the small, self-contained ULTRA component set. No downloads."""
+import base64
 import hashlib
 import json
 import os
@@ -152,8 +153,27 @@ def local(name, args=None):
                                                 sort_keys=True, separators=(",", ":")).encode()).hexdigest()
             if output["bundle_sha256"] != bundle:
                 raise ValueError()
-            if execute and (output.get("validated_output") is not True or "result" not in output):
+            execution_fields = {"result", "result_sha256", "validated_output", "file_sha256", "bytes"}
+            if not execute and execution_fields.intersection(output):
                 raise ValueError()
+            if execute:
+                if output.get("validated_output") is not True or "result" not in output:
+                    raise ValueError()
+                value = output["result"]
+                file = value.get("file") if isinstance(value, dict) else None
+                if file is not None:
+                    if not isinstance(file, dict) or not isinstance(file.get("base64"), str):
+                        raise ValueError()
+                    encoded_file = file["base64"]
+                    if len(encoded_file) > 15_000_000:
+                        raise ValueError()
+                    raw = base64.b64decode(encoded_file, validate=True)
+                    if (base64.b64encode(raw).decode("ascii") != encoded_file
+                            or type(output.get("bytes")) is not int or output["bytes"] != len(raw)
+                            or output.get("file_sha256") != hashlib.sha256(raw).hexdigest()):
+                        raise ValueError()
+                elif "file_sha256" in output or "bytes" in output:
+                    raise ValueError()
         encoded = json.dumps(output, ensure_ascii=True, allow_nan=False)
     except (ValueError, TypeError, AttributeError, KeyError, OverflowError, RecursionError):
         raise Refusal("INVALID_RESPONSE", "Offline runtime response did not match the request and process status.", 4) from None

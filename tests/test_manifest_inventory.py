@@ -113,3 +113,27 @@ class OfflineReceiptEnvelope(unittest.TestCase):
                 self.assertEqual(err.exception.code,"INVALID_RESPONSE")
         self.assertEqual(self.local_reply(b'{"status":"REFUSED","error_code":"INPUT_INVALID"}',3),
                          (3,{"status":"REFUSED","error_code":"INPUT_INVALID"}))
+
+    def test_plan_cannot_carry_execution_evidence(self):
+        body=self.valid()
+        body.update(status="SHAPE_CHECKED",mode="plan",attempt_count=0)
+        with self.assertRaises(core.Refusal):
+            self.local_reply(json.dumps(body).encode(),mode="plan")
+        for k in ("result","result_sha256","validated_output"):body.pop(k)
+        self.assertEqual(self.local_reply(json.dumps(body).encode(),mode="plan"),(0,body))
+
+    def test_file_receipt_binds_actual_decoded_bytes(self):
+        import base64
+        data=b"synthetic artifact"
+        body=self.valid()
+        body["result"]={"file":{"name":"fixture.txt","mime":"text/plain","base64":base64.b64encode(data).decode()}}
+        body.update(file_sha256=hashlib.sha256(data).hexdigest(),bytes=len(data))
+        self.assertEqual(self.local_reply(json.dumps(body).encode()),(0,body))
+        for k,v in (("bytes",len(data)+1),("file_sha256","f"*64),("bytes",True)):
+            changed=dict(body);changed[k]=v
+            with self.subTest(key=k,value=v),self.assertRaises(core.Refusal):
+                self.local_reply(json.dumps(changed).encode())
+        changed=dict(body);changed.pop("file_sha256")
+        with self.assertRaises(core.Refusal):self.local_reply(json.dumps(changed).encode())
+        changed=dict(body,result={"ok":True})
+        with self.assertRaises(core.Refusal):self.local_reply(json.dumps(changed).encode())
