@@ -57,3 +57,31 @@ class LiteralSearch(unittest.TestCase):
                             "INSERT INTO records SELECT * FROM old_records;"
                             "INSERT INTO records VALUES(0,'local','EXACT','x','fixture','','ready');")
         self.assertEqual(self.search("exact"), [5,6,0,7])
+
+    def test_ambiguous_child_rows_do_not_multiply_search_results(self):
+        with closing(sqlite3.connect(self.db)) as c, c:
+            c.executescript("INSERT INTO ref_install VALUES(5,'a','ready'),(5,'b','blocked');"
+                            "INSERT INTO invoke_registry VALUES(5,'active','one',''),(5,'blocked','two','denied');"
+                            "INSERT INTO ref_install VALUES(6,'single','ready');"
+                            "INSERT INTO invoke_registry VALUES(6,'active','safe','');")
+        with patch.object(pocket,"DB",self.db):
+            rows=pocket.registry_search(types.SimpleNamespace(query="exact",kind=None,limit=3))
+        self.assertEqual([r["idx"] for r in rows],[5,6,7])
+        self.assertEqual((rows[0]["ref_match_count"],rows[0]["invoke_match_count"]),(2,2))
+        self.assertIsNone(rows[0]["ref_class"])
+        self.assertIsNone(rows[0]["invoke_status"])
+        self.assertEqual((rows[1]["ref_match_count"],rows[1]["invoke_match_count"]),(1,1))
+        self.assertEqual(rows[1]["ref_class"],"single")
+        self.assertEqual(rows[1]["invoke_status"],"active")
+        self.assertEqual((rows[2]["ref_match_count"],rows[2]["invoke_match_count"]),(0,0))
+
+    def test_invalid_text_child_id_never_supplies_status(self):
+        with closing(sqlite3.connect(self.db)) as c, c:
+            c.executescript("DROP TABLE ref_install;"
+                            "CREATE TABLE ref_install(idx,class,installed_status);"
+                            "INSERT INTO ref_install VALUES('5','text-id','ready');")
+        with patch.object(pocket,"DB",self.db):
+            rows=pocket.registry_search(types.SimpleNamespace(query="exact",kind="local",limit=1))
+        self.assertEqual(rows[0]["idx"],5)
+        self.assertEqual(rows[0]["ref_match_count"],0)
+        self.assertIsNone(rows[0]["ref_class"])
