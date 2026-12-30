@@ -30,6 +30,14 @@ The test-only numerical observations in tests/horizons.json come from [NASA/JPL 
 
 To compare a new export, select the OBSERVER table on coord@399 with COORD_TYPE=GEODETIC and SITE_COORD=0,51.4779,0. Use 2024-01-01 00:00 UTC through 2027-01-03 00:00 UTC, STEP_SIZE=61d, QUANTITIES=4, APPARENT=AIRLESS, ANG_FORMAT=DEG and CSV_FORMAT=YES. Target IDs are 10, 301, 199, 299, 499, 599, 699, 799 and 899 for the Sun, Moon and planets excluding Earth, in solar order. Retain only the UTC date and two numeric angles.
 
+For the ten crossing checks in tests/sky.test.mjs the same service was used with SITE_COORD=-74.006,40.7128,0 for New York. Sample the Sun and Moon every five minutes from 2026-06-21 04:00 UTC through 2026-06-22 04:00 UTC. Linearly interpolate the crossing times from the two samples bracketing each threshold. The ten derived UTC times in the test are rounded to seconds.
+
+## Calculation scope
+
+The sky engine implements geometric rotations, a truncated lunar series and precession formulas using the conventional elements described in Jean Meeus, *Astronomical Algorithms*, chapters 21, 25 and 47. Planet positions solve Kepler's equation from JPL Table 1 and apply one light-time iteration. Earth is approximated by the Earth-Moon barycenter. The sidereal rotation uses UTC as UT1 and assumes a fixed 69.184 seconds between TT and UTC for the orbital calculation. Star coordinates include precession and omit proper motion. There is no local weather, horizon mask, obstruction, light pollution or atmospheric model.
+
+Azimuth increases clockwise from true north. Airless topocentric center altitudes include ellipsoidal observer parallax. Solar and lunar crossings use conventional fixed center thresholds (−0.833° and −0.83° respectively). Actual refraction, lunar diameter, height and terrain shift these times. Local nights run noon to noon. A labelled light or observing window is a geometric planning interval. Avoid direct solar viewing. Do not rely on this tool for navigation or safety-critical operations.
+
 ## Reproduction
 
 The processed data is included for offline use. To reproduce it from matching archived editions, run `python3 -I -B field_atlas/data/convert.py SOURCE_DIR NEW_DIR`. The converter verifies all input hashes in its PINS table and never fetches or executes source files. For a deliberate data refresh, review upstream changes and attribution before updating the pins. Check the generated files against the table below.
