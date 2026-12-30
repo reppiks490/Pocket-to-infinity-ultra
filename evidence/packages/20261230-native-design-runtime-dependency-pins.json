@@ -1,0 +1,156 @@
+{
+  "observed_at": "2026-12-30T05:53:00Z",
+  "purpose": "Reconcile the four installed Python dependencies reported by ULTRA PR #20 against their exact official PyPI version metadata.",
+  "ultra_source_pin": "baa828c2e3a363840d8c7270c549f41ca1b3430a",
+  "provenance_blob": "3ab634f6b866746213cfe35beb1ceaa4f0881a2e",
+  "observed_local_metadata": {
+    "python-docx": {
+      "version": "1.2.0",
+      "license_expression": null,
+      "license": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    "xlsxwriter": {
+      "version": "3.3.5",
+      "license_expression": "BSD-2-Clause",
+      "license": null,
+      "license_classifiers": []
+    },
+    "openpyxl": {
+      "version": "3.1.5",
+      "license_expression": null,
+      "license": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    "reportlab": {
+      "version": "4.4.10",
+      "license_expression": null,
+      "license": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc.",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ]
+    }
+  },
+  "receipts": [
+    {
+      "route": "pypi.version",
+      "input_sha256": "180e65c24040c3441e7be25e9fae4864c71abe53963d9aeb099e22b9d625bd27",
+      "result_sha256": "114cdd3da2bf07c4d1d138ea03cf7c5fb27b006c4bd2fb626654f0de4a7918dc",
+      "request_id": "a487bb52-f902-4329-87b9-b5658e1b7e00",
+      "source_url": "https://pypi.org/pypi/XlsxWriter/3.3.5/json",
+      "records": {
+        "name": "xlsxwriter",
+        "version": "3.3.5",
+        "summary": "A Python module for creating Excel XLSX files.",
+        "requires_python": ">=3.8",
+        "requires_dist": null,
+        "project_urls": {
+          "Changelog": "https://github.com/jmcnamara/XlsxWriter/blob/main/Changes",
+          "Documentation": "https://xlsxwriter.readthedocs.io",
+          "Homepage": "https://github.com/jmcnamara/XlsxWriter",
+          "Issues": "https://github.com/jmcnamara/XlsxWriter/issues",
+          "Repository": "https://github.com/jmcnamara/XlsxWriter"
+        },
+        "license_expression": "BSD-2-Clause",
+        "license": null
+      }
+    },
+    {
+      "route": "pypi.version",
+      "input_sha256": "529f3b78eddb8d613049fceb00139740d263c09873f63cfc9941cc1cfb70445b",
+      "result_sha256": "519f1f733bf0a350609f4c6a191fe6bf159f682954e1914f24b733a376ce8d57",
+      "request_id": "59602699-bdaa-4466-8676-8803a6922671",
+      "source_url": "https://pypi.org/pypi/python-docx/1.2.0/json",
+      "records": {
+        "name": "python-docx",
+        "version": "1.2.0",
+        "summary": "Create, read, and update Microsoft Word .docx files.",
+        "requires_python": ">=3.9",
+        "requires_dist": [
+          "lxml>=3.1.0",
+          "typing_extensions>=4.9.0"
+        ],
+        "project_urls": {
+          "Changelog": "https://github.com/python-openxml/python-docx/blob/master/HISTORY.rst",
+          "Documentation": "https://python-docx.readthedocs.org/en/latest/",
+          "Homepage": "https://github.com/python-openxml/python-docx",
+          "Repository": "https://github.com/python-openxml/python-docx"
+        },
+        "license_expression": null,
+        "license": "MIT"
+      }
+    },
+    {
+      "route": "pypi.version",
+      "input_sha256": "d43dd809997d65206bb4cae66e7dc66e6aabaee3fed298a9a240f481c5e2d0cb",
+      "result_sha256": "c8e4201d8c011cde63df7e1d4651be39dfdf998db7038f60d054d64441c616d4",
+      "request_id": "f6552787-4941-48b0-8045-e2c8d7424e80",
+      "source_url": "https://pypi.org/pypi/openpyxl/3.1.5/json",
+      "records": {
+        "name": "openpyxl",
+        "version": "3.1.5",
+        "summary": "A Python library to read/write Excel 2010 xlsx/xlsm files",
+        "requires_python": ">=3.8",
+        "requires_dist": [
+          "et-xmlfile"
+        ],
+        "project_urls": {
+          "Documentation": "https://openpyxl.readthedocs.io/en/stable/",
+          "Homepage": "https://openpyxl.readthedocs.io",
+          "Source": "https://foss.heptapod.net/openpyxl/openpyxl",
+          "Tracker": "https://foss.heptapod.net/openpyxl/openpyxl/-/issues"
+        },
+        "license_expression": null,
+        "license": "MIT"
+      }
+    },
+    {
+      "route": "pypi.version",
+      "input_sha256": "55ecfa0b386e811427924a2a0bc1418933e0b329e06a2236a33cdaa49c927b54",
+      "result_sha256": "42a874c2ac69fbb9b0fe8cfec62c5964b0579b068631cb11bd2002f65927ad06",
+      "request_id": "8c171df8-d23d-4bd0-b417-953698ebc46c",
+      "source_url": "https://pypi.org/pypi/reportlab/4.4.10/json",
+      "records": {
+        "name": "reportlab",
+        "version": "4.4.10",
+        "summary": "The Reportlab Toolkit",
+        "requires_python": "<4,>=3.9",
+        "requires_dist": [
+          "pillow>=9.0.0",
+          "charset-normalizer",
+          "rl_accel<1.1,>=0.9.0; extra == \"accel\"",
+          "rl_renderPM<4.1,>=4.0.3; extra == \"renderpm\"",
+          "rlPyCairo<1,>=0.2.0; extra == \"pycairo\"",
+          "freetype-py<2.4,>=2.3.0; extra == \"pycairo\"",
+          "rlbidi; extra == \"bidi\"",
+          "uharfbuzz; extra == \"shaping\""
+        ],
+        "project_urls": {
+          "Homepage": "https://www.reportlab.com/"
+        },
+        "license_expression": null,
+        "license": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc."
+      }
+    }
+  ],
+  "checks": {
+    "all_observed_versions": true,
+    "all_reported_licenses": true,
+    "four_distinct": true,
+    "missing_version_refused": true
+  },
+  "negative": {
+    "route": "pypi.version",
+    "package": "XlsxWriter",
+    "observed": "INVALID_ARGUMENT"
+  },
+  "limits": [
+    "Reported version/license metadata matches the previously observed host distribution metadata, not an installed-file hash or archive signature.",
+    "Transitive requirements recorded as declared, not resolved or installed; no guarantee on new hosts.",
+    "No new route or package installation."
+  ]
+}
