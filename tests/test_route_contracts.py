@@ -339,3 +339,17 @@ class RouteContracts(unittest.TestCase):
             with self.assertRaises(pocket.Refusal) as err:pocket.bound("bound.fixture",None,False)
             self.assertEqual(err.exception.code,"CATALOG_QUERY_FAILED")
             bridge.assert_not_called()
+
+    def test_nonregular_catalog_never_falls_back_to_standalone_bridge(self):
+        app=self.db.parent/"app";app.mkdir()
+        (app/"MCPLaunch.py").write_text("# inert fixture")
+        directory=self.db.parent/"invalid-catalog";directory.mkdir()
+        dangling=self.db.parent/"dangling-catalog";dangling.symlink_to(self.db.parent/"missing")
+        for path in (directory,dangling):
+            with self.subTest(path=path.name),patch.object(pocket,"DB",path),patch.object(pocket,"APP",app),patch.object(pocket,"mcp_call",return_value={"status":"PLANNED"}) as bridge,contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaises(pocket.Refusal) as err:pocket.bound("bound.fixture",None,False)
+                self.assertEqual(err.exception.code,"CATALOG_UNAVAILABLE")
+                bridge.assert_not_called()
+        with patch.object(pocket,"DB",self.db.parent/"absent"),patch.object(pocket,"APP",app),patch.object(pocket,"mcp_call",return_value={"status":"PLANNED"}) as bridge,contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(pocket.bound("bound.fixture",None,False),0)
+            bridge.assert_called_once()

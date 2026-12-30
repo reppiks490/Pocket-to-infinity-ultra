@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 import sqlite3
+import stat
 import subprocess
 import sys
 import tempfile
@@ -257,9 +258,18 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
         return core.local("offline.call", {"id": route, "args": args, "mode": "execute" if run else "plan"})
     if activation.blocked({"name": route}):
         raise Refusal("POLICY_BLOCKED", "Route is subject to an explicit denial.")
-    if expected_idx is not None and not DB.is_file():
+    # A nonregular or unreadable catalog is not an absent standalone install.
+    try:
+        catalog_info = DB.lstat()
+    except FileNotFoundError:
+        catalog_info = None
+    except OSError:
+        raise Refusal("CATALOG_UNAVAILABLE", "Route catalog is unavailable.", 4) from None
+    if catalog_info is not None and not stat.S_ISREG(catalog_info.st_mode):
+        raise Refusal("CATALOG_UNAVAILABLE", "Route catalog is not a regular file.", 4)
+    if expected_idx is not None and catalog_info is None:
         raise Refusal("CATALOG_UNAVAILABLE", "Selected route catalog no longer exists.", 4)
-    if DB.is_file():
+    if catalog_info is not None:
         # Base identity and all conflicting invocation rows come from one
         # statement snapshot. The fallback ID must still designate this route.
         matches = route_rows("""SELECT r.idx AS _base_idx,r.kind AS _base_kind,
