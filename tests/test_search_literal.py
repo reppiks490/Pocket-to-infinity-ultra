@@ -13,7 +13,7 @@ class LiteralSearch(unittest.TestCase):
         try:
             conn.executescript("""CREATE TABLE records(idx INTEGER,kind TEXT,name TEXT,description TEXT,origin TEXT,url TEXT,status TEXT);
             CREATE TABLE ref_install(idx INTEGER,class TEXT,installed_status TEXT);
-            CREATE TABLE invoke_registry(idx INTEGER,invoke_status TEXT,installed_path TEXT,blocker TEXT);
+            CREATE TABLE invoke_registry(idx INTEGER,kind TEXT,name TEXT,invoke_status TEXT,installed_path TEXT,blocker TEXT);
             INSERT INTO records VALUES
              (1,'local','other','percent','fixture','','ready'),
              (2,'remote','literal%','x','fixture','','ready'),
@@ -61,9 +61,9 @@ class LiteralSearch(unittest.TestCase):
     def test_ambiguous_child_rows_do_not_multiply_search_results(self):
         with closing(sqlite3.connect(self.db)) as c, c:
             c.executescript("INSERT INTO ref_install VALUES(5,'a','ready'),(5,'b','blocked');"
-                            "INSERT INTO invoke_registry VALUES(5,'active','one',''),(5,'blocked','two','denied');"
+                            "INSERT INTO invoke_registry VALUES(5,'local','exact','active','one',''),(5,'local','exact','blocked','two','denied');"
                             "INSERT INTO ref_install VALUES(6,'single','ready');"
-                            "INSERT INTO invoke_registry VALUES(6,'active','safe','');")
+                            "INSERT INTO invoke_registry VALUES(6,'remote','exact','active','safe','');")
         with patch.object(pocket,"DB",self.db):
             rows=pocket.registry_search(types.SimpleNamespace(query="exact",kind=None,limit=3))
         self.assertEqual([r["idx"] for r in rows],[5,6,7])
@@ -89,7 +89,7 @@ class LiteralSearch(unittest.TestCase):
     def test_duplicate_base_ids_disclosed_without_consuming_limit(self):
         with closing(sqlite3.connect(self.db)) as c,c:
             c.executescript("INSERT INTO records VALUES(5,'remote','exact','conflict','fixture','','ready');"
-                            "INSERT INTO invoke_registry VALUES(5,'active','other','');")
+                            "INSERT INTO invoke_registry VALUES(5,'local','exact','active','other','');")
         with patch.object(pocket,"DB",self.db):
             rows=pocket.registry_search(types.SimpleNamespace(query="exact",kind=None,limit=3))
         self.assertEqual([r["idx"] for r in rows],[5,6,7])
@@ -108,3 +108,16 @@ class LiteralSearch(unittest.TestCase):
         self.assertEqual([r["idx"] for r in rows],[5,6,7])
         self.assertEqual(rows[0]["record_match_count"],2)
         self.assertIsNone(rows[0]["name"])
+
+    def test_mismatched_child_identity_cannot_supply_active_status(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.executescript("INSERT INTO invoke_registry VALUES(5,'local','EXACT','active','wrong','');"
+                            "INSERT INTO invoke_registry VALUES(6,'remote','exact','active','matched','');")
+        with patch.object(pocket,"DB",self.db):
+            results=pocket.registry_search(types.SimpleNamespace(query="exact",kind=None,limit=3))
+        self.assertEqual(results[0]["invoke_match_count"],1)
+        self.assertEqual(results[0]["invoke_identity_match"],0)
+        self.assertEqual(results[1]["invoke_identity_match"],1)
+        self.assertIsNone(results[0]["invoke_status"])
+        self.assertIsNone(results[0]["installed_path"])
+        self.assertEqual(results[1]["invoke_status"],"active")

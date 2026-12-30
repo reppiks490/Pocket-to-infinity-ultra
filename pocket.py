@@ -163,6 +163,8 @@ def registry_search(a):
                    AND idx IN (SELECT idx FROM selected WHERE typeof(idx)='integer' AND idx>=0) GROUP BY idx
              ), i AS (
                  SELECT idx,count(*) n,
+                        CASE WHEN count(*)=1 THEN max(kind) END AS kind,
+                        CASE WHEN count(*)=1 THEN max(name) END AS name,
                         CASE WHEN count(*)=1 THEN max(invoke_status) END AS invoke_status,
                         CASE WHEN count(*)=1 THEN max(installed_path) END AS installed_path,
                         CASE WHEN count(*)=1 THEN max(blocker) END AS blocker
@@ -172,9 +174,10 @@ def registry_search(a):
              SELECT r.idx,r.kind,r.name,r.description,r.origin,r.url,r.status,
                     CASE WHEN r.n=1 THEN f.ref_class END AS ref_class,
                     CASE WHEN r.n=1 THEN f.installed_status END AS installed_status,
-                    CASE WHEN r.n=1 THEN i.invoke_status END AS invoke_status,
-                    CASE WHEN r.n=1 THEN i.installed_path END AS installed_path,
-                    CASE WHEN r.n=1 THEN i.blocker END AS blocker,
+                    CASE WHEN r.n=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN i.invoke_status END AS invoke_status,
+                    CASE WHEN r.n=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN i.installed_path END AS installed_path,
+                    CASE WHEN r.n=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN i.blocker END AS blocker,
+                    CASE WHEN r.n=1 AND i.n=1 THEN CASE WHEN r.n=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN 1 ELSE 0 END END AS invoke_identity_match,
                     r.n AS record_match_count,coalesce(f.n,0) AS ref_match_count,coalesce(i.n,0) AS invoke_match_count
              FROM selected s JOIN r ON r.idx=s.idx
              LEFT JOIN f ON f.idx=r.idx LEFT JOIN i ON i.idx=r.idx
