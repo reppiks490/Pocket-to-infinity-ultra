@@ -15,6 +15,8 @@ This build adds first-party source. The repository owner retains the rights to t
 python3 -IBS pocket.py pilot counts
 python3 -IBS scripts/freeze_labs.py --check
 node --disable-proto=throw --disallow-code-generation-from-strings tests/lab_process.mjs
+node --disable-proto=throw --disallow-code-generation-from-strings tests/lab_science.mjs
+python3 -IBS tests/check_precision.py
 python3 -IBS tests/test_labs.py
 python3 -IBS tests/check_orbit.py
 python3 -IBS tests/check_orbit_native.py
@@ -31,6 +33,12 @@ env -i PATH="$PATH" LANG=C.UTF-8 TZ=UTC unshare --user --map-root-user --net pyt
 ```
 
 The 1,093 W08 examples used by the sweep are present in the exact verified archive, SHA-256 `29773b9d9cbec7ec42325de763709a3693409d14d01c714ee460f609e6d85027`. The transport checks that each MCP response is local, authorized only for local computation, corresponds to its request and has an intact result digest. It excludes 293 public-read entries. No blanket accuracy or semantic uniqueness claim follows. Compare the [execution ledger](receipts/t318-w08-sweep.json), [native replay](receipts/t318-native.json), [stdio replay](receipts/t318-mcp.json) and [device QA](receipts/t318-device.json). Each receipt describes its own checkpoint.
+
+The [measurement guide](ORBIT-MEASUREMENTS.md) and
+[reference register](../orbit/reference/README.md) describe the numeric
+extracts, their provenance and limitations. Only numerical facts and source
+identifiers are included in the reference library. The contribution contains
+no downloaded solver code.
 
 ## Rebuild the handoff
 

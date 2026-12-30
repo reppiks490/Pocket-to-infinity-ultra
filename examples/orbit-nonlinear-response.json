@@ -1,0 +1,216 @@
+{
+  "inputs": {
+    "family": "saturation",
+    "x": [
+      0,
+      0.25,
+      0.5,
+      1,
+      1.5,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "y": [
+      0.02,
+      1.66,
+      3.23,
+      5.44,
+      6.9,
+      8.01,
+      9.13,
+      9.57,
+      9.76,
+      9.91
+    ],
+    "weights": [],
+    "initial": [
+      9,
+      0.5
+    ],
+    "max_iterations": 120,
+    "levels": [
+      0.25,
+      1.5,
+      4
+    ],
+    "confidence": 0.95
+  },
+  "steps": [
+    {
+      "id": "fit",
+      "route": "response.fit",
+      "args": {
+        "x": {
+          "$input": "x"
+        },
+        "y": {
+          "$input": "y"
+        },
+        "weights": {
+          "$input": "weights"
+        },
+        "family": {
+          "$input": "family"
+        },
+        "initial": {
+          "$input": "initial"
+        },
+        "max_iterations": {
+          "$input": "max_iterations"
+        }
+      },
+      "checks": [
+        {
+          "path": [
+            "converged"
+          ],
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "route": "response.audit",
+      "args": {
+        "x": {
+          "$input": "x"
+        },
+        "y": {
+          "$input": "y"
+        },
+        "weights": {
+          "$input": "weights"
+        },
+        "family": {
+          "$input": "family"
+        },
+        "parameters": {
+          "$from": "fit",
+          "path": [
+            "parameters"
+          ]
+        }
+      },
+      "checks": [
+        {
+          "path": [
+            "stationary"
+          ],
+          "equals": true
+        },
+        {
+          "path": [
+            "sse"
+          ],
+          "near": {
+            "$from": "fit",
+            "path": [
+              "sse"
+            ]
+          },
+          "tolerance": 1e-06
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "route": "response.components",
+      "args": {
+        "family": {
+          "$input": "family"
+        },
+        "parameters": {
+          "$from": "fit",
+          "path": [
+            "parameters"
+          ]
+        },
+        "levels": {
+          "$input": "levels"
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "band",
+      "route": "response.band",
+      "args": {
+        "x": {
+          "$input": "x"
+        },
+        "y": {
+          "$input": "y"
+        },
+        "weights": {
+          "$input": "weights"
+        },
+        "family": {
+          "$input": "family"
+        },
+        "parameters": {
+          "$from": "fit",
+          "path": [
+            "parameters"
+          ]
+        },
+        "levels": {
+          "$input": "levels"
+        },
+        "confidence": {
+          "$input": "confidence"
+        }
+      },
+      "checks": [
+        {
+          "path": [
+            "df"
+          ],
+          "near": {
+            "$from": "fit",
+            "path": [
+              "df"
+            ]
+          },
+          "tolerance": 0
+        },
+        {
+          "path": [
+            "rows",
+            0,
+            "estimate"
+          ],
+          "near": {
+            "$from": "parts",
+            "path": [
+              "rows",
+              0,
+              "estimate"
+            ]
+          },
+          "tolerance": 1e-08
+        }
+      ]
+    }
+  ],
+  "return": {
+    "fit": {
+      "$from": "fit",
+      "path": []
+    },
+    "audit": {
+      "$from": "audit",
+      "path": []
+    },
+    "parts": {
+      "$from": "parts",
+      "path": []
+    },
+    "band": {
+      "$from": "band",
+      "path": []
+    }
+  }
+}

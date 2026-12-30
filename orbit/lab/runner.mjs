@@ -1,6 +1,9 @@
 /* Private single-calculation transport. The command accepts one frame and no paths. */
 import "./core.js";
 import "./process.js";
+import "./numeric.js";
+import "./instrument.js";
+import "./response.js";
 import {stdin,stdout,argv} from "node:process";
 
 try {

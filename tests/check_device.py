@@ -4,6 +4,7 @@ Uses existing Playwright and Chromium. No installation, outbound fetch or server
 """
 import hashlib
 import json
+import math
 from pathlib import Path
 import shutil
 import sys
@@ -26,6 +27,24 @@ def run():
     browser_binary = shutil.which("chromium") or shutil.which("chromium-browser")
     assert browser_binary, "This verification uses a pre-existing Chromium."
     requests, errors, files, proofs = [], [], {}, {}
+    roundoff = []
+    def compare(actual,expected,numeric=False):
+        if type(actual) is dict:
+            assert type(expected) is dict and actual.keys()==expected.keys()
+            for name in actual:
+                compare(actual[name],expected[name],numeric)
+        elif type(actual) is list:
+            assert type(expected) is list and len(actual)==len(expected)
+            for x,y in zip(actual,expected):
+                compare(x,y,numeric)
+        elif numeric and type(actual) in (float,int) and type(expected) in (float,int) and (
+                type(actual) is float or type(expected) is float):
+            # V8 versions may use different implementations of exp, log and pow.
+            assert math.isclose(actual,expected,rel_tol=1e-11,abs_tol=1e-12),(actual,expected)
+            if actual!=expected:
+                roundoff.append(abs(actual-expected)/max(1,abs(actual),abs(expected)))
+        else:
+            assert type(actual)==type(expected) and actual==expected,(actual,expected)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=browser_binary, headless=True,
                                      args=["--disable-background-networking"])
@@ -51,7 +70,9 @@ def run():
             assert result["status"]=="EXECUTED"
             planned = runner.plan(flow)
             actual = runner.run(flow,planned["plan_sha256"],key)
-            assert actual["status"]=="EXECUTED" and actual["result"]==result["result"]
+            assert actual["status"]=="EXECUTED"
+            compare(actual["result"],result["result"],key in {
+                "calibration_curve","calibration_unknown","nonlinear_response"})
             assert len(actual["steps"])==len(result["steps"])
             proofs[key]={"steps":len(result["steps"]),
                 "checks":sum(x["checks"] for x in result["steps"]),"output_sha256":actual["result_sha256"]}
@@ -103,6 +124,66 @@ def run():
         page.click("#logSample")
         page.click("#logRun")
         assert page.is_visible("#labDownloads")
+        page.click('[data-lab="science"]')
+        page.click("#sciRun")
+        fits()
+        curve=replay("calibration_curve")
+        assert curve["audit"]["stationary"] and curve["replicates"]["status"]=="ESTIMATED"
+        assert len(curve["band"]["rows"])==121
+        page.click("#sciInverse summary")
+        page.fill("#sciReadings","4,7")
+        page.click("#sciRecover")
+        assert len(replay("calibration_unknown")["inverse"]["readings"])==2
+        references=json.loads((ROOT/"orbit/reference/nist-measurements.json").read_text())
+        compared=0
+        for ref in references:
+            page.select_option("#sciRef",ref["id"])
+            page.click("#sciLoad")
+            for i in range(len(ref.get("starts",[0]))):
+                if i:
+                    page.click("#sciAlt")
+                page.click("#sciRun")
+                assert page.is_visible("#labDownloads"),(ref["id"],page.inner_text("#labNotice"))
+                review=json.loads(page.text_content("#labJson"))["result"]
+                actual=review["fit"].get("parameters") or review["fit"]["coefficients"]
+                certified=ref["certified"]["parameters"]
+                assert len(actual)==len(certified)
+                assert max(abs(a/b-1) for a,b in zip(actual,certified))<1e-6,ref["id"]
+                assert page.locator("#labOutput svg").count()==2
+                assert review["audit"]["stationary"] is True
+                compared+=1
+                fits()
+        assert compared==30
+        page.select_option("#sciRef","Gauss3")
+        page.click("#sciLoad")
+        page.click("#sciRun")
+        nonlinear=replay("nonlinear_response")
+        assert nonlinear["fit"]["converged"] and nonlinear["fit"]["df"]==242
+        assert "certified" not in download("labWorkflow","pocket-workflow.json").decode()
+        page.locator("#sciLevel").press("End")
+        assert "At 250" in page.inner_text("#labOutput")
+        report=download("labReport","pocket-report.html").decode()
+        assert "At 250" in report and "<input" not in report and "<script" not in report
+        for width in (320,390,1280):
+            page.set_viewport_size({"width":width,"height":844})
+            fits()
+        page.set_viewport_size({"width":390,"height":844})
+        page.fill("#sciInitial","1,2")
+        page.click("#sciRun")
+        assert not page.is_visible("#labDownloads")
+        page.set_input_files("#sciFile",{"name":"private-batch.csv","mimeType":"text/csv",
+            "buffer":b"weight,reading,level\n10,1,0\n1,4,1\n1,8,2\n1,9,3\n"})
+        page.wait_for_function("!document.getElementById('sciRun').disabled")
+        page.select_option("#sciFamily","polynomial")
+        page.fill("#sciDegree","1")
+        page.click("#sciRun")
+        flow=download("labWorkflow","pocket-workflow.json").decode()
+        assert "private-batch" not in flow and "NIST" not in page.inner_text("#labOutput")
+        assert json.loads(flow)["inputs"]["weights"]==[10,1,1,1]
+        page.fill("#sciText","x,y\n0,0\n1,2\n2,NaN\n")
+        page.click("#sciMap")
+        page.click("#sciRun")
+        assert not page.is_visible("#labDownloads")
         page.click('[data-lab="tools"]')
         page.select_option("#labTool","process.variants")
         page.fill("#toolData",'{"unfinished":5}')
@@ -119,13 +200,17 @@ def run():
             page.click("#toolRun")
             assert page.is_visible("#labDownloads"),(name,page.inner_text("#labNotice"))
             device=json.loads(page.text_content("#labJson"))
-            assert device["result"] == catalog.execute(name,catalog.examples[name]),name
+            compare(device["result"],catalog.execute(name,catalog.examples[name]),
+                    name.startswith(("instrument.","response.")))
             fits()
         assert not errors and not requests,(errors,requests)
         version=browser.version
         browser.close()
     return dict(chromium=version,css_widths=[320,390,1280],physical_phone=False,
-                on_device_equal_to_local=len(names),workflow_proofs=proofs,
+                on_device_equal_to_local=len(names),workflow_proofs=proofs,nist_fits_checked=compared,
+                float_comparison=dict(relative_tolerance=1e-11,absolute_tolerance=1e-12,
+                    nonidentical_floats=len(roundoff),max_difference_over_max_one_or_magnitude=max(roundoff,default=0),
+                    exact_integer_counts_and_flags=True),
                 verified_downloads=sorted(files),invalid_inputs_clear_previous_output=True,
                 html_escaped=True,scriptless_report=True,filename_omitted=True,
                 network_requests=len(requests),page_errors=len(errors),

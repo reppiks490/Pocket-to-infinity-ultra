@@ -179,7 +179,57 @@ def process_observe():
     return stages[:-2],{k:v for k,v in outputs.items() if k not in {"first","repair"}}
 
 
+def calibration_curve():
+    base={k:arg(k) for k in ("x","y","weights")}
+    config={**base,"degree":arg("degree")}
+    model=ref("fit","model")
+    stages=[
+        step("fit","instrument.polynomial",config),
+        step("audit","instrument.audit",{**base,"model":model},
+             dict(path=["stationary"],equals=True)),
+        step("influence","instrument.influence",config),
+        step("replicates","instrument.lack_of_fit",config),
+        step("prediction","instrument.predict",dict(model=model,levels=arg("levels"),allow_extrapolation=False),
+             dict(path=["extrapolated"],equals=0)),
+        step("band","instrument.band",{**config,"levels":arg("levels"),"confidence":arg("confidence")},
+             dict(path=["df"],near=ref("fit","df"),tolerance=0),
+             dict(path=["rows",0,"estimate"],near=ref("prediction","rows",0,"response"),tolerance=1e-8))
+    ]
+    return stages,{s["id"]:ref(s["id"]) for s in stages}
+
+
+def calibration_unknown():
+    stages,_=calibration_curve()
+    stages=stages[:2]+[step("inverse","instrument.inverse",
+        dict(model=ref("fit","model"),readings=arg("readings")))]
+    return stages,{s["id"]:ref(s["id"]) for s in stages}
+
+
+def nonlinear_response():
+    config={k:arg(k) for k in ("x","y","weights","family")}
+    params=ref("fit","parameters")
+    stages=[
+        step("fit","response.fit",{**config,"initial":arg("initial"),"max_iterations":arg("max_iterations")},
+             dict(path=["converged"],equals=True)),
+        step("audit","response.audit",{**config,"parameters":params},dict(path=["stationary"],equals=True),
+             dict(path=["sse"],near=ref("fit","sse"),tolerance=1e-6)),
+        step("parts","response.components",dict(family=arg("family"),parameters=params,levels=arg("levels"))),
+        step("band","response.band",{**config,"parameters":params,"levels":arg("levels"),"confidence":arg("confidence")},
+             dict(path=["df"],near=ref("fit","df"),tolerance=0),
+             dict(path=["rows",0,"estimate"],near=ref("parts","rows",0,"estimate"),tolerance=1e-8))
+    ]
+    return stages,{s["id"]:ref(s["id"]) for s in stages}
+
+
 RECIPES={
+    "calibration_curve":("Fit a weighted calibration, test stationarity, check replicate noise and estimate intervals.",
+        dict(x="array",y="array",weights="array",degree="integer",levels="array",confidence="number"),calibration_curve),
+    "calibration_unknown":("Infer possible levels from instrument readings without assuming the curve is one-to-one.",
+        dict(x="array",y="array",weights="array",degree="integer",readings="array"),calibration_unknown),
+    "nonlinear_response":("Fit a response model and independently check parameter sensitivity and pointwise intervals.",
+        dict(x="array",y="array",weights="array",family="string",initial="array",max_iterations="integer",
+             levels="array",confidence="number"),nonlinear_response),
+
     "process_observe":("Discover workflow variants, waits and resource overlaps without an expected model.",
         dict(table="object",columns="object",clock="string"),process_observe),
     "process_review":("Audit case event logs against a process model, find wait hotspots, measure rework and compute least-cost corrections.",

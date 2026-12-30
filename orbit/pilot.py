@@ -106,13 +106,15 @@ def atlas(catalog):
     page=bounded_file(ROOT/"orbit"/"atlas.html",200000).decode()
     require(page.count("__POCKET_ENTRIES__")==1)
     device_recipes={}
-    for name in ("process_review","process_observe"):
+    for name in ("process_review","process_observe","calibration_curve","calibration_unknown","nonlinear_response"):
         stages,outputs=RECIPES[name][2]()
         device_recipes[name]={"steps":stages,"return":outputs}
     bindings=encode(device_recipes).decode().replace("<",r"\u003c")
+    reference=bounded_file(ROOT/"orbit/reference/nist-measurements.json",250000).decode().replace("<",r"\u003c")
     return (page.replace("__LAB_STYLES__",bounded_file(labs.HERE/"lab.css",100000).decode())
             .replace("__LAB_PANEL__",bounded_file(labs.HERE/"panel.html",200000).decode())
             .replace("__LAB_SOURCES__",labs.browser_sources())
+            .replace("__LAB_REFERENCE__",reference)
             .replace("__DEVICE_RECIPES__",bindings)
             .replace("__POCKET_ENTRIES__",data))
 

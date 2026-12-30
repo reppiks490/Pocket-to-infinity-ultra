@@ -36,7 +36,9 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(counts["ids"],264+counts["on_device"])
         self.assertEqual(counts["by_engine"]["process"],18)
         self.assertEqual(counts["overlap_ids_removed"],76)
-        self.assertEqual(counts["workflows"],12)
+        self.assertEqual(counts["by_engine"]["instrument"],13)
+        self.assertEqual(counts["by_engine"]["response"],7)
+        self.assertEqual(counts["workflows"],15)
         self.assertNotIn("public_read",counts["by_engine"])
 
     def test_new_utility_and_diagram_workflows_are_typed_and_composed(self):

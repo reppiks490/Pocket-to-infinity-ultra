@@ -40,8 +40,13 @@ includes a full local W08 sweep, packaging commands and dependencies.
 All 1,093 local W08 example calls returned verified result digests. Four
 IDs overlap the source. The combined total is 1,371 registered IDs,
 including the forecast review study. Semantic overlap remains unaudited.
-Physical handset testing, additional science workflows and task comparisons
-remain open. Do not treat the inventory as a proof of general task accuracy.
+The [measurement lab](reports/ORBIT-MEASUREMENTS.md) adds 20 calculations
+and three workflows. The updated total is 302 Orbit IDs with 38 available
+directly in Atlas. Attaching the pinned W08 runtime yields 1,391 IDs,
+including the same single study. All 18 NIST reference datasets and 30
+fitted cases are reproducible offline from the numeric extracts.
+Physical handset testing and broader task comparisons remain open.
+Do not treat the inventory as a proof of general task accuracy.
 
 ## Prior checkpoint · T-013 local image studio
 

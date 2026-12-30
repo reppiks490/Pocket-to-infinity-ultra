@@ -1,0 +1,232 @@
+{
+  "inputs": {
+    "x": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5
+    ],
+    "y": [
+      1.02,
+      0.96,
+      2.91,
+      3.08,
+      5.12,
+      4.94,
+      6.96,
+      7.14,
+      8.95,
+      9.08,
+      10.89,
+      10.97
+    ],
+    "weights": [],
+    "degree": 2,
+    "levels": [
+      0.25,
+      2.5,
+      4.75
+    ],
+    "confidence": 0.95
+  },
+  "steps": [
+    {
+      "id": "fit",
+      "route": "instrument.polynomial",
+      "args": {
+        "x": {
+          "$input": "x"
+        },
+        "y": {
+          "$input": "y"
+        },
+        "weights": {
+          "$input": "weights"
+        },
+        "degree": {
+          "$input": "degree"
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "audit",
+      "route": "instrument.audit",
+      "args": {
+        "x": {
+          "$input": "x"
+        },
+        "y": {
+          "$input": "y"
+        },
+        "weights": {
+          "$input": "weights"
+        },
+        "model": {
+          "$from": "fit",
+          "path": [
+            "model"
+          ]
+        }
+      },
+      "checks": [
+        {
+          "path": [
+            "stationary"
+          ],
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "influence",
+      "route": "instrument.influence",
+      "args": {
+        "x": {
+          "$input": "x"
+        },
+        "y": {
+          "$input": "y"
+        },
+        "weights": {
+          "$input": "weights"
+        },
+        "degree": {
+          "$input": "degree"
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "replicates",
+      "route": "instrument.lack_of_fit",
+      "args": {
+        "x": {
+          "$input": "x"
+        },
+        "y": {
+          "$input": "y"
+        },
+        "weights": {
+          "$input": "weights"
+        },
+        "degree": {
+          "$input": "degree"
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "prediction",
+      "route": "instrument.predict",
+      "args": {
+        "model": {
+          "$from": "fit",
+          "path": [
+            "model"
+          ]
+        },
+        "levels": {
+          "$input": "levels"
+        },
+        "allow_extrapolation": false
+      },
+      "checks": [
+        {
+          "path": [
+            "extrapolated"
+          ],
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "band",
+      "route": "instrument.band",
+      "args": {
+        "x": {
+          "$input": "x"
+        },
+        "y": {
+          "$input": "y"
+        },
+        "weights": {
+          "$input": "weights"
+        },
+        "degree": {
+          "$input": "degree"
+        },
+        "levels": {
+          "$input": "levels"
+        },
+        "confidence": {
+          "$input": "confidence"
+        }
+      },
+      "checks": [
+        {
+          "path": [
+            "df"
+          ],
+          "near": {
+            "$from": "fit",
+            "path": [
+              "df"
+            ]
+          },
+          "tolerance": 0
+        },
+        {
+          "path": [
+            "rows",
+            0,
+            "estimate"
+          ],
+          "near": {
+            "$from": "prediction",
+            "path": [
+              "rows",
+              0,
+              "response"
+            ]
+          },
+          "tolerance": 1e-08
+        }
+      ]
+    }
+  ],
+  "return": {
+    "fit": {
+      "$from": "fit",
+      "path": []
+    },
+    "audit": {
+      "$from": "audit",
+      "path": []
+    },
+    "influence": {
+      "$from": "influence",
+      "path": []
+    },
+    "replicates": {
+      "$from": "replicates",
+      "path": []
+    },
+    "prediction": {
+      "$from": "prediction",
+      "path": []
+    },
+    "band": {
+      "$from": "band",
+      "path": []
+    }
+  }
+}
