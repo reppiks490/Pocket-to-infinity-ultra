@@ -1,3 +1,4 @@
+from contextlib import closing
 import pathlib, sqlite3, tempfile, types, unittest, sys
 from unittest.mock import patch
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
@@ -48,3 +49,11 @@ class LiteralSearch(unittest.TestCase):
                 pocket.registry_search(types.SimpleNamespace(query="literal\x00suffix",kind=None,limit=20))
             self.assertEqual(err.exception.code,"INPUT_INVALID")
             rows.assert_not_called()
+
+    def test_exact_case_rank_independent_of_catalog_collation(self):
+        with closing(sqlite3.connect(self.db)) as c, c:
+            c.executescript("ALTER TABLE records RENAME TO old_records;"
+                            "CREATE TABLE records(idx INTEGER,kind TEXT,name TEXT COLLATE NOCASE,description TEXT,origin TEXT,url TEXT,status TEXT);"
+                            "INSERT INTO records SELECT * FROM old_records;"
+                            "INSERT INTO records VALUES(0,'local','EXACT','x','fixture','','ready');")
+        self.assertEqual(self.search("exact"), [5,6,0,7])

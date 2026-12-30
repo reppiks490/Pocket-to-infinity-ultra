@@ -139,7 +139,7 @@ def registry_search(a):
     if a.kind:
         sql += " AND r.kind=?"
         args.append(a.kind)
-    sql += " ORDER BY CASE WHEN r.name=? THEN 0 WHEN r.kind='local' THEN 1 WHEN r.kind='remote' THEN 2 ELSE 3 END,r.idx LIMIT ?"
+    sql += " ORDER BY CASE WHEN r.name COLLATE BINARY=? THEN 0 WHEN r.kind='local' THEN 1 WHEN r.kind='remote' THEN 2 ELSE 3 END,r.idx LIMIT ?"
     return rows(sql, [*args, a.query, a.limit])
 
 
