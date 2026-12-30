@@ -1,0 +1,66 @@
+{
+  "source": "cee49ec3c8f50781b9c6849ca183fe63f8c6b8e4",
+  "source_blob": "344e028e56742580bf65ddabe28f47f7ece5f6ef",
+  "scope": "Two existing native IDs ported to web; not new distinct ULTRA IDs.",
+  "routes": [
+    {
+      "name": "caption.transcript",
+      "description": "Group supplied timed captions into text paragraphs at explicit pauses.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cues": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 128
+          },
+          "pauseMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 360000000
+          }
+        },
+        "required": [
+          "cues",
+          "pauseMs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "caption.segment",
+      "description": "Wrap supplied transcript into estimated timed cues by code-point width and character weights; no audio inference or hyphen-specific splitting.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 12000
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 359999999
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 120
+          },
+          "lines": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          }
+        },
+        "required": [
+          "text",
+          "durationMs",
+          "width",
+          "lines"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
