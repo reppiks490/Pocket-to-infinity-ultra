@@ -8,7 +8,8 @@ export function assessRecovery(e) {
   if (archiveTime === null || activationTime === null) issues.push("TIMESTAMP_UNCONFIRMED");
   else if (archiveTime < activationTime && e.postSnapshotDeltaVerified !== true) issues.push("POST_SNAPSHOT_ACTIVATION_NOT_ACCOUNTED");
   if (!count(e.expectedParts) || e.expectedParts === 0 || !count(e.verifiedParts) || e.verifiedParts !== e.expectedParts || e.wholeArchiveDigestVerified !== true) issues.push("ARCHIVE_INTEGRITY_UNPROVEN");
-  if (e.privateStorageVerified !== true) issues.push("PRIVATE_STORAGE_UNPROVEN");
+  if (e.storageAudienceVerified !== true) issues.push("STORAGE_AUDIENCE_UNPROVEN");
+  if (e.publicContentSanitized !== true) issues.push("PUBLIC_CONTENT_SANITIZATION_UNPROVEN");
   if (e.fullSourceVerified !== true || e.catalogDatabaseVerified !== true) issues.push("BODY_NOT_RESTORED");
   if (e.freshHostExecutionVerified !== true) issues.push("FRESH_HOST_EXECUTION_UNPROVEN");
   if (e.baselineReconciliationVerified !== true) issues.push("BASELINE_RECONCILIATION_UNPROVEN");
