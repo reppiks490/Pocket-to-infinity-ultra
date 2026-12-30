@@ -43,7 +43,7 @@ def route_label_valid(value):
                and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value)))
 
 
-def rows(sql, args=()):
+def rows(sql, args=(), *, required_tables=()):
     if not DB.is_file() or DB.resolve() != DB:
         raise Refusal("CATALOG_UNAVAILABLE", "Restore the verified body for registry records. Offline ULTRA tools remain available.", 4)
     with_db = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True, timeout=5)
@@ -51,6 +51,11 @@ def rows(sql, args=()):
     try:
         with_db.execute("PRAGMA trusted_schema=OFF")
         with_db.execute("PRAGMA query_only=ON")
+        if required_tables:
+            with_db.execute("BEGIN")
+            kinds = dict(with_db.execute("SELECT name,type FROM pragma_table_list WHERE schema='main'"))
+            if any(kinds.get(table) != "table" for table in required_tables):
+                raise sqlite3.DatabaseError("Required ordinary table missing")
         # Use the same admission policy in discovery, before applying LIMIT.
         with_db.create_function("pocket_policy_blocked", 4,
             lambda idx, name, installed_path, entrypoint: int(activation.blocked({
@@ -187,7 +192,7 @@ def route_metadata_valid(row):
 
 def route_rows(sql, args=()):
     try:
-        return rows(sql, args)
+        return rows(sql, args, required_tables=("records", "invoke_registry"))
     except (sqlite3.Error, UnicodeError, OSError):
         raise Refusal("CATALOG_QUERY_FAILED", "Route catalog could not establish a binding.", 4) from None
 

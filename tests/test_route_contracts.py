@@ -439,3 +439,24 @@ class RouteContracts(unittest.TestCase):
                 with self.assertRaises(pocket.Refusal) as err:pocket.bound(key,None,False)
                 self.assertEqual(err.exception.code,"INPUT_INVALID")
                 rows.assert_not_called();local.assert_not_called();bridge.assert_not_called()
+
+    def test_view_substitution_cannot_supply_route_admission(self):
+        for table in ("records","invoke_registry"):
+            with self.subTest(table=table),closing(sqlite3.connect(self.db)) as c,c:
+                c.execute(f"ALTER TABLE {table} RENAME TO backing")
+                c.execute(f"CREATE VIEW {table} AS SELECT * FROM backing")
+                c.commit()
+                try:
+                    a=self.args([]);a.id="3";a.run=True
+                    with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect",return_value={"dir":"fixture"}) as inspect,patch.object(activation,"smoke",return_value={"exit_code":0}) as smoke,patch.object(pocket,"mcp_call",return_value={"status":"PLANNED"}) as bridge,contextlib.redirect_stdout(io.StringIO()):
+                        with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
+                        self.assertEqual(err.exception.code,"CATALOG_QUERY_FAILED")
+                        with self.assertRaises(pocket.Refusal) as err:pocket.bound("bound.fixture",None,False)
+                        self.assertEqual(err.exception.code,"CATALOG_QUERY_FAILED")
+                        inspect.assert_not_called();smoke.assert_not_called();bridge.assert_not_called()
+                finally:
+                    c.execute(f"DROP VIEW {table}")
+                    c.execute(f"ALTER TABLE backing RENAME TO {table}")
+        with patch.object(pocket,"DB",self.db),patch.object(pocket,"mcp_call",return_value={"status":"PLANNED"}) as bridge,contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(pocket.bound("bound.fixture",None,False),0)
+            bridge.assert_called_once()
