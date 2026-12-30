@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-12-30T19:22:00Z",
+  "base": "b930ff7dd23d72e4b2a17b3748186106d1f908e6",
+  "source": "https://power.larc.nasa.gov/docs/methodology/data/sources_hydrology/",
+  "reference": "https://power.larc.nasa.gov/docs/referencing/",
+  "input": {
+    "community": "SB",
+    "parameter": "ALLSKY_SFC_SW_DWN"
+  },
+  "daily": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "EXECUTED",
+    "route": "nasa_power.daily_parameters",
+    "attempted": true,
+    "input_sha256": "e15bc071db2d76ace5e10c6e092b1444bd0b2d81a536c2c7bd65eaba24ca7324",
+    "result_sha256": "a027232eb91f94ed3184d4d16aa35636625e2e47f3a5005465918bcc3b51fde0",
+    "evidence_grade": "observed_public_rest",
+    "duration_ms": 365,
+    "request_id": "61ef8c8c-e227-4c91-9ca6-857358af5ed0",
+    "result": {
+      "source_url": "https://power.larc.nasa.gov/api/system/manager/parameters?community=SB&temporal=DAILY&parameter=ALLSKY_SFC_SW_DWN",
+      "source_provider": "power.larc.nasa.gov",
+      "records": {
+        "code": "ALLSKY_SFC_SW_DWN",
+        "community": "SB",
+        "temporal": "DAILY",
+        "name": "All Sky Surface Shortwave Downward Irradiance",
+        "units": "W m-2",
+        "type": "RADIATION",
+        "calculated": false,
+        "source_attribution": "NASA Langley Research Center POWER Project",
+        "referencing_guide": "https://power.larc.nasa.gov/docs/referencing/"
+      },
+      "returned_count": 1
+    }
+  },
+  "monthly": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "PROVIDER_FAILED",
+    "route": "nasa_power.monthly_parameters",
+    "attempted": false,
+    "detail": "Public endpoint busy or cooling down"
+  },
+  "negative": {
+    "input": {
+      "community": 123,
+      "parameter": "ALLSKY_SFC_SW_DWN"
+    },
+    "result": {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "REFUSED",
+      "route": "nasa_power.daily_parameters",
+      "attempted": false,
+      "detail": "Invalid text"
+    }
+  },
+  "finding": "SB daily returned W m-2 (irradiance, not accumulated energy). Monthly request not attempted due to provider cooldown; no monthly unit parity assertion, no observations or locations retrieved, no retries this run. Existing routes, no new executable count."
+}
