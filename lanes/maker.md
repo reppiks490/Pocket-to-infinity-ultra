@@ -16,3 +16,9 @@ Checkpoint 2 integrates main 24562fd and delivers Pocket-Maker.html.
 106 example calls passed both the offline browser worker and Maker MCP.
 The UI can open a project, edit and orbit a model, chain tools and save a ZIP.
 The next checkpoint connects the shared gateway and adds an offline Home Screen entry.
+Checkpoint 3 connects 115 Maker examples through the 382-operation unified
+gateway. Includes 355 NIST constant records, nine reference calculations, and
+a separate launcher for the 155 Maker and Signal tools usable in a browser.
+The offline test rejected a mismatched icon and reopened both apps, a saved
+tool and an individual deep link after server shutdown. The combined legacy
+regression and handoff are pending. Meridian retains the lane.

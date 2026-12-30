@@ -5,11 +5,12 @@ import {projects} from './projects.mjs'
 import {sketch} from './sketch.mjs'
 import {solid} from './solid.mjs'
 import {shop} from './shop.mjs'
+import {reference} from './reference.mjs'
 import {letter} from './letter.mjs'
 import {exchange} from './exchange.mjs'
 
 const registry=new Map()
-for(const t of [...projects,...sketch,...solid,...shop,...letter,...exchange]){
+for(const t of [...projects,...sketch,...solid,...shop,...reference,...letter,...exchange]){
  check(!registry.has(t.id)&&/^[a-z]+\.[a-z0-9_]+$/.test(t.id),'Conflicting operation')
  registry.set(t.id,t)
 }

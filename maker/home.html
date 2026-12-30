@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pocket">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self'; frame-src 'self' blob:; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Pocket to Infinity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090b19;color:#f7f8ff;font:16px/1.45 system-ui,sans-serif;color-scheme:dark}
+[hidden]{display:none!important}button,input{font:inherit;color:inherit;min-height:44px;min-width:0;border-radius:13px;border:1px solid #313758;background:#141932;padding:10px 14px}
+button{cursor:pointer;font-size:14px;font-weight:600}button:hover,button:focus-visible,input:focus-visible{outline:2px solid #8af9d1}
+main{max-width:900px;margin:auto;padding:max(env(safe-area-inset-top),18px) 16px 60px}
+header,nav,.head,section{display:flex;gap:8px;align-items:center}header,.head{justify-content:space-between}
+header{font-size:17px;font-weight:700;letter-spacing:-.3px}header span{display:flex;gap:8px;align-items:center}header svg{width:34px}
+#state{color:#b8bdde;font-size:12px;font-weight:450}#state.ok{color:#80efd4}
+h1{font-size:clamp(29px,5vw,42px);letter-spacing:-1.4px;line-height:1.15;margin:30px 0 20px}
+#featured{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+#featured button{position:relative;overflow:hidden;height:184px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:16px;background:radial-gradient(ellipse at 70% 0%,#095058,#111931 80%);border-color:#224759}
+#featured button+button{background:radial-gradient(ellipse at 60% 0%,#4a397b,#181731 80%);border-color:#413964}
+#featured svg{align-self:center;width:100%;height:96px}#featured b{font-size:21px;letter-spacing:-.6px}
+small,footer,summary{color:#abb3d2;font-size:13px;font-weight:400}input{width:100%;background:#11162b;font-size:16px;padding:14px}nav{overflow-x:auto;padding:10px 0 14px}
+nav button{flex:none;background:transparent}nav [aria-pressed=true]{background:#cff9eb;color:#102433}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 22px}
+section{border-top:1px solid #262c46;min-width:0}section button{border:0;background:transparent;padding:14px 4px;text-align:left;flex:1;line-height:1.35;font-size:16px}section small{display:block;margin-top:4px}
+section .pin{flex:0 0 48px;text-align:center;color:#ffcf83;font-size:13px}
+details{padding:20px 0}summary{cursor:pointer;font-size:15px}details p{font-size:14px;color:#c5c9dc}
+#workspace{height:100dvh;display:flex;flex-direction:column}.head{padding:max(env(safe-area-inset-top),6px) 12px 6px;border-bottom:1px solid #282a45}
+.head span{font-size:14px;color:#c9cce0}iframe{width:100%;border:0;flex:1}
+</style>
+</head>
+<body>
+<main id="menu">
+<header><span><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M22 16C10 -4 2 5 2 16s8 20 20 0S42 5 42 16 34 36 22 16Z" stroke="#86e8cc" stroke-width="3" fill="none"/><circle cx="31" cy="4" r="3" fill="#ffc56b"/></svg>Pocket to Infinity</span><span id="state" role="status">Local tools</span></header>
+<h1>Your workbench</h1>
+<div id="featured">
+<button id="maker"><svg viewBox="0 0 160 94" aria-hidden="true"><g transform="translate(80 43) scale(1 .7)" fill="none" stroke="#7cefd5"><circle r="50" stroke-dasharray="3 4" opacity=".5"/><g transform="rotate(15)"><path id="gear" fill="#135965" stroke-width="2"/><circle r="15" fill="#0b2736" stroke-width="2"/><circle r="29" stroke-dasharray="2 4"/></g></g></svg><b>Maker</b><small>Design and build</small></button>
+<button id="signal"><svg viewBox="0 0 160 94" id="waves" aria-hidden="true"></svg><b>Signal Lab</b><small>Analyze recordings</small></button>
+</div>
+<input id="query" type="search" maxlength="160" placeholder="Find a tool" aria-label="Search offline tools">
+<nav id="filters" aria-label="Tool groups"></nav>
+<div id="list"></div>
+<details><summary>Use Pocket offline on iPhone</summary><p>On the hosted HTTPS page, wait for “Available offline”. In Safari tap Share, then Add to Home Screen. Open Pocket from its icon while online once and check the status there. The browser can evict stored files. Save important designs as project ZIPs.</p><p>Pinning remembers only tool IDs on this device. Returning home keeps the active tool in memory. Opening a different tool starts a fresh example.</p></details>
+<footer id="count"></footer>
+</main>
+<div id="workspace" hidden><div class="head"><button id="home">‹ Home</button><span id="label"></span></div>
+<iframe id="app" title="Pocket workbench" allow="clipboard-write 'none'"></iframe></div>
+<script>
+'use strict'
+const packs=/*PACKS*/
+const entries=/*ENTRIES*/
+const $=id=>document.getElementById(id)
+const known=new Map(entries.map(t=>[t.id,t]))
+const pins=new Set()
+try{
+ const saved=JSON.parse(localStorage.getItem('pocket.maker.pins')||'[]')
+ if(Array.isArray(saved))for(const id of saved)if(known.has(id))pins.add(id)
+}catch{}
+let filter='All',active=null
+$('gear').setAttribute('d','M'+Array.from({length:48},(_,i)=>{
+ const a=i*Math.PI/24,r=i%4===1||i%4===2?46:34
+ return [Math.cos(a)*r,Math.sin(a)*r].join(' ')
+}).join('L')+'Z')
+for(let k=0;k<9;k++){
+ const wave=document.createElementNS('http://www.w3.org/2000/svg','polyline')
+ wave.setAttribute('points',Array.from({length:151},(_,i)=>[i+5,32+k*3.6+Math.sin(i*.105+k*.24)*Math.sin(i*Math.PI/150)*25].join(',')).join(' '))
+ wave.setAttribute('fill','none');wave.setAttribute('stroke',k===0?'#ffcc7d':'#baa4ff');wave.setAttribute('stroke-width','1.6')
+ $('waves').append(wave)
+}
+function openTool(id){
+ const entry=known.get(id)
+ if(!entry)return
+ if(active!==id){
+  $('app').srcdoc=packs[entry.pack].replaceAll('location.hash.slice(1)',JSON.stringify(id))
+  active=id
+ }
+ $('label').textContent=entry.title
+ $('workspace').hidden=false;$('menu').hidden=true
+ $('home').focus()
+}
+$('home').onclick=()=>{$('workspace').hidden=true;$('menu').hidden=false;$('query').focus({preventScroll:true})}
+$('maker').onclick=()=>openTool('project.gear')
+$('signal').onclick=()=>openTool('lab.report')
+const labels={project:'Projects',sketch:'Sketch',solid:'3D',shop:'Workshop',ref:'Science',letter:'Lettering',cad:'Files'}
+function render(){
+ const tokens=$('query').value.toLowerCase().trim().split(/\s+/)
+ const found=entries.filter(t=>(filter==='All'||(filter==='Pinned'?pins.has(t.id):filter===t.group))&&tokens.every(w=>t.text.includes(w)))
+ $('list').replaceChildren(...found.map(t=>{
+  const section=document.createElement('section'),go=document.createElement('button'),pin=document.createElement('button')
+  const desc=document.createElement('small')
+  desc.textContent=t.group+' · '+t.id
+  go.textContent=t.title;go.append(desc);go.onclick=()=>openTool(t.id)
+  const saved=pins.has(t.id)
+  pin.textContent=saved?'Unpin':'Pin';pin.className='pin'
+  pin.setAttribute('aria-label',pin.textContent+' '+t.title)
+  pin.onclick=()=>{
+   if(saved)pins.delete(t.id);else pins.add(t.id)
+   try{localStorage.setItem('pocket.maker.pins',JSON.stringify([...pins]))}catch{}
+   render()
+  }
+  section.append(go,pin);return section
+ }))
+ if(!found.length)$('list').textContent=filter==='Pinned'?'Use Pin to keep a tool here.':'No match. Try a shorter search.'
+ $('count').textContent=found.length+' of '+entries.length+' browser tools'
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',b.textContent===filter)
+}
+for(const t of entries){
+ t.group=t.pack==='signal'?'Signal Lab':labels[t.id.split('.')[0]]
+ t.text=[t.id,t.title,t.description,t.group].join(' ').toLowerCase()
+}
+for(const label of ['All','Pinned',...Object.values(labels),'Signal Lab']){
+ const b=document.createElement('button')
+ b.textContent=label;b.onclick=()=>{filter=label;render()}
+ $('filters').append(b)
+}
+$('query').placeholder='Search '+entries.length+' offline tools'
+$('query').oninput=render
+render()
+if(known.has(location.hash.slice(1)))openTool(location.hash.slice(1))
+if(['https:','http:'].includes(location.protocol)&&'serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>{
+  const installing=reg.installing
+  if(installing)installing.addEventListener('statechange',()=>{
+   if(installing.state==='redundant'&&!reg.active)$('state').textContent='Offline copy unavailable'
+  })
+  return navigator.serviceWorker.ready
+ }).then(reg=>{
+  const channel=new MessageChannel()
+  channel.port1.onmessage=e=>{
+   if(e.data){$('state').textContent='Available offline';$('state').className='ok'}
+  }
+  reg.active.postMessage('status',[channel.port2])
+ }).catch(()=>{$('state').textContent='Offline copy unavailable'})
+}
+</script>
+</body></html>

@@ -170,8 +170,8 @@ function library(){
  $('count').textContent=list.length+' of '+tools.length+' tools · Select to load a working example'
  for(const b of $('picks').children)b.setAttribute('aria-pressed',b.dataset.group===group)
 }
-for(const g of ['','project','sketch','solid','shop','letter','cad']){
- const b=button(({project:'Projects',cad:'Files'})[g]||pretty(g)||'All',()=>{group=g;library()})
+for(const g of ['','project','sketch','solid','shop','letter','ref','cad']){
+ const b=button(({project:'Projects',ref:'Science',cad:'Files'})[g]||pretty(g)||'All',()=>{group=g;library()})
  b.dataset.group=g;$('picks').append(b)
 }
 $('choose').onclick=()=>{library();$('library').showModal();$('query').focus()}
@@ -204,6 +204,7 @@ function draw(){
  if(!current)return
  const {model,flat,made}=current
  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio||1)
+ if(w<1||h<1)return
  canvas.width=w*d;canvas.height=h*d
  ctx.scale(d,d)
  const is3=view==='model'&&!!model
@@ -318,5 +319,6 @@ for(const id of ['flat','model'])$(id).onclick=()=>{view=id;resetView()}
 $('fit').onclick=resetView
 $('plus').onclick=()=>{zoom=Math.min(4,zoom*1.25);draw()}
 $('minus').onclick=()=>{zoom=Math.max(.25,zoom*.8);draw()}
+new ResizeObserver(refresh).observe(canvas)
 window.onresize=refresh
 boot()

@@ -1,5 +1,6 @@
 """Reproducible offline workbench. Bundle only the named first-party modules."""
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -14,7 +15,7 @@ def bundle():
     for name, expose in [
         ('../signal_lab/strict',None),('schema',None),('files',None),
         ('sketch','sketch'),('solid','solid'),('shop','shop'),
-        ('letter','letter'),('exchange','exchange'),('projects','projects'),('engine',None)]:
+        ('reference','reference'),('letter','letter'),('exchange','exchange'),('projects','projects'),('engine',None)]:
         body=read(name+'.mjs')
         body=re.sub(r"^import \{[\w, ]+\} from '[.\w/]+'\n",'',body,flags=re.M)
         body=re.sub(r'^export (?=(?:async )?(?:function|const) )','',body,flags=re.M)
@@ -30,7 +31,27 @@ def bundle():
 
 def outputs():
     data=subprocess.check_output(['node',ROOT/'cli.mjs','list'],timeout=20)
-    return {'Pocket-Maker.html':bundle().encode(),'manifest.json':data}
+    maker=bundle()
+    entries=[]
+    for t in json.loads(data):
+        title,_,description=t['description'].partition(' — ')
+        entries.append(dict(id=t['name'],pack='maker',title=title,description=description))
+    for t in json.loads(read('../signal_lab/manifest.json'))['tools']:
+        entries.append(dict(id=t['id'],pack='signal',title=t['title'],description=t['description']))
+    assert len(set(t['id'] for t in entries))==len(entries)
+    packs={'maker':maker,'signal':read('../signal_lab/Pocket-Signal.html')}
+    def literal(value):
+        return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+    home=read('home.html').replace('/*PACKS*/',literal(packs)).replace('/*ENTRIES*/',literal(entries))
+    digest=lambda b:hashlib.sha256(b).hexdigest()
+    hashes={n:digest((ROOT/'launch'/n).read_bytes()) for n in ['manifest.webmanifest','icon.png','icon.svg']}
+    hashes['index.html']=digest(home.encode())
+    worker=read('offline.js').replace('/*FILES*/',literal(hashes))
+    worker=worker.replace('/*VERSION*/',digest(worker.encode())[:24])
+    index={'label':'Maker and Signal Lab','start':'launch/index.html','version':1,
+           'home_sha256':hashes['index.html'],'tools':entries}
+    return {'Pocket-Maker.html':maker.encode(),'manifest.json':data,'launch/index.html':home.encode(),
+            'launch/sw.js':worker.encode(),'home-entry.json':(json.dumps(index,ensure_ascii=False,indent=2)+'\n').encode()}
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

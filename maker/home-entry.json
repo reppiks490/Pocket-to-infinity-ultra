@@ -1,0 +1,938 @@
+{
+  "label": "Maker and Signal Lab",
+  "start": "launch/index.html",
+  "version": 1,
+  "home_sha256": "0fcbbbfed9f42ccd8b59b7a3380a72cff84b41b6ade3dd458c6194f9586c6a35",
+  "tools": [
+    {
+      "id": "project.gear",
+      "pack": "maker",
+      "title": "Bored gear blank",
+      "description": "Design a spur gear with a polygonal bore. Check manifold edges and compare volume with section area times height. Density in g/cm³. Concept dimensions only."
+    },
+    {
+      "id": "project.bookcase",
+      "pack": "maker",
+      "title": "Bookcase cut plan",
+      "description": "Size a bookcase, arrange its panels on sheet stock and verify quantities, placement, kerf and purchase cost. Use a price per sheet with up to two decimal places."
+    },
+    {
+      "id": "sketch.gear",
+      "pack": "maker",
+      "title": "Involute spur gear",
+      "description": "Sketch an external gear from tooth count, module, pressure angle in degrees and samples per flank. Uses radial roots and chord lands. No undercut correction."
+    },
+    {
+      "id": "sketch.rack",
+      "pack": "maker",
+      "title": "Linear gear rack",
+      "description": "Draw straight flanks on a backing strip. Use the same module and pressure angle in degrees as the mating pinion."
+    },
+    {
+      "id": "sketch.cam",
+      "pack": "maker",
+      "title": "Radial cam",
+      "description": "Lay out a point-follower cam with cycloidal rise, dwell and return in degrees. Any remaining angle is low dwell."
+    },
+    {
+      "id": "sketch.rounded",
+      "pack": "maker",
+      "title": "Rounded panel",
+      "description": "Create a centred panel from overall dimensions, corner radius and segments per quarter circle."
+    },
+    {
+      "id": "sketch.slot",
+      "pack": "maker",
+      "title": "Capsule slot",
+      "description": "Draw a horizontal slot from overall length and width, with the same segment count on each semicircle."
+    },
+    {
+      "id": "sketch.keyhole",
+      "pack": "maker",
+      "title": "Keyhole slot",
+      "description": "Join a circular head and smaller round-ended neck. Use head and neck diameters and centre spacing as length."
+    },
+    {
+      "id": "sketch.ellipse",
+      "pack": "maker",
+      "title": "Elliptical section",
+      "description": "Sample an ellipse from its horizontal and vertical semi-axes. Use a multiple of four steps to include all axis extrema."
+    },
+    {
+      "id": "sketch.polygon",
+      "pack": "maker",
+      "title": "Regular polygon",
+      "description": "Draw equally spaced corners from a circumradius, starting at the positive x axis."
+    },
+    {
+      "id": "sketch.star",
+      "pack": "maker",
+      "title": "Radial star",
+      "description": "Alternate outer tips and inner valleys on two concentric circles. Keep the inner radius below the outer radius."
+    },
+    {
+      "id": "sketch.rosette",
+      "pack": "maker",
+      "title": "Scalloped rosette",
+      "description": "Create a knob or ornament using a cosine variation in radius and evenly spaced lobes."
+    },
+    {
+      "id": "sketch.arc",
+      "pack": "maker",
+      "title": "Arc through three points",
+      "description": "Sweep from a to c through b. The middle point selects the major or minor arc."
+    },
+    {
+      "id": "sketch.spiral",
+      "pack": "maker",
+      "title": "Archimedean spiral",
+      "description": "Draw a constant-pitch planar spiral using start radius and radial increase per full turn."
+    },
+    {
+      "id": "sketch.spline",
+      "pack": "maker",
+      "title": "Clamped B-spline",
+      "description": "Trace an open uniform B-spline of degree 2 to 5 from ordered control points."
+    },
+    {
+      "id": "sketch.catenary",
+      "pack": "maker",
+      "title": "Hanging chain",
+      "description": "Solve an equal-height catenary for horizontal span and unstretched chain length. Both support points lie at y = 0."
+    },
+    {
+      "id": "sketch.hull",
+      "pack": "maker",
+      "title": "Convex outline",
+      "description": "Find the tight convex boundary of a point cloud. Collinear interior points and duplicates are removed."
+    },
+    {
+      "id": "sketch.transform",
+      "pack": "maker",
+      "title": "Place a profile",
+      "description": "Scale each axis about the origin, rotate anticlockwise by an angle in degrees and translate. Negative scales flip the corresponding axis."
+    },
+    {
+      "id": "sketch.offset",
+      "pack": "maker",
+      "title": "Parallel edge offset",
+      "description": "Expand a strictly convex profile by signed distance at mitered corners. Negative values inset until an edge disappears."
+    },
+    {
+      "id": "sketch.fillet",
+      "pack": "maker",
+      "title": "Tangent corner rounds",
+      "description": "Replace every strictly convex corner with an equal-radius tangent arc and the requested segments per corner."
+    },
+    {
+      "id": "sketch.chamfer",
+      "pack": "maker",
+      "title": "Corner chamfers",
+      "description": "Trim an equal distance along each adjoining edge of a strictly convex shape and join the cut ends."
+    },
+    {
+      "id": "sketch.clip",
+      "pack": "maker",
+      "title": "Intersect convex profiles",
+      "description": "Retain the common area of two strictly convex polygons. Reject contact-only intersections."
+    },
+    {
+      "id": "sketch.voronoi",
+      "pack": "maker",
+      "title": "Bounded Voronoi cell",
+      "description": "Find the region in a convex window closer to the selected site than any listed neighbour. Ties lie on the cell boundary."
+    },
+    {
+      "id": "sketch.minkowski",
+      "pack": "maker",
+      "title": "Convex tool envelope",
+      "description": "Sweep a convex footprint around the convex hull of a point set. Both arguments are convexified. Supply footprint coordinates relative to the tool centre."
+    },
+    {
+      "id": "sketch.measure",
+      "pack": "maker",
+      "title": "Section properties",
+      "description": "Compute area, perimeter, centroid and second moments about centroidal axes for a simple polygon. Product moment uses positive integral of xy."
+    },
+    {
+      "id": "sketch.box",
+      "pack": "maker",
+      "title": "Minimum-area rectangle",
+      "description": "Find the smallest enclosing rectangle over all hull edge orientations. Angle describes its width axis in degrees."
+    },
+    {
+      "id": "sketch.locate",
+      "pack": "maker",
+      "title": "Point clearance",
+      "description": "Classify a point against a simple polygon. Find its nearest boundary point, distance and zero-based edge index."
+    },
+    {
+      "id": "sketch.circle_fit",
+      "pack": "maker",
+      "title": "Fit a circle",
+      "description": "Fit a circle by algebraic least squares and report signed radial errors in input order and their root mean square."
+    },
+    {
+      "id": "sketch.tangents",
+      "pack": "maker",
+      "title": "Circle tangents",
+      "description": "Locate both points of tangency and the straight contact length from an external point."
+    },
+    {
+      "id": "sketch.intersections",
+      "pack": "maker",
+      "title": "Two-distance constraint",
+      "description": "Solve two circle constraints for both possible joint positions and their separation."
+    },
+    {
+      "id": "sketch.gear_pair",
+      "pack": "maker",
+      "title": "Spur gear pair",
+      "description": "Place two standard pitch circles at nominal centre distance. Return phased outlines, signed driven/driver speed ratio, ideal contact ratio and nominal no-undercut threshold. Check physical interference separately."
+    },
+    {
+      "id": "sketch.belt",
+      "pack": "maker",
+      "title": "Open belt layout",
+      "description": "Construct the outer tangents and wrap arcs of two separated pitch circles. Report exact pitch length and wrap angles in degrees for an uncrossed belt."
+    },
+    {
+      "id": "sketch.register",
+      "pack": "maker",
+      "title": "Align landmarks",
+      "description": "Fit a rotation, uniform scale and translation between paired landmark lists. Apply the fit to a profile and measure the landmark RMS in target units."
+    },
+    {
+      "id": "sketch.linkage",
+      "pack": "maker",
+      "title": "Four-bar coupler trace",
+      "description": "Trace one crank revolution and the moving rocker joint. Specify the pen position relative to the crank pin by distances along and left of the coupler. Branch is relative to the line from the crank pin to the fixed rocker pivot."
+    },
+    {
+      "id": "sketch.interpolate",
+      "pack": "maker",
+      "title": "Fit a curve through knots",
+      "description": "Interpolate ordered points with a natural cubic spline in chord length. Steps are per interval. The curve may overshoot sharp corners."
+    },
+    {
+      "id": "sketch.biarc",
+      "pack": "maker",
+      "title": "Tangent arc join",
+      "description": "Join two points with two circular arcs sharing a tangent. Use start and end travel headings in degrees and samples per arc. Straight pieces are permitted."
+    },
+    {
+      "id": "solid.extrude",
+      "pack": "maker",
+      "title": "Extrude a profile",
+      "description": "Make a closed prism from one simple XY polygon and a height in mm. Concave outlines are supported."
+    },
+    {
+      "id": "solid.revolve",
+      "pack": "maker",
+      "title": "Turn a radial profile",
+      "description": "Revolve a closed radius and Z profile around the vertical axis. Use positive radii or one closing edge on the axis."
+    },
+    {
+      "id": "solid.loft",
+      "pack": "maker",
+      "title": "Loft between profiles",
+      "description": "Bridge two XY contours in parallel planes, matching their seam and point count. Check wall clearance separately."
+    },
+    {
+      "id": "solid.sweep",
+      "pack": "maker",
+      "title": "Sweep a round section",
+      "description": "Transport a circular profile along a 3D centerline, joining rings with triangles. Avoid tight bends and crossing paths."
+    },
+    {
+      "id": "solid.icosphere",
+      "pack": "maker",
+      "title": "Build a geodesic sphere",
+      "description": "Refine an icosahedron and reproject its vertices to a sphere. Depth controls tessellation."
+    },
+    {
+      "id": "solid.relief",
+      "pack": "maker",
+      "title": "Raise a height map",
+      "description": "Build a closed terrain tile from nonnegative heights on a square grid, adding a base of uniform thickness. Rows follow positive Y."
+    },
+    {
+      "id": "solid.hull",
+      "pack": "maker",
+      "title": "Wrap a point cloud",
+      "description": "Build the triangular convex hull of up to 512 noncoplanar points, using a tolerance relative to cloud size."
+    },
+    {
+      "id": "solid.isosurface",
+      "pack": "maker",
+      "title": "Extract a density surface",
+      "description": "Interpolate a threshold surface through a 3D scalar grid using marching tetrahedra. Samples above the level are inside. Axis order is Z, Y, X."
+    },
+    {
+      "id": "solid.transform",
+      "pack": "maker",
+      "title": "Position a model",
+      "description": "Scale each axis about the origin, rotate around X then Y then Z in degrees, then translate in mm. Mirroring preserves winding."
+    },
+    {
+      "id": "solid.weld",
+      "pack": "maker",
+      "title": "Weld to a grid",
+      "description": "Snap to nearest grid points in mm, merge coincident vertices, remove collapsed and duplicate triangles, then reindex used vertices."
+    },
+    {
+      "id": "solid.orient",
+      "pack": "maker",
+      "title": "Repair face winding",
+      "description": "Propagate consistent face directions across shared edges. Closed components are each oriented to positive volume."
+    },
+    {
+      "id": "solid.subdivide",
+      "pack": "maker",
+      "title": "Refine a triangle mesh",
+      "description": "Split each triangle into four faces with shared midpoints, preserving the existing surface."
+    },
+    {
+      "id": "solid.smooth",
+      "pack": "maker",
+      "title": "Smooth a surface",
+      "description": "Relax each interior vertex toward the average of its neighbors with pinned boundaries. This may shrink the model."
+    },
+    {
+      "id": "solid.trim",
+      "pack": "maker",
+      "title": "Trim below a plane",
+      "description": "Keep triangles and clipped portions at or above the requested Z value. The cut is left open."
+    },
+    {
+      "id": "solid.component",
+      "pack": "maker",
+      "title": "Isolate a shell",
+      "description": "Extract the edge-connected component containing a zero-based seed triangle and compact vertex indices."
+    },
+    {
+      "id": "solid.audit",
+      "pack": "maker",
+      "title": "Inspect topology and size",
+      "description": "Check indexed manifold connectivity and winding, count defects and measure bounds, area and signed volume. Does not detect geometric intersections."
+    },
+    {
+      "id": "solid.mass",
+      "pack": "maker",
+      "title": "Measure mass properties",
+      "description": "Calculate volume in mm³, mass in grams, centroid in mm and centroidal inertia tensor in g·mm² for a closed, outward shell. Density is g/cm³."
+    },
+    {
+      "id": "solid.section",
+      "pack": "maker",
+      "title": "Section at a height",
+      "description": "Intersect non-coplanar triangles with a horizontal plane. Return unique indexed segments and their total length in mm."
+    },
+    {
+      "id": "solid.normals",
+      "pack": "maker",
+      "title": "Calculate shading normals",
+      "description": "Compute oriented unit face normals and area-weighted unit vertex normals. Zero vectors mark undefined vertex normals."
+    },
+    {
+      "id": "solid.creases",
+      "pack": "maker",
+      "title": "Find sharp edges",
+      "description": "Find boundaries, nonmanifold edges and interior edges whose face normals differ by at least the requested angle in degrees."
+    },
+    {
+      "id": "solid.project",
+      "pack": "maker",
+      "title": "Project a wireframe",
+      "description": "Orthographic view using the direction toward the viewer and a screen-up reference. Includes hidden edges and depth."
+    },
+    {
+      "id": "solid.nearest",
+      "pack": "maker",
+      "title": "Locate the nearest surface",
+      "description": "Find the closest point on any triangle to a supplied location, its distance in mm and the triangle index."
+    },
+    {
+      "id": "solid.raycast",
+      "pack": "maker",
+      "title": "Probe along a ray",
+      "description": "Find the first forward non-parallel triangle hit from a 3D origin along a direction vector. The face index is zero-based."
+    },
+    {
+      "id": "solid.overhang",
+      "pack": "maker",
+      "title": "Assess downward faces",
+      "description": "Flag faces steeper than the permitted overhang from vertical for a positive Z build. Sum their surface areas and projected areas, excluding bed faces."
+    },
+    {
+      "id": "solid.interference",
+      "pack": "maker",
+      "title": "Check two solid parts",
+      "description": "Classify material overlap and surface contact of two separate, closed outward shells. Returns a pair of witness triangles on contact. Ambiguous contact stays unresolved."
+    },
+    {
+      "id": "solid.thickness",
+      "pack": "maker",
+      "title": "Probe wall thickness",
+      "description": "Trace an exterior ray through one outward shell and measure all solid and air intervals in mm. Avoid rays along a face or tangent to an edge."
+    },
+    {
+      "id": "solid.edge_path",
+      "pack": "maker",
+      "title": "Trace a shortest edge path",
+      "description": "Use Dijkstra’s algorithm to trace a minimum-length path along indexed mesh edges between two vertices."
+    },
+    {
+      "id": "shop.bookcase",
+      "pack": "maker",
+      "title": "Bookcase cut list",
+      "description": "Size two full-height sides and equal openings between inset decks. Width, height and depth are outside dimensions in mm. Pass parts to shop.nest or shop.finish."
+    },
+    {
+      "id": "shop.nest",
+      "pack": "maker",
+      "title": "Sheet cutting layout",
+      "description": "Fit up to 96 rectangular panels with edge margin, kerf between neighbors and optional 90° rotation. Six heuristic passes. Coordinates are per sheet in mm, outlines stack sheets vertically."
+    },
+    {
+      "id": "shop.bars",
+      "pack": "maker",
+      "title": "Linear stock optimizer",
+      "description": "Plan up to 96 cuts in mm with kerf between pieces and trim at both ends. Finite branch and bound search flags whether the minimum bar count is proven."
+    },
+    {
+      "id": "shop.frame",
+      "pack": "maker",
+      "title": "Mitered picture frame",
+      "description": "Lay out four 45° rails for a rectangular opening in mm. Pass the long-point lengths to shop.bars as bounding lengths."
+    },
+    {
+      "id": "shop.bend",
+      "pack": "maker",
+      "title": "Single bend flat pattern",
+      "description": "Unfold two virtual outside legs in mm. Angle measures change from flat in degrees. Supply a measured neutral axis K factor. Fold mark shows bend center."
+    },
+    {
+      "id": "shop.carton",
+      "pack": "maker",
+      "title": "Closed carton net",
+      "description": "Draw four panels, meeting end flaps, tapered dust flaps and a side glue tab in mm. Thin sheet, no fold allowance."
+    },
+    {
+      "id": "shop.tray",
+      "pack": "maker",
+      "title": "Open tray net",
+      "description": "Lay out a base with four folded walls and four inset corner tabs. Use mm and thin stock."
+    },
+    {
+      "id": "shop.envelope",
+      "pack": "maker",
+      "title": "Envelope pattern",
+      "description": "Center a pocket of the given width and height inside four overlapping flaps. Overlap in mm is each flap’s reach beyond center."
+    },
+    {
+      "id": "shop.cone",
+      "pack": "maker",
+      "title": "Cone and frustum development",
+      "description": "Unroll a conical surface as an annular sector in mm. Set top radius to zero for a point. Area uses true arcs. Add your own seam."
+    },
+    {
+      "id": "shop.miter",
+      "pack": "maker",
+      "title": "Pipe wrap template",
+      "description": "Unroll a cylinder cut at a plane tilted from square in degrees. The seam lies at the longest point. Length is measured on the pipe axis in mm."
+    },
+    {
+      "id": "shop.gores",
+      "pack": "maker",
+      "title": "Globe gore",
+      "description": "Draw one approximate sinusoidal panel in mm using meridian distance and local latitude circumference. Requires flexible material. Mark is the center line."
+    },
+    {
+      "id": "shop.transition",
+      "pack": "maker",
+      "title": "Polygon reducer net",
+      "description": "Unfold a regular polygonal transition with parallel, aligned end faces. Base and top are side lengths in mm. Height is vertical. No end caps or seam tabs."
+    },
+    {
+      "id": "shop.bolts",
+      "pack": "maker",
+      "title": "Circular hole pattern",
+      "description": "Lay out a circular plate and bolt centers in mm. Bore, bolt circle and hole are diameters. Phase is counterclockwise in degrees."
+    },
+    {
+      "id": "shop.pegboard",
+      "pack": "maker",
+      "title": "Pegboard layout",
+      "description": "Fit a centered square or staggered drilling grid in mm. Edge specifies clear material beyond each hole. Open fraction uses true circles."
+    },
+    {
+      "id": "shop.honeycomb",
+      "pack": "maker",
+      "title": "Honeycomb vent",
+      "description": "Fit complete point-up hexagonal openings in mm with a reserved edge and constant web measured between flats."
+    },
+    {
+      "id": "shop.box_joint",
+      "pack": "maker",
+      "title": "Box joint pair",
+      "description": "Generate two matching panel edges in mm with complementary square fingers. Fingers counts projecting teeth on the first board. Nominal fit without tool clearance."
+    },
+    {
+      "id": "shop.dividers",
+      "pack": "maker",
+      "title": "Drawer divider grid",
+      "description": "Nest half-depth slots in two series of strips to make equal rectangular compartments. Use internal drawer dimensions in mm. Flip the second set for assembly."
+    },
+    {
+      "id": "shop.hinge",
+      "pack": "maker",
+      "title": "Door cup drilling pattern",
+      "description": "Place hinge cup circles at equal intervals on a left or right edge. Bore is diameter, setback is rim clearance and end is center distance in mm. Reference only, depth depends on hardware."
+    },
+    {
+      "id": "shop.fretboard",
+      "pack": "maker",
+      "title": "Equal temperament layout",
+      "description": "Draw a tapered fingerboard and transverse fret marks from scale length, nut and bridge widths in mm. Divisions specifies equal steps per octave."
+    },
+    {
+      "id": "shop.tiles",
+      "pack": "maker",
+      "title": "Balanced tile layout",
+      "description": "Center equal border cuts around full tiles with a constant grout gap. All measurements in mm. Return installed pieces and joint area, excluding perimeter expansion gaps."
+    },
+    {
+      "id": "shop.finish",
+      "pack": "maker",
+      "title": "Panel finish quantities",
+      "description": "Compute total coating for a parts list in mm. Coverage in square metres per litre. Includes coatings on the specified number of faces and optionally all four edges."
+    },
+    {
+      "id": "shop.stitch",
+      "pack": "maker",
+      "title": "Punch spacing along a seam",
+      "description": "Place evenly spaced holes along a closed guide in mm. Offset is a fraction of one pitch. Supply a centerline with its own edge allowance. Only holes are cut."
+    },
+    {
+      "id": "shop.roll",
+      "pack": "maker",
+      "title": "Roll stock inventory",
+      "description": "Estimate remaining length, sheet area and material mass from core and outside diameters, width and thickness in mm and grammage in g/m². Assumes uniform winding without air gaps."
+    },
+    {
+      "id": "shop.arch",
+      "pack": "maker",
+      "title": "Segmented decorative arch",
+      "description": "Divide an annular sector into equal pieces with radial joints. Joint width is arc length at the inner radius in mm, split evenly at the end margins. Sweep in degrees."
+    },
+    {
+      "id": "shop.guillotine",
+      "pack": "maker",
+      "title": "Through-cut sheet plan",
+      "description": "Split rectangular stock recursively. Every cut spans its current parent. Kerf lies after the offset. Roots exclude pre-trimmed margins. Supply mm to three decimals. A bounded heuristic minimizes sheets then cut length across sixteen tries."
+    },
+    {
+      "id": "shop.coupon",
+      "pack": "maker",
+      "title": "Fit test comb",
+      "description": "Draw stepped open slots around a nominal thickness. Test the actual mating material against the slots. Slot indices and widths run left to right in mm."
+    },
+    {
+      "id": "shop.bands",
+      "pack": "maker",
+      "title": "Edge banding schedule",
+      "description": "Convert finished panel dimensions to core sizes and tape strips in mm. Fit horizontal edges first, vertical edges last. Trim applies to both ends of each tape strip. Pass core parts to shop.nest."
+    },
+    {
+      "id": "shop.stack",
+      "pack": "maker",
+      "title": "Assembly gap range",
+      "description": "Subtract part stacks from an opening in mm. Check worst-case gap bounds against your allowed range. RSS is a separate independent-error comparison, without a probability claim."
+    },
+    {
+      "id": "shop.unfold",
+      "pack": "maker",
+      "title": "3D strip to flat net",
+      "description": "Supply alternating 3D vertices across a strip in mm. Every three consecutive points form a triangle. Unfold at shared edges while preserving lengths. Reject overlapping flat outlines."
+    },
+    {
+      "id": "shop.moulding",
+      "pack": "maker",
+      "title": "Polygon frame stock",
+      "description": "Lay out a regular polygon ring from straight rails. Apothem measures center to inner flat in mm. Return miter angle from square in degrees and long-point stock rounded up to 0.001 mm for shop.bars."
+    },
+    {
+      "id": "ref.constants",
+      "pack": "maker",
+      "title": "Physical constants",
+      "description": "Search 355 NIST CODATA 2022 entries by name or unit. Start offset at zero. * lists everything in pages. Records include original digits, uncertainty and source line."
+    },
+    {
+      "id": "ref.photon",
+      "pack": "maker",
+      "title": "Photon energy and flux",
+      "description": "Use vacuum wavelength, optical power and a transmitted fraction from zero to one. Assumes monochromatic light."
+    },
+    {
+      "id": "ref.lens",
+      "pack": "maker",
+      "title": "Focus a thin lens",
+      "description": "Locate a real image in air and estimate its diffraction spot diameter at the first dark ring. Use a circular clear aperture. Assumes paraxial imaging."
+    },
+    {
+      "id": "ref.radiator",
+      "pack": "maker",
+      "title": "Heat balance",
+      "description": "Estimate equilibrium of a uniform gray surface. Use total exposed area, emissivity from zero to one, and convection in W/(m² K). Air and surroundings share one temperature."
+    },
+    {
+      "id": "ref.noise",
+      "pack": "maker",
+      "title": "Resistor and sensor noise",
+      "description": "Combine independent Johnson noise with full shot noise across an ideal shunt. Supply one-sided equivalent noise bandwidth and DC sensor current in microamps."
+    },
+    {
+      "id": "ref.divider",
+      "pack": "maker",
+      "title": "Loaded voltage divider",
+      "description": "Measure DC loading error and individual power losses with the load in parallel with the lower resistor. Assumes an ideal source."
+    },
+    {
+      "id": "ref.coax",
+      "pack": "maker",
+      "title": "Coaxial cable geometry",
+      "description": "Estimate characteristic impedance, one-way delay and distributed capacitance and inductance of a lossless nonmagnetic cable. Use the shield inner diameter."
+    },
+    {
+      "id": "ref.rc",
+      "pack": "maker",
+      "title": "RC filter response",
+      "description": "Calculate gain and phase of an unloaded series RC circuit. Read across the capacitor for low pass or the resistor for high pass."
+    },
+    {
+      "id": "ref.trace",
+      "pack": "maker",
+      "title": "Copper trace loss",
+      "description": "Estimate one conductor’s resistance and DC voltage drop at a specified copper temperature. Excludes contacts, return path and self-heating. Assumes annealed copper."
+    },
+    {
+      "id": "letter.line",
+      "pack": "maker",
+      "title": "Draw vector lettering",
+      "description": "Place one line of printable ASCII by baseline advance. Select the typeface, cap height and extra spacing in mm."
+    },
+    {
+      "id": "letter.arc",
+      "pack": "maker",
+      "title": "Wrap text around an arc",
+      "description": "Bend stroke geometry along a circular baseline. Angle in degrees clockwise from twelve centers the line."
+    },
+    {
+      "id": "letter.tag",
+      "pack": "maker",
+      "title": "Design a drilled nameplate",
+      "description": "Fit a centered inscription beside a circular hanging hole. Margin is the edge and lettering clearance in mm."
+    },
+    {
+      "id": "letter.serial",
+      "pack": "maker",
+      "title": "Number a sheet of labels",
+      "description": "Arrange consecutive zero-padded codes in rows with a common fitted text scale and gap between plates."
+    },
+    {
+      "id": "letter.dial",
+      "pack": "maker",
+      "title": "Lay out a numbered dial",
+      "description": "Draw a circular plate with bore, tick marks and upright labels. Start angle is clockwise from twelve. Step is per major label."
+    },
+    {
+      "id": "cad.read_obj",
+      "pack": "maker",
+      "title": "Open a triangle OBJ",
+      "description": "Read plain v and f lines including negative indices. Choose models in mm."
+    },
+    {
+      "id": "cad.read_stl",
+      "pack": "maker",
+      "title": "Open a binary STL",
+      "description": "Index exact float32 coordinates. Assumes millimeters and zero attribute fields."
+    },
+    {
+      "id": "cad.binary_stl",
+      "pack": "maker",
+      "title": "Save binary STL",
+      "description": "Write float32 facets with calculated normals in mm. Check mesh closure separately."
+    },
+    {
+      "id": "cad.three_mf",
+      "pack": "maker",
+      "title": "Save a 3MF model",
+      "description": "Package vertices, indexed triangles, build item and millimeter units. Check mesh closure separately."
+    },
+    {
+      "id": "cad.dxf",
+      "pack": "maker",
+      "title": "Save a DXF template",
+      "description": "Write closed CUT and open FOLD or ENGRAVE polylines in a minimal ASCII DXF. Set the reader to mm."
+    },
+    {
+      "id": "cad.read_dxf",
+      "pack": "maker",
+      "title": "Open a template DXF",
+      "description": "Read the strict Maker ASCII POLYLINE subset in millimeters."
+    },
+    {
+      "id": "cad.svg",
+      "pack": "maker",
+      "title": "Save a scale drawing",
+      "description": "Create a 1 to 1 vector template with mm units and dashed fold or continuous engraving guides."
+    },
+    {
+      "id": "cad.pdf",
+      "pack": "maker",
+      "title": "Tile a pattern across pages",
+      "description": "Print a full-size pattern with an 8 mm overlap and 50 mm check line on up to 32 pages."
+    },
+    {
+      "id": "sensor.read",
+      "pack": "signal",
+      "title": "Read sensor CSV",
+      "description": "Parse quoted delimited data, select zero-based columns and diagnose the sample clock. Supply timeColumn in seconds or a sampleRate in Hz. Only selected columns must be numeric."
+    },
+    {
+      "id": "sensor.clock",
+      "pack": "signal",
+      "title": "Check sample timing",
+      "description": "Seconds, strictly increasing. Uniform requires every step within 0.1% of the average. Gaps exceed 1.5 times the median interval."
+    },
+    {
+      "id": "sensor.levels",
+      "pack": "signal",
+      "title": "Measure vibration and signal levels",
+      "description": "Population statistics with linearly interpolated percentiles. AC RMS removes the mean. Zero-energy crest factor uses 0 with crestDefined false."
+    },
+    {
+      "id": "sensor.allan",
+      "pack": "signal",
+      "title": "Measure stability over averaging times",
+      "description": "Overlapping Allan deviation of uniformly sampled rate measurements for powers-of-two block sizes. Adjacent block averages are compared at every start."
+    },
+    {
+      "id": "sensor.rainflow",
+      "pack": "signal",
+      "title": "Count load cycles",
+      "description": "Rainflow range and mean counts for a finite non-repeating load record. Open residual ranges count as half cycles. No fatigue life assumption."
+    },
+    {
+      "id": "sensor.energy",
+      "pack": "signal",
+      "title": "Integrate signed power",
+      "description": "Integrate linearly interpolated watts over seconds. Separate positive and negative areas at exact zero crossings and exclude intervals longer than maxGap."
+    },
+    {
+      "id": "sensor.triaxial",
+      "pack": "signal",
+      "title": "Combine three synchronized axes",
+      "description": "Calculate resultant magnitude, peak and dynamic RMS after removing each axis mean. Axes must share units, rates and alignment."
+    },
+    {
+      "id": "sensor.clipping",
+      "pack": "signal",
+      "title": "Find saturation runs",
+      "description": "Find runs at or beyond either known instrument rail. Run indexes are zero-based and end-exclusive."
+    },
+    {
+      "id": "sensor.cusum",
+      "pack": "signal",
+      "title": "Detect persistent shifts",
+      "description": "Two-sided tabular CUSUM. Supply a reference baseline and positive scale from stable data. Allowance and alarm limit are standardized. Both sums reset after an alarm."
+    },
+    {
+      "id": "signal.hampel",
+      "pack": "signal",
+      "title": "Hampel spike repair",
+      "description": "Replace outliers using a centered median and MAD scaled by 1.4826. Return corrected samples and changed indices."
+    },
+    {
+      "id": "signal.detrend",
+      "pack": "signal",
+      "title": "Remove linear baseline",
+      "description": "Remove a least-squares trend in sample index. Return residuals, slope per sample and intercept at index zero."
+    },
+    {
+      "id": "signal.resample",
+      "pack": "signal",
+      "title": "Regularize irregular sampling",
+      "description": "Interpolate onto a uniform grid from the first timestamp. Refuse gaps longer than maxGap seconds or oversized grids."
+    },
+    {
+      "id": "signal.peaks",
+      "pack": "signal",
+      "title": "Find prominent peaks",
+      "description": "Identify local maxima with topographic prominence and a minimum separation in samples. Resolve plateaus at the earlier midpoint."
+    },
+    {
+      "id": "signal.savgol",
+      "pack": "signal",
+      "title": "Savitzky–Golay smoothing and derivatives",
+      "description": "Fit local quadratic or cubic polynomials. Derivative order 0 smooths, 1 gives units per second, 2 gives units per second squared."
+    },
+    {
+      "id": "signal.fir",
+      "pack": "signal",
+      "title": "Zero-phase FIR filtering",
+      "description": "Filter an offline trace with a Blackman-windowed sinc kernel and reflected boundaries. Set upperCutoff in Hz only for bandpass."
+    },
+    {
+      "id": "signal.notch",
+      "pack": "signal",
+      "title": "Reject a narrow interference tone",
+      "description": "Apply a causal second-order notch at frequency in Hz with specified quality factor. Initialize at the first sample."
+    },
+    {
+      "id": "signal.decimate",
+      "pack": "signal",
+      "title": "Anti-aliased rate reduction",
+      "description": "Reduce sample rate by an integer factor using a centered anti-alias low-pass and reflected boundaries. Keep index zero."
+    },
+    {
+      "id": "signal.events",
+      "pack": "signal",
+      "title": "Hysteresis event intervals",
+      "description": "Start on values at or above high, end at or below low. Return zero-based starts, exclusive ends and maxima for sustained events."
+    },
+    {
+      "id": "signal.delay",
+      "pack": "signal",
+      "title": "Estimate inter-sensor lag",
+      "description": "Maximize overlap Pearson correlation over integer lags. A positive lag means values trails reference. Reject flat traces."
+    },
+    {
+      "id": "signal.rms",
+      "pack": "signal",
+      "title": "Rolling RMS envelope",
+      "description": "Measure local root-mean-square amplitude over a trailing sample window. Warm up using the observations available."
+    },
+    {
+      "id": "signal.crossings",
+      "pack": "signal",
+      "title": "Interpolate level crossings",
+      "description": "Locate true threshold crossings to sub-sample precision. Ignore tangencies and time flat runs at their midpoint. Return +1 rising and -1 falling."
+    },
+    {
+      "id": "signal.integrate",
+      "pack": "signal",
+      "title": "Integrate irregular samples",
+      "description": "Compute signed cumulative trapezoidal area and total absolute area. Split line segments at zero crossings before taking magnitudes."
+    },
+    {
+      "id": "signal.calibrate",
+      "pack": "signal",
+      "title": "Calibrate a linear sensor",
+      "description": "Fit a paired affine calibration to reference observations. Return calibrated values, gain, offset and in-sample root mean square error."
+    },
+    {
+      "id": "signal.match",
+      "pack": "signal",
+      "title": "Detect a waveform template",
+      "description": "Find local maxima of sliding normalized cross-correlation against a reference waveform. Return match starts separated by minDistance samples."
+    },
+    {
+      "id": "signal.warp",
+      "pack": "signal",
+      "title": "Dynamic time warping",
+      "description": "Align a full trace to a reference within a sample radius. Return averaged values and input indices for each reference index plus path length and path RMSE."
+    },
+    {
+      "id": "spectrum.psd",
+      "pack": "signal",
+      "title": "Measure power spectral density",
+      "description": "One-sided periodogram in squared units per Hz. Exact record length. Default periodic Hann with mean removal."
+    },
+    {
+      "id": "spectrum.welch",
+      "pack": "signal",
+      "title": "Average power spectra over time",
+      "description": "Welch estimate from complete windows with independent mean removal. Defaults to 256 samples or less and half-frame hops."
+    },
+    {
+      "id": "spectrum.spectrogram",
+      "pack": "signal",
+      "title": "Locate changing frequencies in time",
+      "description": "Time-frequency density by window. Row times are sample midpoints in seconds. Up to 60000 cells."
+    },
+    {
+      "id": "spectrum.coherence",
+      "pack": "signal",
+      "title": "Compare synchronized input and response",
+      "description": "Welch magnitude-squared coherence, transfer gain and response phase in radians relative to reference. At least two complete frames."
+    },
+    {
+      "id": "spectrum.bands",
+      "pack": "signal",
+      "title": "Integrate power in frequency bands",
+      "description": "Provide [low, high] Hz pairs up to Nyquist. Fractional bin overlaps include DC and Nyquist energy."
+    },
+    {
+      "id": "spectrum.features",
+      "pack": "signal",
+      "title": "Describe spectral shape",
+      "description": "Power-weighted centroid, bandwidth, rolloff frequency at fraction (default 0.85), normalized entropy and flatness."
+    },
+    {
+      "id": "spectrum.peaks",
+      "pack": "signal",
+      "title": "Find dominant frequencies",
+      "description": "Rank local maxima above a relative power density floor. Excludes DC. Optional minimum separation in Hz. Frequencies use local log interpolation."
+    },
+    {
+      "id": "spectrum.lomb_scargle",
+      "pack": "signal",
+      "title": "Search periods in irregular observations",
+      "description": "Floating-mean Lomb–Scargle. Increasing times in seconds. Power gives the variance explained at each evenly spaced trial frequency in Hz."
+    },
+    {
+      "id": "spectrum.pitch",
+      "pack": "signal",
+      "title": "Estimate a repeating cycle",
+      "description": "First reliable minimum of normalized lag difference. Needs two cycles. A missing period has detected false. Threshold defaults to 0.15."
+    },
+    {
+      "id": "spectrum.cepstrum",
+      "pack": "signal",
+      "title": "Detect echoes with the real cepstrum",
+      "description": "Inverse transform of natural log magnitude. Nonnegative quefrencies in seconds with a relative amplitude floor of 1e-12."
+    },
+    {
+      "id": "spectrum.analytic",
+      "pack": "signal",
+      "title": "Extract envelope and instantaneous frequency",
+      "description": "Periodic Hilbert quadrature, amplitude, wrapped phase in radians and adjacent phase differences in Hz. Use on narrow-band signals."
+    },
+    {
+      "id": "spectrum.harmonics",
+      "pack": "signal",
+      "title": "Fit harmonics and measure distortion",
+      "description": "Joint least-squares fit with DC offset. Provide fundamental Hz and harmonic count including the fundamental. THD is an amplitude ratio."
+    },
+    {
+      "id": "spectrum.wavelet",
+      "pack": "signal",
+      "title": "Localize transient oscillations",
+      "description": "Morlet analysis with variable-width Gaussian windows. Rows are trial frequencies in Hz. Columns are times in seconds. Validity requires full support."
+    },
+    {
+      "id": "spectrum.order_tracking",
+      "pack": "signal",
+      "title": "Track vibrations through speed changes",
+      "description": "Give one tachometer pulse per turn in seconds. Angular interpolation yields shaft-synchronous averages, RPM and power density by rotational order."
+    },
+    {
+      "id": "lab.report",
+      "pack": "signal",
+      "title": "Analyze a recording",
+      "description": "Analyze a CSV channel with an optional second, zero-based referenceColumn for lag and coherence. Check timing, optionally interpolate irregular data onto the mean-rate grid when maxGap (seconds) is supplied, optionally repair spikes, then measure levels, dominant frequencies and a spectrogram. Use at least 16 samples. Map times are relative to the start."
+    }
+  ]
+}

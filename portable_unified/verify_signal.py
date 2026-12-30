@@ -22,8 +22,8 @@ signal=json.loads((ROOT/'signal_lab/manifest.json').read_text())
 groups=json.loads((HERE/'manifest.json').read_text())
 specs=signal['tools']
 names,descriptors=unified.load()
-assert len(specs)==40 and len(descriptors)==267 and len(names)==267
-assert len(set(names))==267
+assert len(specs)==40 and len(descriptors)==382 and len(names)==382
+assert len(set(names))==382
 assert {d['id'] for d in specs}|{'lab.document'}=={d['name'] for d in groups['signal']}
 for original,descriptor in zip(specs,groups['signal']):
     assert descriptor=={'name':original['id'],
@@ -44,7 +44,7 @@ with subprocess.Popen([sys.executable,'-I','-B',str(HERE/'unified.py'),'mcp'],
         stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
         text=True,encoding='utf8',bufsize=1) as process:
     listing=request(process,'tools/list',{},1)['result']['tools']
-    assert len(listing)==267 and [x['name'] for x in listing]==[x['name'] for x in descriptors]
+    assert len(listing)==382 and [x['name'] for x in listing]==[x['name'] for x in descriptors]
     for i,spec in enumerate(specs,2):
         identifier=spec['id']
         argument=spec['example']
@@ -89,7 +89,7 @@ paired={'source':{'csv':'\n'.join(f'{i/32},{i/16}' for i in range(64)),
 pairartifact=unified.invoke(names,'lab.document',paired)
 assert 'Comparison with column 2' in pairartifact['html']
 assert all(tag not in pairartifact['html'].lower() for tag in ('<script','<iframe','<img'))
-print(json.dumps({'originalTools':40,'composedDocuments':1,'unifiedTotal':267,
+print(json.dumps({'originalTools':40,'composedDocuments':1,'unifiedTotal':382,
  'mcpCalls':checked+1,'directParityChecks':checked,'extraFieldRefusals':refusals,
  'unknownToolRefused':True,'duplicateJSONRefused':True,'htmlReadbackChecks':3,
- 'sourcePinCount':227,'scope':'Local first-party calculations and bounded HTML, no providers or installs'}))
+ 'sourcePinCount':len(json.loads((HERE/'source_pins.json').read_bytes())),'scope':'Local first-party calculations and bounded HTML, no providers or installs'}))

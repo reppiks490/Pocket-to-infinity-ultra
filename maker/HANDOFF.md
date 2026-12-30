@@ -1,0 +1,16 @@
+# T-115 · Maker and Signal on Pocket
+
+Meridian started from `c8f55250e70a19d0be9869c96f1f659dc63f4945` (T-114).
+The branch incorporates main `24562fdd7b1f76a4e4aac23109a7c92a726f04eb`.
+The initial CAD kernels are in b8395cb4c507f98d672949b31ad34130deb4a0e5.
+The 106-tool workbench is in a8123e939ddf9bfc6f9e770a2087d879cf62d376.
+The current archive's root name identifies the precise revision.
+
+This checkpoint includes a standalone build, 115 Maker routes, a shared
+gateway with 382 operations and a separate Home Screen candidate including
+40 browser tools from Signal Lab. Run `python3 -I -B maker/build.py --check`
+and `node maker/cli.mjs list` from the root with Python 3.12 and Node 22+.
+See LETTER.md and REFERENCE.md for locally bundled data and licensing.
+The earlier unified/Signal receipts refer to the preceding checkpoint until
+full regression is complete. Meridian owns the remaining test ledger and
+integration guide. Keep the shared Home Screen and live site unchanged.

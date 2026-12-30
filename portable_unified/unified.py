@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One local interface for 267 reviewed static Pocket operations; no provider calls."""
+"""One local interface for 382 reviewed static Pocket operations; no provider calls."""
 import argparse,hashlib,json,os,pathlib,shutil,subprocess,sys,tempfile
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -22,6 +22,7 @@ GROUPS={
     'diagram':('portable_diagram/native_diagram.py',6,400000,4000000),
     'transforms':('portable_transforms/native_transform.py',6,400000,4000000),
     'image':('portable_image/native_image.py',6,240000,1400000),
+    'maker':('maker/cli.mjs',115,500_000,8_000_000),
     'signal':('signal_lab/portable.mjs',41,500_000,4_000_000),
     'math':('portable_math/native_math.mjs',25,400000,4000000),
 }
@@ -39,10 +40,10 @@ def decode(raw):
     return json.loads(raw,object_pairs_hook=unique,parse_constant=invalid)
 def load():
     pins=decode((HERE/'source_pins.json').read_bytes())
-    if type(pins) is not dict or len(pins)!=227:raise ValueError('source pin count')
+    if type(pins) is not dict or len(pins)!=241:raise ValueError('source pin count')
     for rel,digest in pins.items():
         path=pathlib.PurePosixPath(rel)
-        if len(path.parts)<2 or path.parts[0] not in {'portable_native','portable_charts','portable_design','portable_raster','portable_pcm','portable_math','portable_research_art','portable_operations','portable_tables','portable_text','portable_config','portable_planning','portable_html','portable_measure','portable_image','signal_lab','portable_transforms','portable_diagram','portable_utilities','portable_unified','offline'} or '..' in path.parts or path.is_absolute():raise ValueError('source pin path')
+        if len(path.parts)<2 or path.parts[0] not in {'portable_native','portable_charts','portable_design','portable_raster','portable_pcm','portable_math','portable_research_art','portable_operations','portable_tables','portable_text','portable_config','portable_planning','portable_html','portable_measure','portable_image','maker','signal_lab','portable_transforms','portable_diagram','portable_utilities','portable_unified','offline'} or '..' in path.parts or path.is_absolute():raise ValueError('source pin path')
         target=ROOT/path
         if not target.resolve().is_relative_to(ROOT) or target.is_symlink() or hashlib.sha256(target.read_bytes()).hexdigest()!=digest:raise ValueError('source pin mismatch')
     groups=decode((HERE/'manifest.json').read_bytes())
@@ -65,7 +66,7 @@ def invoke(names,name,args):
     if path.endswith('.mjs'):
         node=shutil.which('node')
         if not node:raise RuntimeError('Node runtime unavailable')
-        cmd=[node]+(['--disable-proto=throw','--max-old-space-size=256'] if names[name] in {'math','research_art','operations','tables','signal'} else [])+[str(entry),'call',name]
+        cmd=[node]+(['--disable-proto=throw','--max-old-space-size=256'] if names[name] in {'math','research_art','operations','tables','signal','maker'} else [])+[str(entry),'call',name]
     else:cmd=[sys.executable,'-I','-B',str(entry),'call',name]
     with tempfile.TemporaryDirectory(prefix='pocket-local-') as work:
         env={'PATH':os.defpath if not os.environ.get('PATH') else os.environ['PATH'],'HOME':work,'LANG':'C.UTF-8','LC_ALL':'C.UTF-8','TMPDIR':work}
@@ -77,7 +78,7 @@ def invoke(names,name,args):
     return value
 
 def error(i,code,message):return {'jsonrpc':'2.0','id':i,'error':{'code':code,'message':message}}
-def reply(req,names,descriptors):
+def reply(req,names,descriptors,structured=False):
     if type(req) is not dict or req.get('jsonrpc')!='2.0' or type(req.get('method')) is not str:return error(None,-32600,'Invalid request')
     if 'id' not in req:return None
     i=req['id'];m=req['method'];p=req.get('params',{})
@@ -91,19 +92,26 @@ def reply(req,names,descriptors):
         elif m=='tools/list':out={'tools':descriptors}
         elif m=='tools/call':
             if set(p)-{'name','arguments'}:raise ValueError('unknown field')
-            out={'content':[{'type':'text','text':encode(invoke(names,p.get('name'),p.get('arguments',{}))).decode()}],'isError':False}
+            value=invoke(names,p.get('name'),p.get('arguments',{}))
+            out={'content':[{'type':'text','text':encode(value).decode()}],'isError':False}
+            if structured and names[p['name']] in ('maker','signal'):out['structuredContent']=value
         else:return error(i,-32601,'Unknown method')
         return {'jsonrpc':'2.0','id':i,'result':out}
     except (ValueError,TypeError,UnicodeError,OverflowError,RecursionError):return error(i,-32602,'Invalid, refused or unavailable local operation')
     except (RuntimeError,OSError,subprocess.SubprocessError):return error(i,-32001,'Required local runtime unavailable or timed out')
 
 def serve(names,descriptors):
+    structured=False
     while True:
         line=sys.stdin.buffer.readline(MAX_LINE+1)
         if not line:return
         if len(line)>MAX_LINE:
             print(encode(error(None,-32600,'Request exceeds limit')).decode(),flush=True);return
-        try:out=reply(decode(line),names,descriptors)
+        try:
+            message=decode(line.decode('utf-8'))
+            out=reply(message,names,descriptors,structured)
+            if out and 'result' in out and message.get('method')=='initialize':
+                structured=out['result']['protocolVersion']>='2025-06-18'
         except (ValueError,TypeError,UnicodeError,RecursionError):out=error(None,-32700,'Invalid JSON')
         if out is not None:print(encode(out).decode(),flush=True)
 def main():
