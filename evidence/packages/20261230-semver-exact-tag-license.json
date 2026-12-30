@@ -1,0 +1,65 @@
+{
+  "observed_at": "2026-12-30T05:23:00Z",
+  "purpose": "Distinguish immutable requested npm version and mutable distribution tag, and reconcile registry license against exact upstream tag.",
+  "receipts": [
+    {
+      "route": "npm.version",
+      "input_sha256": "1e9ccf44dc2e99dd5107447c3d7b4f7d1c96674ae49787c21e421464619dad6d",
+      "result_sha256": "ff44519ce7eb0898905ce22934c012ef3e9f409164d882310a1be16bf705e7ab",
+      "request_id": "36103c33-309e-4646-ac48-358f734218a2",
+      "source_url": "https://registry.npmjs.org/semver/7.6.3",
+      "records": {
+        "name": "semver",
+        "version": "7.6.3",
+        "description": "The semantic version parser used by npm.",
+        "license": "ISC",
+        "engines": {
+          "node": ">=10"
+        },
+        "repository": {
+          "url": "git+https://github.com/npm/node-semver.git",
+          "type": "git"
+        },
+        "homepage": "https://github.com/npm/node-semver#readme",
+        "dist.integrity": "sha512-oVekP1cKtI+CTDvHWYFUcMtsK/00wmAEfyqKfNdARm8u1wNVhSgaX7A8d4UuIlUI5e84iEwOhs7ZPYRmzU9U6A=="
+      }
+    },
+    {
+      "route": "npm.dist_tags",
+      "input_sha256": "3cb71fdcac4f15cb884ce06412af6c1579693886d2c2a53134d5cee347cab4b2",
+      "result_sha256": "d556a6dccb62e3eb8bb4248d095416f016e294d60451d976e8a87529bf43a7f6",
+      "request_id": "0ba648dc-f1c0-483b-8ca1-203b487f9479",
+      "source_url": "https://registry.npmjs.org/-/package/semver/dist-tags",
+      "records": {
+        "legacy": "5.7.3",
+        "latest": "7.8.6",
+        "latest-6": "6.3.2"
+      }
+    }
+  ],
+  "upstream": {
+    "tag": "v7.6.3",
+    "commit": "0a12d6c7debb1dc82d8645c770e77c47bac5e1ea",
+    "license_blob_sha": "19129e315fe593965a2fdd50ec0d1253bcbd2ece",
+    "license_url": "https://github.com/npm/node-semver/blob/0a12d6c7debb1dc82d8645c770e77c47bac5e1ea/LICENSE"
+  },
+  "negative": {
+    "route": "npm.version",
+    "arguments": {
+      "package": "semver"
+    },
+    "result": "INVALID_ARGUMENT"
+  },
+  "checks": {
+    "exact_identity": true,
+    "distinct_latest": true,
+    "provider_license": true,
+    "tag_pin": true,
+    "integrity_metadata_shape": true,
+    "requires_version": true
+  },
+  "limits": [
+    "Registry integrity string validated for shape only; package bytes neither downloaded nor verified.",
+    "No installation, no runtime execution of package, no new registered route."
+  ]
+}
