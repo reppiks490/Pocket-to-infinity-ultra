@@ -156,12 +156,20 @@ def mcp_call(tool, arguments):
     if p.returncode or len(replies) != 1 or "error" in replies[0]:
         raise Refusal("BRIDGE_FAILED", "No unique successful bridge reply.", 4)
     value = replies[0].get("result")
+    if isinstance(value, dict) and "isError" in value and type(value["isError"]) is not bool:
+        raise Refusal("INVALID_RESPONSE", "Bridge error state must be boolean.", 4)
     if not isinstance(value, dict) or value.get("isError"):
         raise Refusal("BRIDGE_REFUSED", "Bridge declined the request.")
     result = value.get("structuredContent")
     if "structuredContent" not in value:
         try:
-            result = strict_bridge_json(value["content"][0]["text"])
+            content = value["content"]
+            if (not isinstance(content, list) or len(content) != 1
+                    or not isinstance(content[0], dict)
+                    or content[0].get("type", "text") != "text"
+                    or not isinstance(content[0].get("text"), str)):
+                raise ValueError()
+            result = strict_bridge_json(content[0]["text"])
         except (ValueError, TypeError, KeyError, IndexError):
             raise Refusal("INVALID_RESPONSE", "Bridge returned malformed content.", 4) from None
     if not isinstance(result, (dict, list)):

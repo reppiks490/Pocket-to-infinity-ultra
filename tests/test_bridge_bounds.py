@@ -76,3 +76,18 @@ class BridgeBound(unittest.TestCase):
     def test_structured_array_receipt_preserved(self):
         reply=b'{"jsonrpc":"2.0","id":2,"result":{"structuredContent":[{"ok":true}]}}'
         self.assertEqual(self.fake_reply(reply),[{"ok":True}])
+
+    def test_ambiguous_legacy_content_refused(self):
+        import json
+        reply=json.dumps({"jsonrpc":"2.0","id":2,"result":{"content":[{"text":'{"ok":true}'},{"text":'{"ok":false}'}]}}).encode()
+        with self.assertRaises(pocket.Refusal) as err:self.fake_reply(reply)
+        self.assertEqual(err.exception.code,"INVALID_RESPONSE")
+
+    def test_non_boolean_error_state_refused(self):
+        reply=b'{"jsonrpc":"2.0","id":2,"result":{"isError":0,"structuredContent":{"ok":true}}}'
+        with self.assertRaises(pocket.Refusal) as err:self.fake_reply(reply)
+        self.assertEqual(err.exception.code,"INVALID_RESPONSE")
+
+    def test_single_legacy_content_still_supported(self):
+        reply=b'{"jsonrpc":"2.0","id":2,"result":{"isError":false,"content":[{"text":"{\\"ok\\":true}"}]}}'
+        self.assertEqual(self.fake_reply(reply),{"ok":True})
