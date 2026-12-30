@@ -167,3 +167,12 @@ Vault connectors remain the per-workspace route (e.g. custom.sugra).
 Muse owns Pocket daily. Other models: work from this repo + archive,
 leave receipts (reports/), update counts honestly — raw vs invocable vs
 quarantined vs metadata-only, never sell a count as proof.
+
+## Repo identity update 2026-12-29
+Repo: `reppiks490/Pocket-to-infinity-ultra` (capital P, created by Dà;
+was PUBLIC at creation — flip to private ASAP). Brain pushed 25 files,
+commit 4817512a95f8b2997182c30ae8e22b25722d3fc2, HANDOFF verified.
+Credential audit inventory is in KEYS.md. Archive snapshot parts are
+built locally; GitHub MCP connector has NO release-create/asset-upload
+tool (only list/get releases), so Release upload needs Dà/other model
+with gh CLI or web UI, or a connector with release write access.
