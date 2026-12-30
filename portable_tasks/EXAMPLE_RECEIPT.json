@@ -1,0 +1,266 @@
+{
+  "scope": "Fixed synthetic tasks, one normal local stdio MCP; separate missing-Node control. No AI model comparison, remote actions or provider calls.",
+  "entrypoints": 166,
+  "distinct_task_routes": 20,
+  "successful_calls": 23,
+  "missing_dependency_recovery_calls": 1,
+  "refusals": 7,
+  "tasks": {
+    "inventory": {
+      "orders": [
+        1,
+        6
+      ],
+      "costs": [
+        6,
+        23
+      ],
+      "total": 29,
+      "delivered": 6,
+      "mae": 0.5,
+      "wape": 0.166666666667,
+      "xlsx_rows": [
+        [
+          "Vendor A",
+          1,
+          1
+        ],
+        [
+          "Vendor B",
+          6,
+          5
+        ]
+      ]
+    },
+    "research": {
+      "effect": 2,
+      "variance": 3.000000000008,
+      "se": 1.154700538379,
+      "crossings": 2,
+      "report": "Pooled: 2.00; variance: 3.00; SE: 1.1547."
+    },
+    "artwork": {
+      "length": 10.0,
+      "samples": [
+        {
+          "x": 200,
+          "y": 200
+        },
+        {
+          "x": 350.0,
+          "y": 400.0
+        },
+        {
+          "x": 500,
+          "y": 600
+        },
+        {
+          "x": 650.0,
+          "y": 400.0
+        },
+        {
+          "x": 800,
+          "y": 200
+        }
+      ],
+      "png_dimensions": [
+        480,
+        320
+      ],
+      "different_pixels": 5242
+    }
+  },
+  "calls": [
+    {
+      "name": "exchange.jsonl_create",
+      "input_sha256": "9d6a17a62e39feae3acfdeb8c033dda9ba96b086cb57006abe9650f8ffc6756f",
+      "output_sha256": "850cfb1c0ed5f294cc0ee4f19e44a93b52f603559f54289122b7d70c9a4b5e49"
+    },
+    {
+      "name": "exchange.jsonl_read",
+      "input_sha256": "5a382cb31cc0fcacedc1464b27d290236c7315b61747379f0f1d43db36d4cec7",
+      "output_sha256": "f7c1ff4569d483c88b2ce2fa169f73b3131693abaa59a513f13e7f6926299f08"
+    },
+    {
+      "name": "ultra.logistics.replenish",
+      "input_sha256": "1cbfec7c4a7bf758a1fac429e210b26cdf344b0de71c9c8b11e148304eed98bb",
+      "output_sha256": "35873463127253246a9a48b9e319bf4174c47b77cbfe0f82bcce5da1922553bf"
+    },
+    {
+      "name": "ultra.validation.point",
+      "input_sha256": "b7b10d3b5e5e31327e2a20b69a6e0ebac2a0c6c70974f20cf26ad08c39314856",
+      "output_sha256": "f2a884c912b7fbd336a169737a7fcd4ba3230ec8f23c7792376cc225d81d2df9"
+    },
+    {
+      "name": "pocket_native_workbook_chart",
+      "input_sha256": "b5aba64f55fbb162f6882dd4dcc53fc1ba46ce9d47de772b55c11b77896a75f2",
+      "output_sha256": "dc6bff7dcf3c82306fbb631a07f102145be067201bb9f0267704b24e65d88321"
+    },
+    {
+      "name": "doc.xlsx_read",
+      "input_sha256": "634a194d90d8fd1195b2c2ce1f92584516cda33a009111def1acab6388c67679",
+      "output_sha256": "932216b050d7713e6679f684febfa0bd8a8c055a3efc5942fde15a38f8ef01d9"
+    },
+    {
+      "name": "doc.delimited_file",
+      "input_sha256": "b023d8745b954e6ff4496de204187a13998c3f494f33e1d7872cbc4ad72a91ea",
+      "output_sha256": "8f3737bd7ab47773c64e0d73fb1f71b837a9602b1c4fcee746b2bc24a718b032"
+    },
+    {
+      "name": "pocket_native_pdf",
+      "input_sha256": "0d734869fbf527b1bda261776a062bb3371becdaf26c8314f9c34aaff8b92073",
+      "output_sha256": "613b865a8449602738dec104c0275416f34fd0199727d23af197674899989eab"
+    },
+    {
+      "name": "ultra.synthesis.from_intervals",
+      "input_sha256": "5c60184f7d5ebd2c8e23a8eba9b7bbd8aa320c645d3a5a9e3f337885c6cd480e",
+      "output_sha256": "a3f7b874820e4c09853979dcf867d6b0429a7ffef6a443a3461efb55fdcfe4c6"
+    },
+    {
+      "name": "ultra.synthesis.paule_mandel",
+      "input_sha256": "e8d8a6cd57cc2c6f087103cfc4e7548f71107ab8471950af3ef0daad7c8f60a3",
+      "output_sha256": "3f6ab44ef4dbe2f08627f96c1697ee45f5799f93ef768c7e802c26a49ebb0adf"
+    },
+    {
+      "name": "pocket_native_plot_forest",
+      "input_sha256": "ad40885ff30e48d4c0629be00c02377bc583834d44f417400339827190900634",
+      "output_sha256": "cd02976fcc186611fcbf0c7c52d28f3fccaadfeeaba25b2c0c71e60fe3dce27b"
+    },
+    {
+      "name": "pocket_native_docx",
+      "input_sha256": "28a2c4ed46d10975031f1b36e78283072b066179972a913f1391d20c9f2218ae",
+      "output_sha256": "365dfcb69d8a1ee17ec016bd2bd18b3c991be019ef09b71932426098d147529f"
+    },
+    {
+      "name": "doc.odt_create",
+      "input_sha256": "ff8e1d075a54defcef21c8f6e10514593bd56c2af9e5749a95be1330a075b3b5",
+      "output_sha256": "bff35ccc9bf7870e041cf4ebbd55bdf965e1a6dc8fa627d47025f1c188705072"
+    },
+    {
+      "name": "doc.odt_read",
+      "input_sha256": "817508b2dcd15f52e9935759c8657b1829172db1a61c8a94e471787c46c8233f",
+      "output_sha256": "b9f52f22460c8a6d8c01b5d13026a7514ded60c9c201764039974fd3f4f8306b"
+    },
+    {
+      "name": "ultra.stroke.smooth",
+      "input_sha256": "fa9326e5027c9c9b89d994e3304993177ffa9e10a8675aa5c241c3c6cfc69434",
+      "output_sha256": "a3950c57d40d48731b53e6502845b5efcaef8f23b58e308d66100a071a491630"
+    },
+    {
+      "name": "ultra.stroke.inspect",
+      "input_sha256": "90b59f9dc4298f7c75c8ca77f6aeff0bce631fb32e798855118e4669bc670083",
+      "output_sha256": "24251f8bc099645bdb169687dac532bb19ba5ca64196ddf24aca6b6d0fd970df"
+    },
+    {
+      "name": "ultra.stroke.sample",
+      "input_sha256": "64fda5a9e36a6505db0d8b40a9ff43ad4bf09744d870c663dbf531689ac993e6",
+      "output_sha256": "c452722c9535ec0eb94006a5d7f6ae8a99b834973cbce1ca0ba3aa99e2c8bdb0"
+    },
+    {
+      "name": "pocket_native_drawing",
+      "input_sha256": "9114a8c2e93a740cfe330c916d1620375ebcdbf8ded9338d738a25a9f1ee50d6",
+      "output_sha256": "d2f880d11d5f1fcc58eb65695c5845ba1c93da9e7dce09855594fdf2df890179"
+    },
+    {
+      "name": "pocket_native_drawing",
+      "input_sha256": "5e8d2cd14054c0b09b6bdb8e8772793e4de170e5dd0d9437894fead8ef1724bf",
+      "output_sha256": "d2fc90e1515c32900cb4663d9b8e207dd1ccd4b4be2d26d27656ddddc36895e5"
+    },
+    {
+      "name": "pocket_native_png_audit",
+      "input_sha256": "15027b0b6a53ac6c3abe50fb58451668de5f9ff3acb1b56337a8e49e246af13d",
+      "output_sha256": "8c7190c4c4aa1473098c20f2d5c38f4319948aebc0b53bc851135aee79e953ad"
+    },
+    {
+      "name": "pocket_native_png_compare",
+      "input_sha256": "f204bc0e8d1d5a25ad01b0fffce90d953eeefdecec248586853fc3a5e9d007a2",
+      "output_sha256": "f5500b9caf9ead4215c0d47fb4ddb0a51654a032c775394517017ea2d03185f6"
+    },
+    {
+      "name": "pocket_native_png_compare",
+      "input_sha256": "3136b911b57381b7457b38c29143e15393b8d116b5fa054fd144255e4b5a652f",
+      "output_sha256": "c881680892fbc84b1822defd74c8a4dbe934a6230a90e1de39c6c2e33ee44fbf"
+    },
+    {
+      "name": "pocket_native_drawing",
+      "input_sha256": "2e0bdf2a553933fe78a5aa692c87fc48d1df599a33ad85d7d8d04aeb3f59a768",
+      "output_sha256": "2cb455a06780e4ec1b1b2470a48f4629614bb1bf1b40a31b478b3ef55a9b4fc1"
+    }
+  ],
+  "refusal_controls": [
+    {
+      "name": "ultra.logistics.replenish",
+      "code": -32602
+    },
+    {
+      "name": "doc.docx_read",
+      "code": -32602
+    },
+    {
+      "name": "ultra.synthesis.from_intervals",
+      "code": -32602
+    },
+    {
+      "name": "pocket_native_png_audit",
+      "code": -32602
+    },
+    {
+      "name": "ultra.stroke.inspect",
+      "code": -32602
+    },
+    {
+      "name": "unregistered.route",
+      "code": -32602
+    },
+    {
+      "name": "ultra.stroke.inspect",
+      "code": -32001
+    }
+  ],
+  "artifacts": {
+    "inventory-input.jsonl": {
+      "bytes": 148,
+      "sha256": "54237cd860ad46c8f3717a71c94ea51a28d7e553d5e2a23c38eb02c4f1588c69"
+    },
+    "inventory.xlsx": {
+      "bytes": 6729,
+      "sha256": "736bc20c8056796e12acccb79df0f60f844ec9a638ae431a9720be7b2f73b21e"
+    },
+    "inventory.csv": {
+      "bytes": 85,
+      "sha256": "aaf2d349efdb9a88b4c8a4b9209c535271040a807a8da7c66071cc7e7a62c05e"
+    },
+    "inventory-report.pdf": {
+      "bytes": 1826,
+      "sha256": "64fbd1e18253888e82241d8f050815032932823ef919dd820d55a4ec02502987"
+    },
+    "research-forest.svg": {
+      "bytes": 4257,
+      "sha256": "99f171edea8d186337b5a537d7b6e8772539f2dab62fca4d4c1bc00536e359b5"
+    },
+    "research-report.docx": {
+      "bytes": 36750,
+      "sha256": "d5c9ec0861706910762c766f6591807590f24abd5c1b68f4b3c8187bc0b5396e"
+    },
+    "research-report.odt": {
+      "bytes": 802,
+      "sha256": "acd338d89f0b857ac629c8acc0431d2fd3076d26f8c856952849f33e9cab9180"
+    },
+    "mountain.svg": {
+      "bytes": 492,
+      "sha256": "f54af5dca29c718579b3ce47357523157fea9cbc47b063fbc0dff0e533a90b63"
+    },
+    "mountain.png": {
+      "bytes": 7783,
+      "sha256": "c7ae1dc77cf9c93fb2dded3a55e36a4856c810b3ea52d205bb6a684b98b55a9a"
+    },
+    "mountain-alt.svg": {
+      "bytes": 492,
+      "sha256": "524e71955ab23345a3ba52f8c4829d1f1f194d10896e5389c0e7170e74d6b5e0"
+    },
+    "mountain-alt.png": {
+      "bytes": 7696,
+      "sha256": "ead71874f53d0048e6869f0484a35d989aa3fa19e39f4f62c14f063146ae50ce"
+    }
+  }
+}
