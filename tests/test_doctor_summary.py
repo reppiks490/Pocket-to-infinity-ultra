@@ -35,6 +35,17 @@ class DoctorSummary(unittest.TestCase):
         self.assertIn("Bridge: missing",out)
         self.assertIn("Node unavailable",out)
         self.assertIn("Registration is not a completed invocation.",out)
+    def test_summary_distinguishes_declared_counts_from_readiness(self):
+        x={"offline":{"registered":83,"node_on_path":True},"catalog_available":True,
+           "catalog_status":"ready","bridge_present":False,"total":3,"executable":2,"references":1}
+        code,out=self.run_doctor(["--summary"],x)
+        self.assertEqual(code,0)
+        self.assertIn("Catalog: ready (structural inventory only)",out)
+        self.assertIn("Declared catalog: 3 records; 2 local/remote; 1 references",out)
+        x.update(catalog_status="invalid",catalog_available=False,total=None,executable=None,references=None)
+        _,out=self.run_doctor(["--summary"],x)
+        self.assertIn("Declared catalog: unknown",out)
+        self.assertNotIn("3 records",out)
     def test_portable_root_with_spaces_and_unicode_is_read_only(self):
         import hashlib,os,shutil,subprocess,tempfile
         if not shutil.which("node"):

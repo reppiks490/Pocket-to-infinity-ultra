@@ -259,7 +259,14 @@ def main():
                 catalog = "present" if result["catalog_available"] else "missing"
             bridge = "present; not a connectivity test" if result["bridge_present"] else "missing"
             print(f"Offline tools: {offline['registered']} registered; {node}")
-            print(f"Catalog: {catalog}")
+            print(f"Catalog: {catalog}" + (" (structural inventory only)" if catalog == "ready" else ""))
+            total, local_remote, references = (result.get(k) for k in ("total", "executable", "references"))
+            if (catalog in ("ready", "present")
+                    and all(type(n) is int and n >= 0 for n in (total, local_remote, references))
+                    and total == local_remote + references):
+                print(f"Declared catalog: {total} records; {local_remote} local/remote; {references} references")
+            else:
+                print("Declared catalog: unknown")
             print(f"Bridge: {bridge}")
             print("Registration is not a completed invocation.")
             return 0
