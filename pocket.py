@@ -207,6 +207,11 @@ def run_ref(a):
     active = not ambiguous and isinstance(rec.get("invoke_status"), str) and activation.category(rec) == "declared_active"
     if active and bindings[0] != (1, 1, 1):
         raise Refusal("IDENTITY_CONFLICT", "Invocation lacks one matching record and one unique registry ID.")
+    if a.run and active:
+        if a.arguments is not None:
+            raise Refusal("INPUT_INVALID", "Smoke checks do not take calculation arguments.")
+        if type(a.timeout) not in (int, float) or not math.isfinite(a.timeout) or not 0 < a.timeout <= 900:
+            raise Refusal("TIMEOUT_INVALID", "Use a finite smoke timeout above zero up to 900 seconds.")
     act = activation.inspect(rec, ACTIVATED) if active else None
     runnable = bool(not ambiguous and act and not act.get("broken"))
     out = {"record": rec, "invoke_command": f"pocket.py invoke {rec['idx']} --run",
@@ -224,8 +229,6 @@ def run_ref(a):
         problem = "No supported activated smoke entrypoint."
     elif act.get("broken"):
         problem, code = act["broken"], 4
-    elif a.arguments is not None:
-        problem = "Smoke checks do not take calculation arguments."
     if problem:
         out.update(run_refusal=activation.refuse(rec, problem), run_error=problem)
         return output(out, code)

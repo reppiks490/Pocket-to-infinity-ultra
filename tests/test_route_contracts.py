@@ -294,3 +294,17 @@ class RouteContracts(unittest.TestCase):
         with patch.object(activation,"DENIED",{"fixture-denied","deny-marker"}),patch.object(pocket,"DB",self.db),patch.object(pocket,"parse",return_value=a),contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(pocket.main(),0)
         self.assertEqual([r["idx"] for r in json.loads(out.getvalue())],[4])
+
+    def test_invalid_active_smoke_arguments_refuse_before_inspection(self):
+        a=self.args([]);a.id="3";a.run=True;a.arguments="{}"
+        with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect",return_value={"dir":"fixture"}) as inspect,patch.object(activation,"smoke") as smoke:
+            with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
+            self.assertEqual(err.exception.code,"INPUT_INVALID")
+            inspect.assert_not_called();smoke.assert_not_called()
+
+    def test_invalid_direct_smoke_timeout_refuses_before_inspection(self):
+        a=self.args([]);a.id="3";a.run=True;a.timeout=float("nan")
+        with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect",return_value={"dir":"fixture"}) as inspect,patch.object(activation,"smoke") as smoke:
+            with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
+            self.assertEqual(err.exception.code,"TIMEOUT_INVALID")
+            inspect.assert_not_called();smoke.assert_not_called()
