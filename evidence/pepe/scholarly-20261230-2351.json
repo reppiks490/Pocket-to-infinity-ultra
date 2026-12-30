@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-12-30T23:51:00Z",
+  "baseline": "026fe1535fd3ea2cb1b6e0cd988e74e5579dc0a5",
+  "scope": "Public type identifier, no dataset rows or article content.",
+  "positive": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "EXECUTED",
+    "route": "crossref.type_metadata",
+    "attempted": true,
+    "input_sha256": "6c4302bdcb240162f908f2a36afd2e8100b1bbbe2c9f995cbe2c753c189756f3",
+    "result_sha256": "6ce3ce320bdb3475667a2db1f61677aee04e578f778f3aa9e29fd1cb3b705d39",
+    "evidence_grade": "observed_public_rest",
+    "duration_ms": 109,
+    "request_id": "b0a48388-a02e-41f8-995d-6476f2e44720",
+    "result": {
+      "source_url": "https://api.crossref.org/v1/types/dataset",
+      "source_provider": "api.crossref.org",
+      "records": {
+        "id": "dataset",
+        "label": "Dataset"
+      },
+      "returned_count": 1
+    }
+  },
+  "negative": {
+    "operation": "plan",
+    "route": "datacite.doi",
+    "argument_identifier": "10.5067/MODIS/MOD13Q1.061",
+    "status": "REFUSED",
+    "attempted": false,
+    "detail": "Invalid public query identifier"
+  },
+  "interpretation": "Crossref recognizes Dataset type. DataCite plan rejected this candidate before retrieval; no claim about existence, no alternate attempt or relaxed validation."
+}
