@@ -1,0 +1,581 @@
+[
+  {
+    "name": "measure.convert",
+    "description": "Convert bounded exact decimal strings between fixed compatible units; distinguish absolute temperatures and differences.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,12})?$"
+        },
+        "from_unit": {
+          "type": "string",
+          "enum": [
+            "m",
+            "cm",
+            "mm",
+            "km",
+            "in",
+            "ft",
+            "yd",
+            "kg",
+            "g",
+            "mg",
+            "lb",
+            "oz",
+            "m2",
+            "cm2",
+            "mm2",
+            "in2",
+            "ft2",
+            "L",
+            "mL",
+            "m3",
+            "cm3",
+            "s",
+            "min",
+            "h",
+            "K",
+            "C",
+            "F",
+            "delta_K",
+            "delta_C",
+            "delta_F"
+          ]
+        },
+        "to_unit": {
+          "type": "string",
+          "enum": [
+            "m",
+            "cm",
+            "mm",
+            "km",
+            "in",
+            "ft",
+            "yd",
+            "kg",
+            "g",
+            "mg",
+            "lb",
+            "oz",
+            "m2",
+            "cm2",
+            "mm2",
+            "in2",
+            "ft2",
+            "L",
+            "mL",
+            "m3",
+            "cm3",
+            "s",
+            "min",
+            "h",
+            "K",
+            "C",
+            "F",
+            "delta_K",
+            "delta_C",
+            "delta_F"
+          ]
+        },
+        "places": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        }
+      },
+      "required": [
+        "value",
+        "from_unit",
+        "to_unit",
+        "places"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "measure.summarize",
+    "description": "Normalize compatible measurements to one unit and return exact count, missing, sum, mean, extrema; no absolute temperature sum.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1000,
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,12})?$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "m",
+                  "cm",
+                  "mm",
+                  "km",
+                  "in",
+                  "ft",
+                  "yd",
+                  "kg",
+                  "g",
+                  "mg",
+                  "lb",
+                  "oz",
+                  "m2",
+                  "cm2",
+                  "mm2",
+                  "in2",
+                  "ft2",
+                  "L",
+                  "mL",
+                  "m3",
+                  "cm3",
+                  "s",
+                  "min",
+                  "h",
+                  "K",
+                  "C",
+                  "F",
+                  "delta_K",
+                  "delta_C",
+                  "delta_F"
+                ]
+              }
+            },
+            "required": [
+              "value",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "to_unit": {
+          "type": "string",
+          "enum": [
+            "m",
+            "cm",
+            "mm",
+            "km",
+            "in",
+            "ft",
+            "yd",
+            "kg",
+            "g",
+            "mg",
+            "lb",
+            "oz",
+            "m2",
+            "cm2",
+            "mm2",
+            "in2",
+            "ft2",
+            "L",
+            "mL",
+            "m3",
+            "cm3",
+            "s",
+            "min",
+            "h",
+            "K",
+            "C",
+            "F",
+            "delta_K",
+            "delta_C",
+            "delta_F"
+          ]
+        },
+        "places": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        }
+      },
+      "required": [
+        "items",
+        "to_unit",
+        "places"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "measure.independent_sum",
+    "description": "Compute exact additive measurement sum and independent root-sum-square standard uncertainty in a common linear unit.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1000,
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,12})?$"
+              },
+              "standard_uncertainty": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,12})?$"
+              },
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "m",
+                  "cm",
+                  "mm",
+                  "km",
+                  "in",
+                  "ft",
+                  "yd",
+                  "kg",
+                  "g",
+                  "mg",
+                  "lb",
+                  "oz",
+                  "m2",
+                  "cm2",
+                  "mm2",
+                  "in2",
+                  "ft2",
+                  "L",
+                  "mL",
+                  "m3",
+                  "cm3",
+                  "s",
+                  "min",
+                  "h",
+                  "K",
+                  "C",
+                  "F",
+                  "delta_K",
+                  "delta_C",
+                  "delta_F"
+                ]
+              }
+            },
+            "required": [
+              "value",
+              "standard_uncertainty",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "to_unit": {
+          "type": "string",
+          "enum": [
+            "m",
+            "cm",
+            "mm",
+            "km",
+            "in",
+            "ft",
+            "yd",
+            "kg",
+            "g",
+            "mg",
+            "lb",
+            "oz",
+            "m2",
+            "cm2",
+            "mm2",
+            "in2",
+            "ft2",
+            "L",
+            "mL",
+            "m3",
+            "cm3",
+            "s",
+            "min",
+            "h",
+            "K",
+            "C",
+            "F",
+            "delta_K",
+            "delta_C",
+            "delta_F"
+          ]
+        },
+        "places": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        }
+      },
+      "required": [
+        "items",
+        "to_unit",
+        "places"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "measure.significant_round",
+    "description": "Round exact supplied decimal string to explicit significant digits, preserving scientific presentation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,12})?$"
+        },
+        "digits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        }
+      },
+      "required": [
+        "value",
+        "digits"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "measure.tolerance_check",
+    "description": "Classify exact nominal plus/minus supplied half-width against caller tolerance interval. Descriptive only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1000,
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,12})?$"
+              },
+              "half_width": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,12})?$"
+              },
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "m",
+                  "cm",
+                  "mm",
+                  "km",
+                  "in",
+                  "ft",
+                  "yd",
+                  "kg",
+                  "g",
+                  "mg",
+                  "lb",
+                  "oz",
+                  "m2",
+                  "cm2",
+                  "mm2",
+                  "in2",
+                  "ft2",
+                  "L",
+                  "mL",
+                  "m3",
+                  "cm3",
+                  "s",
+                  "min",
+                  "h",
+                  "K",
+                  "C",
+                  "F",
+                  "delta_K",
+                  "delta_C",
+                  "delta_F"
+                ]
+              }
+            },
+            "required": [
+              "value",
+              "half_width",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "to_unit": {
+          "type": "string",
+          "enum": [
+            "m",
+            "cm",
+            "mm",
+            "km",
+            "in",
+            "ft",
+            "yd",
+            "kg",
+            "g",
+            "mg",
+            "lb",
+            "oz",
+            "m2",
+            "cm2",
+            "mm2",
+            "in2",
+            "ft2",
+            "L",
+            "mL",
+            "m3",
+            "cm3",
+            "s",
+            "min",
+            "h",
+            "K",
+            "C",
+            "F",
+            "delta_K",
+            "delta_C",
+            "delta_F"
+          ]
+        },
+        "lower": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,12})?$"
+        },
+        "upper": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,12})?$"
+        },
+        "places": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        }
+      },
+      "required": [
+        "items",
+        "to_unit",
+        "lower",
+        "upper",
+        "places"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "measure.scale_drawing",
+    "description": "Convert ordinary drawing length using explicit drawing-to-actual ratio and fixed length units.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "actual_length": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,12})?$"
+        },
+        "actual_unit": {
+          "type": "string",
+          "enum": [
+            "m",
+            "cm",
+            "mm",
+            "km",
+            "in",
+            "ft",
+            "yd",
+            "kg",
+            "g",
+            "mg",
+            "lb",
+            "oz",
+            "m2",
+            "cm2",
+            "mm2",
+            "in2",
+            "ft2",
+            "L",
+            "mL",
+            "m3",
+            "cm3",
+            "s",
+            "min",
+            "h",
+            "K",
+            "C",
+            "F",
+            "delta_K",
+            "delta_C",
+            "delta_F"
+          ]
+        },
+        "drawing_unit": {
+          "type": "string",
+          "enum": [
+            "m",
+            "cm",
+            "mm",
+            "km",
+            "in",
+            "ft",
+            "yd",
+            "kg",
+            "g",
+            "mg",
+            "lb",
+            "oz",
+            "m2",
+            "cm2",
+            "mm2",
+            "in2",
+            "ft2",
+            "L",
+            "mL",
+            "m3",
+            "cm3",
+            "s",
+            "min",
+            "h",
+            "K",
+            "C",
+            "F",
+            "delta_K",
+            "delta_C",
+            "delta_F"
+          ]
+        },
+        "drawing_parts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "actual_parts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "places": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        }
+      },
+      "required": [
+        "actual_length",
+        "actual_unit",
+        "drawing_unit",
+        "drawing_parts",
+        "actual_parts",
+        "places"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
