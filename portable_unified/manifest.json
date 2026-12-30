@@ -7376,5 +7376,102 @@
         "additionalProperties": false
       }
     }
+  ],
+  "html": [
+    {
+      "name": "html.outline",
+      "description": "Extract explicit heading levels, text and nearest prior lower-level heading index from supplied restricted markup.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "html": {
+            "type": "string",
+            "maxLength": 100000
+          }
+        },
+        "required": [
+          "html"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "html.text_blocks",
+      "description": "Extract leaf paragraphs, list items, quotes and preformatted text with source line numbers; no browser rendering.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "html": {
+            "type": "string",
+            "maxLength": 100000
+          }
+        },
+        "required": [
+          "html"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "html.extract_tables",
+      "description": "Recover literal rectangular HTML table cell text, headings and row groups. Refuse merged cells, malformed or nested tables.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "html": {
+            "type": "string",
+            "maxLength": 100000
+          }
+        },
+        "required": [
+          "html"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "html.document_metadata",
+      "description": "Count explicit heading and landmark signals, title/lang and image alt presence; not a conformance assessment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "html": {
+            "type": "string",
+            "maxLength": 100000
+          }
+        },
+        "required": [
+          "html"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "html.report_create",
+      "description": "Generate an inert composite semantic HTML report from literal title, sections, paragraphs, bullets and optional rectangular tables. No links or external resources.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "subtitle": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "sections": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 40
+          }
+        },
+        "required": [
+          "title",
+          "sections"
+        ],
+        "additionalProperties": false
+      }
+    }
   ]
 }
