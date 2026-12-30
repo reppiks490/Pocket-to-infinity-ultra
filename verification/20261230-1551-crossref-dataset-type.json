@@ -1,0 +1,30 @@
+{
+  "scope": "Existing public bibliographic type metadata, no new route",
+  "pinned_ultra_main": "214a03c1fe5c2b2a7428ce06b13d3ddde56e71ec",
+  "source_doc": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+  "input": {
+    "type": "dataset"
+  },
+  "receipt": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "EXECUTED",
+    "route": "crossref.type_metadata",
+    "attempted": true,
+    "input_sha256": "6c4302bdcb240162f908f2a36afd2e8100b1bbbe2c9f995cbe2c753c189756f3",
+    "result_sha256": "6ce3ce320bdb3475667a2db1f61677aee04e578f778f3aa9e29fd1cb3b705d39",
+    "evidence_grade": "observed_public_rest",
+    "duration_ms": 142,
+    "result": {
+      "source_url": "https://api.crossref.org/v1/types/dataset",
+      "source_provider": "api.crossref.org",
+      "records": {
+        "id": "dataset",
+        "label": "Dataset"
+      },
+      "returned_count": 1
+    }
+  },
+  "finding": "Exact dataset type ID and Dataset label matched. Official documentation also describes a type index (/types), not represented by an exact live route; candidate bounded metadata-only index with strict identifier/label projection, no full abstracts, authors or arbitrary queries. Candidate not executed or registered."
+}
