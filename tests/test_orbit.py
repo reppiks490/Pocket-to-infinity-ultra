@@ -33,7 +33,7 @@ class Pipeline(unittest.TestCase):
 
     def test_inventory_reconciled(self):
         counts=self.catalog.counts()
-        self.assertEqual(counts["ids"],207+7+10+12+9)
+        self.assertEqual(counts["ids"],207+6+7+10+12+9)
         self.assertEqual(counts["overlap_ids_removed"],76)
         self.assertEqual(counts["workflows"],1)
         self.assertNotIn("public_read",counts["by_engine"])

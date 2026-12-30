@@ -250,7 +250,7 @@
   },
   "code.python_outline": {
     "args": {
-      "source": "import math as m\nfrom . import sample\nclass Plot:\n    async def draw(self, /, x, *args, k=1, **kw):\n        return x\n    class Inner:\n        pass\ndef label():\n    return \"α\"\nraise RuntimeError(\"must not execute\")\n"
+      "source": "import math as m\nfrom . import sample\nclass Plot:\n    async def draw(self, /, x, *args, k=1, **kw):\n        return x\n    class Inner:\n        pass\ndef label():\n    return \"\u03b1\"\nraise RuntimeError(\"must not execute\")\n"
     },
     "output_keys": {
       "imports": "array",
@@ -695,7 +695,7 @@
           "title": "Next field season"
         }
       ],
-      "subtitle": "Spring field trial · Illustrative results",
+      "subtitle": "Spring field trial \u00b7 Illustrative results",
       "title": "The kelp nursery"
     },
     "output_keys": {
@@ -949,7 +949,7 @@
       "pairs": [
         [
           "Light",
-          "Lumière"
+          "Lumi\u00e8re"
         ],
         [
           "Map",
@@ -1242,7 +1242,7 @@
       "pairs": [
         [
           "Light",
-          "Lumière"
+          "Lumi\u00e8re"
         ],
         [
           "Map",
@@ -1292,7 +1292,7 @@
       "pairs": [
         [
           "Light",
-          "Lumière"
+          "Lumi\u00e8re"
         ],
         [
           "Map",
@@ -1338,7 +1338,7 @@
   },
   "html.outline": {
     "args": {
-      "html": "<h1>α &amp; beta</h1>\n<h3>One <em>detail</em></h3>\n<h2>Second</h2>\n<h2>Third</h2>"
+      "html": "<h1>\u03b1 &amp; beta</h1>\n<h3>One <em>detail</em></h3>\n<h2>Second</h2>\n<h2>Third</h2>"
     },
     "output_keys": {
       "headings": "array",
@@ -1396,7 +1396,7 @@
   },
   "html.text_blocks": {
     "args": {
-      "html": "<p>α &amp; <strong> beta</strong><br>line</p>\n<ul><li>Container<ul><li>Leaf</li></ul></li><li>Next</li></ul>\n<pre>  a\n b\n</pre>\n<blockquote><p>Quoted</p></blockquote>"
+      "html": "<p>\u03b1 &amp; <strong> beta</strong><br>line</p>\n<ul><li>Container<ul><li>Leaf</li></ul></li><li>Next</li></ul>\n<pre>  a\n b\n</pre>\n<blockquote><p>Quoted</p></blockquote>"
     },
     "output_keys": {
       "blocks": "array",
@@ -2762,6 +2762,260 @@
       "solution": "array"
     }
   },
+  "table.derive_numeric": {
+    "args": {
+      "left": "value",
+      "op": "divide",
+      "output": "derived",
+      "right": "denom",
+      "table": {
+        "headers": [
+          "id",
+          "group",
+          "value",
+          "denom"
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            4,
+            2
+          ],
+          [
+            2,
+            "B",
+            9,
+            3
+          ],
+          [
+            3,
+            "A",
+            null,
+            2
+          ],
+          [
+            4,
+            "A",
+            6,
+            0
+          ],
+          [
+            5,
+            "B",
+            3,
+            1
+          ],
+          [
+            6,
+            "A",
+            4,
+            2
+          ]
+        ]
+      },
+      "zero_division": "null"
+    },
+    "output_keys": {
+      "missing_inputs": "integer",
+      "row_count": "integer",
+      "table": "object",
+      "zero_denominators": "integer"
+    }
+  },
+  "table.filter_conditions": {
+    "args": {
+      "combine": "all",
+      "conditions": [
+        {
+          "field": "group",
+          "op": "eq",
+          "value": "A"
+        },
+        {
+          "field": "value",
+          "op": "ge",
+          "value": 4
+        }
+      ],
+      "table": {
+        "headers": [
+          "id",
+          "group",
+          "value",
+          "denom"
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            4,
+            2
+          ],
+          [
+            2,
+            "B",
+            9,
+            3
+          ],
+          [
+            3,
+            "A",
+            null,
+            2
+          ],
+          [
+            4,
+            "A",
+            6,
+            0
+          ],
+          [
+            5,
+            "B",
+            3,
+            1
+          ],
+          [
+            6,
+            "A",
+            4,
+            2
+          ]
+        ]
+      }
+    },
+    "output_keys": {
+      "row_count": "integer",
+      "source_indices": "array",
+      "table": "object"
+    }
+  },
+  "table.group_rolling_summary": {
+    "args": {
+      "group_by": [
+        "group"
+      ],
+      "measure": "value",
+      "min_periods": 1,
+      "missing": "skip",
+      "output": "rolling_mean",
+      "statistic": "mean",
+      "table": {
+        "headers": [
+          "id",
+          "group",
+          "value",
+          "denom"
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            4,
+            2
+          ],
+          [
+            2,
+            "B",
+            9,
+            3
+          ],
+          [
+            3,
+            "A",
+            null,
+            2
+          ],
+          [
+            4,
+            "A",
+            6,
+            0
+          ],
+          [
+            5,
+            "B",
+            3,
+            1
+          ],
+          [
+            6,
+            "A",
+            4,
+            2
+          ]
+        ]
+      },
+      "window": 2
+    },
+    "output_keys": {
+      "group_count": "integer",
+      "row_count": "integer",
+      "table": "object"
+    }
+  },
+  "table.group_running_sum": {
+    "args": {
+      "group_by": [
+        "group"
+      ],
+      "measure": "value",
+      "missing": "skip",
+      "output": "total",
+      "table": {
+        "headers": [
+          "id",
+          "group",
+          "value",
+          "denom"
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            4,
+            2
+          ],
+          [
+            2,
+            "B",
+            9,
+            3
+          ],
+          [
+            3,
+            "A",
+            null,
+            2
+          ],
+          [
+            4,
+            "A",
+            6,
+            0
+          ],
+          [
+            5,
+            "B",
+            3,
+            1
+          ],
+          [
+            6,
+            "A",
+            4,
+            2
+          ]
+        ]
+      }
+    },
+    "output_keys": {
+      "group_count": "integer",
+      "row_count": "integer",
+      "table": "object"
+    }
+  },
   "table.group_summary": {
     "args": {
       "group_by": [
@@ -2874,6 +3128,57 @@
       "unmatched": "integer"
     }
   },
+  "table.key_quality": {
+    "args": {
+      "key_columns": [
+        "v"
+      ],
+      "required_columns": [
+        "x"
+      ],
+      "table": {
+        "headers": [
+          "v",
+          "x"
+        ],
+        "rows": [
+          [
+            1,
+            0
+          ],
+          [
+            true,
+            1
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            null,
+            3
+          ],
+          [
+            "1",
+            null
+          ],
+          [
+            true,
+            2
+          ]
+        ]
+      }
+    },
+    "output_keys": {
+      "distinct_complete_keys": "integer",
+      "duplicate_groups": "array",
+      "missing_counts": "object",
+      "missing_key_indices": "array",
+      "missing_required": "array",
+      "rows": "integer",
+      "valid": "boolean"
+    }
+  },
   "table.parse_delimited": {
     "args": {
       "delimiter": ",",
@@ -2984,6 +3289,75 @@
       "rows": "integer"
     }
   },
+  "table.sort_stable": {
+    "args": {
+      "keys": [
+        {
+          "direction": "asc",
+          "field": "group",
+          "nulls": "last",
+          "type": "text"
+        },
+        {
+          "direction": "desc",
+          "field": "value",
+          "nulls": "last",
+          "type": "number"
+        }
+      ],
+      "table": {
+        "headers": [
+          "id",
+          "group",
+          "value",
+          "denom"
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            4,
+            2
+          ],
+          [
+            2,
+            "B",
+            9,
+            3
+          ],
+          [
+            3,
+            "A",
+            null,
+            2
+          ],
+          [
+            4,
+            "A",
+            6,
+            0
+          ],
+          [
+            5,
+            "B",
+            3,
+            1
+          ],
+          [
+            6,
+            "A",
+            4,
+            2
+          ]
+        ]
+      }
+    },
+    "output_keys": {
+      "row_count": "integer",
+      "source_indices": "array",
+      "table": "object"
+    }
+  },
   "table.unpivot": {
     "args": {
       "measure_columns": [
@@ -3034,7 +3408,7 @@
   },
   "text.paragraph_spans": {
     "args": {
-      "text": "α first\r\ncontinued\r\n\r\n \t\r\nBeta\n\nlast"
+      "text": "\u03b1 first\r\ncontinued\r\n\r\n \t\r\nBeta\n\nlast"
     },
     "output_keys": {
       "offset_unit": "string",
@@ -3060,7 +3434,7 @@
   "text.segment_chunks": {
     "args": {
       "max_chars": 32,
-      "text": "🌱 Alpha word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word END"
+      "text": "\ud83c\udf31 Alpha word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word END"
     },
     "output_keys": {
       "chunks": "array",
@@ -3097,7 +3471,7 @@
           "start": null
         }
       ],
-      "text": "🌱 banana rose rose"
+      "text": "\ud83c\udf31 banana rose rose"
     },
     "output_keys": {
       "offset_unit": "string",

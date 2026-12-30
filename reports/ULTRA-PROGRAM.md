@@ -100,11 +100,17 @@ Queue items 3 and 5 now include [isolated invocation](INVOKE-GUARDS.md), a share
 operations into Atlas. Two quickstarts compose transformations with exact RGBA
 histograms. Local file selection embeds PNG bytes in reviewable JSON; outputs
 are SHA-256 checked before browser preview/download. The image provider is
-optional and unavailable routes fail closed. The T-013 branch starts at main
+optional and unavailable routes fail closed. The branch also integrates the
+six bounded typed table transformations from main, with a composed filter,
+sort, derive, grouped-window and quality-review recipe ([report](ORBIT-TRANSFORMS.md)).
+The T-013 branch starts at main
 `e77b4367debfe9e74f179493744c58be5353979a` and includes T-012 commit
 `350f038e27d3e6a33b7d221fae6595b59861d617` through merge commit
 `ed97a514938854158c6f22f3e911a46f0f9159bf`. It preserves latest main
 `77c4ba44d5de3d51e726cb699d94aca207732b96` in merge commit
 `8ddca2bd2683413c24957eaefdd7074a0e74de26`, including the separate T-007 and
-T-215 claims. Only synthetic PNG fixtures were used; no services, accounts or
-third-party installations were accessed or modified.
+T-215 claims. It also includes main commit
+`60d09f5ad59f1548ddcb401873dfd6b202424eb4` through merge commit
+`f5fddc21b4cabf247b24de689221faef9ac5c5d7`. Only synthetic PNG and table
+fixtures were used; no services, accounts or third-party installations were
+accessed or modified.

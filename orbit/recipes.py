@@ -105,6 +105,27 @@ def png_resize_review():
     ],dict(resized=ref("resize"),palette=ref("palette"))
 
 
+def typed_table_review():
+    return [
+        step("filter","table.filter_conditions",dict(table=arg("table"),
+             conditions=arg("conditions"),combine=arg("combine"))),
+        step("sort","table.sort_stable",dict(table=ref("filter","table"),keys=arg("sort_keys"))),
+        step("derive","table.derive_numeric",dict(table=ref("sort","table"),left=arg("left"),
+             right=arg("right"),op=arg("op"),output=arg("output_column"),
+             zero_division=arg("zero_division"))),
+        step("running","table.group_running_sum",dict(table=ref("derive","table"),
+             group_by=arg("group_by"),measure=arg("output_column"),output="running_total",
+             missing=arg("missing"))),
+        step("rolling","table.group_rolling_summary",dict(table=ref("derive","table"),
+             group_by=arg("group_by"),measure=arg("output_column"),output="rolling_summary",
+             missing=arg("missing"),window=arg("window"),min_periods=arg("min_periods"),
+             statistic=arg("statistic"))),
+        step("quality","table.key_quality",dict(table=arg("table"),
+             key_columns=arg("key_columns"),required_columns=arg("required_columns")))
+    ],dict(filtered=ref("filter"),ordered=ref("sort"),derived=ref("derive"),
+           running=ref("running"),rolling=ref("rolling"),quality=ref("quality"))
+
+
 RECIPES={
     "evidence_report":("Find and audit exact quotations in supplied documents, then produce a readable HTML report.",
         dict(query="string",documents="array",characters="integer"),quotes),
@@ -120,7 +141,12 @@ RECIPES={
         dict(images="array",columns="integer",cell_width="integer",cell_height="integer",gap="integer",
              background_rgba="array",palette_limit="integer"),png_contact_review),
     "png_resize_review":("Resize one supplied PNG with nearest-neighbor sampling, then count exact RGBA colors in the output.",
-        dict(png_base64="string",width="integer",height="integer",palette_limit="integer"),png_resize_review)
+        dict(png_base64="string",width="integer",height="integer",palette_limit="integer"),png_resize_review),
+    "typed_table_review":("Filter and stably sort a typed table, derive a numeric field, calculate grouped cumulative and rolling results, and report key quality.",
+        dict(table="object",conditions="array",combine="string",sort_keys="array",left="string",
+             right="string",op="string",output_column="string",zero_division="string",
+             group_by="array",missing="string",window="integer",min_periods="integer",
+             statistic="string",key_columns="array",required_columns="array"),typed_table_review)
 }
 
 
@@ -155,5 +181,18 @@ def prepare(name,inputs):
     if name=="png_resize_review":
         require(1<=inputs["width"]<=512 and 1<=inputs["height"]<=512 and
                 1<=inputs["palette_limit"]<=128,"resize limits")
+    if name=="typed_table_review":
+        require(inputs["combine"] in ("all","any") and
+                inputs["op"] in ("add","subtract","multiply","divide") and
+                inputs["zero_division"] in ("null","refuse") and
+                inputs["missing"] in ("skip","propagate") and
+                inputs["statistic"] in ("sum","mean","min","max"),
+                "table operation choice")
+        require(1<=inputs["window"]<=1000 and
+                1<=inputs["min_periods"]<=inputs["window"],"table window limits")
+        require(type(inputs["output_column"]) is str and inputs["output_column"].strip() and
+                type(inputs["conditions"]) is list and 1<=len(inputs["conditions"])<=20 and
+                type(inputs["sort_keys"]) is list and 1<=len(inputs["sort_keys"])<=8,
+                "table transform inputs")
     steps,output=build()
     return {"inputs":bound,"steps":steps,"return":output}

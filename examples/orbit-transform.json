@@ -1,0 +1,255 @@
+{
+  "inputs": {
+    "combine": "all",
+    "conditions": [
+      {
+        "field": "group",
+        "op": "eq",
+        "value": "A"
+      },
+      {
+        "field": "value",
+        "op": "ge",
+        "value": 4
+      }
+    ],
+    "group_by": [
+      "group"
+    ],
+    "key_columns": [
+      "id"
+    ],
+    "left": "value",
+    "min_periods": 1,
+    "missing": "skip",
+    "op": "divide",
+    "output_column": "ratio",
+    "required_columns": [
+      "id",
+      "group"
+    ],
+    "right": "denom",
+    "sort_keys": [
+      {
+        "direction": "asc",
+        "field": "group",
+        "nulls": "last",
+        "type": "text"
+      },
+      {
+        "direction": "desc",
+        "field": "value",
+        "nulls": "last",
+        "type": "number"
+      }
+    ],
+    "statistic": "mean",
+    "table": {
+      "headers": [
+        "id",
+        "group",
+        "value",
+        "denom"
+      ],
+      "rows": [
+        [
+          1,
+          "A",
+          4,
+          2
+        ],
+        [
+          2,
+          "B",
+          9,
+          3
+        ],
+        [
+          3,
+          "A",
+          null,
+          2
+        ],
+        [
+          4,
+          "A",
+          6,
+          0
+        ],
+        [
+          5,
+          "B",
+          3,
+          1
+        ],
+        [
+          6,
+          "A",
+          4,
+          2
+        ]
+      ]
+    },
+    "window": 2,
+    "zero_division": "null"
+  },
+  "return": {
+    "derived": {
+      "$from": "derive",
+      "path": []
+    },
+    "filtered": {
+      "$from": "filter",
+      "path": []
+    },
+    "ordered": {
+      "$from": "sort",
+      "path": []
+    },
+    "quality": {
+      "$from": "quality",
+      "path": []
+    },
+    "rolling": {
+      "$from": "rolling",
+      "path": []
+    },
+    "running": {
+      "$from": "running",
+      "path": []
+    }
+  },
+  "steps": [
+    {
+      "args": {
+        "combine": {
+          "$input": "combine"
+        },
+        "conditions": {
+          "$input": "conditions"
+        },
+        "table": {
+          "$input": "table"
+        }
+      },
+      "checks": [],
+      "id": "filter",
+      "route": "table.filter_conditions"
+    },
+    {
+      "args": {
+        "keys": {
+          "$input": "sort_keys"
+        },
+        "table": {
+          "$from": "filter",
+          "path": [
+            "table"
+          ]
+        }
+      },
+      "checks": [],
+      "id": "sort",
+      "route": "table.sort_stable"
+    },
+    {
+      "args": {
+        "left": {
+          "$input": "left"
+        },
+        "op": {
+          "$input": "op"
+        },
+        "output": {
+          "$input": "output_column"
+        },
+        "right": {
+          "$input": "right"
+        },
+        "table": {
+          "$from": "sort",
+          "path": [
+            "table"
+          ]
+        },
+        "zero_division": {
+          "$input": "zero_division"
+        }
+      },
+      "checks": [],
+      "id": "derive",
+      "route": "table.derive_numeric"
+    },
+    {
+      "args": {
+        "group_by": {
+          "$input": "group_by"
+        },
+        "measure": {
+          "$input": "output_column"
+        },
+        "missing": {
+          "$input": "missing"
+        },
+        "output": "running_total",
+        "table": {
+          "$from": "derive",
+          "path": [
+            "table"
+          ]
+        }
+      },
+      "checks": [],
+      "id": "running",
+      "route": "table.group_running_sum"
+    },
+    {
+      "args": {
+        "group_by": {
+          "$input": "group_by"
+        },
+        "measure": {
+          "$input": "output_column"
+        },
+        "min_periods": {
+          "$input": "min_periods"
+        },
+        "missing": {
+          "$input": "missing"
+        },
+        "output": "rolling_summary",
+        "statistic": {
+          "$input": "statistic"
+        },
+        "table": {
+          "$from": "derive",
+          "path": [
+            "table"
+          ]
+        },
+        "window": {
+          "$input": "window"
+        }
+      },
+      "checks": [],
+      "id": "rolling",
+      "route": "table.group_rolling_summary"
+    },
+    {
+      "args": {
+        "key_columns": {
+          "$input": "key_columns"
+        },
+        "required_columns": {
+          "$input": "required_columns"
+        },
+        "table": {
+          "$input": "table"
+        }
+      },
+      "checks": [],
+      "id": "quality",
+      "route": "table.key_quality"
+    }
+  ]
+}

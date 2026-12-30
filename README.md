@@ -22,6 +22,13 @@ For stdio, use `python3 -IBS /absolute/path/to/pocket.py pilot serve`. See [T-01
 
 The current Atlas also composes bounded PNG transforms. Generate a fresh page, tap **Build contact sheet flow** or **Build resize audit flow**, then choose local PNG files in step 1. Atlas embeds those bytes into the JSON you review and save. It does not upload images or run tools in the browser. Pocket executes the approved local flow; a result JSON can be imported back into Atlas to verify each PNG's supplied SHA-256 and download the artifact. Pillow is optional and the six image routes are marked unavailable when the isolated worker runtime cannot import it. See [the T-013 handoff](reports/ORBIT-IMAGE.md) and [image worker bounds](portable_image/README.md).
 
+Pocket also includes six typed local table transforms for condition filtering, stable multi-key sorting, arithmetic columns, grouped running totals, rolling summaries and key-quality checks. They compose with explicit data flow in a six-step recipe; the synthetic example exercises nulls and zero-division behavior without external services.
+
+```sh
+python3 -IBS pocket.py pilot recipes
+python3 -IBS pocket.py pilot plan - < examples/orbit-transform.json
+```
+
 ```sh
 python3 -IBS pocket.py pilot atlas > Pocket-Atlas.html
 python3 -IBS pocket.py pilot plan - < examples/orbit-image.json

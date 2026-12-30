@@ -15,11 +15,11 @@ from . import decision, evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
-    "orbit/native_examples.json": "d5d69ef066232d5bd59b1692dcb5270f2d0b12eb0649ae4a9782ff3a7ac4db41",
+    "orbit/native_examples.json": "fc0ea733b82e950bc80c899af149fdfc38d4d17e7ccb6d6d17f2ffe3ba077cb2",
     "orbit/node_examples.json": "21e16d49226157517864931f1f48f51fb4fbc06a3c2436206c89683aaf4f15f3",
     "orbit/atlas.html": "5566b0fdb109de8196fa5f32fee86e93de9e411ed952293ad87db5fb4f6de690",
-    "portable_unified/source_pins.json": "bd44942b394d34b77970104641112174aa8c85ae7c494bc46886b49c41830268",
-    "portable_unified/unified.py": "59d3b4b1b170b1dd6bb3c1cc74c3bbdb58650273cf44ddb6c25844be2f403505",
+    "portable_unified/source_pins.json": "5a49db6d4b08cdad839e801cb5d96586d69c7e7e61d051a5034d704f5ffe4942",
+    "portable_unified/unified.py": "6dd7b7c2e022da0d98b4d45fd5c17eaa25d658a46bba7105de8ed92f5d994992",
     "orbit/extra.json": "4475c90bc53bf56704d731f0a55235b9b6904f3999150cee2f72319f2a1ad277",
 }
 MANIFEST = "398d859f34c3d641f440f8490ae3564389af724ab1c9244bf41efc72ce7a32c2"
@@ -148,6 +148,19 @@ class Catalog:
             "width":"integer", "height":"integer", "pixels":"integer",
             "distinct_colors":"integer", "colors":"array", "other_pixels":"integer",
             "input_sha256":"string", "scope":"string"
+        }
+        table_result={"table":"object","row_count":"integer"}
+        for name in ("table.filter_conditions","table.sort_stable"):
+            self.entries[name]["outputs"]={**table_result,"source_indices":"array"}
+        self.entries["table.derive_numeric"]["outputs"]={
+            **table_result,"missing_inputs":"integer","zero_denominators":"integer"
+        }
+        for name in ("table.group_running_sum","table.group_rolling_summary"):
+            self.entries[name]["outputs"]={**table_result,"group_count":"integer"}
+        self.entries["table.key_quality"]["outputs"]={
+            "rows":"integer","distinct_complete_keys":"integer","missing_key_indices":"array",
+            "duplicate_groups":"array","missing_required":"array","missing_counts":"object",
+            "valid":"boolean"
         }
         for name, schema in extra.items():
             self.add(name,titles[name],"offline",schema,available=node)

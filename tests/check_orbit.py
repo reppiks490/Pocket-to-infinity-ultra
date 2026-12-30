@@ -100,7 +100,7 @@ def verify(quick=False):
                     row=run(f,name)
                     samples[name]=dict(result=row["result"],result_sha256=row["result_sha256"],
                                        steps=row["steps"])
-                for name in ("decision","evidence","forecast"):
+                for name in ("decision","evidence","forecast","transform"):
                     row=run(load(name),"demo_"+name)
                     tests[name]=dict(steps=row["steps"],result_sha256=row["result_sha256"])
                 f=load("evidence")
@@ -120,6 +120,8 @@ def verify(quick=False):
     assert '7,900' in samples["evidence_report"]["result"]["html"]
     assert samples["scenario_choice"]["result"]["minimax"]==[1]
     assert abs(samples["forecast_audit"]["result"]["rolling"]["mae"]-1.5467948717948719)<1e-9
+    assert samples["typed_table_review"]["result"]["quality"]["valid"] is True
+    assert samples["typed_table_review"]["result"]["running"]["table"]["rows"][-1][-1]==4
     return dict(registered_ids=len(entries),calculation_or_study_examples=len(scores),recipes=len(samples),
                 other_examples=len(tests),replayed=len(scores)+len(samples)+len(tests),
                 refusals=rejects,mcp_tool_calls=calls,external_calls=0,seconds=round(time.monotonic()-start,3),

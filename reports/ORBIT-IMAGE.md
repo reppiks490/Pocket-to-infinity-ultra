@@ -6,10 +6,14 @@ T-013 starts from task claim / main revision
 `e77b4367debfe9e74f179493744c58be5353979a`. T-012 is preserved as the second
 parent of merge commit `ed97a514938854158c6f22f3e911a46f0f9159bf`. Latest main
 `77c4ba44d5de3d51e726cb699d94aca207732b96` is preserved by merge commit
-`8ddca2bd2683413c24957eaefdd7074a0e74de26`; its T-007 and T-215 task claims
-remain intact. It keeps the 207-operation native baseline and six existing PNG workers. This
-work makes them reachable and composable in Pocket's mobile Atlas; it does not
-claim six new executable operations.
+`8ddca2bd2683413c24957eaefdd7074a0e74de26`. Newer main
+`60d09f5ad59f1548ddcb401873dfd6b202424eb4` is preserved by merge commit
+`f5fddc21b4cabf247b24de689221faef9ac5c5d7`; its six table transformations and
+later T-007 completion remain intact. The image work makes the six existing
+PNG operations reachable and composable in Pocket's mobile Atlas; it does not
+claim six new image operations. The newer main commit separately adds six
+typed table operations, now registered and composable in Pocket; see
+[`ORBIT-TRANSFORMS.md`](ORBIT-TRANSFORMS.md).
 
 The delivered changes add:
 
@@ -64,29 +68,30 @@ is a tiny synthetic contact-sheet flow that can be used without the browser.
 
 | Source | Local IDs | Evidence |
 |---|---:|---|
-| Current native source pack | 207 worker operations | `portable_unified/manifest.json` and the unified verification receipt |
-| Atlas / Orbit catalog | 245 IDs, including one study | [245-ID receipt](receipts/orbit-image-inventory.json) |
+| Current native source pack | 213 worker operations | `portable_unified/manifest.json` and the unified verification receipt |
+| Atlas / Orbit catalog | 251 IDs, including one study | [251-ID receipt](receipts/orbit-image-inventory.json) |
 | Optional W08 bridge | 1,089 distinct local routes added; four shared routes | [W08 replay](receipts/orbit-image-w08.json) |
-| Combined with W08 | 1,334 local IDs | same reconciliation receipt; public-read planning routes remain excluded |
+| Combined with W08 | 1,340 local IDs | same reconciliation receipt; public-read planning routes remain excluded |
 
-The six image IDs were already in the source pack before T-013. The Atlas,
-recipes and transport wrappers add zero operation IDs. `orbit/native_examples.json`
-now has 131 witnessed examples including the six PNG routes. Each sample key
-records a field observed in one checked result; it is not a universal output
-contract.
+The six image IDs were already in the source pack before T-013. Atlas and
+transport wrappers add zero operation IDs. The merged table worker commit adds
+six actual operations. `orbit/native_examples.json` now has
+137 witnessed examples including the six PNG routes and six table transforms.
+Each sample key records fields observed in one checked result; typed contracts
+are separately pinned in the catalog.
 
 ## Verification receipts
 
-- [Python regression suite](receipts/qa-t013.log): 236 tests passed.
+- [Python regression suite](receipts/qa-t013.log): 240 tests passed.
   The first scrubbed run caught a false Pillow-unavailable report because its
   catalog ran with `-S` while the exact worker child could still import Pillow;
   the original failure is retained in
   [the regression receipt](receipts/image-runtime-regression-before-fix.log).
-- [Native planner sweep](receipts/orbit-image-native.json): 131 sample routes
+- [Native planner sweep](receipts/orbit-image-native.json): 137 sample routes
   executed and replayed; zero external calls.
-- [Local MCP run](receipts/orbit-image-inventory.json): 245 IDs, 114 calculation
-  examples, 5 recipes, 3 composed examples, 122 replay checks, 4 refusal
-  checks, 491 MCP tool calls; zero external calls.
+- [Local MCP run](receipts/orbit-image-inventory.json): 251 IDs, 114 calculation
+  examples, 6 recipe examples, 4 composed examples, 124 replay checks, 4 refusal
+  checks, 498 MCP tool calls; zero external calls.
 - [PNG native worker](receipts/image-native.json): all 6 entry points, 13
   positive cases and 26 refusals.
 - [PNG unified worker](receipts/image-unified.json): the same six entry points
@@ -95,16 +100,16 @@ contract.
 - [PNG transport and readback](receipts/image-transport.json): 8 distinct
   routes, 8 positive calls, 8 refusals across direct and unified transport,
   and 5 independent PNG readbacks.
-- [W08 integration](receipts/orbit-image-w08.json): 1,334 catalog entries,
+- [W08 integration](receipts/orbit-image-w08.json): 1,340 catalog entries,
   1,089 admitted W08 examples and a local execution; zero external calls.
 - [Mobile Atlas browser check](receipts/atlas-image.json): existing Chromium,
   390×844 CSS pixels at 3× device scale, both quickstarts, four selected PNGs,
   two real Pocket runs, verified PNG download, hash-tamper refusal, zero remote
   requests and zero script errors. This is a headless viewport check, not a
   physical handset.
-- [Unified source-pack check](receipts/unified-image.json): full result and
-  group summaries when present. See its status in the handoff before using
-  this branch.
+- [Unified source-pack check](receipts/unified-213.json): all 213 worker
+  operations and group summaries passed. The preceding 207-operation receipt
+  remains available as `unified-207-historical.json`.
 
 The prior T-012 benchmark table measures local retrieval on fixed prompts. It
 does not prove general model accuracy. This image task was verified against
@@ -114,12 +119,16 @@ improvement claim is made for general prompts.
 ## T-013-owned changed files
 
 `README.md`, `HANDOFF.md`, `TASKS.md`, `reports/ULTRA-PROGRAM.md`,
-`reports/ORBIT-IMAGE.md`, `orbit/atlas.html`, `orbit/catalog.py`,
-`orbit/native_examples.json`, `orbit/recipes.py`, `examples/orbit-image.json`,
-`portable_image/requirements.txt`, `tests/check_orbit_native.py`,
-`tests/check_orbit_portable.py`, `tests/test_orbit.py`,
-`tests/test_orbit_images.py`, `tests/verify_atlas_mobile.py`, and the verification
-receipts linked above. The full integration ZIP includes every tracked source
+`reports/ORBIT-IMAGE.md`, `reports/ORBIT-TRANSFORMS.md`, `orbit/atlas.html`,
+`orbit/catalog.py`, `orbit/native_examples.json`, `orbit/recipes.py`,
+`examples/orbit-image.json`, `examples/orbit-transform.json`,
+`examples/orbit-inputs.json`,
+`portable_image/requirements.txt`, `portable_transforms/requirements-qa.txt`,
+`tests/check_orbit_native.py`, `tests/check_orbit_portable.py`,
+`tests/test_orbit.py`, `tests/test_orbit_images.py`,
+`tests/test_orbit_transform.py`, `tests/verify_atlas_mobile.py`, the six-step
+table example files, and the verification receipts linked above.
+The full integration ZIP includes every tracked source
 file from the branch, the complete diff file list, source revision metadata,
 and the independently pinned W08 handoff. It excludes `.git`, local databases,
 keys, environment files, and installed environments.
@@ -127,13 +136,13 @@ keys, environment files, and installed environments.
 ## Merge instructions
 
 The branch is `model/orbit/T-013`. The source includes the latest known main
-commit `77c4ba44d5de3d51e726cb699d94aca207732b96`, the T-012 merge above, and
-preserves the separate T-007 and T-215 claims. When main advances, merge its
+commit `60d09f5ad59f1548ddcb401873dfd6b202424eb4`, the T-012 merge above, and
+preserves the T-007 completion and T-215 claim. When main advances, merge its
 new changes while retaining these commits; do not overlay T-012 a second time.
 Run:
 
 ```sh
-git diff --name-status 77c4ba44d5de3d51e726cb699d94aca207732b96 model/orbit/T-013
+git diff --name-status 60d09f5ad59f1548ddcb401873dfd6b202424eb4 model/orbit/T-013
 python3 -IBS pocket.py pilot counts
 python3 -IBS -m unittest discover -s tests -v
 ```
