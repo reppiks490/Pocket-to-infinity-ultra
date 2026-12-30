@@ -101,7 +101,7 @@ def verify_bytes(src, expected_sha, count, size, hashes=None):
             "canonical_sums_sha256": hashlib.sha256(("\n".join(manifest) + "\n").encode()).hexdigest()}
 
 
-HISTORY_PIN = "d3a8eb549b00754dd35fb6e274cae37fa96d9ad6a7a2264b34d81a008688458a"
+HISTORY_PIN = "9c635a2a9c85d6c112ca76bcdfa74420f1b9cdd6cc44b59271c1dcd542df8282"
 
 
 def board_history():
@@ -111,7 +111,7 @@ def board_history():
     return json.loads(data)
 
 
-def catalog_from_tar(stream, directory_keys=None):
+def catalog_from_tar(stream, directory_keys=None, inspector=None):
     """Sequential tar member selection. No filesystem extraction or link traversal."""
     db = None
     total = 0
@@ -138,6 +138,8 @@ def catalog_from_tar(stream, directory_keys=None):
                     if sep and rest and member.isreg() and member.size > 0:
                         frontier_with_files.add(label)
                     require(len(frontier_seen) <= 20000, "frontier inventory limit")
+                    if inspector:
+                        inspector.observe(tar, member, label, rest)
             # Only accept a literal name. Reject alternate spellings and sidecars.
             compact = "/".join(x for x in name.replace("\\", "/").split("/") if x not in ("", "."))
             if compact in ("index/catalog.sqlite-journal", "index/catalog.sqlite-wal", "index/catalog.sqlite-shm"):
@@ -175,7 +177,11 @@ def snapshot(path, sums=None):
         with subprocess.Popen(["zstd", "-q", "-d", "-c", "-M256MB"], stdin=src,
                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env) as decoder:
             try:
-                raw, stats = catalog_from_tar(decoder.stdout, board_history()["frontier_wave_2"]["directory_keys"])
+                from frontier import ManifestEvidence
+                history = board_history()["frontier_wave_2"]
+                inspector = ManifestEvidence(history)
+                raw, stats = catalog_from_tar(decoder.stdout, history["directory_keys"], inspector)
+                stats["worktree_check"] = inspector.results()
                 while block := decoder.stdout.read(CHUNK):
                     require(not block.strip(b"\x00"), "nonzero archive trailer")
                 require(decoder.wait() == 0, "zstd stream failed")

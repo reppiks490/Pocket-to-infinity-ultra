@@ -30,7 +30,7 @@ def main():
         raw, receipt = (snapshot(args.snapshot, args.sums) if args.snapshot else local_catalog(args.catalog))
         result = audit(raw, receipt, args.review_ids)
         result["reader"] = {p: hashlib.sha256((HERE / p).read_bytes()).hexdigest()
-                            for p in ("source.py", "reconcile.py", "audit.py", "history.json")}
+                            for p in ("source.py", "reconcile.py", "audit.py", "history.json", "frontier.py")}
         print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
         if result["identity_status"] != "reconciled":
             return 3

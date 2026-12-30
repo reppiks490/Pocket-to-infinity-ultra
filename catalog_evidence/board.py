@@ -26,12 +26,13 @@ def read(root, name):
 
 def compile_board(root):
     frontier = read(root, "phase3-frontier-wave2-manifest.json")
-    keys = {}
+    keys, manifests = {}, {}
     for row in frontier["results"]:
         path = PurePosixPath(row["path"])
         if path.parts[-4:-1] != ("references", "installed", "frontier"):
             raise ValueError("unexpected data layout")
         keys[str(row["idx"])] = hashlib.sha256(path.name.encode()).hexdigest()
+        manifests[str(row["idx"])] = {"file_count": row["file_count"], "manifest_sha256": row["manifest_sha256"]}
     if set(map(int, keys)) != set(range(9347, 9377)) or len(set(keys.values())) != 30:
         raise ValueError("duplicate or missing identity")
     jobs = [r for lane in "ABC" for r in read(root, "wave-u2-lane"+lane+".json")]
@@ -42,7 +43,7 @@ def compile_board(root):
     weights = [73, 9, 5, 3, 2, 2, 2, 2]
     passed = sum(r["status"] == "pass" for r in jobs)
     return {"source_commit": BASE, "source_reports": PINS,
-            "frontier_wave_2": {"directory_keys": keys, "before": frontier["pocket_before"],
+            "frontier_wave_2": {"directory_keys": keys, "manifests": manifests, "before": frontier["pocket_before"],
                                 "after": frontier["pocket_after"], "reported_bytes": frontier["cumulative_bytes"]},
             "u2": {"lane_job_states": dict(Counter(r["status"] for r in jobs)),
                    "reported_sandboxed_pass": sum(r["status"] == "pass" and bool(r["smoke_sandboxed"])

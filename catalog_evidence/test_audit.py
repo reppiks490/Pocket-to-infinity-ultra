@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import source
 from split_evidence import compare
+from frontier import ManifestEvidence
 from reconcile import audit, read_tables
 
 
@@ -186,6 +187,52 @@ class Reconciliation(unittest.TestCase):
 
 
 class Snapshot(unittest.TestCase):
+    def test_alias_equivalence_never_opens_targets(self):
+        key = hashlib.sha256(b"dir").hexdigest()
+        suffix = b"\0" + b"7\0" + hashlib.sha256(b"content").hexdigest().encode() + b"\n"
+        lines = b"a"+suffix+b"sub/link"+suffix
+        manifest = {"directory_keys": {"9347": key}, "manifests": {
+            "9347": {"manifest_sha256": hashlib.sha256(lines).hexdigest(), "file_count": 2}}}
+        root = "references/installed/frontier/dir/"
+        for link, expected in [("../a","matched_with_internal_aliases"),
+                               ("../../a","different_file_count"), ("/a","different_file_count")]:
+            buf = io.BytesIO()
+            with tarfile.open(fileobj=buf, mode="w") as tar:
+                item = tarfile.TarInfo(root+"sub/link")
+                item.type = tarfile.SYMTYPE
+                item.linkname = link
+                tar.addfile(item)
+                for path, data in [("index/catalog.sqlite", image()), (root+"a", b"content")]:
+                    item = tarfile.TarInfo(path)
+                    item.size = len(data)
+                    tar.addfile(item, io.BytesIO(data))
+            check = ManifestEvidence(manifest)
+            source.catalog_from_tar(io.BytesIO(buf.getvalue()), manifest["directory_keys"], check)
+            self.assertEqual(check.results()["states"], {expected: 1})
+            self.assertEqual(check.results()["followed_links"], 0)
+
+    def test_worktree_hash_checks_only_regular_contents(self):
+        key = hashlib.sha256(b"source").hexdigest()
+        line = b"x\0" + b"3\0" + hashlib.sha256(b"one").hexdigest().encode() + b"\n"
+        manifest = {"directory_keys": {"9347": key}, "manifests": {
+            "9347": {"manifest_sha256": hashlib.sha256(line).hexdigest(), "file_count": 1}}}
+        root = "./references/installed/frontier/source/"
+        base = [("index/catalog.sqlite", image()), (root+"x", b"one"), (root+".git/config", b"ignored"),
+                (root+"link", None)]
+        for extra, state in [
+                ([], "matched_regular_files"),
+                ([(root+"y", b"two")], "different_file_count"),
+                ([(root+"x", b"duplicate")], "duplicate_path")]:
+            check = ManifestEvidence(manifest)
+            source.catalog_from_tar(io.BytesIO(tar_bytes(base+extra)), manifest["directory_keys"], check)
+            self.assertEqual(check.results()["states"], {state: 1})
+            self.assertEqual(check.results()["records"][0]["skipped_nonregular_or_unsupported"], 1)
+            self.assertNotIn("ignored", json.dumps(check.results()))
+        check = ManifestEvidence(manifest)
+        base[1] = (root+"x", b"two")
+        source.catalog_from_tar(io.BytesIO(tar_bytes(base)), manifest["directory_keys"], check)
+        self.assertEqual(check.results()["states"], {"digest_not_reproduced": 1})
+
     def test_independent_splits_may_disagree_even_if_whole_matches(self):
         with tempfile.TemporaryDirectory() as tmp:
             src = Path(tmp) / "blob"
