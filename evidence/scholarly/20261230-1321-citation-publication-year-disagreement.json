@@ -1,0 +1,91 @@
+{
+  "observed_at": "2026-12-30T13:21:00Z",
+  "purpose": "Verify citation identity and preserve cross-provider publication date semantics.",
+  "executions": [
+    {
+      "route": "europepmc.citations",
+      "arguments": {
+        "source": "MED",
+        "id": "33782057",
+        "limit": 3
+      },
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/33782057/citations?format=json&pageSize=3",
+      "input_sha256": "5681d9883ee938f80b48f759da2c752faf41e0554d9c7ca7a392f5e872fea676",
+      "result_sha256": "739a7b1955d26bade938bcf12959699799e0279a9fae6a3616668c84801ba147",
+      "records": [
+        {
+          "id": "43190376",
+          "source": "MED",
+          "pubYear": 2027,
+          "journalAbbreviation": "Bipolar Disord"
+        },
+        {
+          "id": "43216143",
+          "source": "MED",
+          "pubYear": 2027,
+          "journalAbbreviation": "Diabetes Metab Res Rev"
+        },
+        {
+          "id": "43140233",
+          "source": "MED",
+          "pubYear": 2027,
+          "journalAbbreviation": "Endocrinol Diabetes Metab"
+        }
+      ]
+    },
+    {
+      "route": "europepmc.search",
+      "arguments": {
+        "query": "EXT_ID:43190376 AND SRC:MED",
+        "limit": 2
+      },
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A43190376+AND+SRC%3AMED&pageSize=2&format=json",
+      "input_sha256": "e7a76854c024fcf102b9e246bc000e62a448c3a6996b911c10e684d083a410e5",
+      "result_sha256": "61075e7f2804564377c822663169827b15c99120214038543d6f85c51ce99463",
+      "record": {
+        "id": "43190376",
+        "source": "MED",
+        "doi": "10.1111/bdi.70235",
+        "title": "What Is the Effectiveness of Trauma-Focused Psychological Therapies in Bipolar Disorder? A Systematic Review.",
+        "pubYear": "2027"
+      }
+    },
+    {
+      "route": "crossref.work",
+      "arguments": {
+        "doi": "10.1111/bdi.70235"
+      },
+      "source": "https://api.crossref.org/works/10.1111%2Fbdi.70235",
+      "input_sha256": "af955340d3be9dfeae0069c6d1d70f7a7a549232e413c22652c2e9387ed79e62",
+      "result_sha256": "e23d04fb51703a36e2ef57efebba7ef012b4c9267bd5ffe5b8715e9a0f40150d",
+      "record": {
+        "doi": "10.1111/bdi.70235",
+        "title": [
+          "What Is the Effectiveness of Trauma‐Focused Psychological Therapies in Bipolar Disorder? A Systematic Review"
+        ],
+        "published": [
+          [
+            2026,
+            12,
+            15
+          ]
+        ],
+        "type": "journal-article"
+      }
+    }
+  ],
+  "checks": {
+    "exact_provider_id_match": true,
+    "same_doi": true,
+    "title_match_after_hyphen_and_punctuation_normalization": true,
+    "europepmc_pub_year": "2027",
+    "crossref_published": [
+      2026,
+      12,
+      15
+    ],
+    "calendar_years_differ": true
+  },
+  "interpretation": "Citation list and identifier search agree on provider ID and year 2027; Crossref reports a date in Dec 2026 for the same DOI. Keep field names and both values. Do not infer online-first versus print, publication availability at cutoff, or medical conclusions without independent dated evidence.",
+  "scope": "Bibliographic metadata only; no article text, health guidance, new native count or deployment."
+}
