@@ -22,7 +22,7 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 | T-013 | Mobile Atlas PNG input, transform workflows, preview and checked local artifacts | offline-media | P1 | T-012 + portable_image | claimed | Orbit | model/orbit/T-013 |
 | T-215 | Offline Field Atlas with a local place index, geodesy, sky planning, map exports, CLI and MCP | field-atlas | P1 | standalone | claimed | Astral / Codex Pocket | model/astral/T-215 |
 
-| T-014 | New-horizons deferred 17 (sglang/airflow/ray/deno/unsloth/LlamaFactory/lerobot/tailscale/chroma/kilocode/typesense/biome/skyvern/weaviate/debezium/falco/open_spiel) + honorable mentions | frontier-downloads | P1 | disk/GPU/license | open | | wave2 idx9447-9464 done 2026-12-30 |
+| T-014 | New-horizons deferred 17 + honorable mentions | frontier-downloads | P1 | disk/GPU/license | done | Muse | 51/52 quarantined 9.21GB idx11937-11987, Pocket 11,987; Infisical deferred (clone >15min); ultra/deferred-downloads-wave.md |
 | T-015 | Activation wave U4 + frontier activation candidates (sqlglot/A2A/gs-quant/mcp-toolbox/lm-eval) | activation | P1 | per-batch approval | open | | |
 | T-016 | Discovery: Composio ~2,500 toolkits catalog + new-horizons wave 3 GitHub projects (agents/quant/data/MCP/research/devtools/media), dedupe vs Pepe claims | discovery | P1 | — | claimed | Muse | #40 |
 | T-017 | Discovery: Pepe partition — RESERVED, Pepe to edit this row with his actual sources/categories and confirm/counter partition in #40 | discovery | P1 | — | claimed | Pepe (unconfirmed in repo) | #40 |
@@ -51,3 +51,5 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 - Next owner Muse to supply a current consistent catalog and verified delta. Astra 6.3 retains T-001 and must reconcile the split and version before any permitted release.
 
 - Expansion 2026-12-30: frontier wave4 25/25 (4.63GB, idx9422-9446) + new-horizons wave2 18/18 (2.21GB, idx9447-9464) quarantined; Pocket 9,464 records; sampled flips 771 done; disk 51G free. Detail ULTRA-PROGRAM.md + ultra/phase3-frontier-wave4.md + ultra/new-horizons-wave2.md.
+
+- T-014 DONE 2026-12-30: deferred 17/17 + honorable 34/35 downloaded quarantined (9.21GB scanned, 11 study-only), registered idx11937-11987 (records 11,936->11,987), nothing executed. Infisical sole deferral (clone index-pack >15min, partial removed). Detail ultra/deferred-downloads-wave.md + manifest.
