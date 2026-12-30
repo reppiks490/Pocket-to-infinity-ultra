@@ -182,3 +182,15 @@ class BridgeBound(unittest.TestCase):
                 self.assertEqual(err.exception.code,"INVALID_RESPONSE")
         self.assertEqual(self.fake_reply(reply('{"ok":true}')),{"ok":True})
         self.assertEqual(self.fake_reply(reply('Human-readable summary')),{"ok":True})
+
+    def test_extreme_direct_bounds_refuse_without_selector_or_child(self):
+        from unittest.mock import patch
+        # Do not render giant numbers or data in test output.
+        for data,timeout,limit in ((b"",10**400,1024),(b"",901,1024),
+                                  (b"",1,pocket.core.LIMIT+1),(b"x"*(pocket.core.LIMIT+1),1,1024)):
+            with patch.object(pocket.selectors,"DefaultSelector") as selector,patch.object(pocket.subprocess,"Popen") as spawn,patch.object(pocket.os,"killpg"):
+                with self.assertRaises(pocket.Refusal) as err:
+                    self.run_fixture("print('fixture')",data=data,timeout=timeout,limit=limit)
+                self.assertEqual(err.exception.code,"INPUT_INVALID")
+                selector.assert_not_called();spawn.assert_not_called()
+        self.assertEqual(self.run_fixture("print('ok')",timeout=900,limit=pocket.core.LIMIT).stdout,b"ok\n")

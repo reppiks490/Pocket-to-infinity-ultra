@@ -49,8 +49,9 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
     """Bound combined process output and elapsed time; never expose stderr."""
     if os.name != "posix":
         raise Refusal("BRIDGE_UNAVAILABLE", "Bounded bridge execution requires POSIX process pipes.", 4)
-    if (type(timeout) not in (int, float) or not math.isfinite(timeout) or timeout <= 0
-            or type(limit) is not int or limit <= 0 or type(data) is not bytes):
+    if (type(timeout) not in (int, float) or not 0 < timeout <= 900
+            or type(limit) is not int or not 0 < limit <= core.LIMIT
+            or type(data) is not bytes or len(data) > core.LIMIT):
         raise Refusal("INPUT_INVALID", "Invalid bridge bounds or request bytes.")
     deadline = time.monotonic() + timeout
     stdout = bytearray()
