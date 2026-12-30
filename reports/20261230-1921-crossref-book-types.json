@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-30T19:21:00Z",
+  "base": "b930ff7dd23d72e4b2a17b3748186106d1f908e6",
+  "source": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+  "schema": "https://www.crossref.org/documentation/schema-library/markup-guide-record-types/books-and-chapters/",
+  "inputs": [
+    {
+      "type": "book"
+    },
+    {
+      "type": "book-chapter"
+    }
+  ],
+  "observations": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "crossref.type_metadata",
+      "attempted": true,
+      "input_sha256": "975fc21dfa6c75ab01b504c8f183be729b78b8b2f2080fda4b877f9ccb612db1",
+      "result_sha256": "05ab72e864ab969e8c75b36c6632cddbe4ec3b9431013b6e551b614620e63e73",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 39,
+      "request_id": "97e1e423-4bf8-4839-a0ba-2e4158ba74eb",
+      "result": {
+        "source_url": "https://api.crossref.org/v1/types/book",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "id": "book",
+          "label": "Book"
+        },
+        "returned_count": 1
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "crossref.type_metadata",
+      "attempted": true,
+      "input_sha256": "64b1c130d4b37c79b2d4973c3302504beaa32bc184afbc91801b70827dccd102",
+      "result_sha256": "9372536ccb675a1e0434405b30201d9fcb85d516d979a79adcefbd9fe20e383a",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 168,
+      "request_id": "fb6eb226-8021-4057-9035-f468132a443f",
+      "result": {
+        "source_url": "https://api.crossref.org/v1/types/book-chapter",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "id": "book-chapter",
+          "label": "Book Chapter"
+        },
+        "returned_count": 1
+      }
+    }
+  ],
+  "negative": {
+    "input": {
+      "type": 123
+    },
+    "result": {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "REFUSED",
+      "route": "crossref.type_metadata",
+      "attempted": false,
+      "detail": "Invalid text"
+    }
+  },
+  "finding": "Book and Book Chapter have distinct IDs and must not be collapsed; a type metadata result proves only the type definition, not any individual record or native connection. Public metadata; no article contents retrieved; existing routes, no new executable count."
+}
