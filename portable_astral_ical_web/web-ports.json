@@ -1,0 +1,53 @@
+{
+  "source": "cee49ec3c8f50781b9c6849ca183fe63f8c6b8e4",
+  "source_blob": "344e028e56742580bf65ddabe28f47f7ece5f6ef",
+  "scope": "Existing native IDs ported to Web; no new distinctive native count.",
+  "routes": [
+    {
+      "name": "doc.ics_events",
+      "description": "Create an offline iCalendar event file from supplied literal project titles and exact UTC ranges; no calendar write or invitations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 128
+          },
+          "stamp": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "events",
+          "stamp"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "doc.ics_tasks",
+      "description": "Create an offline iCalendar to-do file from supplied dated project tasks; no calendar write or messages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 128
+          },
+          "stamp": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "tasks",
+          "stamp"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
