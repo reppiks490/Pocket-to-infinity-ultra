@@ -1,0 +1,72 @@
+[
+ {
+  "artifact": "e2b-dev/E2B",
+  "dir": "e2b",
+  "package": "e2b==2.68.1",
+  "pinned": "e2b==2.68.1",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir e2b==2.68.1",
+  "venv_gb": 0.075,
+  "smoke_output": "PASS e2b 2.68.1 Sandbox methods ['create', 'connect', 'kill'] init (self, **opts: Unpack[e2b.sandbox.main.SandboxOpts])\nexports ['ALL_TRAFFIC', 'ApiClient', 'ApiParams', 'AsyncCommandHandle', 'AsyncCommandInputHandle', 'AsyncSandbox', 'AsyncSandboxPaginator', 'AsyncSecret', 'AsyncSecretPaginator', 'AsyncSnapshotPaginator', 'AsyncTemplate', 'AsyncTemplateBuildPaginator', 'AsyncTemplatePaginator', 'AsyncVolume', 'AsyncWatchHandle', 'AsyncWriteData', 'AuthenticationException', 'BuildException', 'BuildInfo', 'BuildStatusReason', 'CommandExitException', 'CommandHandle', 'CommandResult', 'ConnectionConfig', 'CopyItem', 'DockerfileSyntaxError', 'E2B', 'E2BClientParams', 'EntryInfo', 'FileNotFoundException']\nQUALIFICATION: import-only; Sandbox class/config inspected, no sandbox created (needs API key + network)",
+  "qualification": "import-only; Sandbox class/config inspected, no sandbox created (needs API key + network)",
+  "smoke_sandboxed": true,
+  "seconds": 141.9
+ },
+ {
+  "artifact": "google/adk-python",
+  "dir": "google-adk",
+  "package": "google-adk==2.17.1",
+  "pinned": "google-adk==2.17.1",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir google-adk==2.17.1",
+  "venv_gb": 0.131,
+  "smoke_output": "PASS google-adk 2.17.1 constructed Agent(name=...) no model name u3_smoke_agent model ''\nQUALIFICATION: offline Agent construction only (Agent(name=...) no model); no LLM call, no keys",
+  "qualification": "offline Agent construction only (Agent(name=...) no model); no LLM call, no keys",
+  "smoke_sandboxed": true,
+  "seconds": 253.0
+ },
+ {
+  "artifact": "jax-ml/jax",
+  "dir": "jax",
+  "package": "jax==0.12.2",
+  "pinned": "jax==0.12.2",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir jax==0.12.2",
+  "venv_gb": 0.427,
+  "smoke_output": "PASS jax 0.12.2 devices [CpuDevice(id=0)] jit sum(x^2)= 14.0 grad= [2.0, 4.0, 6.0]\nQUALIFICATION: full offline CPU jit+grad execution on synthetic array",
+  "qualification": "full offline CPU jit+grad execution on synthetic array",
+  "smoke_sandboxed": true,
+  "seconds": 628.7
+ },
+ {
+  "artifact": "microsoft/agent-framework",
+  "dir": "agent-framework",
+  "package": "agent-framework==1.29.0",
+  "pinned": "agent-framework==1.29.0",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir agent-framework==1.29.0",
+  "venv_gb": 1.035,
+  "smoke_output": "PASS agent-framework 1.29.0 constructed Agent(name+stub client) type Agent\nexports ['AGENT_FRAMEWORK_USER_AGENT', 'APP_INFO', 'Agent', 'AgentBudget', 'AgentContext', 'AgentEvalConverter', 'AgentExecutor', 'AgentExecutorCheckpointState', 'AgentExecutorRequest', 'AgentExecutorResponse', 'AgentFileStore', 'AgentFrameworkException', 'AgentLoopBudgetTimeoutError', 'AgentLoopMiddleware', 'AgentMiddleware', 'AgentMiddlewareLayer', 'AgentMiddlewareTypes', 'AgentModeProvider', 'AgentResponse', 'AgentResponseUpdate', 'AgentRunInputs', 'AgentSession', 'AgentTriggeredCompactionStrategy', 'AggregatingSkillsSource', 'Annotation', 'Any', 'BackgroundAgentsProvider', 'BackgroundTaskInfo', 'BackgroundTaskStatus', 'BaseAgent', 'BaseChatClient', 'BaseEmbeddingClient', 'BaseVectorCollection', 'BaseVectorSearch', 'BaseVectorStore', 'COMPACTION_STATE_KEY', 'CachingSkillsSource', 'Case', 'CharacterEstimatorTokenizer', 'ChatAndFunctionMiddlewareTypes']\nQUALIFICATION: offline construction with stub/no client (Agent(name+stub client)); no model call, no Azure/OpenAI keys",
+  "qualification": "offline construction with stub/no client (Agent(name+stub client)); no model call, no Azure/OpenAI keys",
+  "smoke_sandboxed": true,
+  "seconds": 2.1
+ },
+ {
+  "artifact": "PrefectHQ/prefect",
+  "dir": "prefect",
+  "package": "prefect==3.9.9",
+  "pinned": "prefect==3.9.9",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir prefect==3.9.9",
+  "venv_gb": 0.232,
+  "smoke_output": "14:02:03.023 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno -3] Temporary failure in name resolution\nPASS prefect 3.9.9 ephemeral local flow result 42\nQUALIFICATION: full ephemeral local @flow/@task execution on synthetic input; no external server/API key\n14:02:03.307 | WARNING | EventsWorker - Still processing items: 4 items remaining...",
+  "qualification": "full ephemeral local @flow/@task execution on synthetic input; no external server/API key",
+  "smoke_sandboxed": true,
+  "seconds": 389.8
+ }
+]

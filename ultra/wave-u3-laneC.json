@@ -1,0 +1,73 @@
+[
+ {
+  "artifact": "feast-dev/feast",
+  "dir": "feast",
+  "package": "feast==0.69.0",
+  "pinned": "feast==0.69.0",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir feast==0.69.0 + duckdb<2,>=0.10.3 ibis-framework[duckdb]>=10.0.0 (default dask offline store imports psutil which fails in sandbox (NoSuchProcess pid=2); duckdb local offline store (feast[duckdb] extra deps) for synthetic repo construction)",
+  "venv_gb": 0.64,
+  "smoke_output": "PASS feast 0.69.0 entity driver feature_view driver_stats fields ['driver_id', 'conv_rate', 'acc_rate'] store_project synthetic_u3",
+  "qualification": "Entity/FeatureView definitions + FeatureStore construction on synthetic local tmp repo; no apply/materialize, no external stores",
+  "smoke_sandboxed": true,
+  "seconds": 55.1
+ },
+ {
+  "artifact": "pymc-devs/pymc",
+  "dir": "pymc",
+  "package": "pymc==6.5.1",
+  "pinned": "pymc==6.5.1",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir pymc==6.5.1",
+  "venv_gb": 0.56,
+  "smoke_output": "Sampling: [mu, obs]\nPASS pymc 6.5.1 prior_mu_shape (1, 25) prior_mu_mean 0.0542 logp0 -0.918939",
+  "qualification": "tiny synthetic model prior-predictive compile (25 draws) + distribution logp eval; no MCMC",
+  "smoke_sandboxed": true,
+  "seconds": 11.7
+ },
+ {
+  "artifact": "awslabs/gluonts",
+  "dir": "gluonts",
+  "package": "gluonts==0.17.0",
+  "pinned": "gluonts==0.17.0",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir gluonts==0.17.0 + packaging (gluonts 0.17.0 transform imports packaging but does not declare it; wheel-only completion)",
+  "venv_gb": 0.19,
+  "smoke_output": "/home/hatch/workspace/pocket-to-infinity/activated/gluonts/venv/lib/python3.12/site-packages/gluonts/json.py:102: UserWarning: Using `json`-module for json-handling. Consider installing one of `orjson`, `ujson` to speed up serialization and deserialization.\n  warnings.warn(\nPASS gluonts 0.17.0 entries 2 transformed_target [1.0, 2.0, 3.0, 4.0, 5.0] dtype float32",
+  "qualification": "dataset-layer only: ListDataset construction + AsNumpyArray transform on synthetic series; no training; torch/CUDA guard on freeze",
+  "torch_guard": "clean: no torch/nvidia/cuda in freeze",
+  "smoke_sandboxed": true,
+  "seconds": 8.9
+ },
+ {
+  "artifact": "evidentlyai/evidently",
+  "dir": "evidently",
+  "package": "evidently==0.7.23",
+  "pinned": "evidently==0.7.23",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir evidently==0.7.23 + pandas<3 (evidently 0.7.23 legacy code breaks on pandas 3.x (infer_dtype_from_object removed); resolver otherwise picks pandas==3.1.2)",
+  "venv_gb": 0.86,
+  "smoke_output": "PASS evidently 0.7.23 evidently>=0.7 Report/DataDriftPreset snapshot payload_chars 768 drift_present True",
+  "qualification": "DataDriftPreset report on two synthetic dataframes; drift metric asserted in JSON/output",
+  "smoke_sandboxed": true,
+  "seconds": 63.8
+ },
+ {
+  "artifact": "microsoft/PyRIT",
+  "dir": "pyrit",
+  "package": "pyrit==1.2.1",
+  "pinned": null,
+  "status": "fail",
+  "stage": "pip_install_wheel_only",
+  "route": "pip install --only-binary=:all: --no-cache-dir pyrit==1.2.1",
+  "venv_gb": 0.03,
+  "smoke_output": null,
+  "qualification": "import + offline target/scorer construction (stubs if needed); no attack run, no keys/network",
+  "error": "ERROR: Ignored the following versions that require a different python version: 0.1.0 Requires-Python <3.11,>=3.10; 0.1.1 Requires-Python <3.11,>=3.10; 0.1.2 Requires-Python <3.11,>=3.10; 0.2.0 Requires-Python <3.12,>=3.10; 0.2.1 Requires-Python <3.12,>=3.10; 0.3.0 Requires-Python <3.12,>=3.10\nERROR: Could not find a version that satisfies the requirement ecoji>=0.1.1 (from pyrit) (from versions: none)\nERROR: No matching distribution found for ecoji>=0.1.1\n\nDIAGNOSIS (pip install --dry-run --only-binary=:all: 'ecoji>=0.1.1'): No matching distribution found for ecoji>=0.1.1 (from versions: none) - ecoji publishes no wheel, so wheel-only install of pyrit==1.2.1 is impossible.",
+  "seconds": 12.1
+ }
+]

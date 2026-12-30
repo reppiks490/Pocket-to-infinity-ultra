@@ -1,6 +1,6 @@
 # Pocket ULTRA: one local MCP endpoint
 
-The unified local process exposes 248 reviewed operations across the existing exchange, chart, document, design, raster, PCM, calculus, synthesis, research, workflow and image packs. It adds 40 original Signal Lab operations and one composed recording-to-HTML workflow. The old 207 remain in place. No route count includes aliases or repeated tests. The existing package includes 90 reviewed W82 routes and 76 preexisting ULTRA methods. All tools run locally.
+The unified local process exposes 267 reviewed operations across the existing exchange, chart, document, design, raster, PCM, calculus, synthesis, research, workflow image, typed transform, diagram and utility packs. It adds 40 original Signal Lab operations and one composed recording-to-HTML workflow. The old 226 remain in place. No route count includes aliases or repeated tests. The existing package includes 90 reviewed W82 routes and 76 preexisting ULTRA methods. All tools run locally.
 
 From the repository root, using Python 3.12 and Node 22 or newer:
 ```sh
@@ -14,8 +14,8 @@ Python executable with arguments `-I -B /absolute/path/to/portable_unified/unifi
 The client must grant local execution itself. This is not a hosted/free-tier
 ChatGPT connector, and it cannot install itself in a chat.
 
-The gateway verifies 194 pinned repository files and the 248-descriptor manifest
-on startup, dispatches an exact known name to one of sixteen fixed reviewed local
+The gateway verifies 227 pinned repository files and the 267-descriptor manifest
+on startup, dispatches an exact known name to one of nineteen fixed reviewed local
 programs, and rejects unknown routes, extra routing fields, duplicate JSON keys,
 nonfinite values, oversized requests and invalid operation arguments. Each call
 runs with its own temporary directory, no shell, and a 45-second timeout.

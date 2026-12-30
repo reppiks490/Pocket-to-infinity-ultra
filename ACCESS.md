@@ -7,6 +7,7 @@ Snapshot `snapshot-20261230T021838Z`, 25GB archive, 501 chunks of 50MiB (part000
 1. Download ALL 501 chunks.
 2. `cat pocket-archive.tar.zst.part* > pocket-archive.tar.zst`
 3. Verify whole-archive SHA-256 = `8372747c24e623d11dc57e05561082c39f74b6a2387a3e4b55e51f608d0c4bc7` — mismatch = stop, report, do not unpack.
+   Generated chunk + whole-archive manifest: [SHA256SUMS.snapshot-20261230T021838Z](SHA256SUMS.snapshot-20261230T021838Z).
 4. Restore per HANDOFF.md / restore.py.
 5. **T-001 owner:** upload parts to GitHub Releases before link expiry. 0 Releases currently is expected — Muse's GitHub connector cannot create releases or upload release assets; the T-001 workspace with `gh` CLI + owner auth does that step after downloading.
 

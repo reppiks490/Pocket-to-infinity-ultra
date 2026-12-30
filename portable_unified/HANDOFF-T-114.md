@@ -44,6 +44,8 @@ The final branch also carries current-main updates to `ACCESS.md` and
 - `lanes/signal-adapter.md`
 - `portable_unified/HANDOFF-T-114.md`
 - `TASKS.md`
+- `portable_unified/VERIFICATION.json`
+- `portable_unified/SHA256SUMS`
 - `portable_unified/README.md`
 - `portable_unified/manifest.json`
 - `portable_unified/source_pins.json`
@@ -62,7 +64,7 @@ archive; it does not replace the baseline or the separate T-113 handoff.
 
 ## Verification
 
-The full replay passed with an empty environment and separate Linux network
+At T-114 commit c8f55250e70a19d0be9869c96f1f659dc63f4945 (implementation 790d54d1958bf18588f4261665d013a20ba586d1), the full replay passed with an empty environment and separate Linux network
 namespace. `portable_unified/VERIFICATION.json` is its machine-readable output.
 It covers 248 descriptors across 23 suite sections, then compares existing
 per-pack fixtures through the gateway. Its Signal Lab section records 40
@@ -81,6 +83,7 @@ Expected command from the repository root:
 python3 -I -B portable_unified/verify_signal.py
 python3 -I -B portable_unified/verify_unified.py
 python3 -I -B signal_lab/tests/documents.py
+```
 
 
 ## Merge and continuation

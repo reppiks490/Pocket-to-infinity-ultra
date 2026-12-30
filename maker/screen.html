@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Maker · Pocket to Infinity</title>
+<style>
+:root{color-scheme:dark;--ink:#f4f5ff;--muted:#a6afc7;--line:#2a354e;--mint:#80efd4;--night:#0c1020;--amber:#ffc56b;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#090c17}
+*{box-sizing:border-box}body{margin:0;padding:0 16px env(safe-area-inset-bottom);background:radial-gradient(ellipse at 55% 0%,#18234266,transparent 65%);min-height:100vh}body,dialog{overflow-wrap:anywhere}
+button,select,input,textarea,a{font:inherit;color:inherit;accent-color:var(--mint)}
+button,a,select,input,textarea{background:#151d31;border:1px solid var(--line);border-radius:11px;min-height:44px;min-width:0;padding:10px 14px}
+button,a{display:inline-flex;justify-content:center;align-items:center;cursor:pointer;text-decoration:none;font-weight:600;font-size:14px;line-height:1.3}button:hover,a:hover{border-color:var(--mint)}:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+input,select,textarea{width:100%}button:disabled{opacity:.45}button[aria-pressed=true]{color:var(--mint);border-color:#78ddc177;background:#1b3b40}
+[hidden]{display:none!important}.primary{background:var(--mint);color:#092322;border:0;font-weight:750}
+header,main,footer{max-width:1240px;margin:auto}
+header,.bar,.brand,.row{display:flex;align-items:center;gap:9px}.row{flex-wrap:wrap}header,.bar{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line)}.brand{letter-spacing:-.6px;font-weight:750;font-size:18px}.brand svg{width:38px;flex-shrink:0}.brand span{font-weight:450;color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(330px,1fr);gap:28px;padding-top:24px}section,aside{min-width:0}
+.hint,small,summary,p,footer{color:var(--muted);font-size:14px;margin:8px 0}.hint{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--mint)}
+h1,h2{font-size:clamp(22px,3vw,34px);letter-spacing:-.85px;margin:0;line-height:1.2}h2{font-size:19px;letter-spacing:-.35px}.blank{background:none;border:0;padding:5px 6px;color:var(--mint)}
+#stage{position:relative;overflow:hidden;margin:16px 0 8px;border-radius:18px;border:1px solid #354563;background:radial-gradient(ellipse at 50% 35%,#233757 0%,#111c36 55%,#0b142a 100%)}
+#stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#77a8f211 1px,transparent 1px),linear-gradient(90deg,#77a8f211 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+canvas{display:block;width:100%;height:clamp(300px,52vh,600px);touch-action:pan-y;position:relative;outline-offset:-4px}
+#controls{position:absolute;right:10px;bottom:10px;display:flex;gap:5px}#controls button{background:#10182bee;font-size:15px;padding:7px;min-width:44px}
+#orientation,#modeLabel{position:absolute;top:12px;font:12px ui-monospace,monospace;color:#bfcee8;pointer-events:none}
+#orientation{right:14px}#modeLabel{left:14px;color:var(--mint)}
+#notice{font-size:14px;color:var(--amber)}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+#stats div{font-size:16px;min-width:0;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums;border-left:2px solid var(--line);padding-left:9px}
+#stats small{display:block;font-size:12px;font-weight:500;margin:0 0 3px}
+aside{padding:18px;border:1px solid var(--line);border-radius:18px;background:#101629;align-self:start}
+#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+label{display:block;font-size:14px;color:#bdc9e0}label input,label select,label textarea{margin-top:4px;color:white;background:#0c1120;font-size:16px}
+.wide,details{grid-column:1/-1}textarea{height:110px;font-family:ui-monospace,monospace}#run{flex:1}
+#history{display:flex;gap:6px;overflow:auto;max-width:100%;margin-bottom:12px}#history button{flex-shrink:0;font-size:13px}
+#history:empty,#notice:empty{display:none}details{border-top:1px solid var(--line);margin-top:18px;padding-top:8px}summary{cursor:pointer;min-height:38px;color:#d1d9ee}
+pre{white-space:pre-wrap;overflow:auto;max-height:275px;font-size:13px;word-break:break-word;color:#b4dccf}
+dialog{background:var(--night);border:1px solid #374461;border-radius:20px;padding:18px;width:min(94vw,650px);max-height:88dvh;color:inherit}
+dialog::backdrop{background:#040716c9}#matches{overflow:auto;max-height:49dvh;margin:10px 0}#matches button{background:none;border:0;border-top:1px solid var(--line);width:100%;text-align:left;display:block;border-radius:0;padding:12px 4px;font-size:16px}
+#matches small{display:block;line-height:1.35;font-weight:400;font-size:13px}#matches button:hover{background:#192039}
+#query{margin:14px 0 10px}#picks{display:flex;gap:6px;overflow:auto}#picks button{flex:none}#save{flex:1}
+#exports{margin:12px 0}#exports a{font-size:13px}#facts{margin:0 10px 14px 0;line-height:1.55}
+footer{margin:32px auto;padding:20px 0;border-top:1px solid var(--line)}
+@media(max-width:780px){body{padding-inline:12px}main{grid-template-columns:100%;gap:15px;padding-top:12px}header{padding:10px 0}.brand{font-size:16px}.brand span{display:none}#stage{margin-top:9px}canvas{height:clamp(235px,36svh,380px)}aside{padding:14px}.bar{flex-wrap:wrap}#stats{margin:10px 0}.row button,.row a{padding-inline:10px}h1{font-size:23px}#exports{margin:6px 0}#stats div{font-size:14px}header button{padding-inline:10px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M22 16C10 -4 2 5 2 16s8 20 20 0S42 5 42 16 34 36 22 16Z" stroke="#86f1d8" stroke-width="3" fill="none"/><circle cx="31" cy="4" r="3" fill="#ffc56b"/></svg>Maker <span> / Pocket to Infinity</span></div>
+<div class="row"><button id="open">Open</button><button id="choose">Tools ↗</button></div></header>
+<main>
+<section>
+<div class="hint" id="category">Pocket to Infinity</div>
+<div class="bar"><h1 id="title">Maker</h1><div class="row" id="views"><button id="model">3D</button><button id="flat">Plan</button></div></div>
+<div id="stage">
+<canvas id="canvas" tabindex="0" aria-label="Design preview. Drag horizontally or use arrow keys to rotate a model"></canvas>
+<span id="modeLabel"></span><span id="orientation"></span>
+<div id="controls"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
+</div>
+<div id="stats"></div>
+<div id="notice" role="status"></div>
+<div id="exports" class="row"></div>
+<div id="actions" class="row"></div>
+</section>
+<aside>
+<div id="history"></div>
+<div class="bar"><h2 id="edit">Dimensions</h2><button id="reset" class="blank">Use example</button></div>
+<p id="facts"></p>
+<form id="params"><div id="fields"></div>
+<div class="row"><button class="primary" id="run" type="submit">Build</button><button id="cancel" type="button" hidden>Cancel</button><button id="undo" type="button">Undo</button></div></form>
+<details><summary>Calculation and receipt</summary><pre id="record"></pre></details>
+<details><summary>Project steps · JSON</summary><textarea id="source" aria-label="Project steps"></textarea><button id="apply">Run steps</button></details>
+<details><summary>Working with files</summary>
+<p>Open a saved project JSON, triangular OBJ, binary STL or Maker DXF. Files stay on this device. Start with millimeters. Export your project before closing the page.</p>
+<p>Inspect the model and check units before use. A closed mesh can still intersect itself. For full-size templates, print at 100% and measure the 50 mm line.</p></details>
+</aside></main>
+<dialog id="library"><div class="bar"><h2>Find a tool</h2><button id="close" aria-label="Close library">✕</button></div>
+<input id="query" placeholder="Try shelving, gears or repair…" type="search" aria-label="Search tools" maxlength="200">
+<div id="picks"></div><div id="matches"></div><small id="count"></small></dialog>
+<input id="file" type="file" accept=".json,.obj,.stl,.dxf" hidden>
+<footer>Local calculations · Millimeters by default · Save a ZIP to keep the design, results, exports and verification receipt together.</footer>
+<script>
+const workerText=/*WORKER*/
+/*UI*/
+</script>
+</body></html>

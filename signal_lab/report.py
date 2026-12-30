@@ -9,7 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 ROOT=Path(__file__).resolve().parents[1]
-PINS={'portable_html/html_ops.py': 'ea1789ebf3988381be6b4e727becfbfa873dedcbae46998570363dbcb2480e06', 'portable_html/manifest.json': 'bafa367443174516c10dcdbfeef1a575c7070896ca80626550c3b3a27df90860', 'portable_html/native_html.py': 'd94d9ac6f593704ca7c0a3e5f4fc38814708b3fcdc7c0cfeba82473ccc0412f5', 'portable_html/source_pins.json': '543e7befb236bf07b923b644951cfe251a80faabf0daa03c4656c802dd198de1', 'portable_unified/manifest.json': 'ed4508fb87289f07c56bdc49d300d33d8fbee5ba68d426b7042064598540df4e', 'portable_unified/source_pins.json': '53962372c67c19b91a1fa0c740b3dda22d76bec2da29a36df9868f5127805750', 'portable_unified/unified.py': '2430c8a4af9ca066bac92f44cd60f447f7c485888b8fe35d403a8c57b973992c', 'signal_lab/core.mjs': '6afc98e0941cf25d1388d1a48610d7c516c2f97f7d6618b582b0ffd3efc5c90c', 'signal_lab/document.mjs': '62d36b679605cd645a600dc70d3a85b653c24b2d2ce8f52d5e9aff74f5f992ed', 'signal_lab/manifest.json': '262e7985f34e351071077dc512a7585fb6efbbbcf3eeb1fee528ff65597a8b26', 'signal_lab/portable.mjs': 'ed6da88a4ae54bd7a124a3610b510c73773f81eea6d0a7573264a1d3fabb4e71', 'signal_lab/sensor.mjs': '24cd44957b1261734a44190e4416553b8aa187e10b3bd9629da409042cb44103', 'signal_lab/spectral.mjs': '38f9934c2293003c946c913b033423fdcb95f8f8d8dea11ee3f9ec00884ce809', 'signal_lab/strict.mjs': '726d5a4857ecec9f41f5380e85141e9029cd28e1a490af2dd33447178d8cdf9c', 'signal_lab/temporal.mjs': 'a5e0d12df3d347d2751f99542b25a2fbd444c395fa6f9ceaf9db4bd542ef8abb'}
+PINS={'portable_html/html_ops.py': 'ea1789ebf3988381be6b4e727becfbfa873dedcbae46998570363dbcb2480e06', 'portable_html/manifest.json': 'bafa367443174516c10dcdbfeef1a575c7070896ca80626550c3b3a27df90860', 'portable_html/native_html.py': 'd94d9ac6f593704ca7c0a3e5f4fc38814708b3fcdc7c0cfeba82473ccc0412f5', 'portable_html/source_pins.json': '543e7befb236bf07b923b644951cfe251a80faabf0daa03c4656c802dd198de1', 'portable_unified/manifest.json': '04fc64dd1066b7a3742f9869b782ed9c93dc4310e55a7049056b268c389bb898', 'portable_unified/source_pins.json': '6ae28b7ff616eaacc35128c782248ff1c1e19f455f8c7b49bfcbb7faaa0fe388', 'portable_unified/unified.py': 'bb3ceb343ea8080352c142289cca9659cf9d8fcee04c37f7834ef83a3c19ba16', 'signal_lab/core.mjs': '6afc98e0941cf25d1388d1a48610d7c516c2f97f7d6618b582b0ffd3efc5c90c', 'signal_lab/document.mjs': '62d36b679605cd645a600dc70d3a85b653c24b2d2ce8f52d5e9aff74f5f992ed', 'signal_lab/manifest.json': '262e7985f34e351071077dc512a7585fb6efbbbcf3eeb1fee528ff65597a8b26', 'signal_lab/portable.mjs': 'ed6da88a4ae54bd7a124a3610b510c73773f81eea6d0a7573264a1d3fabb4e71', 'signal_lab/sensor.mjs': '24cd44957b1261734a44190e4416553b8aa187e10b3bd9629da409042cb44103', 'signal_lab/spectral.mjs': '38f9934c2293003c946c913b033423fdcb95f8f8d8dea11ee3f9ec00884ce809', 'signal_lab/strict.mjs': '726d5a4857ecec9f41f5380e85141e9029cd28e1a490af2dd33447178d8cdf9c', 'signal_lab/temporal.mjs': 'a5e0d12df3d347d2751f99542b25a2fbd444c395fa6f9ceaf9db4bd542ef8abb'}
 
 
 def check(condition):
@@ -48,7 +48,7 @@ def artifact(raw):
     return run(argv,raw)
 
 
-def verify_artifact(value):
+def verify_artifact(value, expected=None):
     check(type(value) is dict and set(value)=={
         'html','sha256','bytes','section_count','table_body_row_count','scope'})
     page=value['html'].encode('utf8')
@@ -62,11 +62,23 @@ def verify_artifact(value):
     check(metadata['h1_count']==1 and len(parsed['tables'])>=1)
     check(sum(len(t['rows']) for t in parsed['tables'])==value['table_body_row_count'])
     check(value['section_count']>=4)
+    if expected is not None:
+        sections=expected['sections']
+        check(metadata['heading_levels']==[1]+[2]*len(sections))
+        check(value['section_count']==len(sections))
+        tables=[section['table'] for section in sections if 'table' in section]
+        check(len(tables)==len(parsed['tables']))
+        for want,got in zip(tables,parsed['tables']):
+            check(want['caption']==got['caption'])
+            check(want['headers']==got['header'])
+            check(want['rows']==got['rows'])
     return page
 
 
 def render(raw):
-    return verify_artifact(artifact(raw))
+    value=artifact(raw)
+    expected=run([shutil.which('node'),ROOT/'signal_lab/portable.mjs','call','lab.document'],raw)
+    return verify_artifact(value,expected)
 
 
 if __name__=='__main__':

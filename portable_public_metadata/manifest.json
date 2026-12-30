@@ -1,0 +1,95 @@
+[
+  {
+    "name": "culture.prize_year_metadata",
+    "description": "Read historical award-year category metadata from official public prize API, excluding identities and motivations.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "year": {
+          "type": "integer",
+          "minimum": 1901,
+          "maximum": 2026
+        }
+      },
+      "required": [
+        "year"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "culture.met_object_metadata",
+    "description": "Retrieve limited collection metadata for one known museum object ID, no images.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "object_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20000000
+        }
+      },
+      "required": [
+        "object_id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "culture.met_departments",
+    "description": "Read public museum department identifier and title directory only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "culture.met_title_ids",
+    "description": "Search the current paginated museum API for a bounded first page of artwork title-match IDs, no object downloads.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title_query": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "title_query",
+        "limit"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  }
+]

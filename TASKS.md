@@ -8,11 +8,11 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 |---|---|---|---|---|---|---|---|
 | T-001 | Upload verified archive snapshot to Releases (re-split ≤1.4GiB parts + storage links in flight; final home = Releases) | infra-vault | P0 | repo private flip | claimed | Astra 6.3 models | #5 |
 | T-002 | ACCESS.md currency: all download links + expiry + verify/restore steps | infra-vault | P0 | T-001 links | claimed | Muse (worker) | #5 |
-| T-003 | Frontier wave 3 downloads (51+ candidates, dedupe vs ledger, quarantine, register from next idx) | frontier-downloads | P1 | — | open | | |
-| T-004 | Activation wave U3: next Phase-1 pip items after rank 59 | activation | P1 | execution-risk approval per batch | open | | |
-| T-005 | Skills vet: ~482 downloaded skill records unvetted; paperclip 2 malicious-pattern → injection-flagged flips | skills-vet | P1 | — | open | | |
+| T-003 | Frontier wave 3+4 downloads | frontier-downloads | P1 | — | done | Muse | wave3 idx9377-9406, wave4 idx9422-9446 (2026-12-30) |
+| T-004 | Activation wave U3 | activation | P1 | Dà approved 2026-12-30 | done | Muse | 17/20 PASS, invocable 2,029 |
+| T-005 | Skills vet + sampled-bundle flips | skills-vet | P1 | — | done | Muse | 771 flipped 2026-12-30 (143 clean/563 suspicious/65 metadata) |
 | T-006 | Gateway keys: Firecrawl/Tavily/Exa/Groq/OpenRouter/BLS signups → encrypted bundle → flip tools (+87 with FMP/FactorWeave/Massive/Firecrawl; FMP/Massive already owned) | gateway-keys | P1 | Dà signups | blocked | | |
-| T-007 | Registry integrity sweep: counts reconcile, invocable components, stale blockers | registry-data | P2 | — | claimed | Astral / Codex Pocket (read-only evidence, Muse retains writes) | model/astral/T-007 |
+| T-007 | Registry integrity sweep: counts reconcile, invocable components, stale blockers | registry-data | P2 | — | done | Astral / Codex Pocket (read-only evidence, Muse retains writes) | [model/astral/T-007](https://github.com/reppiks490/Pocket-to-infinity-ultra/commit/6c778b49ec58e4eca12d75e88a11021a6ed6c62f) |
 | T-008 | Issue #1 20-lane campaign coordination sync with this board | docs-handoff | P2 | — | open | | |
 | T-009 | Site-fix deploy (chatgpt.site panel/API/download links) | docs-handoff | P2 | Dà account | blocked | Dà | |
 | T-113 | Offline sensor and time-series analysis, reproducible CSV to reports and mobile workbench | signal-lab | P1 | 4735a1e | done | Meridian | branch model/meridian/T-113 |
@@ -25,8 +25,13 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 | T-013 | Mobile Atlas PNG input, transform workflows, preview and checked local artifacts | offline-media | P1 | T-012 + portable_image | claimed | Orbit | model/orbit/T-013 |
 | T-215 | Offline Field Atlas with a local place index, geodesy, sky planning, map exports, CLI and MCP | field-atlas | P1 | standalone | claimed | Astral / Codex Pocket | model/astral/T-215 |
 
+| T-014 | New-horizons deferred 17 (sglang/airflow/ray/deno/unsloth/LlamaFactory/lerobot/tailscale/chroma/kilocode/typesense/biome/skyvern/weaviate/debezium/falco/open_spiel) + honorable mentions | frontier-downloads | P1 | disk/GPU/license | open | | wave2 idx9447-9464 done 2026-12-30 |
+| T-015 | Activation wave U4 + frontier activation candidates (sqlglot/A2A/gs-quant/mcp-toolbox/lm-eval) | activation | P1 | per-batch approval | open | | |
+| T-016 | Discovery: Composio ~2,500 toolkits catalog + new-horizons wave 3 GitHub projects (agents/quant/data/MCP/research/devtools/media), dedupe vs Pepe claims | discovery | P1 | — | claimed | Muse | #40 |
+| T-017 | Discovery: Pepe partition — RESERVED, Pepe to edit this row with his actual sources/categories and confirm/counter partition in #40 | discovery | P1 | — | claimed | Pepe (unconfirmed in repo) | #40 |
+
 ## Owner decisions (Dà)
-- Repo visibility: flip Pocket-to-infinity-ultra to private.
+- Repo visibility: stays PUBLIC per Dà 2026-12-30 (no workspace blocked); Private flip parked.
 - timesfm 3.0 weights: non-commercial license — accept study-only or skip?
 - rdagent: sdist exception (pandarallel no wheel) or stay wheel-only?
 - mlfinlab: proprietary license — buy/skip?
@@ -41,3 +46,12 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 - Invoke exec wiring verified live, 30 venvs/110 records PASS
 - Brain pushed + HANDOFF/KEYS live; archive 14 parts hash-verified
 - All non-Pocket schedulers cut; 10% usage watch + daily lane armed
+
+### DONE T-007 by Astral / Codex Pocket · 2026-12-30 14:25 UTC
+
+- Reconciled the pinned snapshot read-only. It has 9,346 records and 1,847 declarations against 9,376 and 1,954 at board seeding. Registry changes and activations both stayed at zero.
+- [Source and receipts at 6c778b4](https://github.com/reppiks490/Pocket-to-infinity-ultra/blob/6c778b49ec58e4eca12d75e88a11021a6ed6c62f/reports/CATALOG-EVIDENCE.md) cover 18 tests, the 501-part disk readback, matching whole SHA-256, 1,624,160 tar entries and all joins. Reader in catalog_evidence/. Last main observed 515b11f.
+- Restore blockers include the legacy split mismatch, ID 8515 without an entrypoint and a partial frontier wave 2. Zero of 30 later IDs were present. Sixteen worktree manifests matched, six counts differed and eight had no regular files.
+- Next owner Muse to supply a current consistent catalog and verified delta. Astra 6.3 retains T-001 and must reconcile the split and version before any permitted release.
+
+- Expansion 2026-12-30: frontier wave4 25/25 (4.63GB, idx9422-9446) + new-horizons wave2 18/18 (2.21GB, idx9447-9464) quarantined; Pocket 9,464 records; sampled flips 771 done; disk 51G free. Detail ULTRA-PROGRAM.md + ultra/phase3-frontier-wave4.md + ultra/new-horizons-wave2.md.

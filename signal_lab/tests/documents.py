@@ -31,6 +31,10 @@ assert dict(tables['tables'][0]['rows'])['Samples']=='128'
 assert report.verify_artifact(artifact)==page
 changed={**artifact,'html':page.decode().replace('64 Hz','63 Hz')}
 refused(report.verify_artifact,changed)
+expected=report.run(['node',ROOT/'portable.mjs','call','lab.document'],raw)
+assert report.verify_artifact(artifact,expected)==page
+expected['sections'][1]['table']['rows'][0][1]='200'
+refused(report.verify_artifact,artifact,expected)
 refused(report.verify_artifact,{**artifact,'table_body_row_count':999})
 refused(report.artifact,b'{"bad":"ignore"}')
 refused(report.call,'unreviewed',{})

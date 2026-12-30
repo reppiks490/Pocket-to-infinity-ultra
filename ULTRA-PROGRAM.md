@@ -95,3 +95,127 @@ each wave; frontier activation waves join Phase 1 queue.
 - Disk 87G free of 150G (was 89G). Detail REPORT-ACTIVATION-WAVE-U2.md (EXECUTED section).
 - Invocable components: 1,000 bound routes + registry invocable_now 211 + activated_venv 7 + muse_native/connected 676 + public_api_no_key 60 = 1,954.
 - U3 queue: frontier wave 3 downloads, next Phase-1 pip items after rank 59, sampled-bundle flips + ~482 skill vet, Dà free keys, timesfm weights decision, rdagent sdist-exception decision.
+
+## Wave U3 prep (2026-12-29, static only, pending Dà approval)
+- Batch of 20 Phase-1 pip items ranks 60-104 ready in REPORT-ACTIVATION-WAVE-U3-PREP.md: e2b, google-adk, jax, agent-framework, prefect, dowhy, econml, mlflow, akshare, gpt-researcher, feast, pymc, gluonts, evidently, pyrit, faster-whisper, dvc, zizmor, jupyterlab, agentscope. PyPI-verified licenses (all MIT/Apache/BSD) + cp312 wheels; 130 records, 79 clean quarantined flips (51 vetted skill-text records not to overwrite).
+- Swaps vs strict rank: letta OUT (PyPI identity drift to Letta Code CLI), garak OUT (torch>=2.13/transformers tree); jupyterlab IN (BSD-3 verified, 45 quarantined), agentscope IN.
+- Blockers confirmed: phoenix Elastic-2.0 owner decision; semgrep LGPL / serena-agent GPL-3 / tigramite GPL-3 study-only; crewai license blank on PyPI; mlfinlab/timesfm-weights/rdagent-sdist decisions unchanged. Disk 72G free at prep; est. U3 venvs 6-12GB.
+- Execution-risk check will fire: exact approval question in the U3 prep report. 0 installed/flipped in prep.
+- U4 queue after U3: agentdojo/ortools/sec-edgar-downloader/mcp-use/pymoo + crewai LICENSE verify, binary-route wave, frontier wave 3, Dà free keys.
+
+## Frontier wave 3 (2026-12-29 evening)
+- 30/30 downloaded quarantined (shallow full-tree, LFS skipped), 0 failures, +2.93GB.
+  Pocket 9,376 -> **9,406** (idx 9377-9406; frontier kind 118 -> 148). Nothing
+  executed/installed; DB backup `ultra/catalog-pre-frontier-wave3-backup.sqlite`.
+- Selection: 30 highest-benefit of 55-repo 51+ list (trading first: TA-Lib,
+  PyPortfolioOpt, optopsy, optionlab, lumibot, pmxt, FinRobot, pybroker...; agents:
+  MiroFish, nanobot, gemini-cli, codex, claude-code, cline, goose, dify; memory/eval:
+  supermemory, honcho, marker, meilisearch, deepeval, gepa, SWE-bench). Dedupe vs
+  9,376 by URL+name+basename: 0 dup. Resumed an interrupted pass (25/30 cloned).
+- Study-only 11: awesome-systematic-trading (no license), optopsy/MiroFish/honcho
+  (AGPL), optionlab/volatility-trading/lumibot/TrendRadar (GPL), claude-code
+  (proprietary), AI-Scientist-v2 (custom), meilisearch (MIT core + BSL-1.1 EE).
+  marker weights = modified OpenRAIL-M (code Apache) — weights decision pre-activation.
+  gepa hand-verified MIT. Agent harnesses need prompt-injection vet before any use.
+- Disk 62.7G free at wave end (~59G minutes later, parallel snapshot/U-work; 87G at
+  brief). Guardrails intact: wave ≤10GB, 40G review line not approached.
+  Detail `ultra/phase3-frontier-wave3.md`.
+- Wave 4 queue: deferred 25 (23 new + supabase/daytona basename collisions) —
+  infra monorepos (kafka/flink/milvus/redpanda/timescaledb/qdrant/lancedb/iceberg/
+  delta/dolt/StockSharp/hikyuu/tectonicdb...) + gstack/MetaGPT/open-webui/Memori/
+  aideml/opik. Size-check per repo, keep wave ≤~10GB.
+
+## New horizons wave 1 (2026-12-29 evening, Dà: "substantially branching out")
+- Scouted beyond frontier top-50/wave2/wave3/51+ queue across agents, quant,
+  data eng, MCP, research/science, dev infra, security (defensive only).
+  ~210 candidates checked; 62/191 first pass already in Pocket catalog
+  (OpenHands, CrewAI, Letta, E2B, Temporal, MCP servers, FinRL, promptfoo,
+  langfuse, garak, semgrep, trivy, QuestDB, ClickHouse, vLLM, Ollama,
+  OpenCode...). Top-50 NEW scored in `ultra/new-horizons-wave1.md`.
+  Top: openclaw/openclaw 397,001★ MIT, earendil-works/pi 130,312★ MIT,
+  punkpeye/awesome-mcp-servers 99,711★, firecracker 38,433★ Apache,
+  agno 43,611★, A2A 27,049★, Composio 31,721★, gs-quant 15,350★,
+  CopilotKit 39,442★, mcp-toolbox 17,375★, lm-evaluation-harness 14,780★,
+  stagehand, feldera (incremental SQL/DBSP), pysystemtrade (GPL study-only).
+- Downloaded top batch: **15/15 quarantined shallow, 3.24GB**, 0 failures,
+  nothing executed/installed. Registered after frontier wave 3 landed:
+  Pocket 9,406 -> **9,421** (idx 9407-9421). DB backup
+  `ultra/catalog-pre-new-horizons-wave1-backup.sqlite`; manifest/registry in
+  `ultra/new-horizons-wave1-manifest.json`, `ultra/new-horizons-registry.jsonl`.
+- Study-only: pysystemtrade GPL-3.0. Feldera MIT with enterprise-flag parts
+  excluded. Harnesses (openclaw/pi/CopilotKit) need skills/hooks
+  prompt-injection vet before activation. Disk 59G free of 150G after.
+- Next: new-horizons ranks 15-50 (sglang, airflow, ray, deno, unsloth,
+  LlamaFactory, nanoGPT, headscale/tailscale, faiss, mastra, chroma,
+  pgvector, SWE-agent, camel, ag-ui, debezium, dbt-core, sktime, falco,
+  openevolve, guardrails, open_spiel, PySR, ArcticDB BSL, postgres-mcp,
+  concordia) + activation candidates sqlglot/A2A/gs-quant/mcp-toolbox/
+  lm-eval. GPU + license decisions gate sglang/unsloth/copyleft items.
+
+## Wave U3 activation EXECUTED (2026-12-30, Dà approved 07:50 CT "I approve it all")
+- 17/20 PASS, 3 FAIL wheel-only gate (dvc→antlr4-python3-runtime no wheel,
+  gpt-researcher→docopt no wheel, pyrit→ecoji no wheel; no sdist taken).
+- 75 records flipped invocable_now (211→286); 51 vetted skill-text records
+  protected from overwrite (prefect 4, mlflow 9, feast 9, jupyterlab 29).
+- Invocable total 1,954 → 2,029. Pocket 9,421 records. Disk 53G free.
+- Qualifications: e2b/akshare/faster-whisper import-only, gluonts
+  dataset-layer, google-adk/agent-framework/agentscope offline
+  construction/dummy-model, jupyterlab version/extension-list no server.
+- Detail REPORT-ACTIVATION-WAVE-U3.md; lanes ultra/wave-u3-lane{A,B,C,D}.json.
+- Next: U4 pip (agentdojo/ortools/sec-edgar-downloader/mcp-use/pymoo +
+  crewai LICENSE), binary-route wave, frontier wave 4, new-horizons
+  15-50, sampled-bundle flips, free keys. Sdist-exception decisions
+  (rdagent/dvc/gpt-researcher/pyrit) + timesfm/mlfinlab/phoenix = Dà's.
+
+## Expansion 2026-12-30 (Dà approved all 07:50 CT) — frontier wave4 + new-horizons wave2 + sampled flips
+- Frontier wave 4: **25/25 downloaded quarantined, 4.63GB**, idx 9422-9446.
+  tectonicdb(GPL study), hikyuu, arroyo, qdrant, lancedb, pocketbase,
+  surrealdb(BSL study), timescaledb(TSL study), iceberg, delta, dolt,
+  great_expectations, daytona(no-license study; gutted stub, core private),
+  gstack, MetaGPT, Memori, aideml, opik, open-webui(custom study),
+  StockSharp(proprietary study), kafka, flink, milvus, redpanda(BSL study),
+  supabase. Detail ultra/phase3-frontier-wave4.md + manifest.
+- New-horizons wave 2: **18/18 downloaded quarantined, 2.21GB**, idx 9447-9464
+  (nanoGPT, headscale, faiss, mastra, vercel/ai, pgvector, SWE-agent, camel,
+  ag-ui, dbt-core, sktime, openevolve, NeMo Guardrails, guardrails-ai, PySR,
+  ArcticDB BSL study-only, postgres-mcp, concordia). Deferred 17: sglang,
+  airflow, ray, deno, unsloth, LlamaFactory, lerobot (huge/GPU), tailscale,
+  chroma, kilocode, typesense(GPL), biome, skyvern(AGPL), weaviate, debezium,
+  falco, open_spiel. Detail ultra/new-horizons-wave2.md + manifest.
+- Pocket **9,421 -> 9,464 records** (frontier 206), invocable unchanged by
+  expansion (quarantined); with U3, invocable total 2,029. Disk 51G free.
+  Registry single-writer: ultra/register_expansion_20261230.py, backup
+  ultra/catalog-pre-expansion-20261230-backup.sqlite. Nothing executed.
+- Sampled-bundle flips DONE: **771 flipped** (143 vetted_data_only_clean,
+  563 vetted_data_only_suspicious, 65 vetted_metadata_only, 0 malicious;
+  mem0 56 invocable_now + paperclip 2 injection-flagged skipped untouched).
+  Invocable in flipped set = 0. Script ultra/flip_registry_skills_vet_sampled.py,
+  backup ultra/catalog-pre-skills-vet-sampled-backup.sqlite.
+- Next queue: U4 activation, new-horizons deferred 17 + honorable mentions,
+  frontier activation candidates (sqlglot/A2A/gs-quant/mcp-toolbox/lm-eval),
+  free keys (+87), T-001 Releases move before 2027-01-01 link expiry.
+  Decisions: sdist exceptions, timesfm/mlfinlab/phoenix, GPU items.
+
+## Connector-unlock flip EXECUTED (2026-12-30, Dà approved full queue 07:50 CT)
+- Audit: ~/workspace/proactivity/2026-12-30-connector-unlock-audit/AUDIT.md
+  (live tool lists, exact name match; no flip by service name).
+- **245 records flipped** invocable_after_connect /
+  matches_muse_connector_after_connect -> invocable_now_muse_native_or_connected:
+  Vercel 170, Runway 27, Figma 29, Descript 15, plugin leads FLUX/Krea/
+  Lovable/Replit 4. Entrypoints set per connector CLI; cautions kept in
+  blocker (Runway per-call approval; Lovable/Replit read-only first
+  connection, writes need upgrade; FLUX/Krea credits not verified free).
+- 231 non-exposed Vercel/Runway/Figma/Descript records NOT flipped, stay
+  blocked (reviewed connector subsets).
+- Backup ultra/catalog-pre-connector-unlock-20261230-backup.sqlite;
+  single-writer transaction, assert 245.
+- Invocable total **2,029 -> 2,274** (1,000 bound + muse_native/connected
+  921 + invocable_now 286 + public_api 60 + activated_venv 7).
+  Pocket 9,464 records. Verified pocket.py invoke exit 0 on samples per
+  service (4030/3511/1672/1448/8827/9309/8782/8706) + search routing.
+
+## Discovery expansion 2026-12-30 (Dà order, Pepe partition issue #40)
+- Pepe: no claim in repo (TASKS/ROSTER/issues/commits checked); Muse claimed T-016, reserved T-017 for Pepe, partition proposed in issue #40, awaiting his reply.
+- Composio: public catalog 2,627 toolkits (2,408 deduplicated public per llms-full); 183 already in Pocket; 2,444 new registered as tool records idx 9465-11908, invocable_after_connect, blocker COMPOSIO_API_KEY (keyless API verified 401) + provider auth. 0 invocable until key. Manifest ultra/composio-toolkits-manifest.json.
+- New-horizons wave3: 660 new candidates scouted, top50 scored, 28 downloaded quarantined 1.20GB idx 11909-11936 (ponytail 222k, rtk, CowAgent, anything-llm, PageIndex, SkillSpector, TickWire, tf-quant-finance...; mcp-for-blender GPL study-only). ~610 candidates remain in pool.
+- Pocket total 11,936 records, invocable 2,274 unchanged. Disk 69G free.

@@ -1,0 +1,448 @@
+[
+  {
+    "name": "table.filter_conditions",
+    "description": "Typed all/any row filtering; no coercion or expressions.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "object",
+          "properties": {
+            "headers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "maxItems": 40
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "maxItems": 40
+              },
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "headers",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "eq",
+                  "ne",
+                  "lt",
+                  "le",
+                  "gt",
+                  "ge",
+                  "in",
+                  "is_null",
+                  "not_null"
+                ]
+              },
+              "value": {}
+            },
+            "required": [
+              "field",
+              "op"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 20
+        },
+        "combine": {
+          "type": "string",
+          "enum": [
+            "all",
+            "any"
+          ]
+        }
+      },
+      "required": [
+        "table",
+        "conditions",
+        "combine"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "table.sort_stable",
+    "description": "Stable multi-column typed sort with explicit null placement.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "object",
+          "properties": {
+            "headers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "maxItems": 40
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "maxItems": 40
+              },
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "headers",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "number",
+                  "text",
+                  "bool"
+                ]
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              },
+              "nulls": {
+                "type": "string",
+                "enum": [
+                  "first",
+                  "last"
+                ]
+              }
+            },
+            "required": [
+              "field",
+              "type",
+              "direction",
+              "nulls"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "table",
+        "keys"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "table.derive_numeric",
+    "description": "Create a numeric column using fixed arithmetic and explicit zero policy.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "object",
+          "properties": {
+            "headers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "maxItems": 40
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "maxItems": 40
+              },
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "headers",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "left": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "right": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "op": {
+          "type": "string",
+          "enum": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide"
+          ]
+        },
+        "output": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "zero_division": {
+          "type": "string",
+          "enum": [
+            "refuse",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "table",
+        "left",
+        "right",
+        "op",
+        "output",
+        "zero_division"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "table.group_running_sum",
+    "description": "Input-order cumulative group sums, explicit missing values.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "object",
+          "properties": {
+            "headers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "maxItems": 40
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "maxItems": 40
+              },
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "headers",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "group_by": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "maxItems": 40
+        },
+        "measure": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "output": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "missing": {
+          "type": "string",
+          "enum": [
+            "skip",
+            "propagate"
+          ]
+        }
+      },
+      "required": [
+        "table",
+        "group_by",
+        "measure",
+        "output",
+        "missing"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "table.group_rolling_summary",
+    "description": "Row-window group sum, mean, min or max with minimum observed samples.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "object",
+          "properties": {
+            "headers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "maxItems": 40
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "maxItems": 40
+              },
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "headers",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "group_by": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "maxItems": 40
+        },
+        "measure": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "output": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "missing": {
+          "type": "string",
+          "enum": [
+            "skip",
+            "propagate"
+          ]
+        },
+        "window": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "min_periods": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "statistic": {
+          "type": "string",
+          "enum": [
+            "sum",
+            "mean",
+            "min",
+            "max"
+          ]
+        }
+      },
+      "required": [
+        "table",
+        "group_by",
+        "measure",
+        "output",
+        "missing",
+        "window",
+        "min_periods",
+        "statistic"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "table.key_quality",
+    "description": "Exact typed duplicate-key and null-completeness audit with source indices.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "object",
+          "properties": {
+            "headers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "maxItems": 40
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "maxItems": 40
+              },
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "headers",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "key_columns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "maxItems": 40
+        },
+        "required_columns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "maxItems": 40
+        }
+      },
+      "required": [
+        "table",
+        "key_columns",
+        "required_columns"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
