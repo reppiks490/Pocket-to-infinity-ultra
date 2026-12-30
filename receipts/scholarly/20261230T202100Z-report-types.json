@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-12-30T20:21:00Z",
+  "scope": "Public Crossref vocabulary metadata only",
+  "baseline_routes": 1006,
+  "observations": [
+    {
+      "arguments": {
+        "type": "report"
+      },
+      "status": "EXECUTED",
+      "route": "crossref.type_metadata",
+      "attempted": true,
+      "input_sha256": "b48447c1baf076273b8acaa309f73f58ae81abd00685937fcca5fe50652dbf5c",
+      "result_sha256": "09a1b37a797cb36a8d75b35aa8150044b57643303389c82bf5c27a967f4b6ecb",
+      "evidence_grade": "observed_public_rest",
+      "result": {
+        "source_url": "https://api.crossref.org/v1/types/report",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "id": "report",
+          "label": "Report"
+        },
+        "returned_count": 1
+      }
+    },
+    {
+      "arguments": {
+        "type": "report-series"
+      },
+      "status": "EXECUTED",
+      "route": "crossref.type_metadata",
+      "attempted": true,
+      "input_sha256": "5f0acc71cbad126b2a835d3b8fe26d28d88a70a5aa206f118f16808646bc7e90",
+      "result_sha256": "85daa1368e7958c44605681513e84cfab8dea2cdda8040712f10328354b4ce1d",
+      "evidence_grade": "observed_public_rest",
+      "result": {
+        "source_url": "https://api.crossref.org/v1/types/report-series",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "id": "report-series",
+          "label": "Report Series"
+        },
+        "returned_count": 1
+      }
+    },
+    {
+      "arguments": {
+        "type": 8
+      },
+      "status": "REFUSED",
+      "route": "crossref.type_metadata",
+      "attempted": false,
+      "detail": "Invalid text"
+    }
+  ],
+  "finding": "Report and Report Series are distinct official work-type IDs; malformed numeric type refused without upstream call. No document content, new routes, or completeness claims. Held funder, spell and identifier conversion routes not retried."
+}
