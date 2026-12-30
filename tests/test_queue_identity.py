@@ -1,4 +1,5 @@
 import pathlib,sqlite3,tempfile,sys,unittest
+from contextlib import closing
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 import readiness
 class QueueIdentity(unittest.TestCase):
@@ -8,7 +9,7 @@ class QueueIdentity(unittest.TestCase):
             p=root/"index/catalog.sqlite"
             _,items=readiness.queue()
             a,b=items[:2]
-            with sqlite3.connect(p) as db:
+            with closing(sqlite3.connect(p)) as db, db:
                 db.execute("CREATE TABLE invoke_registry(idx INTEGER,name TEXT,invoke_status TEXT,installed_path TEXT)")
                 db.executemany("INSERT INTO invoke_registry VALUES(?,?,?,?)",[(a["sample_idx"],a["artifact"],"invocable_now",None),(b["sample_idx"],"unrelated-fixture","invocable_now",None)])
             before=p.read_bytes();x=readiness.audit(root)
