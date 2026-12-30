@@ -388,3 +388,33 @@ class RouteContracts(unittest.TestCase):
         with patch.object(activation,"DENIED",{"fixture-denied","deny-marker"}),patch.object(pocket,"DB",self.db),patch.object(pocket,"parse",return_value=a),contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(pocket.main(),0)
         self.assertEqual([r["idx"] for r in json.loads(out.getvalue())],[4])
+
+    def test_malformed_nonempty_entrypoint_is_not_admitted(self):
+        malformed = ('{"type":"fixture","type":"other"}', '[{"type":"fixture"},3]',
+                     '{"value":NaN}', '{"value":1e999}', '{"nested":{"x":1,"x":2}}')
+        a=self.args([]);a.id="3";a.run=True
+        for entrypoint in malformed:
+            with self.subTest(entrypoint=entrypoint):
+                with closing(sqlite3.connect(self.db)) as c,c:
+                    c.execute("UPDATE invoke_registry SET entrypoint=? WHERE idx=3",(entrypoint,))
+                with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect") as inspect,patch.object(activation,"smoke") as smoke,patch.object(pocket,"mcp_call") as bridge:
+                    with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
+                    self.assertEqual(err.exception.code,"IDENTITY_CONFLICT")
+                    with self.assertRaises(pocket.Refusal) as err:pocket.bound("fixture-ok",None,False)
+                    self.assertEqual(err.exception.code,"IDENTITY_CONFLICT")
+                    inspect.assert_not_called();smoke.assert_not_called();bridge.assert_not_called()
+                self.assertEqual(activation.parse_entrypoints({"entrypoint":entrypoint}),[])
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("UPDATE invoke_registry SET entrypoint='[{}]' WHERE idx=3")
+        self.assertEqual(activation.parse_entrypoints({"entrypoint":'[{}]'}),[{}])
+        with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect",return_value={"dir":"fixture"}) as inspect,patch.object(activation,"smoke",return_value={"exit_code":0}) as smoke,contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(pocket.run_ref(a),0)
+            inspect.assert_called_once();smoke.assert_called_once()
+
+    def test_invocable_discovery_excludes_malformed_entrypoint_before_limit(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("UPDATE invoke_registry SET entrypoint='[{},false]' WHERE idx=3")
+        a=types.SimpleNamespace(cmd="routes-list",kind="remote",invocable=True,limit=1)
+        with patch.object(activation,"DENIED",{"fixture-denied","deny-marker"}),patch.object(pocket,"DB",self.db),patch.object(pocket,"parse",return_value=a),contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(pocket.main(),0)
+        self.assertEqual([r["idx"] for r in json.loads(out.getvalue())],[4])

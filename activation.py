@@ -17,12 +17,36 @@ DENIED = {"evilginx2", "mlfinlab"}
 LIMIT = 1 << 20
 
 
-def parse_entrypoints(rec):
-    try:
-        ep = json.loads(rec.get("entrypoint") or "[]")
-    except (ValueError, TypeError, RecursionError):
+def strict_entrypoints(text):
+    """Return object entries, or None for malformed nonempty metadata."""
+    if text is None or text == "":
         return []
-    return ep if isinstance(ep, list) else [ep] if isinstance(ep, dict) else []
+    if not isinstance(text, str):
+        return None
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("duplicate entrypoint key")
+        return obj
+    try:
+        ep = json.loads(text, object_pairs_hook=unique)
+        json.dumps(ep, allow_nan=False)
+    except (ValueError, TypeError, RecursionError):
+        return None
+    if isinstance(ep, dict):
+        return [ep]
+    if isinstance(ep, list) and all(isinstance(item, dict) for item in ep):
+        return ep
+    return None
+
+
+def parse_entrypoints(rec):
+    return strict_entrypoints(rec.get("entrypoint")) or []
+
+
+def entrypoint_admitted(status, text):
+    # Empty means no smoke declaration, not a verified runnable entrypoint.
+    return int(status not in ACTIVE or strict_entrypoints(text) is not None)
 
 
 def blocked(rec):
