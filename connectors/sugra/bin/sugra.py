@@ -22,8 +22,11 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise RedirectRefused("redirect refused")
 
 def fetch(path, auth):
-    if not path.startswith("/"):
-        raise SystemExit("path must start with /")
+    # Require a visible ASCII origin-relative path/query, without fragments.
+    if (not isinstance(path, str) or not path.startswith("/") or path.startswith("//")
+            or "#" in path or "\\" in path or any(not 33 <= ord(c) <= 126 for c in path)):
+        print(json.dumps({"error_code": "INVALID_PATH"}))
+        sys.exit(1)
     req = urllib.request.Request(BASE + path, headers={"Accept": "application/json"})
     if read_json_response is None or (auth and add_surrogate_to_request is None):
         print(json.dumps({"error_code": "ADAPTER_UNAVAILABLE"}))

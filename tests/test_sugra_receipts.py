@@ -49,4 +49,20 @@ class ConnectorReceipts(unittest.TestCase):
         with self.assertRaises(m.RedirectRefused):
             m.NoRedirect().redirect_request()
         self.assertEqual(self.fake(error=m.RedirectRefused("synthetic marker")),(1,{"error_code":"REDIRECT_REFUSED"}))
+    def test_invalid_path_refuses_before_credential_or_transport(self):
+        for path in (None, "", "relative", "//other.invalid/path", "/a#fragment", "/a\\b", "/a\r\n", "/a b", "/café"):
+            with self.subTest(path=path), patch.object(m,"add_surrogate_to_request") as broker, patch.object(m.urllib.request,"build_opener") as transport, contextlib.redirect_stdout(io.StringIO()) as out:
+                with self.assertRaises(SystemExit) as err:
+                    m.fetch(path,auth=True)
+                self.assertEqual(err.exception.code,1)
+                self.assertEqual(json.loads(out.getvalue()),{"error_code":"INVALID_PATH"})
+                broker.assert_not_called()
+                transport.assert_not_called()
+    def test_encoded_path_query_preserved(self):
+        opener=MagicMock()
+        with patch.object(m.urllib.request,"build_opener",return_value=opener),patch.object(m,"read_json_response",return_value={}),patch.object(m,"add_surrogate_to_request") as broker,contextlib.redirect_stdout(io.StringIO()):
+            m.fetch("/api/v1/fixture?q=a%20b",auth=True)
+        req=opener.open.call_args.args[0]
+        self.assertEqual(req.full_url,m.BASE+"/api/v1/fixture?q=a%20b")
+        broker.assert_called_once()
 if __name__=="__main__": unittest.main()
