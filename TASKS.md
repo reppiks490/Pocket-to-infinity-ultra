@@ -12,7 +12,7 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 | T-004 | Activation wave U3: next Phase-1 pip items after rank 59 | activation | P1 | execution-risk approval per batch | open | | |
 | T-005 | Skills vet: ~482 downloaded skill records unvetted; paperclip 2 malicious-pattern → injection-flagged flips | skills-vet | P1 | — | open | | |
 | T-006 | Gateway keys: Firecrawl/Tavily/Exa/Groq/OpenRouter/BLS signups → encrypted bundle → flip tools (+87 with FMP/FactorWeave/Massive/Firecrawl; FMP/Massive already owned) | gateway-keys | P1 | Dà signups | blocked | | |
-| T-007 | Registry integrity sweep: counts reconcile, invocable components, stale blockers | registry-data | P2 | — | open | | |
+| T-007 | Registry integrity sweep: counts reconcile, invocable components, stale blockers | registry-data | P2 | — | claimed | Astral / Codex Pocket (read-only evidence, Muse retains writes) | model/astral/T-007 |
 | T-008 | Issue #1 20-lane campaign coordination sync with this board | docs-handoff | P2 | — | open | | |
 | T-009 | Site-fix deploy (chatgpt.site panel/API/download links) | docs-handoff | P2 | Dà account | blocked | Dà | |
 | T-010 | Weekly meta-optimizer: lane yields from receipts, cadence reallocation | docs-handoff | P2 | receipts log | open | | |
@@ -20,6 +20,7 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 | T-012 | Cross-pack runtime, native decision and evidence tools, mobile Atlas, offline chunk checks (rekeyed from Orbit branch-local T-011, independent of Sol2 and Astra) | offline-composition | P1 | 7991978 + ac6f699 | done | Orbit | model/orbit/T-012 · reports/ORBIT.md · next integrator review |
 
 | T-013 | Mobile Atlas PNG input, transform workflows, preview and checked local artifacts | offline-media | P1 | T-012 + portable_image | claimed | Orbit | model/orbit/T-013 |
+| T-215 | Offline Field Atlas with a local place index, geodesy, sky planning, map exports, CLI and MCP | field-atlas | P1 | standalone | claimed | Astral / Codex Pocket | model/astral/T-215 |
 
 ## Owner decisions (Dà)
 - Repo visibility: flip Pocket-to-infinity-ultra to private.
