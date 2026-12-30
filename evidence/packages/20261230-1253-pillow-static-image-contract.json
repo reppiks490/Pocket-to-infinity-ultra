@@ -1,0 +1,35 @@
+{
+  "observed_at": "2026-12-30T12:53:00Z",
+  "baseline": "ac6f6991bfb91a462a7c1058a2b897037c8a91cf",
+  "upstream": "python-pillow/Pillow@13.0.0",
+  "source_pins": [
+    {
+      "url": "https://github.com/python-pillow/Pillow/blob/13.0.0/docs/handbook/tutorial.rst",
+      "blob_sha": "688bf65704ac6b4eb21e9ff0b8c7efcc645e64ff"
+    },
+    {
+      "url": "https://github.com/python-pillow/Pillow/blob/13.0.0/docs/reference/Image.rst",
+      "blob_sha": "86e2d03131b42529ae15b550eb3f2c9dbf753f76"
+    },
+    {
+      "url": "https://github.com/python-pillow/Pillow/blob/13.0.0/LICENSE",
+      "blob_sha": "c011511a4ab6bd2bc901608e6b4c0fad95fc410f"
+    },
+    {
+      "url": "https://github.com/python-pillow/Pillow/blob/13.0.0/src/PIL/Image.py",
+      "blob_sha": "40720c5d438750a21b9752c94e67259b23ddb437"
+    }
+  ],
+  "license": "MIT-CMU as declared in exact upstream LICENSE; no Pillow source vendored.",
+  "confirmed": [
+    "Crop coordinates are left, upper, right, lower with origin at upper left; region dimensions are right-left and lower-upper.",
+    "Resize accepts explicit dimensions and a named resampling filter; choose NEAREST explicitly for exact pixel controls rather than infer defaults.",
+    "Alpha compositing has explicit source/destination position semantics; test actual RGBA values on synthetic data."
+  ],
+  "integration_contract": [
+    "Only accept bounded in-memory PNG data with fixed format and dimension limits before decode; keep existing limits and no arbitrary file path access.",
+    "Re-encode only decoded pixel data with no caller metadata; test exact pixels, image size, hash, and incorrect bounds independently.",
+    "No external image retrieval or new dependency installation."
+  ],
+  "limitations": "Upstream source and documentation identity only; no new runtime test, native count or host activation."
+}
