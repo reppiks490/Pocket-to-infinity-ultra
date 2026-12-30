@@ -1,0 +1,130 @@
+{
+  "date_utc": "2026-12-30",
+  "scope": "Public indicator definitions, no data measurements. Empty unit metadata must not be invented; source definition and indicator label distinguish midyear population level from annual exponential percentage growth. Bounded source directory does not prove missing source.",
+  "receipts": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "worldbank.indicator",
+      "attempted": true,
+      "input_sha256": "71f1f3083132b1114b98dd8805e573cf96ff47dd959e95fcee55236b354462de",
+      "result_sha256": "19e73dd736c593ae288f4373b8daffa98a88d958b675d716681afd93e0bdd724",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 146,
+      "request_id": "92c9135c-1a11-4513-9570-5e1715933c9f",
+      "result": {
+        "source_url": "https://api.worldbank.org/v2/indicator/SP.POP.TOTL?format=json",
+        "source_provider": "api.worldbank.org",
+        "returned_count": 1,
+        "records": [
+          {
+            "id": "SP.POP.TOTL",
+            "name": "Population, total",
+            "unit": "",
+            "source": {
+              "id": "2",
+              "value": "World Development Indicators"
+            },
+            "topics": [
+              {
+                "id": "19",
+                "value": "Climate Change"
+              },
+              {
+                "id": "8",
+                "value": "Health "
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "worldbank.indicator",
+      "attempted": true,
+      "input_sha256": "d0b8cae584b7b335123913990d3790282d76c57a1c0a9149f9e943f3e782e58d",
+      "result_sha256": "af70f1b72e9469540521f86195de1df3f39b6f2fb645531d15bca85172872620",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 14,
+      "request_id": "a2c22251-71e0-4cfe-a9ec-d06faa48db17",
+      "result": {
+        "source_url": "https://api.worldbank.org/v2/indicator/SP.POP.GROW?format=json",
+        "source_provider": "api.worldbank.org",
+        "returned_count": 1,
+        "records": [
+          {
+            "id": "SP.POP.GROW",
+            "name": "Population growth (annual %)",
+            "unit": "",
+            "source": {
+              "id": "2",
+              "value": "World Development Indicators"
+            },
+            "topics": [
+              {
+                "id": "19",
+                "value": "Climate Change"
+              },
+              {
+                "id": "8",
+                "value": "Health "
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "worldbank.sources",
+      "input_sha256": "a03c8657a575356de5937110fc9038dafa42d659089628586aa8f8d73924cd16",
+      "result_sha256": "b4ad4b9d7f1f1f2ff95f8424ce3dc57fe1678d3d5a27555a8d45ea5895266bd1",
+      "records": [
+        {
+          "id": "11",
+          "name": "Africa Development Indicators"
+        },
+        {
+          "id": "31",
+          "name": "Country Policy and Institutional Assessment"
+        },
+        {
+          "id": "41",
+          "name": "Country Partnership Strategy for India (FY2013 - 17)"
+        },
+        {
+          "id": "87",
+          "name": "Country Climate and Development Report (CCDR)"
+        },
+        {
+          "id": "91",
+          "name": "PEFA_CRPFM"
+        }
+      ],
+      "returned_count": 5
+    }
+  ],
+  "negative": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "REFUSED",
+    "route": "worldbank.indicator",
+    "attempted": false,
+    "detail": "Invalid text"
+  },
+  "checks": {
+    "exact_distinct_indicators": true,
+    "same_source": true,
+    "missing_unit_preserved": true,
+    "growth_percent_in_label": true,
+    "level_vs_growth": true,
+    "source_directory_not_complete": true,
+    "numeric_refused": true
+  }
+}
