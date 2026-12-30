@@ -195,3 +195,27 @@ each wave; frontier activation waves join Phase 1 queue.
   frontier activation candidates (sqlglot/A2A/gs-quant/mcp-toolbox/lm-eval),
   free keys (+87), T-001 Releases move before 2027-01-01 link expiry.
   Decisions: sdist exceptions, timesfm/mlfinlab/phoenix, GPU items.
+
+## Connector-unlock flip EXECUTED (2026-12-30, Dà approved full queue 07:50 CT)
+- Audit: ~/workspace/proactivity/2026-12-30-connector-unlock-audit/AUDIT.md
+  (live tool lists, exact name match; no flip by service name).
+- **245 records flipped** invocable_after_connect /
+  matches_muse_connector_after_connect -> invocable_now_muse_native_or_connected:
+  Vercel 170, Runway 27, Figma 29, Descript 15, plugin leads FLUX/Krea/
+  Lovable/Replit 4. Entrypoints set per connector CLI; cautions kept in
+  blocker (Runway per-call approval; Lovable/Replit read-only first
+  connection, writes need upgrade; FLUX/Krea credits not verified free).
+- 231 non-exposed Vercel/Runway/Figma/Descript records NOT flipped, stay
+  blocked (reviewed connector subsets).
+- Backup ultra/catalog-pre-connector-unlock-20261230-backup.sqlite;
+  single-writer transaction, assert 245.
+- Invocable total **2,029 -> 2,274** (1,000 bound + muse_native/connected
+  921 + invocable_now 286 + public_api 60 + activated_venv 7).
+  Pocket 9,464 records. Verified pocket.py invoke exit 0 on samples per
+  service (4030/3511/1672/1448/8827/9309/8782/8706) + search routing.
+
+## Discovery expansion 2026-12-30 (Dà order, Pepe partition issue #40)
+- Pepe: no claim in repo (TASKS/ROSTER/issues/commits checked); Muse claimed T-016, reserved T-017 for Pepe, partition proposed in issue #40, awaiting his reply.
+- Composio: public catalog 2,627 toolkits (2,408 deduplicated public per llms-full); 183 already in Pocket; 2,444 new registered as tool records idx 9465-11908, invocable_after_connect, blocker COMPOSIO_API_KEY (keyless API verified 401) + provider auth. 0 invocable until key. Manifest ultra/composio-toolkits-manifest.json.
+- New-horizons wave3: 660 new candidates scouted, top50 scored, 28 downloaded quarantined 1.20GB idx 11909-11936 (ponytail 222k, rtk, CowAgent, anything-llm, PageIndex, SkillSpector, TickWire, tf-quant-finance...; mcp-for-blender GPL study-only). ~610 candidates remain in pool.
+- Pocket total 11,936 records, invocable 2,274 unchanged. Disk 69G free.

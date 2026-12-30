@@ -1,0 +1,10 @@
+{
+  "origin":"Original first-party bounded public read adapter; no vendor implementation copied",
+  "public_toolkit_gap_reference":"https://docs.composio.dev/toolkits/apiverve_mcp",
+  "providers":[
+    {"api":"https://api.nobelprize.org/2.1/nobelPrizes","terms":"https://www.nobelprize.org/about/terms-of-use-for-api-nobelprize-org-and-data-nobelprize-org/","license":"CC0-1.0 subject to provider terms, no endorsement; terms read successfully via official site with observed CC0 and capacity-burden language."},
+    {"api":"https://collectionapi.metmuseum.org/public/collection/","docs":"https://metmuseum.github.io/","license":"CC0 basic collection metadata, subject to provider terms; official documentation confirms no key required and v1.1 paginated search."}
+  ],
+  "scope":"Direct, single bounded HTTPS GETs with attribution and projection. No raw response bodies persisted; no copyrighted image, full text, credentials, personal contacts, account writes or generic client. Network-dependent provider bindings separate from the offline local gateway.",
+  "held_candidate":{"provider":"Art Institute of Chicago","docs":"https://api.artic.edu/docs/","observation":"One exact artwork metadata read returned HTTP 200; bounded search returned HTTP 403. Stopped that provider scope, no retry, no alternate access, and no registered route counted."}
+}
