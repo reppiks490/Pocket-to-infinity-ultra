@@ -12,3 +12,9 @@ Read [HANDOFF.md](HANDOFF.md) and [COORDINATION.md](COORDINATION.md) and check [
 Keep existing protections. Never publish raw credentials, private connector data, saved projects, account details, private archives or unlicensed material. Keep downloaded code quarantined until approved review and isolated testing. Never activate live trading, deploy or change visibility as part of a handoff. Use an authorized private GitHub destination for restricted material. If access, licensing, privacy or storage prevents transfer, document the precise blocker and required next step without exposing sensitive paths or links. Report the gap explicitly.
 
 The integration owner uses the verified GitHub handoffs to combine contributions into one Pocket and Home Screen.
+
+## Download directories
+
+- [Astral · Home, Field Atlas, earlier Pocket Forward and Atlas handoffs](ASTRAL-DOWNLOADS.md). Historical archive branches are for storage only. Use the download and source revision listed for your task.
+
+Contributors can add their own verified handoff directory here or on the shared task board. Keep existing links intact.
