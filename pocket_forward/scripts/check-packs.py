@@ -56,8 +56,10 @@ GPX = b"""<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="
 <trkpt lat="0" lon="0.002"><ele>42</ele><time>2026-04-02T08:07:00Z</time></trkpt>
 </trkseg></trk></gpx>"""
 PIXELS = [["#183550", "#FCBC30", "#183550"], ["#FCBC30", "#FCBC30", "#FCBC30"]]
+READERS = {"md":"manuscript.read", "srt":"caption.srt_read", "project":"timeline.read", "cashbook":"cashbook.read"}
 KINDS = {"csv": "analysis", "xlsx": "analysis", "ods": "analysis",
-         "gpx": "trip", "ics": "agenda", "png": "image"}
+         "gpx": "trip", "ics": "agenda", "png": "image",
+         "md": "book", "cashbook": "cashbook", "project": "project", "srt": "captions"}
 STEP_FILES = {
     "analysis": {"profile": "profile.json", "exceptions": "exceptions.json", "report": "report.html",
                  "excel": "values.xlsx"},
@@ -65,7 +67,15 @@ STEP_FILES = {
              "map_svg": "map.svg"},
     "agenda": {"conflicts": "conflicts.json", "resolve": "selection.json", "workload": "workload.json",
                "print": "agenda.html"},
-    "image": {"indexed": "indexed.png", "trace": "trace.svg", "image": "sampled-colors.json"}
+    "image": {"indexed": "indexed.png", "trace": "trace.svg", "image": "sampled-colors.json"},
+    "book": {"reader":"reader.html", "docx":"book.docx", "epub":"book.epub", "review":"review.json",
+             "brief":"brief.json","index":"index.json"},
+    "cashbook": {"report":"cashbook.html", "monthly":"monthly.json", "categories":"categories.json",
+                 "recurring":"recurring.json", "duplicates":"duplicates.json", "refunds":"refunds.json", "excel":"ledger.xlsx"},
+    "project": {"board":"board.html","gantt":"gantt.svg","calendar":"schedule.ics","workload":"workload.json",
+                "schedule":"schedule.json","excel":"schedule.xlsx"},
+    "captions": {"reader":"captions.html","webvtt":"track.vtt","transcript_doc":"transcript.docx",
+                 "audit":"issues.json","coverage":"coverage.json","speakers":"speakers.json"}
 }
 
 
@@ -146,6 +156,38 @@ def contents(files, kind):
         need(decode(files["sampled-colors.json"])["colors"] == PIXELS, "Sampled colors")
         check_indexed(files["indexed.png"])
         svg("trace.svg")
+    elif kind in ("book", "captions"):
+        book = kind == "book"
+        phrase = "A field guide to night" if book else "Let us begin."
+        need(phrase in html("reader.html" if book else "captions.html"), "Document preview")
+        with zipfile.ZipFile(io.BytesIO(files["book.docx" if book else "transcript.docx"])) as doc:
+            need(not doc.testzip() and phrase in "".join(ET.fromstring(doc.read("word/document.xml")).itertext()),
+                 "Word text")
+        if book:
+            with zipfile.ZipFile(io.BytesIO(files["book.epub"])) as epub:
+                need(epub.namelist()[0] == "mimetype" and epub.read("mimetype") == b"application/epub+zip"
+                     and not epub.testzip() and any(phrase in "".join(ET.fromstring(epub.read(n)).itertext())
+                     for n in epub.namelist() if n.endswith(".xhtml")), "EPUB text")
+        else:
+            track = files["track.vtt"].decode()
+            need(track.startswith("WEBVTT") and "00:00:02.100 --> 00:00:03.500" in track and phrase in track,
+                 "Subtitle timings or text")
+    elif kind in ("project", "cashbook"):
+        project = kind == "project"
+        phrase = "Survey the coastline" if project else "Northstar"
+        need(phrase in html("board.html" if project else "cashbook.html"), "Report content")
+        with zipfile.ZipFile(io.BytesIO(files["schedule.xlsx" if project else "ledger.xlsx"])) as wb:
+            need(not wb.testzip() and phrase in "".join(ET.fromstring(wb.read("xl/worksheets/sheet1.xml")).itertext()),
+                 "Workbook source text")
+        if project:
+            need(phrase in "".join(ET.fromstring(files["gantt.svg"]).itertext()), "Gantt task")
+            dates = files["schedule.ics"].decode()
+            need("20260406" in dates and dates.count("BEGIN:VEVENT") == 5 and phrase in dates, "Schedule dates")
+        else:
+            need("120000" in files["monthly.json"].decode() and "Groceries" in files["categories.json"].decode(),
+                 "Ledger cents and categories")
+    else:
+        raise AssertionError("Missing pack content checks for "+kind)
 
 
 def validate(fmt, plan, result, raw, local):
@@ -228,6 +270,8 @@ def check(archive, output):
             return response
 
         sources = {"csv": CSV, "ics": ICS, "gpx": GPX, "png": png()}
+        sources.update({fmt:next(row["example_arguments"]["text"].encode() for row in inventory
+                                 if row["route"]==name) for fmt,name in READERS.items()})
         for fmt in ("xlsx", "ods"):
             path = tmp / ("input." + fmt)
             need("doc."+fmt+"_create" in local, "Fixture creation must be offline")
@@ -238,9 +282,13 @@ def check(archive, output):
         invalid = {"csv": b"Code,Code\n1,2\n", "ics": ICS.replace(b"T080000Z", b"T080000"),
                    "png": png()[:-3], "gpx": GPX.replace(b'lat="0"', b'lat="99"'),
                    "ods": sources["ods"][:-30], "xlsx": sources["xlsx"][:-30]}
+        invalid.update({"md":b"# Project\n\x60\x60\x60text\nMissing close\n", "srt":b"broken\n00:70", "project":b"missing,owner\nxx,1",
+                        "cashbook":b"date,description,amount\n2026-04-31,Sale,4.123\n"})
         for fmt, kind in KINDS.items():
-            goal = "Build " + ("a " if kind == "trip" else "an ") + kind + " pack"
+            goal = "Build " + ("an " if kind[0] in "aeiou" else "a ") + kind + " pack"
             args = ["--goal", goal, "--format", fmt]
+            if fmt=="project":
+                args.extend(["--start","2026-04-06"])
             source = sources[fmt]
             plan = cli(*args, "--plan", data=source)
             need(plan["status"] == "TASK_PLANNED" and not plan["attempted"], "Planning dispatched")
@@ -262,12 +310,19 @@ def check(archive, output):
                         sha256=sha(raw), bytes=len(raw), **manifest))
             failed = tmp / ("bad-"+fmt+".zip")
             result = cli(*args, "--out", failed.name, data=invalid[fmt], fail=True)
-            need(result["status"] in ("TASK_PARTIAL", "TASK_BLOCKED", "REFUSED") and result["recovery"]
-                 and not failed.exists() and "file" not in result["artifact"], "Invalid input emitted an artifact")
+            need(not failed.exists() and "file" not in result["artifact"], fmt+" invalid input emitted an artifact")
+            need(result["status"] in ("TASK_PARTIAL", "TASK_BLOCKED", "REFUSED") and result["recovery"],
+                 fmt+" should give actionable recovery after a failed step")
             denied = result.get("receipts", [])
             need(all(r["route"] in local for r in denied), "Non-local fallback")
             report["refusals"].append(dict(format=fmt, status=result["status"], input_sha256=sha(invalid[fmt]),
                                            steps=[dict(route=r["route"], status=r["status"]) for r in denied]))
+        blank = tmp / "blank-md.zip"
+        missing = cli("--goal", "Build a book pack", "--format", "md", "--out", blank.name, data=b"  \n", fail=True)
+        need(not missing["attempted"] and not blank.exists() and "file" not in missing["artifact"]
+             and (missing.get("missing_inputs") or missing.get("recovery") or missing.get("next_action")),
+             "Empty manuscript needs clarification before execution")
+        report["blank_input"] = {"status":missing["status"],"attempted":False,"file":False}
         VERIFY["verify_dir"](root, pin)
     public_calls = sum(s["route"] not in local for case in report["cases"]+report["refusals"] for s in case["steps"])
     report["summary"] = dict(cases=len(report["cases"]), replays=len(samples), refused=len(report["refusals"]),

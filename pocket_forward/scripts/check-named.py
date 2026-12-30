@@ -29,6 +29,10 @@ EXPORTS={
     "ics":("agenda_zip","busy_ics","agenda_html","excel"),
     "gpx":("trip_zip","map_svg","geojson","elevation_svg","excel"),
     "png":("image_zip","trace_svg"),
+    "md":("book_zip","reader_html","docx","epub","narration_srt"),
+    "srt":("captions_zip","review_html","webvtt","transcript_docx"),
+    "cashbook":("cashbook_zip","report_html","excel"),
+    "project":("project_zip","board_html","gantt_svg","calendar_ics","excel"),
 }
 
 
@@ -36,7 +40,16 @@ def verify_single(fmt,output,raw,fixture,members):
     """Compare individual downloads to the checked pack or their independent source records."""
     packed_names={"report_html":"report.html","map_svg":"map.svg","geojson":"track.geojson",
                   "trace_svg":"trace.svg","agenda_html":"agenda.html"}
-    if output in packed_names:
+    if fmt in fixture["READERS"]:
+        if output=="narration_srt":
+            need(b" --> " in raw and b"field guide" in raw and b"night journal" in raw,"Narration timing")
+            return
+        name={"md":{"reader_html":"reader.html","docx":"book.docx","epub":"book.epub"},
+              "project":{"board_html":"board.html","gantt_svg":"gantt.svg","calendar_ics":"schedule.ics","excel":"schedule.xlsx"},
+              "cashbook":{"report_html":"cashbook.html","excel":"ledger.xlsx"},
+              "srt":{"review_html":"captions.html","webvtt":"track.vtt","transcript_docx":"transcript.docx"}}[fmt][output]
+        need(raw==members[name],"Single Studio output differs from the pack")
+    elif output in packed_names:
         need(raw==members[packed_names[output]],"Single output differs from the checked ZIP member")
     elif output=="csv":
         rows=list(csv.reader(io.StringIO(raw.decode("utf-8-sig"),newline=""),strict=True))
@@ -80,6 +93,8 @@ def check_exports(root,call,rpc,report):
          and set(schema["required"])=={"format","text","output"} and not schema["additionalProperties"],
          "The packaged server advertises a different local_file schema")
     sources={"csv":fixture["CSV"],"ics":fixture["ICS"],"gpx":fixture["GPX"],"png":fixture["png"]()}
+    sources.update({fmt:next(r["example_arguments"]["text"].encode() for r in inventory
+                             if r["route"]==name) for fmt,name in fixture["READERS"].items()})
     for fmt in ("xlsx","ods"):
         route="doc."+fmt+"_create"
         need(route in local,"Office fixture unavailable locally")
@@ -108,6 +123,7 @@ def check_exports(root,call,rpc,report):
         for output in outputs:
             label=fmt+" → "+output
             req=dict(format=fmt,output=output,text=text)
+            if fmt=="project":req["start"]="2026-04-06"
             plan=execute(req,"plan")
             need(plan.get("status")=="TASK_PLANNED" and plan["attempted"] is False and
                  not plan["receipts"] and "file" not in plan["artifact"],label+" planning")
@@ -143,7 +159,7 @@ def check_exports(root,call,rpc,report):
                 workflow_sha256=plan["workflow_sha256"],status=result["status"],steps=steps,
                 bytes=len(raw),sha256=sha(raw)))
         deny(dict(req,output="excel" if fmt=="png" else "trace_svg",review=review),"unsupported_output")
-    need(len(exports)==20,"Missing file export coverage")
+    need(len(exports)==37,"Missing file export coverage")
     report.update(file_exports=exports,file_refusals=refusals)
 
 
