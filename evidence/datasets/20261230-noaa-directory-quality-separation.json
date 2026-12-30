@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-12-30T06:55:00Z",
+  "scope": "Public environmental observation catalogue quality metadata. No readings, links followed, or changes. Preserve zero status and distinct quality warning, do not infer data validity from product listing.",
+  "base": "c88856d7ee29db86872444cf374991193a593e5f",
+  "calls": [
+    {
+      "route": "noaa_coops.sensors",
+      "source": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/sensors.json?units=metric",
+      "input_sha256": "67250f624cc5425448d4b295aae624f1b7ac8077fb14189a34395a65b3c57b2f",
+      "result_sha256": "eeb89e0aaf8c595cda0b46b2f9c1fd134d223658ab5549b8c76a006570feb2d7",
+      "returned_count": 7
+    },
+    {
+      "route": "noaa_coops.products",
+      "source": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/products.json?units=metric",
+      "input_sha256": "67250f624cc5425448d4b295aae624f1b7ac8077fb14189a34395a65b3c57b2f",
+      "result_sha256": "de49ff573f58ab0729cc183abbb7c13e1f4d9b262abc720575f62505a70336ee",
+      "returned_count": 20
+    }
+  ],
+  "checks": {
+    "numeric_status_preserved": true,
+    "zero_status_preserved": true,
+    "provider_qc_message_present": true,
+    "directory_string_values": true,
+    "directory_contains_nonurl_values": true,
+    "directory_is_not_observation": true
+  },
+  "negative": {
+    "status": "REFUSED",
+    "attempted": false,
+    "detail": "Invalid public query identifier"
+  }
+}
