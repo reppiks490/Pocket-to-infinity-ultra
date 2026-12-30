@@ -1,0 +1,147 @@
+[
+  {
+    "name": "doc.opml_create",
+    "description": "Export an OPML outline from ordered depth/topic pairs and a title.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "topics": {
+          "type": "array",
+          "maxItems": 128,
+          "minItems": 1
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        }
+      },
+      "required": [
+        "topics",
+        "title"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "doc.rtf_create",
+    "description": "Create an editable literal Unicode RTF letter from supplied text; no sending.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "recipient": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "body": {
+          "type": "array",
+          "maxItems": 64,
+          "minItems": 1
+        },
+        "sender": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "recipient",
+        "body",
+        "sender",
+        "address"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "doc.slide_deck",
+    "description": "Create a self-contained printable HTML slide deck from literal headings and bullets.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "slides": {
+          "type": "array",
+          "maxItems": 40,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "title",
+        "slides"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "doc.web_table",
+    "description": "Create an accessible printable HTML table; literal text, integer, bool and null cells.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "headers": {
+          "type": "array",
+          "maxItems": 24,
+          "minItems": 1
+        },
+        "rows": {
+          "type": "array",
+          "maxItems": 256,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "title",
+        "headers",
+        "rows"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "doc.delimited_file",
+    "description": "Create quoted CSV, semicolon or TSV with literal text protection and optional UTF-8 BOM.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "headers": {
+          "type": "array",
+          "maxItems": 24,
+          "minItems": 1
+        },
+        "rows": {
+          "type": "array",
+          "maxItems": 256,
+          "minItems": 1
+        },
+        "delimiter": {
+          "type": "string",
+          "enum": [
+            "comma",
+            "semicolon",
+            "tab"
+          ]
+        },
+        "bom": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "headers",
+        "rows",
+        "delimiter",
+        "bom"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
