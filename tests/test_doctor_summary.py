@@ -212,4 +212,23 @@ class DoctorSummary(unittest.TestCase):
             self.assertEqual(err.exception.code,"INPUT_INVALID")
             manifest.assert_not_called()
 
+    def test_summary_surfaces_consistent_base_record_identity_health(self):
+        x={"offline":{"registered":83,"node_on_path":True},"catalog_available":True,"catalog_status":"ready","bridge_present":False,
+           "total":7,"executable":4,"references":3,"registry":{"record_identity_status":"checked",
+           "record_valid_id_rows":4,"record_distinct_valid_ids":3,"record_invalid_id_rows":3,
+           "record_duplicate_surplus_rows":1,"record_invalid_identity_rows":1}}
+        _,out=self.run_doctor(["--summary"],x)
+        self.assertIn("Record IDs: 3 distinct valid; 3 invalid rows; 1 duplicate surplus",out)
+        self.assertIn("Malformed record identities: 1",out)
+        for field,bad in (("record_valid_id_rows",5),("record_distinct_valid_ids",4),("record_invalid_id_rows",True),
+                          ("record_duplicate_surplus_rows",3),("record_invalid_identity_rows",8)):
+            old=x["registry"][field];x["registry"][field]=bad
+            _,out=self.run_doctor(["--summary"],x)
+            self.assertIn("Record IDs: unknown",out)
+            self.assertIn("Malformed record identities: unknown",out)
+            x["registry"][field]=old
+        x["catalog_available"]=False
+        _,out=self.run_doctor(["--summary"],x)
+        self.assertIn("Record IDs: unknown",out)
+
 if __name__=="__main__":unittest.main()

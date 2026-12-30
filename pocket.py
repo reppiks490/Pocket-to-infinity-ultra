@@ -284,6 +284,20 @@ def main():
                 print("Declared catalog: unknown")
             registry = result.get("registry")
             registry = registry if isinstance(registry, dict) else {}
+            valid_ids, distinct_ids, invalid_ids, surplus, malformed_records = (registry.get(k) for k in
+                ("record_valid_id_rows", "record_distinct_valid_ids", "record_invalid_id_rows",
+                 "record_duplicate_surplus_rows", "record_invalid_identity_rows"))
+            base_checked = (catalog in ("ready", "present") and registry.get("record_identity_status") == "checked"
+                            and all(type(n) is int and n >= 0 for n in
+                                    (total, valid_ids, distinct_ids, invalid_ids, surplus, malformed_records))
+                            and valid_ids + invalid_ids == total and distinct_ids + surplus == valid_ids
+                            and malformed_records <= total)
+            if base_checked:
+                print(f"Record IDs: {distinct_ids} distinct valid; {invalid_ids} invalid rows; {surplus} duplicate surplus")
+                print(f"Malformed record identities: {malformed_records}")
+            else:
+                print("Record IDs: unknown")
+                print("Malformed record identities: unknown")
             row_count, matched, missing = (registry.get(k) for k in
                 ("rows", "identity_matched_rows", "identity_unmatched_or_ambiguous_rows"))
             identity_checked = (catalog in ("ready", "present") and registry.get("identity_status") == "checked"
