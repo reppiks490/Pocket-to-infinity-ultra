@@ -14,6 +14,7 @@ from unittest.mock import patch
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import source
+from split_evidence import compare
 from reconcile import audit, read_tables
 
 
@@ -65,6 +66,41 @@ def tar_bytes(members):
 class Reconciliation(unittest.TestCase):
     def report(self, sql=""):
         return audit(image(sql), {"kind": "synthetic"})
+
+    def test_board_facts_are_arithmetic_not_approval(self):
+        history = source.board_history()
+        self.assertEqual(history["u2"]["lane_job_states"], {"pass": 17, "fail": 1})
+        self.assertEqual(sum(history["u2"]["reported_record_multiplicities"]), 107)
+        self.assertEqual(history["frontier_wave_2"]["after"]-history["frontier_wave_2"]["before"], 30)
+        sql = """INSERT INTO records VALUES (9347, 'frontier', 'new');
+                 INSERT INTO invoke_registry VALUES (9347,'frontier','new','unknown',NULL,NULL,NULL,NULL);"""
+        old = self.report(sql)["board_comparison"]["historical"]
+        self.assertEqual(old["frontier_wave_2_ids_present"], 1)
+        self.assertFalse(old["u2_row_identities_proven"])
+        self.assertFalse(old["counts_consistent_with_pre_wave_state"])
+        with patch.object(source, "HISTORY_PIN", "0"*64):
+            with self.assertRaises(source.Refusal):
+                self.report()
+
+    def test_numerical_review_is_opt_in_and_redacted(self):
+        self.assertNotIn("review_ids_first_100_per_category", self.report()["review"])
+        x = audit(image(), {}, review_ids=True)
+        ids = x["review"]["review_ids_first_100_per_category"]
+        self.assertEqual(ids["conflicting_language"], [9])
+        self.assertEqual(ids["blocked_without_reason"], [8,10])
+        self.assertNotIn("private-marker", json.dumps(x))
+        self.assertNotIn("EXAMPLE", json.dumps(x))
+        self.assertEqual(x["review"]["notes_by_active_category"]["declared_active"], 1)
+
+    def test_references_are_not_active_tools(self):
+        for status, key in [
+                ("known_oss_package_or_mcp_server_downloadable", "downloadable_reference"),
+                ("chatgpt_directory_only_platform_account", "platform_account_only"),
+                ("matches_tool_gateway", "possible_match"),
+                ("no_real_implementation_found", "no_implementation")]:
+            x = self.report(f"UPDATE invoke_registry SET invoke_status='{status}' WHERE idx=3;")
+            self.assertEqual(x["observed"]["matched_reference_status"][key], 1)
+            self.assertEqual(x["observed"]["declared_total"], 5)
 
     def test_arithmetic_and_scope(self):
         x = self.report()
@@ -150,6 +186,39 @@ class Reconciliation(unittest.TestCase):
 
 
 class Snapshot(unittest.TestCase):
+    def test_independent_splits_may_disagree_even_if_whole_matches(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "blob"
+            manifest = Path(tmp) / "SHA256SUMS"
+            src.write_bytes(b"abcde")
+            digest = lambda data: hashlib.sha256(data).hexdigest()
+            expected = digest(src.read_bytes())
+            lines = [expected + "  " + source.FILE, digest(b"abc")+"  "+source.FILE+".part000",
+                     digest(b"de")+"  "+source.FILE+".part001"]
+            manifest.write_text("\n".join(lines[::-1]))
+            self.assertTrue(compare(src, manifest, 3, 3, expected)["all_parts_match"])
+            result = compare(src, manifest, 2, 3, expected)
+            self.assertTrue(result["matches_whole"])
+            self.assertFalse(result["all_parts_match"])
+            self.assertEqual([r["status"] for r in result["comparison"]], ["mismatch","mismatch","not_listed"])
+            src.write_bytes(b"abcdf")
+            with self.assertRaises(source.Refusal):
+                compare(src, manifest, 3, 3, expected)
+
+    def test_inventory_requires_actual_file_under_the_exact_prefix(self):
+        keys = {str(i): hashlib.sha256(name.encode()).hexdigest()
+                for i,name in enumerate(("candidate","empty","different"))}
+        raw = tar_bytes([("index/catalog.sqlite", image()),
+                         ("./references/installed/frontier/candidate/sub/one", b"quarantined"),
+                         ("./references/installed/frontier/empty/other", b""),
+                         ("./references/installed/frontier/empty/link", None),
+                         ("wrong/references/installed/frontier/different/file", b"data")])
+        _, stats = source.catalog_from_tar(io.BytesIO(raw), keys)
+        self.assertEqual(stats["frontier_paths"], {
+            "directory_names_observed": 2, "with_nonempty_regular_files": 1,
+            "wave2_compared": 3, "wave2_names_present": 2, "wave2_with_nonempty_files": 1})
+        self.assertNotIn("candidate", json.dumps(stats))
+
     def test_boundary_and_corruption(self):
         body = b"abcdefghij"
         sha = hashlib.sha256(body).hexdigest()

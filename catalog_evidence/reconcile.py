@@ -8,7 +8,7 @@ import sqlite3
 import time
 import unicodedata
 
-from source import SQLITE_LIMIT, require
+from source import SQLITE_LIMIT, require, board_history
 
 MAX_ROWS = 100_000
 BOUND = {"local", "remote"}
@@ -126,6 +126,14 @@ def bucket(status):
         return "partial_weights"
     if status == "blocked_download_failed":
         return "download_failure"
+    if status == "chatgpt_directory_only_platform_account":
+        return "platform_account_only"
+    if status == "no_real_implementation_found":
+        return "no_implementation"
+    if status in {"known_oss_package_or_mcp_server_downloadable", "downloadable_package"}:
+        return "downloadable_reference"
+    if status in {"matches_tool_gateway", "matches_downloaded_repo_or_workflow"}:
+        return "possible_match"
     if "quarantin" in (status or ""):
         return "quarantined"
     if any(key in (status or "") for key in ("after_connect", "api_key", "need_key", "requires_key")):
@@ -159,7 +167,7 @@ def evidence_kind(row, signals):
     return "venv_metadata"
 
 
-def reconcile(tables):
+def reconcile(tables, review_ids=False):
     groups, counts = {}, {}
     for key in FIELDS:
         groups[key], counts[key] = by_key(tables[key])
@@ -168,6 +176,12 @@ def reconcile(tables):
     discrepancies = Counter()
     shapes, distinct_pairs = Counter(), set()
     active_blockers = Counter()
+    note_states = Counter()
+    review_samples = defaultdict(list)
+
+    def review(group, idx):
+        if review_ids and 0 < idx <= 2147483647 and len(review_samples[group]) < 100:
+            review_samples[group].append(idx)
     names = Counter()
     raw_states = Counter(bucket(r["invoke_status"]) for r in tables["invoke_registry"])
     policy = Counter()
@@ -175,9 +189,11 @@ def reconcile(tables):
     missing = 0
     refs = 0
     bound_ids = set()
-    for idx, rows in records.items():
+    for idx in sorted(records):
+        rows = records[idx]
         if len(rows) != 1:
             ambiguous += 1
+            review("ambiguous_record", idx)
             continue
         r = rows[0]
         kind, name = r["kind"], r["name"]
@@ -194,13 +210,16 @@ def reconcile(tables):
             discrepancies["reference_without_install_row"] += 1
         if idx not in inv:
             missing += 1
+            review("missing_registry", idx)
             continue
         if len(inv[idx]) != 1:
             discrepancies["ambiguous_invocation"] += 1
+            review("ambiguous_registry", idx)
             continue
         row = inv[idx][0]
         if row["name"] != name or row["kind"] != kind:
             discrepancies["registry_identity_disagrees"] += 1
+            review("identity_disagrees", idx)
             continue
         status = row["invoke_status"]
         state = bucket(status)
@@ -209,19 +228,29 @@ def reconcile(tables):
             policy["policy_held"] += 1
             if status in DECLARED:
                 policy["policy_held_declared_invocable"] += 1
+                review("policy_held_declaration", idx)
         if status in DECLARED:
             text = normalized(row["blocker"])
             if text:
                 active_blockers["nonempty_notes"] += 1
+                note_states[state] += 1
                 if any(term in text for term in ("quarantin", "do not load", "not activated",
-                                                 "pending vet", "hard block", "download failed")):
+                                                 "pending vet", "hard block", "download failed",
+                                                 "activation pending", "not installed", "not invocable",
+                                                 "missing credential", "pending approval")):
                     active_blockers["conflicting_language_review"] += 1
+                    review("conflicting_language", idx)
             if row.get("download_status") == "download_failed":
                 active_blockers["failed_download_review"] += 1
+                review("failed_download", idx)
         if state in {"declared_active", "activated_venv"}:
-            shapes[evidence_kind(row, distinct_pairs)] += 1
+            shape = evidence_kind(row, distinct_pairs)
+            shapes[shape] += 1
+            if shape != "venv_metadata":
+                review("active_without_unique_venv_pair", idx)
         if state in {"quarantined", "blocked_on_connection", "download_failure"} and not normalized(row["blocker"]):
             discrepancies["blocked_without_reason"] += 1
+            review("blocked_without_reason", idx)
 
     discrepancies.update({
         "ambiguous_record_ids": ambiguous,
@@ -242,6 +271,19 @@ def reconcile(tables):
                       "reference_without_install_row", "blocked_without_reason", "install_for_bound_id"}))
     matched_total = sum(components.values())
     comparison = {**components, "records": len(tables["records"]), "declared_total": matched_total}
+    history = board_history()
+    expected_ids = set(map(int, history["frontier_wave_2"]["directory_keys"]))
+    frontier_ids = {i for i in expected_ids if i in records and len(records[i]) == 1
+                    and records[i][0]["kind"] == "frontier"}
+    flips = history["u2"]["reported_flips"]
+    delta = None if structural else {key: comparison[key] - value for key, value in BOARD.items()}
+    expected_delta = {k: 0 for k in BOARD}
+    expected_delta.update(records=-len(expected_ids), declared_active=-flips, declared_total=-flips)
+    historical = {"frontier_wave_2_ids_checked": len(expected_ids), "frontier_wave_2_ids_present": len(frontier_ids),
+                  "frontier_wave_2_ids_with_different_kind_or_ambiguous": len(records.keys() & expected_ids) - len(frontier_ids),
+                  "u2_reported_flips": flips,
+                  "counts_consistent_with_pre_wave_state": delta == expected_delta and not (records.keys() & expected_ids),
+                  "u2_row_identities_proven": False}
     return {
         "format": "pocket.catalog-evidence/1", "tables": counts,
         "identity_status": "review" if structural else "reconciled",
@@ -252,16 +294,16 @@ def reconcile(tables):
                      "repeated_normalized_names": sum(n > 1 for n in names.values()),
                      "rows_with_repeated_name": sum(n for n in names.values() if n > 1)},
         "review": {"identity_and_coverage": dict(discrepancies), "policy": dict(policy),
-                   "notes_on_declared_records": dict(active_blockers)},
+                   "notes_on_declared_records": dict(active_blockers), "notes_by_active_category": dict(note_states),
+                   **({"review_ids_first_100_per_category": dict(review_samples)} if review_ids else {})},
         "health_metadata": {"shapes": dict(shapes), "distinct_venv_pairs": len(distinct_pairs)},
-        "board_comparison": {"expected": BOARD, "delta": None if structural else {
-            key: comparison[key] - value for key, value in BOARD.items()}},
+        "board_comparison": {"expected": BOARD, "delta": delta, "historical": historical},
         "execution": {"dispatched": 0, "verified_executable_count": None, "activations": 0,
                       "registry_changes": 0, "trading_authorized": False}}
 
 
-def audit(raw, source):
-    result = reconcile(read_tables(raw))
+def audit(raw, source, review_ids=False):
+    result = reconcile(read_tables(raw), review_ids)
     result["source"] = {**source, "catalog_bytes": len(raw),
                         "catalog_sha256": hashlib.sha256(raw).hexdigest()}
     return result

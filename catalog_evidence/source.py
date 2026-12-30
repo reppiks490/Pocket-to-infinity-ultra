@@ -1,6 +1,7 @@
 """Read a quiescent catalog or the fixed Pocket snapshot without unpacking a tree."""
 from contextlib import contextmanager
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -100,12 +101,28 @@ def verify_bytes(src, expected_sha, count, size, hashes=None):
             "canonical_sums_sha256": hashlib.sha256(("\n".join(manifest) + "\n").encode()).hexdigest()}
 
 
-def catalog_from_tar(stream):
+HISTORY_PIN = "d3a8eb549b00754dd35fb6e274cae37fa96d9ad6a7a2264b34d81a008688458a"
+
+
+def board_history():
+    with ordinary(Path(__file__).resolve().with_name("history.json"), 64 * 1024) as f:
+        data = f.read()
+    require(hashlib.sha256(data).hexdigest() == HISTORY_PIN, "historical comparison has changed")
+    return json.loads(data)
+
+
+def catalog_from_tar(stream, directory_keys=None):
     """Sequential tar member selection. No filesystem extraction or link traversal."""
     db = None
     total = 0
     members = 0
-    with tarfile.open(fileobj=stream, mode="r|", bufsize=CHUNK, errorlevel=2) as tar:
+    frontier_prefix = "references/installed/frontier/"
+    frontier_seen = set()
+    frontier_with_files = set()
+    directory_keys = directory_keys or {}
+    # A small read buffer keeps sequential header skipping linear on archives
+    # containing many tiny files. Large buffers cause repeated remainder copies.
+    with tarfile.open(fileobj=stream, mode="r|", bufsize=64 * 1024, errorlevel=2) as tar:
         for member in tar:
             members += 1
             total += member.size
@@ -114,6 +131,13 @@ def catalog_from_tar(stream):
             name = member.name
             while name.startswith("./"):
                 name = name[2:]
+            if name.startswith(frontier_prefix):
+                label, sep, rest = name[len(frontier_prefix):].partition("/")
+                if label and label not in (".", ".."):
+                    frontier_seen.add(label)
+                    if sep and rest and member.isreg() and member.size > 0:
+                        frontier_with_files.add(label)
+                    require(len(frontier_seen) <= 20000, "frontier inventory limit")
             # Only accept a literal name. Reject alternate spellings and sidecars.
             compact = "/".join(x for x in name.replace("\\", "/").split("/") if x not in ("", "."))
             if compact in ("index/catalog.sqlite-journal", "index/catalog.sqlite-wal", "index/catalog.sqlite-shm"):
@@ -130,7 +154,14 @@ def catalog_from_tar(stream):
             # Stream mode on Python <3.13 still retains metadata unless released.
             tar.members.clear()
     require(db is not None, "no standalone catalog in snapshot")
-    return db, {"members_seen": members, "declared_payload_bytes": total}
+    seen = {hashlib.sha256(n.encode("utf8", "surrogateescape")).hexdigest() for n in frontier_seen}
+    contents = {hashlib.sha256(n.encode("utf8", "surrogateescape")).hexdigest() for n in frontier_with_files}
+    return db, {"members_seen": members, "declared_payload_bytes": total,
+                "frontier_paths": {"directory_names_observed": len(seen),
+                                   "with_nonempty_regular_files": len(contents),
+                                   "wave2_compared": len(directory_keys),
+                                   "wave2_names_present": sum(h in seen for h in directory_keys.values()),
+                                   "wave2_with_nonempty_files": sum(h in contents for h in directory_keys.values())}}
 
 
 def snapshot(path, sums=None):
@@ -144,7 +175,7 @@ def snapshot(path, sums=None):
         with subprocess.Popen(["zstd", "-q", "-d", "-c", "-M256MB"], stdin=src,
                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env) as decoder:
             try:
-                raw, stats = catalog_from_tar(decoder.stdout)
+                raw, stats = catalog_from_tar(decoder.stdout, board_history()["frontier_wave_2"]["directory_keys"])
                 while block := decoder.stdout.read(CHUNK):
                     require(not block.strip(b"\x00"), "nonzero archive trailer")
                 require(decoder.wait() == 0, "zstd stream failed")
