@@ -109,3 +109,19 @@ class RegistryAudit(unittest.TestCase):
         self.assertEqual(report["name_resolution"]["ambiguous_bound_names"], 1)
         self.assertEqual(report["status"], "CONSISTENT")
         self.assertNotIn("one", report["name_resolution"])
+
+    def test_missing_relation_coverage_split_by_exact_kind(self):
+        self.write("INSERT INTO records VALUES(3,'skill','reference'),(4,'local','missing route'),(5,'LOCAL','case variant');"
+                   "INSERT INTO ref_install VALUES(3);")
+        report = audit.audit(self.db)
+        self.assertEqual(report["relations"]["records_without_invoke_ids"], 3)
+        self.assertEqual(report["coverage"], {"bound_record_ids":3,"bound_without_invoke_ids":1,
+                                               "reference_record_ids":2,"reference_without_ref_ids":1,"bound_reference_overlap_ids":0})
+        self.assertEqual(report["status"], "REVIEW")
+
+
+    def test_duplicate_conflicting_kind_disclosed_as_overlap(self):
+        self.write("INSERT INTO records VALUES(1,'skill','one');")
+        report=audit.audit(self.db)
+        self.assertEqual(report["status"],"REVIEW")
+        self.assertEqual(report["coverage"]["bound_reference_overlap_ids"],1)

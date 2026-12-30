@@ -87,6 +87,18 @@ def audit(filename):
                 "SELECT count(DISTINCT i.idx) FROM invoke_registry i JOIN records r ON r.idx=i.idx "
                 "WHERE typeof(i.idx)='integer' AND i.idx>=0 AND typeof(r.idx)='integer' "
                 "AND (CAST(i.kind AS BLOB) IS NOT CAST(r.kind AS BLOB) OR CAST(i.name AS BLOB) IS NOT CAST(r.name AS BLOB))").fetchone()[0]
+            # Keep route and reference coverage separate. A duplicate conflicting
+            # ID can belong to both groups; disclose that overlap rather than
+            # imply they partition an invalid snapshot.
+            bound_ids = f"SELECT idx FROM records WHERE {VALID} AND kind COLLATE BINARY IN ('local','remote')"
+            ref_ids = f"SELECT idx FROM records WHERE {VALID} AND valid_identity(kind) AND kind COLLATE BINARY NOT IN ('local','remote')"
+            coverage = {
+                "bound_record_ids": db.execute(f"SELECT count(*) FROM (SELECT DISTINCT idx FROM ({bound_ids}))").fetchone()[0],
+                "bound_without_invoke_ids": db.execute(f"SELECT count(*) FROM ({bound_ids} EXCEPT SELECT idx FROM invoke_registry WHERE {VALID})").fetchone()[0],
+                "reference_record_ids": db.execute(f"SELECT count(*) FROM (SELECT DISTINCT idx FROM ({ref_ids}))").fetchone()[0],
+                "reference_without_ref_ids": db.execute(f"SELECT count(*) FROM ({ref_ids} EXCEPT SELECT idx FROM ref_install WHERE {VALID})").fetchone()[0],
+                "bound_reference_overlap_ids": db.execute(f"SELECT count(*) FROM ({bound_ids} INTERSECT {ref_ids})").fetchone()[0],
+            }
             # Name ambiguity is informational: numeric IDs still resolve distinctly.
             # BLOB grouping preserves exact identity even under catalog NOCASE collations.
             name_resolution = {}
@@ -103,7 +115,7 @@ def audit(filename):
                      for k in ("invalid_id_rows","duplicate_ids","invalid_identity_rows"))
         issues |= any(v for k,v in relations.items() if not k.endswith("_matched_ids"))
         return {"schema_version": 1, "status": "REVIEW" if issues else "CONSISTENT",
-                "tables": counts, "relations": relations, "name_resolution": name_resolution, "execution_verified": False,
+                "tables": counts, "relations": relations, "coverage": coverage, "name_resolution": name_resolution, "execution_verified": False,
                 "scope": "structural_snapshot_only"}
     except AuditRefusal:
         raise
