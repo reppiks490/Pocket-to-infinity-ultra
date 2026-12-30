@@ -1,0 +1,77 @@
+{
+  "checked_at": "2026-12-30T21:53:00Z",
+  "base": "e0edb062e2e3c0419f4e3988538632121a327d3b",
+  "candidate": "python-pptx 1.0.2",
+  "license_metadata": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "EXECUTED",
+    "route": "github.license_metadata",
+    "attempted": true,
+    "input_sha256": "459d062df13ab88aeb464e47e48b81ae8540af103752d1c4a5255fb832b363df",
+    "result_sha256": "5b9a59eb95bdb9f40ef58671f6d6120a0a5ca588e545372e8497abb965c76bf5",
+    "evidence_grade": "observed_public_read",
+    "duration_ms": 256,
+    "request_id": "3b843943-8ee9-4486-a0c4-b0dcef747147",
+    "result": {
+      "repo": "scanny/python-pptx",
+      "file": "LICENSE",
+      "blob_sha": "67ebe716ec4b2d64d6146b5e7cecd77ac7af9b79",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT"
+      },
+      "scope": "provider_reported_license_not_legal_review"
+    }
+  },
+  "tag_commit": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "EXECUTED",
+    "route": "github.commit",
+    "attempted": true,
+    "input_sha256": "00ead99d74326c7a11fe86ce4fe0fd9ab4fe535de2bd25f342ad50f941d4b169",
+    "result_sha256": "242033a95fdb4801100e2448a8196c597f79896ab74730c6e8bcaf590c3258e2",
+    "evidence_grade": "observed_public_read",
+    "duration_ms": 170,
+    "request_id": "cdf1b4bb-44fc-4523-af31-8007abbdf6da",
+    "result": {
+      "sha": "278b47b1dedd5b46ee84c286e77cdfb0bf4594be",
+      "html_url": "https://github.com/scanny/python-pptx/commit/278b47b1dedd5b46ee84c286e77cdfb0bf4594be",
+      "message": "fix(enum): replace read-only enum values\n\nSome enum values like `MSO_SHAPE_TYPE.MIXED` are never produced by\n`python-pptx` and so were removed during the enum modernization in\ncommit `01b86e64`. However, in at least one downstream system these\nvalues are referenced even though they can never actually occur.\n\nReplace these \"read-only\" values to avoid downstream breakage."
+    }
+  },
+  "license_at_tag": {
+    "sha": "67ebe716ec4b2d64d6146b5e7cecd77ac7af9b79",
+    "mit": true,
+    "url": "https://github.com/scanny/python-pptx/blob/v1.0.2/LICENSE"
+  },
+  "pyproject_at_commit": {
+    "sha": "400cb6bfd793632a6fa997fa6e572460ee95a3c9",
+    "fields": [
+      "name = \"python-pptx\"",
+      "license = { text = \"MIT\" }",
+      "requires-python = \">=3.8\"",
+      "version = {attr = \"pptx.__version__\"}"
+    ]
+  },
+  "version_at_commit": {
+    "sha": "fb5c2d7e4a87ff2a6fa308635dbbfd19ef7528b0",
+    "version": "__version__ = \"1.0.2\""
+  },
+  "release_metadata": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "PROVIDER_FAILED",
+    "route": "github.release_by_tag",
+    "attempted": true,
+    "detail": "Provider HTTP 404; no retry"
+  },
+  "status": "SOURCE_PIN_VERIFIED_NOT_INSTALLED",
+  "overlap": "v58 staged already includes printable HTML slides; actual editable PowerPoint generation is distinct and requires reviewed runtime. No PPTX route observed in v57 list.",
+  "limitations": "PyPI version schema not confirmed. Release endpoint 404 preserved, git tag exists separately. No package execution or install, no availability claim."
+}
