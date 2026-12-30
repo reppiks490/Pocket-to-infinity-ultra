@@ -85,19 +85,21 @@ class InventoryBinding(unittest.TestCase):
 class OfflineReceiptEnvelope(unittest.TestCase):
     def local_reply(self,body,code=0,mode="execute"):
         import io, contextlib, subprocess
-        with patch.object(core,"manifest",return_value={}),patch.object(core,"node_runtime",return_value="/fixture/node"),patch.object(core.subprocess,"run",return_value=subprocess.CompletedProcess([],code,body,b"synthetic")),contextlib.redirect_stdout(io.StringIO()) as out:
+        with patch.object(core,"manifest",return_value={"digest":"d"*64,"tools":[{"id":"ultra.validation.point","pack":"validation"}]}),patch.object(core,"node_runtime",return_value="/fixture/node"),patch.object(core.subprocess,"run",return_value=subprocess.CompletedProcess([],code,body,b"synthetic")),contextlib.redirect_stdout(io.StringIO()) as out:
             result=core.local("offline.call",{"id":"ultra.validation.point","mode":mode,"args":{}})
         return result,json.loads(out.getvalue())
 
     def valid(self):
         return {"status":"EXECUTED","route":"ultra.validation.point","mode":"execute","offline":True,
                 "attempt_count":1,"retry_count":0,"input_sha256":"a"*64,"result_sha256":"b"*64,
-                "bundle_sha256":"c"*64,"validated_output":True,"result":{"ok":True}}
+                "pack":"validation","permission":"local_compute",
+                "bundle_sha256":hashlib.sha256(json.dumps({"digest":"d"*64,"pack":"validation"},sort_keys=True,separators=(",",":")).encode()).hexdigest(),"validated_output":True,"result":{"ok":True}}
 
     def test_success_matches_route_mode_and_exit(self):
         self.assertEqual(self.local_reply(json.dumps(self.valid()).encode()),(0,self.valid()))
         for field,val in (("route","ultra.other"),("mode","plan"),("validated_output",False),
-                          ("result_sha256","invalid"),("offline",False),("attempt_count",0)):
+                          ("result_sha256","invalid"),("offline",False),("attempt_count",0),
+                          ("bundle_sha256","c"*64),("pack","other"),("permission","unknown")):
             with self.subTest(field=field):
                 body=self.valid();body[field]=val
                 with self.assertRaises(core.Refusal) as err:self.local_reply(json.dumps(body).encode())

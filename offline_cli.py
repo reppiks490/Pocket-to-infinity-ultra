@@ -107,7 +107,7 @@ def node_runtime():
 
 
 def local(name, args=None):
-    manifest()
+    manifest_info = manifest()
     node = node_runtime()
     if not node:
         raise Refusal("RUNTIME_UNAVAILABLE", "Offline calculations need a trusted Node.js 22+ executable on PATH.", 4)
@@ -145,10 +145,17 @@ def local(name, args=None):
             digests = ("input_sha256", "bundle_sha256", "result_sha256") if execute else ("input_sha256", "bundle_sha256")
             if any(not isinstance(output.get(k), str) or not re.fullmatch(r"[0-9a-f]{64}", output[k]) for k in digests):
                 raise ValueError()
+            descriptor = next((t for t in manifest_info["tools"] if t["id"] == args.get("id")), None)
+            if descriptor is None or output.get("pack") != descriptor["pack"] or output.get("permission") != "local_compute":
+                raise ValueError()
+            bundle = hashlib.sha256(json.dumps({"digest": manifest_info["digest"], "pack": descriptor["pack"]},
+                                                sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+            if output["bundle_sha256"] != bundle:
+                raise ValueError()
             if execute and (output.get("validated_output") is not True or "result" not in output):
                 raise ValueError()
         encoded = json.dumps(output, ensure_ascii=True, allow_nan=False)
-    except (ValueError, TypeError, AttributeError, OverflowError, RecursionError):
+    except (ValueError, TypeError, AttributeError, KeyError, OverflowError, RecursionError):
         raise Refusal("INVALID_RESPONSE", "Offline runtime response did not match the request and process status.", 4) from None
     print(encoded)
     return result.returncode
