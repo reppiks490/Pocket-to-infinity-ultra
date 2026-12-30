@@ -1,0 +1,7 @@
+# Five existing document operations made portable to Web
+
+This is a Web/Python standard-library port of five existing native ULTRA contracts, also present in exact Astral T-216 source cee49ec3c8f50781b9c6849ca183fe63f8c6b8e4. Source blobs pinned in document_ops.py. Do not count them twice in distinct ULTRA inventory: web-ports.json is a separate interface contract, not a new native manifest.
+
+OPML outlines, Unicode editable RTF letters, printable HTML slides and tables, and quoted CSV/TSV with literal-text protection. No sending, file path inputs, external resource requests or code execution. Table cells explicitly restricted to literal strings, integers within ±10^12, boolean or null (decimal text permitted). HTML outputs only fixed page templates and escaped text; fixed CSP. Base64 artifact bytes and SHA256 returned.
+
+Run `python -B verify.py /tmp/document-cases.json` and `node verify.mjs /tmp/document-cases.json`. 400 positive artifact readbacks and 18 refusals per runtime, independent XML/HTML/CSV/RTF checks and hash verification. Actual Worker/browser passed all 418 cases, all previous 1111 route descriptors and 818 local examples unchanged. Clean portable archive 1116/823, 331 checksums, SHA256 5d49b47a3d805cd61ec53af14baf3a54458ece24eb3d22cfd2107149a6c3640a. Fixed practical synthetic inventory task returned correct totals 5/5 and actual CSV, HTML table, slide deck. No deployment.
