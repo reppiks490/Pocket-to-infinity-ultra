@@ -147,20 +147,27 @@ def registry_search(a):
 
 def run_ref(a):
     """An unrecognized registry ID never gets passed to another execution mechanism."""
-    if a.id.isdecimal():
-        if len(a.id) > 18:
-            raise Refusal("INVALID_ID", "Registry ID too long.")
-        found = rows("SELECT * FROM invoke_registry WHERE idx=?", (int(a.id),))
+    numeric = a.id.isdecimal()
+    if numeric:
+        if not a.id.isascii() or len(a.id) > 18:
+            raise Refusal("INVALID_ID", "Use an ASCII registry ID of at most 18 digits.")
+        key = int(a.id)
+        found = rows("SELECT * FROM invoke_registry WHERE idx=?", (key,))
     else:
-        found = rows("SELECT * FROM invoke_registry WHERE name=? ORDER BY idx", (a.id,))
+        key = a.id
+        found = rows("SELECT * FROM invoke_registry WHERE name=? ORDER BY idx", (key,))
     if not found:
-        col = "idx" if a.id.isdecimal() else "name"
-        matches = rows("SELECT idx,kind,name FROM records WHERE " + col + "=? AND kind IN ('local','remote')", (a.id,))
+        col = "idx" if numeric else "name"
+        matches = rows("SELECT idx,kind,name FROM records WHERE " + col + "=? AND kind IN ('local','remote')", (key,))
         if len(matches) != 1:
             raise Refusal("NOT_FOUND", "No unique registry entry or bound route.")
+        if type(matches[0]["idx"]) is not int or matches[0]["idx"] < 0:
+            raise Refusal("INVALID_ID", "Registry entry has an invalid ID.")
         if a.extra:
             raise Refusal("INPUT_INVALID", "Use --args for a bound route; extra flags are only for smoke checks.")
         return bound(matches[0]["name"], a.arguments, a.run, matches[0]["kind"])
+    if any(type(row["idx"]) is not int or row["idx"] < 0 for row in found):
+        raise Refusal("INVALID_ID", "Registry entry has an invalid ID.")
     rec = found[0]
     active = activation.category(rec) == "declared_active"
     act = activation.inspect(rec, ACTIVATED) if active else None

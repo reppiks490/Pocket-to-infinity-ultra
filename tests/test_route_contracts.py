@@ -47,3 +47,52 @@ class RouteContracts(unittest.TestCase):
         with patch.object(activation,"DENIED",{"fixture-denied","deny-marker"}),patch.object(pocket,"DB",self.db),patch.object(pocket,"parse",return_value=a),contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(pocket.main(),0)
         self.assertEqual([r["idx"] for r in json.loads(out.getvalue())],[3,4])
+
+    def test_numeric_fallback_binds_integer_without_column_affinity(self):
+        c=sqlite3.connect(self.db)
+        try:
+            c.executescript("DROP TABLE records; CREATE TABLE records(idx,kind,name); INSERT INTO records VALUES(1,'remote','bound.fixture');")
+            c.commit()
+        finally:
+            c.close()
+        with patch.object(pocket,"DB",self.db),patch.object(pocket,"bound",return_value=0) as bound:
+            self.assertEqual(pocket.run_ref(self.args([])),0)
+            bound.assert_called_once_with("bound.fixture",None,False,"remote")
+
+    def test_non_ascii_decimal_refused_before_lookup(self):
+        a=self.args([]);a.id="\u0661"
+        with patch.object(pocket,"rows") as rows,patch.object(pocket,"bound") as bound:
+            with self.assertRaises(pocket.Refusal) as err:
+                pocket.run_ref(a)
+            self.assertEqual(err.exception.code,"INVALID_ID")
+            rows.assert_not_called()
+            bound.assert_not_called()
+
+    def test_invalid_named_registry_id_never_dispatches(self):
+        c=sqlite3.connect(self.db)
+        try:
+            c.execute("INSERT INTO invoke_registry VALUES(NULL,'remote','bad-id','invocable_now','','','')")
+            c.commit()
+        finally:
+            c.close()
+        a=self.args([]);a.id="bad-id";a.run=True
+        with patch.object(pocket,"DB",self.db),patch.object(activation,"smoke") as smoke,patch.object(pocket,"bound") as bound:
+            with self.assertRaises(pocket.Refusal) as err:
+                pocket.run_ref(a)
+            self.assertEqual(err.exception.code,"INVALID_ID")
+            smoke.assert_not_called()
+            bound.assert_not_called()
+
+    def test_invalid_fallback_id_never_dispatches(self):
+        c=sqlite3.connect(self.db)
+        try:
+            c.execute("INSERT INTO records VALUES(NULL,'remote','bad-bound')")
+            c.commit()
+        finally:
+            c.close()
+        a=self.args([]);a.id="bad-bound";a.run=True
+        with patch.object(pocket,"DB",self.db),patch.object(pocket,"bound") as bound:
+            with self.assertRaises(pocket.Refusal) as err:
+                pocket.run_ref(a)
+            self.assertEqual(err.exception.code,"INVALID_ID")
+            bound.assert_not_called()
