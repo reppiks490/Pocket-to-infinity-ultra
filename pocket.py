@@ -155,9 +155,9 @@ def run_ref(a):
         found = rows("SELECT * FROM invoke_registry WHERE idx=?", (key,))
     else:
         key = a.id
-        found = rows("SELECT * FROM invoke_registry WHERE name=? ORDER BY idx", (key,))
+        found = rows("SELECT * FROM invoke_registry WHERE name COLLATE BINARY=? ORDER BY idx", (key,))
     if not found:
-        col = "idx" if numeric else "name"
+        col = "idx" if numeric else "name COLLATE BINARY"
         matches = rows("SELECT idx,kind,name FROM records WHERE " + col + "=? AND kind IN ('local','remote')", (key,))
         if len(matches) != 1:
             raise Refusal("NOT_FOUND", "No unique registry entry or bound route.")
@@ -204,9 +204,11 @@ def bound(route, arguments, run, kind=None):
         args = core.read_json(arguments) if arguments is not None else {}
         return core.local("offline.call", {"id": route, "args": args, "mode": "execute" if run else "plan"})
     if kind is None and DB.is_file():
-        match = rows("SELECT kind FROM records WHERE name=? AND kind IN ('local','remote')", (route,))
+        match = rows("SELECT idx,kind FROM records WHERE name COLLATE BINARY=? AND kind COLLATE BINARY IN ('local','remote')", (route,))
         if len(match) != 1:
             raise Refusal("NOT_FOUND", "Select an exact bound route from the catalog.")
+        if type(match[0]["idx"]) is not int or match[0]["idx"] < 0:
+            raise Refusal("INVALID_ID", "Registry entry has an invalid ID.")
         kind = match[0]["kind"]
     # Retain the original execute interface for verified standalone app installations.
     if kind is None and not (APP / "MCPLaunch.py").is_file():

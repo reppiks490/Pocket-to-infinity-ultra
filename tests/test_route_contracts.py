@@ -1,3 +1,4 @@
+from contextlib import closing
 import contextlib,io,json,pathlib,sqlite3,tempfile,types,unittest,sys
 from unittest.mock import patch
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
@@ -96,3 +97,22 @@ class RouteContracts(unittest.TestCase):
                 pocket.run_ref(a)
             self.assertEqual(err.exception.code,"INVALID_ID")
             bound.assert_not_called()
+
+    def test_exact_named_route_even_under_nocase_schema(self):
+        with closing(sqlite3.connect(self.db)) as c, c:
+            c.executescript("DROP TABLE records;"
+                            "CREATE TABLE records(idx INTEGER,kind TEXT,name TEXT COLLATE NOCASE);"
+                            "INSERT INTO records VALUES(1,'remote','bound.fixture');")
+        a=self.args([]); a.id="BOUND.FIXTURE"
+        with patch.object(pocket,"DB",self.db),patch.object(pocket,"bound") as bound:
+            with self.assertRaises(pocket.Refusal) as err: pocket.run_ref(a)
+            self.assertEqual(err.exception.code,"NOT_FOUND")
+            bound.assert_not_called()
+
+    def test_direct_bound_invalid_catalog_id_refused_before_bridge(self):
+        with closing(sqlite3.connect(self.db)) as c, c:
+            c.execute("INSERT INTO records VALUES(NULL,'remote','bad.bound')")
+        with patch.object(pocket,"DB",self.db),patch.object(pocket,"mcp_call") as bridge:
+            with self.assertRaises(pocket.Refusal) as err: pocket.bound("bad.bound",None,True)
+            self.assertEqual(err.exception.code,"INVALID_ID")
+            bridge.assert_not_called()
