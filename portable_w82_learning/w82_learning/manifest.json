@@ -1,0 +1,395 @@
+[
+  {
+    "name": "learn.prepare",
+    "description": "Fit median imputation and interquartile scaling only on training features, then apply the same transform to held-out rows.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "train": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": -1000000.0,
+              "maximum": 1000000.0
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "minItems": 2,
+          "maxItems": 140
+        },
+        "predict": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": -1000000.0,
+              "maximum": 1000000.0
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "train",
+        "predict"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "train": {
+          "type": "array"
+        },
+        "predict": {
+          "type": "array"
+        },
+        "medians": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "scales": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "imputed": {
+          "type": "integer"
+        },
+        "constant_iqr": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "train",
+        "predict",
+        "medians",
+        "scales",
+        "imputed",
+        "constant_iqr"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "train": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          null
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "predict": [
+        [
+          null,
+          8
+        ],
+        [
+          7,
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "name": "learn.ridge",
+    "description": "Fit a multivariate ridge regression with an unpenalized intercept, predict new rows and report in-sample residuals.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "train": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000.0,
+              "maximum": 1000000.0
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "minItems": 2,
+          "maxItems": 140
+        },
+        "target": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          },
+          "minItems": 2,
+          "maxItems": 140
+        },
+        "predict": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000.0,
+              "maximum": 1000000.0
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "penalty": {
+          "type": "number",
+          "minimum": 1e-08,
+          "maximum": 100000000.0
+        }
+      },
+      "required": [
+        "train",
+        "target",
+        "predict",
+        "penalty"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "coefficients": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "intercept": {
+          "type": "number"
+        },
+        "predictions": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "fitted": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "residuals": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "train_rmse": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "coefficients",
+        "intercept",
+        "predictions",
+        "fitted",
+        "residuals",
+        "train_rmse"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "train": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "target": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "predict": [
+        [
+          1.5
+        ],
+        [
+          4
+        ]
+      ],
+      "penalty": 5
+    }
+  },
+  {
+    "name": "learn.lasso",
+    "description": "Fit sparse linear regression by coordinate descent, minimizing half mean squared error plus an L1 penalty. Reports convergence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "train": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000.0,
+              "maximum": 1000000.0
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "minItems": 2,
+          "maxItems": 140
+        },
+        "target": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          },
+          "minItems": 2,
+          "maxItems": 140
+        },
+        "predict": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000.0,
+              "maximum": 1000000.0
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 1e-09,
+          "maximum": 100000000.0
+        },
+        "sweeps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "train",
+        "target",
+        "predict",
+        "alpha",
+        "sweeps"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "coefficients": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "intercept": {
+          "type": "number"
+        },
+        "active": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "predictions": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "iterations": {
+          "type": "integer"
+        },
+        "converged": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "coefficients",
+        "intercept",
+        "active",
+        "predictions",
+        "iterations",
+        "converged"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "train": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "target": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "predict": [
+        [
+          1.5
+        ],
+        [
+          4
+        ]
+      ],
+      "alpha": 1.25,
+      "sweeps": 30
+    }
+  }
+]
