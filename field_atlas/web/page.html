@@ -56,7 +56,7 @@
         <div id="pin-label"></div>
         <div id="control-surface" tabindex="0" role="group" aria-label="Rotate Earth with the arrow keys or drag. Tap to find nearby places."></div>
       </div>
-      <div id="sky-view" hidden></div>
+      <div id="sky-view" role="button" tabindex="0" aria-label="Tap to identify nearby sky objects. Press Enter to browse." hidden></div>
       <div id="flat-view" hidden></div>
     </div>
     <div class="stage-foot">
@@ -111,6 +111,24 @@
     <p id="export-error" class="warning" role="alert" hidden></p><div id="exports"></div>
   </div>
 </dialog>
+<dialog id="objects" aria-labelledby="objects-title">
+  <div class="modal-head"><h2 id="objects-title">Find an object</h2><button type="button" class="circle" data-close aria-label="Close"><i data-icon="close"></i></button></div>
+  <div class="dialog-body">
+    <label class="searchbox"><i data-icon="search"></i><input type="search" aria-label="Search objects" id="object-query" autocomplete="off" placeholder="Try Andromeda, M42 or HIP 32349" maxlength="80"></label>
+    <div id="object-filters" class="tags" aria-label="Object type"></div>
+    <p id="object-status" role="status"></p><div id="object-list"></div>
+    <small class="credit">Adapted HYG by David Nash and OpenNGC by Mattia Verga · CC BY-SA 4.0</small>
+  </div>
+</dialog>
+<dialog id="finder" aria-labelledby="finder-title">
+  <div class="modal-head"><h2 id="finder-title">Finder chart</h2><button type="button" class="circle" data-close aria-label="Close"><i data-icon="close"></i></button></div>
+  <div class="dialog-body">
+    <div class="split"><label>Field width<select id="chart-width"><option>2</option><option>5</option><option selected>12</option><option>25</option><option>45</option></select></label>
+    <button type="button" class="primary" id="save-finder"><i data-icon="download"></i>Save SVG</button></div>
+    <p id="chart-status" role="status"></p><img id="chart-preview" alt="Local finder chart" hidden>
+    <small class="credit">North up, east left. Geometry only. Do not point optics at the Sun.</small>
+  </div>
+</dialog>
 <dialog id="about-dialog" aria-labelledby="about-title">
   <div class="modal-head"><h2 id="about-title">Inside Field Atlas</h2><button type="button" class="circle" data-close aria-label="Close"><i data-icon="close"></i></button></div>
   <div class="dialog-body article">
@@ -118,6 +136,7 @@
     <h3>Places and terrain</h3><p>34,299 indexed places, including cities and districts. Search by name, then add a country code or a region if several places share the name. Manually entered coordinates default to UTC. Clocks use your device’s time-zone rules.</p>
     <p>Place data adapted from GeoNames contributors, geonames.org, CC BY 4.0 (creativecommons.org/licenses/by/4.0/). Land and lakes from Natural Earth, 1:110 million, public domain. Lights illustrate city population. Dark shading is geometric night.</p>
     <h3>Sky and light</h3><p>451 named stars from the IAU WGSN Catalog of Star Names, 2022-04-04, with credit to the International Astronomical Union. Orbital elements from NASA/JPL Solar System Dynamics. Calculations apply precession and observer parallax. Approximate rise and set times use a fixed horizon correction. Local hills, weather, light pollution and refraction can change what you see.</p>
+    <p>Search 8,920 bright-star records adapted from HYG 4.1 by David Nash, Astronexus, and 12,164 deep-sky objects from OpenNGC by Mattia Verga. Both use CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0/). Sources at github.com/astronexus/HYG-Database and github.com/mattiaverga/OpenNGC. M102 is disputed. Use a precise NGC number.</p>
     <p>Dates cover 2000–2049. The overhead view puts east on the left, like a chart held above your head. A local observing night runs from noon to the following noon.</p>
     <h3>Limits</h3><p>Direct legs use a sphere of radius 6,371.0088 km. Travel times omit terrain, roads, traffic, stops and delays unless specified. Use for education and planning only. Do not navigate by these estimates or look directly at the Sun.</p>
   </div>

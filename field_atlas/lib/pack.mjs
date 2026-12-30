@@ -87,7 +87,8 @@ export async function fieldPack(api,spec) {
   };
   const on={place,date};
   const {at}=await step('field_guide',{...on,time,...(fold?{fold}:{}),target});
-  await step('star_chart',{place,at,target});
+  const overhead=await step('star_chart',{place,at,target});
+  if(overhead.credit) await step('finder_chart',{place,at,target});
   for(const mode of ['target','dark','golden','blue'])
     await step('calendar',{...on,mode,...(mode==='target'?{target}:{})});
   const days=Math.min(30,(Date.UTC(2050,0,1)-Date.parse(date+'T00:00Z'))/86400000);

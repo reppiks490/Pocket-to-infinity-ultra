@@ -74,7 +74,7 @@ export function viewer(atlas,data,state,changePlace) {
     $('map-pick').hidden=true;
     $('globe').hidden=sky||map;$('sky-view').hidden=!sky;$('flat-view').hidden=!map;
     $('hero-title').textContent=sky?'Sky overhead':route?'Direct route':'Solar illumination';
-    $('hint').textContent=sky?'East is left · Look up':map?'Dark shading shows night':'Drag to rotate · Tap to explore';
+    $('hint').textContent=sky?'East is left · Tap to identify':map?'Dark shading shows night':'Drag to rotate · Tap to explore';
     $('coordinates').textContent=route?state.stops.length+' stops':degree(state.p.lat,state.p.lon);
     $('stage-action').innerHTML=sky?icon('star')+'Choose target':route?icon(map?'earth':'map')+(map?'Globe':'World map'):icon('locate')+'Recenter';
     const key=[state.view,state.p.lat,state.p.lon,state.ms,state.target,state.stops.map(x=>x.lat+','+x.lon).join(' '),flat].join('|');

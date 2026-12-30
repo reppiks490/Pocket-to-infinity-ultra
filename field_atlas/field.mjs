@@ -56,6 +56,9 @@ async function main() {
     demand(Math.abs(probe.result.km-10007.557221)<.001,'VERIFY','Reference computation failed.');
     result={version:VERSION,node:process.versions.node,icu:process.versions.icu,tz:process.versions.tz??null,
       locations:base.world.cities.length,stars:base.sky.items.length-9,field:base.list().length,
+      catalogStars:base.sky.catalogSearch({category:'star',limit:1}).matches,
+      deepSky:base.sky.catalogSearch({category:'deep',limit:1}).matches,
+      indexedMessier:base.sky.catalogSearch({messierOnly:true,limit:1}).matches,
       portableRequested:full,portableAvailable:api.list().length-base.list().length,portableError:portable,
       portablePrerequisites:api.availability??null,
       pins,probe:'quarter equator',probeKm:probe.result.km,scope:'offline'};

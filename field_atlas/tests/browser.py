@@ -137,6 +137,32 @@ def interactions(page,save):
     set_input(page,"#time","22:00")
     click('[data-view="sky"]')
     assert visible("#sky-view svg")
+    click("#sky-view")
+    assert visible("#objects") and "within 5" in text("#object-status")
+    click("#objects [data-close]")
+    click("#open-objects")
+    click('[data-type="messier"]')
+    assert "109 matches" in text("#object-status")
+    loc("#object-query").fill("Andromeda Galaxy")
+    click('#object-list [data-target="M31"]')
+    assert "Andromeda Galaxy" in text("#readings") and loc("#target-input").input_value()=="M31"
+    click("#open-finder")
+    loc("#chart-width").select_option("5")
+    page.wait_for_function("()=>document.querySelector('#chart-preview').naturalWidth===960 && !document.querySelector('#save-finder').disabled")
+    assert "5°" in text("#chart-status")
+    name_finder,finder=download(page,"#save-finder")
+    assert name_finder=="field-finder.svg" and b"CC BY-SA 4.0" in finder and b"Andromeda Galaxy" in finder
+    assert ET.fromstring(finder).tag.endswith("svg")
+    click("#finder [data-close]")
+    click("#open-exports")
+    _,bundle=download(page,"#save-pack")
+    with ZipFile(io.BytesIO(bundle)) as z:
+        assert z.testzip() is None and "field-finder.svg" in z.namelist()
+        manifest=z.read("SHA256SUMS.txt").decode()
+        assert sha(z.read("field-finder.svg"))+"  field-finder.svg" in manifest
+        assert b"OpenNGC" in z.read("field-plan.json")
+    click("#export-dialog [data-close]")
+    checks+=["sky selection","Messier and alias lookup","5 degree finder download","catalog ZIP and attribution"]
     loc("#target-input").fill("Sirius")
     click("#choose-target")
     assert "Sirius now" in text("#readings")

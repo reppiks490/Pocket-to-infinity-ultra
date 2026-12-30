@@ -33,6 +33,12 @@ test('deterministic whole trip ZIP, strict readback and no clobber',async ()=>{
     assert.equal(await sha(readFileSync(join(folder,first.filename))),first.sha256);
   } finally {rmSync(folder,{recursive:true,force:true});}
 });
+test('the catalog target adds a verified chart and a deterministic ZIP',async()=>{
+  const spec={...sample,target:'M42'};
+  const pack=await fieldPack(api,spec);
+  assert.ok(pack.files.includes('field-finder.svg'));
+  assert.equal(pack.sha256,(await fieldPack(api,{...spec,target:'M42'})).sha256);
+});
 test('incorrect upstream result aborts the whole pack, impossible calendars are explained',async()=>{
   await assert.rejects(fieldPack({...api,call:async(...args)=>{
     const rec=await api.call(...args);rec.result.at='2000-01-01T00:00Z';return rec;

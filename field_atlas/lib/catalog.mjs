@@ -9,6 +9,7 @@ import {worldSvg,skySvg} from './visual.mjs';
 import {artifact,calendarPlan,reportHtml,dailyCSV} from './outputs.mjs';
 import {seasons,solarTime,dialReading,solarPlane,alignSun} from './solar.mjs';
 import {sundial,dialSvg} from './dial.mjs';
+import {finder,camera} from './finder.mjs';
 
 // Keep the top-level result contract explicit. Nested result records may gain
 // additional measurements in compatible revisions. Every value is tree-checked.
@@ -21,7 +22,7 @@ const ptOut={...S.obj({lat,lon}),additionalProperties:true};
 const output=properties=>({...S.obj(properties),additionalProperties:true});
 const place={place:location},on={place:location,date},now={place:location,at:instant};
 const path={places:pathSpec()},ends={from:location,to:location};
-const target=S.text(64,'Sun, Moon, planet other than Earth, or IAU star name.');
+const target=S.text(64,'Sun, Moon, a planet other than Earth, an indexed name or a catalog ID such as M31, NGC 224 or HIP 32349.');
 const clock=S.text(8,'Local time HH:MM or HH:MM:SS.');
 const timeOpt={time:clock,fold:S.pick('earlier','later')};
 const filter={limit,minPopulation:S.int(0,100000000)};
@@ -191,7 +192,33 @@ export function routes(world,sky,earth) {
   add('star_search','Sky','Search the IAU names, designations, constellation codes, J2000 coordinates and reported magnitudes.',
     {},{query:S.text(64),constellation:S.text(3),limit,...skyline},{matches:integer,stars:rows(50)},
     {constellation:'Ori',maxMagnitude:3},x=>sky.search(x));
-  add('position','Sky','Locate the Sun, Moon, planet or named star in local horizontal and topocentric equatorial coordinates.',
+  const category=S.pick('any','star','deep','galaxy','cluster','nebula','remnant','other');
+  const selection={limit,category,constellation:S.text(3,'IAU three-letter abbreviation, e.g. Ori.'),
+    maxMagnitude:S.num(-2,25,'Faintest included V magnitude. Excludes entries with missing V when supplied.'),messierOnly:S.bool()};
+  add('object_search','Sky','Look up galaxies, nebulae, clusters and stars in HYG and OpenNGC by common name, catalog number or constellation.',
+    {},{query:S.text(80),...selection},{matches:integer,objects:rows(50),credit:rec},
+    {query:'Andromeda Galaxy'},x=>sky.catalogSearch(x));
+  add('visible_objects','Sky','Find bright catalog targets high enough over the horizon. Sort by V magnitude and elevation. Reports daylight separately.',
+    now,{...selection,minAltitude},{utc:str,sunAltitudeDeg:real,dark:bool,matches:integer,objects:rows(50),credit:rec},
+    {...atNY,category:'nebula',maxMagnitude:9},x=>sky.visible(parseInstant(x.at),site(x.place),x));
+  add('identify','Sky','Identify candidate stars, planets or deep-sky objects near an observed altitude and true bearing. Accounts for lunar parallax.',
+    {...now,altitudeDeg:S.num(-90,90),azimuthDeg:S.num(0,360,'Degrees clockwise from true north.')},
+    {limit,category,radiusDeg:S.num(.001,30),maxMagnitude:selection.maxMagnitude},
+    {utc:str,rightAscensionDeg:real,declinationDeg:real,matches:integer,candidates:rows(50),credit:rec},
+    {...atNY,altitudeDeg:32,azimuthDeg:180,radiusDeg:12},x=>sky.identify(parseInstant(x.at),site(x.place),x));
+  add('camera_frame','Sky','Calculate rectilinear camera field of view, image scale and rotated coverage of a deep-sky target. No telescope control.',
+    {sensorWidthMm:S.num(.1,200),sensorHeightMm:S.num(.1,200),focalMm:S.num(1,80000)},
+    {target,pixelMicrons:S.num(.1,100),rotationDeg:S.num(-360,360,'Position angle of image up, east of celestial north.')},
+    {widthDeg:real,heightDeg:real,diagonalDeg:real,projection:str},
+    {sensorWidthMm:23.5,sensorHeightMm:15.6,focalMm:400,pixelMicrons:3.76,target:'M31',rotationDeg:125},x=>camera(sky,x));
+  add('finder_chart','Exports','Draw a printable narrow-field SVG chart centered on one target, with colored stars, deep-sky objects and an angular grid.',
+    {...now,target},{diameterDeg:S.num(.25,64),maxMagnitude:S.num(-2,6.5),deepLimit:S.num(0,20),showGrid:S.bool()},
+    {target:str,center:rec,diameterDeg:real,starCount:integer,deepCount:integer,credit:rec,file:fileOut},
+    {...atNY,target:'M42',diameterDeg:10},async x=>{
+      const {svg,...meta}=finder(sky,site(x.place),parseInstant(x.at),x);
+      return {...meta,file:await artifact('field-finder.svg','image/svg+xml',svg)};
+    });
+  add('position','Sky','Locate a solar-system body, named star or catalog target in local horizontal and topocentric equatorial coordinates.',
     {...now,target}, {},{target:str,utc:str,local:str,altitudeDeg:real,azimuthDeg:nullable(real),aboveGeometricHorizon:bool},
     {...atNY,target:'Jupiter'},x=>formatPosition(parseInstant(x.at),site(x.place),sky.target(x.target)));
   add('sky_now','Sky','List bodies geometrically above a site at an instant, with altitude, true azimuth and local sidereal time.',

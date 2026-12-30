@@ -100,7 +100,8 @@ export function toolLibrary(api,state,loc) {
       if(p.place) defaults.place=loc(state.p);
       if(p.date) defaults.date=state.date;
       if(p.at) defaults.at=iso(state.ms);
-      if(p.target && defaults.target) defaults.target=state.target;
+      if(p.target && defaults.target && !(name==='field.camera_frame' && api.sky.target(state.target).kind!=='deep'))
+        defaults.target=state.target;
     }
     $('raw-editor').open=false;
     controls(current,defaults);
