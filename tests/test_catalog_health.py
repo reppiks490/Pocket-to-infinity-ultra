@@ -1,0 +1,32 @@
+import unittest,tempfile,pathlib,sqlite3,sys
+from unittest.mock import patch
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
+import pocket,offline_cli
+class CatalogHealth(unittest.TestCase):
+    def inventory(self,p):
+        with patch.object(pocket,"DB",p),patch.object(offline_cli,"manifest",return_value={"tools":[{"pack":"fixture"}],"digest":"synthetic"}),patch.object(offline_cli,"node_runtime",return_value="/fixture/node"):
+            return pocket.inventory()
+    def test_missing(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"missing.sqlite"
+            x=self.inventory(p)
+            self.assertFalse(x["catalog_available"]);self.assertEqual(x["catalog_status"],"missing")
+            self.assertEqual(x["offline"]["registered"],1);self.assertFalse(p.exists())
+    def test_invalid_present(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"bad.sqlite"
+            with sqlite3.connect(p) as db: db.execute("CREATE TABLE unrelated(id INTEGER)")
+            before=p.read_bytes(); x=self.inventory(p)
+            self.assertFalse(x["catalog_available"]);self.assertEqual(x["catalog_status"],"invalid")
+            self.assertIsNone(x["total"]);self.assertEqual(x["offline"]["registered"],1)
+            self.assertEqual(p.read_bytes(),before)
+    def test_valid(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"valid.sqlite"
+            with sqlite3.connect(p) as db:
+                db.executescript("CREATE TABLE records(kind TEXT); CREATE TABLE invoke_registry(idx INTEGER,name TEXT,installed_path TEXT,invoke_status TEXT,entrypoint TEXT); INSERT INTO records VALUES ('local'),('tool');")
+            before=p.read_bytes();x=self.inventory(p)
+            self.assertTrue(x["catalog_available"]);self.assertEqual(x["catalog_status"],"ready")
+            self.assertEqual((x["total"],x["executable"],x["references"]),(2,1,1));self.assertEqual(x["offline"]["registered"],1)
+            self.assertEqual(p.read_bytes(),before)
+if __name__=="__main__": unittest.main()

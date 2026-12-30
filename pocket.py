@@ -90,16 +90,17 @@ def mcp_call(tool, arguments):
 
 def inventory():
     info = core.manifest()
-    result = {"catalog_available": DB.is_file(), "bridge_present": (APP / "MCPLaunch.py").is_file(),
+    result = {"catalog_available": False, "catalog_status": "missing",
+              "bridge_present": (APP / "MCPLaunch.py").is_file(),
               "offline": {"registered": len(info["tools"]), "node_on_path": bool(core.node_runtime()),
                           "source_sha256": info["digest"], "packs": dict(Counter(t["pack"] for t in info["tools"]))},
               "total": None, "executable": None, "references": None, "registry": None}
-    if DB.is_file():
+    if not DB.exists() and not DB.is_symlink():
+        return result
+    try:
         counts = {r["kind"]: r["n"] for r in rows("SELECT kind,count(*) n FROM records GROUP BY kind")}
-        result.update(counts)
-        result["total"] = sum(counts.values())
-        result["executable"] = counts.get("local", 0) + counts.get("remote", 0)
-        result["references"] = result["total"] - result["executable"]
+        if any(not isinstance(k, str) or k in result for k in counts):
+            raise ValueError("Invalid catalog kind")
         refs = rows("SELECT idx,name,installed_path,invoke_status,entrypoint FROM invoke_registry")
         classes = Counter(activation.category(r) for r in refs)
         valid = set()
@@ -108,8 +109,17 @@ def inventory():
                 act = activation.inspect(rec, ACTIVATED)
                 if act and not act.get("broken"):
                     valid.add(act["dir"])
-        result["registry"] = {"rows": len(refs), "classes": dict(classes),
-                              "distinct_valid_smoke_paths": len(valid), "dispatched": 0}
+    except (Refusal, sqlite3.Error, OSError, ValueError, TypeError):
+        result["catalog_status"] = "invalid"
+        return result
+    result.update(counts)
+    result["total"] = sum(counts.values())
+    result["executable"] = counts.get("local", 0) + counts.get("remote", 0)
+    result["references"] = result["total"] - result["executable"]
+    result["registry"] = {"rows": len(refs), "classes": dict(classes),
+                          "distinct_valid_smoke_paths": len(valid), "dispatched": 0}
+    result["catalog_available"] = True
+    result["catalog_status"] = "ready"
     return result
 
 
