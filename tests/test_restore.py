@@ -123,6 +123,15 @@ class RestoreTest(unittest.TestCase):
         self.rejected()
         self.assertEqual(old.read_bytes(), b"keep")
 
+    def test_compressed_byte_budget_in_verify_and_restore(self):
+        self.pack(("file", b"fixture"))
+        size=sum((self.parts/f"part-{i}").stat().st_size for i in range(3))
+        self.assertIn("archive byte budget",self.run_cli("--max-archive-bytes",str(size-1),dry=True,fail=True))
+        self.assertIn("archive byte budget",self.rejected("--max-archive-bytes",str(size-1)))
+        self.assertEqual(self.run_cli("--max-archive-bytes",str(size),dry=True)["archive_bytes"],size)
+        self.assertEqual(self.run_cli("--max-archive-bytes",str(size))["archive_bytes"],size)
+        self.assertEqual((self.dest/"file").read_bytes(),b"fixture")
+
     def test_corrupt_or_missing_part_named(self):
         self.pack(("data", b"x"))
         part = self.parts / "part-2"

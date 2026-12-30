@@ -102,7 +102,7 @@ def manifest(directory, name, pin):
     return digest, filename, expected, [parts[i] for i in sorted(parts)]
 
 
-def verify(directory, pieces, expected, output):
+def verify(directory, pieces, expected, output, max_archive_bytes=128 << 30):
     """Hash exactly the bytes later decoded, in a private anonymous file."""
     total = hashlib.sha256()
     size = 0
@@ -114,10 +114,13 @@ def verify(directory, pieces, expected, output):
                     part.update(chunk)
                     total.update(chunk)
                     size += len(chunk)
+                    require(size <= max_archive_bytes, "compressed archive byte budget exceeded")
                     if output is not None:
                         output.write(chunk)
         except FileNotFoundError:
             raise Refusal(f"missing part {name}") from None
+        except Refusal as exc:
+            raise Refusal(f"{exc}: {name}") from None
         except ValueError:
             raise Refusal(f"not a regular part {name}") from None
         require(part.hexdigest() == checksum, f"hash mismatch part {name}")
@@ -308,8 +311,8 @@ def check_registry(root, expected):
                            "WHERE schema='main' AND name='records'").fetchone() == ("table",),
                 "missing records table")
         counts = db.execute("SELECT count(*), count(DISTINCT idx), "
-                            "count(*) FILTER(WHERE kind='local'), "
-                            "count(*) FILTER(WHERE kind='remote') FROM records").fetchone()
+                            "count(*) FILTER(WHERE kind COLLATE BINARY='local'), "
+                            "count(*) FILTER(WHERE kind COLLATE BINARY='remote') FROM records").fetchone()
         require(counts[0] == counts[1], "duplicate or missing record IDs")
         db.create_function("valid_kind", 1, lambda v: int(isinstance(v, str) and bool(v.strip())
                            and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in v)), deterministic=True)
@@ -333,12 +336,13 @@ def publish(stage, dest):
 
 
 def restore(a):
+    require(a.max_archive_bytes > 0 and a.max_bytes > 0 and a.max_members > 0, "restore budgets must be positive")
     directory = a.parts_dir.resolve(strict=True)
     digest, name, expected, pieces = manifest(directory, a.sums, a.manifest_sha256)
     report = {"manifest_sha256": digest, "archive_sha256": expected, "parts": len(pieces),
               "activated": False, "executed": False}
     if a.verify_only:
-        report["archive_bytes"] = verify(directory, pieces, expected, None)
+        report["archive_bytes"] = verify(directory, pieces, expected, None, a.max_archive_bytes)
         return {**report, "status": "VERIFIED_DIGESTS"}
     dest = a.dest.absolute()
     require(dest.name not in ("", ".", "..") and not os.path.lexists(dest),
@@ -348,7 +352,7 @@ def restore(a):
         root = Path(work) / "body"
         root.mkdir(mode=0o700)
         with tempfile.TemporaryFile(dir=work) as archive:
-            report["archive_bytes"] = verify(directory, pieces, expected, archive)
+            report["archive_bytes"] = verify(directory, pieces, expected, archive, a.max_archive_bytes)
             with decoded(archive, name) as stream, tempfile.TemporaryFile("w+t", dir=work) as links:
                 report.update(unpack(stream, root, links, a.max_bytes, a.max_members))
         if a.files_sums:
@@ -370,6 +374,7 @@ def main():
     mode.add_argument("--verify-only", action="store_true", help="just verify both checksum levels")
     parser.add_argument("--files-sums", help="optional trusted SHA256SUMS for staged body files")
     parser.add_argument("--files-manifest-sha256", help="out-of-band digest of --files-sums")
+    parser.add_argument("--max-archive-bytes", type=int, default=128 << 30, help="compressed bytes before staging or digest verification")
     parser.add_argument("--max-bytes", type=int, default=128 << 30)
     parser.add_argument("--max-members", type=int, default=2_000_000)
     parser.add_argument("--expect-records", type=int)

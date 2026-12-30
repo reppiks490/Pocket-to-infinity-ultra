@@ -41,6 +41,16 @@ class RestoreRegistryIntegrity(unittest.TestCase):
         with self.assertRaises(restore.Refusal):
             restore.check_registry(self.root,{"total":1,"local":1,"remote":0})
 
+    def test_registry_exact_kind_counts_under_nocase(self):
+        from contextlib import closing
+        with closing(sqlite3.connect(self.db)) as c, c:
+            c.executescript("CREATE TABLE records(idx,kind COLLATE NOCASE); INSERT INTO records VALUES(1,'LOCAL'),(2,'local'),(3,'remote');")
+        before=self.db.read_bytes()
+        with self.assertRaises(restore.Refusal):
+            restore.check_registry(self.root,{"total":3,"local":2,"remote":1})
+        self.assertEqual(restore.check_registry(self.root,{"total":3,"local":1,"remote":1}),{"total":3,"local":1,"remote":1})
+        self.assertEqual(self.db.read_bytes(),before)
+
 class ArchiveNameBinding(unittest.TestCase):
     def test_named_parts_belong_to_whole_archive(self):
         import hashlib
