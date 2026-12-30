@@ -58,6 +58,34 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
         expect(q('#record')).to_contain_text('"closed": true')
         q('#file').set_input_files({'name':'project.json','mimeType':'application/json','buffer':z.read('project.json')})
         expect(q('input[name="teeth"]')).to_have_value('24')
+        saved=e.value.path().read_bytes()
+        def reopen(bytes_):
+            q('#file').set_input_files({'name':'Pocket-Maker.zip','mimeType':'application/zip','buffer':bytes_})
+        reopen(saved)
+        expect(q('#notice')).to_contain_text('verified and reopened')
+        reopen(saved[:-1]+b'X')
+        expect(q('#notice')).to_contain_text('did not reproduce')
+        expect(q('input[name="teeth"]')).to_have_value('24')
+        reopen(saved[:512])
+        expect(q('#notice')).to_contain_text('did not reproduce')
+        reopen(saved[:30]+b'../outside..'+saved[42:])
+        expect(q('#notice')).to_contain_text('original Maker')
+        expect(q('input[name="teeth"]')).to_have_value('24')
+        q('#ideas summary').tap()
+        expect(q('#samples button')).to_have_count(10)
+        q('[data-project="photo-frame"]').tap()
+        expect(q('#step option')).to_have_count(2)
+        old=q('#record').text_content()
+        q('#step').select_option('0')
+        expect(q('input[name="width"]')).to_have_value('150')
+        q('input[name="width"]').fill('170')
+        q('#run').tap()
+        expect(q('#step')).to_have_value('1')
+        assert old!=q('#record').text_content()
+        plan=json.loads(q('#source').input_value())
+        assert plan['steps'][0]['args']['width']==170 and plan['steps'][1]['bind']=={'pieces':'0.pieces'}
+        q('#undo').tap()
+        expect(q('#record')).to_have_text(old)
         q('#source').evaluate("el=>el.value='{\"steps\":[],\"steps\":[]}'")
         q('#apply').evaluate('el=>el.click()')
         expect(q('#notice')).to_contain_text('Duplicate')
@@ -78,6 +106,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
         assert not errors,errors
         print(json.dumps({'browser':'Chromium offline localhost fixture','viewports':6,'exampleCalls':len(ids),
             'filesChecked':len(z.namelist()),'reopenedStl':True,'reopenedPlan':True,'invalidBoreRecovery':True,
+            'reopenedZip':True,'badZipRefusals':3,'upstreamEditAndUndo':True,'starterProjects':10,
             'duplicateRefused':True,'physicalIos':False}))
     except Exception:
         print(errors[:3],q('#notice').inner_text(),file=sys.stderr)

@@ -60,7 +60,7 @@ try{
  const saved=JSON.parse(localStorage.getItem('pocket.maker.pins')||'[]')
  if(Array.isArray(saved))for(const id of saved)if(known.has(id))pins.add(id)
 }catch{}
-let filter='All',active=null
+let filter='All',active=null,previous,watcher
 $('gear').setAttribute('d','M'+Array.from({length:48},(_,i)=>{
  const a=i*Math.PI/24,r=i%4===1||i%4===2?46:34
  return [Math.cos(a)*r,Math.sin(a)*r].join(' ')
@@ -74,7 +74,9 @@ for(let k=0;k<9;k++){
 function openTool(id){
  const entry=known.get(id)
  if(!entry)return
+ previous=document.activeElement
  if(active!==id){
+  watcher?.disconnect()
   $('app').srcdoc=packs[entry.pack].replaceAll('location.hash.slice(1)',JSON.stringify(id))
   active=id
  }
@@ -82,7 +84,25 @@ function openTool(id){
  $('workspace').hidden=false;$('menu').hidden=true
  $('home').focus()
 }
-$('home').onclick=()=>{$('workspace').hidden=true;$('menu').hidden=false;$('query').focus({preventScroll:true})}
+$('app').onload=()=>{
+ const doc=$('app').contentDocument
+ if(!doc||!active)return
+ const changed=()=>{
+  const id=doc.documentElement.dataset.tool
+  if(!known.has(id))return
+  active=id
+  $('label').textContent=known.get(id).title
+ }
+ watcher?.disconnect()
+ watcher=new MutationObserver(changed)
+ watcher.observe(doc.documentElement,{attributes:true,attributeFilter:['data-tool']})
+ changed()
+}
+$('home').onclick=()=>{
+ $('workspace').hidden=true;$('menu').hidden=false
+ const target=previous?.tagName==='BUTTON'&&previous.isConnected?previous:$('maker')
+ target.focus({preventScroll:true})
+}
 $('maker').onclick=()=>openTool('project.gear')
 $('signal').onclick=()=>openTool('lab.report')
 const labels={project:'Projects',sketch:'Sketch',solid:'3D',shop:'Workshop',ref:'Science',letter:'Lettering',cad:'Files'}
@@ -122,19 +142,26 @@ $('query').oninput=render
 render()
 if(known.has(location.hash.slice(1)))openTool(location.hash.slice(1))
 if(['https:','http:'].includes(location.protocol)&&'serviceWorker' in navigator){
+ const setStatus=ok=>{
+  $('state').textContent=ok?'Available offline':'Offline copy unavailable'
+  $('state').className=ok?'ok':''
+ }
+ const timeout=setTimeout(()=>setStatus(false),10000)
  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>{
   const installing=reg.installing
   if(installing)installing.addEventListener('statechange',()=>{
-   if(installing.state==='redundant'&&!reg.active)$('state').textContent='Offline copy unavailable'
+   if(installing.state==='redundant'&&!reg.active)setStatus(false)
   })
   return navigator.serviceWorker.ready
  }).then(reg=>{
   const channel=new MessageChannel()
   channel.port1.onmessage=e=>{
-   if(e.data){$('state').textContent='Available offline';$('state').className='ok'}
+   clearTimeout(timeout)
+   setStatus(e.data===true)
+   channel.port1.close()
   }
   reg.active.postMessage('status',[channel.port2])
- }).catch(()=>{$('state').textContent='Offline copy unavailable'})
+ }).catch(()=>{clearTimeout(timeout);setStatus(false)})
 }
 </script>
 </body></html>

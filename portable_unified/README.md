@@ -1,6 +1,6 @@
 # Pocket ULTRA: one local MCP endpoint
 
-The unified local process exposes 267 reviewed operations across the existing exchange, chart, document, design, raster, PCM, calculus, synthesis, research, workflow image, typed transform, diagram and utility packs. It adds 40 original Signal Lab operations and one composed recording-to-HTML workflow. The old 226 remain in place. No route count includes aliases or repeated tests. The existing package includes 90 reviewed W82 routes and 76 preexisting ULTRA methods. All tools run locally.
+The unified local process exposes 382 reviewed operations across the existing exchange, chart, document, design, raster, PCM, calculus, synthesis, research, workflow image, typed transform, diagram and utility packs. It adds 40 original Signal Lab operations one composed recording-to-HTML workflow and 115 Maker operations. The old 226 remain in place. No route count includes aliases or repeated tests. The existing package includes 90 reviewed W82 routes and 76 preexisting ULTRA methods. All tools run locally.
 
 From the repository root, using Python 3.12 and Node 22 or newer:
 ```sh
@@ -14,8 +14,8 @@ Python executable with arguments `-I -B /absolute/path/to/portable_unified/unifi
 The client must grant local execution itself. This is not a hosted/free-tier
 ChatGPT connector, and it cannot install itself in a chat.
 
-The gateway verifies 227 pinned repository files and the 267-descriptor manifest
-on startup, dispatches an exact known name to one of nineteen fixed reviewed local
+The gateway verifies 241 pinned repository files and the 382-descriptor manifest
+on startup, dispatches an exact known name to one of twenty fixed reviewed local
 programs, and rejects unknown routes, extra routing fields, duplicate JSON keys,
 nonfinite values, oversized requests and invalid operation arguments. Each call
 runs with its own temporary directory, no shell, and a 45-second timeout.
@@ -33,6 +33,8 @@ fixed Signal adapter. It also checks each extra-field refusal. The shared
 permit larger values, but requests must fit this shared MCP frame. Oversized
 requests fail closed. Signal execution uses reviewed local code and the existing
 Node runtime, without package installation or provider access.
+
+Maker adds CAD geometry, panel planning, mesh checks, data exchange, lettering and engineering references. Run `python3 -I -B portable_unified/verify_maker.py` for a direct vs MCP comparison, field refusals, runtime availability checks and a gear model export and reimport. Use the standalone Maker CLI for larger inputs. This gateway allows 500,000 bytes of Maker arguments within its shared frame limit. [Maker handoff](../maker/HANDOFF.md).
 
 The regression harness runs the four original exact suites and the PCM, numerical, research, artwork, operations, table, text, configuration, planning, HTML, measurement and PNG transform suites and then reruns their
 same operation/artifact fixtures through the unified endpoint. Only transport

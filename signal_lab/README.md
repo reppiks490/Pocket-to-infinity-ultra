@@ -89,8 +89,8 @@ The algorithms, interface, build script, fixtures and tests are first-party proj
 ## Shared Pocket gateway
 
 T-114 adds the 40 existing calculation and analysis IDs to
-`portable_unified/unified.py`, which also exposes 207 existing local routes.
-The updated endpoint lists 248 exact names from one stdio process.
+`portable_unified/unified.py`, which also exposes 226 base routes and 115 Maker operations.
+The updated endpoint lists 382 exact names from one stdio process.
 No route adds a provider or changes the global catalog.
 
 The 41st Signal Lab entry is `lab.document`. It accepts the same closed input

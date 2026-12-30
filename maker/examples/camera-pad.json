@@ -1,0 +1,46 @@
+{
+  "steps": [
+    {
+      "id": "sketch.chamfer",
+      "args": {
+        "profile": [
+          [
+            0,
+            0
+          ],
+          [
+            72,
+            0
+          ],
+          [
+            72,
+            42
+          ],
+          [
+            0,
+            42
+          ]
+        ],
+        "distance": 5
+      }
+    },
+    {
+      "id": "solid.extrude",
+      "args": {
+        "height": 3
+      },
+      "bind": {
+        "profile": "0.profile"
+      }
+    },
+    {
+      "id": "solid.mass",
+      "args": {
+        "density": 1.18
+      },
+      "bind": {
+        "mesh": "1"
+      }
+    }
+  ]
+}

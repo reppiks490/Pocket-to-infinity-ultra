@@ -54,6 +54,18 @@ with ThreadingHTTPServer(('127.0.0.1',0),Static) as server, sync_playwright() as
     if '--capture' in sys.argv:p.screenshot(path=sys.argv[sys.argv.index('--capture')+1])
     p.locator('#query').fill('Physical constants')
     p.locator('#list .pin').first.tap()
+    change_cache="""async ([path,mode])=>{
+      const name=(await caches.keys()).find(s=>s.includes('/good/'))
+      const cache=await caches.open(name)
+      const key=new URL(path,location.href).href
+      if(mode==='delete')return cache.delete(key)
+      if(mode==='read')return (await cache.match(key))?.arrayBuffer().then(b=>b.byteLength)
+      await cache.put(key,new Response('wrong bytes'))
+    }"""
+    assert p.evaluate(change_cache,['icon.svg','delete'])
+    p.reload()
+    expect(p.locator('#state')).to_have_text('Available offline')
+    assert p.evaluate(change_cache,['icon.svg','read'])==(ROOT/'launch/icon.svg').stat().st_size
     p.close()
     server.shutdown()
     server.server_close()
@@ -73,6 +85,13 @@ with ThreadingHTTPServer(('127.0.0.1',0),Static) as server, sync_playwright() as
     with p.expect_download() as event:frame.locator('#save').tap()
     assert event.value.path().stat().st_size>100000
     p.locator('#home').tap()
+    p.locator('#maker').tap()
+    frame.locator('#actions').get_by_text('Inspect').tap()
+    expect(p.locator('#label')).not_to_have_text('Bored gear blank')
+    p.locator('#home').tap()
+    p.locator('#maker').tap()
+    expect(frame.locator('#title')).to_have_text('Bored gear blank')
+    p.locator('#home').tap()
     p.locator('#signal').tap()
     expect(frame.locator('#tool')).to_have_value('lab.report')
     expect(frame.locator('#tone')).to_contain_text('12')
@@ -80,8 +99,15 @@ with ThreadingHTTPServer(('127.0.0.1',0),Static) as server, sync_playwright() as
     resp=p.goto(url+'#letter.tag')
     assert resp.from_service_worker
     expect(p.frame_locator('#app').locator('#title')).to_contain_text('nameplate')
+    p.evaluate(change_cache,['icon.svg','corrupt'])
+    p=prepare()
+    assert p.goto(origin+'/good/').from_service_worker
+    expect(p.locator('#state')).to_have_text('Offline copy unavailable')
+    p.evaluate(change_cache,['index.html','corrupt'])
+    resp=p.goto(url)
+    assert resp.status==503 and 'could not verify' in p.locator('body').inner_text()
     assert not errors,errors
     print(json.dumps({'browser':'Chromium mobile emulation','homeTools':len(data['tools']),
         'offlineWithServerClosed':True,'deepLink':'letter.tag','pinned':'ref.constants','savedZip':True,
-        'signalTool':'lab.report','tamperRejected':True,'physicalIOS':False}))
+        'signalTool':'lab.report','tamperRejected':True,'offlineCorruptionBlocked':True,'evictionRepaired':True,'reselection':True,'physicalIOS':False}))
     browser.close()

@@ -22,3 +22,7 @@ a separate launcher for the 155 Maker and Signal tools usable in a browser.
 The offline test rejected a mismatched icon and reopened both apps, a saved
 tool and an individual deep link after server shutdown. The combined legacy
 regression and handoff are pending. Meridian retains the lane.
+Checkpoint 4 passed the 382-operation regression in a scrubbed, offline
+environment. Added verified project ZIP reopening, upstream step editing,
+starter projects, corrupt cache detection and the stock benchmark.
+New work in the same design lane will extend engraved drawings with symbols.

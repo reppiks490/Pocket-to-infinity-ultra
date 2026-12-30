@@ -1,20 +1,30 @@
-// Only same-scope, named static assets. Install a complete, digest-checked copy.
-const files={"manifest.webmanifest":"7c97888a1f4a94e49ee3f12485c9c3cb91ec036140512aa3bb03731d57857f17","icon.png":"d6eba547ffcaa97e806004f8e8db5ef7adca78b06c15e17cf37ed2e5d962305a","icon.svg":"0a6cc240395d5bdadb615837b762d013bcaef30fa5b8f43c0538006096ae0cd5","index.html":"0fcbbbfed9f42ccd8b59b7a3380a72cff84b41b6ade3dd458c6194f9586c6a35"}
+// Digest-check every response. Ignore all requests outside this exact static set.
+const files={"manifest.webmanifest":"7c97888a1f4a94e49ee3f12485c9c3cb91ec036140512aa3bb03731d57857f17","icon.png":"d6eba547ffcaa97e806004f8e8db5ef7adca78b06c15e17cf37ed2e5d962305a","icon.svg":"0a6cc240395d5bdadb615837b762d013bcaef30fa5b8f43c0538006096ae0cd5","index.html":"fb0007f04c7744b53bbb265a1d8f840dc473479bb9ca9f1f5b2d8009667d16aa"}
 const prefix='pocket-maker-'+self.registration.scope+'-'
-const name=prefix+'0a1856e0d580e3ad5df1c945'
+const name=prefix+'d2c1acd80aa70f3adb9aa547'
 const root=new URL(self.registration.scope)
 const key=path=>new URL(path,root).href
+async function valid(response,path){
+ if(!response||response.status!==200||response.redirected)return false
+ const bytes=await response.clone().arrayBuffer()
+ const sum=await crypto.subtle.digest('SHA-256',bytes)
+ return Array.from(new Uint8Array(sum),b=>b.toString(16).padStart(2,'0')).join('')===files[path]
+}
+async function download(path){
+ const response=await fetch(key(path),{cache:'no-store',credentials:'omit',redirect:'error'})
+ if(!await valid(response,path))throw Error('Asset missing or changed')
+ return response
+}
+async function asset(cache,path){
+ const url=key(path),cached=await cache.match(url)
+ if(await valid(cached,path))return cached
+ const response=await download(path)
+ await cache.put(url,response.clone())
+ return response
+}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const assets=[]
- for(const [path,hash] of Object.entries(files)){
-  const response=await fetch(key(path),{cache:'no-store',credentials:'omit',redirect:'error'})
-  if(!response.ok)throw Error('Asset missing')
-  const bytes=await response.clone().arrayBuffer()
-  const sum=await crypto.subtle.digest('SHA-256',bytes)
-  if(Array.from(new Uint8Array(sum),b=>b.toString(16).padStart(2,'0')).join('')!==hash)
-   throw Error('Asset mismatch')
-  assets.push([key(path),response])
- }
+ for(const path of Object.keys(files))assets.push([key(path),await download(path)])
  const cache=await caches.open(name)
  for(const [url,res] of assets)await cache.put(url,res)
 })()))
@@ -27,14 +37,18 @@ self.addEventListener('fetch',event=>{
  const normalized=new URL(event.request.url)
  normalized.hash=''
  const url=normalized.href===root.href?key('index.html'):normalized.href
- if(!Object.keys(files).some(p=>key(p)===url))return
- event.respondWith(caches.open(name).then(cache=>cache.match(url)).then(v=>v||fetch(event.request)))
+ const path=Object.keys(files).find(p=>key(p)===url)
+ if(!path)return
+ event.respondWith(caches.open(name).then(cache=>asset(cache,path)).catch(()=>new Response(
+  'Pocket could not verify this offline copy. Reconnect and reload.',{status:503,headers:{'Content-Type':'text/plain'}})))
 })
 self.addEventListener('message',event=>{
  if(event.data!=='status'||!event.ports.length)return
  event.waitUntil((async()=>{
-  const cache=await caches.open(name)
-  for(const path of Object.keys(files))if(!await cache.match(key(path)))return event.ports[0].postMessage(false)
-  event.ports[0].postMessage(true)
+  try{
+   const cache=await caches.open(name)
+   for(const path of Object.keys(files))await asset(cache,path)
+   event.ports[0].postMessage(true)
+  }catch{event.ports[0].postMessage(false)}
  })())
 })

@@ -22,12 +22,16 @@ function boot(){
    return
   }
   if(Object.hasOwn(r,'plan')){build(r.plan);return}
-  const {plan,back}=pending
+  const {back}=pending
+  const plan=r.restored||pending.plan
   finish()
   if(back)undos.pop()
   else if(current){undos.push(current.plan);if(undos.length>8)undos.shift()}
   current={...r,plan}
   const last=plan.steps.at(-1)
+  $('stageEditor').hidden=plan.steps.length===1
+  $('step').replaceChildren(...plan.steps.map((s,i)=>new Option((i+1)+' · '+lookup(s.id).title,i)))
+  $('step').value=String(plan.steps.length-1)
   show(last.id,last.args||{},last.bind||{})
   $('source').value=JSON.stringify(plan)
   $('record').textContent=JSON.stringify(r.made.receipts,null,2)+'\n\n'+JSON.stringify(r.made.result,null,2).slice(0,24000)
@@ -35,19 +39,20 @@ function boot(){
   $('undo').disabled=!undos.length
   view=r.model?'model':'flat';resetView()
   links();metrics();actions()
-  say(r.made.skipped.map(a=>a.reason).join(' '))
+  say((r.restored?'Project verified and reopened. ':'')+r.made.skipped.map(a=>a.reason).join(' '))
  }
  worker.onerror=()=>{finish();say('Worker stopped. Reopen Maker in a browser that supports local web workers.')}
  worker.postMessage({mode:'catalog'})
 }
 function finish(){clearTimeout(timer);pending=null;status(false)}
 function stop(message){worker.terminate();finish();boot();say(message)}
-function build(plan,back=false){
- if(!plan||!Array.isArray(plan.steps)){say("Open a Maker project with a steps list.");return}
+function build(plan,back=false,zip=null){
+ if(!zip&&(!plan||!Array.isArray(plan.steps))){say("Open a Maker project with a steps list.");return}
  if(pending)return
  say('');status(true);pending={plan,back}
  timer=setTimeout(()=>stop('Calculation stopped after 12 seconds. Try less detail.'),12000)
- worker.postMessage({mode:'build',data:plan})
+ if(zip)worker.postMessage({mode:'restore',data:zip},[zip.buffer])
+ else worker.postMessage({mode:'build',data:plan})
 }
 function select(id){
  if(pending)return
@@ -55,6 +60,7 @@ function select(id){
  build({steps:[{id,args:lookup(id).example}]})
 }
 function show(id,args,bind){
+ document.documentElement.dataset.tool=id
  const t=lookup(id)
  $('category').textContent=pretty(id.split('.')[0])+'  /  '+id.split('.')[1].replace(/_/g,' ')
  $('title').textContent=t.title
@@ -82,9 +88,28 @@ function show(id,args,bind){
   $('fields').append(label)
  }
 }
+for(const [name,plan] of Object.entries(samples)){
+ const item=button(pretty(name.replaceAll('-',' ')),()=>{
+  if(pending)return
+  $('ideas').open=false
+  build(plan)
+ })
+ item.dataset.project=name
+ $('samples').append(item)
+}
+$('step').onchange=()=>{
+ const entry=current.plan.steps[Number($('step').value)]
+ const active=document.documentElement.dataset.tool
+ show(entry.id,entry.args||{},entry.bind||{})
+ // The preview and exports still represent the final stage until a successful rebuild.
+ document.documentElement.dataset.tool=active
+ $('title').textContent=lookup(current.plan.steps.at(-1).id).title
+ say('Editing step '+(Number($('step').value)+1)+'. Build updates all following steps.')
+}
 $('params').onsubmit=e=>{
  e.preventDefault()
- const steps=current.plan.steps.slice(),s=steps.at(-1),t=lookup(s.id)
+ if(!current||pending)return
+ const steps=current.plan.steps.slice(),index=Number($('step').value),s=steps[index],t=lookup(s.id)
  const fields=[]
  for(const input of $('fields').querySelectorAll('input,textarea,select')){
   const type=t.input.properties[input.name].type
@@ -93,11 +118,11 @@ $('params').onsubmit=e=>{
   fields.push(JSON.stringify(input.name)+':'+value)
  }
  // Use the worker's duplicate-aware parser for nested JSON fields too.
- steps.pop()
- const prefix=steps.length?JSON.stringify(steps).slice(1,-1)+',':''
- worker.postMessage({mode:'parse',data:'{"steps":['+prefix+'{"id":'+JSON.stringify(s.id)+',"args":{'+fields.join(',')+'},"bind":'+JSON.stringify(s.bind||{})+'}]}'})
+ const changed='{"id":'+JSON.stringify(s.id)+',"args":{'+fields.join(',')+'},"bind":'+JSON.stringify(s.bind||{})+'}'
+ const encoded=steps.map((item,i)=>i===index?changed:JSON.stringify(item))
+ worker.postMessage({mode:'parse',data:'{"steps":['+encoded.join(',')+']}'})
 }
-$('apply').onclick=()=>worker.postMessage({mode:'parse',data:$('source').value})
+$('apply').onclick=()=>!pending&&worker.postMessage({mode:'parse',data:$('source').value})
 $('reset').onclick=()=>select(current.plan.steps.at(-1).id)
 $('undo').onclick=()=>undos.length&&build(undos.at(-1),true)
 $('cancel').onclick=()=>stop('Cancelled. Your last successful design is still open.')
@@ -159,6 +184,13 @@ function links(){
   if(!i){a.id='save';a.className='primary'}
   return a
  }))
+ if(navigator.canShare&&navigator.share){
+  const files=[new File([Uint8Array.from(atob(download.base64),c=>c.charCodeAt(0))],download.name,{type:'application/zip'})]
+  if(navigator.canShare({files}))$('exports').append(button('Share ZIP',async()=>{
+   try{await navigator.share({files})}
+   catch(e){if(e.name!=='AbortError')say('Use Save project ZIP if sharing is unavailable.')}
+  }))
+ }
 }
 function library(){
  const list=matches.map(lookup).filter(t=>!group||t.id.startsWith(group+'.'))
@@ -182,8 +214,12 @@ $('file').onchange=async e=>{
  const f=e.target.files[0];e.target.value=''
  if(!f||pending)return
  try{
-  if(f.size>2000000)throw Error('Choose a file up to 2 MB.')
   const ext=f.name.split('.').pop().toLowerCase()
+  if(ext==='zip'){
+   if(f.size>24000000)throw Error('Choose a Maker ZIP up to 24 MB.')
+   return build(null,false,new Uint8Array(await f.arrayBuffer()))
+  }
+  if(f.size>2100000)throw Error('Choose a file up to 2.1 MB.')
   if(ext==='stl'){
    let raw=''
    const bytes=new Uint8Array(await f.arrayBuffer())

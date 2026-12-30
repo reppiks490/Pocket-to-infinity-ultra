@@ -538,6 +538,7 @@ function updateBinding(){
  $('bind').disabled=!packet||!t||!t.input.properties.values
 }
 function choose(){
+ document.documentElement.dataset.tool=$('tool').value
  resetOutput()
  const t=selected()
  $('example').disabled=$('run').disabled=$('args').disabled=!t

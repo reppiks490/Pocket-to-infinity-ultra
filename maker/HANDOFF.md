@@ -11,6 +11,10 @@ gateway with 382 operations and a separate Home Screen candidate including
 40 browser tools from Signal Lab. Run `python3 -I -B maker/build.py --check`
 and `node maker/cli.mjs list` from the root with Python 3.12 and Node 22+.
 See LETTER.md and REFERENCE.md for locally bundled data and licensing.
-The earlier unified/Signal receipts refer to the preceding checkpoint until
-full regression is complete. Meridian owns the remaining test ledger and
-integration guide. Keep the shared Home Screen and live site unchanged.
+The first shared checkpoint was b7943185684a1b03fc2e98f86bd6245ee45632e2.
+The current one adds verified ZIP import, upstream project editing, ten starter
+projects, cache recovery, a stock benchmark, direct MCP parity for 115 tools
+and the full regression. See evidence/verified.json and ../portable_unified/VERIFICATION.json.
+Run `python3 -I -B maker/verify.py --full` with SciPy, NumPy, Chromium,
+Playwright and pdftotext preinstalled. Meridian retains the lane for the new
+symbol library. No deployment or changes to the shared launcher.

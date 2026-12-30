@@ -1,0 +1,38 @@
+{
+  "steps": [
+    {
+      "id": "sketch.rosette",
+      "args": {
+        "lobes": 10,
+        "radius": 17,
+        "amplitude": 1.5,
+        "steps": 80
+      }
+    },
+    {
+      "id": "sketch.transform",
+      "args": {
+        "scaleX": 0.8,
+        "scaleY": 0.8,
+        "angle": 0,
+        "translate": [
+          0,
+          0
+        ]
+      },
+      "bind": {
+        "profile": "0.profile"
+      }
+    },
+    {
+      "id": "solid.loft",
+      "args": {
+        "height": 18
+      },
+      "bind": {
+        "bottom": "0.profile",
+        "top": "1.profile"
+      }
+    }
+  ]
+}

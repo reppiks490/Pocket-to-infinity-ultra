@@ -27,7 +27,9 @@ def bundle():
     worker="'use strict';\n"+'\n'.join(parts)+'\n'+read('worker.js')
     ui=read('ui.js')
     if '</script' in ui.lower():raise ValueError('Invalid closing tag')
-    return read('screen.html').replace('/*WORKER*/',json.dumps(worker).replace('<',r'\u003c')).replace('/*UI*/',ui)
+    samples={p.stem:json.loads(p.read_bytes()) for p in sorted((ROOT/'examples').glob('*.json'))}
+    encoded=json.dumps(samples,ensure_ascii=True,separators=(',',':')).replace('<',r'\u003c')
+    return read('screen.html').replace('/*SAMPLES*/',encoded).replace('/*WORKER*/',json.dumps(worker).replace('<',r'\u003c')).replace('/*UI*/',ui)
 
 def outputs():
     data=subprocess.check_output(['node',ROOT/'cli.mjs','list'],timeout=20)

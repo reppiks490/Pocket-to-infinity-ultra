@@ -64,7 +64,9 @@ footer{margin:32px auto;padding:20px 0;border-top:1px solid var(--line)}
 <div id="actions" class="row"></div>
 </section>
 <aside>
+<details id="ideas"><summary>Starter projects</summary><div class="row" id="samples"></div></details>
 <div id="history"></div>
+<label id="stageEditor" hidden>Edit a step and rebuild the whole project<select id="step"></select></label>
 <div class="bar"><h2 id="edit">Dimensions</h2><button id="reset" class="blank">Use example</button></div>
 <p id="facts"></p>
 <form id="params"><div id="fields"></div>
@@ -72,15 +74,16 @@ footer{margin:32px auto;padding:20px 0;border-top:1px solid var(--line)}
 <details><summary>Calculation and receipt</summary><pre id="record"></pre></details>
 <details><summary>Project steps · JSON</summary><textarea id="source" aria-label="Project steps"></textarea><button id="apply">Run steps</button></details>
 <details><summary>Working with files</summary>
-<p>Open a saved project JSON, triangular OBJ, binary STL or Maker DXF. Files stay on this device. Start with millimeters. Export your project before closing the page.</p>
+<p>Open an original Maker ZIP, a saved project JSON, triangular OBJ, binary STL or Maker DXF. ZIPs must rebuild byte for byte. If a different browser produces slightly different numbers, open a trusted project.json separately. Files stay on this device unless you share them. Start with millimeters. Export your project before closing the page.</p>
 <p>Inspect the model and check units before use. A closed mesh can still intersect itself. For full-size templates, print at 100% and measure the 50 mm line.</p></details>
 </aside></main>
 <dialog id="library"><div class="bar"><h2>Find a tool</h2><button id="close" aria-label="Close library">✕</button></div>
 <input id="query" placeholder="Try shelving, gears or repair…" type="search" aria-label="Search tools" maxlength="200">
 <div id="picks"></div><div id="matches"></div><small id="count"></small></dialog>
-<input id="file" type="file" accept=".json,.obj,.stl,.dxf" hidden>
+<input id="file" type="file" accept=".zip,.json,.obj,.stl,.dxf" hidden>
 <footer>Local calculations · Millimeters by default · Save a ZIP to keep the design, results, exports and verification receipt together.</footer>
 <script>
+const samples=/*SAMPLES*/
 const workerText=/*WORKER*/
 /*UI*/
 </script>
