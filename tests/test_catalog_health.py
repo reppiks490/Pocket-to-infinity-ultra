@@ -43,4 +43,13 @@ class CatalogHealth(unittest.TestCase):
                 self.assertIsNone(x["total"])
                 self.assertEqual(x["offline"]["registered"],1)
                 self.assertEqual(p.read_bytes(),before)
+    def test_catalog_kind_counts_are_binary_even_under_nocase(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"catalog.sqlite"
+            with closing(sqlite3.connect(p)) as db, db:
+                db.executescript("CREATE TABLE records(kind TEXT COLLATE NOCASE); CREATE TABLE invoke_registry(idx INTEGER,name TEXT,installed_path TEXT,invoke_status TEXT,entrypoint TEXT); INSERT INTO records VALUES ('LOCAL'),('local'),('remote');")
+            before=p.read_bytes(); x=self.inventory(p)
+            self.assertEqual((x["total"],x["executable"],x["references"]),(3,2,1))
+            self.assertEqual((x["local"],x["LOCAL"]),(1,1))
+            self.assertEqual(p.read_bytes(),before)
 if __name__=="__main__": unittest.main()

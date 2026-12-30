@@ -98,7 +98,7 @@ def inventory():
     if not DB.exists() and not DB.is_symlink():
         return result
     try:
-        counts = {r["kind"]: r["n"] for r in rows("SELECT kind,count(*) n FROM records GROUP BY kind")}
+        counts = {r["kind"]: r["n"] for r in rows("SELECT kind,count(*) n FROM records GROUP BY kind COLLATE BINARY")}
         if any(not isinstance(k, str) or not k.strip() or k in result
                or any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in k) for k in counts):
             raise ValueError("Invalid catalog kind")
