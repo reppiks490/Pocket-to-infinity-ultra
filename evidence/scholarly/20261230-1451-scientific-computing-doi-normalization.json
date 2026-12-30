@@ -1,0 +1,53 @@
+{
+  "purpose": "Confirm single DOI identity across different bibliographic title punctuation and date precision; don't treat citation counts as interchangeable.",
+  "executions": [
+    {
+      "route": "europepmc.search",
+      "status": "EXECUTED",
+      "attempted": true,
+      "input_sha256": "005193b4d5e94563e0b719f8a7725b024fc1d902b092438ae5e3374490b1ff14",
+      "result_sha256": "d89a58cc7d07147d4890fbee0ae53619863844ef9e153f672881493266cf874f",
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1371%2Fjournal.pbio.1001745&pageSize=3&format=json"
+    },
+    {
+      "route": "crossref.work",
+      "status": "EXECUTED",
+      "attempted": true,
+      "input_sha256": "57a92479829bf0064975ebb5da55c3da13743cb7c9d21a58590f78b53841a27a",
+      "result_sha256": "4ed747a4d3309e9126a19c7a98153521f072a266fe11a9f17df0cb3bb4825e18",
+      "source": "https://api.crossref.org/works/10.1371%2Fjournal.pbio.1001745"
+    }
+  ],
+  "observations": {
+    "europe_pmc": {
+      "id": "24415924",
+      "source": "MED",
+      "doi": "10.1371/journal.pbio.1001745",
+      "title": "Best practices for scientific computing.",
+      "year": "2014",
+      "citedByCount": 244
+    },
+    "crossref": {
+      "doi": "10.1371/journal.pbio.1001745",
+      "title": "Best Practices for Scientific Computing",
+      "date": {
+        "date-parts": [
+          [
+            2014,
+            1,
+            7
+          ]
+        ]
+      },
+      "type": "journal-article",
+      "citedByCount": 570
+    }
+  },
+  "checks": {
+    "exact_doi": true,
+    "title_matches_after_punctuation_and_case": false,
+    "year_matches": true
+  },
+  "interpretation": "Provider counts differ; preserve provider-specific metrics and dates. No combined count or fulltext access.",
+  "hold": "Crossref funder request plan refused the supplied field, no provider attempt or retry."
+}
