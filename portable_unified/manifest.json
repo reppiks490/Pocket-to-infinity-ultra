@@ -7107,5 +7107,274 @@
         "additionalProperties": false
       }
     }
+  ],
+  "planning": [
+    {
+      "name": "calendar.timezone_convert",
+      "description": "Convert explicit local seconds between fixed supported IANA zones; refuse nonexistent and unresolved ambiguous times.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "local": {
+            "type": "string",
+            "maxLength": 19
+          },
+          "source_zone": {
+            "type": "string",
+            "enum": [
+              "UTC",
+              "America/Chicago",
+              "America/New_York",
+              "America/Los_Angeles",
+              "Europe/London",
+              "Europe/Paris",
+              "Asia/Tokyo",
+              "Asia/Kolkata",
+              "Australia/Sydney"
+            ]
+          },
+          "target_zone": {
+            "type": "string",
+            "enum": [
+              "UTC",
+              "America/Chicago",
+              "America/New_York",
+              "America/Los_Angeles",
+              "Europe/London",
+              "Europe/Paris",
+              "Asia/Tokyo",
+              "Asia/Kolkata",
+              "Australia/Sydney"
+            ]
+          },
+          "fold": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "local",
+          "source_zone",
+          "target_zone"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "calendar.business_days",
+      "description": "Count/list inclusive workdays using explicit weekday and holiday exclusions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "maxLength": 10
+          },
+          "end": {
+            "type": "string",
+            "maxLength": 10
+          },
+          "weekend": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            }
+          },
+          "holidays": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "string",
+              "maxLength": 10
+            }
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "weekend",
+          "holidays"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "calendar.business_offset",
+      "description": "Move signed workdays excluding the starting date; offset zero is identity.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "maxLength": 10
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": -3660,
+            "maximum": 3660
+          },
+          "weekend": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            }
+          },
+          "holidays": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "string",
+              "maxLength": 10
+            }
+          }
+        },
+        "required": [
+          "start",
+          "offset",
+          "weekend",
+          "holidays"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "calendar.recurrence_preview",
+      "description": "Bounded inclusive daily, weekly or anchored monthly dates; skip missing month day, never write calendar.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "maxLength": 10
+          },
+          "through": {
+            "type": "string",
+            "maxLength": 10
+          },
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly"
+            ]
+          },
+          "interval": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 52
+          },
+          "max_occurrences": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "start",
+          "through",
+          "frequency",
+          "interval",
+          "max_occurrences"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "calendar.free_windows",
+      "description": "Merge supplied busy minute intervals and return gaps within explicit one-day bounds; no calendar access.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bounds": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1440
+            }
+          },
+          "busy": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1440
+              }
+            }
+          },
+          "minimum_minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1440
+          }
+        },
+        "required": [
+          "bounds",
+          "busy",
+          "minimum_minutes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "project.critical_path",
+      "description": "Compute precedence-only earliest/latest times, float and one deterministic critical path for supplied synthetic tasks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 36
+                },
+                "duration": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 365
+                },
+                "predecessors": {
+                  "type": "array",
+                  "maxItems": 100,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 36
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "duration",
+                "predecessors"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "tasks"
+        ],
+        "additionalProperties": false
+      }
+    }
   ]
 }
