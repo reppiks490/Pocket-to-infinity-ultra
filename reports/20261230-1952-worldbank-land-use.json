@@ -1,0 +1,48 @@
+{
+  "checked_at": "2026-12-30T19:52:00Z",
+  "base": "ee7f7976f55d8b231a475048e4390ebd93064f0d",
+  "documentation": [
+    "https://data.worldbank.org/indicator/AG.LND.ARBL.ZS",
+    "https://data.worldbank.org/indicator/AG.LND.AGRI.ZS"
+  ],
+  "observations": [
+    {
+      "status": "EXECUTED",
+      "input_sha256": "3e0a089397fc71130ef264ddcf77562527b6e25e15ce80a6af9f37be96728de2",
+      "result_sha256": "96e642359204da8c5855a91cbff84693b33559bc15b934731e2f30cd27419bd0",
+      "source_url": "https://api.worldbank.org/v2/indicator/AG.LND.ARBL.ZS?format=json",
+      "id": "AG.LND.ARBL.ZS",
+      "name": "Arable land (% of land area)",
+      "unit": "",
+      "source": {
+        "id": "2",
+        "value": "World Development Indicators"
+      },
+      "source_organization": "FAO electronic files and website, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)"
+    },
+    {
+      "status": "EXECUTED",
+      "input_sha256": "36b081d5cae7c72392195a775db5e1c2b5e2c9507d479d735d2359b1390fe706",
+      "result_sha256": "0e4ef10b3cd70ed300b9325b8048bb43bcccb2bbe5f1ac967ee7a2bd046b3f0e",
+      "source_url": "https://api.worldbank.org/v2/indicator/AG.LND.AGRI.ZS?format=json",
+      "id": "AG.LND.AGRI.ZS",
+      "name": "Agricultural land (% of land area)",
+      "unit": "",
+      "source": {
+        "id": "2",
+        "value": "World Development Indicators"
+      },
+      "source_organization": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)"
+    }
+  ],
+  "negative": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "REFUSED",
+    "route": "worldbank.indicator",
+    "attempted": false,
+    "detail": "Invalid text"
+  },
+  "finding": "Both names express percentage of land area; unit is blank in both metadata records. Agricultural land is the broader category (arable, permanent crops and permanent pasture); do not label them interchangeable or add arable to agricultural land. No country observations or sensitive records retrieved."
+}
