@@ -1,0 +1,86 @@
+{
+  "scope": "Existing public Crossref reference metadata, no new capability or full text",
+  "base": "c1bd84f5e30d1776ed22a4bcd9daf7fa7184a165",
+  "official_docs": [
+    "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    "https://www.crossref.org/documentation/metadata-stewardship/maintaining-your-metadata/add-references/",
+    "https://www.nature.com/articles/nature14539"
+  ],
+  "input": {
+    "doi": "10.1038/nature14539"
+  },
+  "receipt": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "EXECUTED",
+    "route": "crossref.deposited_reference_dois",
+    "attempted": true,
+    "input_sha256": "f00d7cc49138a45b0c85e47ee3fdc2e15bef290dd9ac7929bb9691fdaeb08b94",
+    "result_sha256": "53c769a1dc73c0f8d251fcbe410b1df4bb3103772290f7325fb1aec960332f26",
+    "evidence_grade": "observed_public_rest",
+    "duration_ms": 235,
+    "result": {
+      "source_url": "https://api.crossref.org/works/10.1038%2Fnature14539",
+      "source_provider": "api.crossref.org",
+      "records": {
+        "doi": "10.1038/nature14539",
+        "declared_reference_count": 103,
+        "deposited_rows": 103,
+        "missing_doi_rows": 66,
+        "invalid_doi_rows": 0,
+        "duplicate_doi_rows": 0,
+        "unique_doi_count": 37,
+        "doi_ids": [
+          "10.1109/TPAMI.2012.231",
+          "10.1109/MSP.2012.2205597",
+          "10.1021/ci500747n",
+          "10.1088/1742-6596/368/1/012030",
+          "10.1038/nature12346",
+          "10.1093/bioinformatics/btu277",
+          "10.1126/science.1254806",
+          "10.1038/323533a0",
+          "10.1162/neco.2006.18.7.1527",
+          "10.1126/science.1127647",
+          "10.1145/1553374.1553486",
+          "10.1109/TASL.2011.2109382",
+          "10.1109/TPAMI.2013.50",
+          "10.1109/5.726791",
+          "10.1113/jphysiol.1962.sp006837",
+          "10.1093/cercor/1.1.1",
+          "10.1371/journal.pcbi.1003963",
+          "10.1016/0031-3203(82)90024-3",
+          "10.1109/29.21701",
+          "10.1109/72.554195",
+          "10.1016/j.neunet.2012.02.023",
+          "10.1109/TIP.2005.852470",
+          "10.1162/neco.2009.10-08-881",
+          "10.1109/TPAMI.2004.97",
+          "10.1002/rob.20276",
+          "10.1109/4.104196",
+          "10.1017/CBO9781139042918.020",
+          "10.1561/9781601982957",
+          "10.1016/j.csl.2006.09.003",
+          "10.1109/72.279181",
+          "10.1162/neco.1997.9.8.1735",
+          "10.7551/mitpress/6161.001.0001",
+          "10.1126/science.7761831",
+          "10.1145/1390156.1390294",
+          "10.1109/TPAMI.2013.29",
+          "10.1038/nature14236",
+          "10.1007/s10994-013-5335-x"
+        ],
+        "truncated": false,
+        "scope": "DEPOSITED_REFERENCE_IDENTIFIERS_NOT_COMPLETE_CITATION_GRAPH"
+      },
+      "returned_count": 1
+    }
+  },
+  "checks": {
+    "provider_returned_requested_doi": true,
+    "counts_reconcile": true,
+    "casefold_unique": true,
+    "extra_limit_refused_before_dispatch": true
+  },
+  "finding": "103 deposited reference rows, 66 missing DOI and 37 distinct provided DOI identifiers; no truncated rows. No claim of reference graph completeness or citations not deposited. Do not invoke members-only reference matching endpoint or fill missing DOIs by guessing."
+}
