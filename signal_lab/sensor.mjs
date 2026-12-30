@@ -75,6 +75,9 @@ function parse({csv,separator,header,channel,timeColumn,sampleRate}){
  need(y.every(v=>Math.abs(v)<=1e9)&&t.every(v=>Math.abs(v)<=1e12),'Measurement or time outside supported range.')
  const clock=timing(t)
  if(sampleRate!==undefined)clock.sampleRate=sampleRate
+ for(const boundary of [1e-6,1e8]){
+  if(Math.abs(clock.sampleRate/boundary-1)<=8*Number.EPSILON)clock.sampleRate=boundary
+ }
  need(clock.sampleRate>=1e-6&&clock.sampleRate<=1e8,'Sample rate outside supported range.')
  return {values:y,times:t,columns:names||rows[0].map((_,i)=>'Column '+(i+1)),...clock}
 }
