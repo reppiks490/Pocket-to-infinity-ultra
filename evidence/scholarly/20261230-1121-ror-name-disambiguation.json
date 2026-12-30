@@ -1,0 +1,196 @@
+{
+  "observed_at": "2026-12-30T11:21:00Z",
+  "purpose": "Distinguish exact research organization identity from similar names and multiple parent relationships.",
+  "executions": [
+    {
+      "route": "ror.search",
+      "arguments": {
+        "query": "Woods Hole Oceanographic Institution",
+        "limit": 3
+      },
+      "source": "https://api.ror.org/v2/organizations?query=Woods+Hole+Oceanographic+Institution",
+      "input_sha256": "2f628a3e7514186f094d4d9411a4011c53c05a76c79007611cf5dfa1da853f7d",
+      "result_sha256": "1fdf02f8f720d7fc710d937fc6e87ff2cd39dfc72475566c70db74ce08f7097c",
+      "records": [
+        {
+          "id": "https://ror.org/03zbnzt98",
+          "names": [
+            {
+              "lang": null,
+              "types": [
+                "acronym"
+              ],
+              "value": "WHOI"
+            },
+            {
+              "lang": "en",
+              "types": [
+                "ror_display",
+                "label"
+              ],
+              "value": "Woods Hole Oceanographic Institution"
+            }
+          ],
+          "status": "active",
+          "types": [
+            "funder",
+            "nonprofit"
+          ],
+          "relationships": [
+            {
+              "label": "Woods Hole Sea Grant",
+              "type": "child",
+              "id": "https://ror.org/05370mv03"
+            },
+            {
+              "label": "Northeast U.S. Shelf Long Term Ecological Research",
+              "type": "child",
+              "id": "https://ror.org/04sj20m66"
+            },
+            {
+              "label": "Marine Biological Laboratory",
+              "type": "related",
+              "id": "https://ror.org/046dg4z72"
+            },
+            {
+              "label": "Santa Barbara Coastal Long Term Ecological Research",
+              "type": "related",
+              "id": "https://ror.org/05hnkta08"
+            },
+            {
+              "label": "NSF Ocean Observatories Initiative",
+              "type": "related",
+              "id": "https://ror.org/00vnfmn19"
+            }
+          ],
+          "admin": {
+            "created": {
+              "date": "2018-11-14",
+              "schema_version": "1.0"
+            },
+            "last_modified": {
+              "date": "2024-12-11",
+              "schema_version": "2.1"
+            }
+          }
+        },
+        {
+          "id": "https://ror.org/05370mv03",
+          "names": [
+            {
+              "lang": "en",
+              "types": [
+                "ror_display",
+                "label"
+              ],
+              "value": "Woods Hole Sea Grant"
+            }
+          ],
+          "status": "active",
+          "types": [
+            "funder",
+            "other"
+          ],
+          "relationships": [
+            {
+              "label": "National Oceanic and Atmospheric Administration",
+              "type": "parent",
+              "id": "https://ror.org/02z5nhe81"
+            },
+            {
+              "label": "Woods Hole Oceanographic Institution",
+              "type": "parent",
+              "id": "https://ror.org/03zbnzt98"
+            },
+            {
+              "label": "National Sea Grant College Program",
+              "type": "parent",
+              "id": "https://ror.org/05kxwb513"
+            }
+          ],
+          "admin": {
+            "created": {
+              "date": "2018-11-14",
+              "schema_version": "1.0"
+            },
+            "last_modified": {
+              "date": "2026-06-23",
+              "schema_version": "2.1"
+            }
+          }
+        },
+        {
+          "id": "https://ror.org/04cvvej54",
+          "names": [
+            {
+              "lang": null,
+              "types": [
+                "acronym"
+              ],
+              "value": "WHRC"
+            },
+            {
+              "lang": "en",
+              "types": [
+                "alias"
+              ],
+              "value": "Woods Hole Research Center"
+            },
+            {
+              "lang": "en",
+              "types": [
+                "ror_display",
+                "label"
+              ],
+              "value": "Woodwell Climate Research Center"
+            }
+          ],
+          "status": "active",
+          "types": [
+            "other"
+          ],
+          "relationships": [
+            {
+              "label": "Marine Biological Laboratory",
+              "type": "related",
+              "id": "https://ror.org/046dg4z72"
+            },
+            {
+              "label": "Plum Island Ecosystems Long Term Ecological Research",
+              "type": "related",
+              "id": "https://ror.org/052tfzs89"
+            }
+          ],
+          "admin": {
+            "created": {
+              "date": "2018-11-14",
+              "schema_version": "1.0"
+            },
+            "last_modified": {
+              "date": "2025-10-28",
+              "schema_version": "2.1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "route": "ror.organization",
+      "arguments": {
+        "id": "03zbnzt98"
+      },
+      "source": "https://api.ror.org/v2/organizations/03zbnzt98",
+      "input_sha256": "6392d430fd0d8543f76e05c75127ee10daf5d71e26afed15a0e13ae03226a18e",
+      "result_sha256": "c0d00b3e108ef481d3b517e6da6c4a6379aa1739ce80f7cedb40b7d35fa37a37",
+      "exact_id": "https://ror.org/03zbnzt98"
+    }
+  ],
+  "checks": {
+    "distinct_ids": true,
+    "exact_projected_record_match": true,
+    "multiple_parent_relationships": 3,
+    "alias_not_display_name": true
+  },
+  "interpretation": "Search results include an exact organization, a distinct child, and a differently named research center with a historic alias. Exact identifier read matches the first record. A child listing multiple parents is not proof of an exclusive affiliation or funding claim.",
+  "scope": "Public organization metadata only; no personal details, article content, new local tool, or host binding."
+}
