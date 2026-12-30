@@ -1,246 +1,300 @@
 #!/usr/bin/env python3
-"""Muse local Pocket to Infinity CLI: search index + execute bound routes via MCP stdio.
-Usage:
-  pocket.py counts
-  pocket.py search <query> [--kind local|remote|tool|...] [--limit N]
-  pocket.py get <exact-name>
-  pocket.py routes <query>
-  pocket.py execute <route> '<json-arguments>' [--plan]
-  pocket.py invoke <idx|name> [--run] [--timeout SECONDS] [-- entrypoint-args...]
-    --run executes the activated venv smoke entrypoint (wave1 activated_venv
-    and U1+ python_venv registry shapes) with a scrubbed env; quarantined /
-    blocked / non-venv items are refused with the exact registry blocker.
-    Exit codes: 0 ok/info, 2 ambiguous name, 3 refused, 4 entrypoint broken,
-    124 timeout, otherwise the entrypoint's own exit code.
-"""
-import argparse, json, os, signal, sqlite3, subprocess, sys, time
+"""Pocket ULTRA. Read-only catalog, approved smoke entrypoints and first-party offline calculations."""
+import argparse
+from collections import Counter
+import json
+import math
 from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+import tempfile
+
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))  # Also works with python3 -I -B.
+import activation
+import offline_cli as core
+import skill_audit
+from offline_cli import Refusal
+
 DB = ROOT / "index" / "catalog.sqlite"
 APP = ROOT / "app"
 ACTIVATED = ROOT / "activated"
 
+
 def rows(sql, args=()):
-    # Read-only + busy timeout: never clobber/lock out a concurrent registry
-    # writer (activation waves flip rows while invoke reads).
-    c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True, timeout=30)
-    c.row_factory = sqlite3.Row
+    if not DB.is_file() or DB.resolve() != DB:
+        raise Refusal("CATALOG_UNAVAILABLE", "Restore the verified body for registry records. Offline ULTRA tools remain available.", 4)
+    with_db = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True, timeout=5)
+    with_db.row_factory = sqlite3.Row
     try:
-        return [dict(r) for r in c.execute(sql, args)]
+        with_db.execute("PRAGMA trusted_schema=OFF")
+        with_db.execute("PRAGMA query_only=ON")
+        return [dict(r) for r in with_db.execute(sql, args)]
     finally:
-        c.close()
+        with_db.close()
 
-def parse_entrypoints(rec):
-    try:
-        ep = json.loads(rec.get("entrypoint") or "[]")
-    except Exception:
-        return []
-    if isinstance(ep, dict):
-        return [ep]
-    return ep if isinstance(ep, list) else []
 
-def venv_entrypoint(rec):
-    """Normalized activated-venv entrypoint, or None.
+def output(value, status=0):
+    print(json.dumps(value, ensure_ascii=True, allow_nan=False))
+    return status
 
-    Accepts wave1 {type:activated_venv,name,venv_python,smoke,home} and
-    U1+ {type:python_venv,package,python,smoke,lockfile,wave}. Paths must
-    resolve under activated/ so a registry row can never point exec at an
-    arbitrary binary/script.
-    """
-    for e in parse_entrypoints(rec):
-        if not isinstance(e, dict):
-            continue
-        if e.get("type") not in ("activated_venv", "python_venv"):
-            continue
-        py = e.get("python") or e.get("venv_python")
-        smoke = e.get("smoke") or e.get("script")
-        name = e.get("name") or e.get("package") or e.get("dir")
-        if not py or not smoke:
-            return {"broken": "venv entrypoint missing python/smoke", "raw": e}
-        # Lexical containment (abspath, not resolve): venv/bin/python is a
-        # symlink to the system interpreter, so resolved paths legitimately
-        # escape activated/; the registry-named path must not.
-        py_p = Path(os.path.abspath(py)); smoke_p = Path(os.path.abspath(smoke))
-        act_dir = smoke_p.parent
-        try:
-            py_p.relative_to(ACTIVATED)
-            smoke_p.relative_to(ACTIVATED)
-            act_dir.relative_to(ACTIVATED)
-        except Exception:
-            return {"broken": "venv entrypoint path outside activated/; refusing",
-                    "raw": e}
-        return {"name": name or act_dir.name, "python": str(py_p),
-                "smoke": str(smoke_p), "dir": str(act_dir),
-                "home": e.get("home") or str(act_dir / "home"),
-                "type": e.get("type"), "wave": e.get("wave"),
-                "package": e.get("package"), "pinned": e.get("pinned")}
-    return None
-
-def invoke_refusal(rec, reason):
-    return {"refused": True, "reason": reason,
-            "invoke_status": rec.get("invoke_status"),
-            "blocker": rec.get("blocker"),
-            "entrypoint_types": [e.get("type") for e in parse_entrypoints(rec)
-                                 if isinstance(e, dict)]}
-
-def run_venv_entrypoint(act, extra_args, timeout):
-    home, tmp = Path(act["home"]), Path(act["dir"]) / "tmp"
-    home.mkdir(parents=True, exist_ok=True)
-    tmp.mkdir(parents=True, exist_ok=True)
-    # Scrubbed env: no API keys/tokens/proxies inherited (OpenBB harvests
-    # *_API_KEY; ccxt/alpaca/litellm key paths stay gated). TMPDIR/HOME on
-    # home disk, never the 512M /tmp tmpfs.
-    env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": str(home),
-           "LANG": "C.UTF-8", "TMPDIR": str(tmp),
-           "XDG_CACHE_HOME": str(home / ".cache"),
-           "PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1"}
-    cmd = [act["python"], act["smoke"]] + list(extra_args)
-    t0 = time.monotonic()
-    p = subprocess.Popen(cmd, cwd=act["dir"], env=env,
-                         stdin=subprocess.DEVNULL,
-                         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                         text=True, start_new_session=True)
-    timed_out = False
-    try:
-        stdout, stderr = p.communicate(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        timed_out = True
-        try:
-            os.killpg(p.pid, signal.SIGKILL)
-        except Exception:
-            p.kill()
-        stdout, stderr = p.communicate()
-    return {"exit_code": 124 if timed_out else p.returncode,
-            "timed_out": timed_out, "timeout_seconds": timeout,
-            "duration_seconds": round(time.monotonic() - t0, 3),
-            "command": cmd, "cwd": act["dir"],
-            "env_keys": sorted(env), "home": str(home), "tmpdir": str(tmp),
-            "stdout": (stdout or "")[-4000:], "stderr": (stderr or "")[-2000:]}
 
 def mcp_call(tool, arguments):
+    # Original vetted, restored Pocket bridge only. Never forward proxies or account environment.
+    path = APP / "MCPLaunch.py"
+    if not path.is_file() or path.resolve() != path:
+        raise Refusal("BRIDGE_UNAVAILABLE", "Restore the reviewed Pocket MCP app for bound catalog routes.", 4)
     msgs = [
-        {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"muse-pocket-cli","version":"1.0"}}},
-        {"jsonrpc":"2.0","method":"notifications/initialized"},
-        {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":tool,"arguments":arguments}},
+        {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+         "params": {"protocolVersion": "2025-06-18", "capabilities": {},
+                    "clientInfo": {"name": "pocket-cli", "version": "2.0"}}},
+        {"jsonrpc": "2.0", "method": "notifications/initialized"},
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": tool, "arguments": arguments}},
     ]
-    import os
-    env = {"PATH":"/usr/local/bin:/usr/bin:/bin","HOME":str(Path.home()),"LANG":"C.UTF-8"}
-    for k in ("HTTPS_PROXY","HTTP_PROXY","NO_PROXY","ALL_PROXY","https_proxy","http_proxy","no_proxy","all_proxy","SSL_CERT_FILE","SSL_CERT_DIR"):
-        if k in os.environ: env[k] = os.environ[k]
-    p = subprocess.run([sys.executable,"-I","-B",str(APP/"MCPLaunch.py")], cwd=APP, env=env,
-                       input="\n".join(json.dumps(m) for m in msgs)+"\n",
-                       capture_output=True, text=True, timeout=60)
+    data = "".join(json.dumps(m) + "\n" for m in msgs).encode()
+    if len(data) > core.LIMIT:
+        raise Refusal("INPUT_LIMIT", "Bridge request too large.")
+    # Use a private disposable home, including when the host has cloud config files.
+    with tempfile.TemporaryDirectory(prefix=".pocket-", dir=ROOT) as home:
+        env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": home, "TMPDIR": home, "LANG": "C.UTF-8"}
+        try:
+            p = subprocess.run([sys.executable, "-I", "-B", str(path)], cwd=APP, env=env, input=data,
+                               capture_output=True, timeout=60)
+        except subprocess.TimeoutExpired:
+            raise Refusal("DEADLINE_EXCEEDED", "Pocket bridge timed out.", 124) from None
+    replies = []
     for line in p.stdout.splitlines():
-        try: r = json.loads(line)
-        except Exception: continue
-        if r.get("id") == 2:
-            res = r.get("result", {})
-            text = res.get("content",[{}])[0].get("text","") if res.get("content") else ""
-            try: return json.loads(text)
-            except Exception: return {"raw": text, "isError": res.get("isError")}
-    return {"error":"no MCP response","stderr":p.stderr[-500:],"stdout":p.stdout[-500:]}
+        try:
+            msg = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(msg, dict) and msg.get("id") == 2 and msg.get("jsonrpc") == "2.0":
+            replies.append(msg)
+    if p.returncode or len(replies) != 1 or "error" in replies[0]:
+        raise Refusal("BRIDGE_FAILED", "No unique successful bridge reply.", 4)
+    value = replies[0].get("result")
+    if not isinstance(value, dict) or value.get("isError"):
+        raise Refusal("BRIDGE_REFUSED", "Bridge declined the request.")
+    result = value.get("structuredContent")
+    if not isinstance(result, dict):
+        try:
+            result = json.loads(value["content"][0]["text"])
+        except (ValueError, TypeError, KeyError, IndexError):
+            raise Refusal("INVALID_RESPONSE", "Bridge returned malformed content.", 4) from None
+    if not isinstance(result, (dict, list)):
+        raise Refusal("INVALID_RESPONSE", "Expected a JSON object or list.", 4)
+    return result
+
+
+def inventory():
+    info = core.manifest()
+    result = {"catalog_available": DB.is_file(), "bridge_present": (APP / "MCPLaunch.py").is_file(),
+              "offline": {"registered": len(info["tools"]), "node_on_path": bool(core.node_runtime()),
+                          "source_sha256": info["digest"], "packs": dict(Counter(t["pack"] for t in info["tools"]))},
+              "total": None, "executable": None, "references": None, "registry": None}
+    if DB.is_file():
+        counts = {r["kind"]: r["n"] for r in rows("SELECT kind,count(*) n FROM records GROUP BY kind")}
+        result.update(counts)
+        result["total"] = sum(counts.values())
+        result["executable"] = counts.get("local", 0) + counts.get("remote", 0)
+        result["references"] = result["total"] - result["executable"]
+        refs = rows("SELECT idx,name,installed_path,invoke_status,entrypoint FROM invoke_registry")
+        classes = Counter(activation.category(r) for r in refs)
+        valid = set()
+        for rec in refs:
+            if activation.category(rec) == "declared_active":
+                act = activation.inspect(rec, ACTIVATED)
+                if act and not act.get("broken"):
+                    valid.add(act["dir"])
+        result["registry"] = {"rows": len(refs), "classes": dict(classes),
+                              "distinct_valid_smoke_paths": len(valid), "dispatched": 0}
+    return result
+
+
+def local_rows(query="", kind=None):
+    if kind not in (None, "local"):
+        return []
+    words = query.casefold().split()
+    matches = []
+    for t in core.manifest()["tools"]:
+        if all(w in (t["id"] + " " + t["title"]).casefold() for w in words):
+            matches.append({"name": t["id"], "kind": "local", "description": t["title"],
+                            "origin": "ultra_offline", "permission": "local_compute"})
+    return matches
+
+
+def registry_search(a):
+    q = "%" + a.query + "%"
+    sql = """SELECT r.idx,r.kind,r.name,r.description,r.origin,r.url,r.status,
+             f.class AS ref_class,f.installed_status,i.invoke_status,i.installed_path,i.blocker
+             FROM records r LEFT JOIN ref_install f ON f.idx=r.idx
+             LEFT JOIN invoke_registry i ON i.idx=r.idx
+             WHERE (r.name LIKE ? OR r.description LIKE ? OR r.origin LIKE ?)"""
+    args = [q, q, q]
+    if a.kind:
+        sql += " AND r.kind=?"
+        args.append(a.kind)
+    sql += " ORDER BY CASE WHEN r.name=? THEN 0 WHEN r.kind='local' THEN 1 WHEN r.kind='remote' THEN 2 ELSE 3 END,r.idx LIMIT ?"
+    return rows(sql, [*args, a.query, a.limit])
+
+
+def run_ref(a):
+    """An unrecognized registry ID never gets passed to another execution mechanism."""
+    if a.id.isdecimal():
+        if len(a.id) > 18:
+            raise Refusal("INVALID_ID", "Registry ID too long.")
+        found = rows("SELECT * FROM invoke_registry WHERE idx=?", (int(a.id),))
+    else:
+        found = rows("SELECT * FROM invoke_registry WHERE name=? ORDER BY idx", (a.id,))
+    if not found:
+        col = "idx" if a.id.isdecimal() else "name"
+        matches = rows("SELECT idx,kind,name FROM records WHERE " + col + "=? AND kind IN ('local','remote')", (a.id,))
+        if len(matches) != 1:
+            raise Refusal("NOT_FOUND", "No unique registry entry or bound route.")
+        return bound(matches[0]["name"], a.arguments, a.run, matches[0]["kind"])
+    rec = found[0]
+    active = activation.category(rec) == "declared_active"
+    act = activation.inspect(rec, ACTIVATED) if active else None
+    ambiguous = len(found) > 1
+    runnable = bool(not ambiguous and act and not act.get("broken"))
+    out = {"record": rec, "invoke_command": f"pocket.py invoke {rec['idx']} --run",
+           "exec": {"runnable": runnable, "entrypoint": act, "scope": "health_check_only"}}
+    if ambiguous:
+        out["name_matches"] = [{"idx": r["idx"], "invoke_status": r["invoke_status"]} for r in found]
+    if not a.run:
+        return output(out)
+    problem, code = None, 3
+    if ambiguous:
+        problem, code = "Ambiguous name. Use the numeric registry ID.", 2
+    elif not active:
+        problem = "No activated venv permission. Check the registry blocker or host requirement."
+    elif not act:
+        problem = "No supported activated smoke entrypoint."
+    elif act.get("broken"):
+        problem, code = act["broken"], 4
+    elif a.arguments is not None:
+        problem = "Smoke checks do not take calculation arguments."
+    if problem:
+        out.update(run_refusal=activation.refuse(rec, problem), run_error=problem)
+        return output(out, code)
+    out["run"] = activation.smoke(act, a.timeout, a.extra)
+    return output(out, out["run"]["exit_code"])
+
+
+def bound(route, arguments, run, kind=None):
+    if route.startswith("ultra."):
+        if not run and arguments is None:
+            return core.local("offline.describe", {"id": route})
+        args = core.read_json(arguments) if arguments is not None else {}
+        return core.local("offline.call", {"id": route, "args": args, "mode": "execute" if run else "plan"})
+    if kind is None and DB.is_file():
+        match = rows("SELECT kind FROM records WHERE name=? AND kind IN ('local','remote')", (route,))
+        if len(match) != 1:
+            raise Refusal("NOT_FOUND", "Select an exact bound route from the catalog.")
+        kind = match[0]["kind"]
+    # Retain the original execute interface for verified standalone app installations.
+    if kind is None and not (APP / "MCPLaunch.py").is_file():
+        raise Refusal("BRIDGE_UNAVAILABLE", "Restore the reviewed body for original routes.", 4)
+    args = core.read_json(arguments) if arguments is not None else {}
+    result = mcp_call("pocket_execute", {"route": route, "arguments": args, "mode": "execute" if run else "plan"})
+    bad = isinstance(result, dict) and (result.get("error") or result.get("status") in ("REFUSED", "FAILED", "UNBOUND"))
+    return output(result, 3 if bad else 0)
+
+
+def parse():
+    ap = argparse.ArgumentParser(description=__doc__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for key in ("counts", "refs"):
+        sub.add_parser(key)
+    for key, default in (("search", 10), ("routes", 20), ("routes-list", 50)):
+        parser = sub.add_parser(key)
+        parser.add_argument("--limit", type=int, default=default)
+        if key != "routes-list":
+            parser.add_argument("query")
+        if key != "routes":
+            parser.add_argument("--kind")
+        if key == "routes-list":
+            parser.add_argument("--invocable", action="store_true")
+    sub.add_parser("get").add_argument("name")
+    e = sub.add_parser("execute")
+    e.add_argument("route")
+    e.add_argument("arguments")
+    e.add_argument("--plan", action="store_true")
+    iv = sub.add_parser("invoke")
+    iv.add_argument("id")
+    iv.add_argument("--run", action="store_true")
+    iv.add_argument("--args", dest="arguments", help="JSON calculation arguments or - for stdin")
+    iv.add_argument("--timeout", type=float, default=300, help="Smoke health check deadline, 0–900 seconds")
+    core.configure(sub)
+    skill_audit.configure_parser(sub)
+    argv = sys.argv[1:]
+    extra = []
+    if argv[:1] == ["invoke"] and "--" in argv:
+        n = argv.index("--")
+        extra, argv = argv[n+1:], argv[:n]
+    a = ap.parse_args(argv)
+    a.extra = extra
+    if not 1 <= getattr(a, "limit", 1) <= 500:
+        raise Refusal("INVALID_LIMIT", "Use a limit of 1 to 500.")
+    return a
+
 
 def main():
-    ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("counts")
-    sub.add_parser("refs")
-    s = sub.add_parser("search"); s.add_argument("query"); s.add_argument("--kind"); s.add_argument("--limit",type=int,default=10)
-    g = sub.add_parser("get"); g.add_argument("name")
-    r = sub.add_parser("routes"); r.add_argument("query"); r.add_argument("--limit",type=int,default=20)
-    e = sub.add_parser("execute"); e.add_argument("route"); e.add_argument("arguments"); e.add_argument("--plan",action="store_true")
-    iv = sub.add_parser("invoke"); iv.add_argument("id"); iv.add_argument("rest",nargs=argparse.REMAINDER,help="[--run] [--timeout SECONDS] [-- entrypoint-args...]")
-    rl = sub.add_parser("routes-list"); rl.add_argument("--invocable",action="store_true"); rl.add_argument("--kind"); rl.add_argument("--limit",type=int,default=50)
-    a = ap.parse_args()
-    if a.cmd == "counts":
-        out = {r["kind"]:r["n"] for r in rows("SELECT kind,count(*) n FROM records GROUP BY kind ORDER BY n DESC")}
-        out["total"] = sum(out.values()); out["executable"] = out.get("local",0)+out.get("remote",0)
-        out["references"] = out["total"]-out["executable"]; print(json.dumps(out,indent=1))
-    elif a.cmd == "refs":
-        print(json.dumps(rows("SELECT class,installed_status,count(*) n FROM ref_install GROUP BY class,installed_status"),indent=1))
-    elif a.cmd == "search":
-        q = f"%{a.query}%"
-        sql = "SELECT records.idx,records.kind AS kind,records.name AS name,records.description,records.origin,records.url,records.status,ref_install.class AS ref_class,ref_install.installed_status,invoke_registry.invoke_status,invoke_registry.installed_path,invoke_registry.blocker FROM records LEFT JOIN ref_install ON ref_install.idx=records.idx LEFT JOIN invoke_registry ON invoke_registry.idx=records.idx WHERE (records.name LIKE ? OR records.description LIKE ? OR records.origin LIKE ?)"
-        args=[q,q,q]
-        if a.kind: sql += " AND records.kind=?"; args.append(a.kind)
-        sql += " ORDER BY CASE records.kind WHEN 'local' THEN 0 WHEN 'remote' THEN 1 ELSE 2 END, records.idx LIMIT ?"; args.append(a.limit)
-        print(json.dumps(rows(sql,args),indent=1))
-    elif a.cmd == "get":
-        print(json.dumps(rows("SELECT * FROM records WHERE name=?", (a.name,)),indent=1))
-    elif a.cmd == "routes":
-        print(json.dumps(mcp_call("pocket_execution_routes",{"query":a.query,"limit":a.limit}),indent=1)[:8000])
-    elif a.cmd == "invoke":
-        # Manual parse of REMAINDER: argparse nargs=* cannot take trailing
-        # entrypoint args after --run/--timeout.
-        a.run, a.timeout, a.args = False, 300.0, []
-        rest = list(a.rest); i = 0
-        while i < len(rest):
-            t = rest[i]
-            if t == "--":
-                a.args += rest[i+1:]; break
-            elif t == "--run":
-                a.run = True
-            elif t == "--timeout" and i + 1 < len(rest):
-                i += 1; a.timeout = float(rest[i])
-            elif t.startswith("--timeout="):
-                a.timeout = float(t.split("=", 1)[1])
-            else:
-                a.args.append(t)
-            i += 1
-        if a.id.isdigit():
-            found = rows("SELECT * FROM invoke_registry WHERE idx=?", (int(a.id),))
-        else:
-            found = rows("SELECT * FROM invoke_registry WHERE name=? ORDER BY idx", (a.id,))
-        if not found:
-            # bound local/remote route?
-            print(json.dumps(mcp_call("pocket_execute",{"route":a.id,"arguments":{},"mode":"plan"}),indent=1)); return
-        rec = found[0]
-        act = venv_entrypoint(rec)
-        runnable = bool(act and not act.get("broken")
-                        and str(rec.get("invoke_status","")).startswith("invocable_now")
-                        and rec.get("invoke_status") != "invocable_now_muse_native_or_connected")
-        out = {"record":rec,"invoke_command":f"pocket.py invoke {rec['idx']} --run",
-               "exec":{"runnable":runnable,"entrypoint":act},
-               "note":"--run executes only an activated venv smoke entrypoint (scrubbed env, offline/synthetic). Quarantined/blocked/non-venv items are refused with the exact registry blocker; invocable_now_muse_native_or_connected and public_api_no_key items route via Muse native/connected or public API, not venv exec."}
-        if len(found) > 1:
-            out["name_matches"] = [{"idx":r["idx"],"invoke_status":r["invoke_status"]} for r in found]
-        if a.run:
-            extra = a.args
-            if len(found) > 1 and len({(r["invoke_status"], r.get("entrypoint")) for r in found}) > 1:
-                out["run_refusal"] = invoke_refusal(rec, "ambiguous name matches multiple registry records with different status/entrypoint; invoke by idx")
-                out["run_error"] = out["run_refusal"]["reason"]
-                print(json.dumps(out,indent=1)); sys.exit(2)
-            if not runnable:
-                if act and act.get("broken"):
-                    reason = act["broken"]
-                elif rec.get("invoke_status") == "invocable_now_muse_native_or_connected":
-                    reason = "invocable via Muse native/connected implementation, no activated venv entrypoint to exec"
-                elif rec.get("invoke_status") == "public_api_no_key":
-                    reason = "invocable via public API (no key), no activated venv entrypoint to exec"
-                elif str(rec.get("invoke_status","")).startswith("invocable_now"):
-                    reason = "marked invocable_now but has no activated venv entrypoint (use pocket.py routes/execute for bound routes)"
-                else:
-                    reason = "not activated/invocable; refusing to run quarantined/blocked item"
-                out["run_refusal"] = invoke_refusal(rec, reason)
-                out["run_error"] = reason
-                print(json.dumps(out,indent=1))
-                sys.exit(4 if (act and act.get("broken")) else 3)
-            missing = [p for p in (act["python"], act["smoke"]) if not Path(p).exists()]
-            if missing or not os.access(act["python"], os.X_OK):
-                out["run_refusal"] = invoke_refusal(rec, f"activated entrypoint missing/not executable: {missing or act['python']}")
-                out["run_error"] = out["run_refusal"]["reason"]
-                print(json.dumps(out,indent=1)); sys.exit(4)
-            out["run"] = run_venv_entrypoint(act, extra, a.timeout)
-            print(json.dumps(out,indent=1))
-            sys.exit(out["run"]["exit_code"])
-        print(json.dumps(out,indent=1))
-    elif a.cmd == "routes-list":
-        sql="SELECT idx,kind,name,invoke_status,installed_path,blocker FROM invoke_registry WHERE 1=1"; args=[]
-        if a.invocable: sql+=" AND (invoke_status LIKE 'invocable_now%' OR invoke_status='public_api_no_key')"
-        if a.kind: sql+=" AND kind=?"; args.append(a.kind)
-        sql+=" ORDER BY idx LIMIT ?"; args.append(a.limit)
-        print(json.dumps(rows(sql,args),indent=1))
-    elif a.cmd == "execute":
-        print(json.dumps(mcp_call("pocket_execute",{"route":a.route,"arguments":json.loads(a.arguments),
-              "mode":"plan" if a.plan else "execute"}),indent=1))
+    a = parse()
+    if hasattr(a, "handler"):
+        return a.handler(a)
+    if a.cmd in ("counts", "doctor"):
+        return output(inventory())
+    if a.cmd == "refs":
+        return output(rows("SELECT class,installed_status,count(*) n FROM ref_install GROUP BY class,installed_status"))
+    if a.cmd == "get":
+        if a.name.startswith("ultra."):
+            return core.local("offline.describe", {"id": a.name})
+        if a.name.isdecimal():
+            return output(rows("SELECT * FROM records WHERE idx=?", (int(a.name),)))
+        return output(rows("SELECT * FROM records WHERE name=?", (a.name,)))
+    if a.cmd == "search":
+        legacy = registry_search(a) if DB.is_file() else []
+        found = local_rows(a.query, a.kind)
+        if legacy and not a.query.startswith("ultra."):
+            return output((legacy + found)[:a.limit])
+        return output((found + legacy)[:a.limit])
+    if a.cmd == "routes":
+        if a.query.startswith("ultra.") or not (APP / "MCPLaunch.py").is_file():
+            return output(local_rows(a.query)[:a.limit])
+        return output(mcp_call("pocket_execution_routes", {"query": a.query, "limit": a.limit}))
+    if a.cmd == "routes-list":
+        if not DB.is_file() or a.kind == "local":
+            return output(local_rows(kind=a.kind)[:a.limit] if not a.invocable or core.node_runtime() else [])
+        sql = "SELECT idx,kind,name,invoke_status,installed_path,blocker FROM invoke_registry WHERE 1=1"
+        args = []
+        if a.invocable:
+            states = sorted(activation.ACTIVE | activation.HOST)
+            sql += " AND idx NOT IN (7879,7887) AND invoke_status IN (" + ",".join("?" for _ in states) + ")"
+            args.extend(states)
+        if a.kind:
+            sql += " AND kind=?"
+            args.append(a.kind)
+        return output(rows(sql + " ORDER BY idx LIMIT ?", args + [a.limit]))
+    if a.cmd == "invoke":
+        if not math.isfinite(a.timeout) or not 0 < a.timeout <= 900:
+            raise Refusal("TIMEOUT_INVALID", "Use a finite smoke timeout above zero up to 900 seconds.")
+        if a.id.startswith("ultra."):
+            if a.extra:
+                raise Refusal("INPUT_INVALID", "Use --args for a local calculation.")
+            return bound(a.id, a.arguments, a.run)
+        return run_ref(a)
+    if a.cmd == "execute":
+        return bound(a.route, a.arguments, not a.plan)
+    return core.command(a)
 
-if __name__ == "__main__": main()
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Refusal as e:
+        sys.exit(output({"status": "REFUSED", "error_code": e.code, "detail": str(e)}, e.status))
+    except (sqlite3.Error, OSError, ValueError, OverflowError, RuntimeError):
+        sys.exit(output({"status": "REFUSED", "error_code": "LOCAL_ERROR",
+                         "detail": "Check the local files, registry schema and arguments."}, 4))
