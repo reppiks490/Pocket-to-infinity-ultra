@@ -189,7 +189,12 @@ def registry_search(a):
              FROM selected s JOIN r ON r.idx=s.idx
              LEFT JOIN f ON f.idx=r.idx LEFT JOIN i ON i.idx=r.idx
              ORDER BY s.rank,r.idx"""
-    result = rows(sql, [*args, a.limit])
+    try:
+        result = rows(sql, [*args, a.limit])
+    except (sqlite3.Error, UnicodeError):
+        # A malformed TEXT value or failed query cannot establish a clean
+        # discovery result. Do not echo catalog bytes or partial results.
+        raise Refusal("CATALOG_QUERY_FAILED", "Registry search could not read consistent text results.", 4) from None
     # SQLite storage classes are not guaranteed by a declared TEXT affinity.
     # Preserve the result ID while masking malformed metadata instead of
     # emitting binary values or breaking the JSON discovery response.

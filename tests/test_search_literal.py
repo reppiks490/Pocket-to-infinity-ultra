@@ -148,3 +148,19 @@ class LiteralSearch(unittest.TestCase):
             self.assertIsNone(row[key])
         self.assertEqual(set(row["nontext_metadata_fields"]),{"description","url","installed_path","ref_class"})
         json.dumps(row,allow_nan=False)
+
+    def test_invalid_utf8_metadata_refuses_without_partial_discovery(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("UPDATE records SET description=CAST(x'FF' AS TEXT) WHERE idx=5")
+        with self.assertRaises(pocket.Refusal) as err:
+            self.search("exact")
+        self.assertEqual(err.exception.code,"CATALOG_QUERY_FAILED")
+        self.assertEqual(self.search("under_score"),[3])
+
+    def test_invalid_utf8_identity_refuses_without_partial_discovery(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("UPDATE records SET name=CAST(x'FF' AS TEXT),description='exact' WHERE idx=5")
+        with self.assertRaises(pocket.Refusal) as err:
+            self.search("exact")
+        self.assertEqual(err.exception.code,"CATALOG_QUERY_FAILED")
+        self.assertEqual(self.search("under_score"),[3])
