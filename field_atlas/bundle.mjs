@@ -64,6 +64,19 @@ export function saveBundle(dir,record) {
     throw new Fault('DESTINATION','Use a new directory in a writable parent. Only trust a bundle with a complete checksum file.');
   }
 }
+export function savePack(dir,pack) {
+  demand(/^pocket-field-\d{4}-\d\d-\d\d\.zip$/.test(pack.filename) && pack.content instanceof Uint8Array &&
+    pack.bytes===pack.content.length && pack.sha256===digest(pack.content),'EXPORT','Invalid packaged output.');
+  try {
+    const folder=resolve(dir);
+    physical(folder);
+    const saved=write(folder,pack.filename,pack.content);
+    return {ok:true,saved,files:pack.files,omitted:pack.omitted};
+  } catch(e) {
+    if(e instanceof Fault) throw e;
+    throw new Fault('DESTINATION','Choose an existing, writable directory without a ZIP of the same name.');
+  }
+}
 export function saveOne(dir,record) {
   const file=record?.result?.file;
   demand(record?.ok && record.receipt.scope==='offline' && file &&

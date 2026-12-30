@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-import {saveOne,saveBundle} from './bundle.mjs';
+import {saveOne,saveBundle,savePack} from './bundle.mjs';
+import {fieldPack} from './lib/pack.mjs';
 import {VERSION,Fault,demand,plain} from './lib/core.mjs';
 import {parseJSON,MAX_BYTES,safeError} from './lib/engine.mjs';
 import {loadAtlas,pins} from './runtime.mjs';
 import {serve} from './protocol.mjs';
 
-const help='Usage: node field.mjs [--pocket] list | get NAME | example NAME | doctor | search WORDS | ask QUESTION | plan QUESTION | call NAME | flow | mcp\n'+
-  'For call and flow, supply JSON on stdin. Ask and plan accept {"text":"...","context":{}} on stdin instead of words.\n'+
+const help='Usage: node field.mjs [--pocket] list | get NAME | example NAME | doctor | search WORDS | ask QUESTION | plan QUESTION | call NAME | flow | pack --out DIR | mcp\n'+
+  'For call, pack and flow, supply JSON on stdin. Ask and plan accept {"text":"...","context":{}} on stdin instead of words.\n'+
   'Use --out EXISTING_DIRECTORY for a single generated file or flow --out NEW_DIRECTORY for a complete bundle.';
 async function input() {
   let length=0;
@@ -29,7 +30,7 @@ async function main() {
   const mode=args.shift();
   let dir=null;
   if(args.length>=2 && args.at(-2)==='--out') {
-    demand(['call','ask','example','flow'].includes(mode),'USAGE','Use --out with call, ask, example or flow.');
+    demand(['call','ask','example','flow','pack'].includes(mode),'USAGE','Use --out with call, ask, example, pack or flow.');
     dir=args.pop();args.pop();
   }
   const base=loadAtlas();
@@ -45,6 +46,10 @@ async function main() {
   }
   let result;
   if(mode==='mcp' && !args.length) return serve(api);
+  if(mode==='pack' && !args.length) {
+    demand(dir,'DESTINATION','Supply --out with an existing directory to save the field ZIP.');
+    console.log(JSON.stringify(savePack(dir,await fieldPack(base,await input()))));return;
+  }
   if(mode==='list' && !args.length) result=api.list();
   else if(mode==='doctor' && !args.length) {
     const probe=await api.call('field.distance',{from:{lat:0,lon:0},to:{lat:0,lon:90}});

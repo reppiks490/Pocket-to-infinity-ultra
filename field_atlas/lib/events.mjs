@@ -136,7 +136,7 @@ export function series(p,date,days) {
 export function nightRange(p,date) {
   const a=pickLocal(date,'12:00',p.zone);
   const next=shiftDay(date,1);
-  const b=pickLocal(next,'12:00',p.zone);
+  const b=pickLocal(next,'12:00',p.zone,undefined,true);
   return [a,b];
 }
 export function night(p,date,{sunBelow=-18,moonBelow=0,minMinutes=0}={}) {

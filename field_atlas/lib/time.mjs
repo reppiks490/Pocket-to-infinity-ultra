@@ -85,16 +85,16 @@ function periods(start,end,zone) {
   return out;
 }
 
-export function localChoices(date,time,zone) {
-  const n=dayNumber(date),target=n+clockValue(time),choices=[];
+export function localChoices(date,time,zone,internal=false) {
+  const n=dayNumber(date,internal),target=n+clockValue(time),choices=[];
   for(const {from,to,offset} of periods(n-DAY,n+2*DAY,zone)) {
     const t=target-offset*MIN;
     if (t>=from && t<to) choices.push({...atTime(t,zone),offsetMinutes:offset});
   }
   return {zone,date,time,kind:choices.length===0?'gap':choices.length>1?'fold':'unique',choices};
 }
-export function pickLocal(date,time,zone,fold) {
-  const result=localChoices(date,time,zone);
+export function pickLocal(date,time,zone,fold,internal=false) {
+  const result=localChoices(date,time,zone,internal);
   demand(result.kind!=='gap','CLOCK_GAP','That local time does not exist. Choose a different time.');
   demand(result.kind!=='fold' || fold==='earlier' || fold==='later','CLOCK_FOLD',
     'The clock shows that time twice. Select earlier or later.',{choices:result.choices});
