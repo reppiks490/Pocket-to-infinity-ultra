@@ -147,7 +147,10 @@ def audit(filename):
         issues |= any(coverage[k] for k in ("bound_without_invoke_ids", "reference_without_ref_ids", "bound_reference_overlap_ids"))
         return {"schema_version": 1, "snapshot_sha256": measured, "snapshot_bytes": before[2], "status": "REVIEW" if issues else "CONSISTENT",
                 "tables": counts, "relations": relations, "coverage": coverage, "name_resolution": name_resolution, "execution_verified": False,
-                "scope": "structural_snapshot_only"}
+                "scope": "structural_snapshot_only",
+                # Read-only SQLite integrity_check does not certify arbitrary CHECK constraints.
+                "sqlite_checks": {"integrity_check": "ok", "foreign_key_check": "ok",
+                                  "check_constraints": "not_verified"}}
     except AuditRefusal:
         raise
     except (OSError, sqlite3.Error, ValueError, RuntimeError, AttributeError):

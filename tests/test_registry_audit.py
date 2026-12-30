@@ -199,3 +199,19 @@ class RegistryAudit(unittest.TestCase):
         with self.assertRaises(audit.AuditRefusal) as err:
             audit.audit(self.db)
         self.assertIn("integrity",str(err.exception))
+
+    def test_readonly_check_constraint_limitation_is_explicit(self):
+        self.write("CREATE TABLE ancillary(x INTEGER CHECK(x>0));"
+                   "PRAGMA ignore_check_constraints=ON; INSERT INTO ancillary VALUES(-1);")
+        from contextlib import closing
+        with closing(sqlite3.connect(self.db)) as db:
+            self.assertNotEqual(db.execute("PRAGMA integrity_check(1)").fetchall(),[("ok",)])
+        with closing(sqlite3.connect(self.db.as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
+            db.execute("PRAGMA trusted_schema=OFF")
+            db.execute("PRAGMA query_only=ON")
+            self.assertEqual(db.execute("PRAGMA integrity_check(1)").fetchall(),[("ok",)])
+        result=audit.audit(self.db)
+        self.assertEqual(result["status"],"CONSISTENT")
+        self.assertEqual(result["sqlite_checks"],{"integrity_check":"ok","foreign_key_check":"ok",
+                                                   "check_constraints":"not_verified"})
+        self.assertFalse(result["execution_verified"])
