@@ -1,0 +1,47 @@
+{
+  "observed_at": "2026-12-30T10:53:00Z",
+  "kind": "upstream_version_and_api_contract",
+  "baseline": "f9d602599aa9fd82262e230909b22c90e7543046",
+  "runtime_version": "3.12.16",
+  "reference": "python/cpython@v3.12.16",
+  "source_pins": [
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Doc/library/ast.rst",
+      "blob_sha": "6a98d9b3c1167ef6d4543f37ca229a4f40e0afe4"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Doc/library/tomllib.rst",
+      "blob_sha": "521a7a17fb3e8bc9984e0d875ba7a3c89de231d8"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/LICENSE",
+      "blob_sha": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Include/patchlevel.h",
+      "blob_sha": "925a7018e0558f731d19566b19a88bfb90be3c5c"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Lib/tomllib/_parser.py",
+      "blob_sha": "710ad10c02427001e608f2d4dc9bf0b04174e117"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Lib/ast.py",
+      "blob_sha": "6d9785cc48e40cd307b87faaefa6c0ce106fcd21"
+    }
+  ],
+  "confirmed": {
+    "ast": "Abstract syntax tree parsing; source line indices are one-based; column offsets count UTF-8 bytes, not Unicode code points. Grammar can change by runtime version.",
+    "tomllib": "Standard library TOML 1.0 parser introduced in 3.11. Read only; temporal values map to Python date/time/datetime objects rather than plain JSON strings.",
+    "license": "CPython documentation/software PSF-2.0; inspected tomllib parser header declares MIT. Do not treat the entire distribution as MIT."
+  },
+  "integration_contract": [
+    "Use only bounded caller-provided text and static parsing; never execute or import supplied source.",
+    "For AST source spans report line coordinates and explicit byte units; do not use byte columns as character indices.",
+    "Do not represent TOML dates as untagged JSON numbers or silently discard timezone semantics. Validate finite numbers and bounded data structures.",
+    "No module installation needed for compatible CPython; use an actual runtime check before claiming support."
+  ],
+  "limitations": [
+    "Source documentation and license metadata only; no code copied, downloaded package, new native route, runtime execution or host activation in this check."
+  ]
+}
