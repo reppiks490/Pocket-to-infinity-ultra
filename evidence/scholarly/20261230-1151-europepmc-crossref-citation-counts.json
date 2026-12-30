@@ -1,0 +1,62 @@
+{
+  "observed_at": "2026-12-30T11:51:00Z",
+  "purpose": "Cross-provider exact DOI identity vs provider-specific citation counts.",
+  "executions": [
+    {
+      "route": "europepmc.search",
+      "arguments": {
+        "query": "DOI:10.1136/bmj.n71",
+        "limit": 2
+      },
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1136%2Fbmj.n71&pageSize=2&format=json",
+      "input_sha256": "05a75c593c7a7d588834e6c1a39feaa7c5bb565dfbca20d4bee6e0c9ba721fd8",
+      "result_sha256": "1172b5efec953a4d0355fda5ecf32107b881f8fa2c8999cd3dc7406897a6a28c",
+      "record": {
+        "id": "33782057",
+        "source": "MED",
+        "doi": "10.1136/bmj.n71",
+        "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews.",
+        "journal": "BMJ",
+        "year": "2021",
+        "citedByCount": 75541,
+        "isOpenAccess": "Y"
+      }
+    },
+    {
+      "route": "crossref.work",
+      "arguments": {
+        "doi": "10.1136/bmj.n71"
+      },
+      "source": "https://api.crossref.org/works/10.1136%2Fbmj.n71",
+      "input_sha256": "9b53330d0afbff1483d4b33e2bc8a427ef14c17880e9b191d55115a2ac568e53",
+      "result_sha256": "5e84cf6dcf3297679d170f3f507c27a1bdc7801b95f7a366a2c2498fa2c2fa9d",
+      "record": {
+        "doi": "10.1136/bmj.n71",
+        "title": [
+          "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews"
+        ],
+        "date": [
+          [
+            2021,
+            3,
+            29
+          ]
+        ],
+        "journal": [
+          "BMJ"
+        ],
+        "type": "journal-article",
+        "citedByCount": 108503
+      }
+    }
+  ],
+  "checks": {
+    "doi_match": true,
+    "title_match_after_removing_final_period": true,
+    "year_match": true,
+    "journal_match": true,
+    "citation_counts_differ": true
+  },
+  "interpretation": "Both providers identify the same work. Their citation counts differ (75541 vs 108503); do not treat counts as interchangeable or sum them. Provider-reported access flag is not permission to retrieve or redistribute full text. Date precision differs between year-only and explicit date.",
+  "scope": "Bibliographic metadata only. No article text, medical claims, new native route or host activation."
+}
