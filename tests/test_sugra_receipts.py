@@ -105,4 +105,19 @@ class ConnectorReceipts(unittest.TestCase):
         with patch.object(m.urllib.request,"build_opener",return_value=opener),patch.object(m,"read_json_response",return_value={}),patch.object(m,"add_surrogate_to_request",side_effect=broker),contextlib.redirect_stdout(io.StringIO()):
             m.fetch("/fixture",auth=True)
         self.assertEqual(opener.open.call_args.args[0].get_header("Host"),"sugra.ai")
+    def test_transport_setup_exit_does_not_echo_diagnostics(self):
+        for error in (KeyError("synthetic marker"),SystemExit("synthetic marker")):
+            with self.subTest(error=type(error).__name__):
+                self.assertEqual(self.fake(error=error),(1,{"error_code":"INVALID_RESPONSE"}))
+    def test_http_error_cleanup_failure_stays_redacted(self):
+        err=urllib.error.HTTPError("https://example.invalid",429,"fixture",None,io.BytesIO(b"private marker"))
+        with patch.object(err,"close",side_effect=RuntimeError("private fixture")):
+            self.assertEqual(self.fake(error=err),(1,{"http_status":429,"error_code":"RATE_LIMITED"}))
+    def test_success_is_not_published_before_response_cleanup(self):
+        opener=MagicMock()
+        opener.open.return_value.__exit__.side_effect=SystemExit("private fixture")
+        with patch.object(m.urllib.request,"build_opener",return_value=opener),patch.object(m,"read_json_response",return_value={"ok":True}),contextlib.redirect_stdout(io.StringIO()) as out:
+            with self.assertRaises(SystemExit) as err:m.fetch("/fixture",auth=False)
+            self.assertEqual(err.exception.code,1)
+            self.assertEqual(json.loads(out.getvalue()),{"error_code":"INVALID_RESPONSE"})
 if __name__=="__main__": unittest.main()

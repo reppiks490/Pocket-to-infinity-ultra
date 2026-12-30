@@ -54,22 +54,19 @@ def fetch(path, auth):
             print(json.dumps({"error_code":"REQUEST_CHANGED"}))
             sys.exit(1)
     try:
+        # Publish only after successful context cleanup; an adapter's own exit
+        # must never become a raw command diagnostic or a second receipt.
+        payload = None
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
-            try:
-                payload = json.dumps(read_json_response(r), indent=1, ensure_ascii=True, allow_nan=False)
-            except (urllib.error.URLError, OSError):
-                raise
-            except (Exception, SystemExit):
-                # A host adapter may fail with diagnostic data or exit itself.
-                print(json.dumps({"error_code": "INVALID_RESPONSE"}))
-                sys.exit(1)
-            if len(payload) > 8000:
-                print(json.dumps({"error_code": "OUTPUT_LIMIT", "detail": "Request a smaller result."}))
-                sys.exit(1)
-            print(payload)
+            payload = json.dumps(read_json_response(r), indent=1, ensure_ascii=True, allow_nan=False)
+        if payload is None:
+            raise ValueError("missing response")
     except urllib.error.HTTPError as e:
+        try:
+            e.close()
+        except (Exception, SystemExit):
+            pass
         print(json.dumps({"http_status": e.code, "error_code": "RATE_LIMITED" if e.code == 429 else "HTTP_ERROR"}))
-        e.close()
         sys.exit(1)
     except RedirectRefused:
         print(json.dumps({"error_code": "REDIRECT_REFUSED"}))
@@ -77,9 +74,13 @@ def fetch(path, auth):
     except (urllib.error.URLError, OSError):
         print(json.dumps({"error_code": "TRANSPORT_UNAVAILABLE"}))
         sys.exit(1)
-    except (ValueError, TypeError, RuntimeError):
+    except (Exception, SystemExit):
         print(json.dumps({"error_code": "INVALID_RESPONSE"}))
         sys.exit(1)
+    if len(payload) > 8000:
+        print(json.dumps({"error_code": "OUTPUT_LIMIT", "detail": "Request a smaller result."}))
+        sys.exit(1)
+    print(payload)
 
 if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] == "health":
