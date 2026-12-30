@@ -61,4 +61,4 @@ The five-step comparison in [compare.json](../examples/compare.json) evaluated 1
 
 ## Remaining work
 
-Wave U2 is held for fresh explicit authorization. Its 20 reported candidates have no new activation evidence here. Free-key gateway enrollment is owner-controlled. Frontier downloads were deferred under the 40 GB free-space guardrail. Real body restore, validation of the owner registry, fresh ECC inspection and cross-platform testing remain open. See [restore constraints](RESTORE-SAFETY.md) and [skill triage](SKILL-AUDIT.md).
+The owner explicitly authorized the U2 batch on 2026-12-30 under the HANDOFF safety controls. The authorization receipt is `APPROVAL-WAVE-U2-2026-12-30.json`. Its 20 reported candidates have no new activation evidence here because the body archive and registry are absent from this checkout. Free-key gateway enrollment is owner-controlled. Frontier downloads were deferred under the 40 GB free-space guardrail. Real body restore, validation of the owner registry, fresh ECC inspection and cross-platform testing remain open. See [restore constraints](RESTORE-SAFETY.md) and [skill triage](SKILL-AUDIT.md).

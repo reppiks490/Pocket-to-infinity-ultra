@@ -11,7 +11,8 @@ capability, reach.
 - Invocable: 1,000 bound routes + 594 references + Sugra 149 (parallel wiring)
   + 13 keyless gateway tools (Phase 2) + 103 records / 26 artifacts Wave U1.
 - Disk: 118G free of 150G. Wave U1 venvs +8.03GB; frontier downloads +1.09GB.
-- `pocket.py invoke` prints registry record; entrypoint exec wiring still owed.
+- `pocket.py invoke` is implemented in the current ULTRA checkout. The offline
+  execution checkpoint is documented in `ULTRA-OFFLINE.md`.
 
 ## Phases
 
@@ -76,7 +77,7 @@ each wave; frontier activation waves join Phase 1 queue.
 1. U2 activation: frontier clean five (tradingmcp, TradingAgents,
    ai-hedge-fund, timesfm, barter-rs) + next Phase-1 pip-route items.
 2. Dà free keys: FMP, FactorWeave, Massive, Firecrawl (+87 tools).
-3. pocket.py invoke entrypoint exec wiring.
+3. Refresh the task skill as the U2 and frontier queues become available.
 4. Frontier wave 2 downloads from top-50 remainder + next queue.
 5. Skills-bundle prompt-injection vet (ECC 1,070 records / 1 artifact).
 
@@ -84,4 +85,4 @@ each wave; frontier activation waves join Phase 1 queue.
 
 The [offline runtime and evidence](ULTRA-OFFLINE.md) advance queue item 3 and provide the reusable scanner for item 5. A fresh checkout now runs 83 first-party calculations through Python or stdio MCP without downloading the body. Registry health checks remain separate from actual calculation receipts. [Skill triage](SKILL-AUDIT.md) and [safe restoration](RESTORE-SAFETY.md) have independent tests.
 
-Items 1, 2 and 4 remain pending approval, owner connections and sufficient free space respectively. The new queue command reads sample IDs from the U2 report. No registry or activation changes. The ECC and ruflo bundle files were unavailable for a new scan.
+The owner explicitly authorized U2 under the HANDOFF safety controls on 2026-12-30. Its authorization receipt is `reports/APPROVAL-WAVE-U2-2026-12-30.json`. U2 activation remains unexecuted because this checkout has no body archive, catalog database, or installed candidates. No registry or activation changes were made. Item 2 still needs owner-controlled gateway connections. Frontier download work remains subject to the 40 GB free-space guardrail. The ECC and ruflo bundle files were unavailable for a new scan.

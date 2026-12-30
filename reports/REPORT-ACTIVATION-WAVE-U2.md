@@ -1,18 +1,18 @@
-# Pocket Wave U2 activation — BLOCKED pending fresh explicit approval (2026-12-29)
+# Pocket Wave U2 activation — authorized; body unavailable (checkpoint 2026-12-30)
 
 ## Status
-Static verification only. NO downloaded code was installed, built, imported,
-or executed in this wave. A system execution-risk check on the context-file
-read prohibited running/installing/building/testing/importing the downloaded
-content without asking Dà plainly and waiting, and the U2 task protocol says:
-stop that batch and relay the exact question — do not bypass. Registry
-statuses are unchanged; GB added: 0; disk still 118G free of 150G.
 
-Note the tension for the parent agent: the task brief states Dà explicitly
-approved isolated-venv activation + sandboxed smokes (as executed in Wave 1 /
-U1), but the execution-risk check in this session still demands fresh
-explicit approval for this batch. That approval must come from Dà in chat
-before any install/run step.
+The original 2026-12-29 report stopped before installation or execution
+because a context execution-risk check asked for explicit approval. On
+2026-12-30, Dà explicitly directed execution of the ULTRA queue and named
+quarantine, scrubbed environment, no raw keys, and no live trading. The
+receipt is `APPROVAL-WAVE-U2-2026-12-30.json`.
+
+This checkout has no `index/catalog.sqlite`, no
+`ultra/phase1-activation-queue.jsonl`, no `references/installed/` artifacts,
+and no GitHub Release assets. U2 cannot be restored or registry-flipped here.
+No U2 package was installed, built, imported, or executed. Registry statuses
+remain unchanged and GB added remains 0. The workspace had 1.6 GiB free.
 
 ## Verified present (frontier clean five, no substitutions needed)
 All five are in `references/installed/frontier/` and in the registry
@@ -61,7 +61,7 @@ lockfile: activated/<dir>/requirements.lock.txt, wave, smoke_evidence},
 check): 8,346 invoke_registry rows; invocable_now 104,
 invocable_now_activated_venv 7, quarantined 3,104. No records flipped in U2 yet.
 
-## Protocol ready to run on approval
+## Protocol for the restored body
 Per item: flagged-code inspection first; isolated venv under
 `activated/<name>/`; TMPDIR on home disk (`ultra/tmp`, /tmp is 512MB tmpfs);
 wheel-only installs where possible (`--only-binary=:all:`), pinned deps +
@@ -69,13 +69,12 @@ wheel-only installs where possible (`--only-binary=:all:`), pinned deps +
 scrubbed env (no *_API_KEY etc.); no keys/orders/live trading; registry flip
 only on pass. barter-rs: published binary/crate or study-only, no forced
 build. timesfm: weights >10GB or unclear license = stop item, owner decision.
-429 = hard stop that provider. No GitHub writes, no Astra paths.
+429 = hard stop that provider. No writes to upstream package repositories;
+no Astra paths.
 
-## Question for Dà (exact, relay verbatim)
-The downloaded Pocket code for Wave U2 failed a system execution-risk check,
-which means processing it (installing/building/running it, even in isolated
-venvs with synthetic data, scrubbed env, and no keys or trading) can run code
-and needs your explicit go-ahead for this batch: the frontier five
-(tradingmcp, TradingAgents, ai-hedge-fund, timesfm, barter-rs) plus the next
-15 Phase-1 pip items listed in REPORT-ACTIVATION-WAVE-U2.md. Go ahead with
-the isolated-venv activation + sandboxed smoke tests for Wave U2?
+## Resumption condition
+
+Restore the verified body archive and registry snapshot, then confirm enough
+disk for the ranked batch. The CLI queue audit is read-only and reports
+authorization separately from catalog availability. It never dispatches or
+flips a registry row.
