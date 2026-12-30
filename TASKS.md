@@ -19,6 +19,8 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 | T-011 | Evidence-checked offline task planner and report bundles, standalone CLI and MCP | task-intelligence | P1 | — | claimed | Sol2 / Codex Pocket | — |
 | T-012 | Cross-pack runtime, native decision and evidence tools, mobile Atlas, offline chunk checks (rekeyed from Orbit branch-local T-011, independent of Sol2 and Astra) | offline-composition | P1 | 7991978 + ac6f699 | done | Orbit | model/orbit/T-012 · reports/ORBIT.md · next integrator review |
 
+| T-013 | Mobile Atlas PNG input, transform workflows, preview and checked local artifacts | offline-media | P1 | T-012 + portable_image | claimed | Orbit | model/orbit/T-013 |
+
 ## Owner decisions (Dà)
 - Repo visibility: flip Pocket-to-infinity-ultra to private.
 - timesfm 3.0 weights: non-commercial license — accept study-only or skip?
