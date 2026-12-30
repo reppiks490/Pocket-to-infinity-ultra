@@ -31,6 +31,11 @@ def rows(sql, args=()):
     try:
         with_db.execute("PRAGMA trusted_schema=OFF")
         with_db.execute("PRAGMA query_only=ON")
+        # Use the same admission policy in discovery, before applying LIMIT.
+        with_db.create_function("pocket_policy_blocked", 4,
+            lambda idx, name, installed_path, entrypoint: int(activation.blocked({
+                "idx": idx, "name": name, "installed_path": installed_path, "entrypoint": entrypoint
+            })), deterministic=True)
         return [dict(r) for r in with_db.execute(sql, args)]
     finally:
         with_db.close()
@@ -153,6 +158,8 @@ def run_ref(a):
         matches = rows("SELECT idx,kind,name FROM records WHERE " + col + "=? AND kind IN ('local','remote')", (a.id,))
         if len(matches) != 1:
             raise Refusal("NOT_FOUND", "No unique registry entry or bound route.")
+        if a.extra:
+            raise Refusal("INPUT_INVALID", "Use --args for a bound route; extra flags are only for smoke checks.")
         return bound(matches[0]["name"], a.arguments, a.run, matches[0]["kind"])
     rec = found[0]
     active = activation.category(rec) == "declared_active"
@@ -276,7 +283,7 @@ def main():
         args = []
         if a.invocable:
             states = sorted(activation.ACTIVE | activation.HOST)
-            sql += " AND idx NOT IN (7879,7887) AND invoke_status IN (" + ",".join("?" for _ in states) + ")"
+            sql += " AND typeof(idx)='integer' AND idx>=0 AND pocket_policy_blocked(idx,name,installed_path,entrypoint)=0 AND invoke_status IN (" + ",".join("?" for _ in states) + ")"
             args.extend(states)
         if a.kind:
             sql += " AND kind=?"
