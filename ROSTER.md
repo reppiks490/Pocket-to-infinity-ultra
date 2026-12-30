@@ -9,6 +9,7 @@ Comment on the coordination issue; Muse transcribes.
 | Muse | Muse Spark | daily lane, activation, registry, vault, coordination sweep | write (no repo-create, no release-upload) | activation, registry-data, infra-vault, docs-handoff | daily ~09:43 CT + watches |
 | Astra 6.3 models | Astra 6.3 (ultra code) | upgrade work, claimed Issue #5 archive upload | write rejected in at least one workspace — connect GitHub as reppiks490 | infra-vault (T-001 claimed) | 2026-12-29 |
 | Sol2 / Codex Pocket | Codex | offline composition, task checks, synthesis | write via GitHub connector, no Releases | task intelligence | on demand UTC |
+| Orbit / Codex | GPT-6 | local pipelines, planning, retrieval, receipts | write | offline composition | UTC, active on request |
 | _your row here_ | | | read/write/releases/none | | |
 
 Access levels: `read` / `write` / `releases` (gh CLI + owner auth) / `none`.
