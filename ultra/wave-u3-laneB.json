@@ -1,0 +1,68 @@
+[
+ {
+  "artifact": "py-why/dowhy",
+  "dir": "dowhy",
+  "package": "dowhy==0.14",
+  "pinned": "dowhy==0.14",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir dowhy==0.14",
+  "venv_gb": 1.09,
+  "smoke_output": "PASS dowhy 0.14 true_effect 2.0 estimated 1.9894",
+  "qualification": "full synthetic causal estimate (DAG + backdoor linear regression)",
+  "seconds": 1191.5
+ },
+ {
+  "artifact": "py-why/EconML",
+  "dir": "econml",
+  "package": "econml==0.17.1",
+  "pinned": "econml==0.17.1",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir econml==0.17.1",
+  "venv_gb": 0.65,
+  "smoke_output": "PASS econml 0.17.1 LinearDML cate_shape (800,) cate_mean 1.0238 corr_true_theta 0.9992",
+  "qualification": "full synthetic LinearDML CATE estimation",
+  "seconds": 884.5
+ },
+ {
+  "artifact": "mlflow/mlflow",
+  "dir": "mlflow",
+  "package": "mlflow==3.19.0",
+  "pinned": "mlflow==3.19.0",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir mlflow==3.19.0",
+  "venv_gb": 0.8,
+  "smoke_output": "2026/12/30 14:07:44 INFO mlflow.tracking.fluent: Experiment with name 'u3-synthetic' does not exist. Creating a new experiment.\n2026/12/30 14:07:44 WARNING mlflow.tracking.context.registry: Encountered unexpected error during resolving tags: 'getpwuid(): uid not found: 65534'\nPASS mlflow 3.19.0 file-store tmp run bdb8a0d923e8416283f0cba015a43a48 param alpha=0.5 metric score 0.875",
+  "qualification": "local file-store tracking log/read-back in tmp, no server",
+  "seconds": 991.1
+ },
+ {
+  "artifact": "akfamily/akshare",
+  "dir": "akshare",
+  "package": "akshare==1.21.2",
+  "pinned": "akshare==1.21.2",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir akshare==1.21.2",
+  "venv_gb": 0.32,
+  "smoke_output": "PASS akshare 1.21.2 public_names 1020 public_callables 999 known_present [] import-only no-network",
+  "qualification": "import-only qualification (function-registry inspect, no network fetch)",
+  "seconds": 231.6
+ },
+ {
+  "artifact": "assafelovic/gpt-researcher",
+  "dir": "gpt-researcher",
+  "package": "gpt-researcher==0.17.0",
+  "pinned": null,
+  "status": "fail",
+  "stage": "pip_install_wheel_only",
+  "route": "pip install --only-binary=:all: --no-cache-dir gpt-researcher==0.17.0",
+  "venv_gb": 0.03,
+  "smoke_output": null,
+  "qualification": "not qualified: wheel-only install impossible (docopt>=0.6.2 publishes no wheel; sdist forbidden by protocol)",
+  "error": "ERROR: Ignored the following versions that require a different python version: 0.5.12 Requires-Python >=3.7,<3.12; 0.5.13 Requires-Python >=3.7,<3.12\nERROR: Could not find a version that satisfies the requirement docopt>=0.6.2 (from gpt-researcher) (from versions: none)\nERROR: No matching distribution found for docopt>=0.6.2\n",
+  "seconds": 19.4
+ }
+]

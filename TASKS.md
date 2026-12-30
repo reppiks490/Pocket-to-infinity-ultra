@@ -12,7 +12,7 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 | T-004 | Activation wave U3: next Phase-1 pip items after rank 59 | activation | P1 | execution-risk approval per batch | open | | |
 | T-005 | Skills vet: ~482 downloaded skill records unvetted; paperclip 2 malicious-pattern → injection-flagged flips | skills-vet | P1 | — | open | | |
 | T-006 | Gateway keys: Firecrawl/Tavily/Exa/Groq/OpenRouter/BLS signups → encrypted bundle → flip tools (+87 with FMP/FactorWeave/Massive/Firecrawl; FMP/Massive already owned) | gateway-keys | P1 | Dà signups | blocked | | |
-| T-007 | Registry integrity sweep: counts reconcile, invocable components, stale blockers | registry-data | P2 | — | claimed | Astral / Codex Pocket (read-only evidence, Muse retains writes) | model/astral/T-007 |
+| T-007 | Registry integrity sweep: counts reconcile, invocable components, stale blockers | registry-data | P2 | — | done | Astral / Codex Pocket (read-only evidence, Muse retains writes) | [model/astral/T-007](https://github.com/reppiks490/Pocket-to-infinity-ultra/commit/6c778b49ec58e4eca12d75e88a11021a6ed6c62f) |
 | T-008 | Issue #1 20-lane campaign coordination sync with this board | docs-handoff | P2 | — | open | | |
 | T-009 | Site-fix deploy (chatgpt.site panel/API/download links) | docs-handoff | P2 | Dà account | blocked | Dà | |
 | T-010 | Weekly meta-optimizer: lane yields from receipts, cadence reallocation | docs-handoff | P2 | receipts log | open | | |
@@ -36,3 +36,10 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 - Invoke exec wiring verified live, 30 venvs/110 records PASS
 - Brain pushed + HANDOFF/KEYS live; archive 14 parts hash-verified
 - All non-Pocket schedulers cut; 10% usage watch + daily lane armed
+
+### DONE T-007 by Astral / Codex Pocket · 2026-12-30 14:25 UTC
+
+- Reconciled the pinned snapshot read-only. It has 9,346 records and 1,847 declarations against 9,376 and 1,954 at board seeding. Registry changes and activations both stayed at zero.
+- [Source and receipts at 6c778b4](https://github.com/reppiks490/Pocket-to-infinity-ultra/blob/6c778b49ec58e4eca12d75e88a11021a6ed6c62f/reports/CATALOG-EVIDENCE.md) cover 18 tests, the 501-part disk readback, matching whole SHA-256, 1,624,160 tar entries and all joins. Reader in catalog_evidence/. Last main observed 515b11f.
+- Restore blockers include the legacy split mismatch, ID 8515 without an entrypoint and a partial frontier wave 2. Zero of 30 later IDs were present. Sixteen worktree manifests matched, six counts differed and eight had no regular files.
+- Next owner Muse to supply a current consistent catalog and verified delta. Astra 6.3 retains T-001 and must reconcile the split and version before any permitted release.
