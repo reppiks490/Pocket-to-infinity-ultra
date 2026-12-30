@@ -28,7 +28,7 @@ def catalog_identity_valid(value):
                and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value))
 
 
-def rows(sql, args=()):
+def rows(sql, args=(), *, required_tables=()):
     if not DB.is_file() or DB.resolve() != DB:
         raise Refusal("CATALOG_UNAVAILABLE", "Restore the verified body for registry records. Offline ULTRA tools remain available.", 4)
     with_db = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True, timeout=5)
@@ -36,6 +36,11 @@ def rows(sql, args=()):
     try:
         with_db.execute("PRAGMA trusted_schema=OFF")
         with_db.execute("PRAGMA query_only=ON")
+        if required_tables:
+            with_db.execute("BEGIN")
+            kinds = dict(with_db.execute("SELECT name,type FROM pragma_table_list WHERE schema='main'"))
+            if any(kinds.get(table) != "table" for table in required_tables):
+                raise sqlite3.DatabaseError("Required ordinary table missing")
         with_db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
         return [dict(r) for r in with_db.execute(sql, args)]
     finally:
@@ -203,7 +208,7 @@ def registry_search(a):
              LEFT JOIN f ON f.idx=r.idx LEFT JOIN i ON i.idx=r.idx
              ORDER BY s.rank,r.idx"""
     try:
-        result = rows(sql, [*args, a.limit])
+        result = rows(sql, [*args, a.limit], required_tables=("records", "invoke_registry", "ref_install"))
     except (sqlite3.Error, UnicodeError):
         # A malformed TEXT value or failed query cannot establish a clean
         # discovery result. Do not echo catalog bytes or partial results.

@@ -216,3 +216,18 @@ class LiteralSearch(unittest.TestCase):
             c.execute("INSERT INTO records VALUES(9,'remote','%mark-tool','x','fixture','','ready')")
             c.execute("INSERT INTO records VALUES(10,'local','other-mark','x','fixture','','ready')")
         self.assertEqual(self.search("%mark"),[9,0])
+
+    def test_views_cannot_supply_discovery_rows(self):
+        from unittest.mock import patch
+        for table in ("records","invoke_registry","ref_install"):
+            with self.subTest(table=table),closing(sqlite3.connect(self.db)) as c,c:
+                c.execute(f"ALTER TABLE {table} RENAME TO stored")
+                c.execute(f"CREATE VIEW {table} AS SELECT * FROM stored")
+                c.commit()
+                try:
+                    with self.assertRaises(pocket.Refusal) as err:self.search("exact")
+                    self.assertEqual(err.exception.code,"CATALOG_QUERY_FAILED")
+                finally:
+                    c.execute(f"DROP VIEW {table}")
+                    c.execute(f"ALTER TABLE stored RENAME TO {table}")
+        self.assertEqual(self.search("exact"),[5,6,7])
