@@ -23,9 +23,17 @@ def fetch(path, auth):
         add_surrogate_to_request(req, "custom.sugra", allowed_hosts=HOSTS)
     try:
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
-            print(json.dumps(read_json_response(r), indent=1)[:8000])
+            payload = json.dumps(read_json_response(r), indent=1, ensure_ascii=True, allow_nan=False)
+            if len(payload) > 8000:
+                print(json.dumps({"error_code": "OUTPUT_LIMIT", "detail": "Request a smaller result."}))
+                sys.exit(1)
+            print(payload)
     except urllib.error.HTTPError as e:
-        print(json.dumps({"http_status": e.code, "body": e.read().decode("utf-8", "replace")[:2000]}))
+        print(json.dumps({"http_status": e.code, "error_code": "RATE_LIMITED" if e.code == 429 else "HTTP_ERROR"}))
+        e.close()
+        sys.exit(1)
+    except (ValueError, TypeError):
+        print(json.dumps({"error_code": "INVALID_RESPONSE"}))
         sys.exit(1)
 
 if __name__ == "__main__":
