@@ -209,4 +209,15 @@ class CatalogHealth(unittest.TestCase):
                 inspect.assert_not_called()
                 self.assertEqual(before,p.read_bytes())
 
+    def test_catalog_discloses_numeric_lookup_limit_without_invalidating_storage_ids(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"catalog.sqlite"
+            with closing(sqlite3.connect(p)) as db,db:
+                db.executescript("CREATE TABLE records(idx,kind,name); CREATE TABLE invoke_registry(idx,kind,name,installed_path,invoke_status,entrypoint); INSERT INTO records VALUES(999999999999999999,'local','within'),(1000000000000000000,'remote','above'); INSERT INTO invoke_registry VALUES(999999999999999999,'local','within','','metadata_only',''),(1000000000000000000,'remote','above','','metadata_only','');")
+            x=self.inventory(p)
+            self.assertEqual(x["registry"]["record_distinct_valid_ids"],2)
+            self.assertEqual(x["registry"]["record_invalid_id_rows"],0)
+            self.assertEqual(x["registry"]["record_ids_above_numeric_lookup"],1)
+            self.assertEqual(x["registry"]["numeric_lookup_max_ascii_digits"],18)
+
 if __name__=="__main__": unittest.main()

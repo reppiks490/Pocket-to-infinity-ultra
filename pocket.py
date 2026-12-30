@@ -119,17 +119,20 @@ def catalog_counts_and_refs():
         record_health = {"record_identity_status": "unavailable",
                          "record_valid_id_rows": None, "record_distinct_valid_ids": None,
                          "record_invalid_id_rows": None, "record_duplicate_surplus_rows": None,
-                         "record_invalid_identity_rows": None}
+                         "record_invalid_identity_rows": None,
+                         "record_ids_above_numeric_lookup": None, "numeric_lookup_max_ascii_digits": 18}
         if identity_columns <= record_columns:
-            valid, distinct, invalid, bad_identity = db.execute("""
+            valid, distinct, invalid, bad_identity, above = db.execute("""
                 SELECT count(*) FILTER (WHERE typeof(idx)='integer' AND idx>=0),
                   count(DISTINCT CASE WHEN typeof(idx)='integer' AND idx>=0 THEN idx END),
                   count(*) FILTER (WHERE typeof(idx)!='integer' OR idx<0),
-                  count(*) FILTER (WHERE NOT pocket_identity_valid(kind) OR NOT pocket_identity_valid(name))
+                  count(*) FILTER (WHERE NOT pocket_identity_valid(kind) OR NOT pocket_identity_valid(name)),
+                  count(DISTINCT CASE WHEN typeof(idx)='integer' AND idx>999999999999999999 THEN idx END)
                 FROM records""").fetchone()
             record_health.update(record_identity_status="checked", record_valid_id_rows=valid,
                 record_distinct_valid_ids=distinct, record_invalid_id_rows=invalid,
-                record_duplicate_surplus_rows=valid-distinct, record_invalid_identity_rows=bad_identity)
+                record_duplicate_surplus_rows=valid-distinct, record_invalid_identity_rows=bad_identity,
+                record_ids_above_numeric_lookup=above)
         if identity_columns <= record_columns and identity_columns <= invoke_columns:
             matched = {row[0] for row in db.execute("""WITH r AS (
                 SELECT idx,min(kind) kind,min(name) name FROM records
