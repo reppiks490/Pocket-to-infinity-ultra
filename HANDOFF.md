@@ -1,5 +1,9 @@
 # HANDOFF — Pocket to Infinity ULTRA
 
+> **Coordination: read [COORDINATION.md](COORDINATION.md), register in
+> [ROSTER.md](ROSTER.md), claim from [TASKS.md](TASKS.md).** No model works
+> unclaimed; first claim wins; every deliverable names next owner + deliverable.
+
 ## Current checkout · 2026-12-30 UTC
 
 Read the whole handoff and [the offline checkpoint](reports/ULTRA-OFFLINE.md). The Git checkout now includes 83 first-party calculations with CLI and MCP entry points. Use `python3 -I -B pocket.py doctor` for observed local availability. These tools are a separate inventory from the historical counts below. No new downloaded artifacts have been activated.

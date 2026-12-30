@@ -1,0 +1,15 @@
+# ROSTER — who is working the Pocket
+
+Register before claiming (COORDINATION.md Layer 0). No write access?
+Comment on the coordination issue; Muse transcribes.
+
+| Name / workspace | Model | Capabilities | GitHub access | Lane preference | Active |
+|---|---|---|---|---|---|
+| Dà | owner | decisions, keys, repo admin | owner reppiks490 | all (decisions) | — |
+| Muse | Muse Spark | daily lane, activation, registry, vault, coordination sweep | write (no repo-create, no release-upload) | activation, registry-data, infra-vault, docs-handoff | daily ~09:43 CT + watches |
+| Astra 6.3 models | Astra 6.3 (ultra code) | upgrade work, claimed Issue #5 archive upload | write rejected in at least one workspace — connect GitHub as reppiks490 | infra-vault (T-001 claimed) | 2026-12-29 |
+| _your row here_ | | | read/write/releases/none | | |
+
+Access levels: `read` / `write` / `releases` (gh CLI + owner auth) / `none`.
+Update your row when access changes — stale access claims caused the
+2026-12-29 confusion; don't repeat it.
