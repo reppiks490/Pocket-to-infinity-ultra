@@ -110,8 +110,22 @@ def catalog_counts_and_refs():
         identity_columns = {"idx", "kind", "name"}
         matched = None
         db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
-        if all(identity_columns <= {r[1] for r in db.execute(f"PRAGMA table_info({table})")}
-               for table in ("records", "invoke_registry")):
+        record_columns = {r[1] for r in db.execute("PRAGMA table_info(records)")}
+        record_health = {"record_identity_status": "unavailable",
+                         "record_valid_id_rows": None, "record_distinct_valid_ids": None,
+                         "record_invalid_id_rows": None, "record_duplicate_surplus_rows": None,
+                         "record_invalid_identity_rows": None}
+        if identity_columns <= record_columns:
+            valid, distinct, invalid, bad_identity = db.execute("""
+                SELECT count(*) FILTER (WHERE typeof(idx)='integer' AND idx>=0),
+                  count(DISTINCT CASE WHEN typeof(idx)='integer' AND idx>=0 THEN idx END),
+                  count(*) FILTER (WHERE typeof(idx)!='integer' OR idx<0),
+                  count(*) FILTER (WHERE NOT pocket_identity_valid(kind) OR NOT pocket_identity_valid(name))
+                FROM records""").fetchone()
+            record_health.update(record_identity_status="checked", record_valid_id_rows=valid,
+                record_distinct_valid_ids=distinct, record_invalid_id_rows=invalid,
+                record_duplicate_surplus_rows=valid-distinct, record_invalid_identity_rows=bad_identity)
+        if identity_columns <= record_columns and identity_columns <= invoke_columns:
             matched = {row[0] for row in db.execute("""WITH r AS (
                 SELECT idx,min(kind) kind,min(name) name FROM records
                 WHERE typeof(idx)='integer' AND idx>=0 GROUP BY idx HAVING count(*)=1
@@ -123,7 +137,7 @@ def catalog_counts_and_refs():
               AND pocket_identity_valid(i.kind)=1 AND pocket_identity_valid(i.name)=1
               AND pocket_identity_valid(r.kind)=1 AND pocket_identity_valid(r.name)=1
               AND i.kind COLLATE BINARY=r.kind AND i.name COLLATE BINARY=r.name""")}
-        return counts, refs, matched
+        return counts, refs, matched, record_health
     finally:
         db.close()
 
@@ -152,7 +166,7 @@ def inventory():
     if not DB.exists() and not DB.is_symlink():
         return result
     try:
-        counts, refs, matched = catalog_counts_and_refs()
+        counts, refs, matched, record_health = catalog_counts_and_refs()
         if any(not isinstance(k, str) or not k.strip() or k in result
                or any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in k) for k in counts):
             raise ValueError("Invalid catalog kind")
@@ -189,6 +203,7 @@ def inventory():
     result["references"] = result["total"] - result["executable"]
     result["registry"] = {"rows": len(refs), "classes": dict(classes),
                           "identity_status": "checked" if matched is not None else "unavailable",
+                          **record_health,
                           "metadata_invalid_rows": invalid_metadata,
                           "identity_matched_rows": len(matched) if matched is not None else None,
                           "identity_unmatched_or_ambiguous_rows": len(refs)-len(matched) if matched is not None else None,

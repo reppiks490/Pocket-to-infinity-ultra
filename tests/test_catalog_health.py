@@ -30,6 +30,8 @@ class CatalogHealth(unittest.TestCase):
             self.assertTrue(x["catalog_available"]);self.assertEqual(x["catalog_status"],"ready")
             self.assertEqual((x["total"],x["executable"],x["references"]),(2,1,1));self.assertEqual(x["offline"]["registered"],1)
             self.assertEqual(x["registry"]["identity_status"],"unavailable");self.assertIsNone(x["registry"]["identity_matched_rows"])
+            self.assertEqual(x["registry"]["record_identity_status"],"unavailable")
+            self.assertIsNone(x["registry"]["record_invalid_id_rows"])
             self.assertEqual(p.read_bytes(),before)
     def test_blank_or_control_kind_does_not_publish_partial_counts(self):
         for kind in ("", " ", "\t", "\u00a0", "local\x00alias"):
@@ -174,4 +176,20 @@ class CatalogHealth(unittest.TestCase):
             self.assertEqual(report["registry"]["classes"],{"declared_active":4})
             self.assertEqual(report["registry"]["metadata_invalid_rows"],3)
             self.assertEqual([c.args[0]["idx"] for c in inspect.call_args_list],[4])
+    def test_raw_record_counts_distinguish_invalid_and_duplicate_identities(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"catalog.sqlite"
+            with closing(sqlite3.connect(p)) as db,db:
+                db.executescript("CREATE TABLE records(idx,kind,name); CREATE TABLE invoke_registry(idx,kind,name,installed_path,invoke_status,entrypoint); INSERT INTO records VALUES(1,'local','one'),(1,'local','duplicate'),(2,'remote','two'),('3','local','text ID'),(NULL,'tool','missing ID'),(-1,'tool','negative'),(4,'tool','');")
+            before=p.read_bytes()
+            r=self.inventory(p)
+            self.assertTrue(r["catalog_available"])
+            self.assertEqual(r["total"],7)
+            self.assertEqual(r["registry"]["record_valid_id_rows"],4)
+            self.assertEqual(r["registry"]["record_distinct_valid_ids"],3)
+            self.assertEqual(r["registry"]["record_invalid_id_rows"],3)
+            self.assertEqual(r["registry"]["record_duplicate_surplus_rows"],1)
+            self.assertEqual(r["registry"]["record_invalid_identity_rows"],1)
+            self.assertEqual(p.read_bytes(),before)
+
 if __name__=="__main__": unittest.main()
