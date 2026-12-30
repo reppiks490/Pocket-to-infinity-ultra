@@ -106,11 +106,15 @@ def fetch(path, auth):
         if payload is None:
             raise ValueError("missing response")
     except urllib.error.HTTPError as e:
+        code = e.code
         try:
             e.close()
         except (Exception, SystemExit):
             pass
-        print(json.dumps({"http_status": e.code, "error_code": "RATE_LIMITED" if e.code == 429 else "HTTP_ERROR"}))
+        if type(code) is not int or not 100 <= code <= 599:
+            print(json.dumps({"error_code": "INVALID_RESPONSE"}))
+        else:
+            print(json.dumps({"http_status": code, "error_code": "RATE_LIMITED" if code == 429 else "HTTP_ERROR"}))
         sys.exit(1)
     except RedirectRefused:
         print(json.dumps({"error_code": "REDIRECT_REFUSED"}))

@@ -164,4 +164,11 @@ class ConnectorReceipts(unittest.TestCase):
         with patch.object(m.urllib.request,"build_opener",return_value=opener),patch.object(m,"read_json_response",return_value={}),patch.object(m,"add_surrogate_to_request") as broker,contextlib.redirect_stdout(io.StringIO()):
             m.fetch("/"+"x"*4095,auth=True)
             broker.assert_called_once();opener.open.assert_called_once()
+    def test_invalid_http_status_does_not_echo_adapter_data(self):
+        for status in ("synthetic private marker",True,42,600,None):
+            with self.subTest(status=status):
+                err=urllib.error.HTTPError("https://example.invalid",status,"fixture",None,io.BytesIO(b"private marker"))
+                self.assertEqual(self.fake(error=err),(1,{"error_code":"INVALID_RESPONSE"}))
+        err=urllib.error.HTTPError("https://example.invalid",503,"fixture",None,io.BytesIO(b"private marker"))
+        self.assertEqual(self.fake(error=err),(1,{"http_status":503,"error_code":"HTTP_ERROR"}))
 if __name__=="__main__": unittest.main()
