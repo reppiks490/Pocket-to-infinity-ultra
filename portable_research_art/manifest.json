@@ -1,0 +1,1262 @@
+[
+  {
+    "name": "ultra.synthesis.paule_mandel",
+    "description": "Paule\u2013Mandel random effects with modified Knapp\u2013Hartung 95% CI and approximate t(k\u22122) prediction interval. Independent additive effects, known SEs.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "effect": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "se": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "label",
+              "effect",
+              "se"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 120
+        }
+      },
+      "required": [
+        "studies"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.q_profile",
+    "description": "Q-profile confidence set for tau squared under normal independent effects and known SEs. Empty means no nonnegative value passed the two-sided test.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "effect": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "se": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "label",
+              "effect",
+              "se"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 120
+        }
+      },
+      "required": [
+        "studies"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.cumulative",
+    "description": "Cumulative fixed effects with nominal 95% intervals. Descriptive only, without sequential stopping adjustment.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "effect": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "se": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "label",
+              "effect",
+              "se"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 120
+        }
+      },
+      "required": [
+        "studies"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.subgroup",
+    "description": "Fixed-effect subgroup estimates with the between-group Q test. Groups must be independent. Differences are observational.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "effect": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "se": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 10000
+              },
+              "group": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              }
+            },
+            "required": [
+              "label",
+              "effect",
+              "se",
+              "group"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 120
+        }
+      },
+      "required": [
+        "studies"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.moderator",
+    "description": "Estimate a moderator slope at supplied tau squared with modified Knapp\u2013Hartung uncertainty. The interval and p-value apply to the slope.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "effect": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "se": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 10000
+              },
+              "moderator": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              }
+            },
+            "required": [
+              "label",
+              "effect",
+              "se",
+              "moderator"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 120
+        },
+        "tau2": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000000
+        }
+      },
+      "required": [
+        "studies",
+        "tau2"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.egger",
+    "description": "Egger intercept test using standardized estimates regressed on precision. Requires 10 or more independent estimates. Asymmetry has many causes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "effect": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "se": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "label",
+              "effect",
+              "se"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 10,
+          "maxItems": 120
+        }
+      },
+      "required": [
+        "studies"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.sign_flip",
+    "description": "Exact fixed-weight test for independent effects symmetric around a specified null. Up to 20 studies. Numerical ties included.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "effect": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "se": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "label",
+              "effect",
+              "se"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 20
+        },
+        "nullEffect": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        }
+      },
+      "required": [
+        "studies",
+        "nullEffect"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.selection",
+    "description": "Sensitivity to preferential reporting of significant two-sided 5% findings in the favored direction. Ratios start at one. Hypothetical model, not evidence of bias.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "effect": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "se": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "label",
+              "effect",
+              "se"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 120
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "negative"
+          ]
+        },
+        "ratios": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "minItems": 2,
+          "maxItems": 40
+        },
+        "target": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        }
+      },
+      "required": [
+        "studies",
+        "direction",
+        "ratios",
+        "target"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.funnel",
+    "description": "Plot effects against standard errors around the common-effect center. Outliers do not establish bias.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "effect": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "se": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "label",
+              "effect",
+              "se"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 120
+        }
+      },
+      "required": [
+        "studies"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.mantel_haenszel",
+    "description": "Common odds ratio with Robins\u2013Breslow\u2013Greenland variance. Supply successes and failures as a,b for option one and c,d for option two per independent stratum.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "a": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "b": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "c": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "d": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000000
+              }
+            },
+            "required": [
+              "label",
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 120
+        }
+      },
+      "required": [
+        "studies"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.correlations",
+    "description": "Fixed-effect Fisher z pooling with n\u22123 weights. Heterogeneity test on the z scale, 95% confidence limits on the correlation scale.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "r": {
+                "type": "number",
+                "minimum": -0.999999,
+                "maximum": 0.999999
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 10000000
+              }
+            },
+            "required": [
+              "label",
+              "r",
+              "n"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 120
+        }
+      },
+      "required": [
+        "studies"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.network",
+    "description": "Common-effect network meta-analysis with independent two-option studies. Effects are to minus from. Up to 20 connected options. Residual Q p-value is null for a tree.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "effect": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "se": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 10000
+              },
+              "from": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "to": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              }
+            },
+            "required": [
+              "label",
+              "effect",
+              "se",
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 120
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 56
+        }
+      },
+      "required": [
+        "studies",
+        "reference"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.node_split",
+    "description": "Remove all direct edges and refit the remaining connected network. Compare direct minus indirect effects by two-sided z test. Independent contrasts on the to minus from scale.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "effect": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "se": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 10000
+              },
+              "from": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "to": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              }
+            },
+            "required": [
+              "label",
+              "effect",
+              "se",
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 120
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 56
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 56
+        }
+      },
+      "required": [
+        "studies",
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.correlated",
+    "description": "Fit a common effect with known positive definite sampling correlation in study order. GLS weights may be negative.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "effect": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "se": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "label",
+              "effect",
+              "se"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 32
+        },
+        "correlation": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "minItems": 2,
+            "maxItems": 32
+          },
+          "minItems": 2,
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "studies",
+        "correlation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.from_intervals",
+    "description": "Assumes normal 95% intervals symmetric on the chosen scale. Returns additive or log effects for downstream synthesis. Unsuitable for asymmetric or t intervals.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "low": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "high": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              }
+            },
+            "required": [
+              "label",
+              "low",
+              "high"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 120
+        },
+        "scale": {
+          "type": "string",
+          "enum": [
+            "additive",
+            "ratio"
+          ]
+        }
+      },
+      "required": [
+        "studies",
+        "scale"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.synthesis.shrinkage",
+    "description": "Normal hierarchical model with specified between-study variance and normal prior on the overall mean. Predicts a new true effect, conditional on tau squared.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "studies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 56
+              },
+              "effect": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "se": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "label",
+              "effect",
+              "se"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 120
+        },
+        "priorMean": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "priorSE": {
+          "type": "number",
+          "minimum": 1e-06,
+          "maximum": 10000
+        },
+        "tau2": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000000
+        },
+        "threshold": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        }
+      },
+      "required": [
+        "studies",
+        "priorMean",
+        "priorSE",
+        "tau2",
+        "threshold"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.stroke.inspect",
+    "description": "Supply a single M L H V Q C Z path in absolute or relative coordinates. Values are rounded to 0.001 drawing units. Numerical arc length and analytical axis-aligned bounds.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "curve": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18000
+        }
+      },
+      "required": [
+        "curve"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.stroke.sample",
+    "description": "Resample an SVG stroke at equal arc-length intervals",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "curve": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18000
+        },
+        "intervals": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2000
+        }
+      },
+      "required": [
+        "curve",
+        "intervals"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.stroke.reverse",
+    "description": "Reverse drawing direction without flattening curved segments",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "curve": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18000
+        }
+      },
+      "required": [
+        "curve"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.stroke.split",
+    "description": "Choose a one-based segment number and local parameter t. Output coordinates have three fractional digits.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "curve": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18000
+        },
+        "segment": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "t": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 0.9999
+        }
+      },
+      "required": [
+        "curve",
+        "segment",
+        "t"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.stroke.smooth",
+    "description": "Draw a smooth cubic path through ordered freehand samples",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -100000,
+              "maximum": 100000
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 3,
+          "maxItems": 230
+        },
+        "tension": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "points",
+        "tension"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.stroke.simplify",
+    "description": "Reduce freehand samples within a maximum segment deviation",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -100000,
+              "maximum": 100000
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 2,
+          "maxItems": 2400
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "points",
+        "tolerance"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.stroke.pressure",
+    "description": "Make a filled variable-width brush stroke from pressure samples",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -100000,
+              "maximum": 100000
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 2,
+          "maxItems": 2400
+        },
+        "pressure": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2400
+        },
+        "diameter": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 800
+        },
+        "color": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7
+        }
+      },
+      "required": [
+        "points",
+        "pressure",
+        "diameter",
+        "color"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.stroke.hatch",
+    "description": "Hatch a closed outline into alternating plotter scan lines",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "boundary": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -100000,
+              "maximum": 100000
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 3,
+          "maxItems": 500
+        },
+        "spacing": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 10000
+        },
+        "angle": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      },
+      "required": [
+        "boundary",
+        "spacing",
+        "angle"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.stroke.hpgl",
+    "description": "File only. Millimeters per input unit, 40 plotter units/mm, normalized origin, Y flipped. Travel excludes positioning before the first path. Review device compatibility and limits independently.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 2,
+            "maxItems": 2400
+          },
+          "minItems": 1,
+          "maxItems": 3200
+        },
+        "millimeters": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "paths",
+        "millimeters"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.stroke.dst",
+    "description": "File only. Millimeters per unit and approximate maximum stitch in mm. One thread, relative to the start, at most 200 mm per side. Inspect and simulate for your hoop and machine before use.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "curve": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18000
+        },
+        "millimeters": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100
+        },
+        "stitch": {
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 8
+        }
+      },
+      "required": [
+        "curve",
+        "millimeters",
+        "stitch"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.stroke.weave",
+    "description": "Illustrate interwoven colored strands along a custom centerline",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "curve": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18000
+        },
+        "turns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1000
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 500
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 7,
+            "maxLength": 7
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "curve",
+        "turns",
+        "radius",
+        "weight",
+        "colors"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ultra.stroke.radial",
+    "description": "Create rotational artwork with optional reflection from one stroke",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "curve": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18000
+        },
+        "repeats": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 72
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "mirror": {
+          "type": "boolean"
+        },
+        "color": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7
+        }
+      },
+      "required": [
+        "curve",
+        "repeats",
+        "radius",
+        "mirror",
+        "color"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
