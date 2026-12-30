@@ -148,6 +148,10 @@ def inventory():
         for rec in refs:
             metadata_ok = all(rec.get(k) is None or isinstance(rec[k], str)
                               for k in ("invoke_status", "installed_path", "entrypoint", "blocker"))
+            if metadata_ok:
+                metadata_ok = not any(
+                    ord(c) < 32 or 127 <= ord(c) <= 159
+                    for k in ("invoke_status", "installed_path") for c in (rec.get(k) or ""))
             kind = (activation.category(rec) if rec.get("invoke_status") is None
                     or isinstance(rec["invoke_status"], str) else
                     "policy_blocked" if activation.blocked(rec) else "other_or_unknown")
