@@ -19,18 +19,20 @@ class Refusal(Exception):
         self.code, self.status = code, status
 
 
+def unique_object(pairs):
+    out = dict(pairs)
+    if len(out) != len(pairs):
+        raise ValueError("Duplicate key")
+    return out
+
+
 def read_json(data):
     if data == "-":
         data = sys.stdin.buffer.read(LIMIT + 1)
     if len(data) > LIMIT:
         raise Refusal("INPUT_LIMIT", "JSON exceeds 12 MB.")
-    def unique(pairs):
-        out = dict(pairs)
-        if len(out) != len(pairs):
-            raise ValueError("Duplicate key")
-        return out
     try:
-        value = json.loads(data, object_pairs_hook=unique)
+        value = json.loads(data, object_pairs_hook=unique_object)
         if not isinstance(value, dict):
             raise ValueError("Object required")
         json.dumps(value, allow_nan=False)
@@ -41,9 +43,16 @@ def read_json(data):
 
 def manifest():
     try:
-        if CORE.is_symlink() or (CORE / "manifest.json").is_symlink():
+        path = CORE / "manifest.json"
+        if CORE.is_symlink() or path.is_symlink() or not path.is_file():
             raise ValueError()
-        data = json.loads((CORE / "manifest.json").read_bytes())
+        with path.open("rb") as src:
+            raw = src.read(LIMIT + 1)
+        if len(raw) > LIMIT:
+            raise ValueError()
+        data = json.loads(raw, object_pairs_hook=unique_object)
+        if not isinstance(data, dict) or set(data) != {"digest", "files", "tools", "inventory_digest"}:
+            raise ValueError()
         files = data["files"]
         if hashlib.sha256(json.dumps(files, sort_keys=True, separators=(",", ":")).encode()).hexdigest() != data["digest"]:
             raise ValueError()

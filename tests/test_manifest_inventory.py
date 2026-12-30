@@ -49,3 +49,19 @@ class InventoryBinding(unittest.TestCase):
     def test_missing_inventory_digest(self):
         self.data.pop("inventory_digest",None)
         self.rejected()
+
+    def test_duplicate_manifest_key_refused(self):
+        original=self.file.read_text()
+        self.file.write_text('{"digest":'+json.dumps(self.data["digest"])+','+original[1:])
+        with self.assertRaises(core.Refusal) as err:
+            core.manifest()
+        self.assertEqual(err.exception.code,"COMPONENT_INVALID")
+    def test_unknown_top_level_field_refused(self):
+        self.data["unbound_metadata"]="not part of canonical manifest"
+        self.rejected()
+    def test_oversize_manifest_refused(self):
+        with self.file.open("ab") as out:
+            out.write(b" "*(core.LIMIT+1))
+        with self.assertRaises(core.Refusal) as err:
+            core.manifest()
+        self.assertEqual(err.exception.code,"COMPONENT_INVALID")
