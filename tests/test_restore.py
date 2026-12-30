@@ -105,6 +105,8 @@ class RestoreTest(unittest.TestCase):
         self.assertEqual(report["members"], 8)
         self.assertEqual(report["parts"], 12)
         self.assertEqual(report["links"], 4)
+        self.assertEqual(report["symlink_readbacks"],3)
+        self.assertEqual(report["hardlink_readbacks"],1)
         self.assertEqual(report["archive_bytes"], len(compressed))
         self.assertEqual((self.dest / "references/link").read_bytes(), payload)
         self.assertTrue((self.dest / "references/same").samefile(self.dest / "references/data"))

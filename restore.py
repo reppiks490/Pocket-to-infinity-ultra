@@ -206,7 +206,7 @@ def check_symlink(path, target):
 
 
 def unpack(stream, root, links, max_bytes, max_members):
-    count = size = link_count = 0
+    count = size = link_count = symlink_readbacks = hardlink_readbacks = 0
     with tarfile.open(mode="r|", fileobj=stream, tarinfo=StrictMember) as archive:
         while member := archive.next():
             archive.members.clear()  # keep no in-memory directory of the body
@@ -229,6 +229,11 @@ def unpack(stream, root, links, max_bytes, max_members):
                 target = root / relative(member.linkname)
                 require(target.is_file(), "hard link requires earlier regular member")
                 os.link(target, dest, follow_symlinks=False)
+                source_info, linked_info = target.lstat(), dest.lstat()
+                require(stat.S_ISREG(source_info.st_mode) and stat.S_ISREG(linked_info.st_mode)
+                        and (source_info.st_dev, source_info.st_ino) == (linked_info.st_dev, linked_info.st_ino),
+                        "hardlink readback mismatch")
+                hardlink_readbacks += 1
                 link_count += 1
             elif member.isfile():
                 size += member.size
@@ -254,7 +259,11 @@ def unpack(stream, root, links, max_bytes, max_members):
         # Parents were created as directories before installing any links.
         # An existing file or directory cannot be replaced by symlink_to.
         dest.symlink_to(target)
-    return {"members": count, "file_bytes": size, "links": link_count}
+        require(dest.is_symlink() and os.readlink(dest) == target, "symlink readback mismatch")
+        symlink_readbacks += 1
+    require(symlink_readbacks + hardlink_readbacks == link_count, "link readback coverage mismatch")
+    return {"members": count, "file_bytes": size, "links": link_count,
+            "symlink_readbacks": symlink_readbacks, "hardlink_readbacks": hardlink_readbacks}
 
 
 def check_files(directory, name, root, limit, pin=None, require_complete=False):

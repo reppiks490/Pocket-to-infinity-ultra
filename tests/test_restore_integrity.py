@@ -112,3 +112,16 @@ class FileManifestPin(unittest.TestCase):
             self.assertEqual(p.returncode,0,p.stderr)
             self.assertEqual((dest/"file").read_bytes(),b"fixture")
             self.assertEqual(json.loads(p.stdout)["listed_files"],1)
+
+
+class LinkReadback(unittest.TestCase):
+    def test_mismatched_symlink_readback_refused(self):
+        import io,tarfile
+        from test_restore import tar_bytes
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d)/"body";root.mkdir()
+            raw=tar_bytes([("file",b"x"),("alias",(tarfile.SYMTYPE,"file"))])
+            with tempfile.TemporaryFile("w+t") as links,patch.object(restore.os,"readlink",return_value="wrong"):
+                with self.assertRaises(restore.Refusal) as err:restore.unpack(io.BytesIO(raw),root,links,1024,10)
+            self.assertIn("symlink readback",str(err.exception))
