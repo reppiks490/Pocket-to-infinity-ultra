@@ -1,5 +1,5 @@
 {
-  "entrypoints": 207,
+  "entrypoints": 213,
   "suites": {
     "exchange": {
       "entrypoints": 68,
@@ -408,6 +408,79 @@
       "contact_sheet_sha256": "46ad77bdf7bf6a3b488340cce711cd6427119d61d62f409f6b2759fb0ef5e1b4",
       "contact_sheet_rgba_sha256": "611d537a2b8d62bb5537409f922a83cd5db154fd3b6e04b93ac7a376293e25ba",
       "scope": "Original synthetic swatches to exact crop/resize/pad/composite/palette/contact sheet, then existing decoded audit and comparison."
+    },
+    "transforms": {
+      "entrypoints": 6,
+      "positive_calls": 21,
+      "refusals": 32,
+      "scope": "Bounded typed table transforms; exact known outputs and refusal checks"
+    },
+    "transforms_transport": {
+      "distinct_routes": 8,
+      "positive_calls": 8,
+      "direct_transport_refusals": 6,
+      "unified_refusals": 2,
+      "workbook_readbacks": 1,
+      "verified_rows": [
+        [
+          "batch",
+          "group",
+          "qty",
+          "weight",
+          "unit_weight",
+          "running_weight",
+          "rolling_mean"
+        ],
+        [
+          "X1",
+          "A",
+          4,
+          8,
+          2.0,
+          8.0,
+          2.0
+        ],
+        [
+          "X3",
+          "A",
+          3,
+          9,
+          3.0,
+          17.0,
+          2.5
+        ],
+        [
+          "X5",
+          "A",
+          2,
+          4,
+          2.0,
+          21.0,
+          2.5
+        ],
+        [
+          "X2",
+          "B",
+          2,
+          6,
+          3.0,
+          6.0,
+          3.0
+        ]
+      ],
+      "quality_rows": [
+        [
+          "Total rows",
+          "Missing weights",
+          "Duplicate keys"
+        ],
+        [
+          6,
+          1,
+          0
+        ]
+      ],
+      "scope": "Synthetic batch data parsed, filtered, sorted, derived, grouped windows and exact key QA to editable workbook; no provider calls."
     }
   },
   "gateway_boundary_controls": 8,
