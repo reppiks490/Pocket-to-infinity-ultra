@@ -1,0 +1,65 @@
+{
+  "observed_at": "2026-12-30T11:22:00Z",
+  "purpose": "Distinguish tidal high/low predictions from an unmatched actual water-level observation.",
+  "executions": [
+    {
+      "route": "noaa_coops.today_predictions",
+      "arguments": {
+        "station": "9414290"
+      },
+      "source": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=today&datum=MLLW&interval=hilo&station=9414290&product=predictions&application=PocketPublicRead&time_zone=gmt&units=metric&format=json",
+      "input_sha256": "67250f624cc5425448d4b295aae624f1b7ac8077fb14189a34395a65b3c57b2f",
+      "result_sha256": "51c76875c0f0b3cb21860d229d87dc452208cc22e254f9515af7375fb9630295",
+      "records": [
+        {
+          "t": "2026-12-30 05:39",
+          "v": "0.175",
+          "type": "L"
+        },
+        {
+          "t": "2026-12-30 12:49",
+          "v": "1.741",
+          "type": "H"
+        },
+        {
+          "t": "2026-12-30 19:09",
+          "v": "0.493",
+          "type": "L"
+        }
+      ]
+    },
+    {
+      "route": "noaa_coops.latest_water_level",
+      "arguments": {
+        "station": "9414290"
+      },
+      "source": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest&datum=MLLW&station=9414290&product=water_level&application=PocketPublicRead&time_zone=gmt&units=metric&format=json",
+      "input_sha256": "67250f624cc5425448d4b295aae624f1b7ac8077fb14189a34395a65b3c57b2f",
+      "result_sha256": "527a8ea551f1f337b9c56d8ffc48a8a70341f576e59cc11df3f3ba1bdcb1409c",
+      "records": [
+        {
+          "t": "2026-12-30 11:12",
+          "v": "2.123",
+          "s": "0.165",
+          "f": "1,0,0,0",
+          "q": "p"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "shared_station_datum_units_and_request_timezone": true,
+    "prediction_count": 3,
+    "prediction_types": [
+      "L",
+      "H",
+      "L"
+    ],
+    "observation_quality_flag": "p",
+    "observation_flags": "1,0,0,0",
+    "observation_timestamp": "2026-12-30 11:12",
+    "matched_prediction_timestamp": false
+  },
+  "interpretation": "All requests use the same station, MLLW, metric units and GMT; prediction endpoint provides high/low events while latest water-level endpoint provides a single observation with quality/flags. No timestamp matches. Do not calculate prediction error or imply quality certification; preserve raw flags and strings.",
+  "scope": "Public metadata/data test only; no tide safety or navigation guidance, no new executable or deployment."
+}
