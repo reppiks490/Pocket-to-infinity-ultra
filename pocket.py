@@ -23,7 +23,7 @@ ACTIVATED = ROOT / "activated"
 def rows(sql, args=()):
     # Read-only + busy timeout: never clobber/lock out a concurrent registry
     # writer (activation waves flip rows while invoke reads).
-    c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True, timeout=30)
+    c = sqlite3.connect(DB.absolute().as_uri() + "?mode=ro", uri=True, timeout=30)
     c.row_factory = sqlite3.Row
     try:
         return [dict(r) for r in c.execute(sql, args)]
