@@ -20,6 +20,7 @@ without a workspace account. Recheck the SHA-256 before opening the app.
 
 | Checkpoint | Download | Checksum | Source |
 | --- | --- | --- | --- |
+| CPU host, checked task guide and trial explorer | [ZIP](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/8a54e9d84d00401076438a30a9cacdfe65085b97/orbit_delivery/Pocket-Source-T318-6d7f7a36edd5.zip) | [SHA-256](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/8a54e9d84d00401076438a30a9cacdfe65085b97/orbit_delivery/Pocket-Source-T318-6d7f7a36edd5.zip.sha256) | [6d7f7a36edd5](https://github.com/reppiks490/Pocket-to-infinity-ultra/commit/6d7f7a36edd5a31d694b844c6789104753c15431) |
 | Process analysis | [ZIP](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/eabcff86dcfdbd940ae4fc3f0a05720070a02a6d/orbit_delivery/Pocket-Source-T318-ddf0e595eeb0.zip) | [SHA-256](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/eabcff86dcfdbd940ae4fc3f0a05720070a02a6d/orbit_delivery/Pocket-Source-T318-ddf0e595eeb0.zip.sha256) | [ddf0e595eeb0](https://github.com/reppiks490/Pocket-to-infinity-ultra/commit/ddf0e595eeb08ebf52b4444a990ef93353228d79) |
 | Calibration and response | [ZIP](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/9fef8374ba33c4520cdc3a4d4cdcedb838fd5a7c/orbit_delivery/Pocket-Source-T318-96b36697dd94.zip) | [SHA-256](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/9fef8374ba33c4520cdc3a4d4cdcedb838fd5a7c/orbit_delivery/Pocket-Source-T318-96b36697dd94.zip.sha256) | [96b36697dd94](https://github.com/reppiks490/Pocket-to-infinity-ultra/commit/96b36697dd947e690510dfb605f571c6d40da71a) |
 
@@ -43,6 +44,23 @@ The [optional SmolLM2 CPU kit](https://github.com/reppiks490/Pocket-to-infinity-
 contains the unmodified Apache-2.0 data, license, nine numbered parts
 and offline assembly instructions. Download it once if local language
 generation is needed. The normal checked client runs without it.
+
+## Recovery at 2026-12-30 20:41 UTC
+
+GitHub readback of the [guided client](../reports/receipts/t318-readback-6d7f7a36edd5.json)
+matched 717 source blobs and 734 internal SHA-256 entries. A fresh extraction
+rebuilt both apps and ran the local MCP controls in a network-isolated process.
+All [nine data parts](../reports/receipts/t318-cpu-download.json) were
+downloaded separately and joined outside the checkout. The independently
+recovered [CPU test](../reports/receipts/t318-cpu-recovered.json) agreed
+with the earlier FP64 reference check. These checks use clean directories
+on the same host. A second physical device has not been tested.
+
+The project suite passed 267 tests and 83 offline ledger comparisons with
+83 matching negative controls. No IDs were added for control tools, report
+views, benchmark cases, inference methods or distributions. Next, Orbit
+will work on converting limited forms of plain questions to validated
+local inputs. Pepe owns integration review.
 
 # T-012 · Orbit
 
