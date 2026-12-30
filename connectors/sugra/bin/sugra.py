@@ -64,7 +64,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def fetch(path, auth):
     # Require a visible ASCII origin-relative path/query, without fragments.
-    if (not isinstance(path, str) or not path.startswith("/") or path.startswith("//")
+    if (not isinstance(path, str) or len(path) > 4096 or not path.startswith("/") or path.startswith("//")
             or "#" in path or "\\" in path or any(not 33 <= ord(c) <= 126 for c in path)
             or re.search(r"%(?![0-9a-fA-F]{2})|%(?:[01][0-9a-fA-F]|7[fF])", path)):
         print(json.dumps({"error_code": "INVALID_PATH"}))
@@ -126,10 +126,16 @@ def fetch(path, auth):
         sys.exit(1)
     print(payload)
 
-if __name__ == "__main__":
-    if len(sys.argv) >= 2 and sys.argv[1] == "health":
+def main(argv):
+    if argv in (["-h"], ["--help"]):
+        print(__doc__)
+    elif argv == ["health"]:
         fetch("/health", auth=False)
-    elif len(sys.argv) == 3 and sys.argv[1] == "get":
-        fetch(sys.argv[2], auth=True)
+    elif len(argv) == 2 and argv[0] == "get":
+        fetch(argv[1], auth=True)
     else:
-        raise SystemExit(__doc__)
+        print(json.dumps({"error_code": "INPUT_INVALID"}))
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

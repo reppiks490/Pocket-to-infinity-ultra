@@ -133,4 +133,21 @@ class ConnectorReceipts(unittest.TestCase):
         code,value=self.fake({"data":[0]*8000})
         self.assertEqual(code,1)
         self.assertEqual(value["error_code"],"OUTPUT_LIMIT")
+    def test_oversized_path_refuses_before_broker_or_transport(self):
+        with patch.object(m,"add_surrogate_to_request") as broker,patch.object(m.urllib.request,"build_opener") as transport,contextlib.redirect_stdout(io.StringIO()) as out:
+            with self.assertRaises(SystemExit) as err:m.fetch("/"+"x"*4096,auth=True)
+            self.assertEqual(err.exception.code,1)
+            self.assertEqual(json.loads(out.getvalue()),{"error_code":"INVALID_PATH"})
+            broker.assert_not_called();transport.assert_not_called()
+    def test_cli_rejects_ignored_arguments_before_transport(self):
+        for argv in (["health","unexpected"],["get"],["get","/fixture","unexpected"],[]):
+            with self.subTest(argv=argv),patch.object(m,"fetch") as fetch,contextlib.redirect_stdout(io.StringIO()) as out:
+                with self.assertRaises(SystemExit) as err:m.main(argv)
+                self.assertEqual(err.exception.code,1)
+                self.assertEqual(json.loads(out.getvalue()),{"error_code":"INPUT_INVALID"})
+                fetch.assert_not_called()
+        with patch.object(m,"fetch") as fetch:
+            m.main(["health"]);fetch.assert_called_once_with("/health",auth=False)
+        with patch.object(m,"fetch") as fetch:
+            m.main(["get","/fixture"]);fetch.assert_called_once_with("/fixture",auth=True)
 if __name__=="__main__": unittest.main()
