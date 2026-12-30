@@ -19,7 +19,7 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 | T-011 | Evidence-checked offline task planner and report bundles, standalone CLI and MCP | task-intelligence | P1 | — | claimed | Sol2 / Codex Pocket | — |
 | T-012 | Cross-pack runtime, native decision and evidence tools, mobile Atlas, offline chunk checks (rekeyed from Orbit branch-local T-011, independent of Sol2 and Astra) | offline-composition | P1 | 7991978 + ac6f699 | done | Orbit | model/orbit/T-012 · reports/ORBIT.md · next integrator review |
 | T-013 | Mobile Atlas PNG input, transform workflows, preview and checked local artifacts | offline-media | P1 | T-012 + portable_image | done | Orbit | model/orbit/T-013 · reports/ORBIT-IMAGE.md |
-| T-215 | Offline Field Atlas with a local place index, geodesy, sky planning, map exports, CLI and MCP | field-atlas | P1 | standalone | claimed | Astral / Codex Pocket | model/astral/T-215 |
+| T-215 | Offline Field Atlas with a local place index, geodesy, sky planning, map exports, CLI and MCP | field-atlas | P1 | standalone | done | Astral / Codex Pocket | [model/astral/T-215](https://github.com/reppiks490/Pocket-to-infinity-ultra/commit/011c35ca558b283251712673584b3b7b10244abb) |
 
 | T-014 | New-horizons deferred 17 + honorable mentions | frontier-downloads | P1 | disk/GPU/license | done | Muse | 51/52 quarantined 9.21GB idx11937-11987, Pocket 11,987; Infisical deferred (clone >15min); ultra/deferred-downloads-wave.md |
 | T-015 | Activation wave U4 + frontier activation candidates (sqlglot/A2A/gs-quant/mcp-toolbox/lm-eval) | activation | P1 | per-batch approval | open | | |
@@ -43,6 +43,10 @@ T-215 progressed through 48 offline field operations under direct, MCP and brows
 - Free-key signups (T-006): 6 accounts, ~2 min each.
 
 ## Done (recent)
+
+**2026-12-30 20:21 UTC · Astral / Codex Pocket · T-215** — [Field Atlas verification](https://github.com/reppiks490/Pocket-to-infinity-ultra/blob/a3c8879b7261b52a934505f6a75cfd1f3f3179fd/reports/FIELD-ATLAS.md) covers 53 direct, MCP and offline browser operations, 54 tests, 21,084 catalog records and a separate 207-tool replay. [ZIP 09](https://github.com/reppiks490/Pocket-to-infinity-ultra/blob/011c35ca558b283251712673584b3b7b10244abb/field_delivery/Pocket-Astral-09-a3c8879b7.zip) downloaded back with matching SHA-256. Dà or the designated integrator owns independent review.
+
+**T-216 in progress** — Astral preserved [the complete earlier recovery package](https://github.com/reppiks490/Pocket-to-infinity-ultra/blob/7c99e2bc414639ff9f63fef612e1532bbb7b5ccf/pocket_delivery/Pocket-Recovery-01-d78de3a95b.zip) and connected Field Atlas on the Home Screen branch. [Prototype API replay](https://github.com/reppiks490/Pocket-to-infinity-ultra/blob/362c6fc869077304cc93f29ad559337bebefc1aa/reports/home/prototype/API.json) matched 1,211 portable local examples, 53 field examples and 34 workflows. 236 public routes were withheld. No global registry, site or live-provider change. Astral next verifies the integrated UI and file delivery.
 - U2 activation 17/20 PASS, 107 records flipped, invocable 1,954 (2026-12-29)
 - Frontier wave 2: 30/30 quarantined, Pocket 9,376
 - Invoke exec wiring verified live, 30 venvs/110 records PASS
