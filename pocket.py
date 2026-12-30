@@ -146,6 +146,7 @@ def mcp_call(tool, arguments):
         env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": home, "TMPDIR": home, "LANG": "C.UTF-8"}
         p = bounded_bridge([sys.executable, "-I", "-B", str(path)], APP, env, data)
     replies = []
+    initialized = False
     for line in p.stdout.splitlines():
         if not line.strip():
             continue
@@ -155,7 +156,18 @@ def mcp_call(tool, arguments):
             raise Refusal("INVALID_RESPONSE", "Bridge stdout contained an invalid JSON-RPC frame.", 4) from None
         if not isinstance(msg, dict) or msg.get("jsonrpc") != "2.0":
             raise Refusal("INVALID_RESPONSE", "Bridge stdout contained an invalid JSON-RPC frame.", 4)
-        if msg.get("id") == 2:
+        if "id" not in msg:
+            if not isinstance(msg.get("method"), str) or "result" in msg or "error" in msg:
+                raise Refusal("INVALID_RESPONSE", "Bridge notification is not a valid protocol frame.", 4)
+            continue
+        response_id = msg["id"]
+        if type(response_id) is not int or response_id not in (1, 2) or "method" in msg or (("result" in msg) == ("error" in msg)):
+            raise Refusal("INVALID_RESPONSE", "Bridge response has an unexpected ID or shape.", 4)
+        if response_id == 1:
+            if initialized or "error" in msg or not isinstance(msg["result"], dict):
+                raise Refusal("BRIDGE_FAILED", "Bridge initialization did not produce a unique successful reply.", 4)
+            initialized = True
+        else:
             replies.append(msg)
     if p.returncode or len(replies) != 1 or "error" in replies[0]:
         raise Refusal("BRIDGE_FAILED", "No unique successful bridge reply.", 4)

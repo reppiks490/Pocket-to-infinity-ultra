@@ -102,3 +102,19 @@ class BridgeBound(unittest.TestCase):
                 with self.assertRaises(pocket.Refusal) as err:self.fake_reply(malformed+b"\n"+valid)
                 self.assertEqual(err.exception.code,"INVALID_RESPONSE")
         self.assertEqual(self.fake_reply(b"\n"+valid+b"\n"),{"ok":True})
+
+    def test_explicit_initialization_failure_cannot_certify_call(self):
+        valid=b'{"jsonrpc":"2.0","id":2,"result":{"structuredContent":{"ok":true}}}'
+        error=b'{"jsonrpc":"2.0","id":1,"error":{"code":-32603,"message":"failure"}}'
+        with self.assertRaises(pocket.Refusal):self.fake_reply(error+b"\n"+valid)
+
+    def test_fractional_response_id_cannot_match_integer_request(self):
+        with self.assertRaises(pocket.Refusal):
+            self.fake_reply(b'{"jsonrpc":"2.0","id":2.0,"result":{"structuredContent":{"ok":true}}}')
+
+    def test_legacy_absent_initialize_and_explicit_success_supported(self):
+        valid=b'{"jsonrpc":"2.0","id":2,"result":{"structuredContent":{"ok":true}}}'
+        initialized=b'{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18"}}'
+        self.assertEqual(self.fake_reply(initialized+b"\n"+valid),{"ok":True})
+        self.assertEqual(self.fake_reply(valid),{"ok":True})
+        with self.assertRaises(pocket.Refusal):self.fake_reply(initialized+b"\n"+initialized+b"\n"+valid)
