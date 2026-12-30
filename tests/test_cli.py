@@ -19,8 +19,11 @@ class Pocket(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name) / "Pocket copy"
         self.root.mkdir()
-        for name in ("pocket.py", "activation.py", "offline_cli.py", "skill_audit.py"):
+        for name in ("pocket.py", "activation.py", "offline_cli.py", "skill_audit.py", "readiness.py"):
             shutil.copyfile(ROOT / name, self.root / name)
+        (self.root / "reports").mkdir()
+        report = "REPORT-ACTIVATION-WAVE-U2.md"
+        shutil.copyfile(ROOT / "reports" / report, self.root / "reports" / report)
         shutil.copytree(ROOT / "offline", self.root / "offline")
         self.env = {"HOME": temp.name, "TMPDIR": temp.name, "PATH": os.environ["PATH"], "LANG": "C.UTF-8",
                     "POCKET_PARENT_ONLY": "synthetic marker", "HTTP_PROXY": "synthetic marker"}
@@ -79,6 +82,21 @@ print('fixture-success')
         row(8, "metadata_only")
         row(7887)
         row(7879)
+
+    def test_quarantined_snapshot_queue(self):
+        empty = self.cli("queue")
+        self.assertEqual(empty["sample_counts"], {"unknown": 20})
+        self.assertEqual(empty["candidates"], 20)
+        self.assertEqual(empty["dispatches"], 0)
+        self.body()
+        self.row(9344, "downloaded_quarantined_pending_vet_activation")
+        before = self.db.read_bytes()
+        r = self.cli("queue", "--body", self.root)
+        self.assertEqual(r["sample_counts"], {"quarantined": 1, "missing": 19})
+        self.assertEqual(r["activated"], 0)
+        self.assertEqual(before, self.db.read_bytes())
+        self.row(9344, "invocable_now")
+        self.cli("queue", code=4)
 
     def test_search_counts_get_without_body(self):
         d = self.cli("doctor")

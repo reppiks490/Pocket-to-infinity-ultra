@@ -1,5 +1,13 @@
 # HANDOFF — Pocket to Infinity ULTRA
 
+## Current checkout · 2026-12-30 UTC
+
+Read the whole handoff and [the offline checkpoint](reports/ULTRA-OFFLINE.md). The Git checkout now includes 83 first-party calculations with CLI and MCP entry points. Use `python3 -I -B pocket.py doctor` for observed local availability. These tools are a separate inventory from the historical counts below. No new downloaded artifacts have been activated.
+
+The original catalog, environments and large archive are separate. Release parts were unavailable during verification. Check local parts with `python3 -I -B restore.py --parts-dir DIR --verify-only`. For actual extraction supply `--dest NEW_DIR` instead of `--verify-only`. Follow [the restore procedure](reports/RESTORE-SAFETY.md). The current restore is deliberately offline, leaves the body quarantined and never launches it. Older descriptions below include intended future behavior. Never assume visibility or authentication from this document. No raw credentials belong in git, logs, messages or child environments.
+
+Wave U2 still requires separate explicit approval. `python3 -I -B pocket.py queue --body DIR` checks only the report and a read-only catalog snapshot. `python3 -I -B pocket.py vet-skills DIR` inspects skill text as data without authorizing use. Preserve Muse's daily lane and independent work.
+
 ## AI: START HERE
 
 You are a model new to this repository. Read this file fully before acting.

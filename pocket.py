@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))  # Also works with python3 -I -B.
 import activation
 import offline_cli as core
 import skill_audit
+import readiness
 from offline_cli import Refusal
 
 DB = ROOT / "index" / "catalog.sqlite"
@@ -226,6 +227,8 @@ def parse():
     iv.add_argument("--run", action="store_true")
     iv.add_argument("--args", dest="arguments", help="JSON calculation arguments or - for stdin")
     iv.add_argument("--timeout", type=float, default=300, help="Smoke health check deadline, 0–900 seconds")
+    queue = sub.add_parser("queue", help="Check the U2 report against a read-only registry snapshot")
+    queue.add_argument("--body", type=Path, default=ROOT)
     core.configure(sub)
     skill_audit.configure_parser(sub)
     argv = sys.argv[1:]
@@ -244,6 +247,8 @@ def main():
     a = parse()
     if hasattr(a, "handler"):
         return a.handler(a)
+    if a.cmd == "queue":
+        return output(readiness.audit(a.body))
     if a.cmd in ("counts", "doctor"):
         return output(inventory())
     if a.cmd == "refs":

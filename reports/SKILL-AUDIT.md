@@ -6,7 +6,7 @@ The repository now includes the local scanner for queue item 5. It treats a supp
 
 ```sh
 python3 -B pocket.py vet-skills skill
-python3 -B pocket.py vet-skills skill --expect-sha256 64aeb30202d66b0f55cc32e2f3bd22e3073aecc7ade395814a5d032c1c375701
+python3 -B pocket.py vet-skills skill --expect-sha256 31549c573f74841d2519a01824e450811f6e91002ef32ff95908cce6374379b1
 ```
 
 Pass a local directory to inspect the complete bundle, including hidden plugin manifests, hook configuration, MCP launch definitions and companion scripts. Passing an individual file limits coverage to that one file. Check the full tree before considering any adaptation. There is no clean-to-active transition.
@@ -36,7 +36,7 @@ The rules detect common English directives, a subset of hidden Unicode and visib
 
 ## Verification at the original checkout
 
-At Git commit `4817512a95f8b2997182c30ae8e22b25722d3fc2`, a static scan of the actual checked-in `skill/` input read one 6,678-byte document. Its SHA-256 was `670485108830d327ac40f0bd299b5c48108041d17e12a9a1ec4decf22fac012b`. The bundle digest is the pin shown above. Result was review. Network text appeared on line 8, credential and permission terminology on line 38. There were no block signals and no skipped files. This finding says nothing about whether any credential exists or any capability is connected.
+At Git commit `4817512a95f8b2997182c30ae8e22b25722d3fc2`, a static scan of the actual checked-in `skill/` input read one 6,678-byte document. Its SHA-256 was `670485108830d327ac40f0bd299b5c48108041d17e12a9a1ec4decf22fac012b`. The historical bundle digest was 64aeb30202d66b0f55cc32e2f3bd22e3073aecc7ade395814a5d032c1c375701. Result was review. Network text appeared on line 8, credential and permission terminology on line 38. There were no block signals and no skipped files. This finding says nothing about whether any credential exists or any capability is connected.
 
 Fourteen Python tests passed on Linux with Python 3.13.5 in a clean environment and network namespace. A synthetic 1,071-file tree produced 101 distinct contents, 1 blocked hook and 1,070 documents without a match. Other controls cover inert scripts, malformed encodings, missing skill text, pin drift, mutation during read, Unicode, hidden text, command directives, symlinks, hardlinks, FIFOs, sensitive-path exclusions, redaction and all resource budgets.
 
@@ -47,3 +47,5 @@ env -i PATH=/usr/local/bin:/usr/bin:/bin HOME="$PWD/.audit-home" TMPDIR="$PWD/.a
 ```
 
 The earlier ECC and ruflo results belong to other snapshots. Their artifacts were absent here. No ECC re-vet, activation or registry-count change is claimed. No new third-party dependencies are required.
+
+The refreshed skill is pinned in the command above. Its repeat scan read one 7,671-byte document. The skill SHA-256 was 11656e1699940f327524504e9177a300bc46408633e51eecfb26a2b8551bab46. The scanner again requested manual review for credential terminology, network text and tool permissions. No files were skipped and none activated. See [the updated receipt](SKILL-SCAN.json).
