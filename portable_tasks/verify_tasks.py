@@ -54,7 +54,7 @@ class Client:
         expected=[r for records in json.loads((ROOT/'portable_unified/manifest.json').read_text()).values() for r in records]
         check(actual==expected,'exact descriptor set')
         self.names={r['name'] for r in actual}
-        check(REQUIRED<=self.names and len(self.names)==166,'required tool inventory')
+        check(REQUIRED<=self.names and len(self.names)==len(expected),'required tool inventory')
     def take(self,n,args):
         check(n in REQUIRED and n in self.names,'fixed task route')
         r=self.request('tools/call',{'name':n,'arguments':args})
@@ -219,7 +219,7 @@ def run(export=False):
             check(missing.request('ping',{})['result']=={},'missing dependency did not kill gateway')
         finally:missing.close()
         receipt={'scope':'Fixed synthetic tasks, one normal local stdio MCP; separate missing-Node control. No AI model comparison, remote actions or provider calls.',
-         'entrypoints':166,'distinct_task_routes':len(REQUIRED),'successful_calls':len(actual_calls),'missing_dependency_recovery_calls':len(missing.calls),'refusals':len(refusals)+len(missing.refusals),
+         'entrypoints':len(c.names),'distinct_task_routes':len(REQUIRED),'successful_calls':len(actual_calls),'missing_dependency_recovery_calls':len(missing.calls),'refusals':len(refusals)+len(missing.refusals),
          'tasks':{'inventory':a,'research':b,'artwork':d},'calls':actual_calls,'refusal_controls':refusals+missing.refusals,
          'artifacts':{name:{'bytes':len(raw),'sha256':digest(raw)} for name,raw in art.items()}}
         if export:
