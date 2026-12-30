@@ -1,0 +1,1798 @@
+[
+  {
+    "route": "prob.poisson_binomial",
+    "arguments": {
+      "probabilities": [
+        0.2,
+        0.5,
+        0.8
+      ],
+      "minimum": 2
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.07999999999999999,
+        0.42000000000000004,
+        0.42000000000000004,
+        0.08000000000000002
+      ],
+      "at_least": 0.5,
+      "expected": 1.5,
+      "variance": 0.5700000000000001
+    }
+  },
+  {
+    "route": "prob.poisson_binomial",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.poisson_binomial",
+    "arguments": {
+      "probabilities": [
+        0.2,
+        0.5,
+        0.8
+      ],
+      "minimum": 2,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.poisson_binomial",
+    "arguments": {
+      "probabilities": null,
+      "minimum": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.multinomial",
+    "arguments": {
+      "counts": [
+        1,
+        1,
+        2
+      ],
+      "probabilities": [
+        0.25,
+        0.25,
+        0.5
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": 0.18749999999999967,
+      "log_mass": -1.6739764335716734,
+      "expected": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "covariance": [
+        [
+          0.75,
+          -0.25,
+          -0.5
+        ],
+        [
+          -0.25,
+          0.75,
+          -0.5
+        ],
+        [
+          -0.5,
+          -0.5,
+          1.0
+        ]
+      ]
+    }
+  },
+  {
+    "route": "prob.multinomial",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.multinomial",
+    "arguments": {
+      "counts": [
+        1,
+        1,
+        2
+      ],
+      "probabilities": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.multinomial",
+    "arguments": {
+      "counts": null,
+      "probabilities": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.geometric_wait",
+    "arguments": {
+      "success": 0.25,
+      "trials": 2,
+      "reliability": 0.9
+    },
+    "status": "EXECUTED",
+    "result": {
+      "within": 0.4375,
+      "attempts_needed": 9,
+      "expected": 4.0,
+      "still_waiting": 0.5625
+    }
+  },
+  {
+    "route": "prob.geometric_wait",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.geometric_wait",
+    "arguments": {
+      "success": 0.25,
+      "trials": 2,
+      "reliability": 0.9,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.geometric_wait",
+    "arguments": {
+      "success": null,
+      "trials": null,
+      "reliability": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.consecutive_run",
+    "arguments": {
+      "probability": 0.5,
+      "run": 2,
+      "trials": 3
+    },
+    "status": "EXECUTED",
+    "result": {
+      "reached": 0.375,
+      "still_waiting": 0.625,
+      "first_completion": [
+        0.0,
+        0.25,
+        0.125
+      ]
+    }
+  },
+  {
+    "route": "prob.consecutive_run",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.consecutive_run",
+    "arguments": {
+      "probability": 0.5,
+      "run": 2,
+      "trials": 3,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.consecutive_run",
+    "arguments": {
+      "probability": null,
+      "run": null,
+      "trials": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.bayes_evidence",
+    "arguments": {
+      "prior": [
+        0.75,
+        0.25
+      ],
+      "likelihoods": [
+        [
+          0.2,
+          0.6
+        ],
+        [
+          0.4,
+          0.8
+        ]
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "posterior": [
+        0.3333333333333334,
+        0.6666666666666666
+      ],
+      "history": [
+        [
+          0.5,
+          0.4999999999999999
+        ],
+        [
+          0.3333333333333334,
+          0.6666666666666666
+        ]
+      ],
+      "log_evidence": -1.7147984280919268,
+      "leading_index": 1
+    }
+  },
+  {
+    "route": "prob.bayes_evidence",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.bayes_evidence",
+    "arguments": {
+      "prior": [
+        0.75,
+        0.25
+      ],
+      "likelihoods": [
+        [
+          0.2,
+          0.6
+        ],
+        [
+          0.4,
+          0.8
+        ]
+      ],
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.bayes_evidence",
+    "arguments": {
+      "prior": null,
+      "likelihoods": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.gamma_poisson",
+    "arguments": {
+      "events": 8,
+      "exposure": 3,
+      "prior_shape": 2,
+      "prior_rate": 2,
+      "future_exposure": 10,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "shape": 10,
+      "rate": 5,
+      "posterior_mean": 2.0,
+      "lower": 0.9590777392264872,
+      "upper": 3.416960690283833,
+      "expected_events": 20.0,
+      "predictive_variance": 60.0
+    }
+  },
+  {
+    "route": "prob.gamma_poisson",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.gamma_poisson",
+    "arguments": {
+      "events": 8,
+      "exposure": 3,
+      "prior_shape": 2,
+      "prior_rate": 2,
+      "future_exposure": 10,
+      "confidence": 0.95,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.gamma_poisson",
+    "arguments": {
+      "events": null,
+      "exposure": null,
+      "prior_shape": null,
+      "prior_rate": null,
+      "future_exposure": null,
+      "confidence": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.beta_superiority",
+    "arguments": {
+      "a_left": 2,
+      "b_left": 1,
+      "a_right": 1,
+      "b_right": 1
+    },
+    "status": "EXECUTED",
+    "result": {
+      "left_higher": 0.6666666666666654,
+      "right_higher": 0.3333333333333346,
+      "expected_difference": 0.16666666666666663
+    }
+  },
+  {
+    "route": "prob.beta_superiority",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.beta_superiority",
+    "arguments": {
+      "a_left": 2,
+      "b_left": 1,
+      "a_right": 1,
+      "b_right": 1,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.beta_superiority",
+    "arguments": {
+      "a_left": null,
+      "b_left": null,
+      "a_right": null,
+      "b_right": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.mutual_information",
+    "arguments": {
+      "counts": [
+        [
+          10,
+          0
+        ],
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "bits": 1.0,
+      "entropy_x": 1.0,
+      "entropy_y": 1.0,
+      "x_given_y": 0.0,
+      "y_given_x": 0.0,
+      "normalized": 1.0
+    }
+  },
+  {
+    "route": "prob.mutual_information",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.mutual_information",
+    "arguments": {
+      "counts": [
+        [
+          10,
+          0
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.mutual_information",
+    "arguments": {
+      "counts": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.weibull_life",
+    "arguments": {
+      "shape": 1,
+      "scale": 1000,
+      "age": 1000,
+      "additional": 1000
+    },
+    "status": "EXECUTED",
+    "result": {
+      "survival": 0.36787944117144233,
+      "conditional_survival": 0.36787944117144233,
+      "mean_life": 1000.0000000000009,
+      "median_life": 693.1471805599452
+    }
+  },
+  {
+    "route": "prob.weibull_life",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.weibull_life",
+    "arguments": {
+      "shape": 1,
+      "scale": 1000,
+      "age": 1000,
+      "additional": 1000,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.weibull_life",
+    "arguments": {
+      "shape": null,
+      "scale": null,
+      "age": null,
+      "additional": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.compound_counts",
+    "arguments": {
+      "rate": 2,
+      "severity": [
+        0,
+        1
+      ],
+      "maximum": 2
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.1353352832366127,
+        0.2706705664732254,
+        0.2706705664732254
+      ],
+      "overflow": 0.3233235838169365,
+      "mean": 2,
+      "variance": 2
+    }
+  },
+  {
+    "route": "prob.compound_counts",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.compound_counts",
+    "arguments": {
+      "rate": 2,
+      "severity": [
+        0,
+        1
+      ],
+      "maximum": 2,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.compound_counts",
+    "arguments": {
+      "rate": null,
+      "severity": null,
+      "maximum": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "prob.multinomial",
+    "arguments": {
+      "counts": [
+        1,
+        2,
+        3
+      ],
+      "probabilities": [
+        0.2,
+        0.3,
+        0.5
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": 0.13499999999999898,
+      "log_mass": -2.002480500543715,
+      "expected": [
+        1.2000000000000002,
+        1.7999999999999998,
+        3.0
+      ],
+      "covariance": [
+        [
+          0.9600000000000002,
+          -0.36000000000000004,
+          -0.6000000000000001
+        ],
+        [
+          -0.36,
+          1.2599999999999998,
+          -0.8999999999999999
+        ],
+        [
+          -0.6000000000000001,
+          -0.8999999999999999,
+          1.5
+        ]
+      ]
+    }
+  },
+  {
+    "route": "prob.gamma_poisson",
+    "arguments": {
+      "events": 1,
+      "exposure": 3,
+      "prior_shape": 2,
+      "prior_rate": 2,
+      "future_exposure": 4,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "shape": 3,
+      "rate": 5,
+      "posterior_mean": 0.6,
+      "lower": 0.12373442457912043,
+      "upper": 1.4449375335447907,
+      "expected_events": 2.4,
+      "predictive_variance": 4.32
+    }
+  },
+  {
+    "route": "prob.beta_superiority",
+    "arguments": {
+      "a_left": 1,
+      "b_left": 2,
+      "a_right": 3,
+      "b_right": 4
+    },
+    "status": "EXECUTED",
+    "result": {
+      "left_higher": 0.3571428571428565,
+      "right_higher": 0.6428571428571435,
+      "expected_difference": -0.09523809523809523
+    }
+  },
+  {
+    "route": "prob.weibull_life",
+    "arguments": {
+      "shape": 1,
+      "scale": 4,
+      "age": 3,
+      "additional": 1
+    },
+    "status": "EXECUTED",
+    "result": {
+      "survival": 0.4723665527410147,
+      "conditional_survival": 0.7788007830714049,
+      "mean_life": 4.0000000000000036,
+      "median_life": 2.772588722239781
+    }
+  },
+  {
+    "route": "prob.geometric_wait",
+    "arguments": {
+      "success": 0.3,
+      "trials": 1,
+      "reliability": 0.9
+    },
+    "status": "EXECUTED",
+    "result": {
+      "within": 0.3,
+      "attempts_needed": 7,
+      "expected": 3.3333333333333335,
+      "still_waiting": 0.7000000000000001
+    }
+  },
+  {
+    "route": "prob.poisson_binomial",
+    "arguments": {
+      "probabilities": [
+        0.1,
+        0.2,
+        0.7
+      ],
+      "minimum": 1
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.21600000000000005,
+        0.5820000000000001,
+        0.188,
+        0.014000000000000002
+      ],
+      "at_least": 0.784,
+      "expected": 1.0,
+      "variance": 0.4600000000000001
+    }
+  },
+  {
+    "route": "prob.compound_counts",
+    "arguments": {
+      "rate": 1,
+      "severity": [
+        0,
+        1
+      ],
+      "maximum": 5
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.36787944117144233,
+        0.36787944117144233,
+        0.18393972058572117,
+        0.06131324019524039,
+        0.015328310048810098,
+        0.0030656620097620196
+      ],
+      "overflow": 0.0005941848175816666,
+      "mean": 1,
+      "variance": 1
+    }
+  },
+  {
+    "route": "prob.multinomial",
+    "arguments": {
+      "counts": [
+        2,
+        2,
+        3
+      ],
+      "probabilities": [
+        0.2,
+        0.3,
+        0.5
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": 0.09449999999999936,
+      "log_mass": -2.3591554444824467,
+      "expected": [
+        1.4000000000000001,
+        2.1,
+        3.5
+      ],
+      "covariance": [
+        [
+          1.12,
+          -0.42000000000000004,
+          -0.7000000000000001
+        ],
+        [
+          -0.42000000000000004,
+          1.47,
+          -1.05
+        ],
+        [
+          -0.7000000000000001,
+          -1.05,
+          1.75
+        ]
+      ]
+    }
+  },
+  {
+    "route": "prob.gamma_poisson",
+    "arguments": {
+      "events": 2,
+      "exposure": 3,
+      "prior_shape": 2,
+      "prior_rate": 2,
+      "future_exposure": 4,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "shape": 4,
+      "rate": 5,
+      "posterior_mean": 0.8,
+      "lower": 0.2179730747252652,
+      "upper": 1.7534546139484646,
+      "expected_events": 3.2,
+      "predictive_variance": 5.760000000000001
+    }
+  },
+  {
+    "route": "prob.beta_superiority",
+    "arguments": {
+      "a_left": 2,
+      "b_left": 2,
+      "a_right": 3,
+      "b_right": 4
+    },
+    "status": "EXECUTED",
+    "result": {
+      "left_higher": 0.5952380952380941,
+      "right_higher": 0.4047619047619059,
+      "expected_difference": 0.07142857142857145
+    }
+  },
+  {
+    "route": "prob.weibull_life",
+    "arguments": {
+      "shape": 2,
+      "scale": 4,
+      "age": 3,
+      "additional": 1
+    },
+    "status": "EXECUTED",
+    "result": {
+      "survival": 0.569782824730923,
+      "conditional_survival": 0.645648526427892,
+      "mean_life": 3.5449077018110238,
+      "median_life": 3.3302184446307908
+    }
+  },
+  {
+    "route": "prob.geometric_wait",
+    "arguments": {
+      "success": 0.3,
+      "trials": 2,
+      "reliability": 0.9
+    },
+    "status": "EXECUTED",
+    "result": {
+      "within": 0.51,
+      "attempts_needed": 7,
+      "expected": 3.3333333333333335,
+      "still_waiting": 0.49000000000000005
+    }
+  },
+  {
+    "route": "prob.poisson_binomial",
+    "arguments": {
+      "probabilities": [
+        0.1,
+        0.2,
+        0.7
+      ],
+      "minimum": 2
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.21600000000000005,
+        0.5820000000000001,
+        0.188,
+        0.014000000000000002
+      ],
+      "at_least": 0.202,
+      "expected": 1.0,
+      "variance": 0.4600000000000001
+    }
+  },
+  {
+    "route": "prob.compound_counts",
+    "arguments": {
+      "rate": 2,
+      "severity": [
+        0,
+        1
+      ],
+      "maximum": 5
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.1353352832366127,
+        0.2706705664732254,
+        0.2706705664732254,
+        0.1804470443154836,
+        0.0902235221577418,
+        0.03608940886309672
+      ],
+      "overflow": 0.016563608480614334,
+      "mean": 2,
+      "variance": 2
+    }
+  },
+  {
+    "route": "prob.multinomial",
+    "arguments": {
+      "counts": [
+        3,
+        2,
+        3
+      ],
+      "probabilities": [
+        0.2,
+        0.3,
+        0.5
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": 0.05039999999999956,
+      "log_mass": -2.987764103904823,
+      "expected": [
+        1.6,
+        2.4,
+        4.0
+      ],
+      "covariance": [
+        [
+          1.2800000000000002,
+          -0.48,
+          -0.8
+        ],
+        [
+          -0.48,
+          1.68,
+          -1.2
+        ],
+        [
+          -0.8,
+          -1.2,
+          2.0
+        ]
+      ]
+    }
+  },
+  {
+    "route": "prob.gamma_poisson",
+    "arguments": {
+      "events": 3,
+      "exposure": 3,
+      "prior_shape": 2,
+      "prior_rate": 2,
+      "future_exposure": 4,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "shape": 5,
+      "rate": 5,
+      "posterior_mean": 1.0,
+      "lower": 0.32469727802368437,
+      "upper": 2.048317735080738,
+      "expected_events": 4.0,
+      "predictive_variance": 7.2
+    }
+  },
+  {
+    "route": "prob.beta_superiority",
+    "arguments": {
+      "a_left": 3,
+      "b_left": 2,
+      "a_right": 3,
+      "b_right": 4
+    },
+    "status": "EXECUTED",
+    "result": {
+      "left_higher": 0.7380952380952367,
+      "right_higher": 0.2619047619047633,
+      "expected_difference": 0.17142857142857143
+    }
+  },
+  {
+    "route": "prob.weibull_life",
+    "arguments": {
+      "shape": 3,
+      "scale": 4,
+      "age": 3,
+      "additional": 1
+    },
+    "status": "EXECUTED",
+    "result": {
+      "survival": 0.6558160112715015,
+      "conditional_survival": 0.5609491608144708,
+      "mean_life": 3.57191804627698,
+      "median_life": 3.539988178002071
+    }
+  },
+  {
+    "route": "prob.geometric_wait",
+    "arguments": {
+      "success": 0.3,
+      "trials": 3,
+      "reliability": 0.9
+    },
+    "status": "EXECUTED",
+    "result": {
+      "within": 0.6569999999999999,
+      "attempts_needed": 7,
+      "expected": 3.3333333333333335,
+      "still_waiting": 0.3430000000000001
+    }
+  },
+  {
+    "route": "prob.poisson_binomial",
+    "arguments": {
+      "probabilities": [
+        0.1,
+        0.2,
+        0.7
+      ],
+      "minimum": 3
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.21600000000000005,
+        0.5820000000000001,
+        0.188,
+        0.014000000000000002
+      ],
+      "at_least": 0.014000000000000002,
+      "expected": 1.0,
+      "variance": 0.4600000000000001
+    }
+  },
+  {
+    "route": "prob.compound_counts",
+    "arguments": {
+      "rate": 3,
+      "severity": [
+        0,
+        1
+      ],
+      "maximum": 5
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.049787068367863944,
+        0.14936120510359183,
+        0.22404180765538773,
+        0.22404180765538773,
+        0.1680313557415408,
+        0.10081881344492447
+      ],
+      "overflow": 0.08391794203130354,
+      "mean": 3,
+      "variance": 3
+    }
+  },
+  {
+    "route": "prob.multinomial",
+    "arguments": {
+      "counts": [
+        4,
+        2,
+        3
+      ],
+      "probabilities": [
+        0.2,
+        0.3,
+        0.5
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": 0.02267999999999985,
+      "log_mass": -3.7862718001225923,
+      "expected": [
+        1.8,
+        2.6999999999999997,
+        4.5
+      ],
+      "covariance": [
+        [
+          1.4400000000000002,
+          -0.54,
+          -0.9
+        ],
+        [
+          -0.5399999999999999,
+          1.8899999999999997,
+          -1.3499999999999999
+        ],
+        [
+          -0.9,
+          -1.3499999999999999,
+          2.25
+        ]
+      ]
+    }
+  },
+  {
+    "route": "prob.gamma_poisson",
+    "arguments": {
+      "events": 4,
+      "exposure": 3,
+      "prior_shape": 2,
+      "prior_rate": 2,
+      "future_exposure": 4,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "shape": 6,
+      "rate": 5,
+      "posterior_mean": 1.2,
+      "lower": 0.44037885069817034,
+      "upper": 2.333666415864534,
+      "expected_events": 4.8,
+      "predictive_variance": 8.64
+    }
+  },
+  {
+    "route": "prob.beta_superiority",
+    "arguments": {
+      "a_left": 4,
+      "b_left": 2,
+      "a_right": 3,
+      "b_right": 4
+    },
+    "status": "EXECUTED",
+    "result": {
+      "left_higher": 0.8246753246753231,
+      "right_higher": 0.17532467532467688,
+      "expected_difference": 0.23809523809523808
+    }
+  },
+  {
+    "route": "prob.weibull_life",
+    "arguments": {
+      "shape": 4,
+      "scale": 4,
+      "age": 3,
+      "additional": 1
+    },
+    "status": "EXECUTED",
+    "result": {
+      "survival": 0.7287633299194912,
+      "conditional_survival": 0.5047996051229459,
+      "mean_life": 3.6256099082219113,
+      "median_life": 3.6497772231361143
+    }
+  },
+  {
+    "route": "prob.geometric_wait",
+    "arguments": {
+      "success": 0.3,
+      "trials": 4,
+      "reliability": 0.9
+    },
+    "status": "EXECUTED",
+    "result": {
+      "within": 0.7599,
+      "attempts_needed": 7,
+      "expected": 3.3333333333333335,
+      "still_waiting": 0.24010000000000004
+    }
+  },
+  {
+    "route": "prob.poisson_binomial",
+    "arguments": {
+      "probabilities": [
+        0.1,
+        0.2,
+        0.7
+      ],
+      "minimum": 0
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.21600000000000005,
+        0.5820000000000001,
+        0.188,
+        0.014000000000000002
+      ],
+      "at_least": 1,
+      "expected": 1.0,
+      "variance": 0.4600000000000001
+    }
+  },
+  {
+    "route": "prob.compound_counts",
+    "arguments": {
+      "rate": 4,
+      "severity": [
+        0,
+        1
+      ],
+      "maximum": 5
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.01831563888873418,
+        0.07326255555493671,
+        0.14652511110987343,
+        0.19536681481316456,
+        0.19536681481316456,
+        0.15629345185053165
+      ],
+      "overflow": 0.21486961296959495,
+      "mean": 4,
+      "variance": 4
+    }
+  },
+  {
+    "route": "prob.multinomial",
+    "arguments": {
+      "counts": [
+        5,
+        2,
+        3
+      ],
+      "probabilities": [
+        0.2,
+        0.3,
+        0.5
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": 0.00907199999999994,
+      "log_mass": -4.7025625319967475,
+      "expected": [
+        2.0,
+        3.0,
+        5.0
+      ],
+      "covariance": [
+        [
+          1.6,
+          -0.6,
+          -1.0
+        ],
+        [
+          -0.6000000000000001,
+          2.0999999999999996,
+          -1.5
+        ],
+        [
+          -1.0,
+          -1.5,
+          2.5
+        ]
+      ]
+    }
+  },
+  {
+    "route": "prob.gamma_poisson",
+    "arguments": {
+      "events": 5,
+      "exposure": 3,
+      "prior_shape": 2,
+      "prior_rate": 2,
+      "future_exposure": 4,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "shape": 7,
+      "rate": 5,
+      "posterior_mean": 1.4,
+      "lower": 0.5628726103039732,
+      "upper": 2.611894804503737,
+      "expected_events": 5.6,
+      "predictive_variance": 10.08
+    }
+  },
+  {
+    "route": "prob.beta_superiority",
+    "arguments": {
+      "a_left": 5,
+      "b_left": 2,
+      "a_right": 3,
+      "b_right": 4
+    },
+    "status": "EXECUTED",
+    "result": {
+      "left_higher": 0.8787878787878771,
+      "right_higher": 0.12121212121212288,
+      "expected_difference": 0.28571428571428575
+    }
+  },
+  {
+    "route": "prob.weibull_life",
+    "arguments": {
+      "shape": 5,
+      "scale": 4,
+      "age": 3,
+      "additional": 1
+    },
+    "status": "EXECUTED",
+    "result": {
+      "survival": 0.7887509288536176,
+      "conditional_survival": 0.46640761704854505,
+      "mean_life": 3.672674969599043,
+      "median_life": 3.717278360526421
+    }
+  },
+  {
+    "route": "prob.geometric_wait",
+    "arguments": {
+      "success": 0.3,
+      "trials": 5,
+      "reliability": 0.9
+    },
+    "status": "EXECUTED",
+    "result": {
+      "within": 0.83193,
+      "attempts_needed": 7,
+      "expected": 3.3333333333333335,
+      "still_waiting": 0.16807000000000002
+    }
+  },
+  {
+    "route": "prob.poisson_binomial",
+    "arguments": {
+      "probabilities": [
+        0.1,
+        0.2,
+        0.7
+      ],
+      "minimum": 1
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.21600000000000005,
+        0.5820000000000001,
+        0.188,
+        0.014000000000000002
+      ],
+      "at_least": 0.784,
+      "expected": 1.0,
+      "variance": 0.4600000000000001
+    }
+  },
+  {
+    "route": "prob.compound_counts",
+    "arguments": {
+      "rate": 5,
+      "severity": [
+        0,
+        1
+      ],
+      "maximum": 5
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.006737946999085467,
+        0.03368973499542734,
+        0.08422433748856833,
+        0.14037389581428056,
+        0.1754673697678507,
+        0.1754673697678507
+      ],
+      "overflow": 0.38403934516693683,
+      "mean": 5,
+      "variance": 5
+    }
+  },
+  {
+    "route": "prob.multinomial",
+    "arguments": {
+      "counts": [
+        6,
+        2,
+        3
+      ],
+      "probabilities": [
+        0.2,
+        0.3,
+        0.5
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": 0.0033264000000000063,
+      "log_mass": -5.705864640860524,
+      "expected": [
+        2.2,
+        3.3,
+        5.5
+      ],
+      "covariance": [
+        [
+          1.7600000000000002,
+          -0.66,
+          -1.1
+        ],
+        [
+          -0.66,
+          2.3099999999999996,
+          -1.65
+        ],
+        [
+          -1.1,
+          -1.65,
+          2.75
+        ]
+      ]
+    }
+  },
+  {
+    "route": "prob.gamma_poisson",
+    "arguments": {
+      "events": 6,
+      "exposure": 3,
+      "prior_shape": 2,
+      "prior_rate": 2,
+      "future_exposure": 4,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "shape": 8,
+      "rate": 5,
+      "posterior_mean": 1.6,
+      "lower": 0.6907664353497005,
+      "upper": 2.8845350723404755,
+      "expected_events": 6.4,
+      "predictive_variance": 11.520000000000001
+    }
+  },
+  {
+    "route": "prob.beta_superiority",
+    "arguments": {
+      "a_left": 6,
+      "b_left": 2,
+      "a_right": 3,
+      "b_right": 4
+    },
+    "status": "EXECUTED",
+    "result": {
+      "left_higher": 0.913752913752912,
+      "right_higher": 0.08624708624708799,
+      "expected_difference": 0.32142857142857145
+    }
+  },
+  {
+    "route": "prob.weibull_life",
+    "arguments": {
+      "shape": 6,
+      "scale": 4,
+      "age": 3,
+      "additional": 1
+    },
+    "status": "EXECUTED",
+    "result": {
+      "survival": 0.8369604048668063,
+      "conditional_survival": 0.43954222808184884,
+      "mean_life": 3.710877334520184,
+      "median_life": 3.7629712611191017
+    }
+  },
+  {
+    "route": "prob.geometric_wait",
+    "arguments": {
+      "success": 0.3,
+      "trials": 6,
+      "reliability": 0.9
+    },
+    "status": "EXECUTED",
+    "result": {
+      "within": 0.8823509999999999,
+      "attempts_needed": 7,
+      "expected": 3.3333333333333335,
+      "still_waiting": 0.11764900000000006
+    }
+  },
+  {
+    "route": "prob.poisson_binomial",
+    "arguments": {
+      "probabilities": [
+        0.1,
+        0.2,
+        0.7
+      ],
+      "minimum": 2
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.21600000000000005,
+        0.5820000000000001,
+        0.188,
+        0.014000000000000002
+      ],
+      "at_least": 0.202,
+      "expected": 1.0,
+      "variance": 0.4600000000000001
+    }
+  },
+  {
+    "route": "prob.compound_counts",
+    "arguments": {
+      "rate": 6,
+      "severity": [
+        0,
+        1
+      ],
+      "maximum": 5
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.0024787521766663585,
+        0.014872513059998151,
+        0.044617539179994455,
+        0.08923507835998891,
+        0.13385261753998337,
+        0.16062314104798006
+      ],
+      "overflow": 0.5543203586353886,
+      "mean": 6,
+      "variance": 6
+    }
+  },
+  {
+    "route": "prob.multinomial",
+    "arguments": {
+      "counts": [
+        7,
+        2,
+        3
+      ],
+      "probabilities": [
+        0.2,
+        0.3,
+        0.5
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": 0.0011404799999999921,
+      "log_mass": -6.776306052561946,
+      "expected": [
+        2.4000000000000004,
+        3.5999999999999996,
+        6.0
+      ],
+      "covariance": [
+        [
+          1.9200000000000004,
+          -0.7200000000000001,
+          -1.2000000000000002
+        ],
+        [
+          -0.72,
+          2.5199999999999996,
+          -1.7999999999999998
+        ],
+        [
+          -1.2000000000000002,
+          -1.7999999999999998,
+          3.0
+        ]
+      ]
+    }
+  },
+  {
+    "route": "prob.gamma_poisson",
+    "arguments": {
+      "events": 7,
+      "exposure": 3,
+      "prior_shape": 2,
+      "prior_rate": 2,
+      "future_exposure": 4,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "shape": 9,
+      "rate": 5,
+      "posterior_mean": 1.8,
+      "lower": 0.8230746194756666,
+      "upper": 3.152637844038662,
+      "expected_events": 7.2,
+      "predictive_variance": 12.96
+    }
+  },
+  {
+    "route": "prob.beta_superiority",
+    "arguments": {
+      "a_left": 7,
+      "b_left": 2,
+      "a_right": 3,
+      "b_right": 4
+    },
+    "status": "EXECUTED",
+    "result": {
+      "left_higher": 0.9370629370629353,
+      "right_higher": 0.06293706293706469,
+      "expected_difference": 0.34920634920634924
+    }
+  },
+  {
+    "route": "prob.weibull_life",
+    "arguments": {
+      "shape": 7,
+      "scale": 4,
+      "age": 3,
+      "additional": 1
+    },
+    "status": "EXECUTED",
+    "result": {
+      "survival": 0.8750415686549216,
+      "conditional_survival": 0.42041367444626854,
+      "mean_life": 3.7417502515701897,
+      "median_life": 3.7959525188572893
+    }
+  },
+  {
+    "route": "prob.geometric_wait",
+    "arguments": {
+      "success": 0.3,
+      "trials": 7,
+      "reliability": 0.9
+    },
+    "status": "EXECUTED",
+    "result": {
+      "within": 0.9176457,
+      "attempts_needed": 7,
+      "expected": 3.3333333333333335,
+      "still_waiting": 0.08235430000000003
+    }
+  },
+  {
+    "route": "prob.poisson_binomial",
+    "arguments": {
+      "probabilities": [
+        0.1,
+        0.2,
+        0.7
+      ],
+      "minimum": 3
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.21600000000000005,
+        0.5820000000000001,
+        0.188,
+        0.014000000000000002
+      ],
+      "at_least": 0.014000000000000002,
+      "expected": 1.0,
+      "variance": 0.4600000000000001
+    }
+  },
+  {
+    "route": "prob.compound_counts",
+    "arguments": {
+      "rate": 7,
+      "severity": [
+        0,
+        1
+      ],
+      "maximum": 5
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.0009118819655545162,
+        0.006383173758881614,
+        0.022341108156085646,
+        0.052129252364199845,
+        0.09122619163734973,
+        0.12771666829228961
+      ],
+      "overflow": 0.6992917238256391,
+      "mean": 7,
+      "variance": 7
+    }
+  },
+  {
+    "route": "prob.multinomial",
+    "arguments": {
+      "counts": [
+        8,
+        2,
+        3
+      ],
+      "probabilities": [
+        0.2,
+        0.3,
+        0.5
+      ]
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": 0.0003706559999999981,
+      "log_mass": -7.900236149214344,
+      "expected": [
+        2.6,
+        3.9,
+        6.5
+      ],
+      "covariance": [
+        [
+          2.08,
+          -0.78,
+          -1.3
+        ],
+        [
+          -0.78,
+          2.73,
+          -1.95
+        ],
+        [
+          -1.3,
+          -1.95,
+          3.25
+        ]
+      ]
+    }
+  },
+  {
+    "route": "prob.gamma_poisson",
+    "arguments": {
+      "events": 8,
+      "exposure": 3,
+      "prior_shape": 2,
+      "prior_rate": 2,
+      "future_exposure": 4,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "shape": 10,
+      "rate": 5,
+      "posterior_mean": 2.0,
+      "lower": 0.9590777392264872,
+      "upper": 3.416960690283833,
+      "expected_events": 8.0,
+      "predictive_variance": 14.4
+    }
+  },
+  {
+    "route": "prob.beta_superiority",
+    "arguments": {
+      "a_left": 8,
+      "b_left": 2,
+      "a_right": 3,
+      "b_right": 4
+    },
+    "status": "EXECUTED",
+    "result": {
+      "left_higher": 0.9530469530469513,
+      "right_higher": 0.046953046953048694,
+      "expected_difference": 0.3714285714285715
+    }
+  },
+  {
+    "route": "prob.weibull_life",
+    "arguments": {
+      "shape": 8,
+      "scale": 4,
+      "age": 3,
+      "additional": 1
+    },
+    "status": "EXECUTED",
+    "result": {
+      "survival": 0.9047352540515905,
+      "conditional_survival": 0.40661557016155003,
+      "mean_life": 3.766970799398823,
+      "median_life": 3.8208780263892823
+    }
+  },
+  {
+    "route": "prob.geometric_wait",
+    "arguments": {
+      "success": 0.3,
+      "trials": 8,
+      "reliability": 0.9
+    },
+    "status": "EXECUTED",
+    "result": {
+      "within": 0.94235199,
+      "attempts_needed": 7,
+      "expected": 3.3333333333333335,
+      "still_waiting": 0.05764801000000002
+    }
+  },
+  {
+    "route": "prob.poisson_binomial",
+    "arguments": {
+      "probabilities": [
+        0.1,
+        0.2,
+        0.7
+      ],
+      "minimum": 0
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.21600000000000005,
+        0.5820000000000001,
+        0.188,
+        0.014000000000000002
+      ],
+      "at_least": 1,
+      "expected": 1.0,
+      "variance": 0.4600000000000001
+    }
+  },
+  {
+    "route": "prob.compound_counts",
+    "arguments": {
+      "rate": 8,
+      "severity": [
+        0,
+        1
+      ],
+      "maximum": 5
+    },
+    "status": "EXECUTED",
+    "result": {
+      "mass": [
+        0.00033546262790251185,
+        0.002683701023220095,
+        0.01073480409288038,
+        0.02862614424768101,
+        0.05725228849536202,
+        0.09160366159257924
+      ],
+      "overflow": 0.8087639379203747,
+      "mean": 8,
+      "variance": 8
+    }
+  }
+]
