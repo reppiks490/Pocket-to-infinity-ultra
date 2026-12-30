@@ -1,0 +1,89 @@
+{
+  "observed_at": "2026-12-30T05:52:00Z",
+  "purpose": "Check exact ACS estimate, margin-of-error and annotation schema identity; prevent conflation of distinct metadata types.",
+  "receipts": [
+    {
+      "route": "census.acs1_variable_metadata",
+      "input_sha256": "c196cac6c5d3307dcf17048740eb49484eec4c29eb6ea8dcb85794a3f5a0acae",
+      "result_sha256": "8c81e72585fbbc28607261b33aecdf5d20fb9b4c01b9188cc554468ab60af0c3",
+      "request_id": "8865c8b5-ce7b-4e3d-8f7e-5b29215d5f6d",
+      "result": {
+        "operation": "variable",
+        "url": "https://api.census.gov/data/2023/acs/acs1/variables/B01003_001E.json",
+        "record": {
+          "name": "B01003_001E",
+          "label": "Estimate!!Total",
+          "concept": "Total Population",
+          "predicateType": "int",
+          "group": "B01003"
+        },
+        "retrieved_at": "2026-12-30T05:51:55.606Z",
+        "projection_sha256": "e77934829de839de8cdd51cbde65d3076ad75923d6c06c8dea132fb244c3b13c"
+      }
+    },
+    {
+      "route": "census.acs1_group_metadata",
+      "input_sha256": "62726fad18773ba2004c1c81183fe2765f90099d60dcf3f6b0101027550a2128",
+      "result_sha256": "731f4cc3281e9015a6a43e4a5e68630be10007b417843b48d3e14e7b3cb962c0",
+      "request_id": "3764086a-5144-40ce-a66a-8a54dd888b9c",
+      "result": {
+        "operation": "group",
+        "url": "https://api.census.gov/data/2023/acs/acs1/groups/B01003.json",
+        "record": {
+          "group": "B01003",
+          "matching_count": 4,
+          "variables": [
+            {
+              "name": "B01003_001E",
+              "label": "Estimate!!Total",
+              "concept": "Total Population",
+              "predicateType": "int",
+              "group": "B01003"
+            },
+            {
+              "name": "B01003_001EA",
+              "label": "Annotation of Estimate!!Total",
+              "concept": "Total Population",
+              "predicateType": "string",
+              "group": "B01003"
+            },
+            {
+              "name": "B01003_001M",
+              "label": "Margin of Error!!Total",
+              "concept": "Total Population",
+              "predicateType": "int",
+              "group": "B01003"
+            },
+            {
+              "name": "B01003_001MA",
+              "label": "Annotation of Margin of Error!!Total",
+              "concept": "Total Population",
+              "predicateType": "string",
+              "group": "B01003"
+            }
+          ]
+        },
+        "retrieved_at": "2026-12-30T05:51:57.400Z",
+        "projection_sha256": "87eb1e97a4d376a72b995e9c669a38f0cbc6f6b24a74946f4932580b55cd873c"
+      }
+    }
+  ],
+  "checks": {
+    "exact_estimate": true,
+    "four_members": true,
+    "all_group": true,
+    "estimate_and_moe_numeric": true,
+    "annotations_distinct": true,
+    "invalid_variable_refused": true
+  },
+  "negative": {
+    "route": "census.acs1_variable_metadata",
+    "year": 2023,
+    "variable": "B01003/001E",
+    "observed": "INVALID_ARGUMENT"
+  },
+  "limits": [
+    "Metadata only: no population estimates or margins of error retrieved.",
+    "Same Census provider across both routes; no new implementation or independent provider corroboration."
+  ]
+}
