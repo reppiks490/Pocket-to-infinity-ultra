@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-12-30T20:52:00Z",
+  "base": "da11c270110e5980f0ab2684d05772fcfb67063d",
+  "live_version": 55,
+  "positive_and_negative": [
+    {
+      "route": "worldbank.indicator",
+      "status": "EXECUTED",
+      "attempted": true,
+      "input_sha256": "90dd0ffedcd54bbe7fbb485726c5f731600ea041b6b3be6a23b4519c5447eff8",
+      "result_sha256": "f927b2fdc4b68fbd882a2ebe3c39941d69f5536b2adfe0d2e98ba08e6347a590",
+      "result": {
+        "source_url": "https://api.worldbank.org/v2/indicator/EN.ATM.CO2E.PC?format=json",
+        "records": [
+          {
+            "id": "EN.ATM.CO2E.PC",
+            "name": "CO2 emissions (metric tons per capita)",
+            "unit": "",
+            "source": {
+              "id": "57",
+              "value": "WDI Database Archives"
+            }
+          }
+        ],
+        "returned_count": 1
+      }
+    },
+    {
+      "route": "worldbank.indicator",
+      "status": "EXECUTED",
+      "attempted": true,
+      "input_sha256": "7cb94af064f36dbbc4c8b0091cadfe55b20aadc7e6ef98c7f5a7e204066703b2",
+      "result_sha256": "b927bb503ec336c296f4b474fe76fcb5cb35cd744d7db19b52bb19e2886f7812",
+      "result": {
+        "source_url": "https://api.worldbank.org/v2/indicator/EN.ATM.CO2E.KT?format=json",
+        "records": [
+          {
+            "id": "EN.ATM.CO2E.KT",
+            "name": "CO2 emissions (kt)",
+            "unit": "",
+            "source": {
+              "id": "57",
+              "value": "WDI Database Archives"
+            }
+          }
+        ],
+        "returned_count": 1
+      }
+    },
+    {
+      "route": "worldbank.indicator",
+      "status": "REFUSED",
+      "attempted": false,
+      "detail": "Invalid text"
+    }
+  ],
+  "conclusion": "Archived CO2 per capita versus total are distinct denominators; blank unit field, no observed series; no new tools counted."
+}
