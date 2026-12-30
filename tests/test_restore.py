@@ -366,6 +366,16 @@ class RestoreTest(unittest.TestCase):
         result=self.run_cli()
         self.assertEqual(result["registry_checks"],{"integrity_check":"not_verified","foreign_key_check":"not_verified","check_constraints":"not_verified"})
 
+    def test_invalid_registry_expectations_refuse_before_archive_read(self):
+        # No archive manifest exists: invalid expected counts must fail first.
+        for args in [("--expect-records","-1"),("--expect-local","-1"),("--expect-remote","-1"),
+                     ("--expect-records","2","--expect-local","3"),
+                     ("--expect-records","2","--expect-local","2","--expect-remote","1")]:
+            with self.subTest(args=args):
+                self.assertIn("registry expectation",self.rejected(*args))
+        self.pack(("file",b"fixture"))
+        self.assertEqual(self.run_cli()["status"],"RESTORED_QUARANTINED")
+
     def test_registry_counts_and_id_integrity(self):
         path = self.root / "db"
         db = sqlite3.connect(path)

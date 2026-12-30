@@ -397,6 +397,12 @@ def publish(stage, dest):
 
 def restore(a):
     require(a.max_archive_bytes > 0 and a.max_bytes > 0 and a.max_members > 0, "restore budgets must be positive")
+    counts = {"total": a.expect_records, "local": a.expect_local, "remote": a.expect_remote}
+    require(all(v is None or (type(v) is int and v >= 0) for v in counts.values()),
+            "registry expectation must be a nonnegative integer")
+    if counts["total"] is not None:
+        require(sum(counts[k] or 0 for k in ("local", "remote")) <= counts["total"],
+                "registry expectation totals conflict")
     directory = a.parts_dir.resolve(strict=True)
     digest, name, expected, pieces = manifest(directory, a.sums, a.manifest_sha256)
     report = {"manifest_sha256": digest, "manifest_pinned": a.manifest_sha256 is not None,
@@ -418,7 +424,6 @@ def restore(a):
                 report.update(unpack(stream, root, links, a.max_bytes, a.max_members))
         if a.files_sums:
             report.update(check_files(directory, a.files_sums, root, a.max_members, a.files_manifest_sha256, a.require_complete_files, a.max_bytes))
-        counts = {"total": a.expect_records, "local": a.expect_local, "remote": a.expect_remote}
         report["registry_checks"] = {"integrity_check": "not_verified",
                                      "foreign_key_check": "not_verified",
                                      "check_constraints": "not_verified"}
