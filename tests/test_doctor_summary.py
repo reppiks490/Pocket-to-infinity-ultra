@@ -123,4 +123,19 @@ class DoctorSummary(unittest.TestCase):
         _,out=self.run_doctor(["--summary"],x)
         self.assertIn("Registry identity: unknown",out)
         self.assertNotIn("5 matched",out)
+    def test_smoke_path_count_only_when_identity_evidence_is_consistent(self):
+        x={"offline":{"registered":83,"node_on_path":True},"catalog_available":True,"catalog_status":"ready","bridge_present":False,
+           "registry":{"rows":4,"identity_status":"checked","identity_matched_rows":2,"identity_unmatched_or_ambiguous_rows":2,"distinct_valid_smoke_paths":1}}
+        _,out=self.run_doctor(["--summary"],x)
+        self.assertIn("Matched smoke paths: 1 (inspection only)",out)
+        for value in (None,True,3):
+            x["registry"]["distinct_valid_smoke_paths"]=value
+            _,out=self.run_doctor(["--summary"],x)
+            self.assertIn("Matched smoke paths: unknown",out)
+        x["registry"]["distinct_valid_smoke_paths"]=1
+        x["catalog_available"]=False
+        _,out=self.run_doctor(["--summary"],x)
+        self.assertIn("Catalog: unknown",out)
+        self.assertIn("Registry identity: unknown",out)
+        self.assertIn("Matched smoke paths: unknown",out)
 if __name__=="__main__":unittest.main()

@@ -257,6 +257,9 @@ def main():
             catalog = result.get("catalog_status")
             if catalog not in {"ready", "invalid", "missing"}:
                 catalog = "present" if result["catalog_available"] else "missing"
+            if ((catalog in ("ready", "present") and result.get("catalog_available") is not True)
+                    or (catalog in ("invalid", "missing") and result.get("catalog_available") is not False)):
+                catalog = "unknown"
             bridge = "present; not a connectivity test" if result["bridge_present"] else "missing"
             print(f"Offline tools: {offline['registered']} registered; {node}")
             print(f"Catalog: {catalog}" + (" (structural inventory only)" if catalog == "ready" else ""))
@@ -271,12 +274,18 @@ def main():
             registry = registry if isinstance(registry, dict) else {}
             row_count, matched, missing = (registry.get(k) for k in
                 ("rows", "identity_matched_rows", "identity_unmatched_or_ambiguous_rows"))
-            if (catalog in ("ready", "present") and registry.get("identity_status") == "checked"
-                    and all(type(n) is int and n >= 0 for n in (row_count, matched, missing))
-                    and row_count == matched + missing):
+            identity_checked = (catalog in ("ready", "present") and registry.get("identity_status") == "checked"
+                                and all(type(n) is int and n >= 0 for n in (row_count, matched, missing))
+                                and row_count == matched + missing)
+            if identity_checked:
                 print(f"Registry identity: {matched} matched; {missing} unmatched/ambiguous")
             else:
                 print("Registry identity: unknown")
+            paths = registry.get("distinct_valid_smoke_paths")
+            if identity_checked and type(paths) is int and 0 <= paths <= matched:
+                print(f"Matched smoke paths: {paths} (inspection only)")
+            else:
+                print("Matched smoke paths: unknown")
             print(f"Bridge: {bridge}")
             print("Registration is not a completed invocation.")
             return 0
