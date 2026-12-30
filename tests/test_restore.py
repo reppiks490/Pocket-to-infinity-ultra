@@ -428,5 +428,25 @@ class RestoreTest(unittest.TestCase):
         self.assertEqual((stage/"a").read_bytes(),b"other")
 
 
+    def test_direct_restore_mode_does_not_ignore_unperformed_verification(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        sys.path.insert(0,str(ROOT))
+        import restore
+        base=dict(max_archive_bytes=100,max_bytes=100,max_members=10,expect_records=None,expect_local=None,
+                  expect_remote=None,parts_dir=self.parts,sums="SHA256SUMS",manifest_sha256=None,verify_only=True,
+                  dest=None,files_sums=None,files_manifest_sha256=None,require_complete_files=False)
+        for bad in ({"expect_records":1},{"files_sums":"files.sha256"},{"require_complete_files":True},
+                    {"files_manifest_sha256":"0"*64},{"dest":self.dest},{"max_members":True},{"verify_only":"false"}):
+            with self.subTest(fields=tuple(bad)),patch.object(restore,"manifest") as manifest:
+                with self.assertRaises(restore.Refusal):restore.restore(SimpleNamespace(**(base|bad)))
+                manifest.assert_not_called()
+        self.pack(("file",b"fixture"))
+        base.update(max_archive_bytes=100000)
+        r=restore.restore(SimpleNamespace(**base))
+        self.assertEqual(r["status"],"VERIFIED_DIGESTS")
+        self.assertNotIn("registry",r)
+        self.assertFalse(self.dest.exists())
+
 if __name__ == "__main__":
     unittest.main()

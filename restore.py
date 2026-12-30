@@ -417,10 +417,18 @@ def publish(stage, dest):
 
 
 def restore(a):
-    require(a.max_archive_bytes > 0 and a.max_bytes > 0 and a.max_members > 0, "restore budgets must be positive")
+    require(all(type(n) is int and n > 0 for n in (a.max_archive_bytes,a.max_bytes,a.max_members)),
+            "restore budgets must be positive integers")
+    require(type(a.verify_only) is bool and (a.dest is None) == a.verify_only
+            and type(a.require_complete_files) is bool, "choose exactly one explicit restore mode")
+    require(not (a.require_complete_files or a.files_manifest_sha256 is not None) or bool(a.files_sums),
+            "file verification options require a file manifest")
+    require(not a.verify_only or not a.files_sums, "individual file checks require a restore destination")
     counts = {"total": a.expect_records, "local": a.expect_local, "remote": a.expect_remote}
     require(all(v is None or (type(v) is int and v >= 0) for v in counts.values()),
             "registry expectation must be a nonnegative integer")
+    require(not a.verify_only or not any(v is not None for v in counts.values()),
+            "registry checks require a restore destination")
     if counts["total"] is not None:
         require(sum(counts[k] or 0 for k in ("local", "remote")) <= counts["total"],
                 "registry expectation totals conflict")
