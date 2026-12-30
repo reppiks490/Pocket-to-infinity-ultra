@@ -93,3 +93,5 @@ assert.equal(regular.result.values.length,101)
 await assert.rejects(dispatch('signal.resample',{values:[2,3],times:[9e11,9e11+.003],sampleRate:6000,maxGap:.01}),/precision/)
 await assert.rejects(workflow([step('signal.integrate',{times:dirty,values:times}),
  step('spectrum.psd',{values:ref(0),sampleRate:fs})]),/Regularize/)
+await assert.rejects(workflow([step('signal.fir',describe('signal.fir').example),
+ step('spectrum.psd',{values:ref(0),sampleRate:1000})]),/rate differs/)

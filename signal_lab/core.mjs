@@ -166,7 +166,7 @@ export async function workflow(steps){
   plan(id,args)
   const clockByKey=Object.fromEntries(links.filter(l=>l.field==='values'||l.field==='before').map(l=>[l.k,clocks[l.from]]))
   const incoming=Object.values(clockByKey).filter(Boolean)
-  if(['sensor.triaxial','signal.calibrate','spectrum.coherence'].includes(id)){
+  if(['sensor.triaxial','signal.calibrate','signal.delay','spectrum.coherence'].includes(id)){
    for(const other of incoming.slice(1)){
     const first=incoming[0]
     requireValue(Math.abs(first.sampleRate/other.sampleRate-1)<=1e-6 &&
@@ -188,6 +188,7 @@ export async function workflow(steps){
   bytes+=new TextEncoder().encode(JSON.stringify(result)).length
   requireValue(bytes<=8_000_000,'Workflow exceeds 8 MB. Split the steps.')
   let clock=id==='signal.warp'?clockByKey.reference:clockByKey.values??incoming[0]
+  if(!clock&&args.sampleRate&&result.values)clock={uniform:true,sampleRate:args.sampleRate}
   if(id==='sensor.read')clock=result
   if(id==='lab.report')clock={uniform:true,sampleRate:result.clock.sampleRate,times:result.times}
   if(id==='signal.resample')clock={uniform:true,sampleRate:args.sampleRate,times:result.times}
