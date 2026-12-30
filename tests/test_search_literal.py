@@ -164,3 +164,20 @@ class LiteralSearch(unittest.TestCase):
             self.search("exact")
         self.assertEqual(err.exception.code,"CATALOG_QUERY_FAILED")
         self.assertEqual(self.search("under_score"),[3])
+
+    def test_direct_search_requires_bounded_integer_limit_before_read(self):
+        for n in (0,-1,501,True,1.5,"2"):
+            with self.subTest(n=n),patch.object(pocket,"rows") as rows:
+                with self.assertRaises(pocket.Refusal) as err:
+                    self.search("exact",limit=n)
+                self.assertEqual(err.exception.code,"INVALID_LIMIT")
+                rows.assert_not_called()
+        self.assertEqual(self.search("exact",limit=500),[5,6,7])
+
+    def test_search_query_byte_budget_and_utf8_before_read(self):
+        for query in ("x"*4097,"é"*2049,chr(0xd800)):
+            with self.subTest(size=len(query)),patch.object(pocket,"rows") as rows:
+                with self.assertRaises(pocket.Refusal) as err:self.search(query)
+                self.assertEqual(err.exception.code,"INPUT_INVALID")
+                rows.assert_not_called()
+        self.assertEqual(self.search("é"*2048),[])

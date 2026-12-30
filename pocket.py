@@ -132,8 +132,16 @@ def local_rows(query="", kind=None):
 
 
 def registry_search(a):
-    if not isinstance(a.query, str) or "\x00" in a.query:
-        raise Refusal("INPUT_INVALID", "Search query must be text without NUL.")
+    if type(a.limit) is not int or not 1 <= a.limit <= 500:
+        raise Refusal("INVALID_LIMIT", "Use a limit of 1 to 500.")
+    if not isinstance(a.query, str) or "\x00" in a.query or len(a.query) > 4096:
+        raise Refusal("INPUT_INVALID", "Search query must be UTF-8 text of at most 4096 bytes without NUL.")
+    try:
+        query_size = len(a.query.encode("utf-8"))
+    except UnicodeError:
+        raise Refusal("INPUT_INVALID", "Search query must be valid UTF-8 text.") from None
+    if query_size > 4096:
+        raise Refusal("INPUT_INVALID", "Search query exceeds 4096 UTF-8 bytes.")
     # Search terms are literal text, not SQL LIKE patterns.
     q = "%" + a.query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
     # Rank distinct valid IDs, then inspect every matching identity for
