@@ -297,6 +297,28 @@ class RestoreTest(unittest.TestCase):
         result=self.run_cli("--expect-records","1","--expect-local","1")
         self.assertEqual(result["registry"]["total"],1)
 
+    def test_inconsistent_index_never_publishes_even_with_valid_archive_hash(self):
+        from contextlib import closing
+        path=self.root/"db"
+        with closing(sqlite3.connect(path)) as db,db:
+            db.executescript("CREATE TABLE records(idx,kind); INSERT INTO records VALUES(1,'local'); CREATE TABLE ancillary(x TEXT); INSERT INTO ancillary VALUES('alpha'); CREATE INDEX ancillary_x ON ancillary(x);")
+            page_size=db.execute("PRAGMA page_size").fetchone()[0]
+            page=db.execute("SELECT rootpage FROM sqlite_master WHERE name='ancillary_x'").fetchone()[0]
+        original=path.read_bytes()
+        offset=(page-1)*page_size
+        leaf=original[offset:offset+page_size]
+        self.assertEqual(leaf.count(b"alpha"),1)
+        path.write_bytes(original[:offset]+leaf.replace(b"alpha",b"omega")+original[offset+page_size:])
+        with closing(sqlite3.connect(path)) as db:
+            self.assertEqual(db.execute("PRAGMA quick_check(1)").fetchall(),[("ok",)])
+            self.assertNotEqual(db.execute("PRAGMA integrity_check(1)").fetchall(),[("ok",)])
+        self.pack(("index/catalog.sqlite",path.read_bytes()))
+        self.assertIn("integrity",self.rejected("--expect-records","1","--expect-local","1"))
+        self.pack(("index/catalog.sqlite",original))
+        report=self.run_cli("--expect-records","1","--expect-local","1")
+        self.assertEqual(report["registry"]["total"],1)
+        self.assertEqual((self.dest/"index/catalog.sqlite").read_bytes(),original)
+
     def test_registry_counts_and_id_integrity(self):
         path = self.root / "db"
         db = sqlite3.connect(path)

@@ -364,8 +364,9 @@ def check_registry(root, expected):
         require(db.execute("SELECT type FROM pragma_table_list "
                            "WHERE schema='main' AND name='records'").fetchone() == ("table",),
                 "missing records table")
-        # Count agreement does not establish page integrity outside records.
-        require(db.execute("PRAGMA quick_check(1)").fetchall() == [("ok",)],
+        # Count agreement and a valid page layout do not establish index consistency.
+        # Use the existing SQL instruction budget for full index verification.
+        require(db.execute("PRAGMA integrity_check(1)").fetchall() == [("ok",)],
                 "registry integrity check failed")
         require(db.execute("PRAGMA foreign_key_check").fetchone() is None,
                 "registry foreign key integrity check failed")
