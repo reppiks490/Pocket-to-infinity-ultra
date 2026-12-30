@@ -322,3 +322,20 @@ class RouteContracts(unittest.TestCase):
         with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect",return_value={"dir":"fixture"}) as inspect,patch.object(activation,"smoke",return_value={"exit_code":0}) as smoke,contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(pocket.run_ref(a),0)
             smoke.assert_called_once_with({"dir":"fixture"},300,["--help"])
+
+    def test_invalid_utf8_active_route_refuses_before_inspection(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("UPDATE invoke_registry SET entrypoint=CAST(x'FF' AS TEXT) WHERE idx=3")
+        a=self.args([]);a.id="3";a.run=True
+        with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect") as inspect,patch.object(activation,"smoke") as smoke:
+            with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
+            self.assertEqual(err.exception.code,"CATALOG_QUERY_FAILED")
+            inspect.assert_not_called();smoke.assert_not_called()
+
+    def test_failed_bound_catalog_read_cannot_fallback_to_bridge(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("INSERT INTO invoke_registry VALUES(1,'remote','bound.fixture','public_api_no_key',CAST(x'FF' AS TEXT),'','')")
+        with patch.object(pocket,"DB",self.db),patch.object(pocket,"mcp_call") as bridge:
+            with self.assertRaises(pocket.Refusal) as err:pocket.bound("bound.fixture",None,False)
+            self.assertEqual(err.exception.code,"CATALOG_QUERY_FAILED")
+            bridge.assert_not_called()

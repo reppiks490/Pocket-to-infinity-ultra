@@ -164,6 +164,13 @@ def route_metadata_valid(row):
     return True
 
 
+def route_rows(sql, args=()):
+    try:
+        return rows(sql, args)
+    except (sqlite3.Error, UnicodeError, OSError):
+        raise Refusal("CATALOG_QUERY_FAILED", "Route catalog could not establish a binding.", 4) from None
+
+
 def run_ref(a):
     """An unrecognized registry ID never gets passed to another execution mechanism."""
     # Bind each invocation row to one exact base record and one storage ID
@@ -181,13 +188,13 @@ def run_ref(a):
         if not a.id.isascii() or len(a.id) > 18:
             raise Refusal("INVALID_ID", "Use an ASCII registry ID of at most 18 digits.")
         key = int(a.id)
-        found = rows(select + "i.idx=?", (key,))
+        found = route_rows(select + "i.idx=?", (key,))
     else:
         key = a.id
-        found = rows(select + "i.name COLLATE BINARY=? ORDER BY i.idx", (key,))
+        found = route_rows(select + "i.name COLLATE BINARY=? ORDER BY i.idx", (key,))
     if not found:
         col = "idx" if numeric else "name COLLATE BINARY"
-        matches = rows("SELECT idx,kind,name FROM records WHERE " + col + "=? AND kind COLLATE BINARY IN ('local','remote')", (key,))
+        matches = route_rows("SELECT idx,kind,name FROM records WHERE " + col + "=? AND kind COLLATE BINARY IN ('local','remote')", (key,))
         if len(matches) != 1:
             raise Refusal("NOT_FOUND", "No unique registry entry or bound route.")
         if type(matches[0]["idx"]) is not int or matches[0]["idx"] < 0:
@@ -255,7 +262,7 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
     if DB.is_file():
         # Base identity and all conflicting invocation rows come from one
         # statement snapshot. The fallback ID must still designate this route.
-        matches = rows("""SELECT r.idx AS _base_idx,r.kind AS _base_kind,
+        matches = route_rows("""SELECT r.idx AS _base_idx,r.kind AS _base_kind,
           (SELECT count(*) FROM records other WHERE other.idx=r.idx) AS _record_count,
           (SELECT count(*) FROM records other WHERE other.name COLLATE BINARY=r.name
             AND other.kind COLLATE BINARY IN ('local','remote')) AS _name_count,
@@ -393,7 +400,7 @@ def main():
         if a.kind:
             sql += " AND i.kind COLLATE BINARY=?"
             args.append(a.kind)
-        return output(rows(sql + " ORDER BY i.idx LIMIT ?", args + [a.limit]))
+        return output(route_rows(sql + " ORDER BY i.idx LIMIT ?", args + [a.limit]))
     if a.cmd == "invoke":
         if not math.isfinite(a.timeout) or not 0 < a.timeout <= 900:
             raise Refusal("TIMEOUT_INVALID", "Use a finite smoke timeout above zero up to 900 seconds.")
