@@ -24,6 +24,12 @@ Star names and data courtesy of the International Astronomical Union Division C 
 
 Numerical orbital elements and rates from [JPL Solar System Dynamics, Approximate Positions of the Planets, Table 1](https://ssd.jpl.nasa.gov/planets/approx_pos.html), NASA/JPL-Caltech. Save as jpl-table.html. Only numerical values were transcribed into the data. The calculations are implemented locally by Pocket. The Earth-Moon barycenter is used as an approximation to Earth. No claim of endorsement or high-precision astrometry.
 
+## Independent sky comparison
+
+The test-only numerical observations in tests/horizons.json come from [NASA/JPL Horizons](https://ssd-api.jpl.nasa.gov/doc/horizons.html), queried 2026-12-30 UTC. Each target has 19 rows of UTC time, azimuth east of north in degrees and airless elevation in degrees. The observer is Greenwich at geodetic longitude 0°, latitude 51.4779° N, height 0 km. These are numeric reference facts, never inputs to the ephemeris. They test a sample at one location, not a guarantee for other dates or locations.
+
+To compare a new export, select the OBSERVER table on coord@399 with COORD_TYPE=GEODETIC and SITE_COORD=0,51.4779,0. Use 2024-01-01 00:00 UTC through 2027-01-03 00:00 UTC, STEP_SIZE=61d, QUANTITIES=4, APPARENT=AIRLESS, ANG_FORMAT=DEG and CSV_FORMAT=YES. Target IDs are 10, 301, 199, 299, 499, 599, 699, 799 and 899 for the Sun, Moon and planets excluding Earth, in solar order. Retain only the UTC date and two numeric angles.
+
 ## Reproduction
 
 The processed data is included for offline use. To reproduce it from matching archived editions, run `python3 -I -B field_atlas/data/convert.py SOURCE_DIR NEW_DIR`. The converter verifies all input hashes in its PINS table and never fetches or executes source files. For a deliberate data refresh, review upstream changes and attribution before updating the pins. Check the generated files against the table below.
