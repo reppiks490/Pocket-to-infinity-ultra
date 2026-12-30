@@ -147,6 +147,23 @@ def strict_bridge_json(data):
     return value
 
 
+def validate_bridge_request(value, depth=0):
+    # The Python JSON encoder coerces non-string keys and tuples. Reject
+    # that before serialization so transmitted identity equals the caller's.
+    if depth > 100:
+        raise ValueError("request depth")
+    if type(value) is dict:
+        for key, child in value.items():
+            if type(key) is not str:
+                raise ValueError("request key")
+            validate_bridge_request(child, depth+1)
+    elif type(value) is list:
+        for child in value:
+            validate_bridge_request(child, depth+1)
+    elif type(value) not in (str, int, float, bool, type(None)):
+        raise ValueError("request type")
+
+
 def mcp_call(tool, arguments):
     # Original vetted, restored Pocket bridge only. Never forward proxies or account environment.
     path = APP / "MCPLaunch.py"
@@ -160,6 +177,7 @@ def mcp_call(tool, arguments):
         {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": tool, "arguments": arguments}},
     ]
     try:
+        validate_bridge_request(msgs)
         data = "".join(json.dumps(m, allow_nan=False) + "\n" for m in msgs).encode("utf-8")
     except (ValueError, TypeError, OverflowError, RecursionError):
         raise Refusal("INPUT_INVALID", "Bridge request must be finite serializable JSON.") from None

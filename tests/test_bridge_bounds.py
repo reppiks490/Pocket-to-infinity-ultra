@@ -194,3 +194,19 @@ class BridgeBound(unittest.TestCase):
                 self.assertEqual(err.exception.code,"INPUT_INVALID")
                 selector.assert_not_called();spawn.assert_not_called()
         self.assertEqual(self.run_fixture("print('ok')",timeout=900,limit=pocket.core.LIMIT).stdout,b"ok\n")
+
+    def test_request_json_does_not_coerce_keys_or_non_json_containers(self):
+        from unittest.mock import patch
+        from subprocess import CompletedProcess
+        app=pathlib.Path(self.root)/"app";app.mkdir()
+        (app/"MCPLaunch.py").write_text("# inert fixture")
+        reply=b'{"jsonrpc":"2.0","id":2,"result":{"structuredContent":{"ok":true}}}'
+        cycle=[];cycle.append(cycle)
+        for value in ({1:"number","1":"text"},{True:"boolean"}, {"nested":{"x":(1,2)}},{"cycle":cycle}):
+            with patch.object(pocket,"APP",app),patch.object(pocket,"ROOT",pathlib.Path(self.root)),patch.object(pocket,"bounded_bridge",return_value=CompletedProcess([],0,reply,b"")) as runner:
+                with self.assertRaises(pocket.Refusal) as err:pocket.mcp_call("fixture",value)
+                self.assertEqual(err.exception.code,"INPUT_INVALID")
+                runner.assert_not_called()
+        with patch.object(pocket,"APP",app),patch.object(pocket,"ROOT",pathlib.Path(self.root)),patch.object(pocket,"bounded_bridge",return_value=CompletedProcess([],0,reply,b"")) as runner:
+            self.assertEqual(pocket.mcp_call("fixture",{"1":[True,1,None]}),{"ok":True})
+            runner.assert_called_once()
