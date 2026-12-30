@@ -1,5 +1,5 @@
 {
-  "entrypoints": 172,
+  "entrypoints": 179,
   "suites": {
     "exchange": {
       "entrypoints": 68,
@@ -126,6 +126,33 @@
         ]
       ],
       "scope": "Synthetic exact-key inventory tables; bounded CSV to workbook via one local MCP."
+    },
+    "text": {
+      "entrypoints": 7,
+      "positive_calls": 20,
+      "refusals": 28,
+      "scope": "Exact synthetic source offsets, lexical matches, literal line diff and Markdown table round trips"
+    },
+    "text_transport": {
+      "distinct_routes": 8,
+      "positive_calls": 8,
+      "direct_transport_refusals": 6,
+      "unified_refusals": 2,
+      "docx_readbacks": 1,
+      "source_sha256": "9f0cb94db0effdd56cf2b0c211f050bc6587a753b84dbad2a174c07d55a5b9bd",
+      "verified_rows": [
+        [
+          "Evidence 1",
+          "Trial A: soil moisture increased by 4 points.",
+          "0:45"
+        ],
+        [
+          "Evidence 2",
+          "Trial B: soil moisture stayed unchanged.",
+          "49:89"
+        ]
+      ],
+      "scope": "Synthetic source text to exact evidence offsets, literal Markdown round trip and independently read DOCX table."
     }
   },
   "gateway_boundary_controls": 8,
