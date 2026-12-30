@@ -1,0 +1,58 @@
+{
+  "observed_at": "2026-12-30T12:52:00Z",
+  "purpose": "Verify historical count preserves numeric zero and explicit magnitude limit rather than interpreting one returned envelope as event count.",
+  "executions": [
+    {
+      "route": "usgs_earthquake.historical_count",
+      "arguments": {
+        "start": "2020-01-01",
+        "end": "2020-01-02",
+        "min_magnitude": 6
+      },
+      "source": "https://earthquake.usgs.gov/fdsnws/event/1/count?format=geojson&starttime=2020-01-01&endtime=2020-01-02&minmagnitude=6&eventtype=earthquake",
+      "input_sha256": "baa97b9976aa35f8947897c522e7d2a9e5fc61cf4f08915b229f5a3446addf4e",
+      "result_sha256": "543b836a726ed082489756badcc708c47e837b8bbe580799b7ba9a802ba8e6f5",
+      "records": {
+        "start": "2020-01-01",
+        "end": "2020-01-02",
+        "min_magnitude": 6,
+        "source_attribution": "USGS Earthquake Hazards Program / ComCat",
+        "source_scope": "HISTORICAL_CATALOG_NOT_ALERT_OR_FORECAST",
+        "count": 0,
+        "max_allowed": 20000
+      },
+      "returned_count": 1
+    },
+    {
+      "route": "usgs_earthquake.historical_count",
+      "arguments": {
+        "start": "2020-01-01",
+        "end": "2020-01-02",
+        "min_magnitude": 5
+      },
+      "source": "https://earthquake.usgs.gov/fdsnws/event/1/count?format=geojson&starttime=2020-01-01&endtime=2020-01-02&minmagnitude=5&eventtype=earthquake",
+      "input_sha256": "b4df63f2efaf1d3a75a560312adb032fb0cdba1665ec606678b6e695c8d5e8dc",
+      "result_sha256": "95e2028861907f92034a6881d27b83b7eff6375734b42f148466acba761af1fd",
+      "records": {
+        "start": "2020-01-01",
+        "end": "2020-01-02",
+        "min_magnitude": 5,
+        "source_attribution": "USGS Earthquake Hazards Program / ComCat",
+        "source_scope": "HISTORICAL_CATALOG_NOT_ALERT_OR_FORECAST",
+        "count": 9,
+        "max_allowed": 20000
+      },
+      "returned_count": 1
+    }
+  ],
+  "checks": {
+    "matched_date_bounds": true,
+    "threshold_six_count": 0,
+    "threshold_five_count": 9,
+    "counts_monotone": true,
+    "zero_preserved": true,
+    "result_envelope_not_event_count": true
+  },
+  "interpretation": "For the exact historical catalog query, magnitude ≥6 returns zero events while threshold ≥5 returns nine. Both have one result envelope; that is not the number of events. This is a provider catalog observation for a bounded historic period, not evidence of no seismic activity, a hazard forecast, or a completeness claim.",
+  "scope": "Historical metadata only. No current safety guidance, native count or production change."
+}
