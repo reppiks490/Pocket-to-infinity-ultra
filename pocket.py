@@ -281,6 +281,12 @@ def main():
                 print(f"Registry identity: {matched} matched; {missing} unmatched/ambiguous")
             else:
                 print("Registry identity: unknown")
+            malformed = registry.get("metadata_invalid_rows")
+            if (catalog in ("ready", "present") and type(row_count) is int
+                    and type(malformed) is int and 0 <= malformed <= row_count):
+                print(f"Malformed invocation metadata: {malformed} rows")
+            else:
+                print("Malformed invocation metadata: unknown")
             paths = registry.get("distinct_valid_smoke_paths")
             if identity_checked and type(paths) is int and 0 <= paths <= matched:
                 print(f"Matched smoke paths: {paths} (inspection only)")
