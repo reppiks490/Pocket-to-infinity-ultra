@@ -367,6 +367,8 @@ def check_registry(root, expected):
         # Count agreement does not establish page integrity outside records.
         require(db.execute("PRAGMA quick_check(1)").fetchall() == [("ok",)],
                 "registry integrity check failed")
+        require(db.execute("PRAGMA foreign_key_check").fetchone() is None,
+                "registry foreign key integrity check failed")
         counts = db.execute("SELECT count(*), count(DISTINCT idx), "
                             "count(*) FILTER(WHERE kind COLLATE BINARY='local'), "
                             "count(*) FILTER(WHERE kind COLLATE BINARY='remote') FROM records").fetchone()

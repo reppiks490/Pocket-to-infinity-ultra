@@ -283,6 +283,20 @@ class RestoreTest(unittest.TestCase):
         self.pack(("index/catalog.sqlite",path.read_bytes()))
         self.assertIn("integrity",self.rejected("--expect-records","1","--expect-local","1","--expect-remote","0"))
 
+    def test_declared_fk_violation_never_publishes_even_with_valid_hashes(self):
+        path=self.root/"db"
+        db=sqlite3.connect(path)
+        try:
+            db.executescript("CREATE TABLE records(idx,kind); INSERT INTO records VALUES(1,'local'); CREATE TABLE parent(id INTEGER PRIMARY KEY); CREATE TABLE ancillary(parent_id REFERENCES parent(id)); INSERT INTO ancillary VALUES(99);")
+            db.commit()
+            self.pack(("index/catalog.sqlite",path.read_bytes()))
+            self.assertIn("foreign key",self.rejected("--expect-records","1","--expect-local","1"))
+            db.execute("INSERT INTO parent VALUES(99)");db.commit()
+        finally:db.close()
+        self.pack(("index/catalog.sqlite",path.read_bytes()))
+        result=self.run_cli("--expect-records","1","--expect-local","1")
+        self.assertEqual(result["registry"]["total"],1)
+
     def test_registry_counts_and_id_integrity(self):
         path = self.root / "db"
         db = sqlite3.connect(path)
