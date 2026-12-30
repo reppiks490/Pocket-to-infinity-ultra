@@ -208,6 +208,8 @@ def run_ref(a):
     if active and bindings[0] != (1, 1, 1):
         raise Refusal("IDENTITY_CONFLICT", "Invocation lacks one matching record and one unique registry ID.")
     if a.run and active:
+        if not activation.smoke_flags_valid(a.extra):
+            raise Refusal("INPUT_INVALID", "Only reviewed smoke display flags are accepted.")
         if a.arguments is not None:
             raise Refusal("INPUT_INVALID", "Smoke checks do not take calculation arguments.")
         if type(a.timeout) not in (int, float) or not math.isfinite(a.timeout) or not 0 < a.timeout <= 900:

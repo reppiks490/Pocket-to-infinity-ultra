@@ -308,3 +308,17 @@ class RouteContracts(unittest.TestCase):
             with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
             self.assertEqual(err.exception.code,"TIMEOUT_INVALID")
             inspect.assert_not_called();smoke.assert_not_called()
+
+    def test_disallowed_smoke_flags_refuse_before_path_or_process_boundary(self):
+        for extra in (["--arbitrary"],["--help","--version","-v"]):
+            a=self.args(extra);a.id="3";a.run=True
+            with self.subTest(extra=extra),patch.object(pocket,"DB",self.db),patch.object(activation,"inspect",return_value={"dir":"fixture"}) as inspect,patch.object(activation,"smoke",return_value={"exit_code":3}) as smoke,contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
+                self.assertEqual(err.exception.code,"INPUT_INVALID")
+                inspect.assert_not_called();smoke.assert_not_called()
+
+    def test_allowed_smoke_flags_preserved_at_mock_boundary(self):
+        a=self.args(["--help"]);a.id="3";a.run=True
+        with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect",return_value={"dir":"fixture"}) as inspect,patch.object(activation,"smoke",return_value={"exit_code":0}) as smoke,contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(pocket.run_ref(a),0)
+            smoke.assert_called_once_with({"dir":"fixture"},300,["--help"])

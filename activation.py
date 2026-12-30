@@ -106,10 +106,16 @@ def refuse(rec, message):
             "invoke_status": rec.get("invoke_status")}
 
 
+def smoke_flags_valid(extra):
+    return (isinstance(extra, (list, tuple)) and len(extra) <= 2
+            and all(isinstance(s, str) and s in {"--help", "--version", "--verbose", "-v", "--quiet", "-q"}
+                    for s in extra))
+
+
 def smoke(act, timeout, extra):
     if not math.isfinite(timeout) or not 0 < timeout <= 900:
         raise ValueError("timeout")
-    if any(s not in {"--help", "--version", "--verbose", "-v", "--quiet", "-q"} for s in extra) or len(extra) > 2:
+    if not smoke_flags_valid(extra):
         return {"exit_code": 3, "refused": True, "reason": "Only reviewed smoke display flags are accepted."}
     unshare = shutil.which("unshare", path="/usr/bin:/bin")
     if not unshare:
