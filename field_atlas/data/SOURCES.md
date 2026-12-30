@@ -1,0 +1,35 @@
+# Field Atlas reference data
+
+The browser edition and CLI work from the same three local data files. A record is a fact for lookup or computation. It does not count as a tool. Treat names as text, including aliases supplied by contributors.
+
+## Places and region names
+
+© GeoNames contributors, [GeoNames](https://www.geonames.org/), [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). See the [data readme](https://download.geonames.org/export/dump/readme.txt). Retrieved 2026-12-30 UTC. The source files change daily.
+
+- [cities15000.zip](https://download.geonames.org/export/dump/cities15000.zip)
+- [admin1CodesASCII.txt](https://download.geonames.org/export/dump/admin1CodesASCII.txt)
+- [countryInfo.txt](https://download.geonames.org/export/dump/countryInfo.txt)
+
+The derivative index keeps 34,299 of 34,322 rows. It omits 22 rows marked PPLH, PPLQ or PPLW and a duplicate placeholder. It rounds coordinates to integer hundred-thousandths of a degree and sorts by reported population with GeoNames ID as tie breaker. Rows include a primary name, country code, region code, latitude and longitude, a time-zone index, population, feature code, optional transliteration and a bounded multilingual alias sample. Population dates and boundary definitions vary. Nearest matches refer to this particular set of populated places, which includes districts and capitals and omits many smaller communities. Coordinates are representative points. Time-zone rules come from the host's Intl implementation.
+
+Country entries contain GeoNames name, capital, continent, currency code, language tags, neighbor codes, and ISO alpha-3. Codes are dataset identifiers. Administrative and political descriptions follow the source.
+
+## Land and lakes
+
+Made with [Natural Earth](https://www.naturalearthdata.com/), [public domain](https://www.naturalearthdata.com/about/terms-of-use/). Source [land 4.1.0](https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_land.zip) and [lakes 5.0.0](https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_lakes.zip) at 1 to 110 million. Save as land.zip and lakes.zip for conversion. Polygon rings were converted to decimal longitude, latitude and rounded to four places for background illustration. The geometry is too coarse for navigation, land classification or border decisions.
+
+## Sky
+
+Star names and data courtesy of the International Astronomical Union Division C Working Group on Star Names, [IAU Catalog of Star Names](https://www.iau.org/public/themes/naming_stars/), [table dated 2022-04-04](https://www.pas.rochester.edu/~emamajek/WGSN/IAU-CSN.txt). The table header grants Creative Commons Attribution use with credit to the IAU. Save as iau-facts.txt. The derivative keeps 451 records with ASCII and diacritic names, constellation code, J2000 right ascension and declination in degrees, reported magnitude and passband where available, and designation. Magnitudes in different bands are not interchangeable.
+
+Numerical orbital elements and rates from [JPL Solar System Dynamics, Approximate Positions of the Planets, Table 1](https://ssd.jpl.nasa.gov/planets/approx_pos.html), NASA/JPL-Caltech. Save as jpl-table.html. Only numerical values were transcribed into the data. The calculations are implemented locally by Pocket. The Earth-Moon barycenter is used as an approximation to Earth. No claim of endorsement or high-precision astrometry.
+
+## Reproduction
+
+The processed data is included for offline use. To reproduce it from matching archived editions, run `python3 -I -B field_atlas/data/convert.py SOURCE_DIR NEW_DIR`. The converter verifies all input hashes in its PINS table and never fetches or executes source files. For a deliberate data refresh, review upstream changes and attribution before updating the pins. Check the generated files against the table below.
+
+| File | SHA-256 |
+| --- | --- |
+| places.json | 0b8f921aed57f31677a8b98fb7b5784e96acdbdc89c16be19e7917ac308e6a8d |
+| earth.json | b59202cf64f731e281df65ce989d71f3fc380acac8dcdb26ce5cfaa0a848df3f |
+| sky.json | d22728b02cf5bccb67918d2c549d8d449636039cb7d28696e9e336ddf9bdca86 |
