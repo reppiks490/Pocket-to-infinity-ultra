@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One local interface for 207 reviewed static Pocket operations; no provider calls."""
+"""One local interface for 248 reviewed static Pocket operations; no provider calls."""
 import argparse,hashlib,json,os,pathlib,shutil,subprocess,sys,tempfile
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -19,6 +19,7 @@ GROUPS={
     'html':('portable_html/native_html.py',5,400000,4000000),
     'measure':('portable_measure/native_measure.py',6,400000,4000000),
     'image':('portable_image/native_image.py',6,240000,1400000),
+    'signal':('signal_lab/portable.mjs',41,500_000,4_000_000),
     'math':('portable_math/native_math.mjs',25,400000,4000000),
 }
 MAX_LINE=516096
@@ -35,10 +36,10 @@ def decode(raw):
     return json.loads(raw,object_pairs_hook=unique,parse_constant=invalid)
 def load():
     pins=decode((HERE/'source_pins.json').read_bytes())
-    if type(pins) is not dict or len(pins)!=185:raise ValueError('source pin count')
+    if type(pins) is not dict or len(pins)!=194:raise ValueError('source pin count')
     for rel,digest in pins.items():
         path=pathlib.PurePosixPath(rel)
-        if len(path.parts)<2 or path.parts[0] not in {'portable_native','portable_charts','portable_design','portable_raster','portable_pcm','portable_math','portable_research_art','portable_operations','portable_tables','portable_text','portable_config','portable_planning','portable_html','portable_measure','portable_image','portable_unified','offline'} or '..' in path.parts or path.is_absolute():raise ValueError('source pin path')
+        if len(path.parts)<2 or path.parts[0] not in {'portable_native','portable_charts','portable_design','portable_raster','portable_pcm','portable_math','portable_research_art','portable_operations','portable_tables','portable_text','portable_config','portable_planning','portable_html','portable_measure','portable_image','signal_lab','portable_unified','offline'} or '..' in path.parts or path.is_absolute():raise ValueError('source pin path')
         target=ROOT/path
         if not target.resolve().is_relative_to(ROOT) or target.is_symlink() or hashlib.sha256(target.read_bytes()).hexdigest()!=digest:raise ValueError('source pin mismatch')
     groups=decode((HERE/'manifest.json').read_bytes())
@@ -58,10 +59,21 @@ def invoke(names,name,args):
     data=encode(args)
     if len(data)>limit:raise ValueError('input bounds')
     entry=ROOT/path
+    if name=='lab.document':
+        node=shutil.which('node')
+        if not node:raise RuntimeError('Node runtime unavailable')
+        cmd=[node,'--disable-proto=throw','--max-old-space-size=256',str(entry),'call',name]
+        with tempfile.TemporaryDirectory(prefix='pocket-local-') as work:
+            env={'PATH':os.defpath if not os.environ.get('PATH') else os.environ['PATH'],'HOME':work,'LANG':'C.UTF-8','LC_ALL':'C.UTF-8','TMPDIR':work}
+            result=subprocess.run(cmd,input=data,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=45,cwd=work,env=env,check=False)
+        if result.returncode or len(result.stdout)>outlimit+1024:raise ValueError('operation refused or unavailable')
+        specification=decode(result.stdout)
+        if type(specification) is not dict:raise ValueError('invalid local document specification')
+        return invoke(names,'html.report_create',specification)
     if path.endswith('.mjs'):
         node=shutil.which('node')
         if not node:raise RuntimeError('Node runtime unavailable')
-        cmd=[node]+(['--disable-proto=throw','--max-old-space-size=256'] if names[name] in {'math','research_art','operations','tables'} else [])+[str(entry),'call',name]
+        cmd=[node]+(['--disable-proto=throw','--max-old-space-size=256'] if names[name] in {'math','research_art','operations','tables','signal'} else [])+[str(entry),'call',name]
     else:cmd=[sys.executable,'-I','-B',str(entry),'call',name]
     with tempfile.TemporaryDirectory(prefix='pocket-local-') as work:
         env={'PATH':os.defpath if not os.environ.get('PATH') else os.environ['PATH'],'HOME':work,'LANG':'C.UTF-8','LC_ALL':'C.UTF-8','TMPDIR':work}

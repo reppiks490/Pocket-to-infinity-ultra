@@ -1,9 +1,6 @@
 # Pocket ULTRA: one local MCP endpoint
 
-This additive integration makes the 207 reviewed local exchange, chart, document,
-design, raster, PCM, calculus, forecast-evaluation, statistical synthesis, artwork, inventory planning, table comparison, text/evidence, configuration/source-review, project/calendar planning, static HTML report, measurement arithmetic and PNG transform operations available from a single local process. It does not
-create 207 new operations: it reunites 90 reviewed recovered W82 entries,
-76 pre-existing ULTRA methods, six new first-party bounded table operations, seven new text/evidence operations, five new configuration/source-review operations, six new project/calendar planning operations, five new static HTML operations, six new measurement arithmetic operations, and six new PNG transform operations. No provider calls or host permission changes.
+The unified local process exposes 248 reviewed operations across the existing exchange, chart, document, design, raster, PCM, calculus, synthesis, research, workflow and image packs. It adds 40 original Signal Lab operations and one composed recording-to-HTML workflow. The old 207 remain in place. No route count includes aliases or repeated tests. The existing package includes 90 reviewed W82 routes and 76 preexisting ULTRA methods. All tools run locally.
 
 From the repository root, using Python 3.12 and Node 22 or newer:
 ```sh
@@ -17,8 +14,8 @@ Python executable with arguments `-I -B /absolute/path/to/portable_unified/unifi
 The client must grant local execution itself. This is not a hosted/free-tier
 ChatGPT connector, and it cannot install itself in a chat.
 
-The gateway verifies 184 pinned repository files and the 207-descriptor manifest
-on startup, dispatches an exact known name to one of fifteen fixed reviewed local
+The gateway verifies 194 pinned repository files and the 248-descriptor manifest
+on startup, dispatches an exact known name to one of sixteen fixed reviewed local
 programs, and rejects unknown routes, extra routing fields, duplicate JSON keys,
 nonfinite values, oversized requests and invalid operation arguments. Each call
 runs with its own temporary directory, no shell, and a 45-second timeout.
@@ -26,6 +23,16 @@ Dependencies must already be present: document generation uses python-docx,
 XlsxWriter, openpyxl and ReportLab; raster rendering uses Inkscape and Pillow; PCM comparison uses installed FFmpeg.
 Verification additionally uses pdftotext. Availability is checked by real
 execution, not inferred from a discoverable descriptor.
+
+
+Signal Lab publishes its exact 40 schemas on this endpoint. It comprises 39
+numerical operations and one composed recording report. verify_signal.py
+runs all 40 examples through unified MCP and compares every output with the
+fixed Signal adapter. It also checks each extra-field refusal. The shared
+516,096-byte stdio frame limit applies to all routes. Standalone CSV inputs
+permit larger values, but requests must fit this shared MCP frame. Oversized
+requests fail closed. Signal execution uses reviewed local code and the existing
+Node runtime, without package installation or provider access.
 
 The regression harness runs the four original exact suites and the PCM, numerical, research, artwork, operations, table, text, configuration, planning, HTML, measurement and PNG transform suites and then reruns their
 same operation/artifact fixtures through the unified endpoint. Only transport

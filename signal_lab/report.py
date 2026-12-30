@@ -1,7 +1,4 @@
-"""Turn a lab.report JSON request into a verified, inert document on stdout.
-
-Uses only the reviewed HTML routes in the matching Pocket source tree.
-"""
+"""Create and independently read back a local Pocket Signal HTML report."""
 from hashlib import sha256
 import json
 import os
@@ -11,73 +8,70 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-ROOT = Path(__file__).resolve().parents[1]
-PINS = {
-    "portable_unified/unified.py": "bee84fb70dfaf82e751da8e8a6f731171f3976acbff55fa47673a1b5fd9049d6",
-    "portable_unified/manifest.json": "771be798dc0050dc91f7b11da029cf5cafa36bbdcb679e56f23c3285fbbefbfb",
-    "portable_unified/source_pins.json": "1bb3d33e88573903175ce865ba29b650be9ccf346770b303f543d22eddfad26d",
-    "portable_html/html_ops.py": "ea1789ebf3988381be6b4e727becfbfa873dedcbae46998570363dbcb2480e06",
-    "portable_html/native_html.py": "d94d9ac6f593704ca7c0a3e5f4fc38814708b3fcdc7c0cfeba82473ccc0412f5",
-    "portable_html/source_pins.json": "543e7befb236bf07b923b644951cfe251a80faabf0daa03c4656c802dd198de1",
-    "portable_html/manifest.json": "bafa367443174516c10dcdbfeef1a575c7070896ca80626550c3b3a27df90860",
-}
+ROOT=Path(__file__).resolve().parents[1]
+PINS={'portable_html/html_ops.py': 'ea1789ebf3988381be6b4e727becfbfa873dedcbae46998570363dbcb2480e06', 'portable_html/manifest.json': 'bafa367443174516c10dcdbfeef1a575c7070896ca80626550c3b3a27df90860', 'portable_html/native_html.py': 'd94d9ac6f593704ca7c0a3e5f4fc38814708b3fcdc7c0cfeba82473ccc0412f5', 'portable_html/source_pins.json': '543e7befb236bf07b923b644951cfe251a80faabf0daa03c4656c802dd198de1', 'portable_unified/manifest.json': 'ed4508fb87289f07c56bdc49d300d33d8fbee5ba68d426b7042064598540df4e', 'portable_unified/source_pins.json': '53962372c67c19b91a1fa0c740b3dda22d76bec2da29a36df9868f5127805750', 'portable_unified/unified.py': '2430c8a4af9ca066bac92f44cd60f447f7c485888b8fe35d403a8c57b973992c', 'signal_lab/core.mjs': '6afc98e0941cf25d1388d1a48610d7c516c2f97f7d6618b582b0ffd3efc5c90c', 'signal_lab/document.mjs': '62d36b679605cd645a600dc70d3a85b653c24b2d2ce8f52d5e9aff74f5f992ed', 'signal_lab/manifest.json': '262e7985f34e351071077dc512a7585fb6efbbbcf3eeb1fee528ff65597a8b26', 'signal_lab/portable.mjs': 'ed6da88a4ae54bd7a124a3610b510c73773f81eea6d0a7573264a1d3fabb4e71', 'signal_lab/sensor.mjs': '24cd44957b1261734a44190e4416553b8aa187e10b3bd9629da409042cb44103', 'signal_lab/spectral.mjs': '38f9934c2293003c946c913b033423fdcb95f8f8d8dea11ee3f9ec00884ce809', 'signal_lab/strict.mjs': '726d5a4857ecec9f41f5380e85141e9029cd28e1a490af2dd33447178d8cdf9c', 'signal_lab/temporal.mjs': 'a5e0d12df3d347d2751f99542b25a2fbd444c395fa6f9ceaf9db4bd542ef8abb'}
 
 
 def check(condition):
     if not condition:
-        raise ValueError("Document verification failed")
+        raise ValueError('Document verification failed')
 
 
-def verify_pins(root):
-    for name, expected in PINS.items():
-        path = root / name
-        check(path.resolve() == path and sha256(path.read_bytes()).hexdigest() == expected)
+def verify_pins(root=ROOT):
+    for name,expected in PINS.items():
+        path=root/name
+        check(path.resolve()==path and sha256(path.read_bytes()).hexdigest()==expected)
 
 
-def run(argv, data):
-    with TemporaryDirectory(prefix="signal-report-") as tmp:
-        env = {"PATH": os.defpath, "LANG": "C.UTF-8", "HOME": tmp, "TMPDIR": tmp}
-        reply = subprocess.run(argv, input=data, cwd=tmp, env=env, check=True,
-                               timeout=20, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-    check(len(reply.stdout) < 400_000)
+def run(argv,data):
+    node=shutil.which('node')
+    check(node is not None)
+    path=os.pathsep.join((str(Path(node).parent),str(Path(sys.executable).parent),os.defpath))
+    with TemporaryDirectory(prefix='signal-report-') as tmp:
+        env={'PATH':path,'LANG':'C.UTF-8','LC_ALL':'C.UTF-8','HOME':tmp,'TMPDIR':tmp}
+        reply=subprocess.run(argv,input=data,cwd=tmp,env=env,check=True,timeout=45,
+            stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+    check(len(reply.stdout)<400_000)
     return json.loads(reply.stdout)
 
 
-def call(name, args):
-    check(name in ("html.report_create", "html.document_metadata", "html.extract_tables"))
-    argv = [sys.executable, "-I", "-B", ROOT / "portable_unified/unified.py", "call", name]
-    return run(argv, json.dumps(args, allow_nan=False).encode("utf8"))
+def call(name,args):
+    check(name in ('lab.document','html.document_metadata','html.extract_tables'))
+    argv=[sys.executable,'-I','-B',ROOT/'portable_unified/unified.py','call',name]
+    return run(argv,json.dumps(args,allow_nan=False,separators=(',',':')).encode('utf8'))
 
 
-def confirm(spec, artifact, metadata, parsed):
-    page = artifact["html"].encode("utf-8")
-    check(artifact["bytes"] == len(page))
-    check(sha256(page).hexdigest() == artifact["sha256"] == metadata["source_sha256"] == parsed["source_sha256"])
-    check(metadata["title_values"] == [spec["title"]] and metadata["h1_count"] == 1)
-    check(metadata["heading_levels"] == [1] + [2] * len(spec["sections"]))
-    expected = [s["table"] for s in spec["sections"] if "table" in s]
-    check(len(expected) == len(parsed["tables"]))
-    for target, found in zip(expected, parsed["tables"]):
-        check(target["caption"] == found["caption"])
-        check(target["headers"] == found["header"])
-        check(target["rows"] == found["rows"])
+def artifact(raw):
+    check(0<len(raw)<=500_000)
+    verify_pins()
+    argv=[sys.executable,'-I','-B',ROOT/'portable_unified/unified.py','call','lab.document']
+    return run(argv,raw)
+
+
+def verify_artifact(value):
+    check(type(value) is dict and set(value)=={
+        'html','sha256','bytes','section_count','table_body_row_count','scope'})
+    page=value['html'].encode('utf8')
+    check(len(page)==value['bytes'] and sha256(page).hexdigest()==value['sha256'])
+    check(value['bytes']<=400_000 and '<script' not in value['html'].lower())
+    doc={'html':value['html']}
+    metadata=call('html.document_metadata',doc)
+    parsed=call('html.extract_tables',doc)
+    check(metadata['source_sha256']==parsed['source_sha256']==value['sha256'])
+    check(metadata['title_values']==['Pocket to Infinity · Signal report'])
+    check(metadata['h1_count']==1 and len(parsed['tables'])>=1)
+    check(sum(len(t['rows']) for t in parsed['tables'])==value['table_body_row_count'])
+    check(value['section_count']>=4)
     return page
 
 
 def render(raw):
-    check(0 < len(raw) <= 4_194_304)
-    verify_pins(ROOT)
-    node = shutil.which("node")
-    check(node is not None)
-    spec = run([node, ROOT / "signal_lab/pocket-signal.mjs", "document"], raw)
-    artifact = call("html.report_create", spec)
-    doc = {"html": artifact["html"]}
-    return confirm(spec, artifact, call("html.document_metadata", doc), call("html.extract_tables", doc))
+    return verify_artifact(artifact(raw))
 
 
-if __name__ == "__main__":
+if __name__=='__main__':
     try:
-        check(len(sys.argv) == 1)
-        sys.stdout.buffer.write(render(sys.stdin.buffer.read(4_194_305)))
-    except (ValueError, OSError, TypeError, KeyError, subprocess.SubprocessError):
-        raise SystemExit("No document emitted. Check the request, local runtimes and pinned Pocket revision.") from None
+        check(len(sys.argv)==1)
+        sys.stdout.buffer.write(render(sys.stdin.buffer.read(500_001)))
+    except (ValueError,OSError,TypeError,KeyError,subprocess.SubprocessError):
+        raise SystemExit('No document emitted. Check the request, local runtimes and pinned Pocket revision.') from None

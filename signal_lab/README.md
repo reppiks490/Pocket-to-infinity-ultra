@@ -85,3 +85,34 @@ Use a disposable HOME for isolated tests. The `--full` tier includes [reference 
 ## Dependencies and rights
 
 The algorithms, interface, build script, fixtures and tests are first-party project source. No downloaded package code, third-party binaries, private recordings, weights, fonts or other third-party assets were added. Repository ownership and licensing terms apply. No new redistribution license is granted. Node and modern browser APIs are runtime prerequisites. The optional Python report uses the standard library and the existing pinned Pocket HTML implementation. Playwright (Apache-2.0), Chromium (BSD and component licenses), NumPy and SciPy (BSD and component licenses) were used only for optional verification and are not distributed in this pack.
+
+## Shared Pocket gateway
+
+T-114 adds the 40 existing calculation and analysis IDs to
+`portable_unified/unified.py`, which also exposes 207 existing local routes.
+The updated endpoint lists 248 exact names from one stdio process.
+No route adds a provider or changes the global catalog.
+
+The 41st Signal Lab entry is `lab.document`. It accepts the same closed input
+schema as `lab.report`, performs the validated analysis, then sends its
+bounded document fields through Pocket's existing `html.report_create`
+operation. It returns a complete inert HTML string and its SHA-256. The
+report includes a levels table, spectral peaks, timing and repair notes,
+provenance hashes and optional synchronized-channel comparison. It includes
+no scripts, embedded images or remote assets. Use the phone UI for a report
+with charts.
+
+The adapter and all imported calculation modules are pinned in the
+`portable_unified` startup inventory. The shared endpoint limits each
+serialized call to 516,096 bytes and Signal Lab's gateway adapter to 500,000
+bytes. The standalone browser import can accept a larger file, but the unified
+MCP route refuses a call that exceeds its shared transport limit.
+
+Run from the repository root to verify every original signal result against
+its direct adapter, run the composite document route, and read its HTML tables
+back through existing Pocket routes.
+
+```sh
+python3 -I -B portable_unified/verify_signal.py
+python3 -I -B portable_unified/verify_unified.py
+```

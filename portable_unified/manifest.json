@@ -8287,5 +8287,3883 @@
         "additionalProperties": false
       }
     }
+  ],
+  "signal": [
+    {
+      "name": "sensor.read",
+      "description": "Read sensor CSV — Parse quoted delimited data, select zero-based columns and diagnose the sample clock. Supply timeColumn in seconds or a sampleRate in Hz. Only selected columns must be numeric.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "csv": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000000
+          },
+          "separator": {
+            "type": "string",
+            "enum": [
+              "comma",
+              "tab",
+              "semicolon"
+            ]
+          },
+          "header": {
+            "type": "boolean"
+          },
+          "channel": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31
+          },
+          "timeColumn": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "csv",
+          "separator",
+          "header",
+          "channel"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 256
+            },
+            "minItems": 1,
+            "maxItems": 32
+          },
+          "sampleRate": {
+            "type": "number"
+          },
+          "medianStep": {
+            "type": "number"
+          },
+          "span": {
+            "type": "number"
+          },
+          "maxRelativeJitter": {
+            "type": "number"
+          },
+          "rmsRelativeJitter": {
+            "type": "number"
+          },
+          "uniform": {
+            "type": "boolean"
+          },
+          "gapAfter": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8192
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "values",
+          "times",
+          "columns",
+          "sampleRate",
+          "medianStep",
+          "span",
+          "maxRelativeJitter",
+          "rmsRelativeJitter",
+          "uniform",
+          "gapAfter"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sensor.clock",
+      "description": "Check sample timing — Seconds, strictly increasing. Uniform requires every step within 0.1% of the average. Gaps exceed 1.5 times the median interval.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "times"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sampleRate": {
+            "type": "number"
+          },
+          "medianStep": {
+            "type": "number"
+          },
+          "span": {
+            "type": "number"
+          },
+          "maxRelativeJitter": {
+            "type": "number"
+          },
+          "rmsRelativeJitter": {
+            "type": "number"
+          },
+          "uniform": {
+            "type": "boolean"
+          },
+          "gapAfter": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8192
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "sampleRate",
+          "medianStep",
+          "span",
+          "maxRelativeJitter",
+          "rmsRelativeJitter",
+          "uniform",
+          "gapAfter"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sensor.levels",
+      "description": "Measure vibration and signal levels — Population statistics with linearly interpolated percentiles. AC RMS removes the mean. Zero-energy crest factor uses 0 with crestDefined false.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "values"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "samples": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8192
+          },
+          "mean": {
+            "type": "number"
+          },
+          "median": {
+            "type": "number"
+          },
+          "p05": {
+            "type": "number"
+          },
+          "p95": {
+            "type": "number"
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "rms": {
+            "type": "number"
+          },
+          "acRms": {
+            "type": "number"
+          },
+          "peakToPeak": {
+            "type": "number"
+          },
+          "crestDefined": {
+            "type": "boolean"
+          },
+          "crestFactor": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "samples",
+          "mean",
+          "median",
+          "p05",
+          "p95",
+          "min",
+          "max",
+          "rms",
+          "acRms",
+          "peakToPeak",
+          "crestDefined",
+          "crestFactor"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sensor.allan",
+      "description": "Measure stability over averaging times — Overlapping Allan deviation of uniformly sampled rate measurements for powers-of-two block sizes. Adjacent block averages are compared at every start.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "blockSamples": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192
+                },
+                "tauSeconds": {
+                  "type": "number"
+                },
+                "pairs": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192
+                },
+                "deviation": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "blockSamples",
+                "tauSeconds",
+                "pairs",
+                "deviation"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "levels"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sensor.rainflow",
+      "description": "Count load cycles — Rainflow range and mean counts for a finite non-repeating load record. Open residual ranges count as half cycles. No fatigue life assumption.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "values"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "turns": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8192
+          },
+          "cycles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "range": {
+                  "type": "number"
+                },
+                "mean": {
+                  "type": "number"
+                },
+                "count": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "range",
+                "mean",
+                "count"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "turns",
+          "cycles",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sensor.energy",
+      "description": "Integrate signed power — Integrate linearly interpolated watts over seconds. Separate positive and negative areas at exact zero crossings and exclude intervals longer than maxGap.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "maxGap": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          }
+        },
+        "required": [
+          "values",
+          "times",
+          "maxGap"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "deliveredWh": {
+            "type": "number"
+          },
+          "returnedWh": {
+            "type": "number"
+          },
+          "netWh": {
+            "type": "number"
+          },
+          "coveredSeconds": {
+            "type": "number"
+          },
+          "excludedSeconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "deliveredWh",
+          "returnedWh",
+          "netWh",
+          "coveredSeconds",
+          "excludedSeconds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sensor.triaxial",
+      "description": "Combine three synchronized axes — Calculate resultant magnitude, peak and dynamic RMS after removing each axis mean. Axes must share units, rates and alignment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "y": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "z": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "z"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "maxItems": 8192
+          },
+          "peak": {
+            "type": "number"
+          },
+          "peakIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8192
+          },
+          "vectorRms": {
+            "type": "number"
+          },
+          "dynamicRms": {
+            "type": "number"
+          },
+          "axisMeans": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "values",
+          "peak",
+          "peakIndex",
+          "vectorRms",
+          "dynamicRms",
+          "axisMeans"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sensor.clipping",
+      "description": "Find saturation runs — Find runs at or beyond either known instrument rail. Run indexes are zero-based and end-exclusive.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "low": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "high": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "minRun": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          }
+        },
+        "required": [
+          "values",
+          "low",
+          "high",
+          "minRun"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rail": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "high"
+                  ]
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192
+                },
+                "endExclusive": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192
+                }
+              },
+              "required": [
+                "rail",
+                "start",
+                "endExclusive"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          },
+          "affected": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8192
+          },
+          "fraction": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "runs",
+          "affected",
+          "fraction"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sensor.cusum",
+      "description": "Detect persistent shifts — Two-sided tabular CUSUM. Supply a reference baseline and positive scale from stable data. Allowance and alarm limit are standardized. Both sums reset after an alarm.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "baseline": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "scale": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000
+          },
+          "allowance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "limit": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "values",
+          "baseline",
+          "scale",
+          "allowance",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "crossings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "up",
+                    "down"
+                  ]
+                },
+                "score": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "index",
+                "direction",
+                "score"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          },
+          "remainingHigh": {
+            "type": "number"
+          },
+          "remainingLow": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "crossings",
+          "remainingHigh",
+          "remainingLow"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.hampel",
+      "description": "Hampel spike repair — Replace outliers using a centered median and MAD scaled by 1.4826. Return corrected samples and changed indices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 3,
+            "maxItems": 8192
+          },
+          "radius": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "values",
+          "radius",
+          "threshold"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 1,
+            "maxItems": 8192
+          },
+          "indices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8191
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "values",
+          "indices"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.detrend",
+      "description": "Remove linear baseline — Remove a least-squares trend in sample index. Return residuals, slope per sample and intercept at index zero.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "values"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 1,
+            "maxItems": 8192
+          },
+          "slope": {
+            "type": "number",
+            "minimum": -1e+300,
+            "maximum": 1e+300
+          },
+          "intercept": {
+            "type": "number",
+            "minimum": -1e+300,
+            "maximum": 1e+300
+          }
+        },
+        "required": [
+          "values",
+          "slope",
+          "intercept"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.resample",
+      "description": "Regularize irregular sampling — Interpolate onto a uniform grid from the first timestamp. Refuse gaps longer than maxGap seconds or oversized grids.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 1000000000
+          },
+          "maxGap": {
+            "type": "number",
+            "minimum": 1e-12,
+            "maximum": 2000000000000
+          }
+        },
+        "required": [
+          "values",
+          "times",
+          "sampleRate",
+          "maxGap"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "values",
+          "times"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.peaks",
+      "description": "Find prominent peaks — Identify local maxima with topographic prominence and a minimum separation in samples. Resolve plateaus at the earlier midpoint.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 3,
+            "maxItems": 8192
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 1000000000
+          },
+          "minProminence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2e+50
+          },
+          "minDistance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate",
+          "minProminence",
+          "minDistance"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "indices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8191
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          },
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          },
+          "heights": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          },
+          "prominences": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "indices",
+          "times",
+          "heights",
+          "prominences"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.savgol",
+      "description": "Savitzky–Golay smoothing and derivatives — Fit local quadratic or cubic polynomials. Derivative order 0 smooths, 1 gives units per second, 2 gives units per second squared.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 5,
+            "maxItems": 8192
+          },
+          "radius": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 64
+          },
+          "degree": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 3
+          },
+          "derivative": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 1000000000
+          }
+        },
+        "required": [
+          "values",
+          "radius",
+          "degree",
+          "derivative",
+          "sampleRate"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 1,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "values"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.fir",
+      "description": "Zero-phase FIR filtering — Filter an offline trace with a Blackman-windowed sinc kernel and reflected boundaries. Set upperCutoff in Hz only for bandpass.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 1000000000
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "lowpass",
+              "highpass",
+              "bandpass"
+            ],
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "cutoff": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 1000000000
+          },
+          "upperCutoff": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 1000000000
+          },
+          "taps": {
+            "type": "integer",
+            "minimum": 7,
+            "maximum": 255
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate",
+          "kind",
+          "cutoff",
+          "taps"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 1,
+            "maxItems": 8192
+          },
+          "coefficients": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 7,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "values",
+          "coefficients"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.notch",
+      "description": "Reject a narrow interference tone — Apply a causal second-order notch at frequency in Hz with specified quality factor. Initialize at the first sample.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 1000000000
+          },
+          "frequency": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 1000000000
+          },
+          "quality": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate",
+          "frequency",
+          "quality"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 1,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "values"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.decimate",
+      "description": "Anti-aliased rate reduction — Reduce sample rate by an integer factor using a centered anti-alias low-pass and reflected boundaries. Keep index zero.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 1000000000
+          },
+          "factor": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 16
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate",
+          "factor"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 1,
+            "maxItems": 8192
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.events",
+      "description": "Hysteresis event intervals — Start on values at or above high, end at or below low. Return zero-based starts, exclusive ends and maxima for sustained events.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "high": {
+            "type": "number",
+            "minimum": -1e+50,
+            "maximum": 1e+50
+          },
+          "low": {
+            "type": "number",
+            "minimum": -1e+50,
+            "maximum": 1e+50
+          },
+          "minSamples": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          }
+        },
+        "required": [
+          "values",
+          "high",
+          "low",
+          "minSamples"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "starts": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8191
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          },
+          "ends": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8192
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          },
+          "maxima": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "starts",
+          "ends",
+          "maxima"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.delay",
+      "description": "Estimate inter-sensor lag — Maximize overlap Pearson correlation over integer lags. A positive lag means values trails reference. Reject flat traces.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 4,
+            "maxItems": 8192
+          },
+          "reference": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 4,
+            "maxItems": 8192
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 1000000000
+          },
+          "maxLag": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1024
+          }
+        },
+        "required": [
+          "values",
+          "reference",
+          "sampleRate",
+          "maxLag"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "lag": {
+            "type": "integer",
+            "minimum": -1024,
+            "maximum": 1024
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": -1e+300,
+            "maximum": 1e+300
+          },
+          "correlation": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "overlap": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 8192
+          }
+        },
+        "required": [
+          "lag",
+          "seconds",
+          "correlation",
+          "overlap"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.rms",
+      "description": "Rolling RMS envelope — Measure local root-mean-square amplitude over a trailing sample window. Warm up using the observations available.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "window": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          }
+        },
+        "required": [
+          "values",
+          "window"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 1,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "values"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.crossings",
+      "description": "Interpolate level crossings — Locate true threshold crossings to sub-sample precision. Ignore tangencies and time flat runs at their midpoint. Return +1 rising and -1 falling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 1000000000
+          },
+          "level": {
+            "type": "number",
+            "minimum": -1e+50,
+            "maximum": 1e+50
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate",
+          "level"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          },
+          "directions": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "times",
+          "directions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.integrate",
+      "description": "Integrate irregular samples — Compute signed cumulative trapezoidal area and total absolute area. Split line segments at zero crossings before taking magnitudes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "values",
+          "times"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 1,
+            "maxItems": 8192
+          },
+          "area": {
+            "type": "number",
+            "minimum": -1e+300,
+            "maximum": 1e+300
+          },
+          "absoluteArea": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1e+300
+          }
+        },
+        "required": [
+          "values",
+          "area",
+          "absoluteArea"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.calibrate",
+      "description": "Calibrate a linear sensor — Fit a paired affine calibration to reference observations. Return calibrated values, gain, offset and in-sample root mean square error.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "reference": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "values",
+          "reference"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 1,
+            "maxItems": 8192
+          },
+          "gain": {
+            "type": "number",
+            "minimum": -1e+300,
+            "maximum": 1e+300
+          },
+          "offset": {
+            "type": "number",
+            "minimum": -1e+300,
+            "maximum": 1e+300
+          },
+          "rmse": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1e+300
+          }
+        },
+        "required": [
+          "values",
+          "gain",
+          "offset",
+          "rmse"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.match",
+      "description": "Detect a waveform template — Find local maxima of sliding normalized cross-correlation against a reference waveform. Return match starts separated by minDistance samples.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 3,
+            "maxItems": 8192
+          },
+          "reference": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 3,
+            "maxItems": 1024
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 1000000000
+          },
+          "minCorrelation": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minDistance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          }
+        },
+        "required": [
+          "values",
+          "reference",
+          "sampleRate",
+          "minCorrelation",
+          "minDistance"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "indices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8191
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          },
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          },
+          "correlations": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          }
+        },
+        "required": [
+          "indices",
+          "times",
+          "correlations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "signal.warp",
+      "description": "Dynamic time warping — Align a full trace to a reference within a sample radius. Return averaged values and input indices for each reference index plus path length and path RMSE.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "reference": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+50,
+              "maximum": 1e+50
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "radius": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 128
+          }
+        },
+        "required": [
+          "values",
+          "reference",
+          "radius"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            },
+            "minItems": 1,
+            "maxItems": 8192
+          },
+          "mapping": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8191
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "steps": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 16383
+          },
+          "rmse": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1e+300
+          }
+        },
+        "required": [
+          "values",
+          "mapping",
+          "steps",
+          "rmse"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "spectrum.psd",
+      "description": "Measure power spectral density — One-sided periodogram in squared units per Hz. Exact record length. Default periodic Hann with mean removal.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "window": {
+            "type": "string",
+            "enum": [
+              "hann",
+              "rectangular",
+              "hamming",
+              "blackman"
+            ]
+          },
+          "detrend": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "frequencies": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 8193
+          },
+          "binWidth": {
+            "type": "number"
+          },
+          "density": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 8193
+          },
+          "power": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "frequencies",
+          "binWidth",
+          "density",
+          "power"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "spectrum.welch",
+      "description": "Average power spectra over time — Welch estimate from complete windows with independent mean removal. Defaults to 256 samples or less and half-frame hops.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "window": {
+            "type": "string",
+            "enum": [
+              "hann",
+              "rectangular",
+              "hamming",
+              "blackman"
+            ]
+          },
+          "detrend": {
+            "type": "boolean"
+          },
+          "frameSize": {
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 16384
+          },
+          "hopSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "frequencies": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 8193
+          },
+          "binWidth": {
+            "type": "number"
+          },
+          "density": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 8193
+          },
+          "power": {
+            "type": "number"
+          },
+          "frameSize": {
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 16384
+          },
+          "hopSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          },
+          "frames": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          }
+        },
+        "required": [
+          "frequencies",
+          "binWidth",
+          "density",
+          "power",
+          "frameSize",
+          "hopSize",
+          "frames"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "spectrum.spectrogram",
+      "description": "Locate changing frequencies in time — Time-frequency density by window. Row times are sample midpoints in seconds. Up to 60000 cells.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "window": {
+            "type": "string",
+            "enum": [
+              "hann",
+              "rectangular",
+              "hamming",
+              "blackman"
+            ]
+          },
+          "detrend": {
+            "type": "boolean"
+          },
+          "frameSize": {
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 16384
+          },
+          "hopSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "frequencies": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 8193
+          },
+          "binWidth": {
+            "type": "number"
+          },
+          "frameSize": {
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 16384
+          },
+          "hopSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          },
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "maxItems": 16384
+          },
+          "density": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 5,
+              "maxItems": 8193
+            },
+            "minItems": 1,
+            "maxItems": 16384
+          }
+        },
+        "required": [
+          "frequencies",
+          "binWidth",
+          "frameSize",
+          "hopSize",
+          "times",
+          "density"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "spectrum.coherence",
+      "description": "Compare synchronized input and response — Welch magnitude-squared coherence, transfer gain and response phase in radians relative to reference. At least two complete frames.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "reference": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "window": {
+            "type": "string",
+            "enum": [
+              "hann",
+              "rectangular",
+              "hamming",
+              "blackman"
+            ]
+          },
+          "detrend": {
+            "type": "boolean"
+          },
+          "frameSize": {
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 16384
+          },
+          "hopSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate",
+          "reference"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "frequencies": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 8193
+          },
+          "binWidth": {
+            "type": "number"
+          },
+          "frameSize": {
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 16384
+          },
+          "hopSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          },
+          "frames": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          },
+          "valid": {
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            },
+            "minItems": 5,
+            "maxItems": 8193
+          },
+          "coherence": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 8193
+          },
+          "phase": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 8193
+          },
+          "gain": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 8193
+          }
+        },
+        "required": [
+          "frequencies",
+          "binWidth",
+          "frameSize",
+          "hopSize",
+          "frames",
+          "valid",
+          "coherence",
+          "phase",
+          "gain"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "spectrum.bands",
+      "description": "Integrate power in frequency bands — Provide [low, high] Hz pairs up to Nyquist. Fractional bin overlaps include DC and Nyquist energy.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "bands": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 1,
+            "maxItems": 128
+          },
+          "window": {
+            "type": "string",
+            "enum": [
+              "hann",
+              "rectangular",
+              "hamming",
+              "blackman"
+            ]
+          },
+          "detrend": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate",
+          "bands"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "power": {
+            "type": "number"
+          },
+          "powers": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "maxItems": 128
+          },
+          "fractions": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 1,
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "power",
+          "powers",
+          "fractions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "spectrum.features",
+      "description": "Describe spectral shape — Power-weighted centroid, bandwidth, rolloff frequency at fraction (default 0.85), normalized entropy and flatness.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "window": {
+            "type": "string",
+            "enum": [
+              "hann",
+              "rectangular",
+              "hamming",
+              "blackman"
+            ]
+          },
+          "detrend": {
+            "type": "boolean"
+          },
+          "fraction": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "power": {
+            "type": "number"
+          },
+          "centroid": {
+            "type": "number"
+          },
+          "bandwidth": {
+            "type": "number"
+          },
+          "rolloff": {
+            "type": "number"
+          },
+          "entropy": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "flatness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "power",
+          "centroid",
+          "bandwidth",
+          "rolloff",
+          "entropy",
+          "flatness"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "spectrum.peaks",
+      "description": "Find dominant frequencies — Rank local maxima above a relative power density floor. Excludes DC. Optional minimum separation in Hz. Frequencies use local log interpolation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "window": {
+            "type": "string",
+            "enum": [
+              "hann",
+              "rectangular",
+              "hamming",
+              "blackman"
+            ]
+          },
+          "detrend": {
+            "type": "boolean"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "separation": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000000
+          },
+          "relativeFloor": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "binWidth": {
+            "type": "number"
+          },
+          "peaks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "frequency": {
+                  "type": "number"
+                },
+                "density": {
+                  "type": "number"
+                },
+                "bin": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                }
+              },
+              "required": [
+                "frequency",
+                "density",
+                "bin"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 64
+          }
+        },
+        "required": [
+          "binWidth",
+          "peaks"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "spectrum.lomb_scargle",
+      "description": "Search periods in irregular observations — Floating-mean Lomb–Scargle. Increasing times in seconds. Power gives the variance explained at each evenly spaced trial frequency in Hz.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "minFrequency": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "maxFrequency": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "steps": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 4096
+          }
+        },
+        "required": [
+          "values",
+          "times",
+          "minFrequency",
+          "maxFrequency"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "frequencies": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 4096
+          },
+          "power": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 2,
+            "maxItems": 4096
+          },
+          "valid": {
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            },
+            "minItems": 2,
+            "maxItems": 4096
+          },
+          "bestPower": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "frequency": {
+            "type": "number"
+          },
+          "amplitude": {
+            "type": "number"
+          },
+          "phase": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "frequencies",
+          "power",
+          "valid",
+          "bestPower",
+          "frequency",
+          "amplitude",
+          "phase",
+          "offset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "spectrum.pitch",
+      "description": "Estimate a repeating cycle — First reliable minimum of normalized lag difference. Needs two cycles. A missing period has detected false. Threshold defaults to 0.15.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "minFrequency": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "maxFrequency": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 0.99
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "detected": {
+            "type": "boolean"
+          },
+          "frequency": {
+            "type": "number"
+          },
+          "periodSamples": {
+            "type": "number"
+          },
+          "clarity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "detected",
+          "frequency",
+          "periodSamples",
+          "clarity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "spectrum.cepstrum",
+      "description": "Detect echoes with the real cepstrum — Inverse transform of natural log magnitude. Nonnegative quefrencies in seconds with a relative amplitude floor of 1e-12.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "quefrency": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 8193
+          },
+          "cepstrum": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 8193
+          },
+          "floor": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "quefrency",
+          "cepstrum",
+          "floor"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "spectrum.analytic",
+      "description": "Extract envelope and instantaneous frequency — Periodic Hilbert quadrature, amplitude, wrapped phase in radians and adjacent phase differences in Hz. Use on narrow-band signals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "quadrature": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "envelope": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "phase": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "valid": {
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "frequency": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 7,
+            "maxItems": 16383
+          }
+        },
+        "required": [
+          "quadrature",
+          "envelope",
+          "phase",
+          "valid",
+          "frequency"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "spectrum.harmonics",
+      "description": "Fit harmonics and measure distortion — Joint least-squares fit with DC offset. Provide fundamental Hz and harmonic count including the fundamental. THD is an amplitude ratio.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "fundamental": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 16
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate",
+          "fundamental"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "amplitudes": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 16
+          },
+          "phases": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 16
+          },
+          "offset": {
+            "type": "number"
+          },
+          "thd": {
+            "type": "number"
+          },
+          "residualRms": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "amplitudes",
+          "phases",
+          "offset",
+          "thd",
+          "residualRms"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "spectrum.wavelet",
+      "description": "Localize transient oscillations — Morlet analysis with variable-width Gaussian windows. Rows are trial frequencies in Hz. Columns are times in seconds. Validity requires full support.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "frequencies": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 1e-09,
+              "maximum": 1000000000000
+            },
+            "minItems": 1,
+            "maxItems": 64
+          },
+          "cycles": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 12
+          },
+          "hopSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate",
+          "frequencies"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "frequencies": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 1e-09,
+              "maximum": 1000000000000
+            },
+            "minItems": 1,
+            "maxItems": 64
+          },
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "maxItems": 16384
+          },
+          "hopSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          },
+          "halfWidths": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16384
+            },
+            "minItems": 1,
+            "maxItems": 64
+          },
+          "amplitude": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "maxItems": 16384
+            },
+            "minItems": 1,
+            "maxItems": 64
+          },
+          "phase": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "maxItems": 16384
+            },
+            "minItems": 1,
+            "maxItems": 64
+          },
+          "valid": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "boolean"
+              },
+              "minItems": 1,
+              "maxItems": 16384
+            },
+            "minItems": 1,
+            "maxItems": 64
+          }
+        },
+        "required": [
+          "frequencies",
+          "times",
+          "hopSize",
+          "halfWidths",
+          "amplitude",
+          "phase",
+          "valid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "spectrum.order_tracking",
+      "description": "Track vibrations through speed changes — Give one tachometer pulse per turn in seconds. Angular interpolation yields shaft-synchronous averages, RPM and power density by rotational order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 8,
+            "maxItems": 16384
+          },
+          "sampleRate": {
+            "type": "number",
+            "minimum": 1e-09,
+            "maximum": 1000000000000
+          },
+          "pulseTimes": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000
+            },
+            "minItems": 3,
+            "maxItems": 2049
+          },
+          "window": {
+            "type": "string",
+            "enum": [
+              "hann",
+              "rectangular",
+              "hamming",
+              "blackman"
+            ]
+          },
+          "detrend": {
+            "type": "boolean"
+          },
+          "samplesPerTurn": {
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 4096
+          }
+        },
+        "required": [
+          "values",
+          "sampleRate",
+          "pulseTimes"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rpm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2048
+          },
+          "synchronous": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 8,
+            "maxItems": 4096
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 8193
+          },
+          "density": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 8193
+          },
+          "binWidth": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "rpm",
+          "synchronous",
+          "orders",
+          "density",
+          "binWidth"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lab.report",
+      "description": "Analyze a recording — Analyze a CSV channel with an optional second, zero-based referenceColumn for lag and coherence. Check timing, optionally interpolate irregular data onto the mean-rate grid when maxGap (seconds) is supplied, optionally repair spikes, then measure levels, dominant frequencies and a spectrogram. Use at least 16 samples. Map times are relative to the start.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "object",
+            "properties": {
+              "csv": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000000
+              },
+              "separator": {
+                "type": "string",
+                "enum": [
+                  "comma",
+                  "tab",
+                  "semicolon"
+                ]
+              },
+              "header": {
+                "type": "boolean"
+              },
+              "channel": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 31
+              },
+              "timeColumn": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 31
+              },
+              "sampleRate": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 100000000
+              }
+            },
+            "required": [
+              "csv",
+              "separator",
+              "header",
+              "channel"
+            ],
+            "additionalProperties": false
+          },
+          "repair": {
+            "type": "boolean"
+          },
+          "referenceColumn": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31
+          },
+          "maxGap": {
+            "type": "number",
+            "minimum": 1e-12,
+            "maximum": 2000000000000
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "before": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "indices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8191
+            },
+            "minItems": 0,
+            "maxItems": 8192
+          },
+          "clock": {
+            "type": "object",
+            "properties": {
+              "sampleRate": {
+                "type": "number"
+              },
+              "medianStep": {
+                "type": "number"
+              },
+              "span": {
+                "type": "number"
+              },
+              "maxRelativeJitter": {
+                "type": "number"
+              },
+              "rmsRelativeJitter": {
+                "type": "number"
+              },
+              "uniform": {
+                "type": "boolean"
+              },
+              "gapAfter": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192
+                },
+                "minItems": 0,
+                "maxItems": 8192
+              }
+            },
+            "required": [
+              "sampleRate",
+              "medianStep",
+              "span",
+              "maxRelativeJitter",
+              "rmsRelativeJitter",
+              "uniform",
+              "gapAfter"
+            ],
+            "additionalProperties": false
+          },
+          "interpolated": {
+            "type": "boolean"
+          },
+          "levels": {
+            "type": "object",
+            "properties": {
+              "samples": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8192
+              },
+              "mean": {
+                "type": "number"
+              },
+              "median": {
+                "type": "number"
+              },
+              "p05": {
+                "type": "number"
+              },
+              "p95": {
+                "type": "number"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "rms": {
+                "type": "number"
+              },
+              "acRms": {
+                "type": "number"
+              },
+              "peakToPeak": {
+                "type": "number"
+              },
+              "crestDefined": {
+                "type": "boolean"
+              },
+              "crestFactor": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "samples",
+              "mean",
+              "median",
+              "p05",
+              "p95",
+              "min",
+              "max",
+              "rms",
+              "acRms",
+              "peakToPeak",
+              "crestDefined",
+              "crestFactor"
+            ],
+            "additionalProperties": false
+          },
+          "psd": {
+            "type": "object",
+            "properties": {
+              "frequencies": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 5,
+                "maxItems": 8193
+              },
+              "binWidth": {
+                "type": "number"
+              },
+              "density": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 5,
+                "maxItems": 8193
+              },
+              "power": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "frequencies",
+              "binWidth",
+              "density",
+              "power"
+            ],
+            "additionalProperties": false
+          },
+          "peaks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "frequency": {
+                  "type": "number"
+                },
+                "density": {
+                  "type": "number"
+                },
+                "bin": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                }
+              },
+              "required": [
+                "frequency",
+                "density",
+                "bin"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 64
+          },
+          "map": {
+            "type": "object",
+            "properties": {
+              "frequencies": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 5,
+                "maxItems": 8193
+              },
+              "binWidth": {
+                "type": "number"
+              },
+              "frameSize": {
+                "type": "integer",
+                "minimum": 8,
+                "maximum": 16384
+              },
+              "hopSize": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16384
+              },
+              "times": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1,
+                "maxItems": 16384
+              },
+              "density": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 5,
+                  "maxItems": 8193
+                },
+                "minItems": 1,
+                "maxItems": 16384
+              }
+            },
+            "required": [
+              "frequencies",
+              "binWidth",
+              "frameSize",
+              "hopSize",
+              "times",
+              "density"
+            ],
+            "additionalProperties": false
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "inputHash": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "outputHash": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "version": {
+                  "type": "string",
+                  "enum": [
+                    "signal-lab/1"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "inputHash",
+                "outputHash",
+                "version"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 13
+          },
+          "pair": {
+            "type": "object",
+            "properties": {
+              "referenceColumn": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 31
+              },
+              "reference": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                },
+                "minItems": 2,
+                "maxItems": 8192
+              },
+              "replaced": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8191
+                },
+                "minItems": 0,
+                "maxItems": 8192
+              },
+              "coherence": {
+                "type": "object",
+                "properties": {
+                  "frequencies": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 5,
+                    "maxItems": 8193
+                  },
+                  "binWidth": {
+                    "type": "number"
+                  },
+                  "frameSize": {
+                    "type": "integer",
+                    "minimum": 8,
+                    "maximum": 16384
+                  },
+                  "hopSize": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16384
+                  },
+                  "frames": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16384
+                  },
+                  "valid": {
+                    "type": "array",
+                    "items": {
+                      "type": "boolean"
+                    },
+                    "minItems": 5,
+                    "maxItems": 8193
+                  },
+                  "coherence": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 5,
+                    "maxItems": 8193
+                  },
+                  "phase": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 5,
+                    "maxItems": 8193
+                  },
+                  "gain": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 5,
+                    "maxItems": 8193
+                  }
+                },
+                "required": [
+                  "frequencies",
+                  "binWidth",
+                  "frameSize",
+                  "hopSize",
+                  "frames",
+                  "valid",
+                  "coherence",
+                  "phase",
+                  "gain"
+                ],
+                "additionalProperties": false
+              },
+              "maxLag": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 256
+              },
+              "delay": {
+                "type": "object",
+                "properties": {
+                  "lag": {
+                    "type": "integer",
+                    "minimum": -1024,
+                    "maximum": 1024
+                  },
+                  "seconds": {
+                    "type": "number",
+                    "minimum": -1e+300,
+                    "maximum": 1e+300
+                  },
+                  "correlation": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1
+                  },
+                  "overlap": {
+                    "type": "integer",
+                    "minimum": 3,
+                    "maximum": 8192
+                  }
+                },
+                "required": [
+                  "lag",
+                  "seconds",
+                  "correlation",
+                  "overlap"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "referenceColumn",
+              "reference",
+              "replaced",
+              "coherence",
+              "maxLag"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "times",
+          "before",
+          "values",
+          "indices",
+          "clock",
+          "interpolated",
+          "levels",
+          "psd",
+          "peaks",
+          "map",
+          "steps"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lab.document",
+      "description": "Analyze a supplied sensor recording and create a static HTML document with measurement levels, spectral peaks and calculation receipts. Optionally compare a second synchronized channel. The produced document has no scripts or external resources.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "object",
+            "properties": {
+              "csv": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000000
+              },
+              "separator": {
+                "type": "string",
+                "enum": [
+                  "comma",
+                  "tab",
+                  "semicolon"
+                ]
+              },
+              "header": {
+                "type": "boolean"
+              },
+              "channel": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 31
+              },
+              "timeColumn": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 31
+              },
+              "sampleRate": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 100000000
+              }
+            },
+            "required": [
+              "csv",
+              "separator",
+              "header",
+              "channel"
+            ],
+            "additionalProperties": false
+          },
+          "repair": {
+            "type": "boolean"
+          },
+          "referenceColumn": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31
+          },
+          "maxGap": {
+            "type": "number",
+            "minimum": 1e-12,
+            "maximum": 2000000000000
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "html": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 400000
+          },
+          "section_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40
+          },
+          "table_body_row_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "html",
+          "sha256",
+          "bytes",
+          "section_count",
+          "table_body_row_count",
+          "scope"
+        ],
+        "additionalProperties": false
+      }
+    }
   ]
 }
