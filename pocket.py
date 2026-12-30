@@ -23,6 +23,11 @@ APP = ROOT / "app"
 ACTIVATED = ROOT / "activated"
 
 
+def catalog_identity_valid(value):
+    return int(isinstance(value, str) and bool(value.strip())
+               and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value))
+
+
 def rows(sql, args=()):
     if not DB.is_file() or DB.resolve() != DB:
         raise Refusal("CATALOG_UNAVAILABLE", "Restore the verified body for registry records. Offline ULTRA tools remain available.", 4)
@@ -36,6 +41,7 @@ def rows(sql, args=()):
             lambda idx, name, installed_path, entrypoint: int(activation.blocked({
                 "idx": idx, "name": name, "installed_path": installed_path, "entrypoint": entrypoint
             })), deterministic=True)
+        with_db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
         return [dict(r) for r in with_db.execute(sql, args)]
     finally:
         with_db.close()
@@ -155,6 +161,8 @@ def run_ref(a):
        AND r.kind COLLATE BINARY=i.kind AND r.name COLLATE BINARY=i.name) AS _identity_count,
       (SELECT count(*) FROM invoke_registry other WHERE other.idx=i.idx) AS _invoke_count
       FROM invoke_registry i WHERE """
+    if not catalog_identity_valid(a.id):
+        raise Refusal("INPUT_INVALID", "Registry route must have a nonblank text identity without controls.")
     numeric = a.id.isdecimal()
     if numeric:
         if not a.id.isascii() or len(a.id) > 18:
@@ -176,6 +184,8 @@ def run_ref(a):
         return bound(matches[0]["name"], a.arguments, a.run, matches[0]["kind"], expected_idx=matches[0]["idx"])
     if any(type(row["idx"]) is not int or row["idx"] < 0 for row in found):
         raise Refusal("INVALID_ID", "Registry entry has an invalid ID.")
+    if any(not catalog_identity_valid(row.get("kind")) or not catalog_identity_valid(row.get("name")) for row in found):
+        raise Refusal("IDENTITY_CONFLICT", "Invocation has a malformed catalog identity.")
     bindings = [(row.pop("_record_count"), row.pop("_identity_count"), row.pop("_invoke_count")) for row in found]
     rec = found[0]
     ambiguous = len(found) > 1
@@ -209,6 +219,8 @@ def run_ref(a):
 
 
 def bound(route, arguments, run, kind=None, expected_idx=None):
+    if not catalog_identity_valid(route):
+        raise Refusal("INPUT_INVALID", "Bound route must have a nonblank text identity without controls.")
     if route.startswith("ultra."):
         if expected_idx is not None:
             raise Refusal("IDENTITY_CONFLICT", "Catalog ID cannot redirect to an offline operation.")
@@ -350,6 +362,7 @@ def main():
               JOIN invoke_ids u ON u.idx=i.idx JOIN record_ids r ON r.idx=i.idx
                 AND r.kind COLLATE BINARY=i.kind AND r.name COLLATE BINARY=i.name
               WHERE typeof(i.idx)='integer' AND i.idx>=0
+                AND pocket_identity_valid(i.kind)=1 AND pocket_identity_valid(i.name)=1
                 AND pocket_policy_blocked(i.idx,i.name,i.installed_path,i.entrypoint)=0
                 AND i.invoke_status COLLATE BINARY IN (""" + ",".join("?" for _ in states) + ")"
             args.extend(states)

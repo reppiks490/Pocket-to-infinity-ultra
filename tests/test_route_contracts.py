@@ -244,3 +244,28 @@ class RouteContracts(unittest.TestCase):
             self.assertEqual(pocket.bound("bound.fixture",None,False),0)
             rows.assert_called_once()
             bridge.assert_called_once()
+
+    def test_matching_but_malformed_active_identity_refuses_before_inspection(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("UPDATE records SET name='fixture'||char(0)||'suffix' WHERE idx=3")
+            c.execute("UPDATE invoke_registry SET name='fixture'||char(0)||'suffix' WHERE idx=3")
+        a=self.args([]);a.id="3";a.run=True
+        with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect",return_value={"dir":"fixture"}) as inspect,patch.object(activation,"smoke",return_value={"exit_code":0}) as smoke,contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
+            self.assertEqual(err.exception.code,"IDENTITY_CONFLICT")
+            inspect.assert_not_called();smoke.assert_not_called()
+
+    def test_control_in_direct_route_refused_before_bridge(self):
+        with patch.object(pocket,"DB",self.db),patch.object(pocket,"mcp_call") as bridge:
+            with self.assertRaises(pocket.Refusal) as err:pocket.bound("bound.fixture\x00suffix",None,True)
+            self.assertEqual(err.exception.code,"INPUT_INVALID")
+            bridge.assert_not_called()
+
+    def test_invocable_discovery_masks_malformed_exact_pair(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("UPDATE records SET name='fixture'||char(0)||'suffix' WHERE idx=3")
+            c.execute("UPDATE invoke_registry SET name='fixture'||char(0)||'suffix' WHERE idx=3")
+        a=types.SimpleNamespace(cmd="routes-list",kind="remote",invocable=True,limit=20)
+        with patch.object(activation,"DENIED",{"fixture-denied","deny-marker"}),patch.object(pocket,"DB",self.db),patch.object(pocket,"parse",return_value=a),contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(pocket.main(),0)
+        self.assertEqual([r["idx"] for r in json.loads(out.getvalue())],[4])
