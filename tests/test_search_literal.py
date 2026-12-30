@@ -200,3 +200,19 @@ class LiteralSearch(unittest.TestCase):
         self.assertEqual(self.search("needle",limit=5),[10,9,11,0,12])
         self.assertEqual(self.search("needle",limit=2),[10,9])
         self.assertEqual(self.search("needle","remote"),[9,12])
+
+    def test_literal_prefix_outranks_infix_across_kind_ties(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("INSERT INTO records VALUES(0,'local','other-needle','x','fixture','','ready')")
+            c.execute("INSERT INTO records VALUES(9,'remote','needle-tool','x','fixture','','ready')")
+            c.execute("INSERT INTO records VALUES(10,'local','Needle-tool','x','fixture','','ready')")
+            c.execute("INSERT INTO records VALUES(11,'skill','needle-reference','x','fixture','','ready')")
+        self.assertEqual(self.search("needle",limit=4),[10,9,11,0])
+        self.assertEqual(self.search("needle",limit=1),[10])
+
+    def test_literal_percent_prefix_not_wildcard(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("INSERT INTO records VALUES(0,'local','other%mark','x','fixture','','ready')")
+            c.execute("INSERT INTO records VALUES(9,'remote','%mark-tool','x','fixture','','ready')")
+            c.execute("INSERT INTO records VALUES(10,'local','other-mark','x','fixture','','ready')")
+        self.assertEqual(self.search("%mark"),[9,0])

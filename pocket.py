@@ -144,6 +144,7 @@ def registry_search(a):
         raise Refusal("INPUT_INVALID", "Search query exceeds 4096 UTF-8 bytes.")
     # Search terms are literal text, not SQL LIKE patterns.
     q = "%" + a.query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+    prefix = q[1:]
     # Rank distinct valid IDs, then inspect every matching identity for
     # those IDs. Conflicts may explain a hit but cannot supply a chosen
     # identity or multiply results.
@@ -151,13 +152,14 @@ def registry_search(a):
                  SELECT r.idx,min(CASE WHEN r.name COLLATE BINARY=? THEN 0
                              WHEN typeof(r.name)='text' AND r.name COLLATE NOCASE=?
                                AND length(CAST(r.name AS BLOB))=length(CAST(? AS BLOB)) THEN 1
-                             ELSE (CASE WHEN r.name LIKE ? ESCAPE char(92) THEN 2 ELSE 5 END)
+                             ELSE (CASE WHEN r.name LIKE ? ESCAPE char(92) THEN 2
+                                        WHEN r.name LIKE ? ESCAPE char(92) THEN 5 ELSE 8 END)
                                + (CASE WHEN r.kind COLLATE BINARY='local' THEN 0
                                        WHEN r.kind COLLATE BINARY='remote' THEN 1 ELSE 2 END) END) AS rank
                  FROM records r
                  WHERE typeof(r.idx)='integer' AND r.idx>=0
                  AND (r.name LIKE ? ESCAPE char(92) OR r.description LIKE ? ESCAPE char(92) OR r.origin LIKE ? ESCAPE char(92))"""
-    args = [a.query, a.query, a.query, q, q, q, q]
+    args = [a.query, a.query, a.query, prefix, q, q, q, q]
     if a.kind:
         sql += " AND r.kind COLLATE BINARY=?"
         args.append(a.kind)
