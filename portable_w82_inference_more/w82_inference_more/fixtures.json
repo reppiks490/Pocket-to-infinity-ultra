@@ -1,0 +1,996 @@
+[
+  {
+    "route": "infer.difference_interval",
+    "arguments": {
+      "x": [
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0,
+        1,
+        2
+      ],
+      "confidence": 0.95,
+      "margin": 4
+    },
+    "status": "EXECUTED",
+    "result": {
+      "difference": 1.0,
+      "df": 4.0,
+      "standard_error": 0.816496580927726,
+      "lower": -1.266957935527516,
+      "upper": 3.266957935527516,
+      "equivalence_p": 0.010655820564378325,
+      "equivalent": true,
+      "estimates": [
+        {
+          "label": "X minus Y",
+          "low": -1.266957935527516,
+          "estimate": 1.0,
+          "high": 3.266957935527516
+        }
+      ]
+    }
+  },
+  {
+    "route": "infer.difference_interval",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.difference_interval",
+    "arguments": {
+      "x": [
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0,
+        1,
+        2
+      ],
+      "confidence": 0.95,
+      "margin": 4,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.difference_interval",
+    "arguments": {
+      "x": null,
+      "y": null,
+      "confidence": null,
+      "margin": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.variance_interval",
+    "arguments": {
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "variance": 1.0,
+      "lower": 0.2710850306818169,
+      "upper": 39.49789020520716,
+      "sd": 1.0,
+      "sd_lower": 0.5206582666988174,
+      "sd_upper": 6.284734696485379
+    }
+  },
+  {
+    "route": "infer.variance_interval",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.variance_interval",
+    "arguments": {
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "confidence": 0.95,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.variance_interval",
+    "arguments": {
+      "values": null,
+      "confidence": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.variance_ratio",
+    "arguments": {
+      "x": [
+        2,
+        4,
+        6
+      ],
+      "y": [
+        1,
+        2,
+        3
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "ratio": 4.0,
+      "lower": 0.10256410256410274,
+      "upper": 155.99999999999972,
+      "p_value": 0.39999999999999974
+    }
+  },
+  {
+    "route": "infer.variance_ratio",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.variance_ratio",
+    "arguments": {
+      "x": [
+        2,
+        4,
+        6
+      ],
+      "y": [
+        1,
+        2,
+        3
+      ],
+      "confidence": 0.95,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.variance_ratio",
+    "arguments": {
+      "x": null,
+      "y": null,
+      "confidence": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.pearson_interval",
+    "arguments": {
+      "x": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "y": [
+        2,
+        1,
+        4,
+        3
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "r": 0.6,
+      "lower": -0.8529325646947161,
+      "upper": 0.9901277107996943,
+      "p_value": 0.4000000000000037,
+      "n": 4
+    }
+  },
+  {
+    "route": "infer.pearson_interval",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.pearson_interval",
+    "arguments": {
+      "x": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "y": [
+        2,
+        1,
+        4,
+        3
+      ],
+      "confidence": 0.95,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.pearson_interval",
+    "arguments": {
+      "x": null,
+      "y": null,
+      "confidence": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.regression_bands",
+    "arguments": {
+      "x": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "y": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "at": [
+        0,
+        2.5
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "slope": 1.4,
+      "intercept": 1.5,
+      "sigma": 0.31622776601683766,
+      "fitted": [
+        2.9000000000000004,
+        4.3,
+        5.7,
+        7.1
+      ],
+      "predictions": [
+        1.5,
+        5.0
+      ],
+      "mean_intervals": [
+        [
+          -0.1664102366833473,
+          3.1664102366833475
+        ],
+        [
+          4.3196908696625425,
+          5.6803091303374575
+        ]
+      ],
+      "prediction_intervals": [
+        [
+          -0.6513263648747216,
+          3.6513263648747216
+        ],
+        [
+          3.4787825388516795,
+          6.5212174611483205
+        ]
+      ],
+      "extrapolated": [
+        0
+      ]
+    }
+  },
+  {
+    "route": "infer.regression_bands",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.regression_bands",
+    "arguments": {
+      "x": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "y": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "at": [
+        0,
+        2.5
+      ],
+      "confidence": 0.95,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.regression_bands",
+    "arguments": {
+      "x": null,
+      "y": null,
+      "at": null,
+      "confidence": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.mean_power",
+    "arguments": {
+      "difference": 5,
+      "sd": 10,
+      "alpha": 0.05,
+      "power": 0.8,
+      "attrition": 0.1
+    },
+    "status": "EXECUTED",
+    "result": {
+      "standardized_effect": 0.5,
+      "analyzed_per_group": 63,
+      "enroll_per_group": 70,
+      "achieved_power": 0.8013023941055808
+    }
+  },
+  {
+    "route": "infer.mean_power",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.mean_power",
+    "arguments": {
+      "difference": 5,
+      "sd": 10,
+      "alpha": 0.05,
+      "power": 0.8,
+      "attrition": 0.1,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.mean_power",
+    "arguments": {
+      "difference": null,
+      "sd": null,
+      "alpha": null,
+      "power": null,
+      "attrition": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.experiment_size",
+    "arguments": {
+      "control_rate": 0.2,
+      "treatment_rate": 0.3,
+      "ratio": 1,
+      "alpha": 0.05,
+      "power": 0.8
+    },
+    "status": "EXECUTED",
+    "result": {
+      "control_n": 294,
+      "treatment_n": 294,
+      "total": 588,
+      "absolute_change": 0.09999999999999998,
+      "relative_change": 0.4999999999999999
+    }
+  },
+  {
+    "route": "infer.experiment_size",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.experiment_size",
+    "arguments": {
+      "control_rate": 0.2,
+      "treatment_rate": 0.3,
+      "ratio": 1,
+      "alpha": 0.05,
+      "power": 0.8,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.experiment_size",
+    "arguments": {
+      "control_rate": null,
+      "treatment_rate": null,
+      "ratio": null,
+      "alpha": null,
+      "power": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.study_influence",
+    "arguments": {
+      "effects": [
+        1,
+        1,
+        4
+      ],
+      "standard_errors": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "tau_squared": 0
+    },
+    "status": "EXECUTED",
+    "result": {
+      "pooled": 2.0,
+      "omitted": [
+        2.5,
+        2.5,
+        1.0
+      ],
+      "shifts": [
+        0.5,
+        0.5,
+        -1.0
+      ],
+      "most_influential": 2
+    }
+  },
+  {
+    "route": "infer.study_influence",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.study_influence",
+    "arguments": {
+      "effects": [
+        1,
+        1,
+        4
+      ],
+      "standard_errors": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "tau_squared": 0,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.study_influence",
+    "arguments": {
+      "effects": null,
+      "standard_errors": null,
+      "tau_squared": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.study_intervals",
+    "arguments": {
+      "labels": [
+        "Site A",
+        "Site B"
+      ],
+      "effects": [
+        1,
+        2
+      ],
+      "standard_errors": [
+        0.5,
+        0.5
+      ],
+      "pooled": 1.5,
+      "pooled_se": 0.4,
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "estimates": [
+        {
+          "label": "Site A",
+          "estimate": 1,
+          "low": 0.02001800772997675,
+          "high": 1.9799819922700232
+        },
+        {
+          "label": "Site B",
+          "estimate": 2,
+          "low": 1.0200180077299768,
+          "high": 2.979981992270023
+        },
+        {
+          "label": "Pooled",
+          "estimate": 1.5,
+          "low": 0.7160144061839814,
+          "high": 2.2839855938160185
+        }
+      ],
+      "count": 3
+    }
+  },
+  {
+    "route": "infer.study_intervals",
+    "arguments": {},
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.study_intervals",
+    "arguments": {
+      "labels": [
+        "Site A",
+        "Site B"
+      ],
+      "effects": [
+        1,
+        2
+      ],
+      "standard_errors": [
+        0.5,
+        0.5
+      ],
+      "pooled": 1.5,
+      "pooled_se": 0.4,
+      "confidence": 0.95,
+      "extra": true
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.study_intervals",
+    "arguments": {
+      "labels": null,
+      "effects": null,
+      "standard_errors": null,
+      "pooled": null,
+      "pooled_se": null,
+      "confidence": null
+    },
+    "status": "REFUSED",
+    "result": null
+  },
+  {
+    "route": "infer.variance_interval",
+    "arguments": {
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "variance": 3.6999999999999997,
+      "lower": 1.3281539181123003,
+      "upper": 30.552091333927862,
+      "sd": 1.9235384061671343,
+      "sd_lower": 1.1524556035319973,
+      "sd_upper": 5.527394624407403
+    }
+  },
+  {
+    "route": "infer.pearson_interval",
+    "arguments": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "y": [
+        1,
+        2,
+        6,
+        8,
+        9
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "r": 0.9409292993480266,
+      "lower": 0.34538114532670844,
+      "upper": 0.9961999817119004,
+      "p_value": 0.01708071564487668,
+      "n": 5
+    }
+  },
+  {
+    "route": "infer.variance_interval",
+    "arguments": {
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        11
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "variance": 12.2,
+      "lower": 4.379318324586504,
+      "upper": 100.73932818214053,
+      "sd": 3.492849839314596,
+      "sd_lower": 2.0926820887527335,
+      "sd_upper": 10.036898334751655
+    }
+  },
+  {
+    "route": "infer.pearson_interval",
+    "arguments": {
+      "x": [
+        2,
+        4,
+        6,
+        8,
+        11
+      ],
+      "y": [
+        1,
+        2,
+        6,
+        8,
+        9
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "r": 0.9600329288487922,
+      "lower": 0.508293813509306,
+      "upper": 0.9974523801521743,
+      "p_value": 0.009533809390638522,
+      "n": 5
+    }
+  },
+  {
+    "route": "infer.variance_interval",
+    "arguments": {
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        16
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "variance": 25.700000000000003,
+      "lower": 9.225285323104359,
+      "upper": 212.21317494106654,
+      "sd": 5.06951674225463,
+      "sd_lower": 3.0373154796801005,
+      "sd_upper": 14.567538396759645
+    }
+  },
+  {
+    "route": "infer.pearson_interval",
+    "arguments": {
+      "x": [
+        3,
+        6,
+        9,
+        12,
+        16
+      ],
+      "y": [
+        1,
+        2,
+        6,
+        8,
+        9
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "r": 0.9658885307420578,
+      "lower": 0.5656678816526601,
+      "upper": 0.9978316985025549,
+      "p_value": 0.007524017202867183,
+      "n": 5
+    }
+  },
+  {
+    "route": "infer.variance_interval",
+    "arguments": {
+      "values": [
+        4,
+        8,
+        12,
+        16,
+        21
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "variance": 44.2,
+      "lower": 15.866054913665861,
+      "upper": 364.97363161070587,
+      "sd": 6.648308055437865,
+      "sd_lower": 3.983221675185284,
+      "sd_upper": 19.104283069791073
+    }
+  },
+  {
+    "route": "infer.pearson_interval",
+    "arguments": {
+      "x": [
+        4,
+        8,
+        12,
+        16,
+        21
+      ],
+      "y": [
+        1,
+        2,
+        6,
+        8,
+        9
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "r": 0.9686562717206716,
+      "lower": 0.5942057440110131,
+      "upper": 0.998010253703857,
+      "p_value": 0.00662990621724984,
+      "n": 5
+    }
+  },
+  {
+    "route": "infer.variance_interval",
+    "arguments": {
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        26
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "variance": 67.7,
+      "lower": 24.301627096271012,
+      "upper": 559.0206981910585,
+      "sd": 8.228000972289685,
+      "sd_lower": 4.929668051326683,
+      "sd_upper": 23.643618551124074
+    }
+  },
+  {
+    "route": "infer.pearson_interval",
+    "arguments": {
+      "x": [
+        5,
+        10,
+        15,
+        20,
+        26
+      ],
+      "y": [
+        1,
+        2,
+        6,
+        8,
+        9
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "r": 0.9702554165464242,
+      "lower": 0.611135573950509,
+      "upper": 0.9981132051397571,
+      "p_value": 0.006130536371804382,
+      "n": 5
+    }
+  },
+  {
+    "route": "infer.variance_interval",
+    "arguments": {
+      "values": [
+        6,
+        12,
+        18,
+        24,
+        31
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "variance": 96.2,
+      "lower": 34.532001870919814,
+      "upper": 794.3543746821246,
+      "sd": 9.808159868191384,
+      "sd_lower": 5.876393610959005,
+      "sd_upper": 28.184293049181214
+    }
+  },
+  {
+    "route": "infer.pearson_interval",
+    "arguments": {
+      "x": [
+        6,
+        12,
+        18,
+        24,
+        31
+      ],
+      "y": [
+        1,
+        2,
+        6,
+        8,
+        9
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "r": 0.9712932757235303,
+      "lower": 0.6223018711323524,
+      "upper": 0.99817993782132,
+      "p_value": 0.005813402053692503,
+      "n": 5
+    }
+  },
+  {
+    "route": "infer.variance_interval",
+    "arguments": {
+      "values": [
+        7,
+        14,
+        21,
+        28,
+        36
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "variance": 129.7,
+      "lower": 46.55717923761226,
+      "upper": 1070.9746610839038,
+      "sd": 11.388590782006348,
+      "sd_lower": 6.823282145537605,
+      "sd_upper": 32.725749205845595
+    }
+  },
+  {
+    "route": "infer.pearson_interval",
+    "arguments": {
+      "x": [
+        7,
+        14,
+        21,
+        28,
+        36
+      ],
+      "y": [
+        1,
+        2,
+        6,
+        8,
+        9
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "r": 0.9720199062001794,
+      "lower": 0.63020512192169,
+      "upper": 0.9982266198414973,
+      "p_value": 0.005594695222582862,
+      "n": 5
+    }
+  },
+  {
+    "route": "infer.variance_interval",
+    "arguments": {
+      "values": [
+        8,
+        16,
+        24,
+        32,
+        41
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "variance": 168.2,
+      "lower": 60.37715919634836,
+      "upper": 1388.8815573963964,
+      "sd": 12.96919426949878,
+      "sd_lower": 7.770274074725315,
+      "sd_upper": 37.26770126257315
+    }
+  },
+  {
+    "route": "infer.pearson_interval",
+    "arguments": {
+      "x": [
+        8,
+        16,
+        24,
+        32,
+        41
+      ],
+      "y": [
+        1,
+        2,
+        6,
+        8,
+        9
+      ],
+      "confidence": 0.95
+    },
+    "status": "EXECUTED",
+    "result": {
+      "r": 0.9725564979641459,
+      "lower": 0.6360872263538723,
+      "upper": 0.9982610722397168,
+      "p_value": 0.005434971318487459,
+      "n": 5
+    }
+  }
+]

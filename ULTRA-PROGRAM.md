@@ -219,3 +219,41 @@ each wave; frontier activation waves join Phase 1 queue.
 - Composio: public catalog 2,627 toolkits (2,408 deduplicated public per llms-full); 183 already in Pocket; 2,444 new registered as tool records idx 9465-11908, invocable_after_connect, blocker COMPOSIO_API_KEY (keyless API verified 401) + provider auth. 0 invocable until key. Manifest ultra/composio-toolkits-manifest.json.
 - New-horizons wave3: 660 new candidates scouted, top50 scored, 28 downloaded quarantined 1.20GB idx 11909-11936 (ponytail 222k, rtk, CowAgent, anything-llm, PageIndex, SkillSpector, TickWire, tf-quant-finance...; mcp-for-blender GPL study-only). ~610 candidates remain in pool.
 - Pocket total 11,936 records, invocable 2,274 unchanged. Disk 69G free.
+
+## Deferred downloads T-014 (2026-12-30, Dà approve-all)
+- **51/52 downloaded quarantined, 9.21GB scanned**: deferred 17/17
+  (sglang, airflow, ray, deno, unsloth, LlamaFactory, lerobot, tailscale,
+  chroma, kilocode, typesense GPL study, biome, skyvern AGPL study,
+  weaviate, debezium, falco, open_spiel) + honorable 34/35 (mini-swe-agent
+  through spark/envoy/bun/lean4/keycloak; tau2-bench 1,099MB largest).
+  Only Infisical deferred (clone index-pack >15min shared CPU, partial
+  ~595MB removed, exact size unmeasured; API sizing rate-limited 403).
+- Study-only 11: skyvern/typesense/unsloth/trufflehog/FalkorDB/windmill
+  copyleft, weaviate EE, sops MPL, OmniParser CC-BY, screenpipe commercial,
+  bun per-file verify. Nothing executed/installed/imported.
+- Registry single-writer (backup catalog-pre-deferred-downloads, BEGIN
+  IMMEDIATE, max re-checked in txn): parallel lanes had moved records
+  9,464 -> 11,936, wave registered idx 11937-11987, records -> 11,987;
+  existing rows/flips untouched. Disk 50.6GiB free at start, ~68.6GiB at
+  report (external cleanup; 40G guardrail never approached).
+- Detail ultra/deferred-downloads-wave.md + manifest. Next: Infisical solo
+  retry; small/clean activation candidates; GPU + skills/hooks vet gates.
+
+## Discovery broadening 2026-12-30 (Dà: don't limit yourself)
+- HF/papers: 933 new scouted, 250 curated registered, 53 downloaded code/config-only 0.614GB (no weights).
+- Packages PyPI/npm/crates: 3,290 new, 905 registered, 116 downloaded quarantined 0.480GB.
+- MCP registries/awesome: 108,823 new catalog entries harvested (official registry 112,022 exhaustive); registered downloaded+corroborated>=3 slice = 1,504; 29 downloaded 0.292GB. Remaining ~107k in manifest, spam-filter before bulk registration. Smithery/Glama full lists key-blocked.
+- Kaggle/data APIs/VSCode/Chrome: 538 registered, 71 repos downloaded 0.854GB.
+- Pocket total 15,183 records, invocable 2,274 unchanged (new = catalog/quarantined/blocked honestly). Disk 68G free.
+
+## Wave U4 activation EXECUTED (2026-12-30 daily lane, Dà approve-all)
+- 20/20 PASS isolated venvs wheel-only sandboxed offline smokes, 5.50GB venvs,
+  disk 66G free. 36 records flipped invocable_now (286->322), 3 vetted crewai
+  protected. Invocable total 2,274 -> 2,310. Pocket 15,183 records.
+- Items: agentdojo, ortools, sec-edgar-downloader (ticker fetch mocked),
+  mcp-use, pymoo, crewai, checkov, snyk-agent-scan, perspective-python,
+  10xgraph, arviz, diffusers (+torch 2.9.1+cpu, scheduler only, no weights),
+  locust, CausalPy, sympy, meltano (CLI verified outside sandbox), dash,
+  geopandas, mujoco, astropy. Detail REPORT-ACTIVATION-WAVE-U4.md.
+- Next: frontier activation candidates sqlglot/A2A/gs-quant/mcp-toolbox/lm-eval,
+  Phase-1 next ranks, free keys, T-001 Releases before 2027-01-01.
