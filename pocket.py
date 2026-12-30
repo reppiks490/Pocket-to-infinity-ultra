@@ -277,8 +277,10 @@ def main():
         if a.name.startswith("ultra."):
             return core.local("offline.describe", {"id": a.name})
         if a.name.isdecimal():
-            return output(rows("SELECT * FROM records WHERE idx=?", (int(a.name),)))
-        return output(rows("SELECT * FROM records WHERE name=?", (a.name,)))
+            if not a.name.isascii() or len(a.name) > 18:
+                raise Refusal("INVALID_ID", "Use an ASCII registry ID of at most 18 digits.")
+            return output(rows("SELECT * FROM records WHERE typeof(idx)='integer' AND idx=?", (int(a.name),)))
+        return output(rows("SELECT * FROM records WHERE name COLLATE BINARY=? ORDER BY idx", (a.name,)))
     if a.cmd == "search":
         legacy = registry_search(a) if DB.is_file() else []
         found = local_rows(a.query, a.kind)

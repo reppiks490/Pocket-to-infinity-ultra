@@ -95,4 +95,22 @@ class DoctorSummary(unittest.TestCase):
                     self.assertEqual(call.returncode,4,call.stderr)
                     self.assertEqual(json.loads(call.stdout)["error_code"],"RUNTIME_UNAVAILABLE")
                     self.assertFalse(marker.exists())
+    def test_get_names_are_exact_and_numeric_ids_match_invoke_contract(self):
+        import sqlite3,tempfile,types
+        from contextlib import closing
+        with tempfile.TemporaryDirectory() as d:
+            db=pathlib.Path(d)/"catalog.sqlite"
+            with closing(sqlite3.connect(db)) as c,c:
+                c.executescript("CREATE TABLE records(idx,kind,name COLLATE NOCASE); INSERT INTO records VALUES(2,'local','exact'),(1,'remote','exact'),(3,'local','EXACT'),('1','local','text idx');")
+            def get(name):
+                with patch.object(pocket,"DB",db),patch.object(pocket,"parse",return_value=types.SimpleNamespace(cmd="get",name=name)),contextlib.redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(pocket.main(),0)
+                    return json.loads(out.getvalue())
+            self.assertEqual([x["idx"] for x in get("exact")],[1,2])
+            self.assertEqual([x["idx"] for x in get("EXACT")],[3])
+            self.assertEqual([x["idx"] for x in get("0001")],[1])
+            for name in ("\u0661","9"*19):
+                with self.subTest(name=name), self.assertRaises(pocket.Refusal) as err:
+                    get(name)
+                self.assertEqual(err.exception.code,"INVALID_ID")
 if __name__=="__main__":unittest.main()
