@@ -1,0 +1,68 @@
+{
+  "observed_at": "2026-12-30T12:21:00Z",
+  "purpose": "Validate one identity from a bounded scholarly reference list without claiming completeness.",
+  "executions": [
+    {
+      "route": "europepmc.references",
+      "arguments": {
+        "source": "MED",
+        "id": "33782057",
+        "limit": 3
+      },
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/33782057/references?format=json&pageSize=3",
+      "input_sha256": "5681d9883ee938f80b48f759da2c752faf41e0554d9c7ca7a392f5e872fea676",
+      "result_sha256": "48c3418705052c42bbdf1911c82e7f6673310122768d003a7d31f076a7187505",
+      "records": [
+        {
+          "id": "27218655",
+          "source": "MED",
+          "title": "Epidemiology and Reporting Characteristics of Systematic Reviews of Biomedical Research: A Cross-Sectional Study.",
+          "journalAbbreviation": "PLoS Med"
+        },
+        {
+          "id": "22587946",
+          "source": "MED",
+          "title": "Establishing a new journal for systematic review products.",
+          "journalAbbreviation": "Syst Rev"
+        },
+        {
+          "id": "26030634",
+          "source": "MED",
+          "title": "The PRISMA extension statement for reporting of systematic reviews incorporating network meta-analyses of health care interventions: checklist and explanations.",
+          "journalAbbreviation": "Ann Intern Med"
+        }
+      ]
+    },
+    {
+      "route": "europepmc.search",
+      "arguments": {
+        "query": "EXT_ID:27218655 AND SRC:MED",
+        "limit": 2
+      },
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A27218655+AND+SRC%3AMED&pageSize=2&format=json",
+      "input_sha256": "8e482b3698f613159d5e89909a5ada02ebcb6139d7a0de3e59150cd71c6c9c59",
+      "result_sha256": "43a8f38bf973fd996a4a90068b60b1975fdeeb7d84d4fe69f813f8ffec345b98",
+      "record": {
+        "id": "27218655",
+        "source": "MED",
+        "doi": "10.1371/journal.pmed.1002028",
+        "title": "Epidemiology and Reporting Characteristics of Systematic Reviews of Biomedical Research: A Cross-Sectional Study.",
+        "year": "2016"
+      }
+    }
+  ],
+  "held": {
+    "route": "crossref.deposited_reference_dois",
+    "status": "REFUSED",
+    "attempted": false,
+    "detail": "Missing or unapproved input fields"
+  },
+  "checks": {
+    "bounded_count": true,
+    "distinct_reference_source_ids": true,
+    "exact_reference_source_id_and_title_match": true,
+    "doi_observed_from_exact_lookup": "10.1371/journal.pmed.1002028"
+  },
+  "interpretation": "Reference endpoint supplies provider IDs and source, not DOI for this sample. Exact same-provider lookup establishes the first reference's DOI and matches its title. Three records are a bounded response, not completeness or all cited works. Crossref reference input was refused before any request; no result or cross-provider match claimed.",
+  "scope": "Bibliographic metadata only, no paper text, clinical claim, new native route or deployment."
+}
