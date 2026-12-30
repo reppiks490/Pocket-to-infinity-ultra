@@ -238,3 +238,10 @@ each wave; frontier activation waves join Phase 1 queue.
   report (external cleanup; 40G guardrail never approached).
 - Detail ultra/deferred-downloads-wave.md + manifest. Next: Infisical solo
   retry; small/clean activation candidates; GPU + skills/hooks vet gates.
+
+## Discovery broadening 2026-12-30 (Dà: don't limit yourself)
+- HF/papers: 933 new scouted, 250 curated registered, 53 downloaded code/config-only 0.614GB (no weights).
+- Packages PyPI/npm/crates: 3,290 new, 905 registered, 116 downloaded quarantined 0.480GB.
+- MCP registries/awesome: 108,823 new catalog entries harvested (official registry 112,022 exhaustive); registered downloaded+corroborated>=3 slice = 1,504; 29 downloaded 0.292GB. Remaining ~107k in manifest, spam-filter before bulk registration. Smithery/Glama full lists key-blocked.
+- Kaggle/data APIs/VSCode/Chrome: 538 registered, 71 repos downloaded 0.854GB.
+- Pocket total 15,183 records, invocable 2,274 unchanged (new = catalog/quarantined/blocked honestly). Disk 68G free.
