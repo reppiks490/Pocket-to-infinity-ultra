@@ -113,4 +113,14 @@ class DoctorSummary(unittest.TestCase):
                 with self.subTest(name=name), self.assertRaises(pocket.Refusal) as err:
                     get(name)
                 self.assertEqual(err.exception.code,"INVALID_ID")
+    def test_summary_reports_identity_counts_without_execution_claim(self):
+        x={"offline":{"registered":83,"node_on_path":True},"catalog_available":True,"catalog_status":"ready","bridge_present":False,
+           "total":4,"executable":2,"references":2,"registry":{"rows":4,"identity_status":"checked","identity_matched_rows":1,"identity_unmatched_or_ambiguous_rows":3}}
+        _,out=self.run_doctor(["--summary"],x)
+        self.assertIn("Registry identity: 1 matched; 3 unmatched/ambiguous",out)
+        self.assertIn("Registration is not a completed invocation.",out)
+        x["registry"]["identity_matched_rows"]=5
+        _,out=self.run_doctor(["--summary"],x)
+        self.assertIn("Registry identity: unknown",out)
+        self.assertNotIn("5 matched",out)
 if __name__=="__main__":unittest.main()

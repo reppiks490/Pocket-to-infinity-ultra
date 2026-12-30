@@ -267,6 +267,16 @@ def main():
                 print(f"Declared catalog: {total} records; {local_remote} local/remote; {references} references")
             else:
                 print("Declared catalog: unknown")
+            registry = result.get("registry")
+            registry = registry if isinstance(registry, dict) else {}
+            row_count, matched, missing = (registry.get(k) for k in
+                ("rows", "identity_matched_rows", "identity_unmatched_or_ambiguous_rows"))
+            if (catalog in ("ready", "present") and registry.get("identity_status") == "checked"
+                    and all(type(n) is int and n >= 0 for n in (row_count, matched, missing))
+                    and row_count == matched + missing):
+                print(f"Registry identity: {matched} matched; {missing} unmatched/ambiguous")
+            else:
+                print("Registry identity: unknown")
             print(f"Bridge: {bridge}")
             print("Registration is not a completed invocation.")
             return 0
