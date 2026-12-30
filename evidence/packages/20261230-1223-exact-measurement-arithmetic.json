@@ -1,0 +1,40 @@
+{
+  "observed_at": "2026-12-30T12:23:00Z",
+  "baseline": "50b4c90fb49163918ef59f7f64dbf3ef8da4294e",
+  "upstream": "python/cpython@v3.12.16",
+  "source_pins": [
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Doc/library/fractions.rst",
+      "blob_sha": "11591cb348d1c0e3aa16ca6eebf471f16f20ce18"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Doc/library/decimal.rst",
+      "blob_sha": "654451f7f277340b6dabf11f1f1cd65783f23dbb"
+    }
+  ],
+  "license": {
+    "source": "https://github.com/python/cpython/blob/v3.12.16/LICENSE",
+    "blob_sha": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+    "scope": "CPython PSF-2.0; no vendored code."
+  },
+  "reference_constants": [
+    {
+      "source": "https://www.nist.gov/pml/owm/si-units-length",
+      "fact": "International inch = 0.0254 metre exactly."
+    },
+    {
+      "source": "https://nvlpubs.nist.gov/nistpubs/hb/2026/NIST.HB.44-2026.pdf#page=536",
+      "fact": "Pound mass = 0.45359237 kilogram exactly."
+    },
+    {
+      "source": "https://www.nist.gov/pml/owm/si-units-temperature",
+      "fact": "Temperature interval relation 1 degree Celsius = 1.8 Fahrenheit degrees; absolute temperatures use a distinct offset relation."
+    }
+  ],
+  "integration_contract": [
+    "Use bounded explicit decimal strings or rational integers, never infer exact decimal values from binary float inputs.",
+    "Preserve exact conversion ratios independently of rounded display precision; report explicit rounding mode.",
+    "Separate absolute temperature from temperature intervals, mass from force, and different dimensions. No generic expression interpreter."
+  ],
+  "limitations": "Primary documentation and authoritative conversion metadata only. No fresh arithmetic execution, dependency install, native tool count or host activation."
+}
