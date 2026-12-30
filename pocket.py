@@ -240,7 +240,13 @@ def main():
         sql+=" ORDER BY idx LIMIT ?"; args.append(a.limit)
         print(json.dumps(rows(sql,args),indent=1))
     elif a.cmd == "execute":
-        print(json.dumps(mcp_call("pocket_execute",{"route":a.route,"arguments":json.loads(a.arguments),
+        try:
+            arguments = json.loads(a.arguments)
+        except json.JSONDecodeError:
+            ap.error("execute arguments must be valid JSON")
+        if not isinstance(arguments, dict):
+            ap.error("execute arguments must be a JSON object")
+        print(json.dumps(mcp_call("pocket_execute",{"route":a.route,"arguments":arguments,
               "mode":"plan" if a.plan else "execute"}),indent=1))
 
 if __name__ == "__main__": main()
