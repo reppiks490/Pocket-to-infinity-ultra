@@ -1,0 +1,933 @@
+[
+  {
+    "name": "sheet.cumipmt",
+    "description": "CUMIPMT spreadsheet function. Returns the cumulative interest paid between two periods.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "prefixItems": [
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            }
+          ],
+          "items": false
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "CUMIPMT"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        0.008333333333333333,
+        360,
+        100000,
+        13,
+        24,
+        0
+      ]
+    }
+  },
+  {
+    "name": "sheet.cumprinc",
+    "description": "CUMPRINC spreadsheet function. Returns the cumulative principal paid on a loan between two periods.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "prefixItems": [
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            }
+          ],
+          "items": false
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "CUMPRINC"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        0.008333333333333333,
+        360,
+        100000,
+        13,
+        24,
+        0
+      ]
+    }
+  },
+  {
+    "name": "sheet.fv",
+    "description": "FV spreadsheet function. Returns the future value of an investment.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "prefixItems": [
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            }
+          ],
+          "items": false,
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "type": [
+                    "number"
+                  ],
+                  "maxLength": 256,
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": [
+                    "number"
+                  ],
+                  "maxLength": 256,
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": [
+                    "number"
+                  ],
+                  "maxLength": 256,
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                }
+              ],
+              "items": false
+            },
+            {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "prefixItems": [
+                {
+                  "type": [
+                    "number"
+                  ],
+                  "maxLength": 256,
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": [
+                    "number"
+                  ],
+                  "maxLength": 256,
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": [
+                    "number"
+                  ],
+                  "maxLength": 256,
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": [
+                    "number"
+                  ],
+                  "maxLength": 256,
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": [
+                    "number"
+                  ],
+                  "maxLength": 256,
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                }
+              ],
+              "items": false
+            }
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "FV"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        0.005,
+        10,
+        -200,
+        -500,
+        1
+      ]
+    }
+  },
+  {
+    "name": "sheet.ipmt",
+    "description": "IPMT spreadsheet function. Returns the interest payment for an investment for a given period.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "prefixItems": [
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            }
+          ],
+          "items": false
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "IPMT"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        0.008333333333333333,
+        6,
+        24,
+        100000,
+        1000000,
+        0
+      ]
+    }
+  },
+  {
+    "name": "sheet.mirr",
+    "description": "MIRR spreadsheet function. Returns the internal rate of return where positive and negative cash flows are financed at different rates.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "type": "array",
+              "maxItems": 64,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                      "type": [
+                        "number",
+                        "boolean",
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 256,
+                      "minimum": -1000000000000.0,
+                      "maximum": 1000000000000.0
+                    }
+                  },
+                  {
+                    "type": [
+                      "number",
+                      "boolean",
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 256,
+                    "minimum": -1000000000000.0,
+                    "maximum": 1000000000000.0
+                  }
+                ]
+              }
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            }
+          ],
+          "items": false
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "MIRR"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        [
+          -75000,
+          12000,
+          15000,
+          18000,
+          21000,
+          24000
+        ],
+        0.1,
+        0.12
+      ]
+    }
+  },
+  {
+    "name": "sheet.nper",
+    "description": "NPER spreadsheet function. Returns the number of periods for an investment.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "prefixItems": [
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            }
+          ],
+          "items": false
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "NPER"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        0.005,
+        -100,
+        -1000,
+        5000,
+        0
+      ]
+    }
+  },
+  {
+    "name": "sheet.pmt",
+    "description": "PMT spreadsheet function. Returns the periodic payment for an annuity.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "prefixItems": [
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            }
+          ],
+          "items": false
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "PMT"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        0.005,
+        216,
+        0,
+        50000
+      ]
+    }
+  },
+  {
+    "name": "sheet.ppmt",
+    "description": "PPMT spreadsheet function. Returns the payment on the principal for an investment for a given period.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 6,
+          "prefixItems": [
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            }
+          ],
+          "items": false
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "PPMT"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        0.008333333333333333,
+        1,
+        24,
+        2000
+      ]
+    }
+  },
+  {
+    "name": "sheet.pv",
+    "description": "PV spreadsheet function. Returns the present value of an investment.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "prefixItems": [
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            },
+            {
+              "type": [
+                "number"
+              ],
+              "maxLength": 256,
+              "minimum": -1000000000000.0,
+              "maximum": 1000000000000.0
+            }
+          ],
+          "items": false
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "PV"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        0.008333333333333333,
+        24,
+        1000,
+        10000,
+        0
+      ]
+    }
+  }
+]
