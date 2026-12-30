@@ -1,0 +1,435 @@
+{
+  "archive_sha256": "51a0b8baf0704995834cd9db87c54d7d7a165652d9428a38528cc83b05eaabf6",
+  "cases": [
+    {
+      "artifact_bytes": 1824,
+      "artifact_sha256": "9e6f8c433b3d6d970a766270ff2dab20f9b8933db0a5fcefcda2a432d6be930b",
+      "case": "excel_literals",
+      "direction": "export",
+      "expected_sha256": "308bbaa8f643b2b7f579e750f6b5853a11c9ed413ffc05db94e5720e179f6f7f",
+      "format": "xlsx",
+      "observed_sha256": "308bbaa8f643b2b7f579e750f6b5853a11c9ed413ffc05db94e5720e179f6f7f",
+      "reference": "openpyxl",
+      "request_sha256": "3a5f6a8445cdf89f010b7c3e726461c7abc8330ecfc6a265564dc6eb6fc5735e",
+      "result_sha256": [
+        "61f599aeb7993448b63e59022d83d989ca6017dd0c97b7cfd9243e0981b340cf"
+      ],
+      "routes": [
+        "doc.xlsx_create"
+      ],
+      "rows": 3,
+      "status": "MATCH"
+    },
+    {
+      "artifact_bytes": 1049,
+      "artifact_sha256": "d11a7bfd3a9f64d48b9168afcfb5b8e89046109dfa5d5a55c1835e2dacfd4be8",
+      "case": "word_paragraphs",
+      "direction": "export",
+      "expected_sha256": "ec5188a0aad9a93254a2c34236183466a220e1042b47e755c33c34b057a8335c",
+      "format": "docx",
+      "observed_sha256": "ec5188a0aad9a93254a2c34236183466a220e1042b47e755c33c34b057a8335c",
+      "reference": "python-docx",
+      "request_sha256": "c253c83926b91bd288a129a6fe4ff2c409b7e808ec1b1b70deff21e233409050",
+      "result_sha256": [
+        "95c82c9cdb33f8039d7702850ebcfe3fd2c0674a8fcd0251d2ee8a2b40157691"
+      ],
+      "routes": [
+        "doc.docx_create"
+      ],
+      "rows": 4,
+      "status": "MATCH"
+    },
+    {
+      "artifact_bytes": 13272,
+      "artifact_sha256": "84492e129996f1555e61b4a2b67c11c7ba2e5c2a5ca70c42f13ebfb2ea9d82e0",
+      "case": "powerpoint_embedded_chart",
+      "direction": "export",
+      "expected_sha256": "63b002ed52086eda6809622b739f985034a60bd78cc9aefa65efc83daba59046",
+      "format": "pptx",
+      "observed_sha256": "63b002ed52086eda6809622b739f985034a60bd78cc9aefa65efc83daba59046",
+      "reference": "python-pptx + openpyxl",
+      "request_sha256": "8d5c4f760eacb1a4e901ea04d4104a39cbf2b1d15ea6bae3c97f60dd8b212e91",
+      "result_sha256": [
+        "cf20fa86e80ea599faedfa6895cbe0573a6e5a5073a8e3e13f630cf177f4349b"
+      ],
+      "routes": [
+        "doc.pptx_create"
+      ],
+      "rows": 3,
+      "status": "MATCH"
+    },
+    {
+      "artifact_bytes": 73,
+      "artifact_sha256": "7db8a95d3a3064fa812c7827a528f3c12a19064401338ebe147e4c78b2958230",
+      "case": "csv_quoted_literals",
+      "direction": "export",
+      "expected_sha256": "3eb4010e025e6c01b2fe8fb20b98418d8a1c5063df9cdb2a51d2f2926b29c630",
+      "format": "csv",
+      "observed_sha256": "3eb4010e025e6c01b2fe8fb20b98418d8a1c5063df9cdb2a51d2f2926b29c630",
+      "reference": "stdlib csv",
+      "request_sha256": "f0b9b5597a095b4ddf3638adbc2523f2cc800dd1e0d549b6166102992edb7a09",
+      "result_sha256": [
+        "8286743f003a72bbdf3534e0cf7b618e38cf2981e7fc7534ae167ecc3c626bec"
+      ],
+      "routes": [
+        "doc.delimited_file"
+      ],
+      "rows": 2,
+      "status": "MATCH"
+    },
+    {
+      "artifact_bytes": 3576,
+      "artifact_sha256": "684073ea88278c50408e488b7a5e979d40c5e95ac181c483846a77ca778c5785",
+      "case": "pdf_pages",
+      "direction": "export",
+      "expected_sha256": "6ca593a1853f8099a036d4de38a0f6e27b9ad7d055758287a3a06db68272ef02",
+      "format": "pdf",
+      "observed_sha256": "6ca593a1853f8099a036d4de38a0f6e27b9ad7d055758287a3a06db68272ef02",
+      "reference": "PyMuPDF",
+      "request_sha256": "4204d4229886da624c1d32125992e5963621e5af8f407cb84cc45f53735aeb54",
+      "result_sha256": [
+        "78f14f1f58d85afa2719e43f140d4a439e02fa886f8047541628744d102a0120"
+      ],
+      "routes": [
+        "doc.pdf_create"
+      ],
+      "rows": 47,
+      "status": "MATCH"
+    },
+    {
+      "case": "word_default",
+      "direction": "limit",
+      "format": "docx",
+      "reason_sha256": "b9044b88eb2efa48b3b2647f4851ad387480cebfd477c819efbd1837099f1ec9",
+      "reference": "python-docx",
+      "request_sha256": "bf64e049a099d937274f3d6e3ab7eece68dce02819971dab9a847bd3aa8f162a",
+      "routes": [
+        "doc.docx_read"
+      ],
+      "rows": 0,
+      "source_bytes": 36804,
+      "source_sha256": "2cc1a85ea8d17976c0dc036b6361c0eec2707ff40cb47eafee2d7dce2b34c7b1",
+      "status": "EXPECTED_SIZE_REFUSAL"
+    },
+    {
+      "case": "word_compact_styles",
+      "direction": "import",
+      "expected_sha256": "d1b4e2823269e479f339590523756268ee55687e1337b225180157cbd2ad1184",
+      "format": "docx",
+      "observed_sha256": "d1b4e2823269e479f339590523756268ee55687e1337b225180157cbd2ad1184",
+      "reference": "python-docx with reduced styles",
+      "request_sha256": "c27d29be914f81915a0202bf4c09c8f97cad2ca7fe969deae6129775cd0140e5",
+      "result_sha256": [
+        "0e1d45779773f06188ad8423c06a868d19dea3fe8da51e6db8e8ab668fe3a0c1"
+      ],
+      "routes": [
+        "doc.docx_read"
+      ],
+      "rows": 4,
+      "source_bytes": 10523,
+      "source_sha256": "9690a5a54d62df561fea30281115a309870839f5616b8bc655032522c1b72c50",
+      "status": "MATCH"
+    },
+    {
+      "case": "slides_default",
+      "direction": "limit",
+      "format": "pptx",
+      "reason_sha256": "b9044b88eb2efa48b3b2647f4851ad387480cebfd477c819efbd1837099f1ec9",
+      "reference": "python-pptx",
+      "request_sha256": "6399930da51cd642494f04197dd4c92b036105be3be075afdd643b4fb75acf8f",
+      "routes": [
+        "doc.pptx_read"
+      ],
+      "rows": 0,
+      "source_bytes": 29095,
+      "source_sha256": "c4f35a0eb2fbd0dce96f1ca00b2d9908e876c1110d599cd699a7afcdf4d7ad3c",
+      "status": "EXPECTED_SIZE_REFUSAL"
+    },
+    {
+      "case": "slides_printer_settings",
+      "direction": "limit",
+      "format": "pptx",
+      "reason_sha256": "f206d4292492a9b1692f9260effb1d4bdc29a4e8a5c19cc921c6cdc0777b29f0",
+      "reference": "python-pptx",
+      "request_sha256": "cd72ca5cd77652bd3554f97f9fcae09ba23eea0d2aeeb669d773c3389883d9b2",
+      "routes": [
+        "doc.pptx_read"
+      ],
+      "rows": 0,
+      "source_bytes": 18640,
+      "source_sha256": "2d7a32f9048abe355beb661e7488e26140f00644178f7141f4686a694e9fe12c",
+      "status": "EXPECTED_PART_REFUSAL"
+    },
+    {
+      "case": "slides_compact_master",
+      "direction": "import",
+      "expected_sha256": "e252db292afb87099746f03b9ccf405b8a234ebff0d9150268374ab7f0da757b",
+      "format": "pptx",
+      "observed_sha256": "e252db292afb87099746f03b9ccf405b8a234ebff0d9150268374ab7f0da757b",
+      "reference": "python-pptx without unused layouts and printer settings",
+      "request_sha256": "b9c81a190264fe30b199b114d27924c1dabd4986505a7fd88d5abd15ab6c86e9",
+      "result_sha256": [
+        "47eb9bf05442ceec139ad2ab406d4824c44906621f7eda3e7eef98cb92872d0c"
+      ],
+      "routes": [
+        "doc.pptx_read"
+      ],
+      "rows": 2,
+      "source_bytes": 17617,
+      "source_sha256": "a363728c851125f41836586388dff53a83d5116ab5c537ca9eb33998cad1b23e",
+      "status": "MATCH"
+    },
+    {
+      "case": "excel_sparse_dates",
+      "direction": "import",
+      "expected_sha256": "bfb5c213dbfdd0f3c7965f555eb4edbe2899b8516c839d2eac5753495e8df206",
+      "format": "xlsx",
+      "observed_sha256": "bfb5c213dbfdd0f3c7965f555eb4edbe2899b8516c839d2eac5753495e8df206",
+      "reference": "openpyxl",
+      "request_sha256": "d0c1343129c29e339f2c655a8de9f506b511d5d34722b42f52a3538aebf09633",
+      "result_sha256": [
+        "208b461c2d21e7692b91e070ac7c5600153d72fd3fd8797395ce4b87bf63f149"
+      ],
+      "routes": [
+        "doc.xlsx_read"
+      ],
+      "rows": 3,
+      "source_bytes": 4999,
+      "source_sha256": "825063f8181d58803d94bdb456a4471979ea9d7cb72e684a0e8e316e5bb2f2b7",
+      "status": "MATCH"
+    },
+    {
+      "case": "odt_inline_markup",
+      "direction": "import",
+      "expected_sha256": "7280bcaa267615675dd8d9f9b023fe4ca9e0bde42a4b6df91d409cf8b722853c",
+      "format": "odt",
+      "observed_sha256": "7280bcaa267615675dd8d9f9b023fe4ca9e0bde42a4b6df91d409cf8b722853c",
+      "reference": "independent ODF 1.2 XML fixture",
+      "request_sha256": "4220522d27f4aea72095a4bc60946ebc7e184b07a67bffef339a7603e85d3c33",
+      "result_sha256": [
+        "bee5cf29572597ba32e4ff2ae47be488dde023398239a85fae26031a4e89cfa3"
+      ],
+      "routes": [
+        "doc.odt_read"
+      ],
+      "rows": 2,
+      "source_bytes": 1330,
+      "source_sha256": "fdcf62b774e8bc1bfc6ffdf374c157d554a4e0d647d3701eebef579270e55f8c",
+      "status": "MATCH"
+    },
+    {
+      "case": "ods_typed_repeat",
+      "direction": "import",
+      "expected_sha256": "3fd74a525795ce70e77c3a208e056967705c88289cdae6ebc0c9f56b04cfefac",
+      "format": "ods",
+      "observed_sha256": "3fd74a525795ce70e77c3a208e056967705c88289cdae6ebc0c9f56b04cfefac",
+      "reference": "independent ODF 1.2 XML fixture",
+      "request_sha256": "c3465903fb3bad9a3874ba9b806b579165c0968d370fe36a7e505c47f76fce68",
+      "result_sha256": [
+        "5782285d813d852448772c6b63cc9ad5a581a288b1bcdc7bf995178f8cae386d"
+      ],
+      "routes": [
+        "doc.ods_read"
+      ],
+      "rows": 2,
+      "source_bytes": 2206,
+      "source_sha256": "974abcd1e95c4c9af6fe7ee44cfbc5cc730c92330d3d60de69703e14d614db2f",
+      "status": "MATCH"
+    },
+    {
+      "artifact_bytes": 754,
+      "artifact_sha256": "7df9d24b69c9176a5e005827386f10ae5ca7e6000ffdf0dca89efedfd4dfdc11",
+      "case": "odt_heading_and_body",
+      "direction": "export",
+      "expected_sha256": "92563fe6bbe05b1d46de4f67b654da6993f9c1983f879a06351f6dc1a0790994",
+      "format": "odt",
+      "observed_sha256": "92563fe6bbe05b1d46de4f67b654da6993f9c1983f879a06351f6dc1a0790994",
+      "reference": "lxml + zipfile",
+      "request_sha256": "bc95e7f6b88324629c057a744aa716c3a6b2d3f3efce5e5d257a3fa4947880ba",
+      "result_sha256": [
+        "1a8a5693856fdd5e808e530ec24e4fb601d90143fb64e01a43d01ffbbc0108aa"
+      ],
+      "routes": [
+        "doc.odt_create"
+      ],
+      "rows": 3,
+      "status": "MATCH"
+    },
+    {
+      "artifact_bytes": 883,
+      "artifact_sha256": "440e88f79d209145550f8f10e813cfa7506dc32cef075e82742cc38f6f19bddf",
+      "case": "ods_numeric_and_text",
+      "direction": "export",
+      "expected_sha256": "d6926816f58914d3ce19d56a0c5d2c6eda54553918d87028fec436558fb344ee",
+      "format": "ods",
+      "observed_sha256": "d6926816f58914d3ce19d56a0c5d2c6eda54553918d87028fec436558fb344ee",
+      "reference": "lxml + zipfile",
+      "request_sha256": "73af50f1be63bbd5b7c16020faf4cf545a23da71237d20a95b2ed99d7f7de2fc",
+      "result_sha256": [
+        "459150ae164e68a1c44b110be62a5f9646679a72830cbc0dc4d5be9106595dd4"
+      ],
+      "routes": [
+        "doc.ods_create"
+      ],
+      "rows": 2,
+      "status": "MATCH"
+    },
+    {
+      "case": "excel_stored_cache",
+      "direction": "import",
+      "expected_sha256": "4c15e3beb0d5cbfcf99c1ec0cc4b8ed7284a9546c01f1203bc3224a5b1e7f25a",
+      "format": "xlsx",
+      "observed_sha256": "4c15e3beb0d5cbfcf99c1ec0cc4b8ed7284a9546c01f1203bc3224a5b1e7f25a",
+      "reference": "XlsxWriter",
+      "request_sha256": "db2affb9e2e2ef7903e4c20aa1535619ad6377ec193b7e2a650923fcadfa9f6c",
+      "result_sha256": [
+        "b3f3d7a1dca6c03d2622e2732322c4860b308fe152a3f575d7eddcd5a1e4766c"
+      ],
+      "routes": [
+        "doc.xlsx_read"
+      ],
+      "rows": 1,
+      "source_bytes": 6110,
+      "source_sha256": "2fae6511a991a7d6e0a09312d53a7bb68808f9bd4b929f8594c701105eb1269b",
+      "status": "MATCH"
+    },
+    {
+      "case": "excel_formula_text",
+      "direction": "import",
+      "expected_sha256": "06873799e288ee77a3e77e4edfb495b212bf0cb33d38309a8117da8f2f953582",
+      "format": "xlsx",
+      "observed_sha256": "06873799e288ee77a3e77e4edfb495b212bf0cb33d38309a8117da8f2f953582",
+      "reference": "XlsxWriter",
+      "request_sha256": "1276359ba3133a81c011b8e2948452d6e17b22478cc8c841820de32c2d257d5e",
+      "result_sha256": [
+        "556576568fc8c559ac46506e314824253d2c638c2f02757bdeafb6cc50f1b32a"
+      ],
+      "routes": [
+        "doc.xlsx_read"
+      ],
+      "rows": 1,
+      "source_bytes": 6110,
+      "source_sha256": "2fae6511a991a7d6e0a09312d53a7bb68808f9bd4b929f8594c701105eb1269b",
+      "status": "MATCH"
+    },
+    {
+      "artifact_bytes": 1738,
+      "artifact_sha256": "3c1a5fb7d7accecadaa4a2c0733ad1987fae847cc3ca43b1c8ac95c27d9d03ad",
+      "case": "ledger_to_regional_pivot",
+      "direction": "transform",
+      "expected_sha256": "ed15ae143029d34a2ade63f0d7b348d68380db381793247f97936220c6f37134",
+      "format": "xlsx",
+      "observed_sha256": "ed15ae143029d34a2ade63f0d7b348d68380db381793247f97936220c6f37134",
+      "reference": "XlsxWriter + pandas + openpyxl",
+      "request_sha256": "0415eff773d1a9925174fc7f8065db04b1cd95758fd7e6b4742d18fce4b37c5b",
+      "result_sha256": [
+        "1ad43e1d01e6bbf945cd54d1bc0b777bacd2bb3664dc30a4b8a67789bd5e52d9",
+        "b0e25ac7a36a5abdc9ad167aa6ef80b4bc100460665453b6ce54b487bd85a2a8",
+        "7fc526a5c645bbaf795e3ceaad8f909138129445ba701dc1ca758a44bd832577",
+        "a7772218fc6e5590c865a5503c4272450263a3e6894fec4e3b934bd0a19e185d",
+        "1a3c8e7142a5e7a9ea06d98b77c43e940b34b904f78a06d3f880cda4a4048f75",
+        "bd60813bd6f5e5facceeeba604d6115911e034a45bfa0fb078ec8cc8e6391353",
+        "f45c416bdb1f10737b22004cd02d3c5d4e3c50038673ce6acae16168527fcb57"
+      ],
+      "routes": [
+        "doc.xlsx_read",
+        "table.normalize",
+        "table.quality",
+        "table.query",
+        "table.join",
+        "table.pivot",
+        "doc.xlsx_create"
+      ],
+      "rows": 2,
+      "source_bytes": 6110,
+      "source_sha256": "2fae6511a991a7d6e0a09312d53a7bb68808f9bd4b929f8594c701105eb1269b",
+      "status": "MATCH"
+    },
+    {
+      "artifact_bytes": 1857,
+      "artifact_sha256": "35729832c42d7d1f43474b19d7049fd32a4b380d6dcb03f44f18b08987460267",
+      "case": "monthly_statement_variances",
+      "direction": "transform",
+      "expected_sha256": "ac52c4c06e37ffd625753e9a20dce130eceb13db6103752c153179b76d4ad2ea",
+      "format": "xlsx",
+      "observed_sha256": "ac52c4c06e37ffd625753e9a20dce130eceb13db6103752c153179b76d4ad2ea",
+      "reference": "openpyxl + pandas",
+      "request_sha256": "d71ac997260f1fa28b99c96bd9f2bac083f475f758f48f587575f71306c55aa1",
+      "result_sha256": [
+        "80ee95b6a03c0d3d716d794f33b6e20026a2f905088d78473e8b88a76e52f730",
+        "521b6f89767d41a611ec57f1a6d34865c2fc7bf86adc27dbfcd71657aff7d6ff",
+        "58af838f8f60686263350a0a5b287799d69035c6ae02966a2da90a29f69f1471",
+        "3914e2e3c226903ea747b28dae4ba37ea3d90d2afd92b0315eb39e0e470f589f",
+        "86ed2b218bd801898334b3ffcb42fe3d58ca15bfabdc35f117fb6991b01080a6",
+        "3db26e7340d98c419b8977855c42e7e385c219a7d9af4c626508751535a2eed2"
+      ],
+      "routes": [
+        "doc.xlsx_read",
+        "table.deduplicate",
+        "table.unpivot",
+        "table.summarize",
+        "table.reconcile",
+        "doc.xlsx_create"
+      ],
+      "rows": 3,
+      "source_bytes": 4920,
+      "source_sha256": "42a2271412c0b588eb958b4d749f058916b26c31476325257feb1842b278c659",
+      "status": "MATCH"
+    }
+  ],
+  "gaps": [
+    {
+      "case": "word_default",
+      "file_bytes": 36804,
+      "reason": "Default template exceeds 32 KiB base64 JSON request",
+      "request_bytes": 49083
+    },
+    {
+      "case": "slides_default",
+      "file_bytes": 29095,
+      "reason": "Default template exceeds 32 KiB base64 JSON request",
+      "request_bytes": 38807
+    },
+    {
+      "case": "slides_printer_settings",
+      "file_bytes": 18640,
+      "reason": "Unsupported binary printer settings"
+    }
+  ],
+  "libraries": {
+    "PyMuPDF": "1.26.6",
+    "XlsxWriter": "3.2.9",
+    "lxml": "6.1.1",
+    "openpyxl": "3.1.5",
+    "pandas": "2.2.3",
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2"
+  },
+  "manifest_sha256": "14f76a79bada3e4791fb451a881f52959f88a99345fb994ecf38f422cbb95d16",
+  "python": "3.12.14",
+  "scope": "Synthetic interchange samples. Rows count data rows, paragraphs, slides or PDF body lines. OpenDocument checks cover ZIP metadata and selected XML content with lxml. No layout fidelity or full document standard conformance claim.",
+  "summary": {
+    "by_direction": {
+      "export": 7,
+      "import": 7,
+      "transform": 2
+    },
+    "by_format": {
+      "csv": 1,
+      "docx": 2,
+      "ods": 2,
+      "odt": 2,
+      "pdf": 1,
+      "pptx": 2,
+      "xlsx": 6
+    },
+    "cases": 19,
+    "checked_rows": 84,
+    "expected_part_refusals": 1,
+    "expected_size_refusals": 2,
+    "local_executions": 27,
+    "matched": 16,
+    "public_calls": 0,
+    "unique_routes": 21
+  }
+}
