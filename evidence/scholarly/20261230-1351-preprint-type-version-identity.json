@@ -1,0 +1,72 @@
+{
+  "observed_at": "2026-12-30T13:51:00Z",
+  "purpose": "Preprint discovery with version-bearing exact DOI and independently checked deposit type.",
+  "executions": [
+    {
+      "route": "europepmc.search",
+      "arguments": {
+        "query": "SRC:PPR AND TITLE:\"systematic review\"",
+        "limit": 3
+      },
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3APPR+AND+TITLE%3A%22systematic+review%22&pageSize=3&format=json",
+      "input_sha256": "7b5f0a43a810894ec835bdf600abbb3696c2976de1de225b486e552271b39fdc",
+      "result_sha256": "0482248216d2645c0c04bd955cc86ff2b23c6371cf5628799e5e5467167c9bb4",
+      "records": [
+        {
+          "id": "PPR1401643",
+          "source": "PPR",
+          "doi": "10.21203/rs.3.rs-12215991/v1",
+          "pubYear": "2026",
+          "isOpenAccess": "N"
+        },
+        {
+          "id": "PPR1399311",
+          "source": "PPR",
+          "doi": "10.21203/rs.3.rs-11082669/v1",
+          "pubYear": "2026",
+          "isOpenAccess": "N"
+        },
+        {
+          "id": "PPR1393771",
+          "source": "PPR",
+          "doi": "10.31234/osf.io/jzpx5_v4",
+          "pubYear": "2026",
+          "isOpenAccess": "N"
+        }
+      ]
+    },
+    {
+      "route": "crossref.work",
+      "arguments": {
+        "doi": "10.31234/osf.io/jzpx5_v4"
+      },
+      "source": "https://api.crossref.org/works/10.31234%2Fosf.io%2Fjzpx5_v4",
+      "input_sha256": "5d79b0b1f3487dc1ce2ba5e3967f6eb4d5c27dfd3cefb04bcec55c2062e8c92c",
+      "result_sha256": "6f1497314da062683390908b0426af0e5803a2e98abc118435d9c86312af38a7",
+      "record": {
+        "doi": "10.31234/osf.io/jzpx5_v4",
+        "title": [
+          "Dyslexia in Bilinguals: a PRISMA Systematic Review"
+        ],
+        "published": [
+          [
+            2026,
+            12,
+            14
+          ]
+        ],
+        "type": "posted-content",
+        "container_title": []
+      }
+    }
+  ],
+  "checks": {
+    "all_three_source_PPR": true,
+    "exact_doi_and_title_match": true,
+    "version_suffix_preserved": true,
+    "deposit_type": "posted-content",
+    "container_title_empty": true
+  },
+  "interpretation": "Source PPR and Crossref posted-content identify a preprint-like record, not a peer-reviewed journal publication. Preserve full version-bearing DOI; do not strip suffix, infer prior versions or claim peer review. Access flag is provider metadata, not authorization to retrieve text.",
+  "scope": "Bibliographic metadata, no paper text, health guidance, new native count or deployment."
+}
