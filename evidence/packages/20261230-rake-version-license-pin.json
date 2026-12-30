@@ -1,0 +1,56 @@
+{
+  "observed_at": "2026-12-30T04:53:00Z",
+  "purpose": "Check exact historical RubyGems release versus current project metadata and tagged upstream license.",
+  "receipts": [
+    {
+      "route": "rubygems.package",
+      "input_sha256": "dd5eec5b3c48cdc8f35cd908ce25b51e1ced577b9446c401606d7e2b42f33c0a",
+      "result_sha256": "c3cf7bf4a0053567a4f6b8c3c3f7bd0d7866cce760219ed5eff3b2d02bfeb02b",
+      "request_id": "10da22ac-79b3-4bf0-818e-a98962aa6dd0",
+      "source_url": "https://rubygems.org/api/v1/gems/rake.json",
+      "name": "rake",
+      "version": "13.4.2",
+      "licenses": [
+        "MIT"
+      ]
+    },
+    {
+      "route": "rubygems.version",
+      "input_sha256": "2671b7094e9122824642178f3d63944f811b8fe537161fdf7cdd538a311ff201",
+      "result_sha256": "0902c1a4af58febd96c42c1571d87fff887f9dc829a41ef64b886920d6ff0756",
+      "request_id": "8b1b9f96-10fe-47e9-8cae-d0586602d77c",
+      "source_url": "https://rubygems.org/api/v2/rubygems/rake/versions/13.2.1.json",
+      "name": "rake",
+      "version": "13.2.1",
+      "licenses": [
+        "MIT"
+      ]
+    }
+  ],
+  "upstream_tag": {
+    "name": "v13.2.1",
+    "commit": "d84f6ef7f3540a1d0e95fabe451ea3a16157791b",
+    "license_blob_sha": "4292f3b3c704b5064de2a773c794ba644858f142",
+    "license_url": "https://github.com/ruby/rake/blob/d84f6ef7f3540a1d0e95fabe451ea3a16157791b/MIT-LICENSE",
+    "license_text_matches_mit": true
+  },
+  "negative": {
+    "route": "rubygems.version",
+    "arguments": {
+      "name": "rake"
+    },
+    "observed": "INVALID_ARGUMENT"
+  },
+  "checks": {
+    "exact_package": true,
+    "exact_version": true,
+    "latest_distinct": true,
+    "license_match": true,
+    "source_pin": true,
+    "version_required": true
+  },
+  "limitations": [
+    "License metadata and tagged source license inspected, not package archive or package bytes.",
+    "No installation, no execution of package, no new registered route."
+  ]
+}
