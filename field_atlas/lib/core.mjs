@@ -31,8 +31,8 @@ export function demand(ok, code, message, details) {
   if (!ok) throw new Fault(code, message, details);
 }
 
-export function checkTree(root, max = 30000, allowMultiline = false) {
-  let nodes = 0;
+export function checkTree(root, max = 30000, allowMultiline = false, textBudget = 4001024) {
+  let nodes = 0, chars = 0;
   const walk = (v, level) => {
     demand(++nodes <= max && level <= 18, 'BOUNDS', 'Use a smaller request with fewer nesting levels.');
     const t = typeof v;
@@ -42,6 +42,7 @@ export function checkTree(root, max = 30000, allowMultiline = false) {
       return;
     }
     if (t === 'string') {
+      demand((chars+=v.length)<=textBudget,'BOUNDS','Expanded text exceeds the size limit. Select fewer fields.');
       const bad = allowMultiline ? /[\0-\x08\v\f\x0e-\x1f\x7f]|\p{Cs}/u : /[\0-\x1f\x7f]|\p{Cs}/u;
       demand(!bad.test(v), 'TEXT', 'Remove control characters or invalid Unicode.');
       return;

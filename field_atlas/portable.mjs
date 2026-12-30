@@ -11,6 +11,7 @@ import {pinned} from './runtime.mjs';
 import {VERSION,demand,Fault,checkTree,plain} from './lib/core.mjs';
 import {canonical,sha} from './lib/outputs.mjs';
 import {chain} from './lib/engine.mjs';
+import {probe,prerequisites} from './requirements.mjs';
 
 const hash={
   'unified.py':'59d3b4b1b170b1dd6bb3c1cc74c3bbdb58650273cf44ddb6c25844be2f403505',
@@ -53,7 +54,8 @@ async function child(args,input,limit) {
   }
   const interrupt=()=>abort('INTERRUPTED');
   try {
-    proc=spawn(python,['-I','-B',fileURLToPath(entry('unified.py')),...args],{
+    const command=args===null?['-c',probe]:[fileURLToPath(entry('unified.py')),...args];
+    proc=spawn(python,['-I','-B',...command],{
       cwd:work,env,stdio:['pipe','pipe','ignore'],shell:false,windowsHide:true,detached:!isWin});
     const chunks=[];
     let bytes=0;
@@ -81,12 +83,26 @@ async function child(args,input,limit) {
   }
 }
 export async function combine(atlas) {
-  const listed=await child(['list'],'',500000);
-  demand(Array.isArray(listed) && listed.length===207,'PORTABLE_INVENTORY','The selected portable edition differs.');
+  const host=await child(null,'',8000);
+  demand(host.python311===true,'PORTABLE_UNAVAILABLE','Select an existing trusted Python 3.11+ runtime for the optional gateway.');
+  const inventory=await child(['list'],'',500000);
+  demand(Array.isArray(inventory) && inventory.length===207,'PORTABLE_INVENTORY','The selected portable edition differs.');
+  const groups=JSON.parse(pinned(entry('manifest.json'),hash['manifest.json']).toString('utf8'));
+  const {missing,conditional}=prerequisites(groups,host);
+  const listed=inventory.filter(t=>!missing.has(t.name));
   const native=new Map(listed.map(t=>[t.name,t]));
-  demand(native.size===207 && !listed.some(t=>atlas.byName.has(t.name)),'COLLISION','The tool sets overlap by name.');
+  demand(native.size+missing.size===207 && !inventory.some(t=>atlas.byName.has(t.name)),'COLLISION','The tool sets overlap by name.');
+  const availability={method:'source pins and host prerequisite discovery',host,
+    setupRequired:[...missing].map(([name,requires])=>({name,requires})),conditional};
+  function available(name,input) {
+    if(missing.has(name)) throw new Fault('SETUP_REQUIRED','Missing an installed prerequisite for this operation.',
+      {requires:missing.get(name)});
+    if(name==='pocket_native_schedule' && input?.render_png===true && !host.inkscape)
+      throw new Fault('SETUP_REQUIRED','PNG requires Inkscape. Leave render_png false for SVG.',{requires:['inkscape']});
+  }
   const all=[...atlas.list(),...listed];
   async function call(name,input) {
+    available(name,input);
     if (!native.has(name)) return atlas.call(name,input);
     checkTree(input,35000,true);
     demand(plain(input),'INPUT','Use an argument object.');
@@ -108,5 +124,6 @@ export async function combine(atlas) {
     }).filter(r=>r.score>0);
     return [...atlas.search(text,limit),...ranked].sort((a,b)=>b.score-a.score).slice(0,limit);
   };
-  return {...atlas,call,list:()=>all,get:name=>native.get(name)??atlas.get(name),search,flow:p=>chain(p,call)};
+  return {...atlas,call,availability,list:()=>all,get:name=>{available(name);return native.get(name)??atlas.get(name);},
+    search,flow:p=>chain(p,call)};
 }

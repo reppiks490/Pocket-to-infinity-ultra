@@ -39,7 +39,7 @@ async function main() {
     try {api=await (await import('./portable.mjs')).combine(base);}
     catch(e) {
       portable=safeError(e);
-      if(mode!=='mcp' && mode!=='doctor' && mode!=='list' &&
+      if(!['mcp','doctor','list','pack','flow'].includes(mode) &&
           !(mode==='call' && base.byName.has(args[0])) && !['ask','plan','search','get','example'].includes(mode))
         throw new Fault('PORTABLE_UNAVAILABLE','The pinned optional gateway is unavailable. Field operations remain available.');
     }
@@ -57,6 +57,7 @@ async function main() {
     result={version:VERSION,node:process.versions.node,icu:process.versions.icu,tz:process.versions.tz??null,
       locations:base.world.cities.length,stars:base.sky.items.length-9,field:base.list().length,
       portableRequested:full,portableAvailable:api.list().length-base.list().length,portableError:portable,
+      portablePrerequisites:api.availability??null,
       pins,probe:'quarter equator',probeKm:probe.result.km,scope:'offline'};
   } else if(mode==='get' && args.length===1) result=api.get(args[0]);
   else if(mode==='example' && args.length===1) {

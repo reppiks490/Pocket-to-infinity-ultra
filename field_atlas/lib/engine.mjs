@@ -84,7 +84,8 @@ const pipeline=S.obj({steps:S.list(S.obj({id:S.text(32),name:S.text(64),
   arguments:{type:'object',additionalProperties:true}}),1,8)},
   {returns:S.list(S.text(32),1,8)});
 export async function chain(plan,invoke) {
-  checkTree(plan);
+  checkTree(plan,30000,true,MAX_BYTES);
+  demand(fits(plan,MAX_BYTES),'BOUNDS','Reduce the workflow size.');
   validate(pipeline,plan);
   const values=new Map(),receipts=[];
   const ids=plan.steps.map(s=>s.id);
@@ -97,7 +98,15 @@ export async function chain(plan,invoke) {
   for(const step of plan.steps) {
     try {
       const args=substitute(step.arguments,values);
+      checkTree(args,35000,true,MAX_BYTES);
+      demand(fits(args,MAX_BYTES),'BOUNDS','Workflow step input exceeds the operation limit.');
+      const expected=await sha(canonical({name:step.name,input:args}));
       const record=await invoke(step.name,args);
+      demand(record?.ok && record.name===step.name && record.receipt?.externalActions===0 &&
+        record.receipt.inputSha256===expected && plain(record.result),'RECEIPT','Step identity or inputs did not match.');
+      checkTree(record.result,500000,true);
+      demand(record.receipt.outputSha256===await sha(canonical(record.result)),
+        'RECEIPT','Result integrity check failed. No downstream calculation ran.');
       bytes+=utf8.encode(JSON.stringify(record.result)).length;
       demand(bytes<=3000000,'OUTPUT_BOUNDS','Reduce workflow output size.');
       values.set(step.id,record.result);
@@ -122,7 +131,7 @@ export function createAtlas(data) {
   async function call(name,input) {
     const tool=byName.get(name);
     demand(tool,'TOOL_MISSING','Unknown offline tool. Search or list the available names.');
-    checkTree(input);
+    checkTree(input,30000,false,MAX_BYTES);
     demand(fits(input,MAX_BYTES),'BOUNDS','Input exceeds the operation limit.');
     validate(tool.descriptor.inputSchema,input);
     const result=await tool.run(input);
