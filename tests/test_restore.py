@@ -171,6 +171,20 @@ class RestoreTest(unittest.TestCase):
         self.run_cli()
         self.assertEqual((self.dest/"file").read_bytes(),b"fixture")
 
+    def test_manifest_pin_binds_exact_bytes_even_if_entries_equivalent(self):
+        self.pack(("data",b"fixture"))
+        initial=digest(self.sums.read_bytes())
+        self.assertEqual(self.run_cli("--manifest-sha256",initial,dry=True)["manifest_sha256"],initial)
+        self.write_lines([self.lines[0],*reversed(self.lines[1:])])
+        replacement=digest(self.sums.read_bytes())
+        self.assertNotEqual(initial,replacement)
+        self.assertIn("manifest SHA-256 mismatch",self.run_cli("--manifest-sha256",initial,dry=True,fail=True))
+        self.assertIn("manifest SHA-256 mismatch",self.rejected("--manifest-sha256",initial))
+        report=self.run_cli("--manifest-sha256",replacement)
+        self.assertTrue(report["manifest_pinned"])
+        self.assertEqual(report["manifest_sha256"],replacement)
+        self.assertEqual((self.dest/"data").read_bytes(),b"fixture")
+
     def test_malformed_or_ambiguous_manifest(self):
         self.pack(("data", b"x"))
         head, two, one, zero = self.lines
