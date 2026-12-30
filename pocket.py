@@ -306,8 +306,15 @@ def main():
         if a.name.isdecimal():
             if not a.name.isascii() or len(a.name) > 18:
                 raise Refusal("INVALID_ID", "Use an ASCII registry ID of at most 18 digits.")
-            return output(rows("SELECT * FROM records WHERE typeof(idx)='integer' AND idx=?", (int(a.name),)))
-        return output(rows("SELECT * FROM records WHERE name COLLATE BINARY=? ORDER BY idx", (a.name,)))
+            sql, key = "SELECT * FROM records WHERE typeof(idx)='integer' AND idx=?", int(a.name)
+        else:
+            sql, key = "SELECT * FROM records WHERE name COLLATE BINARY=? ORDER BY idx", a.name
+        try:
+            payload = json.dumps(rows(sql, (key,)), ensure_ascii=True, allow_nan=False)
+        except (sqlite3.Error, OSError, TypeError, ValueError):
+            raise Refusal("CATALOG_QUERY_FAILED", "Catalog record could not be represented as JSON.", 4) from None
+        print(payload)
+        return 0
     if a.cmd == "search":
         legacy = registry_search(a) if DB.is_file() else []
         found = local_rows(a.query, a.kind)

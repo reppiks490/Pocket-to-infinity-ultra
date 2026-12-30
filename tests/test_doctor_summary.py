@@ -168,4 +168,19 @@ class DoctorSummary(unittest.TestCase):
         x["registry"]["distinct_valid_smoke_paths"]=1
         _,out=self.run_doctor(["--summary"],x)
         self.assertIn("Matched smoke paths: 1 (inspection only)",out)
+    def test_get_invalid_catalog_record_refuses_without_partial_output(self):
+        import sqlite3,tempfile,types
+        from contextlib import closing
+        with tempfile.TemporaryDirectory() as d:
+            db=pathlib.Path(d)/"catalog.sqlite"
+            with closing(sqlite3.connect(db)) as c,c:
+                c.executescript("CREATE TABLE records(idx INTEGER,kind TEXT,name TEXT,description TEXT); INSERT INTO records VALUES(1,'local','valid','fixture'),(2,'local','bad',x'FF'),(3,'local','broken',CAST(x'FF' AS TEXT));")
+            for name in ("2","broken"):
+                with self.subTest(name=name),patch.object(pocket,"DB",db),patch.object(pocket,"parse",return_value=types.SimpleNamespace(cmd="get",name=name)),contextlib.redirect_stdout(io.StringIO()) as out:
+                    with self.assertRaises(pocket.Refusal) as err:pocket.main()
+                    self.assertEqual(err.exception.code,"CATALOG_QUERY_FAILED")
+                    self.assertEqual(out.getvalue(),"")
+            with patch.object(pocket,"DB",db),patch.object(pocket,"parse",return_value=types.SimpleNamespace(cmd="get",name="valid")),contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(pocket.main(),0)
+            self.assertEqual(json.loads(out.getvalue())[0]["description"],"fixture")
 if __name__=="__main__":unittest.main()
