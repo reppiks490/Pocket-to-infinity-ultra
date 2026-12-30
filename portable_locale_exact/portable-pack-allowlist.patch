@@ -1,0 +1,29 @@
+diff --git a/scripts/pack-galaxy.py b/scripts/pack-galaxy.py
+index 2eee859..a0e0331 100644
+--- a/scripts/pack-galaxy.py
++++ b/scripts/pack-galaxy.py
+@@ -45,6 +45,24 @@ for p in (root/'portable').rglob('*'):
+ for mask in ['execution-bridge/*.py','execution-bridge/task_app.html','execution-bridge/discovery.json','execution-bridge/language.json','execution-bridge/galaxy-cases.json','worker/*-pins.json','workflows/*.json','SOURCE_PROVENANCE.md','native_sheet/*.py','native_sheet/*.json','native_sheet/*.js','native_sheet/*.cjs','native_sheet/vendor/formula.cjs','native_sheet/vendor/*LICENSE','native_sheet/vendor/Apache-2.0.txt','vendor/NOTICES.txt','vendor/locked.json','vendor/*/*/LICENSE']:
+  for p in root.glob(mask):
+   if p.name!='native_local_mcp.py' and not p.name.startswith(('test_','live_','demo_','verify_native_combined')):archive['source/'+p.relative_to(root).as_posix()]=p.read_bytes()
++# Closed allowlist of existing reviewed runtime modules and schema files.
++# These are needed by the standalone Python launcher; not a broad source or
++# owner archive export. Do not package fixtures, caches, or unrelated files.
++runtime_requirements = [
++ 'execution-bridge/ultra_web_utilities.json',
++ 'execution-bridge/ultra_web_table_diagram.json',
++ 'execution-bridge/ultra_w82_corpus_manifest.json',
++]
++for package, modules in {
++ 'w82_calendar': ['__init__','core','calendar_tools','timezones'],
++ 'w82_probability': ['__init__','core','probability','learning'],
++ 'w82_inference': ['__init__','core','inference','learning','probability'],
++ 'w82_inference_more': ['__init__','core','inference','learning','probability'],
++ 'w82_learning': ['__init__','core','learning','sequences'],
++}.items():
++ runtime_requirements.extend('execution-bridge/'+package+'/'+module+'.py' for module in modules)
++for n in runtime_requirements:
++ archive['source/'+n]=(root/n).read_bytes()
+ archive['SHA256SUMS.txt']=''.join(hashlib.sha256(b).hexdigest()+'  '+k+'\n' for k,b in sorted(archive.items())).encode()
+ with zipfile.ZipFile(out/'pocket.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:
+  for k,b in sorted(archive.items()):
