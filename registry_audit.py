@@ -112,11 +112,18 @@ def audit(filename):
             relations["records_without_invoke_ids"] = db.execute(
                 f"SELECT count(*) FROM (SELECT idx FROM records WHERE {VALID} "
                 f"EXCEPT SELECT idx FROM invoke_registry WHERE {VALID})").fetchone()[0]
+            # Reduce typed identities before comparison. A raw pairwise join
+            # can exhaust the audit budget for a single heavily duplicated ID.
+            # A common ID mismatches iff the union of exact identities has >1.
             relations["invoke_identity_mismatch_ids"] = db.execute(
-                "SELECT count(DISTINCT i.idx) FROM invoke_registry i JOIN records r ON r.idx=i.idx "
-                "WHERE typeof(i.idx)='integer' AND i.idx>=0 AND typeof(r.idx)='integer' "
-                "AND (typeof(i.kind)!=typeof(r.kind) OR typeof(i.name)!=typeof(r.name) "
-                "OR CAST(i.kind AS BLOB) IS NOT CAST(r.kind AS BLOB) OR CAST(i.name AS BLOB) IS NOT CAST(r.name AS BLOB))").fetchone()[0]
+                "WITH common AS (SELECT idx FROM records WHERE " + VALID +
+                " INTERSECT SELECT idx FROM invoke_registry WHERE " + VALID + "), "
+                "identities AS (SELECT idx,typeof(kind),CAST(kind AS BLOB),typeof(name),CAST(name AS BLOB) "
+                "FROM records WHERE " + VALID +
+                " UNION SELECT idx,typeof(kind),CAST(kind AS BLOB),typeof(name),CAST(name AS BLOB) "
+                "FROM invoke_registry WHERE " + VALID + ") "
+                "SELECT count(*) FROM (SELECT idx FROM identities WHERE idx IN (SELECT idx FROM common) "
+                "GROUP BY idx HAVING count(*)>1)").fetchone()[0]
             # Keep route and reference coverage separate. A duplicate conflicting
             # ID can belong to both groups; disclose that overlap rather than
             # imply they partition an invalid snapshot.

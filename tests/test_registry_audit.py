@@ -228,3 +228,43 @@ class RegistryAudit(unittest.TestCase):
                    "UPDATE records SET kind=CAST(kind AS TEXT) WHERE idx=2;")
         self.assertEqual(audit.audit(self.db)["relations"]["invoke_identity_mismatch_ids"],0)
         self.assertEqual(audit.audit(self.db)["status"],"CONSISTENT")
+
+    def test_duplicate_identity_reconciliation_remains_bounded(self):
+        self.write("""
+            WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM n WHERE x<2500)
+            INSERT INTO records SELECT 1,'local','one' FROM n;
+            WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM n WHERE x<2500)
+            INSERT INTO invoke_registry SELECT 1,'local','one' FROM n;
+            UPDATE records SET name='other' WHERE rowid=(SELECT max(rowid) FROM records);
+        """)
+        before = hashlib.sha256(self.db.read_bytes()).digest()
+        report = audit.audit(self.db)
+        self.assertEqual(report["status"], "REVIEW")
+        self.assertEqual(report["relations"]["invoke_identity_mismatch_ids"], 1)
+        self.assertEqual(report["tables"]["records"]["duplicate_surplus_rows"],2500)
+        self.assertEqual(report["tables"]["invoke_registry"]["duplicate_surplus_rows"],2500)
+        self.assertEqual(hashlib.sha256(self.db.read_bytes()).digest(), before)
+        self.write("UPDATE records SET name='one' WHERE idx=1")
+        self.assertEqual(audit.audit(self.db)["relations"]["invoke_identity_mismatch_ids"],0)
+
+    def test_reduced_identity_union_matches_pairwise_oracle(self):
+        import random
+        rng = random.Random(19)
+        from contextlib import closing
+        with closing(sqlite3.connect(self.db)) as db:
+            db.execute("DELETE FROM records")
+            db.execute("DELETE FROM invoke_registry")
+            values = [None, "local", "LOCAL", b"local", 1, 1.0, "", "other"]
+            for table in ("records", "invoke_registry"):
+                db.executemany(f"INSERT INTO {table} VALUES(?,?,?)", [
+                    (rng.randrange(60), rng.choice(values), rng.choice(values))
+                    for _ in range(180)
+                ])
+            db.commit()
+            expected = db.execute(
+                "SELECT count(DISTINCT i.idx) FROM invoke_registry i JOIN records r ON r.idx=i.idx "
+                "WHERE typeof(i.idx)='integer' AND i.idx>=0 AND typeof(r.idx)='integer' "
+                "AND (typeof(i.kind)!=typeof(r.kind) OR typeof(i.name)!=typeof(r.name) "
+                "OR CAST(i.kind AS BLOB) IS NOT CAST(r.kind AS BLOB) "
+                "OR CAST(i.name AS BLOB) IS NOT CAST(r.name AS BLOB))").fetchone()[0]
+        self.assertEqual(audit.audit(self.db)["relations"]["invoke_identity_mismatch_ids"], expected)
