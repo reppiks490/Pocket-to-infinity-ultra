@@ -1,0 +1,152 @@
+[
+  {
+    "name": "calendar.excel_dates",
+    "description": "Decode Excel serial dates in the explicit 1900/1904 system and flag the fictitious leap day.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "serials": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 2900000
+          },
+          "maxItems": 512
+        },
+        "system": {
+          "type": "integer",
+          "enum": [
+            1900,
+            1904
+          ]
+        }
+      },
+      "required": [
+        "serials",
+        "system"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "calendar.date_ambiguity",
+    "description": "Identify ambiguous slash dates, day-first or month-first evidence, and invalid dates.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "samples": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 24
+          },
+          "maxItems": 512
+        }
+      },
+      "required": [
+        "samples"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "calendar.date_runs",
+    "description": "Compress unordered dates into inclusive consecutive day ranges and count duplicates.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 10
+          },
+          "maxItems": 512
+        }
+      },
+      "required": [
+        "dates"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "calendar.retail_445",
+    "description": "Locate a date in a caller-anchored 4-4-5 retail calendar with explicit extra-week policy.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "day": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "extra_week": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "start",
+        "day",
+        "extra_week"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "calendar.rotation",
+    "description": "Apply a caller-supplied repeating daily label pattern to dates, including before its anchor.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "anchor": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "pattern": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "maxItems": 64
+        },
+        "dates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 10
+          },
+          "maxItems": 512
+        }
+      },
+      "required": [
+        "anchor",
+        "pattern",
+        "dates"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "calendar.duration",
+    "description": "Parse bounded fixed ISO week or day/time durations to signed seconds, excluding calendar months and years.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "duration": {
+          "type": "string",
+          "maxLength": 60
+        }
+      },
+      "required": [
+        "duration"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
