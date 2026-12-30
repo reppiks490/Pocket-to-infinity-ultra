@@ -44,3 +44,35 @@ class BridgeBound(unittest.TestCase):
         self.assertEqual(e.exception.code,"DEADLINE_EXCEEDED")
         time.sleep(.5)
         self.assertFalse(marker.exists())
+
+    def fake_reply(self,stdout):
+        from unittest.mock import patch
+        app=pathlib.Path(self.root)/"app";app.mkdir(exist_ok=True)
+        (app/"MCPLaunch.py").write_text("# inert fixture")
+        import subprocess
+        with patch.object(pocket,"APP",app),patch.object(pocket,"ROOT",pathlib.Path(self.root)),patch.object(pocket,"bounded_bridge",return_value=subprocess.CompletedProcess([],0,stdout,b"")):
+            return pocket.mcp_call("fixture",{})
+
+    def test_ambiguous_duplicate_reply_keys(self):
+        reply=b'{"jsonrpc":"2.0","id":1,"id":2,"result":{"structuredContent":{"ok":true}}}'
+        with self.assertRaises(pocket.Refusal) as err:self.fake_reply(reply)
+        self.assertEqual(err.exception.code,"INVALID_RESPONSE")
+
+    def test_duplicate_keys_in_legacy_text_receipt(self):
+        import json
+        reply=json.dumps({"jsonrpc":"2.0","id":2,"result":{"content":[{"text":'{"ok":false,"ok":true}'}]}}).encode()
+        with self.assertRaises(pocket.Refusal) as err:self.fake_reply(reply)
+        self.assertEqual(err.exception.code,"INVALID_RESPONSE")
+
+    def test_unique_reply_preserved(self):
+        reply=b'{"jsonrpc":"2.0","id":2,"result":{"structuredContent":{"ok":true}}}'
+        self.assertEqual(self.fake_reply(reply),{"ok":True})
+
+    def test_nonfinite_reply_refused(self):
+        reply=b'{"jsonrpc":"2.0","id":2,"result":{"structuredContent":{"value":NaN}}}'
+        with self.assertRaises(pocket.Refusal) as err:self.fake_reply(reply)
+        self.assertEqual(err.exception.code,"INVALID_RESPONSE")
+
+    def test_structured_array_receipt_preserved(self):
+        reply=b'{"jsonrpc":"2.0","id":2,"result":{"structuredContent":[{"ok":true}]}}'
+        self.assertEqual(self.fake_reply(reply),[{"ok":True}])

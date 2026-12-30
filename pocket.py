@@ -108,6 +108,24 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
             p.wait()
 
 
+def strict_bridge_json(data):
+    def unique(pairs):
+        value = dict(pairs)
+        if len(value) != len(pairs):
+            raise Refusal("INVALID_RESPONSE", "Bridge JSON contains duplicate keys.", 4)
+        return value
+
+    def constant(_):
+        raise Refusal("INVALID_RESPONSE", "Bridge JSON contains a nonfinite number.", 4)
+
+    value = json.loads(data, object_pairs_hook=unique, parse_constant=constant)
+    try:
+        json.dumps(value, allow_nan=False)
+    except (ValueError, OverflowError, RecursionError):
+        raise Refusal("INVALID_RESPONSE", "Bridge JSON is not a finite receipt.", 4) from None
+    return value
+
+
 def mcp_call(tool, arguments):
     # Original vetted, restored Pocket bridge only. Never forward proxies or account environment.
     path = APP / "MCPLaunch.py"
@@ -130,7 +148,7 @@ def mcp_call(tool, arguments):
     replies = []
     for line in p.stdout.splitlines():
         try:
-            msg = json.loads(line)
+            msg = strict_bridge_json(line)
         except ValueError:
             continue
         if isinstance(msg, dict) and msg.get("id") == 2 and msg.get("jsonrpc") == "2.0":
@@ -141,9 +159,9 @@ def mcp_call(tool, arguments):
     if not isinstance(value, dict) or value.get("isError"):
         raise Refusal("BRIDGE_REFUSED", "Bridge declined the request.")
     result = value.get("structuredContent")
-    if not isinstance(result, dict):
+    if "structuredContent" not in value:
         try:
-            result = json.loads(value["content"][0]["text"])
+            result = strict_bridge_json(value["content"][0]["text"])
         except (ValueError, TypeError, KeyError, IndexError):
             raise Refusal("INVALID_RESPONSE", "Bridge returned malformed content.", 4) from None
     if not isinstance(result, (dict, list)):
