@@ -1,0 +1,47 @@
+{
+  "scope": "Existing public World Bank indicator metadata only; no population series or new route",
+  "base": "beb6cf2f613ee304721b33af7376ca71d8e8ffe4",
+  "source_docs": [
+    "https://data.worldbank.org/indicator/SP.POP.TOTL",
+    "https://datahelpdesk.worldbank.org/knowledgebase/articles/898599-indicator-api-queries",
+    "https://datahelpdesk.worldbank.org/knowledgebase/articles/1886695-metadata-api-queries"
+  ],
+  "input": {
+    "indicator": "SP.POP.TOTL"
+  },
+  "receipt": {
+    "route": "worldbank.indicator",
+    "status": "EXECUTED",
+    "evidence_grade": "observed_public_rest",
+    "input_sha256": "71f1f3083132b1114b98dd8805e573cf96ff47dd959e95fcee55236b354462de",
+    "result_sha256": "19e73dd736c593ae288f4373b8daffa98a88d958b675d716681afd93e0bdd724",
+    "source_url": "https://api.worldbank.org/v2/indicator/SP.POP.TOTL?format=json",
+    "returned_count": 1
+  },
+  "observed": {
+    "id": "SP.POP.TOTL",
+    "name": "Population, total",
+    "unit": "",
+    "source": {
+      "id": "2",
+      "value": "World Development Indicators"
+    },
+    "topics": [
+      {
+        "id": "19",
+        "value": "Climate Change"
+      },
+      {
+        "id": "8",
+        "value": "Health "
+      }
+    ]
+  },
+  "checks": {
+    "exact_indicator": true,
+    "source_wdi": true,
+    "empty_unit_preserved": true,
+    "declared_midyear_population_definition": true
+  },
+  "finding": "The exact indicator definition is a de facto midyear population estimate. Unit is explicitly the empty string in the source projection; retain it instead of inventing units or a scaling factor. Provider categories preserved verbatim; do not interpret topic labels as measurement units. Official source page identifies CC BY 4.0. A future fixed source/series detailed metadata endpoint is documented; first verify exact response contract and bound fields, no claim of current route."
+}
