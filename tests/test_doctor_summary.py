@@ -190,4 +190,26 @@ class DoctorSummary(unittest.TestCase):
                 with self.assertRaises(pocket.Refusal) as err:pocket.main()
                 self.assertEqual(err.exception.code,"INPUT_INVALID")
                 rows.assert_not_called();local.assert_not_called()
+    def test_discovery_query_byte_budget_applies_without_catalog_or_bridge(self):
+        import types,tempfile
+        with tempfile.TemporaryDirectory() as d:
+            db=pathlib.Path(d)/"absent"
+            for cmd in ("search","routes"):
+                for query in ("x"*4097,"é"*2049,chr(0xd800),"a"+chr(0)+"b",True):
+                    a=types.SimpleNamespace(cmd=cmd,query=query,kind=None,limit=1)
+                    with patch.object(pocket,"DB",db),patch.object(pocket,"parse",return_value=a),patch.object(pocket,"registry_search") as catalog,patch.object(pocket,"local_rows",return_value=[]) as local,patch.object(pocket,"mcp_call",return_value=[]) as bridge:
+                        with self.assertRaises(pocket.Refusal) as err:pocket.main()
+                        self.assertEqual(err.exception.code,"INPUT_INVALID")
+                        catalog.assert_not_called();local.assert_not_called();bridge.assert_not_called()
+            a=types.SimpleNamespace(cmd="search",query="é"*2048,kind=None,limit=1)
+            with patch.object(pocket,"DB",db),patch.object(pocket,"parse",return_value=a),patch.object(pocket,"local_rows",return_value=[]) as local,contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(pocket.main(),0)
+                local.assert_called_once_with(a.query,None)
+
+    def test_direct_local_discovery_refuses_before_manifest_read(self):
+        with patch.object(pocket.core,"manifest") as manifest:
+            with self.assertRaises(pocket.Refusal) as err:pocket.local_rows("é"*2049)
+            self.assertEqual(err.exception.code,"INPUT_INVALID")
+            manifest.assert_not_called()
+
 if __name__=="__main__":unittest.main()

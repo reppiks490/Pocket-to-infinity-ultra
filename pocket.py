@@ -113,7 +113,19 @@ def inventory():
     return result
 
 
+def validate_discovery_query(query):
+    if not isinstance(query, str) or "\x00" in query or len(query) > 4096:
+        raise Refusal("INPUT_INVALID", "Discovery query must be UTF-8 text of at most 4096 bytes without NUL.")
+    try:
+        size = len(query.encode("utf-8"))
+    except UnicodeError:
+        raise Refusal("INPUT_INVALID", "Discovery query must be valid UTF-8 text.") from None
+    if size > 4096:
+        raise Refusal("INPUT_INVALID", "Discovery query exceeds 4096 UTF-8 bytes.")
+
+
 def local_rows(query="", kind=None):
+    validate_discovery_query(query)
     if kind not in (None, "local"):
         return []
     words = query.casefold().split()
@@ -326,12 +338,14 @@ def main():
         print(payload)
         return 0
     if a.cmd == "search":
+        validate_discovery_query(a.query)
         legacy = registry_search(a) if DB.is_file() else []
         found = local_rows(a.query, a.kind)
         if legacy and not a.query.casefold().startswith("ultra."):
             return output((legacy + found)[:a.limit])
         return output((found + legacy)[:a.limit])
     if a.cmd == "routes":
+        validate_discovery_query(a.query)
         if a.query.startswith("ultra.") or not (APP / "MCPLaunch.py").is_file():
             return output(local_rows(a.query)[:a.limit])
         return output(mcp_call("pocket_execution_routes", {"query": a.query, "limit": a.limit}))
