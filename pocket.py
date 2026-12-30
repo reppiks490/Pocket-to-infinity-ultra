@@ -126,12 +126,13 @@ def local_rows(query="", kind=None):
 
 
 def registry_search(a):
-    q = "%" + a.query + "%"
+    # Search terms are literal text, not SQL LIKE patterns.
+    q = "%" + a.query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
     sql = """SELECT r.idx,r.kind,r.name,r.description,r.origin,r.url,r.status,
              f.class AS ref_class,f.installed_status,i.invoke_status,i.installed_path,i.blocker
              FROM records r LEFT JOIN ref_install f ON f.idx=r.idx
              LEFT JOIN invoke_registry i ON i.idx=r.idx
-             WHERE (r.name LIKE ? OR r.description LIKE ? OR r.origin LIKE ?)"""
+             WHERE (r.name LIKE ? ESCAPE char(92) OR r.description LIKE ? ESCAPE char(92) OR r.origin LIKE ? ESCAPE char(92))"""
     args = [q, q, q]
     if a.kind:
         sql += " AND r.kind=?"
