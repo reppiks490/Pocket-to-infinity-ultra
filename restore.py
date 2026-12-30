@@ -365,7 +365,15 @@ def check_registry(root, expected):
     require(path.resolve(strict=True) == path and path.is_file(), "not a regular registry")
     require(not any(os.path.lexists(str(path) + suffix) for suffix in ("-wal", "-journal", "-shm")),
             "snapshot registry must be checkpointed")
-    require(path.stat().st_size <= 512 * CHUNK, "registry exceeds 512 MiB")
+    def registry_identity():
+        info = path.lstat()
+        require(stat.S_ISREG(info.st_mode) and path.resolve(strict=True) == path,
+                "registry changed during readback")
+        require(not any(os.path.lexists(str(path) + suffix) for suffix in ("-wal", "-journal", "-shm")),
+                "registry changed during readback")
+        return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+    before = registry_identity()
+    require(before[2] <= 512 * CHUNK, "registry exceeds 512 MiB")
     with closing(sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)) as db:
         db.execute("PRAGMA trusted_schema=OFF")
         if hasattr(db, "setlimit"):
@@ -395,7 +403,8 @@ def check_registry(root, expected):
         for key, value in expected.items():
             if value is not None:
                 require(result[key] == value, f"registry {key} count mismatch")
-        return result
+    require(registry_identity() == before, "registry changed during readback")
+    return result
 
 
 def publish(stage, dest):

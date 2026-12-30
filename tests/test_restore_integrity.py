@@ -63,6 +63,26 @@ class RestoreRegistryIntegrity(unittest.TestCase):
         with self.assertRaises(restore.Refusal) as err:restore.check_registry(self.root,{"total":1,"local":1,"remote":0})
         self.assertIn("integrity",str(err.exception))
 
+    def test_registry_change_after_read_is_refused(self):
+        from unittest.mock import patch
+        self.make([(1,"local"),(2,"remote")])
+        real=sqlite3.connect
+        class Reader:
+            def __init__(self,*args,**kwargs):self.db=real(*args,**kwargs)
+            def __getattr__(self,name):return getattr(self.db,name)
+            def close(self):
+                self.db.close()
+                with real(path) as writer:
+                    writer.execute("UPDATE records SET kind='other' WHERE idx=2")
+                writer.close()
+        path=self.db
+        with patch.object(restore.sqlite3,"connect",side_effect=Reader):
+            with self.assertRaises(restore.Refusal) as err:
+                restore.check_registry(self.root,{"total":2,"local":1,"remote":1})
+            self.assertIn("changed",str(err.exception))
+        self.assertEqual(restore.check_registry(self.root,{"total":2,"local":1,"remote":0})["remote"],0)
+
+
 class ArchiveNameBinding(unittest.TestCase):
     def test_named_parts_belong_to_whole_archive(self):
         import hashlib
@@ -137,3 +157,4 @@ class LinkReadback(unittest.TestCase):
             with tempfile.TemporaryFile("w+t") as links,patch.object(restore.os,"readlink",return_value="wrong"):
                 with self.assertRaises(restore.Refusal) as err:restore.unpack(io.BytesIO(raw),root,links,1024,10)
             self.assertIn("symlink readback",str(err.exception))
+
