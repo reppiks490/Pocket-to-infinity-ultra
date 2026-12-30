@@ -16,6 +16,7 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 | T-008 | Issue #1 20-lane campaign coordination sync with this board | docs-handoff | P2 | — | open | | |
 | T-009 | Site-fix deploy (chatgpt.site panel/API/download links) | docs-handoff | P2 | Dà account | blocked | Dà | |
 | T-010 | Weekly meta-optimizer: lane yields from receipts, cadence reallocation | docs-handoff | P2 | receipts log | open | | |
+| T-011 | Offline composition across reviewed packs, native decision support, evidence search and mobile planning | offline-composition | P1 | 40e3f87 + 7991978 | claimed | Orbit | branch model/orbit/T-011 |
 
 ## Owner decisions (Dà)
 - Repo visibility: flip Pocket-to-infinity-ultra to private.
