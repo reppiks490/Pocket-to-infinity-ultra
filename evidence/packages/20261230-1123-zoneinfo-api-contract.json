@@ -1,0 +1,35 @@
+{
+  "observed_at": "2026-12-30T11:23:00Z",
+  "baseline": "8c565ce93a86454e8c0b677c844f7cde8ab95edf",
+  "upstream": "python/cpython@v3.12.16",
+  "source_pins": [
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Doc/library/zoneinfo.rst",
+      "blob_sha": "a57f3b8b3e858c9efb53270229bb68c41ea1454b"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Lib/zoneinfo/__init__.py",
+      "blob_sha": "f5510ee049751345ef4788401ca427549be3aab5"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Lib/zoneinfo/_tzpath.py",
+      "blob_sha": "5db17bea045d8c8882601bbeb10fa2d6af850138"
+    }
+  ],
+  "license": {
+    "source": "https://github.com/python/cpython/blob/v3.12.16/LICENSE",
+    "blob_sha": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+    "scope": "CPython PSF-2.0; separately bundled timezone database terms and version require actual inventory review."
+  },
+  "confirmed": [
+    "zoneinfo available in Python starting 3.9.",
+    "System timezone database is preferred, with installed first-party tzdata package fallback; no timezone data is built into zoneinfo itself.",
+    "Repeated wall-clock times during a backward transition are distinguished by fold 0 and 1; UTC conversion supplies proper fold."
+  ],
+  "recommended_validation": [
+    "Use a fixed set of supported IANA zone names; no caller-selected filesystem paths or environment changes.",
+    "Round-trip each candidate local timestamp through UTC to detect nonexistent wall times; require explicit disambiguation for multiple valid UTC times.",
+    "Report installed database version only if verified, and clearly refuse when required data is unavailable. Test a spring gap, autumn fold, and ordinary offset conversion."
+  ],
+  "limitations": "Documentation/API and source identity only; no installed timezone version or runtime behavior verified, no package installation and no new native tool count."
+}
