@@ -6797,5 +6797,227 @@
         "additionalProperties": false
       }
     }
+  ],
+  "text": [
+    {
+      "name": "text.paragraph_spans",
+      "description": "Return exact nonblank paragraph spans with Unicode codepoint offsets and source hash; no text normalization.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100000
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "text.segment_chunks",
+      "description": "Partition input into exact contiguous bounded text chunks with natural breaks; source offsets and hash.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100000
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 32,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "text",
+          "max_chars"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "text.verify_quotes",
+      "description": "Verify exact literal quotations against caller-provided text; report unique, ambiguous, missing or offset mismatch without claiming truth.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100000
+          },
+          "quotes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "start": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 100000
+                }
+              },
+              "required": [
+                "id",
+                "quote",
+                "start"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 50
+          }
+        },
+        "required": [
+          "text",
+          "quotes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "text.rank_evidence",
+      "description": "Rank exact caller-provided paragraphs by fixed lexical term overlap; return source spans, not factual verification.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100000
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "text",
+          "query",
+          "limit"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "text.diff_lines",
+      "description": "Compare bounded literal line sequences and return exact reconstruction slices and change counts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "old": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100000
+          },
+          "new": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100000
+          }
+        },
+        "required": [
+          "old",
+          "new"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "doc.markdown_table_parse",
+      "description": "Parse a bounded contiguous plain Markdown pipe table, escaped punctuation and alignments, without rendering active content.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          }
+        },
+        "required": [
+          "markdown"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "doc.markdown_table_render",
+      "description": "Render a bounded literal Markdown table with escaping and alignments; no external content or code evaluation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "headers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "alignments": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "none",
+                "left",
+                "right",
+                "center"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 400
+              },
+              "minItems": 1,
+              "maxItems": 20
+            },
+            "minItems": 0,
+            "maxItems": 200
+          }
+        },
+        "required": [
+          "headers",
+          "alignments",
+          "rows"
+        ],
+        "additionalProperties": false
+      }
+    }
   ]
 }

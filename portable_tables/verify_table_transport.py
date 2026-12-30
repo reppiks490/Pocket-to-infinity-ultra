@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory(prefix='pocket-table-task-') as tmp:
         try:
             assert ask('initialize',{'protocolVersion':'2025-11-25','capabilities':{},'clientInfo':{'name':'table-task-qa','version':'1'}})['result']['serverInfo']['name']=='pocket-ultra-unified'
             listed=ask('tools/list',{})['result']['tools']
-            expected=json.loads((HERE/'manifest_candidate.json').read_text());assert [x for x in listed if x['name'].startswith('table.')]==expected and len(listed)==172
+            expected=json.loads((HERE/'manifest_candidate.json').read_text());assert [x for x in listed if x['name'].startswith('table.')]==expected and len(listed)==sum(len(v) for v in json.loads((ROOT/'portable_unified/manifest.json').read_text()).values()) and len(listed)>=172
             parsed=take('table.parse_delimited',{'text':'sku,month,units\n001,Jan,2\n002,Jan,0\n001,Feb,NULL\n003,Feb,4\n','delimiter':',','types':['text','text','integer'],'null_tokens':['NULL']})
             assert parsed['table']['rows']==[['001','Jan',2],['002','Jan',0],['001','Feb',None],['003','Feb',4]]
             joined=take('table.join_exact',{'left':parsed['table'],'right':{'headers':['code','category'],'rows':[['001','A'],['002','B']]},'left_keys':['sku'],'right_keys':['code']})
