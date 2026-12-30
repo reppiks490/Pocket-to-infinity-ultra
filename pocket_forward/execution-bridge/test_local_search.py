@@ -182,6 +182,18 @@ class LocalSearchTests(unittest.TestCase):
             with self.subTest(query=text):
                 self.assertEqual(search(self.rows, text, ['rows', 'text', 'values']), [])
 
+    def test_currency_constraints_are_not_exchange_services(self):
+        for query in ("convert currency", "currency exchange", "currency conversion",
+                      "convert currencies from this transaction CSV"):
+            self.assertEqual(search(self.rows, query, ["text"]), [], query)
+        self.assertEqual(search(self.rows, "parse a single currency bank statement")[0]["route"],
+                         "cashbook.read")
+        self.assertEqual(search(self.rows, "monthly cash flow from my ledger")[0]["route"],
+                         "cashbook.monthly")
+        # The guard must also accept a genuine conversion contract.
+        extra = row("example.fx", "Convert currency using a supplied rate", ["rate"])
+        self.assertEqual(search([*self.rows, extra], "currency conversion")[0]["route"], "example.fx")
+
     def test_malformed_arguments_and_conflicting_contracts(self):
         self.assertEqual(search(None, 'csv'), [])
         for query in (None, {}, b'csv', 4, 'm' * 513):

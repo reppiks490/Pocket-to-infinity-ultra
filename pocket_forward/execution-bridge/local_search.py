@@ -61,6 +61,9 @@ _EQUIV = {term: group.split()[0] for group in _GROUPS for term in group.split()}
 # Index extra terminology that is absent from the public descriptions. This
 # only adds words to existing routes, never synthetic routes or examples.
 _TERMS = {
+    'cashbook.read': 'read parse bank statement ledger single currency transactions csv',
+    'cashbook.monthly': 'monthly cash flow ledger spending income expenses',
+    'cashbook.categories': 'spending by category ledger expenses',
     'workflow.track_map': 'gps trail hike walking cycling ride run path drawing plot route',
     'workflow.track_excel': 'gps trail spreadsheet xlsx readings',
     'workflow.track_profile': 'hike climbs hills elevation altitude ascent chart gps',
@@ -376,6 +379,10 @@ def search(rows: list[dict], query: str, fields: list[str] | None = None, limit:
     # An unsupported live action is not a match for a similarly named local
     # calculation. Require direct evidence, never typo or prefix expansion.
     actions = set(words).intersection({'buy', 'fetch', 'install', 'live', 'send', 'upload'})
+    # A single-currency ledger describes an input constraint. It cannot
+    # convert amounts, supply exchange rates or infer a second currency.
+    if 'currency' in words:
+        actions.update({'currency', 'convert', 'exchange'}.intersection(words))
     results = []
     for i, evidence in hits.items():
         # For an explicit identifier, never replace a missing operation with
