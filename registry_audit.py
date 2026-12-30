@@ -81,6 +81,10 @@ def audit(filename):
             # Read-only quick_check is bounded and not full constraint/index validation.
             require(db.execute("PRAGMA quick_check(1)").fetchall() == [("ok",)],
                     "snapshot integrity check failed")
+            # Check declared relationships without returning table names, row IDs
+            # or the full list of violations from a malformed database.
+            require(db.execute("PRAGMA foreign_key_check").fetchone() is None,
+                    "snapshot foreign key integrity check failed")
             counts = {}
             for table in TABLES:
                 rows, distinct, invalid = db.execute(

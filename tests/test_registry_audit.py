@@ -168,3 +168,12 @@ class RegistryAudit(unittest.TestCase):
         with self.assertRaises(audit.AuditRefusal) as err:
             audit.audit(self.db)
         self.assertIn("integrity",str(err.exception))
+
+    def test_declared_foreign_key_violation_cannot_pass_audit(self):
+        self.write("CREATE TABLE parent(id INTEGER PRIMARY KEY);"
+                   "CREATE TABLE ancillary(parent_id REFERENCES parent(id));"
+                   "INSERT INTO ancillary VALUES(99);")
+        with self.assertRaises(audit.AuditRefusal) as err:audit.audit(self.db)
+        self.assertIn("foreign key",str(err.exception))
+        self.write("INSERT INTO parent VALUES(99)")
+        self.assertEqual(audit.audit(self.db)["status"],"CONSISTENT")
