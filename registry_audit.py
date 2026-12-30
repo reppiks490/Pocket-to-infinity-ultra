@@ -115,7 +115,8 @@ def audit(filename):
             relations["invoke_identity_mismatch_ids"] = db.execute(
                 "SELECT count(DISTINCT i.idx) FROM invoke_registry i JOIN records r ON r.idx=i.idx "
                 "WHERE typeof(i.idx)='integer' AND i.idx>=0 AND typeof(r.idx)='integer' "
-                "AND (CAST(i.kind AS BLOB) IS NOT CAST(r.kind AS BLOB) OR CAST(i.name AS BLOB) IS NOT CAST(r.name AS BLOB))").fetchone()[0]
+                "AND (typeof(i.kind)!=typeof(r.kind) OR typeof(i.name)!=typeof(r.name) "
+                "OR CAST(i.kind AS BLOB) IS NOT CAST(r.kind AS BLOB) OR CAST(i.name AS BLOB) IS NOT CAST(r.name AS BLOB))").fetchone()[0]
             # Keep route and reference coverage separate. A duplicate conflicting
             # ID can belong to both groups; disclose that overlap rather than
             # imply they partition an invalid snapshot.

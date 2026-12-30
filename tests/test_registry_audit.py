@@ -215,3 +215,16 @@ class RegistryAudit(unittest.TestCase):
         self.assertEqual(result["sqlite_checks"],{"integrity_check":"ok","foreign_key_check":"ok",
                                                    "check_constraints":"not_verified"})
         self.assertFalse(result["execution_verified"])
+
+    def test_same_bytes_different_storage_class_is_identity_mismatch(self):
+        self.write("UPDATE invoke_registry SET name=CAST(name AS BLOB) WHERE idx=1;"
+                   "UPDATE records SET kind=CAST(kind AS BLOB) WHERE idx=2;")
+        r=audit.audit(self.db)
+        self.assertEqual(r["status"],"REVIEW")
+        self.assertEqual(r["relations"]["invoke_identity_mismatch_ids"],2)
+        self.assertEqual(r["tables"]["records"]["invalid_identity_rows"],1)
+        self.assertEqual(r["tables"]["invoke_registry"]["invalid_identity_rows"],1)
+        self.write("UPDATE invoke_registry SET name=CAST(name AS TEXT) WHERE idx=1;"
+                   "UPDATE records SET kind=CAST(kind AS TEXT) WHERE idx=2;")
+        self.assertEqual(audit.audit(self.db)["relations"]["invoke_identity_mismatch_ids"],0)
+        self.assertEqual(audit.audit(self.db)["status"],"CONSISTENT")
