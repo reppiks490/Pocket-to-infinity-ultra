@@ -32,6 +32,12 @@ def snapshot(path):
             "snapshot must be a checkpointed offline copy")
     return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
 
+def valid_identity(value):
+    # Unlike SQLite trim(), str.strip() includes Unicode whitespace.
+    return int(isinstance(value, str) and bool(value.strip())
+               and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value))
+
+
 def audit(filename):
     path = Path(filename).absolute()
     try:
@@ -40,6 +46,7 @@ def audit(filename):
             db.execute("PRAGMA trusted_schema=OFF")
             db.execute("PRAGMA query_only=ON")
             db.execute("PRAGMA temp_store=MEMORY")
+            db.create_function("valid_identity", 1, valid_identity, deterministic=True)
             db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 16 * 1024 * 1024)
             budget = iter(range(1000))
             db.set_progress_handler(lambda: next(budget, None) is None, 50000)
@@ -60,8 +67,8 @@ def audit(filename):
                        "duplicate_ids": dup, "duplicate_surplus_rows": surplus}
                 if table != "ref_install":
                     row["invalid_identity_rows"] = db.execute(
-                        f"SELECT count(*) FROM {table} WHERE typeof(kind)!='text' OR trim(kind)='' "
-                        "OR typeof(name)!='text' OR trim(name)=''").fetchone()[0]
+                        f"SELECT count(*) FROM {table} WHERE NOT valid_identity(kind) "
+                        "OR NOT valid_identity(name)").fetchone()[0]
                 counts[table] = row
             relations = {}
             for child, label in (("invoke_registry", "invoke"), ("ref_install", "ref")):

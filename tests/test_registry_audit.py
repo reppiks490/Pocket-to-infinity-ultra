@@ -76,3 +76,21 @@ class RegistryAudit(unittest.TestCase):
     def test_case_sensitive_identity(self):
         self.write("UPDATE invoke_registry SET name='ONE' WHERE idx=1;")
         self.assertEqual(audit.audit(self.db)["relations"]["invoke_identity_mismatch_ids"], 1)
+
+    def test_invisible_or_control_only_identity(self):
+        self.write("UPDATE records SET name=char(9) WHERE idx=1;"
+                   "UPDATE invoke_registry SET name=char(9) WHERE idx=1;"
+                   "UPDATE records SET kind=char(160) WHERE idx=2;"
+                   "UPDATE invoke_registry SET kind=char(160) WHERE idx=2;")
+        r = audit.audit(self.db)
+        self.assertEqual(r["status"], "REVIEW")
+        self.assertEqual(r["tables"]["records"]["invalid_identity_rows"], 2)
+        self.assertEqual(r["tables"]["invoke_registry"]["invalid_identity_rows"], 2)
+
+    def test_embedded_nul_and_controls_refused_as_identity(self):
+        self.write("UPDATE records SET name='test'||char(0)||'suffix' WHERE idx=1;"
+                   "UPDATE invoke_registry SET name='test'||char(0)||'suffix' WHERE idx=1;")
+        r = audit.audit(self.db)
+        self.assertEqual(r["status"], "REVIEW")
+        self.assertEqual(r["tables"]["records"]["invalid_identity_rows"], 1)
+        self.assertEqual(r["tables"]["invoke_registry"]["invalid_identity_rows"], 1)
