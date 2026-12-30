@@ -1,0 +1,88 @@
+[
+  {
+    "name": "code.python_outline",
+    "description": "Outline direct module and class declarations and imports from supplied Python text without executing or importing it.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 50000
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "config.toml_decode",
+    "description": "Parse bounded TOML 1.0 from supplied text; explicitly tag temporal values; no file access.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 50000
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "config.json_profile",
+    "description": "Count typed JSON nodes and depth; report top-level field types and canonical hash.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {}
+      },
+      "required": [
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "config.schema_check",
+    "description": "Validate supplied JSON against a restricted structural schema: types, object properties, required fields, additionalProperties, array items.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "schema": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "schema"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "config.patch_preview",
+    "description": "Preview exact preconditioned in-memory JSON edits on a supplied document. No disk writes. Array edits only replace/test.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "edits": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "data",
+        "edits"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
