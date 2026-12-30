@@ -5158,5 +5158,1196 @@
         "additionalProperties": false
       }
     }
+  ],
+  "operations": [
+    {
+      "name": "ultra.logistics.transship",
+      "description": "Positive node balances supply stock, negative ones require it. Lane costs are per unit. Parallel directed lanes are allowed. Returns one shipment per lane and the net outbound quantity at each zero-based node.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "balance": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -100000,
+              "maximum": 100000
+            },
+            "minItems": 2,
+            "maxItems": 48
+          },
+          "arcs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "to": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "lower": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "capacity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                },
+                "cost": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "lower",
+                "capacity",
+                "cost"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 180
+          }
+        },
+        "required": [
+          "balance",
+          "arcs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.logistics.perishables",
+      "description": "Minimize purchase and daily storage cost while meeting every demand. Use inclusive zero-based lot dates. Pay only for units purchased on their availability date. Allocation rows correspond to lots and columns to days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "demand": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "minItems": 1,
+            "maxItems": 24
+          },
+          "holding": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "lots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "units": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                },
+                "price": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "available": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "expires": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                }
+              },
+              "required": [
+                "units",
+                "price",
+                "available",
+                "expires"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 32
+          }
+        },
+        "required": [
+          "demand",
+          "holding",
+          "lots"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.logistics.roster",
+      "description": "Give a separate cost for each worker and shift, using null for unavailable shifts. Use continuous integer times, including overnight. One person per shift. Returns the cheapest worker indices in shift order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rest": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "shifts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                }
+              },
+              "required": [
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 11
+          },
+          "workers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 11
+                },
+                "costs": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "minItems": 1,
+                  "maxItems": 11
+                }
+              },
+              "required": [
+                "limit",
+                "costs"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 12
+          }
+        },
+        "required": [
+          "rest",
+          "shifts",
+          "workers"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.logistics.duties",
+      "description": "Minimize vehicle count, then empty transfer time. The matrix gives station-to-station travel, null for unavailable transfers. Turnaround applies between trips. Chains use zero-based trip positions. No initial or final depot requirement.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "trips": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "to": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 60
+          },
+          "turn": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "transfer": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "minItems": 1,
+              "maxItems": 32
+            },
+            "minItems": 1,
+            "maxItems": 32
+          }
+        },
+        "required": [
+          "trips",
+          "turn",
+          "transfer"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.logistics.fleet",
+      "description": "Use a directed cost matrix with depot zero, then customers in demand order. Vehicles share capacity and fixed cost per used vehicle. Search all feasible partitions and round trips with one vehicle per route.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "travel": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "minItems": 2,
+              "maxItems": 12
+            },
+            "minItems": 2,
+            "maxItems": 12
+          },
+          "demand": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "minItems": 1,
+            "maxItems": 11
+          },
+          "capacity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "vehicles": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 11
+          },
+          "fixed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "travel",
+          "demand",
+          "capacity",
+          "vehicles",
+          "fixed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.logistics.pickup",
+      "description": "A single vehicle starts empty at depot zero. For N orders use pickups 1 through N and corresponding drops N+1 through 2N. Minimize directed travel cost while collecting before dropping each order. Loads include the depot visits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "travel": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "minItems": 2,
+              "maxItems": 15
+            },
+            "minItems": 2,
+            "maxItems": 15
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "capacity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "travel",
+          "orders",
+          "capacity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.logistics.orienteer",
+      "description": "Give a directed travel matrix starting with depot zero. Every other stop is optional and earns its prize once. Service consumes time. Ties favor earlier return. Stop indices in the route and skipped list correspond to matrix rows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "travel": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "minItems": 2,
+              "maxItems": 15
+            },
+            "minItems": 2,
+            "maxItems": 15
+          },
+          "prizes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "minItems": 1,
+            "maxItems": 14
+          },
+          "service": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "minItems": 1,
+            "maxItems": 14
+          },
+          "budget": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "travel",
+          "prizes",
+          "service",
+          "budget"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.logistics.no_wait",
+      "description": "Each job visits all machines in column order without waiting. Every machine processes jobs in the same optimized sequence. Returns the minimum finish time and operation starts indexed by original job and stage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "durations": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "minItems": 2,
+              "maxItems": 16
+            },
+            "minItems": 1,
+            "maxItems": 14
+          }
+        },
+        "required": [
+          "durations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.logistics.jobshop",
+      "description": "Supply each job’s operations in order, up to ten total. Each machine runs one operation at a time. Waiting between steps is allowed. Jobs are available at time zero. Returns a start time per operation and completion time per job.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jobs": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "machine": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 15
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000
+                  }
+                },
+                "required": [
+                  "machine",
+                  "duration"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 10
+            },
+            "minItems": 1,
+            "maxItems": 7
+          }
+        },
+        "required": [
+          "jobs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.logistics.newsvendor",
+      "description": "Choose one order before seeing demand. Use integer amounts per unit for selling price, cost, residual value and extra penalty per unmet sale. Service probability is the weighted share of scenarios filled completely. Ties favor less stock.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "demand": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "weight": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                }
+              },
+              "required": [
+                "demand",
+                "weight"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "price": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "unit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "salvage": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "shortage": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "capacity": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "scenarios",
+          "price",
+          "unit",
+          "salvage",
+          "shortage",
+          "capacity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.logistics.assembly",
+      "description": "Minimize sequential station count under a common cycle time. Supply zero-based predecessor indices per task. A predecessor may run earlier at the same station. Assignments are in processing order. Idle time is per cycle.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "duration": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                },
+                "after": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "minItems": 0,
+                  "maxItems": 15
+                }
+              },
+              "required": [
+                "duration",
+                "after"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "cycle": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "tasks",
+          "cycle"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.logistics.replenish",
+      "description": "Each vendor can be skipped or used once. Its fixed fee applies once and its qualifying band price applies to every ordered unit. Nonoverlapping inclusive bands may leave gaps. All amounts share one integer unit. Produces a plan only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "vendors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fee": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "bands": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "minimum": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100000
+                      },
+                      "maximum": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100000
+                      },
+                      "price": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100000
+                      }
+                    },
+                    "required": [
+                      "minimum",
+                      "maximum",
+                      "price"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 12
+                }
+              },
+              "required": [
+                "fee",
+                "bands"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 32
+          },
+          "demand": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          }
+        },
+        "required": [
+          "vendors",
+          "demand"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.logistics.charge",
+      "description": "Use integer energy units. At each stop before a leg, supply maximum added units, time per unit and setup time if charging. Reserve applies on final arrival. Levels are before each stop plus final energy. Uses fixed consumption and charging rates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "legs": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "minItems": 1,
+            "maxItems": 60
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "limit": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "duration": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                },
+                "setup": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                }
+              },
+              "required": [
+                "limit",
+                "duration",
+                "setup"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 60
+          },
+          "capacity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 250
+          },
+          "initial": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "reserve": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "legs",
+          "stops",
+          "capacity",
+          "initial",
+          "reserve"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.reconcile.merge",
+      "description": "Use the unique first string column as an exact key. Apply compatible cell edits to a new table. Return all versions of unresolved concurrent additions, edits or deletion conflicts separately. All row and column indices start at zero.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "base": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 100
+              },
+              "minItems": 2,
+              "maxItems": 8
+            },
+            "minItems": 0,
+            "maxItems": 250
+          },
+          "left": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 100
+              },
+              "minItems": 2,
+              "maxItems": 8
+            },
+            "minItems": 0,
+            "maxItems": 250
+          },
+          "right": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 100
+              },
+              "minItems": 2,
+              "maxItems": 8
+            },
+            "minItems": 0,
+            "maxItems": 250
+          }
+        },
+        "required": [
+          "base",
+          "left",
+          "right"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.reconcile.columns",
+      "description": "Find the optimal one-to-one column map. Fields report normalized header similarity and Jaccard overlap of distinct nonblank folded values. Weight names at 40 percent and overlap at 60 percent. Empty pairs use names alone. Scores round to 12 decimals. Review flags mark rivals within 0.05 or better. All row and column indices start at zero.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "leftHeaders": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "minItems": 1,
+            "maxItems": 8
+          },
+          "rightHeaders": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "minItems": 1,
+            "maxItems": 8
+          },
+          "left": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 100
+              },
+              "minItems": 1,
+              "maxItems": 8
+            },
+            "minItems": 1,
+            "maxItems": 500
+          },
+          "right": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 100
+              },
+              "minItems": 1,
+              "maxItems": 8
+            },
+            "minItems": 1,
+            "maxItems": 500
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "leftHeaders",
+          "rightHeaders",
+          "left",
+          "right",
+          "threshold"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.reconcile.drift",
+      "description": "For aligned string columns, compare empirical distributions with Jensen-Shannon divergence in bits and total variation. List new and lost category counts and the five largest changes in share. Empty strings count as a distinct category. All row and column indices start at zero.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "before": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 100
+              },
+              "minItems": 1,
+              "maxItems": 8
+            },
+            "minItems": 1,
+            "maxItems": 500
+          },
+          "after": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 100
+              },
+              "minItems": 1,
+              "maxItems": 8
+            },
+            "minItems": 1,
+            "maxItems": 500
+          }
+        },
+        "required": [
+          "before",
+          "after"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.reconcile.dependency_keys",
+      "description": "Search every nonempty column combination for irreducible unique keys. Exclude columns with empty or whitespace-only cells. Uniqueness holds only for these observed rows. All row and column indices start at zero.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 100
+              },
+              "minItems": 1,
+              "maxItems": 8
+            },
+            "minItems": 2,
+            "maxItems": 500
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.reconcile.agreement",
+      "description": "Compute nominal Krippendorff alpha and rank disputed items by pairwise disagreement. Each row is an item. Use null for missing ratings. Items with fewer than two ratings are excluded. All row and column indices start at zero.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ratings": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "minItems": 2,
+              "maxItems": 24
+            },
+            "minItems": 2,
+            "maxItems": 500
+          }
+        },
+        "required": [
+          "ratings"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.reconcile.adjudicate",
+      "description": "Fit a binary Dawid–Skene model using fixed reference labels from both classes. Use null for missing votes or unknown reference labels. Report estimated positive probabilities and most uncertain items first. Assumes independent raters, Beta(3,2) performance priors and Beta(2,2) prevalence. Inspect convergence and review manually. All row and column indices start at zero.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ratings": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "minItems": 2,
+              "maxItems": 24
+            },
+            "minItems": 2,
+            "maxItems": 500
+          },
+          "known": {
+            "type": "array",
+            "items": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 500
+          }
+        },
+        "required": [
+          "ratings",
+          "known"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.reconcile.batches",
+      "description": "Use positive integer minor units. Count exact subsets of distinct rows with arbitrary precision and show one witness. If none match, find the largest attainable subtotal below the target. All row and column indices start at zero.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amounts": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000000
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "target": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "amounts",
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.reconcile.masks",
+      "description": "For selected quasi-identifiers, maximize retained column weight while every visible tuple occurs at least k times. Suppressed cells become null. Group size alone does not guarantee privacy or make the underlying data safe to share. All row and column indices start at zero.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 100
+              },
+              "minItems": 1,
+              "maxItems": 8
+            },
+            "minItems": 2,
+            "maxItems": 500
+          },
+          "weights": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "minItems": 1,
+            "maxItems": 8
+          },
+          "k": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "rows",
+          "weights",
+          "k"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.reconcile.splits",
+      "description": "Pass only grouping columns. Equal trimmed nonblank identifiers in a given column connect rows, including transitive links. Assign whole components largest-first to the lightest fold. This greedy size balance does not stratify labels. All row and column indices start at zero.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 100
+              },
+              "minItems": 1,
+              "maxItems": 8
+            },
+            "minItems": 2,
+            "maxItems": 500
+          },
+          "folds": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "rows",
+          "folds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ultra.reconcile.scorecard",
+      "description": "Compare aligned cluster labels regardless of naming. Report pair errors, affected labels, adjusted Rand and per-record B-cubed precision, recall and F1. Equivalent all-singleton or single-group partitions score one. All row and column indices start at zero.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "minItems": 2,
+            "maxItems": 500
+          },
+          "predicted": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "minItems": 2,
+            "maxItems": 500
+          }
+        },
+        "required": [
+          "reference",
+          "predicted"
+        ],
+        "additionalProperties": false
+      }
+    }
   ]
 }
