@@ -7,6 +7,7 @@ import argparse
 from contextlib import closing
 import json
 import os
+import re
 from pathlib import Path
 import sqlite3
 import stat
@@ -15,6 +16,7 @@ TABLES = {"records": {"idx", "kind", "name"},
           "invoke_registry": {"idx", "kind", "name"},
           "ref_install": {"idx"}}
 VALID = "typeof(idx)='integer' AND idx>=0"
+IDENTITY_CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 
 class AuditRefusal(ValueError):
     pass
@@ -35,7 +37,7 @@ def snapshot(path):
 def valid_identity(value):
     # Unlike SQLite trim(), str.strip() includes Unicode whitespace.
     return int(isinstance(value, str) and bool(value.strip())
-               and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value))
+               and IDENTITY_CONTROL.search(value) is None)
 
 
 def audit(filename):
