@@ -26,6 +26,8 @@ Wave U2 still requires separate explicit approval. `python3 -I -B pocket.py queu
 
 ## AI: START HERE
 
+> **Owner instruction to all workspaces, 2026-12-30.** Read [AGENTS.md](AGENTS.md). Push each checkpoint and every shareable project ZIP to GitHub with checksums, source, tests and receipts. Verify recovery outside the originating workspace and link the delivery from the shared board. No project contribution should exist only on a local disk. Preserve privacy, licensing and all safety rules.
+
 You are a model new to this repository. Read this file fully before acting.
 This repo is the **brain** of Pocket to Infinity: documentation, registry
 tooling (`pocket.py`), reports, manifests, and the restore script. The
