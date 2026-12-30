@@ -1,0 +1,79 @@
+{
+  "steps": [
+    {
+      "id": "journey",
+      "name": "field.route",
+      "arguments": {
+        "places": [
+          "Seattle",
+          "Portland, OR, US",
+          "San Francisco, CA, US"
+        ]
+      }
+    },
+    {
+      "id": "map",
+      "name": "field.route_map",
+      "arguments": {
+        "places": [
+          {
+            "$ref": "journey.places.0.id"
+          },
+          {
+            "$ref": "journey.places.1.id"
+          },
+          {
+            "$ref": "journey.places.2.id"
+          }
+        ],
+        "at": "2026-06-21T15:00Z"
+      }
+    },
+    {
+      "id": "earth",
+      "name": "exchange.kml_route",
+      "arguments": {
+        "places": {
+          "$ref": "journey.exchangePoints"
+        }
+      }
+    },
+    {
+      "id": "sites",
+      "name": "exchange.geojson",
+      "arguments": {
+        "places": {
+          "$ref": "journey.exchangePoints"
+        }
+      }
+    },
+    {
+      "id": "light",
+      "name": "field.calendar",
+      "arguments": {
+        "place": {
+          "$ref": "journey.places.2.id"
+        },
+        "date": "2026-06-22",
+        "mode": "golden"
+      }
+    },
+    {
+      "id": "schedule",
+      "name": "doc.ics_events",
+      "arguments": {
+        "events": {
+          "$ref": "light.events"
+        },
+        "stamp": "2026-06-01T00:00:00Z"
+      }
+    }
+  ],
+  "returns": [
+    "journey",
+    "map",
+    "earth",
+    "sites",
+    "schedule"
+  ]
+}

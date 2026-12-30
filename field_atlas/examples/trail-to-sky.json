@@ -1,0 +1,72 @@
+{
+  "steps": [
+    {
+      "id": "read",
+      "name": "field.coordinates",
+      "arguments": {
+        "text": "47° 36′ N, 122° 20′ W"
+      }
+    },
+    {
+      "id": "place",
+      "name": "field.nearby",
+      "arguments": {
+        "place": {
+          "lat": {
+            "$ref": "read.lat"
+          },
+          "lon": {
+            "$ref": "read.lon"
+          }
+        },
+        "limit": 1,
+        "radiusKm": 15
+      }
+    },
+    {
+      "id": "choose",
+      "name": "field.best_night",
+      "arguments": {
+        "place": {
+          "$ref": "place.places.0.id"
+        },
+        "target": "Sirius",
+        "date": "2026-01-07",
+        "days": 7
+      }
+    },
+    {
+      "id": "guide",
+      "name": "field.field_guide",
+      "arguments": {
+        "place": {
+          "$ref": "place.places.0.id"
+        },
+        "date": {
+          "$ref": "choose.bestDate"
+        },
+        "target": "Sirius",
+        "time": "22:00"
+      }
+    },
+    {
+      "id": "calendar",
+      "name": "field.calendar",
+      "arguments": {
+        "place": {
+          "$ref": "place.places.0.id"
+        },
+        "date": {
+          "$ref": "choose.bestDate"
+        },
+        "target": "Sirius",
+        "mode": "target"
+      }
+    }
+  ],
+  "returns": [
+    "choose",
+    "guide",
+    "calendar"
+  ]
+}

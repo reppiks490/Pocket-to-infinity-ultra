@@ -81,14 +81,14 @@ export function validate(schema, v, path = 'input') {
     if (!plain(v)) refuse('must be an object.');
     for (const k of schema.required || []) if (!own(v,k)) refuse('needs ' + k + '.');
     for (const k of Object.keys(v)) {
-      if (!own(schema.properties,k)) {
+      if (!own(schema.properties||{},k)) {
         if (schema.additionalProperties === false) refuse('contains an unknown field.');
       } else validate(schema.properties[k],v[k],path+'.'+k);
     }
   } else if (schema.type === 'array') {
     if (!Array.isArray(v) || v.length < schema.minItems || v.length > schema.maxItems)
       refuse('needs between ' + schema.minItems + ' and ' + schema.maxItems + ' items.');
-    v.forEach((item,i) => validate(schema.items, item, path+'['+i+']'));
+    if (schema.items) v.forEach((item,i) => validate(schema.items, item, path+'['+i+']'));
   } else if (schema.type === 'number' || schema.type === 'integer') {
     if (!Number.isFinite(v) || (schema.type === 'integer' && !Number.isSafeInteger(v))
       || v < schema.minimum || v > schema.maximum)

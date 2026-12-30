@@ -1,0 +1,78 @@
+{
+  "steps": [
+    {
+      "id": "days",
+      "name": "field.light_almanac",
+      "arguments": {
+        "place": "Reykjavík",
+        "date": "2026-05-01",
+        "days": 28
+      }
+    },
+    {
+      "id": "parse",
+      "name": "table.parse_delimited",
+      "arguments": {
+        "text": {
+          "$ref": "days.file.content"
+        },
+        "delimiter": ",",
+        "types": [
+          "text",
+          "number",
+          "text",
+          "text",
+          "number",
+          "number"
+        ],
+        "null_tokens": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "check",
+      "name": "table.profile",
+      "arguments": {
+        "table": {
+          "$ref": "parse.table"
+        }
+      }
+    },
+    {
+      "id": "sheet",
+      "name": "pocket_native_workbook",
+      "arguments": {
+        "rows": {
+          "$table": "parse.table"
+        }
+      }
+    },
+    {
+      "id": "chart",
+      "name": "pocket_native_workbook_chart",
+      "arguments": {
+        "title": "Reykjavík · minutes of daylight",
+        "categories": {
+          "$column": "days.rows",
+          "key": "date"
+        },
+        "series": [
+          {
+            "name": "Daylight (minutes)",
+            "values": {
+              "$column": "days.rows",
+              "key": "daylightMinutes"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "returns": [
+    "days",
+    "check",
+    "sheet",
+    "chart"
+  ]
+}
