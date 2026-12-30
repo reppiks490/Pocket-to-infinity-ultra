@@ -1,0 +1,60 @@
+{
+  "observed_at": "2026-12-30T05:22:00Z",
+  "purpose": "Preserve USGS parameter identity, unlike units, and missing time/medium metadata; code definitions are not observations.",
+  "receipts": [
+    {
+      "route": "usgswater.parameter_code",
+      "input_sha256": "62f0ba1ff939679f1852f5ccb56bfd1f7cb43a4cb094609f40c687d72c233052",
+      "result_sha256": "6ecd5f66089f84074effa6c273f0ae5ca0180576254a65c17c9f9f4c7fec01f5",
+      "request_id": "61ed97da-a629-4b58-b7e9-98664cd4ccd9",
+      "source_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/parameter-codes/items/00060?f=json",
+      "records": {
+        "id": "00060",
+        "properties.id": "00060",
+        "properties.parameter_name": "Discharge",
+        "properties.parameter_description": "Discharge, cubic feet per second",
+        "properties.unit_of_measure": "ft3/s",
+        "properties.parameter_group_code": "PHY",
+        "properties.medium": "Water",
+        "properties.statistical_basis": "Mean",
+        "properties.time_basis": "1 Day"
+      }
+    },
+    {
+      "route": "usgswater.parameter_code",
+      "input_sha256": "d3057c20740d9e518c4ef0feec99826c048032fb81662d669857aba5801c611c",
+      "result_sha256": "70d012e9fd4b5b0b23f3599885a70f56bda76387582ffdf76a9fc57ac4b77cff",
+      "request_id": "6f11b7ae-205b-4ec7-bb24-2687c36cc8aa",
+      "source_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/parameter-codes/items/00065?f=json",
+      "records": {
+        "id": "00065",
+        "properties.id": "00065",
+        "properties.parameter_name": "Gage height",
+        "properties.parameter_description": "Gage height, feet",
+        "properties.unit_of_measure": "ft",
+        "properties.parameter_group_code": "PHY",
+        "properties.medium": null,
+        "properties.statistical_basis": null,
+        "properties.time_basis": null
+      }
+    }
+  ],
+  "checks": {
+    "identity_discharge": true,
+    "identity_height": true,
+    "unit_distinction": true,
+    "mean_day_preserved": true,
+    "missing_basis_and_medium_preserved": true,
+    "invalid_short_code_refused": true
+  },
+  "negative": {
+    "route": "usgswater.parameter_code",
+    "code": "60",
+    "result": "INVALID_ARGUMENT"
+  },
+  "limits": [
+    "Statistic code 00003 refused at execution; not qualified.",
+    "Hourly NASA plan rejected supplied input; no provider call.",
+    "Time-series route remains held; no observations or new route implemented."
+  ]
+}
