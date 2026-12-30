@@ -247,6 +247,17 @@ class RestoreTest(unittest.TestCase):
             self.package(data)
             self.rejected()
 
+    def test_concatenated_valid_gzip_archives_cannot_hide_second_body(self):
+        first=gzip.compress(tar_bytes([("first",b"fixture")]))
+        second=gzip.compress(tar_bytes([("second",b"fixture-two")]))
+        self.package(first+second)
+        self.assertEqual(self.run_cli(dry=True)["status"],"VERIFIED_DIGESTS")
+        self.assertIn("tar padding",self.rejected())
+        self.package(first)
+        self.run_cli()
+        self.assertEqual((self.dest/"first").read_bytes(),b"fixture")
+        self.assertFalse((self.dest/"second").exists())
+
     def test_split_alpha_names(self):
         self.pack(("data", b"x"))
         for number, suffix in enumerate(("aa", "ab", "ac")):
