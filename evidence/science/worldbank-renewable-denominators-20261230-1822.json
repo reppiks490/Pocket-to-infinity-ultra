@@ -1,0 +1,42 @@
+{
+  "checked_utc": "2026-12-30T18:22:00Z",
+  "route": "worldbank.indicator",
+  "test": "Different denominators must not be conflated even when units and provider match.",
+  "observations": [
+    {
+      "indicator": "EG.FEC.RNEW.ZS",
+      "source_id": "2",
+      "unit_raw": "",
+      "provider": "api.worldbank.org",
+      "source_url": "https://api.worldbank.org/v2/indicator/EG.FEC.RNEW.ZS?format=json",
+      "request_id": "1aefa34a-ea46-4193-bae2-71dbd1d67477",
+      "result_sha256": "0892ac746e4565b9f960d8d067f0c82f31b10e04a87741c977d9bcdf65ffa8ba",
+      "status": "EXECUTED",
+      "returned_count": 1
+    },
+    {
+      "indicator": "EG.ELC.RNEW.ZS",
+      "source_id": "2",
+      "unit_raw": "",
+      "provider": "api.worldbank.org",
+      "source_url": "https://api.worldbank.org/v2/indicator/EG.ELC.RNEW.ZS?format=json",
+      "request_id": "408c27f5-62f4-46b1-98e4-7b4dfc80054f",
+      "result_sha256": "3322b6827cf96e0334cfb920176373408d7cab1afe3a8421d8c17a52a19ad96b",
+      "status": "EXECUTED",
+      "returned_count": 1
+    }
+  ],
+  "interpretation": {
+    "EG.FEC.RNEW.ZS": "Ratio to all final energy consumption.",
+    "EG.ELC.RNEW.ZS": "Ratio to total electricity generation.",
+    "conclusion": "Different denominators; preserve blank unit field rather than silently fill. Public definitions identify percent shares; no observation data retrieved or redistributed."
+  },
+  "sources": [
+    "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EG.ELC.RNEW.ZS",
+    "https://esgdata.worldbank.org/data/indicators?ind=EG.FEC.RNEW.ZS&lang=en",
+    "https://databank.worldbank.org/metadataglossary/sustainable-development-goals-%28sdgs%29/series/EG.ELC.RNEW.ZS",
+    "https://data.worldbank.org/summary-terms-of-use"
+  ],
+  "license": "World Bank general open data terms have exceptions; IEA-derived series includes a third-party usage restriction. Hold any new data binding or redistribution pending exact source permission; metadata verification only.",
+  "new_routes": 0
+}
