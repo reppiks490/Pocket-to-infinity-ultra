@@ -1,0 +1,1174 @@
+[
+  {
+    "name": "calendar.period",
+    "description": "Locate a date in its ISO week and fiscal quarter, naming the fiscal year by its ending calendar year.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "day": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "fiscal_start_month": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        }
+      },
+      "required": [
+        "day",
+        "fiscal_start_month"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "weekday": {
+          "type": "string"
+        },
+        "iso_week": {
+          "type": "integer"
+        },
+        "iso_year": {
+          "type": "integer"
+        },
+        "day_of_year": {
+          "type": "integer"
+        },
+        "fiscal_year": {
+          "type": "integer"
+        },
+        "fiscal_quarter": {
+          "type": "integer"
+        },
+        "quarter_start": {
+          "type": "string"
+        },
+        "quarter_end": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "weekday",
+        "iso_week",
+        "iso_year",
+        "day_of_year",
+        "fiscal_year",
+        "fiscal_quarter",
+        "quarter_start",
+        "quarter_end"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "day": "2021-01-01",
+      "fiscal_start_month": 7
+    }
+  },
+  {
+    "name": "calendar.elapsed",
+    "description": "Decompose elapsed calendar time into complete years, months and remaining days using clamped start-day anniversaries.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "end": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer"
+        },
+        "years": {
+          "type": "integer"
+        },
+        "months": {
+          "type": "integer"
+        },
+        "remaining_days": {
+          "type": "integer"
+        },
+        "last_anniversary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "days",
+        "years",
+        "months",
+        "remaining_days",
+        "last_anniversary"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "start": "2024-02-29",
+      "end": "2025-03-03"
+    }
+  },
+  {
+    "name": "calendar.business_span",
+    "description": "Count working days in a half-open date range with a custom ISO workweek, excluding only active-day holidays.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "end": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "weekdays": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "minItems": 1,
+          "maxItems": 7
+        },
+        "holidays": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10
+          },
+          "minItems": 0,
+          "maxItems": 240
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "weekdays",
+        "holidays"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "workdays": {
+          "type": "integer"
+        },
+        "calendar_days": {
+          "type": "integer"
+        },
+        "rest_days": {
+          "type": "integer"
+        },
+        "holidays": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "workdays",
+        "calendar_days",
+        "rest_days",
+        "holidays"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "start": "2028-02-28",
+      "end": "2028-03-06",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "holidays": [
+        "2028-02-29"
+      ]
+    }
+  },
+  {
+    "name": "calendar.due_date",
+    "description": "Move by signed business days excluding the start. A zero offset preserves the original date.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": -3000,
+          "maximum": 3000
+        },
+        "weekdays": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "minItems": 1,
+          "maxItems": 7
+        },
+        "holidays": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10
+          },
+          "minItems": 0,
+          "maxItems": 240
+        }
+      },
+      "required": [
+        "start",
+        "offset",
+        "weekdays",
+        "holidays"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "weekday": {
+          "type": "string"
+        },
+        "elapsed_days": {
+          "type": "integer"
+        },
+        "skipped": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "date",
+        "weekday",
+        "elapsed_days",
+        "skipped"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "start": "2028-02-25",
+      "offset": 2,
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "holidays": [
+        "2028-02-29"
+      ]
+    }
+  },
+  {
+    "name": "calendar.monthly_weekday",
+    "description": "Expand a monthly ordinal weekday rule, skipping nonexistent fifth weekdays. Ordinal -1 means the last occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "end": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "weekday": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "weekday",
+        "ordinal"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "dates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "count": {
+          "type": "integer"
+        },
+        "missing_months": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "dates",
+        "count",
+        "missing_months"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "start": "2024-01-01",
+      "end": "2024-04-01",
+      "weekday": 1,
+      "ordinal": 5
+    }
+  },
+  {
+    "name": "calendar.installments",
+    "description": "Generate anchor-based monthly installment dates and apply following, preceding or modified-following business-day adjustments.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "first": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 240
+        },
+        "every_months": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "preserve_month_end": {
+          "type": "boolean"
+        },
+        "adjust": {
+          "type": "string",
+          "enum": [
+            "following",
+            "preceding",
+            "modified_following"
+          ]
+        },
+        "weekdays": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "minItems": 1,
+          "maxItems": 7
+        },
+        "holidays": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10
+          },
+          "minItems": 0,
+          "maxItems": 240
+        }
+      },
+      "required": [
+        "first",
+        "count",
+        "every_months",
+        "preserve_month_end",
+        "adjust",
+        "weekdays",
+        "holidays"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "dates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unadjusted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "changes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "dates",
+        "unadjusted",
+        "changes"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "first": "2024-01-31",
+      "count": 3,
+      "every_months": 1,
+      "preserve_month_end": true,
+      "adjust": "modified_following",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "holidays": []
+    }
+  },
+  {
+    "name": "calendar.day_count",
+    "description": "Compare Actual/360, Actual/365 Fixed, Actual/Actual ISDA and 30E/360 year fractions for a period.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "end": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer"
+        },
+        "act_360": {
+          "type": "number"
+        },
+        "act_365": {
+          "type": "number"
+        },
+        "act_act_isda": {
+          "type": "number"
+        },
+        "thirty_e_360": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "days",
+        "act_360",
+        "act_365",
+        "act_act_isda",
+        "thirty_e_360"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "start": "2024-01-01",
+      "end": "2025-01-01"
+    }
+  },
+  {
+    "name": "calendar.month_grid",
+    "description": "Build a printable month matrix with selectable first weekday, special-date annotations and blank cells outside the month.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "day": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "starts_on": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "day": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 10
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "day",
+              "note"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 60
+        }
+      },
+      "required": [
+        "day",
+        "starts_on",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "month": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array"
+        },
+        "weeks": {
+          "type": "integer"
+        },
+        "days": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "month",
+        "rows",
+        "weeks",
+        "days"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "day": "2024-02-15",
+      "starts_on": 1,
+      "notes": [
+        {
+          "day": "2024-02-29",
+          "note": "Field trip"
+        }
+      ]
+    }
+  },
+  {
+    "name": "calendar.timesheet",
+    "description": "Total local clock shifts including overnight spans, rest breaks and ISO-week overtime assigned by shift start. Reject overlaps and ambiguous equal start and end times.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "shifts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "day": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 10
+              },
+              "start": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 5
+              },
+              "end": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 5
+              },
+              "break_minutes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1439
+              }
+            },
+            "required": [
+              "day",
+              "start",
+              "end",
+              "break_minutes"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 240
+        },
+        "weekly_limit_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10080
+        }
+      },
+      "required": [
+        "shifts",
+        "weekly_limit_minutes"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "paid_minutes": {
+          "type": "integer"
+        },
+        "regular_minutes": {
+          "type": "integer"
+        },
+        "overtime_minutes": {
+          "type": "integer"
+        },
+        "weeks": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "rows": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "paid_minutes",
+        "regular_minutes",
+        "overtime_minutes",
+        "weeks",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "shifts": [
+        {
+          "day": "2026-04-06",
+          "start": "21:00",
+          "end": "02:00",
+          "break_minutes": 30
+        },
+        {
+          "day": "2026-04-07",
+          "start": "10:00",
+          "end": "18:00",
+          "break_minutes": 60
+        }
+      ],
+      "weekly_limit_minutes": 600
+    }
+  },
+  {
+    "name": "calendar.project",
+    "description": "Convert dated tasks with exclusive end dates into a relative project timeline and a labeled spreadsheet.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "start": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 10
+              },
+              "end": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 10
+              },
+              "progress": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "label",
+              "start",
+              "end",
+              "progress"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 40
+        },
+        "as_of": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        }
+      },
+      "required": [
+        "tasks",
+        "as_of"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "today": {
+          "type": "integer"
+        },
+        "rows": {
+          "type": "array"
+        },
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tasks",
+        "today",
+        "rows",
+        "start",
+        "end",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "tasks": [
+        {
+          "label": "Review",
+          "start": "2027-05-12",
+          "end": "2027-05-15",
+          "progress": 0.5
+        }
+      ],
+      "as_of": "2027-05-13"
+    }
+  },
+  {
+    "name": "calendar.zone_times",
+    "description": "Convert a UTC instant to local clock readings and ISO weekdays using the host time-zone database. Supports UTC and IANA zones, 2000–2037.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "utc": {
+          "type": "string",
+          "minLength": 17,
+          "maxLength": 17
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 1,
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "utc",
+        "zones"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "places": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "places",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "utc": "2027-01-15T14:00Z",
+      "zones": [
+        "UTC"
+      ]
+    }
+  },
+  {
+    "name": "calendar.resolve_local",
+    "description": "Find every UTC instant for a local wall time, distinguishing gaps and repeated times at daylight-saving transitions.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "day": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "time": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5
+        },
+        "zone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "day",
+        "time",
+        "zone"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "utc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "offsets": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "utc",
+        "offsets"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "day": "2027-01-15",
+      "time": "07:45",
+      "zone": "UTC"
+    }
+  },
+  {
+    "name": "calendar.meeting_options",
+    "description": "Rank 15-minute UTC grid slots within every participant’s local weekday and office hours. Reject meetings crossing an offset change.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "first_day": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 36
+              },
+              "zone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "weekdays": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 7
+                },
+                "minItems": 1,
+                "maxItems": 7
+              },
+              "start": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 5
+              },
+              "end": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 5
+              }
+            },
+            "required": [
+              "name",
+              "zone",
+              "weekdays",
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 10
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "require_match": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "first_day",
+        "days",
+        "duration_minutes",
+        "people",
+        "limit"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "available": {
+          "type": "integer"
+        },
+        "candidates": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "slots",
+        "available",
+        "candidates"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "first_day": "2026-05-07",
+      "days": 1,
+      "duration_minutes": 30,
+      "people": [
+        {
+          "name": "Seattle",
+          "zone": "UTC",
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": "08:00",
+          "end": "17:00"
+        },
+        {
+          "name": "London",
+          "zone": "UTC",
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": "09:00",
+          "end": "18:00"
+        }
+      ],
+      "limit": 2
+    }
+  },
+  {
+    "name": "calendar.free_windows",
+    "description": "Intersect a UTC planning horizon with busy intervals and minimum turnaround buffers to return free meeting windows.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "minLength": 17,
+          "maxLength": 17
+        },
+        "end": {
+          "type": "string",
+          "minLength": 17,
+          "maxLength": 17
+        },
+        "busy": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": "string",
+                "minLength": 17,
+                "maxLength": 17
+              },
+              "end": {
+                "type": "string",
+                "minLength": 17,
+                "maxLength": 17
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 240
+        },
+        "buffer_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1440
+        },
+        "minimum_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10080
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "busy",
+        "buffer_minutes",
+        "minimum_minutes"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "windows": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "available_minutes": {
+          "type": "integer"
+        },
+        "longest_minutes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "windows",
+        "available_minutes",
+        "longest_minutes"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "start": "2026-05-07T08:00Z",
+      "end": "2026-05-07T18:00Z",
+      "busy": [
+        {
+          "start": "2026-05-07T10:00Z",
+          "end": "2026-05-07T11:00Z"
+        }
+      ],
+      "buffer_minutes": 15,
+      "minimum_minutes": 60
+    }
+  }
+]

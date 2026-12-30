@@ -1,0 +1,833 @@
+[
+  {
+    "name": "corpus.bm25",
+    "description": "Rank supplied documents using Okapi BM25 with length normalization and term saturation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "text": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "documents",
+        "query",
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "corpus.tfidf_cosine",
+    "description": "Rank supplied documents by cosine similarity of full TF-IDF vectors, including query length and corpus rarity.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "text": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "documents",
+        "query",
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "corpus.boolean_filter",
+    "description": "Apply all, any and excluded term constraints to a supplied corpus.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "text": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "include_all": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 256
+        },
+        "include_any": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 256
+        },
+        "exclude": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "documents",
+        "include_all",
+        "include_any",
+        "exclude"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "corpus.phrase_concordance",
+    "description": "Find contiguous normalized phrase occurrences and return original source offsets and keyword-in-context windows.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "text": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "radius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "documents",
+        "query",
+        "radius",
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "corpus.minimum_cover",
+    "description": "Find the tightest source span containing every query term, including required repetitions.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "text": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "documents",
+        "query",
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "corpus.sentence_evidence",
+    "description": "Extract source sentences with the most query term coverage, breaking ties by supplied document rank and position.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "text": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "ranking": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "documents",
+        "query",
+        "ranking",
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "corpus.verify_excerpts",
+    "description": "Check exact excerpt text against document ID and half-open Unicode code point offsets.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "text": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "passages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8000
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8000
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "start",
+              "end",
+              "quote"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "documents",
+        "passages"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "corpus.context_budget",
+    "description": "Fit verified source excerpts to a character budget in priority order and report duplicate or over-budget omissions.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "text": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "passages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8000
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8000
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "start",
+              "end",
+              "quote"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "budget": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        }
+      },
+      "required": [
+        "documents",
+        "passages",
+        "budget"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "corpus.token_windows",
+    "description": "Split source documents into overlapping token windows with traceable source offsets and a total-window count.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "text": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "window": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "overlap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "documents",
+        "window",
+        "overlap",
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "corpus.duplicate_clusters",
+    "description": "Group connected near-duplicate documents by three-token shingle Jaccard similarity and retain the pairwise links.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "text": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "threshold": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "documents",
+        "threshold"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "corpus.rank_fusion",
+    "description": "Combine independent ranked ID lists with reciprocal rank fusion and deterministic tie breaking.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "rankings": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "minItems": 0,
+            "maxItems": 128
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "rankings",
+        "k",
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "corpus.evaluate_ranking",
+    "description": "Score a ranked list against graded relevance judgments using precision, recall, reciprocal rank and nDCG at a cutoff.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ranking": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "judgments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "grade": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              }
+            },
+            "required": [
+              "id",
+              "grade"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "ranking",
+        "judgments",
+        "k"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "corpus.collocations",
+    "description": "Rank adjacent token pairs by positional pointwise mutual information within the supplied documents.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "text": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "minimum_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "documents",
+        "minimum_count",
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "corpus.feedback_terms",
+    "description": "Suggest corpus-specific expansion terms weighted by frequency in selected relevant documents and inverse document frequency.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "text": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "seeds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "documents",
+        "query",
+        "seeds",
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "corpus.term_statistics",
+    "description": "Count document frequencies and token occurrences for query terms, retaining zero-count terms.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "text": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "documents",
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
