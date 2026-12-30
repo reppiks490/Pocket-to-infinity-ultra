@@ -31,6 +31,28 @@ class RestoreRegistryIntegrity(unittest.TestCase):
         self.make([(1,"local"),(2,"remote"),(3,"skill")])
         self.assertEqual(restore.check_registry(self.root,{"total":3,"local":1,"remote":1}),{"total":3,"local":1,"remote":1})
 
+    def test_whitespace_kind_refused(self):
+        self.make([(1,"local"),(2,"\u00a0")])
+        with self.assertRaises(restore.Refusal):
+            restore.check_registry(self.root,{"total":2,"local":1,"remote":0})
+    def test_shm_sidecar_refused(self):
+        self.make([(1,"local")])
+        self.db.with_name("catalog.sqlite-shm").write_bytes(b"synthetic")
+        with self.assertRaises(restore.Refusal):
+            restore.check_registry(self.root,{"total":1,"local":1,"remote":0})
+
+class ArchiveNameBinding(unittest.TestCase):
+    def test_named_parts_belong_to_whole_archive(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d);data=b"synthetic";digest=hashlib.sha256(data).hexdigest()
+            sums=root/"SHA256SUMS"
+            sums.write_text(digest+"  archive.tar.gz\n"+digest+"  unrelated.tar.gz.part-0\n")
+            with self.assertRaises(restore.Refusal):
+                restore.manifest(root,"SHA256SUMS",None)
+            sums.write_text(digest+"  archive.tar.gz\n"+digest+"  archive.tar.gz.part-0\n")
+            self.assertEqual(restore.manifest(root,"SHA256SUMS",None)[3],[("archive.tar.gz.part-0",digest)])
+
 class FileManifestPin(unittest.TestCase):
     def test_exact_pin_and_wrong_pin(self):
         import hashlib

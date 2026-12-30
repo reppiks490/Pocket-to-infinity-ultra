@@ -79,6 +79,10 @@ def manifest(directory, name, pin):
     for asset, checksum in entries.items():
         match = re.fullmatch(r"((?:.+\.)?part[._-]?)([0-9]{1,9}|[a-z]{2,4})", asset)
         require(match, f"unexpected part name {asset}")
+        prefix = match[1]
+        require(re.fullmatch(r"part[._-]?", prefix) or
+                re.fullmatch(re.escape(filename) + r"\.part[._-]?", prefix),
+                "named part prefix does not match whole archive")
         suffix = match[2]
         if suffix.isdigit():
             prefixes.add((match[1], 0))
@@ -290,7 +294,7 @@ def check_files(directory, name, root, limit, pin=None):
 def check_registry(root, expected):
     path = root / "index/catalog.sqlite"
     require(path.resolve(strict=True) == path and path.is_file(), "not a regular registry")
-    require(not any(os.path.lexists(str(path) + suffix) for suffix in ("-wal", "-journal")),
+    require(not any(os.path.lexists(str(path) + suffix) for suffix in ("-wal", "-journal", "-shm")),
             "snapshot registry must be checkpointed")
     require(path.stat().st_size <= 512 * CHUNK, "registry exceeds 512 MiB")
     with closing(sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)) as db:
@@ -307,8 +311,10 @@ def check_registry(root, expected):
                             "count(*) FILTER(WHERE kind='local'), "
                             "count(*) FILTER(WHERE kind='remote') FROM records").fetchone()
         require(counts[0] == counts[1], "duplicate or missing record IDs")
+        db.create_function("valid_kind", 1, lambda v: int(isinstance(v, str) and bool(v.strip())
+                           and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in v)), deterministic=True)
         require(db.execute("SELECT count(*) FROM records WHERE typeof(idx)!=\'integer\' OR idx<0 "
-                           "OR typeof(kind)!=\'text\' OR trim(kind)=\'\'").fetchone()[0] == 0,
+                           "OR NOT valid_kind(kind)").fetchone()[0] == 0,
                 "invalid record ID or kind")
         result = dict(zip(("total", "local", "remote"), (counts[0], counts[2], counts[3])))
         for key, value in expected.items():
