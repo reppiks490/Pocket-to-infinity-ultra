@@ -155,3 +155,16 @@ class RegistryAudit(unittest.TestCase):
         self.assertEqual(report["status"], "REVIEW")
         self.write("INSERT INTO ref_install VALUES(3);")
         self.assertEqual(audit.audit(self.db)["status"], "CONSISTENT")
+
+    def test_unread_table_corruption_cannot_pass_structural_audit(self):
+        self.write("CREATE TABLE ancillary(x); INSERT INTO ancillary VALUES(1);")
+        from contextlib import closing
+        with closing(sqlite3.connect(self.db)) as db:
+            page_size=db.execute("PRAGMA page_size").fetchone()[0]
+            rootpage=db.execute("SELECT rootpage FROM sqlite_master WHERE name='ancillary'").fetchone()[0]
+        with self.db.open("r+b") as file:
+            file.seek((rootpage-1)*page_size)
+            file.write(b"\xff")
+        with self.assertRaises(audit.AuditRefusal) as err:
+            audit.audit(self.db)
+        self.assertIn("integrity",str(err.exception))

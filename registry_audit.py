@@ -77,6 +77,10 @@ def audit(filename):
                 require(kinds.get(table) == "table", "required ordinary table missing")
                 actual = {r[1] for r in db.execute(f"PRAGMA table_info({table})")}
                 require(columns <= actual, "required columns missing")
+            # Required-table counts can agree while an unread page is corrupt.
+            # Read-only quick_check is bounded and not full constraint/index validation.
+            require(db.execute("PRAGMA quick_check(1)").fetchall() == [("ok",)],
+                    "snapshot integrity check failed")
             counts = {}
             for table in TABLES:
                 rows, distinct, invalid = db.execute(
