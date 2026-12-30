@@ -1,9 +1,9 @@
 # Pocket ULTRA: one local MCP endpoint
 
-This additive integration makes the 179 reviewed local exchange, chart, document,
-design, raster, PCM, calculus, forecast-evaluation, statistical synthesis, artwork, inventory planning, table comparison and text/evidence operations available from a single local process. It does not
-create 179 new operations: it reunites 90 reviewed recovered W82 entries,
-76 pre-existing ULTRA methods, six new first-party bounded table operations and seven new text/evidence operations. No provider calls or host permission changes.
+This additive integration makes the 184 reviewed local exchange, chart, document,
+design, raster, PCM, calculus, forecast-evaluation, statistical synthesis, artwork, inventory planning, table comparison, text/evidence and configuration/source-review operations available from a single local process. It does not
+create 184 new operations: it reunites 90 reviewed recovered W82 entries,
+76 pre-existing ULTRA methods, six new first-party bounded table operations, seven new text/evidence operations, and five new configuration/source-review operations. No provider calls or host permission changes.
 
 From the repository root, using Python 3.12 and Node 22 or newer:
 ```sh
@@ -17,8 +17,8 @@ Python executable with arguments `-I -B /absolute/path/to/portable_unified/unifi
 The client must grant local execution itself. This is not a hosted/free-tier
 ChatGPT connector, and it cannot install itself in a chat.
 
-The gateway verifies 129 pinned repository files and the 179-descriptor manifest
-on startup, dispatches an exact known name to one of ten fixed reviewed local
+The gateway verifies 140 pinned repository files and the 184-descriptor manifest
+on startup, dispatches an exact known name to one of eleven fixed reviewed local
 programs, and rejects unknown routes, extra routing fields, duplicate JSON keys,
 nonfinite values, oversized requests and invalid operation arguments. Each call
 runs with its own temporary directory, no shell, and a 45-second timeout.
@@ -27,7 +27,7 @@ XlsxWriter, openpyxl and ReportLab; raster rendering uses Inkscape and Pillow; P
 Verification additionally uses pdftotext. Availability is checked by real
 execution, not inferred from a discoverable descriptor.
 
-The regression harness runs the four original exact suites and the PCM, numerical, research, artwork, operations, table and text suites and then reruns their
+The regression harness runs the four original exact suites and the PCM, numerical, research, artwork, operations, table, text and configuration suites and then reruns their
 same operation/artifact fixtures through the unified endpoint. Only transport
 assertions are adapted (single server identity, filtered discovery, common error
 envelope, and larger outer request limit). It compares suite result counts and
