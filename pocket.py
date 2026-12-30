@@ -104,7 +104,9 @@ def catalog_counts_and_refs():
         db.execute("PRAGMA query_only=ON")
         db.execute("BEGIN")
         counts = {r["kind"]: r["n"] for r in db.execute("SELECT kind,count(*) n FROM records GROUP BY kind COLLATE BINARY")}
-        refs = [dict(r) for r in db.execute("SELECT idx,name,installed_path,invoke_status,entrypoint FROM invoke_registry")]
+        invoke_columns = {r[1] for r in db.execute("PRAGMA table_info(invoke_registry)")}
+        blocker_column = ",blocker" if "blocker" in invoke_columns else ""
+        refs = [dict(r) for r in db.execute("SELECT idx,name,installed_path,invoke_status,entrypoint" + blocker_column + " FROM invoke_registry")]
         identity_columns = {"idx", "kind", "name"}
         matched = None
         db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
@@ -140,10 +142,19 @@ def inventory():
         if any(not isinstance(k, str) or not k.strip() or k in result
                or any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in k) for k in counts):
             raise ValueError("Invalid catalog kind")
-        classes = Counter(activation.category(r) for r in refs)
+        classes = Counter()
         valid = set()
+        invalid_metadata = 0
         for rec in refs:
-            if matched is not None and type(rec["idx"]) is int and rec["idx"] in matched and activation.category(rec) == "declared_active":
+            metadata_ok = all(rec.get(k) is None or isinstance(rec[k], str)
+                              for k in ("invoke_status", "installed_path", "entrypoint", "blocker"))
+            if not metadata_ok:
+                invalid_metadata += 1
+            kind = (activation.category(rec) if rec.get("invoke_status") is None
+                    or isinstance(rec["invoke_status"], str) else
+                    "policy_blocked" if activation.blocked(rec) else "other_or_unknown")
+            classes[kind] += 1
+            if metadata_ok and matched is not None and type(rec["idx"]) is int and rec["idx"] in matched and kind == "declared_active":
                 act = activation.inspect(rec, ACTIVATED)
                 if act and not act.get("broken"):
                     valid.add(act["dir"])
@@ -156,6 +167,7 @@ def inventory():
     result["references"] = result["total"] - result["executable"]
     result["registry"] = {"rows": len(refs), "classes": dict(classes),
                           "identity_status": "checked" if matched is not None else "unavailable",
+                          "metadata_invalid_rows": invalid_metadata,
                           "identity_matched_rows": len(matched) if matched is not None else None,
                           "identity_unmatched_or_ambiguous_rows": len(refs)-len(matched) if matched is not None else None,
                           "distinct_valid_smoke_paths": len(valid) if matched is not None else None, "dispatched": 0}

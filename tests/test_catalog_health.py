@@ -127,4 +127,16 @@ class CatalogHealth(unittest.TestCase):
             self.assertEqual(report["registry"]["identity_unmatched_or_ambiguous_rows"],1)
             self.assertEqual(report["registry"]["distinct_valid_smoke_paths"],0)
             inspect.assert_not_called()
+    def test_malformed_route_metadata_is_declared_but_not_inspected(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"catalog.sqlite"
+            with closing(sqlite3.connect(p)) as db,db:
+                db.executescript("CREATE TABLE records(idx INTEGER,kind TEXT,name TEXT); CREATE TABLE invoke_registry(idx INTEGER,kind TEXT,name TEXT,installed_path TEXT,invoke_status TEXT,entrypoint TEXT,blocker TEXT); INSERT INTO records VALUES(1,'tool','one'),(2,'tool','two'),(3,'tool','three'),(4,'tool','four'); INSERT INTO invoke_registry VALUES(1,'tool','one','','invocable_now',x'7b7d',''),(2,'tool','two','',x'00FF','',''),(3,'tool','three','','invocable_now','',''),(4,'tool','four','','invocable_now','',x'00FF');")
+            with patch.object(pocket.activation,"inspect",return_value={"dir":"fixture"}) as inspect:
+                report=self.inventory(p)
+            self.assertTrue(report["catalog_available"])
+            self.assertEqual(report["registry"]["metadata_invalid_rows"],3)
+            self.assertEqual(report["registry"]["classes"],{"declared_active":3,"other_or_unknown":1})
+            self.assertEqual(report["registry"]["distinct_valid_smoke_paths"],1)
+            self.assertEqual([call.args[0]["idx"] for call in inspect.call_args_list],[3])
 if __name__=="__main__": unittest.main()
