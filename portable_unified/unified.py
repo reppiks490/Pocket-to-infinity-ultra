@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One local interface for 88 reviewed static Pocket operations; no provider calls."""
+"""One local interface for 90 reviewed static Pocket operations; no provider calls."""
 import argparse,hashlib,json,os,pathlib,shutil,subprocess,sys,tempfile
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -9,6 +9,7 @@ GROUPS={
     'charts':('portable_charts/native_charts.mjs',8,32768,500000),
     'design':('portable_design/native_design.py',7,512000,4000000),
     'raster':('portable_raster/native_raster.py',5,240000,1400000),
+    'pcm':('portable_pcm/native_pcm.py',2,200064,65536),
 }
 MAX_LINE=516096
 def encode(x):
@@ -24,10 +25,10 @@ def decode(raw):
     return json.loads(raw,object_pairs_hook=unique,parse_constant=invalid)
 def load():
     pins=decode((HERE/'source_pins.json').read_bytes())
-    if type(pins) is not dict or len(pins)!=55:raise ValueError('source pin count')
+    if type(pins) is not dict or len(pins)!=63:raise ValueError('source pin count')
     for rel,digest in pins.items():
         path=pathlib.PurePosixPath(rel)
-        if len(path.parts)<2 or path.parts[0] not in {'portable_native','portable_charts','portable_design','portable_raster','portable_unified'} or '..' in path.parts or path.is_absolute():raise ValueError('source pin path')
+        if len(path.parts)<2 or path.parts[0] not in {'portable_native','portable_charts','portable_design','portable_raster','portable_pcm','portable_unified'} or '..' in path.parts or path.is_absolute():raise ValueError('source pin path')
         target=ROOT/path
         if not target.resolve().is_relative_to(ROOT) or target.is_symlink() or hashlib.sha256(target.read_bytes()).hexdigest()!=digest:raise ValueError('source pin mismatch')
     groups=decode((HERE/'manifest.json').read_bytes())
