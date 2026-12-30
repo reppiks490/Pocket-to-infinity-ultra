@@ -1,0 +1,79 @@
+{
+  "scope": "Public NASA POWER parameter metadata; no point observations or new registered routes",
+  "base": "c1bd84f5e30d1776ed22a4bcd9daf7fa7184a165",
+  "source_docs": [
+    "https://power.larc.nasa.gov/docs/services/api/system/manager/",
+    "https://power.larc.nasa.gov/docs/services/api/temporal/",
+    "https://power.larc.nasa.gov/docs/referencing/"
+  ],
+  "input": {
+    "parameter": "T2M",
+    "community": "SB"
+  },
+  "receipts": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "nasa_power.daily_parameters",
+      "attempted": true,
+      "input_sha256": "ad977d2f6d1179a7a542dde78cfee32f4db8245ded2aa7bb2153a47f12bde4a6",
+      "result_sha256": "0d1f2521470684d67c45425691f95541cb3bf4263721eb4acabb832da190eb14",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 466,
+      "result": {
+        "source_url": "https://power.larc.nasa.gov/api/system/manager/parameters?community=SB&temporal=DAILY&parameter=T2M",
+        "source_provider": "power.larc.nasa.gov",
+        "records": {
+          "code": "T2M",
+          "community": "SB",
+          "temporal": "DAILY",
+          "name": "Temperature at 2 Meters",
+          "units": "C",
+          "type": "METEOROLOGY",
+          "calculated": false,
+          "source_attribution": "NASA Langley Research Center POWER Project",
+          "referencing_guide": "https://power.larc.nasa.gov/docs/referencing/"
+        },
+        "returned_count": 1
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "nasa_power.monthly_parameters",
+      "attempted": true,
+      "input_sha256": "ad977d2f6d1179a7a542dde78cfee32f4db8245ded2aa7bb2153a47f12bde4a6",
+      "result_sha256": "5bbb3d4328bec47621e0d032db2c5d60aa50490e1f780a3249b700bc43d3791b",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 520,
+      "result": {
+        "source_url": "https://power.larc.nasa.gov/api/system/manager/parameters?community=SB&temporal=MONTHLY&parameter=T2M",
+        "source_provider": "power.larc.nasa.gov",
+        "records": {
+          "code": "T2M",
+          "community": "SB",
+          "temporal": "MONTHLY",
+          "name": "Temperature at 2 Meters",
+          "units": "C",
+          "type": "METEOROLOGY",
+          "calculated": false,
+          "source_attribution": "NASA Langley Research Center POWER Project",
+          "referencing_guide": "https://power.larc.nasa.gov/docs/referencing/"
+        },
+        "returned_count": 1
+      }
+    }
+  ],
+  "checks": {
+    "same_code": true,
+    "same_community": true,
+    "same_unit": true,
+    "distinct_temporal": true,
+    "daily_point_mismatched_arguments_refused_before_dispatch": true
+  },
+  "finding": "Daily and monthly T2M metadata retain exact code, Sustainable Buildings community, Celsius, and distinct temporal aggregation; not actual measurements. Original daily point planning request had unsupported field names and was refused without provider dispatch. No guessed alternate request. A future exact bounded HOURLY Manager metadata route may complement the existing hourly temperature retrieval; document and verify actual contract, no claim of current binding."
+}
