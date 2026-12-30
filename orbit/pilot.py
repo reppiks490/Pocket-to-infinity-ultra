@@ -6,6 +6,7 @@ from ultra.common import bounded_file, encode, parse, require
 from ultra import runtime
 from .catalog import Catalog, ROOT
 from .flow import Runner
+from .guide import Guide, suggest
 from .search import search
 from .recipes import RECIPES, recipes, prepare
 from . import labs
@@ -23,6 +24,12 @@ def configure(sub):
     find=commands.add_parser("find")
     find.add_argument("query")
     find.add_argument("--limit",type=int,default=8)
+    guide=commands.add_parser("guide",help="Select and plan local calculations without executing them")
+    guide.add_argument("task")
+    guide.add_argument("--inputs",help="Object of literal inputs or - for stdin")
+    guide.add_argument("--focus",help="Exact operation or recipe.* ID")
+    guide.add_argument("--budget",type=int,default=4096)
+    guide.add_argument("--emit-flow",action="store_true",help="Export the flow including the supplied data")
     commands.add_parser("describe").add_argument("route")
     commands.add_parser("parts").add_argument("--parts-dir",type=Path)
     for name in ("plan","run"):
@@ -40,7 +47,23 @@ def descriptor(name,description,required,**fields):
 
 S={"type":"string"}
 B={"type":"boolean"}
+BYTES={"type":"integer","minimum":1024,"maximum":65536,
+       "description":"UTF-8 JSON payload ceiling in bytes, default 4096."}
 TOOLS=[
+    descriptor("pocket_guide","Describe a task and optionally give literal input fields. Get local candidates, missing fields or a plan for review. No execution. Proposals expire in 10 minutes or on eviction.",
+               ["task"],task=dict(type="string",minLength=1,maxLength=512),
+               inputs=dict(type="object",maxProperties=128),focus=S,budget=BYTES),
+    descriptor("pocket_apply","Run one reviewed pocket_guide proposal in this process after explicit approval. Returns a checked result or an index for pocket_result. Use resume only after interruption.",
+               ["plan_sha256","request_id","execute_authorized"],plan_sha256=S,request_id=S,
+               execute_authorized=B,resume=B,budget=BYTES),
+    descriptor("pocket_result","Read a saved result field without rerunning. View a value, get the receipt, check assertions, or reconstruct a large value by concatenating page json_utf8 in next_byte order. Paths use literal keys and zero-based list indices.",
+               ["request_id","result_sha256"],request_id=S,result_sha256=S,budget=BYTES,
+               mode=dict(type="string",enum=["view","page","receipt","check"]),
+               path=dict(type="array",maxItems=12,items={"anyOf":[S,{"type":"integer","minimum":0}]}),
+               offset=dict(type="integer",minimum=0),checks=dict(type="array",minItems=1,maxItems=12,
+               items=dict(type="object",description="path with equals, sha256 or both numeric min and max"))),
+    descriptor("pocket_forget","Remove this plan and matching in-memory result records in this process. Cannot erase host transcripts or exported files.",
+               ["plan_sha256"],plan_sha256=S),
     descriptor("pocket_recipe","List templates with no arguments or bind named inputs for a reviewable workflow. Missing values are returned explicitly.",
                [],recipe=S,inputs=dict(type="object")),
     descriptor("pocket_find","Rank a short list of local operations. No execution.",["query"],
@@ -63,6 +86,7 @@ class Service:
     def __init__(self,catalog):
         self.catalog=catalog
         self.runner=Runner(catalog)
+        self.guide=Guide(catalog,self.runner)
 
     def find(self,query,limit=8):
         candidates=search(list(self.catalog.entries.values()),query,limit)
@@ -71,6 +95,14 @@ class Service:
 
     def tool(self,name,args):
         require(type(args) is dict,"object required")
+        if name=="pocket_guide":
+            return self.guide.plan(args)
+        if name=="pocket_apply":
+            return self.guide.apply(args)
+        if name=="pocket_result":
+            return self.guide.result(args)
+        if name=="pocket_forget":
+            return self.guide.forget(args)
         if name=="pocket_recipe":
             if not args:
                 return dict(recipes=recipes())
@@ -146,6 +178,19 @@ def command(a,portable=None):
         return catalog.describe(a.route),0
     if a.operation=="find":
         return service.find(a.query,a.limit),0
+    if a.operation=="guide":
+        args=dict(task=a.task,budget=a.budget)
+        if a.inputs is not None:
+            args["inputs"]=parse(sys.stdin.buffer.read(400001) if a.inputs=="-" else a.inputs,400000)
+        if a.focus is not None:
+            args["focus"]=a.focus
+        report,flow=suggest(catalog,service.guide.entries,service.runner,args)
+        if flow is None:
+            return report,2
+        if a.emit_flow:
+            return flow,0
+        report["next"]="Review the steps. Use --emit-flow to save the inputs, then pilot plan and pilot run with explicit approval."
+        return report,0
     flow=parse(sys.stdin.buffer.read(500001) if a.flow=="-" else a.flow,500000)
     if a.operation=="plan":
         return service.runner.plan(flow),0

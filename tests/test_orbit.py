@@ -152,7 +152,7 @@ class Pipeline(unittest.TestCase):
         rows=[parse(r) for r in out.getvalue().splitlines()]
         self.assertTrue("error" in rows[1] and "error" in rows[2])
         self.assertTrue(rows[3]["result"]["isError"])
-        self.assertEqual(len(rows[4]["result"]["tools"]),4)
+        self.assertEqual(len(rows[4]["result"]["tools"]),8)
         self.assertEqual(rows[5]["result"],{})
 
     def test_dump_escapes_markup(self):

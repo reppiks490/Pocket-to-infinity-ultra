@@ -78,7 +78,8 @@ def verify(quick=False):
                                      clientInfo=dict(name="offline-qa",version="1")))
                 rpc("notifications/initialized",{},True)
                 assert set(t["name"] for t in rpc("tools/list",{})["tools"])=={
-                    "pocket_contract","pocket_find","pocket_pipeline","pocket_recipe"}
+                    "pocket_contract","pocket_find","pocket_pipeline","pocket_recipe",
+                    "pocket_guide","pocket_apply","pocket_result","pocket_forget"}
                 assert tool("pocket_find",dict(query="decision.regret"))["matches"][0]["route"]=="decision.regret"
                 assert tool("pocket_recipe",dict(recipe="unit_report",inputs={}))["status"]=="NEEDS_INPUT"
                 for entry in entries:

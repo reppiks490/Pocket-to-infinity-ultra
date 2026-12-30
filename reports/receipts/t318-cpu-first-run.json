@@ -1,0 +1,2471 @@
+{
+  "host": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "seed": 122907,
+  "fixture_sha256": "a85399d7893fedfb31025c980de80a208652bd29dea39eebc0aff8543a45f0f4",
+  "max_tokens": 12,
+  "runtime": "NumPy FP32 inference over pinned BF16 data, greedy decoding, CPU",
+  "task_scope": "Fixed synthetic numeric questions in ten families. Typed inputs and output paths are supplied to the assisted client. No autonomous extraction from prose.",
+  "scoring": "Exactly one numeric occurrence in the completion, equal to the independent decimal answer. Explanatory text is allowed. Every non-success counts as a failure.",
+  "comparison": "Same question and decoding. Assisted prompt adds only the checked local scalar. Projection reports the tool output separately. Model oracles never see expected answers.",
+  "timing": "Warm wall clock per question. Assisted includes guide review, approval revalidation, execution and checked selection. Model and MCP startup shown separately. No provider, subscription, electricity or hardware estimates.",
+  "model_load_ms": 1965.678,
+  "mcp_startup_ms": 338.201,
+  "total_seconds": 121.105,
+  "network_calls": 0,
+  "paid_calls": 0,
+  "summary": {
+    "model": {
+      "tasks": 60,
+      "correct": 0,
+      "numeric_answers": 14,
+      "unanswered_or_error": 46,
+      "accuracy": 0.0,
+      "completion_rate": 0.23333333333333334,
+      "failure_rate": 1.0,
+      "outcomes": {
+        "INCORRECT": 14,
+        "NO_SINGLE_NUMBER": 46
+      },
+      "median_ms": 842.9490000000001,
+      "total_ms": 54735.909,
+      "provider_fees_usd": 0,
+      "input_tokens": 5269,
+      "output_tokens": 713
+    },
+    "assisted": {
+      "tasks": 60,
+      "correct": 7,
+      "numeric_answers": 16,
+      "unanswered_or_error": 44,
+      "accuracy": 0.11666666666666667,
+      "completion_rate": 0.26666666666666666,
+      "failure_rate": 0.8833333333333333,
+      "outcomes": {
+        "CORRECT": 7,
+        "INCORRECT": 9,
+        "NO_SINGLE_NUMBER": 38,
+        "UNSELECTED": 6
+      },
+      "median_ms": 1109.011,
+      "total_ms": 63429.933,
+      "provider_fees_usd": 0,
+      "input_tokens": 5242,
+      "output_tokens": 563
+    },
+    "projection": {
+      "tasks": 60,
+      "correct": 54,
+      "numeric_answers": 54,
+      "unanswered_or_error": 6,
+      "accuracy": 0.9,
+      "completion_rate": 0.9,
+      "failure_rate": 0.1,
+      "outcomes": {
+        "CORRECT": 54,
+        "UNSELECTED": 6
+      },
+      "median_ms": 174.922,
+      "total_ms": 14827.472,
+      "provider_fees_usd": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  },
+  "paired": {
+    "improved": 7,
+    "regressed": 0,
+    "both_correct": 0,
+    "both_failed": 53
+  },
+  "by_family": {
+    "combinations": {
+      "model": 0,
+      "assisted": 3,
+      "projection": 6
+    },
+    "radix": {
+      "model": 0,
+      "assisted": 2,
+      "projection": 6
+    },
+    "length": {
+      "model": 0,
+      "assisted": 0,
+      "projection": 6
+    },
+    "reading": {
+      "model": 0,
+      "assisted": 0,
+      "projection": 6
+    },
+    "calendar": {
+      "model": 0,
+      "assisted": 2,
+      "projection": 6
+    },
+    "forecast": {
+      "model": 0,
+      "assisted": 0,
+      "projection": 6
+    },
+    "regret": {
+      "model": 0,
+      "assisted": 0,
+      "projection": 0
+    },
+    "graph": {
+      "model": 0,
+      "assisted": 0,
+      "projection": 6
+    },
+    "csv": {
+      "model": 0,
+      "assisted": 0,
+      "projection": 6
+    },
+    "queue": {
+      "model": 0,
+      "assisted": 0,
+      "projection": 6
+    }
+  },
+  "cases": [
+    {
+      "id": "combinations-1",
+      "family": "combinations",
+      "expected": "10",
+      "request_sha256": "adc3db2786914a1d5b4ceaa8f6d759b225e4d74b8a8cd46703e1bf634ccf4406",
+      "plan_status": "PLANNED",
+      "selected": "math.combinatorics_counts",
+      "expected_focus": "math.combinatorics_counts",
+      "mcp_request_bytes": 931,
+      "mcp_reply_bytes": 2444,
+      "projection": {
+        "value": "10",
+        "node_sha256": "536549599ec6c3b859cd3970025779a13d061783c73e663fea7f963e98379aa8",
+        "result_sha256": "2b39e835a54981acb7d67164a895bf2d1556ef24e95340cefe13da113d0fe119",
+        "steps": 1,
+        "ms": 118.053,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "10.",
+        "input_tokens": 71,
+        "output_tokens": 3,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": "10",
+        "outcome": "CORRECT",
+        "ms": 587.143,
+        "model_ms": 469.09
+      },
+      "model": {
+        "text": "To find the number of combinations of 2 objects that can",
+        "input_tokens": 59,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "2",
+        "outcome": "INCORRECT",
+        "ms": 852.072
+      }
+    },
+    {
+      "id": "radix-1",
+      "family": "radix",
+      "expected": "5",
+      "request_sha256": "c7462d02b8d059c0aef4967ba5f74dc902f380bb24df3ba153a53c13f223e5f1",
+      "model": {
+        "text": "101 is a base 2 integer, and its",
+        "input_tokens": 54,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 791.155
+      },
+      "plan_status": "PLANNED",
+      "selected": "math.integer_base_convert",
+      "expected_focus": "math.integer_base_convert",
+      "mcp_request_bytes": 893,
+      "mcp_reply_bytes": 2412,
+      "projection": {
+        "value": "5",
+        "node_sha256": "d10a4bc9e0c1fa4e8f3d7ce2512b8756e47ca5fa451f373c39a1431bb88db49f",
+        "result_sha256": "256f5cb2067bb3893712c257201dc19db9963ceaf95a337a8eb93423c80819c0",
+        "steps": 1,
+        "ms": 149.719,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "101 is a base 2 integer, and ",
+        "input_tokens": 65,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 984.964,
+        "model_ms": 835.245
+      }
+    },
+    {
+      "id": "length-1",
+      "family": "length",
+      "expected": "25.4",
+      "request_sha256": "c0494cff1a26c1f0cc1fc6771f531d040fac51e8a863c37f99a14cb186fec8d0",
+      "plan_status": "PLANNED",
+      "selected": "recipe.unit_report",
+      "expected_focus": "recipe.unit_report",
+      "mcp_request_bytes": 995,
+      "mcp_reply_bytes": 3965,
+      "projection": {
+        "value": "25.40",
+        "node_sha256": "c32834df86a9a74a4dec1b09bfea77240caee6451f33962688a45cabaf68bca3",
+        "result_sha256": "a8a7624df7b862a1279a76d044d87f4aa3fde1daaf30038f4551c807dc753cc0",
+        "steps": 3,
+        "ms": 312.287,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "1 inch = 2.54 centimeters",
+        "input_tokens": 70,
+        "output_tokens": 9,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1053.261,
+        "model_ms": 740.974
+      },
+      "model": {
+        "text": "1 inch = 2.54 centimeters",
+        "input_tokens": 55,
+        "output_tokens": 9,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 830.123
+      }
+    },
+    {
+      "id": "reading-1",
+      "family": "reading",
+      "expected": "4",
+      "request_sha256": "75a065e45e23497a9f0b33a7501bb579f38f681398352b7d3bf0a8ecbaeb4d72",
+      "model": {
+        "text": "At 60 words per minute, the text requires ",
+        "input_tokens": 72,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "60",
+        "outcome": "INCORRECT",
+        "ms": 1223.634
+      },
+      "plan_status": "PLANNED",
+      "selected": "text.reading_estimate",
+      "expected_focus": "text.reading_estimate",
+      "mcp_request_bytes": 1109,
+      "mcp_reply_bytes": 2471,
+      "projection": {
+        "value": "4",
+        "node_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+        "result_sha256": "2303488f8b4e91f91d05ce7419d9a33e27b9b6517f6d9245672cf687cd580d25",
+        "steps": 1,
+        "ms": 189.043,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "60 seconds of reading time.",
+        "input_tokens": 83,
+        "output_tokens": 7,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": "60",
+        "outcome": "INCORRECT",
+        "ms": 927.172,
+        "model_ms": 738.129
+      }
+    },
+    {
+      "id": "calendar-1",
+      "family": "calendar",
+      "expected": "3",
+      "request_sha256": "7ae8b0c74801905b0f8b73a0a7ba7353ac7df5c0a9357b411237c0ad3332cbd9",
+      "plan_status": "PLANNED",
+      "selected": "calendar.business_days",
+      "expected_focus": "calendar.business_days",
+      "mcp_request_bytes": 1112,
+      "mcp_reply_bytes": 2526,
+      "projection": {
+        "value": "3",
+        "node_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+        "result_sha256": "b87a9812b21692f21cdd14dc35d34cc0f1e1800149af13a08278f8d6bcd59625",
+        "steps": 1,
+        "ms": 174.035,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "3",
+        "input_tokens": 99,
+        "output_tokens": 1,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": "3",
+        "outcome": "CORRECT",
+        "ms": 757.814,
+        "model_ms": 583.779
+      },
+      "model": {
+        "text": "\"2026-01-03 to",
+        "input_tokens": 88,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1049.304
+      }
+    },
+    {
+      "id": "forecast-1",
+      "family": "forecast",
+      "expected": "2.25",
+      "request_sha256": "3a8f5375ec94eed44cb9e195f38a5225f882003bc162568e30a9c9cc96dbd272",
+      "model": {
+        "text": "To find the mean absolute error (MAE), we need",
+        "input_tokens": 82,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1560.811
+      },
+      "plan_status": "PLANNED",
+      "selected": "ultra.validation.point",
+      "expected_focus": "ultra.validation.point",
+      "mcp_request_bytes": 988,
+      "mcp_reply_bytes": 2424,
+      "projection": {
+        "value": "2.25",
+        "node_sha256": "4cc23abdbdc20da8971c8095778646615d4de843efa5530776cd04f64e692aba",
+        "result_sha256": "24384c2f118b2c44abbb22bc3bb095104ca051096a7c324ae03df81ce9765649",
+        "steps": 1,
+        "ms": 605.581,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "To find the mean absolute error (MAE), we need",
+        "input_tokens": 96,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1914.668,
+        "model_ms": 1309.087
+      }
+    },
+    {
+      "id": "regret-1",
+      "family": "regret",
+      "expected": "7",
+      "request_sha256": "9b5592860565e2f9f347afbdb2ca68c42b1b7a0a9592d24e9ae169839331dab1",
+      "plan_status": "CHOOSE",
+      "selected": null,
+      "expected_focus": "decision.regret",
+      "mcp_request_bytes": 326,
+      "mcp_reply_bytes": 1362,
+      "projection": {
+        "outcome": "UNSELECTED",
+        "ms": 22.615
+      },
+      "assisted": {
+        "outcome": "UNSELECTED",
+        "ms": 22.615
+      },
+      "model": {
+        "text": "The smallest worst-case regret for the payoff rows is",
+        "input_tokens": 95,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 844.708
+      }
+    },
+    {
+      "id": "graph-1",
+      "family": "graph",
+      "expected": "0",
+      "request_sha256": "43120fa881001e26adcd216d46d48a69b7e7d6aa30fbedac60b1dacd2423fc2f",
+      "model": {
+        "text": "The cycle rank of this connected undirected simple graph with",
+        "input_tokens": 95,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1007.678
+      },
+      "plan_status": "PLANNED",
+      "selected": "recipe.diagram_audit",
+      "expected_focus": "recipe.diagram_audit",
+      "mcp_request_bytes": 1226,
+      "mcp_reply_bytes": 3622,
+      "projection": {
+        "value": "0",
+        "node_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "result_sha256": "d44afac1a0a00db48d57a161a20ebd7a14cf4841740f8e33c4090bd672052dea",
+        "steps": 6,
+        "ms": 658.723,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The cycle rank of this connected undirected simple graph with",
+        "input_tokens": 106,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1846.983,
+        "model_ms": 1188.26
+      }
+    },
+    {
+      "id": "csv-1",
+      "family": "csv",
+      "expected": "101",
+      "request_sha256": "f4179324cf30fcdf8f09d11dccf24df7e40ab413359946bb756b4d159c2648a9",
+      "plan_status": "PLANNED",
+      "selected": "recipe.csv_summary",
+      "expected_focus": "recipe.csv_summary",
+      "mcp_request_bytes": 1107,
+      "mcp_reply_bytes": 4038,
+      "projection": {
+        "value": "101",
+        "node_sha256": "16dc368a89b428b2485484313ba67a3912ca03f2b2b42429174a4f8b3dc84e44",
+        "result_sha256": "2305f290fcc8016b05509f71c684eafb5c70a152bb8895a27eb5cf5efdd351f0",
+        "steps": 4,
+        "ms": 467.142,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The sum of cost for group A only in this CSV is",
+        "input_tokens": 90,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1422.888,
+        "model_ms": 955.746
+      },
+      "model": {
+        "text": "The sum of cost for group A only in this CSV is",
+        "input_tokens": 77,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 845.594
+      }
+    },
+    {
+      "id": "queue-1",
+      "family": "queue",
+      "expected": "3",
+      "request_sha256": "c04d74923b3b78834ff4a116f6b9aa13c2ed068ac8c2c68cf44ce7b1be503b08",
+      "model": {
+        "text": "The peak number of open cases in these timestamps is ",
+        "input_tokens": 82,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 815.536
+      },
+      "plan_status": "PLANNED",
+      "selected": "process.work_in_progress",
+      "expected_focus": "process.work_in_progress",
+      "mcp_request_bytes": 1435,
+      "mcp_reply_bytes": 2718,
+      "projection": {
+        "value": "3",
+        "node_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+        "result_sha256": "80a9f5951d5f02baf49d681974db0b5f4b550812e1a760e3c6654e556dfa45b3",
+        "steps": 1,
+        "ms": 268.538,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The peak number of open cases in these timestamps is ",
+        "input_tokens": 93,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1443.767,
+        "model_ms": 1175.229
+      }
+    },
+    {
+      "id": "combinations-2",
+      "family": "combinations",
+      "expected": "56",
+      "request_sha256": "71fd42a6dff87bc61addcfa8588dcebbe09989ac400295faaabf851f6a0169dd",
+      "model": {
+        "text": "To find the number of combinations of 3 objects chosen from",
+        "input_tokens": 59,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "3",
+        "outcome": "INCORRECT",
+        "ms": 732.379
+      },
+      "plan_status": "PLANNED",
+      "selected": "math.combinatorics_counts",
+      "expected_focus": "math.combinatorics_counts",
+      "mcp_request_bytes": 937,
+      "mcp_reply_bytes": 2453,
+      "projection": {
+        "value": "56",
+        "node_sha256": "79f649bcd303918cb14dc1d5238a74abf288f8ccf29fd89f422023d885cf5d47",
+        "result_sha256": "eacc496ce53677ddd80e929439656a1eeacca1a0e1be67e3195e4d5931860acd",
+        "steps": 1,
+        "ms": 102.287,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "To find the number of combinations of 3 objects that can",
+        "input_tokens": 71,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "3",
+        "outcome": "INCORRECT",
+        "ms": 911.615,
+        "model_ms": 809.328
+      }
+    },
+    {
+      "id": "radix-2",
+      "family": "radix",
+      "expected": "23",
+      "request_sha256": "d6a2a3109dab2883e5744cc83ad8b9cb57d3021c3fa132f548cb2cdfc1863633",
+      "plan_status": "PLANNED",
+      "selected": "math.integer_base_convert",
+      "expected_focus": "math.integer_base_convert",
+      "mcp_request_bytes": 892,
+      "mcp_reply_bytes": 2418,
+      "projection": {
+        "value": "23",
+        "node_sha256": "8be13c81ac497232a96221a069b568f26f5f6b771a360a76fcfef0fe1de4becd",
+        "result_sha256": "f1516b50fdcb043a2a0093c83ad304825851ed0699b031948ebe2bcc6b574602",
+        "steps": 1,
+        "ms": 130.444,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "23.",
+        "input_tokens": 65,
+        "output_tokens": 3,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": "23",
+        "outcome": "CORRECT",
+        "ms": 604.951,
+        "model_ms": 474.507
+      },
+      "model": {
+        "text": "27 is a base 8 integer, and the decimal",
+        "input_tokens": 53,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 825.01
+      }
+    },
+    {
+      "id": "length-2",
+      "family": "length",
+      "expected": "50.8",
+      "request_sha256": "d6dc457ad43d3e0dcb286fedee3e7af0717b48b2f912760adbab2a5009735d06",
+      "model": {
+        "text": "2 inches to millimeters = 2 mm",
+        "input_tokens": 55,
+        "output_tokens": 8,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 554.671
+      },
+      "plan_status": "PLANNED",
+      "selected": "recipe.unit_report",
+      "expected_focus": "recipe.unit_report",
+      "mcp_request_bytes": 997,
+      "mcp_reply_bytes": 3967,
+      "projection": {
+        "value": "50.80",
+        "node_sha256": "f34b4bd172c37a7daa2880664041e95a3c02af493cc4af359a1e01f045d76ef5",
+        "result_sha256": "724422192da9c57fecbf2e557a99d276fbbaae1d4d840ede12df60e27dc64961",
+        "steps": 3,
+        "ms": 386.066,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "2 inches to millimeters = 2 * 100",
+        "input_tokens": 70,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1110.026,
+        "model_ms": 723.96
+      }
+    },
+    {
+      "id": "reading-2",
+      "family": "reading",
+      "expected": "5",
+      "request_sha256": "81ec775cbb54e8c3995955544a5dfdc38a3b7103a26e4a1f49eb78cc5230d71d",
+      "plan_status": "PLANNED",
+      "selected": "text.reading_estimate",
+      "expected_focus": "text.reading_estimate",
+      "mcp_request_bytes": 1223,
+      "mcp_reply_bytes": 2474,
+      "projection": {
+        "value": "5",
+        "node_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+        "result_sha256": "07e16a76e70413e64a53d612a59abcc8d3d5b035c7bf859267c9c38d7fa6970e",
+        "steps": 1,
+        "ms": 125.988,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "We saw four children playing under an oak tree.\n\n",
+        "input_tokens": 89,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 929.776,
+        "model_ms": 803.788
+      },
+      "model": {
+        "text": "At 120 words per minute, the text requires",
+        "input_tokens": 78,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "120",
+        "outcome": "INCORRECT",
+        "ms": 718.105
+      }
+    },
+    {
+      "id": "calendar-2",
+      "family": "calendar",
+      "expected": "8",
+      "request_sha256": "ae7286d26842705e262dbe67a0db4a18b74012af8dbe56d861aa76d0ca116bec",
+      "model": {
+        "text": "\"2026-02-04 to",
+        "input_tokens": 88,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 753.299
+      },
+      "plan_status": "PLANNED",
+      "selected": "calendar.business_days",
+      "expected_focus": "calendar.business_days",
+      "mcp_request_bytes": 1114,
+      "mcp_reply_bytes": 2604,
+      "projection": {
+        "value": "8",
+        "node_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+        "result_sha256": "8d3409f09145098862b14ce3ef30b887a55eb77e1706136522c01982e727aff3",
+        "steps": 1,
+        "ms": 106.027,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "8",
+        "input_tokens": 99,
+        "output_tokens": 1,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": "8",
+        "outcome": "CORRECT",
+        "ms": 482.468,
+        "model_ms": 376.441
+      }
+    },
+    {
+      "id": "forecast-2",
+      "family": "forecast",
+      "expected": "1.25",
+      "request_sha256": "6be3aa1891b844dcc6ca1b4fbe998e631816ec2b3b87b429bb45dba223d4efa2",
+      "plan_status": "PLANNED",
+      "selected": "ultra.validation.point",
+      "expected_focus": "ultra.validation.point",
+      "mcp_request_bytes": 998,
+      "mcp_reply_bytes": 2428,
+      "projection": {
+        "value": "1.25",
+        "node_sha256": "004a9e0878ff83e6b91f50d50dad439d2065c6cbb0d20f1f328b2fd75e085d6a",
+        "result_sha256": "76e33312d6fa516bffed1e9928770c4733374829963a1bf7ab53c864a22f7d79",
+        "steps": 1,
+        "ms": 382.383,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "To find the mean absolute error (MAE), we need",
+        "input_tokens": 98,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1331.717,
+        "model_ms": 949.334
+      },
+      "model": {
+        "text": "To find the mean absolute error (MAE), we need",
+        "input_tokens": 84,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 779.15
+      }
+    },
+    {
+      "id": "regret-2",
+      "family": "regret",
+      "expected": "5",
+      "request_sha256": "298272293eda69ac51523892514adc525627a8fe7ceff0480cc54c0afde54963",
+      "model": {
+        "text": "The smallest worst-case regret for the payoff rows is",
+        "input_tokens": 104,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 927.788
+      },
+      "plan_status": "CHOOSE",
+      "selected": null,
+      "expected_focus": "decision.regret",
+      "mcp_request_bytes": 341,
+      "mcp_reply_bytes": 1362,
+      "projection": {
+        "outcome": "UNSELECTED",
+        "ms": 24.243
+      },
+      "assisted": {
+        "outcome": "UNSELECTED",
+        "ms": 24.243
+      }
+    },
+    {
+      "id": "graph-2",
+      "family": "graph",
+      "expected": "1",
+      "request_sha256": "aedfaa8eed9074ece11440f0a02d03eb816b5c4b27dc833760a863b62c3ec03c",
+      "plan_status": "PLANNED",
+      "selected": "recipe.diagram_audit",
+      "expected_focus": "recipe.diagram_audit",
+      "mcp_request_bytes": 1334,
+      "mcp_reply_bytes": 3706,
+      "projection": {
+        "value": "1",
+        "node_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "result_sha256": "25a8fe89e9e390151f86e45381c8ccea25f1e2ea758ba1f513d27e63e9477373",
+        "steps": 6,
+        "ms": 687.661,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The cycle rank of this connected undirected simple graph with",
+        "input_tokens": 121,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1674.851,
+        "model_ms": 987.19
+      },
+      "model": {
+        "text": "The cycle rank of this connected undirected simple graph with",
+        "input_tokens": 110,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 824.186
+      }
+    },
+    {
+      "id": "csv-2",
+      "family": "csv",
+      "expected": "65",
+      "request_sha256": "071338e85ac13886058e13037ca812cfa2d6d8d306c50872f19413d97f35822c",
+      "model": {
+        "text": "The sum of cost for group A only in this CSV is",
+        "input_tokens": 82,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 816.938
+      },
+      "plan_status": "PLANNED",
+      "selected": "recipe.csv_summary",
+      "expected_focus": "recipe.csv_summary",
+      "mcp_request_bytes": 1133,
+      "mcp_reply_bytes": 4051,
+      "projection": {
+        "value": "65",
+        "node_sha256": "108c995b953c8a35561103e2014cf828eb654a99e310f87fab94c2f4b7d2a04f",
+        "result_sha256": "a23890bff4a44fc0a9e57b7f99011770ee7b9dfe7654764b3ed76a04af09d407",
+        "steps": 4,
+        "ms": 410.538,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The sum of cost for group A only in this CSV is",
+        "input_tokens": 94,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1207.734,
+        "model_ms": 797.196
+      }
+    },
+    {
+      "id": "queue-2",
+      "family": "queue",
+      "expected": "3",
+      "request_sha256": "bcfe1349cb95686df426fc982d5261b8cfeefb3216c56652f52613f02353028c",
+      "plan_status": "PLANNED",
+      "selected": "process.work_in_progress",
+      "expected_focus": "process.work_in_progress",
+      "mcp_request_bytes": 1595,
+      "mcp_reply_bytes": 2759,
+      "projection": {
+        "value": "3",
+        "node_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+        "result_sha256": "3108df5dbc2aa4fe9d1bb280e6e820e745f608a0bd88756f57a0bd52e074e5f2",
+        "steps": 1,
+        "ms": 346.389,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The peak number of open cases in these timestamps is ",
+        "input_tokens": 100,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1263.753,
+        "model_ms": 917.364
+      },
+      "model": {
+        "text": "The peak number of open cases in these timestamps is ",
+        "input_tokens": 89,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1133.135
+      }
+    },
+    {
+      "id": "combinations-3",
+      "family": "combinations",
+      "expected": "495",
+      "request_sha256": "cab663dadbbdb03ef3e59512a9b6ebd5003fba7bbd0690061042aa5905ab2df0",
+      "plan_status": "PLANNED",
+      "selected": "math.combinatorics_counts",
+      "expected_focus": "math.combinatorics_counts",
+      "mcp_request_bytes": 941,
+      "mcp_reply_bytes": 2463,
+      "projection": {
+        "value": "495",
+        "node_sha256": "fdadea7a6b27c9b84c2ba886fcbfd467cfe2e999f1b058cd1ede424b5c9d3c95",
+        "result_sha256": "ab727b07381148b848742297bc0324d6d25838015103c514a89a06b332ffe3f8",
+        "steps": 1,
+        "ms": 136.876,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "To find the number of combinations of 4 objects chosen from",
+        "input_tokens": 73,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "4",
+        "outcome": "INCORRECT",
+        "ms": 1024.539,
+        "model_ms": 887.663
+      },
+      "model": {
+        "text": "To find the number of combinations of 4 objects chosen from",
+        "input_tokens": 60,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "4",
+        "outcome": "INCORRECT",
+        "ms": 768.056
+      }
+    },
+    {
+      "id": "radix-3",
+      "family": "radix",
+      "expected": "255",
+      "request_sha256": "a8f50215f148a62a39a6a84a0f176b047d1584700f1fc0f1b5a272931b389fe5",
+      "model": {
+        "text": "Base 16: 123456",
+        "input_tokens": 53,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 669.65
+      },
+      "plan_status": "PLANNED",
+      "selected": "math.integer_base_convert",
+      "expected_focus": "math.integer_base_convert",
+      "mcp_request_bytes": 900,
+      "mcp_reply_bytes": 2426,
+      "projection": {
+        "value": "255",
+        "node_sha256": "eda39d188fe44f158e8950258e9f8a51e037a379a5d01a9d8432fc352b611fb0",
+        "result_sha256": "7a1522a38d102604ec0bd41b407cb2026f7151363a33261dadd04a9c93180d06",
+        "steps": 1,
+        "ms": 100.692,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "255.",
+        "input_tokens": 66,
+        "output_tokens": 4,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": "255",
+        "outcome": "CORRECT",
+        "ms": 520.334,
+        "model_ms": 419.642
+      }
+    },
+    {
+      "id": "length-3",
+      "family": "length",
+      "expected": "88.90",
+      "request_sha256": "4dab9465803baffc531f8825d760fd077e5e7637ef7d95ac4617b8b7390df7dd",
+      "plan_status": "PLANNED",
+      "selected": "recipe.unit_report",
+      "expected_focus": "recipe.unit_report",
+      "mcp_request_bytes": 1009,
+      "mcp_reply_bytes": 3981,
+      "projection": {
+        "value": "88.90",
+        "node_sha256": "cb7ed3ca38cfd57d8b9b115b126774d6cd18002240dc2f4eabc1ffb6f57f6e31",
+        "result_sha256": "bcdb0755086afbe9120db28dbb74f9b3f80f8afacf6f2d46c1cf3ed58f102adc",
+        "steps": 3,
+        "ms": 235.765,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "3.5 inches to millimeters = 3.5 mm",
+        "input_tokens": 72,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1209.481,
+        "model_ms": 973.716
+      },
+      "model": {
+        "text": "3.5 inches to millimeters = 3.5 mm",
+        "input_tokens": 57,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 850.046
+      }
+    },
+    {
+      "id": "reading-3",
+      "family": "reading",
+      "expected": "8",
+      "request_sha256": "2fe44bd08ad6392c2fe0051b835bfa3ae9034d416c37c49d871925b63cda6a88",
+      "model": {
+        "text": "At 100 seconds per minute, the text requires",
+        "input_tokens": 81,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "100",
+        "outcome": "INCORRECT",
+        "ms": 733.904
+      },
+      "plan_status": "PLANNED",
+      "selected": "text.reading_estimate",
+      "expected_focus": "text.reading_estimate",
+      "mcp_request_bytes": 1323,
+      "mcp_reply_bytes": 2482,
+      "projection": {
+        "value": "8",
+        "node_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+        "result_sha256": "0283c8a119153048e3f01a9835d106955e67707f5ee6cb9dcde447b05f1446d3",
+        "steps": 1,
+        "ms": 148.32,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "At 100 words per minute, the text requires",
+        "input_tokens": 92,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "100",
+        "outcome": "INCORRECT",
+        "ms": 1129.092,
+        "model_ms": 980.772
+      }
+    },
+    {
+      "id": "calendar-3",
+      "family": "calendar",
+      "expected": "10",
+      "request_sha256": "6b96105764d8b69612835ea336e7e3e8063fc1969f7ed4cd552d78648508af9f",
+      "plan_status": "PLANNED",
+      "selected": "calendar.business_days",
+      "expected_focus": "calendar.business_days",
+      "mcp_request_bytes": 1118,
+      "mcp_reply_bytes": 2640,
+      "projection": {
+        "value": "10",
+        "node_sha256": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+        "result_sha256": "8199766d3afe0f878df64ec715e3a5d23f7271e525f24fb52e5b07ebc94f755c",
+        "steps": 1,
+        "ms": 163.459,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "2026-03-05\n2",
+        "input_tokens": 100,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 986.767,
+        "model_ms": 823.308
+      },
+      "model": {
+        "text": "\"2026-03-05:",
+        "input_tokens": 88,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 802.702
+      }
+    },
+    {
+      "id": "forecast-3",
+      "family": "forecast",
+      "expected": "3",
+      "request_sha256": "70e93d713ae5771b195eb5a3b0416b3518af2d0d5016e5646afa68de63ac5f92",
+      "model": {
+        "text": "To find the mean absolute error (MAE), we need",
+        "input_tokens": 83,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1153.528
+      },
+      "plan_status": "PLANNED",
+      "selected": "ultra.validation.point",
+      "expected_focus": "ultra.validation.point",
+      "mcp_request_bytes": 998,
+      "mcp_reply_bytes": 2421,
+      "projection": {
+        "value": "3",
+        "node_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+        "result_sha256": "3b93a3d05ec9f858d589e53eb924102e3946ba73545c40019ab6d476338a72f6",
+        "steps": 1,
+        "ms": 567.042,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "To find the mean absolute error (MAE), we need",
+        "input_tokens": 94,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1322.649,
+        "model_ms": 755.607
+      }
+    },
+    {
+      "id": "regret-3",
+      "family": "regret",
+      "expected": "9",
+      "request_sha256": "12f659a92c3313c656782de68f026784df3c5c7e053bdde546bd6a5bbebdf84e",
+      "plan_status": "CHOOSE",
+      "selected": null,
+      "expected_focus": "decision.regret",
+      "mcp_request_bytes": 389,
+      "mcp_reply_bytes": 1363,
+      "projection": {
+        "outcome": "UNSELECTED",
+        "ms": 23.902
+      },
+      "assisted": {
+        "outcome": "UNSELECTED",
+        "ms": 23.902
+      },
+      "model": {
+        "text": "The smallest worst-case regret for the payoff rows is",
+        "input_tokens": 129,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 907.534
+      }
+    },
+    {
+      "id": "graph-3",
+      "family": "graph",
+      "expected": "2",
+      "request_sha256": "71f264d253dde64405af55f10f77f44a3128550e36e46f88923e6d8eb5432af6",
+      "model": {
+        "text": "The cycle rank of this connected undirected simple graph with",
+        "input_tokens": 125,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1294.069
+      },
+      "plan_status": "PLANNED",
+      "selected": "recipe.diagram_audit",
+      "expected_focus": "recipe.diagram_audit",
+      "mcp_request_bytes": 1444,
+      "mcp_reply_bytes": 3786,
+      "projection": {
+        "value": "2",
+        "node_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+        "result_sha256": "c649c6a59779d34590ab9480ea2084dfef29328638c771346a33ac763ff8a814",
+        "steps": 6,
+        "ms": 385.876,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The cycle rank of this connected undirected simple graph with",
+        "input_tokens": 136,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1544.698,
+        "model_ms": 1158.822
+      }
+    },
+    {
+      "id": "csv-3",
+      "family": "csv",
+      "expected": "91",
+      "request_sha256": "657b77b1b99abd108fd938c07b086ac3f6d6d5dd493915063548b9de5f75443d",
+      "plan_status": "PLANNED",
+      "selected": "recipe.csv_summary",
+      "expected_focus": "recipe.csv_summary",
+      "mcp_request_bytes": 1157,
+      "mcp_reply_bytes": 4069,
+      "projection": {
+        "value": "91",
+        "node_sha256": "1da51b8d8ff98f6a48f80ae79fe3ca6c26e1abb7b7d125259255d6d2b875ea08",
+        "result_sha256": "bf2cd9d2a96470de1530c45c32f8611a7dc32075c2723f73489b02441d3e7134",
+        "steps": 4,
+        "ms": 343.919,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The sum of cost for group A only in this CSV is",
+        "input_tokens": 98,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1481.77,
+        "model_ms": 1137.851
+      },
+      "model": {
+        "text": "The sum of cost for group A only in this CSV is",
+        "input_tokens": 86,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 896.105
+      }
+    },
+    {
+      "id": "queue-3",
+      "family": "queue",
+      "expected": "4",
+      "request_sha256": "fb514b0775e776bd4707ef5b7747664ef69b8ba0116053ac6dea7d01db14298b",
+      "model": {
+        "text": "The peak number of open cases in these timestamps is ",
+        "input_tokens": 102,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 800.757
+      },
+      "plan_status": "PLANNED",
+      "selected": "process.work_in_progress",
+      "expected_focus": "process.work_in_progress",
+      "mcp_request_bytes": 1781,
+      "mcp_reply_bytes": 2732,
+      "projection": {
+        "value": "4",
+        "node_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+        "result_sha256": "fe06c66f4bfe22f43304b797db31089191324943dc62113530ccd2fa1f16a0bc",
+        "steps": 1,
+        "ms": 129.494,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The peak number of open cases in these timestamps is ",
+        "input_tokens": 113,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1058.531,
+        "model_ms": 929.037
+      }
+    },
+    {
+      "id": "combinations-4",
+      "family": "combinations",
+      "expected": "12870",
+      "request_sha256": "e6d79c957b9dcae83734342a9ef54dfc561252dcf799d4a14f81e510ce48c7b7",
+      "model": {
+        "text": "To find the number of combinations of 8 objects chosen from",
+        "input_tokens": 60,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "8",
+        "outcome": "INCORRECT",
+        "ms": 793.001
+      },
+      "plan_status": "PLANNED",
+      "selected": "math.combinatorics_counts",
+      "expected_focus": "math.combinatorics_counts",
+      "mcp_request_bytes": 945,
+      "mcp_reply_bytes": 2480,
+      "projection": {
+        "value": "12870",
+        "node_sha256": "876ff2061f9d99d06052b468ccf0600e1d2918130bcc1340d846a4103c76e780",
+        "result_sha256": "1fb48846902851363ad0a335847e71215c46a172a171db0daed47c56040a443e",
+        "steps": 1,
+        "ms": 101.85,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "12870.",
+        "input_tokens": 75,
+        "output_tokens": 6,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": "12870",
+        "outcome": "CORRECT",
+        "ms": 609.141,
+        "model_ms": 507.291
+      }
+    },
+    {
+      "id": "radix-4",
+      "family": "radix",
+      "expected": "37",
+      "request_sha256": "406e0574bf2e2b12ba4a40cff50ed7c5638087970f44889e233bc98c8097c663",
+      "plan_status": "PLANNED",
+      "selected": "math.integer_base_convert",
+      "expected_focus": "math.integer_base_convert",
+      "mcp_request_bytes": 912,
+      "mcp_reply_bytes": 2422,
+      "projection": {
+        "value": "37",
+        "node_sha256": "8a0a5cc048b623e4a3277d3c5acac56cd079773ca50a4c0e5f24fa7fd98139ef",
+        "result_sha256": "98b193f29605c6c57549feb12ebcca72e61109129143318acc09b2a86fa7a99d",
+        "steps": 1,
+        "ms": 96.294,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "100101 = 37",
+        "input_tokens": 69,
+        "output_tokens": 10,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 844.015,
+        "model_ms": 747.721
+      },
+      "model": {
+        "text": "100101 is a base 2 integer",
+        "input_tokens": 57,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 839.657
+      }
+    },
+    {
+      "id": "length-4",
+      "family": "length",
+      "expected": "311.150",
+      "request_sha256": "204ae83fb9343d6db60f308a7c8b7744f076a85db112268bfd9148e099c5b447",
+      "model": {
+        "text": "12.25 inches to millimeters = 12",
+        "input_tokens": 59,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 951.705
+      },
+      "plan_status": "PLANNED",
+      "selected": "recipe.unit_report",
+      "expected_focus": "recipe.unit_report",
+      "mcp_request_bytes": 1017,
+      "mcp_reply_bytes": 3996,
+      "projection": {
+        "value": "311.15",
+        "node_sha256": "4922817c95614dd1a6d794fbc20af27350b67a2ff90c0060001820ac1b2a2ace",
+        "result_sha256": "379acd9831c7b225f5b96d83e0dbbc397ff225adab730792090a1f7c5fcc67b5",
+        "steps": 3,
+        "ms": 227.298,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "12.25 inches to millimeters = 12",
+        "input_tokens": 75,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1445.053,
+        "model_ms": 1217.755
+      }
+    },
+    {
+      "id": "reading-4",
+      "family": "reading",
+      "expected": "10",
+      "request_sha256": "ea3191c4c7a9b821e0f31f7504e92478b611d7b231ffe4acf05897ca7f896bff",
+      "plan_status": "PLANNED",
+      "selected": "text.reading_estimate",
+      "expected_focus": "text.reading_estimate",
+      "mcp_request_bytes": 1343,
+      "mcp_reply_bytes": 2483,
+      "projection": {
+        "value": "10",
+        "node_sha256": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+        "result_sha256": "9f77f9a190a243c21c0af9cb026fdab205685d5eaa73abf760786243222f5a67",
+        "steps": 1,
+        "ms": 139.214,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "90 seconds of reading time.",
+        "input_tokens": 95,
+        "output_tokens": 7,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": "90",
+        "outcome": "INCORRECT",
+        "ms": 916.704,
+        "model_ms": 777.49
+      },
+      "model": {
+        "text": "At 90 words per minute, the text requires ",
+        "input_tokens": 83,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "90",
+        "outcome": "INCORRECT",
+        "ms": 897.727
+      }
+    },
+    {
+      "id": "calendar-4",
+      "family": "calendar",
+      "expected": "13",
+      "request_sha256": "d99c9b094d8975a92da9be34a5d10b364ac56f013135aa69911f39903e693911",
+      "model": {
+        "text": "\"2026-04-06:",
+        "input_tokens": 88,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1153.059
+      },
+      "plan_status": "PLANNED",
+      "selected": "calendar.business_days",
+      "expected_focus": "calendar.business_days",
+      "mcp_request_bytes": 1118,
+      "mcp_reply_bytes": 2685,
+      "projection": {
+        "value": "13",
+        "node_sha256": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+        "result_sha256": "a150c067f43dddc5c1b28a88beaad7ed83690c1a069eadbfeaf06f8989ad489a",
+        "steps": 1,
+        "ms": 175.501,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "2026-04-06\n2",
+        "input_tokens": 100,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1261.555,
+        "model_ms": 1086.054
+      }
+    },
+    {
+      "id": "forecast-4",
+      "family": "forecast",
+      "expected": "3",
+      "request_sha256": "bea9a74b9f55ed34ecdd940027a7cf9e3d95f02fe26b3019c0ae78dd35db19ec",
+      "plan_status": "PLANNED",
+      "selected": "ultra.validation.point",
+      "expected_focus": "ultra.validation.point",
+      "mcp_request_bytes": 1094,
+      "mcp_reply_bytes": 2429,
+      "projection": {
+        "value": "3",
+        "node_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+        "result_sha256": "e5e86db967e971c2fb1d9cb86c6f289319c26898f96d22c481dc929d14ef2e92",
+        "steps": 1,
+        "ms": 466.526,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "To find the mean absolute error (MAE), we need",
+        "input_tokens": 122,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1700.859,
+        "model_ms": 1234.333
+      },
+      "model": {
+        "text": "To find the mean absolute error (MAE), we need",
+        "input_tokens": 111,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1473.752
+      }
+    },
+    {
+      "id": "regret-4",
+      "family": "regret",
+      "expected": "13",
+      "request_sha256": "8fa2a3fe93005a25a34a01228e52e4424efcd9f6c9cb69e9c64c861d94c1eef2",
+      "model": {
+        "text": "The smallest worst-case regret for the payoff rows is",
+        "input_tokens": 101,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1617.728
+      },
+      "plan_status": "CHOOSE",
+      "selected": null,
+      "expected_focus": "decision.regret",
+      "mcp_request_bytes": 341,
+      "mcp_reply_bytes": 1363,
+      "projection": {
+        "outcome": "UNSELECTED",
+        "ms": 33.999
+      },
+      "assisted": {
+        "outcome": "UNSELECTED",
+        "ms": 33.999
+      }
+    },
+    {
+      "id": "graph-4",
+      "family": "graph",
+      "expected": "3",
+      "request_sha256": "4cde83a7a82314850dde05f0f19396cf38aa89a2bc12e752b3d53b1eb1c55b7a",
+      "plan_status": "PLANNED",
+      "selected": "recipe.diagram_audit",
+      "expected_focus": "recipe.diagram_audit",
+      "mcp_request_bytes": 1550,
+      "mcp_reply_bytes": 3862,
+      "projection": {
+        "value": "3",
+        "node_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+        "result_sha256": "1a9b590f4cc889f09bdd63c8fa8eaa73b02a9f24b0d2f19976ba4035f7039307",
+        "steps": 6,
+        "ms": 470.657,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The cycle rank of this connected undirected simple graph with",
+        "input_tokens": 151,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1827.152,
+        "model_ms": 1356.495
+      },
+      "model": {
+        "text": "The cycle rank of this connected undirected simple graph with",
+        "input_tokens": 140,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1156.407
+      }
+    },
+    {
+      "id": "csv-4",
+      "family": "csv",
+      "expected": "221",
+      "request_sha256": "c4e2161f5a5cbc45f0735f3939c31dc0bd5333ded8b33c7f6b305015d0c2bc83",
+      "model": {
+        "text": "The sum of cost for group A only in this CSV is",
+        "input_tokens": 91,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1246.679
+      },
+      "plan_status": "PLANNED",
+      "selected": "recipe.csv_summary",
+      "expected_focus": "recipe.csv_summary",
+      "mcp_request_bytes": 1181,
+      "mcp_reply_bytes": 4041,
+      "projection": {
+        "value": "221",
+        "node_sha256": "67e9c3acebb154a282f326d4ff1951cd1f342e58e74d562b556b517da5e56132",
+        "result_sha256": "3398a103b51b375dd34d7754c36fc9eece47bc10e05a4737d558cd5f220e7c8e",
+        "steps": 4,
+        "ms": 480.97,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The sum of cost for group A only in this CSV is",
+        "input_tokens": 104,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1407.852,
+        "model_ms": 926.882
+      }
+    },
+    {
+      "id": "queue-4",
+      "family": "queue",
+      "expected": "4",
+      "request_sha256": "ad42f6dab1f70256b815898e5e4664d27a4ec31015eab0ecd509cc8f255482eb",
+      "plan_status": "PLANNED",
+      "selected": "process.work_in_progress",
+      "expected_focus": "process.work_in_progress",
+      "mcp_request_bytes": 1919,
+      "mcp_reply_bytes": 2877,
+      "projection": {
+        "value": "4",
+        "node_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+        "result_sha256": "68306baf8da02941a7ad5e076aa0eb0d3c5dcf4d152c993a099a1e2211eb4e00",
+        "steps": 1,
+        "ms": 175.767,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The peak number of open cases in these timestamps is ",
+        "input_tokens": 115,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1107.996,
+        "model_ms": 932.229
+      },
+      "model": {
+        "text": "The peak number of open cases in these timestamps is ",
+        "input_tokens": 104,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 892.817
+      }
+    },
+    {
+      "id": "combinations-5",
+      "family": "combinations",
+      "expected": "17550",
+      "request_sha256": "45088d7445c247e8505d1c1c4c2c5f0dfccb182562d461685eaf35ea0bcd51aa",
+      "plan_status": "PLANNED",
+      "selected": "math.combinatorics_counts",
+      "expected_focus": "math.combinatorics_counts",
+      "mcp_request_bytes": 945,
+      "mcp_reply_bytes": 2492,
+      "projection": {
+        "value": "17550",
+        "node_sha256": "769fd239ec488be5a8c09957c4fa84305b22dfc63336e821cb253dcadd7d3364",
+        "result_sha256": "bcb80a92dd7a6ec304ea53ec4c7f31dede57bb8649598438c18c6283fcfc2105",
+        "steps": 1,
+        "ms": 154.72,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "17550.",
+        "input_tokens": 75,
+        "output_tokens": 6,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": "17550",
+        "outcome": "CORRECT",
+        "ms": 690.182,
+        "model_ms": 535.462
+      },
+      "model": {
+        "text": "To find the number of combinations of 4 objects chosen from",
+        "input_tokens": 60,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "4",
+        "outcome": "INCORRECT",
+        "ms": 663.12
+      }
+    },
+    {
+      "id": "radix-5",
+      "family": "radix",
+      "expected": "435",
+      "request_sha256": "51d677801f681de22f00844fec8fd94c51ea8adfa10416737bec60ec16425721",
+      "model": {
+        "text": "1B3 is a base 16 integer, and",
+        "input_tokens": 55,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 667.406
+      },
+      "plan_status": "PLANNED",
+      "selected": "math.integer_base_convert",
+      "expected_focus": "math.integer_base_convert",
+      "mcp_request_bytes": 904,
+      "mcp_reply_bytes": 2426,
+      "projection": {
+        "value": "435",
+        "node_sha256": "e7113d73469aa3a72089472b8dea821375bd0e46413e324aaab074ef6495ec60",
+        "result_sha256": "e029b66f2fd607e30785fecbae1281ba5ad3580e4517e32e598dd3649425d3ec",
+        "steps": 1,
+        "ms": 93.542,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "1B3 is 435.",
+        "input_tokens": 68,
+        "output_tokens": 9,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 787.036,
+        "model_ms": 693.494
+      }
+    },
+    {
+      "id": "length-5",
+      "family": "length",
+      "expected": "452.12",
+      "request_sha256": "db629da595bac7a79233d241867252d35ef51c00582c9c69d679ccb771f4c974",
+      "plan_status": "PLANNED",
+      "selected": "recipe.unit_report",
+      "expected_focus": "recipe.unit_report",
+      "mcp_request_bytes": 1013,
+      "mcp_reply_bytes": 3997,
+      "projection": {
+        "value": "452.12",
+        "node_sha256": "e3312bc8e28ad6475b22472763077d03c8dbbf2ddd7e34c1762b1e1668b1ab31",
+        "result_sha256": "f5c9237106a25fa890b1153fad7d0d3bd641ef6abf8db822b91dba3246a3ccb1",
+        "steps": 3,
+        "ms": 264.037,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "17.8 inches to millimeters = 17.",
+        "input_tokens": 74,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1135.642,
+        "model_ms": 871.605
+      },
+      "model": {
+        "text": "17.8 inches to millimeters = 17.",
+        "input_tokens": 58,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 839.967
+      }
+    },
+    {
+      "id": "reading-5",
+      "family": "reading",
+      "expected": "8",
+      "request_sha256": "7b9ee63ec36054ac0284c07e78766ae48f6fb8c372d39d554c0ee8482bce5743",
+      "model": {
+        "text": "At 140 words per minute, the text requires",
+        "input_tokens": 86,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "140",
+        "outcome": "INCORRECT",
+        "ms": 780.176
+      },
+      "plan_status": "PLANNED",
+      "selected": "text.reading_estimate",
+      "expected_focus": "text.reading_estimate",
+      "mcp_request_bytes": 1387,
+      "mcp_reply_bytes": 2482,
+      "projection": {
+        "value": "8",
+        "node_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+        "result_sha256": "4cde6faaede9a79a3332d2857be8db216f3d320da23723ddd7a8bd865423bbb2",
+        "steps": 1,
+        "ms": 157.311,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "At 140 words per minute, the text requires",
+        "input_tokens": 97,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "140",
+        "outcome": "INCORRECT",
+        "ms": 972.963,
+        "model_ms": 815.652
+      }
+    },
+    {
+      "id": "calendar-5",
+      "family": "calendar",
+      "expected": "16",
+      "request_sha256": "6a97971070c76048a018fc7a4113ecb3bf83dd6ceb0c6c9e91f413b849eedbb8",
+      "plan_status": "PLANNED",
+      "selected": "calendar.business_days",
+      "expected_focus": "calendar.business_days",
+      "mcp_request_bytes": 1118,
+      "mcp_reply_bytes": 2730,
+      "projection": {
+        "value": "16",
+        "node_sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+        "result_sha256": "e7441e942d7896f1a3c9ee16e2d38456d11a00240478c5f7ba64c23954fb2be8",
+        "steps": 1,
+        "ms": 104.349,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "2026-05-07\n2",
+        "input_tokens": 100,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 969.256,
+        "model_ms": 864.907
+      },
+      "model": {
+        "text": "\"2026-05-07:",
+        "input_tokens": 88,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 841.19
+      }
+    },
+    {
+      "id": "forecast-5",
+      "family": "forecast",
+      "expected": "2.75",
+      "request_sha256": "0297fa7ddc8225b296f331711038345177c79042e88a1f16d87fa0fb2c90690e",
+      "model": {
+        "text": "To find the mean absolute error (MAE), we need",
+        "input_tokens": 115,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 783.992
+      },
+      "plan_status": "PLANNED",
+      "selected": "ultra.validation.point",
+      "expected_focus": "ultra.validation.point",
+      "mcp_request_bytes": 1110,
+      "mcp_reply_bytes": 2443,
+      "projection": {
+        "value": "2.75",
+        "node_sha256": "73af98c887a3fd39bb0bf46ca51699e9c8c250db05a7452ee522614ff657b886",
+        "result_sha256": "2b5465d8477ca72d7749d30aa444350760d25541a0084ccdcf3573052d2e1cda",
+        "steps": 1,
+        "ms": 326.89,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "To find the mean absolute error (MAE), we need",
+        "input_tokens": 129,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1270.842,
+        "model_ms": 943.952
+      }
+    },
+    {
+      "id": "regret-5",
+      "family": "regret",
+      "expected": "8",
+      "request_sha256": "2d53f6daec95aa707b5b5d99ca164135d60511dad763a449e18e4377ade63a4d",
+      "plan_status": "CHOOSE",
+      "selected": null,
+      "expected_focus": "decision.regret",
+      "mcp_request_bytes": 392,
+      "mcp_reply_bytes": 1363,
+      "projection": {
+        "outcome": "UNSELECTED",
+        "ms": 33.279
+      },
+      "assisted": {
+        "outcome": "UNSELECTED",
+        "ms": 33.279
+      },
+      "model": {
+        "text": "The smallest worst-case regret for the payoff rows is",
+        "input_tokens": 128,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 892.465
+      }
+    },
+    {
+      "id": "graph-5",
+      "family": "graph",
+      "expected": "4",
+      "request_sha256": "4c1a203cc505fd52f516f4033c766e8dc3d1bdf868ca3a8dce35a76c35a09c11",
+      "model": {
+        "text": "The cycle rank of this connected undirected simple graph with",
+        "input_tokens": 155,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1060.629
+      },
+      "plan_status": "PLANNED",
+      "selected": "recipe.diagram_audit",
+      "expected_focus": "recipe.diagram_audit",
+      "mcp_request_bytes": 1656,
+      "mcp_reply_bytes": 3942,
+      "projection": {
+        "value": "4",
+        "node_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+        "result_sha256": "f6c2da7a13372b1d0eab5a51fa7637f8f6fb33437ec314b5b733d290f0b36dec",
+        "steps": 6,
+        "ms": 355.832,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The cycle rank of this connected undirected simple graph with",
+        "input_tokens": 166,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1560.684,
+        "model_ms": 1204.852
+      }
+    },
+    {
+      "id": "csv-5",
+      "family": "csv",
+      "expected": "259",
+      "request_sha256": "bf7901fabbecec2bda9428f46492a67b20007bdae6f72a342c08dfa4a644b0ae",
+      "plan_status": "PLANNED",
+      "selected": "recipe.csv_summary",
+      "expected_focus": "recipe.csv_summary",
+      "mcp_request_bytes": 1209,
+      "mcp_reply_bytes": 4047,
+      "projection": {
+        "value": "259",
+        "node_sha256": "7c252ab334fb8fd88e8242c4972c21db9c7ce0b47c9acc4ebfe40c14614cb734",
+        "result_sha256": "8e0801d4b06d8d0b2888b9d37f74e804e28a9941c43d4eb164cd7b8eae71116d",
+        "steps": 4,
+        "ms": 330.34,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The sum of cost for group A only in this CSV is",
+        "input_tokens": 110,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1156.666,
+        "model_ms": 826.326
+      },
+      "model": {
+        "text": "The sum of cost for group A is 31 +",
+        "input_tokens": 97,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "31",
+        "outcome": "INCORRECT",
+        "ms": 1057.463
+      }
+    },
+    {
+      "id": "queue-5",
+      "family": "queue",
+      "expected": "4",
+      "request_sha256": "6da6c424329b6324ec913d64c4f76ad97fbd682c584471695638c41d3df5d704",
+      "model": {
+        "text": "The peak number of open cases in these timestamps is ",
+        "input_tokens": 110,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 856.485
+      },
+      "plan_status": "PLANNED",
+      "selected": "process.work_in_progress",
+      "expected_focus": "process.work_in_progress",
+      "mcp_request_bytes": 2073,
+      "mcp_reply_bytes": 2896,
+      "projection": {
+        "value": "4",
+        "node_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+        "result_sha256": "52252f8c8c6fba35aa55b804fc544da6a0368946938ff4e0731e05370c1285a8",
+        "steps": 1,
+        "ms": 174.343,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The peak number of open cases in these timestamps is ",
+        "input_tokens": 121,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1185.967,
+        "model_ms": 1011.624
+      }
+    },
+    {
+      "id": "combinations-6",
+      "family": "combinations",
+      "expected": "2598960",
+      "request_sha256": "e79bfb7771398bb2a61c92afbca603f817ae88bcc3c6722c234fbbd89c837ab4",
+      "model": {
+        "text": "To find the number of combinations of 5 objects chosen from",
+        "input_tokens": 60,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "5",
+        "outcome": "INCORRECT",
+        "ms": 691.234
+      },
+      "plan_status": "PLANNED",
+      "selected": "math.combinatorics_counts",
+      "expected_focus": "math.combinatorics_counts",
+      "mcp_request_bytes": 945,
+      "mcp_reply_bytes": 2538,
+      "projection": {
+        "value": "2598960",
+        "node_sha256": "4184ea91187f09dd92874d99b815e6e8be4d4279a45487f5734a3597e686437a",
+        "result_sha256": "09a8c155a532838a05030ecbf181e47fc8debf9fcbbc112ced643e9013f9d906",
+        "steps": 1,
+        "ms": 111.593,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "To find the number of combinations of 5 objects chosen from",
+        "input_tokens": 77,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "5",
+        "outcome": "INCORRECT",
+        "ms": 804.549,
+        "model_ms": 692.956
+      }
+    },
+    {
+      "id": "radix-6",
+      "family": "radix",
+      "expected": "3601",
+      "request_sha256": "c7c55f24235198a7f0ed137f399856ffeb7d1fad2603d769f7cb0a407b597a1f",
+      "plan_status": "PLANNED",
+      "selected": "math.integer_base_convert",
+      "expected_focus": "math.integer_base_convert",
+      "mcp_request_bytes": 904,
+      "mcp_reply_bytes": 2428,
+      "projection": {
+        "value": "3601",
+        "node_sha256": "dd6e0aaa6404540efa35133d86d6bad18013b4901b321689c2203b942f7c13d9",
+        "result_sha256": "a8acf664676a14e888ea8453b2e463d29d015d5827f60a3e9247a82b4d86d84d",
+        "steps": 1,
+        "ms": 89.801,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "7021.",
+        "input_tokens": 69,
+        "output_tokens": 5,
+        "finish": "STOP",
+        "used_tools": false,
+        "parsed": "7021",
+        "outcome": "INCORRECT",
+        "ms": 659.839,
+        "model_ms": 570.038
+      },
+      "model": {
+        "text": "7021 is a base 8 integer, and",
+        "input_tokens": 55,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 792.519
+      }
+    },
+    {
+      "id": "length-6",
+      "family": "length",
+      "expected": "2660.650",
+      "request_sha256": "457f3fea50beaebf64c4409c3897067b1534a2c854c60d55d99a6785ff08b532",
+      "model": {
+        "text": "104.75 inches to millimeters = 1",
+        "input_tokens": 60,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 713.642
+      },
+      "plan_status": "PLANNED",
+      "selected": "recipe.unit_report",
+      "expected_focus": "recipe.unit_report",
+      "mcp_request_bytes": 1021,
+      "mcp_reply_bytes": 4008,
+      "projection": {
+        "value": "2660.65",
+        "node_sha256": "e259f9fccbcbd17c2dd69ce5dd66b1a9c11a0bd07664df462d74cc5ab8595046",
+        "result_sha256": "3a93b5cba42975dafaa1957dfc615d75827939a22a12becd8f3fe4349811c406",
+        "steps": 3,
+        "ms": 376.305,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "104.75 inches to millimeters = 1",
+        "input_tokens": 77,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1194.874,
+        "model_ms": 818.569
+      }
+    },
+    {
+      "id": "reading-6",
+      "family": "reading",
+      "expected": "8",
+      "request_sha256": "4466b25586d6f2b098924c36c3796798e91cf7e9dd0bfc5fd01f4cd8701f4ff8",
+      "plan_status": "PLANNED",
+      "selected": "text.reading_estimate",
+      "expected_focus": "text.reading_estimate",
+      "mcp_request_bytes": 1471,
+      "mcp_reply_bytes": 2482,
+      "projection": {
+        "value": "8",
+        "node_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+        "result_sha256": "54d310b867ab87b26609bb92057cb9ebfbe91f1b545fc5f0716c55bd0fbaaf54",
+        "steps": 1,
+        "ms": 101.818,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "At 175 words per minute, the text requires",
+        "input_tokens": 101,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "175",
+        "outcome": "INCORRECT",
+        "ms": 1196.365,
+        "model_ms": 1094.547
+      },
+      "model": {
+        "text": "At 175 words per minute, the text requires",
+        "input_tokens": 90,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "175",
+        "outcome": "INCORRECT",
+        "ms": 746.699
+      }
+    },
+    {
+      "id": "calendar-6",
+      "family": "calendar",
+      "expected": "19",
+      "request_sha256": "a31de4ac887617cf9fd36bb501af236335d6de212b02c0b36b500c1838f1dd00",
+      "model": {
+        "text": "\"2026-06-08:",
+        "input_tokens": 88,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 729.596
+      },
+      "plan_status": "PLANNED",
+      "selected": "calendar.business_days",
+      "expected_focus": "calendar.business_days",
+      "mcp_request_bytes": 1118,
+      "mcp_reply_bytes": 2775,
+      "projection": {
+        "value": "19",
+        "node_sha256": "9400f1b21cb527d7fa3d3eabba93557a18ebe7a2ca4e471cfe5e4c5b4ca7f767",
+        "result_sha256": "4dce9a8ce9d51ba1124e8034b6d9d5c22fe6937e1204057ba752416b0aefc69b",
+        "steps": 1,
+        "ms": 146.29,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "2026-06-08\n2",
+        "input_tokens": 100,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1065.957,
+        "model_ms": 919.667
+      }
+    },
+    {
+      "id": "forecast-6",
+      "family": "forecast",
+      "expected": "2.5",
+      "request_sha256": "e133dfa11719cb817d7aa9df7ebd9275616d53c426b35909013a7b0964d45f45",
+      "plan_status": "PLANNED",
+      "selected": "ultra.validation.point",
+      "expected_focus": "ultra.validation.point",
+      "mcp_request_bytes": 1094,
+      "mcp_reply_bytes": 2420,
+      "projection": {
+        "value": "2.5",
+        "node_sha256": "b8736b999909049671d0ea075a42b308a5fbe2df1854899123fe09eb0ee9de61",
+        "result_sha256": "7d1901393fbb87fe1f964787199119e5539d667e5598fd90e2052bc6ed6a2f22",
+        "steps": 1,
+        "ms": 468.206,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "To find the mean absolute error (MAE), we need",
+        "input_tokens": 124,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1996.926,
+        "model_ms": 1528.72
+      },
+      "model": {
+        "text": "To find the mean absolute error (MAE), we need",
+        "input_tokens": 111,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 934.628
+      }
+    },
+    {
+      "id": "regret-6",
+      "family": "regret",
+      "expected": "7",
+      "request_sha256": "51be81009ac0b30fbda4e1f7ea0764846c98b554462743efef3c8489f646ecc0",
+      "model": {
+        "text": "The smallest worst-case regret for the payoff rows is",
+        "input_tokens": 145,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1073.32
+      },
+      "plan_status": "CHOOSE",
+      "selected": null,
+      "expected_focus": "decision.regret",
+      "mcp_request_bytes": 421,
+      "mcp_reply_bytes": 1363,
+      "projection": {
+        "outcome": "UNSELECTED",
+        "ms": 15.693
+      },
+      "assisted": {
+        "outcome": "UNSELECTED",
+        "ms": 15.693
+      }
+    },
+    {
+      "id": "graph-6",
+      "family": "graph",
+      "expected": "5",
+      "request_sha256": "fb831ed6c771665296cf910bcf3b71fa9728221395caa70263dbd4f703a0ee2c",
+      "plan_status": "PLANNED",
+      "selected": "recipe.diagram_audit",
+      "expected_focus": "recipe.diagram_audit",
+      "mcp_request_bytes": 1762,
+      "mcp_reply_bytes": 4018,
+      "projection": {
+        "value": "5",
+        "node_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+        "result_sha256": "252aa3b50275789ccbc77b626e189e475964707b46290dc27df3f4774c0789e3",
+        "steps": 6,
+        "ms": 464.644,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The cycle rank of this connected undirected simple graph with",
+        "input_tokens": 181,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1937.702,
+        "model_ms": 1473.058
+      },
+      "model": {
+        "text": "The cycle rank of this connected undirected simple graph with",
+        "input_tokens": 170,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1085.608
+      }
+    },
+    {
+      "id": "csv-6",
+      "family": "csv",
+      "expected": "121",
+      "request_sha256": "22f2a2efe13098f0d6892e165c2212a3fa0f3fa0b62e4e38a833240b38909dd9",
+      "model": {
+        "text": "The sum of cost for group A is 11 +",
+        "input_tokens": 100,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": "11",
+        "outcome": "INCORRECT",
+        "ms": 919.62
+      },
+      "plan_status": "PLANNED",
+      "selected": "recipe.csv_summary",
+      "expected_focus": "recipe.csv_summary",
+      "mcp_request_bytes": 1225,
+      "mcp_reply_bytes": 4058,
+      "projection": {
+        "value": "121",
+        "node_sha256": "89aa1e580023722db67646e8149eb246c748e180e34a1cf679ab0b41a416d904",
+        "result_sha256": "710869b9baea3537fe3ebdf0d724274b65e3afc91969a2015f8094574d492884",
+        "steps": 4,
+        "ms": 560.02,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The sum of cost for group A only in this CSV is",
+        "input_tokens": 113,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1455.856,
+        "model_ms": 895.836
+      }
+    },
+    {
+      "id": "queue-6",
+      "family": "queue",
+      "expected": "5",
+      "request_sha256": "19fb51a753da2a93c66cddcd7866bc7c3db398ab6bd4a1503eafb58542ea15fc",
+      "plan_status": "PLANNED",
+      "selected": "process.work_in_progress",
+      "expected_focus": "process.work_in_progress",
+      "mcp_request_bytes": 2239,
+      "mcp_reply_bytes": 2976,
+      "projection": {
+        "value": "5",
+        "node_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+        "result_sha256": "9645c53b21e2a873fb344509fdf67527b81cacf906949966684e2672dd06f2bc",
+        "steps": 1,
+        "ms": 227.276,
+        "outcome": "CORRECT"
+      },
+      "assisted": {
+        "text": "The peak number of open cases in these timestamps is ",
+        "input_tokens": 130,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 1381.157,
+        "model_ms": 1153.881
+      },
+      "model": {
+        "text": "The peak number of open cases in these timestamps is ",
+        "input_tokens": 119,
+        "output_tokens": 12,
+        "finish": "LENGTH",
+        "used_tools": false,
+        "parsed": null,
+        "outcome": "NO_SINGLE_NUMBER",
+        "ms": 821.991
+      }
+    }
+  ]
+}

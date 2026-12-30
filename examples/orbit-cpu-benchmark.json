@@ -1,0 +1,1819 @@
+[
+  {
+    "id": "combinations-1",
+    "family": "combinations",
+    "request": {
+      "task": "How many combinations of 2 objects can be chosen from 5 distinct objects without regard to order?",
+      "inputs": {
+        "n": 5,
+        "k": 2
+      },
+      "path": [
+        "combinations_exact"
+      ]
+    },
+    "permitted_focus": "math.combinatorics_counts",
+    "expected": "10"
+  },
+  {
+    "id": "radix-1",
+    "family": "radix",
+    "request": {
+      "task": "Convert the base 2 integer 101 to a decimal integer.",
+      "inputs": {
+        "value": "101",
+        "from_base": 2,
+        "to_base": 10
+      },
+      "path": [
+        "converted"
+      ]
+    },
+    "permitted_focus": "math.integer_base_convert",
+    "expected": "5"
+  },
+  {
+    "id": "length-1",
+    "family": "length",
+    "request": {
+      "task": "Convert 1 inches to millimeters. Give the exact result to two decimal places.",
+      "inputs": {
+        "from_unit": "in",
+        "to_unit": "mm",
+        "value": "1",
+        "places": 2
+      },
+      "path": [
+        "conversion",
+        "converted",
+        "display"
+      ]
+    },
+    "permitted_focus": "recipe.unit_report",
+    "expected": "25.4"
+  },
+  {
+    "id": "reading-1",
+    "family": "reading",
+    "request": {
+      "task": "At 60 words per minute, how many seconds of reading time does the following text require, rounded up to a whole second? Text: A silver bird sings",
+      "inputs": {
+        "text": "A silver bird sings",
+        "words_per_minute": 60
+      },
+      "path": [
+        "seconds_rounded_up"
+      ]
+    },
+    "permitted_focus": "text.reading_estimate",
+    "expected": "4"
+  },
+  {
+    "id": "calendar-1",
+    "family": "calendar",
+    "request": {
+      "task": "Count business days from 2026-01-03 through 2026-01-08 inclusive. Exclude Saturday, Sunday and the holiday 2026-01-06.",
+      "inputs": {
+        "start": "2026-01-03",
+        "end": "2026-01-08",
+        "weekend": [
+          5,
+          6
+        ],
+        "holidays": [
+          "2026-01-06"
+        ]
+      },
+      "path": [
+        "business_days"
+      ]
+    },
+    "permitted_focus": "calendar.business_days",
+    "expected": "3"
+  },
+  {
+    "id": "forecast-1",
+    "family": "forecast",
+    "request": {
+      "task": "Find the mean absolute error (MAE) between actual [8, 15, 16, 13] and predicted [9, 18, 20, 12].",
+      "inputs": {
+        "actual": [
+          8,
+          15,
+          16,
+          13
+        ],
+        "predicted": [
+          9,
+          18,
+          20,
+          12
+        ]
+      },
+      "path": [
+        "mae"
+      ]
+    },
+    "permitted_focus": "ultra.validation.point",
+    "expected": "2.25"
+  },
+  {
+    "id": "regret-1",
+    "family": "regret",
+    "request": {
+      "task": "Find the smallest worst-case regret for these payoff rows [[11, 20], [18, 4], [8, 14]]. Regret is the best in each column minus the entry. Return the minimum of the row maxima.",
+      "inputs": {
+        "payoffs": [
+          [
+            11,
+            20
+          ],
+          [
+            18,
+            4
+          ],
+          [
+            8,
+            14
+          ]
+        ]
+      },
+      "path": [
+        "value"
+      ]
+    },
+    "permitted_focus": "decision.regret",
+    "expected": "7"
+  },
+  {
+    "id": "graph-1",
+    "family": "graph",
+    "request": {
+      "task": "What is the cycle rank of this connected undirected simple graph with nodes ['A', 'B', 'C', 'D'] and edges [['A', 'B'], ['B', 'C'], ['C', 'D']]? Use edges minus nodes plus one.",
+      "inputs": {
+        "diagram": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "edges": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "D"
+            ]
+          ]
+        }
+      },
+      "path": [
+        "forest",
+        "cycle_rank"
+      ]
+    },
+    "permitted_focus": "recipe.diagram_audit",
+    "expected": "0"
+  },
+  {
+    "id": "csv-1",
+    "family": "csv",
+    "request": {
+      "task": "What is the sum of cost for group A only in this CSV?\ngroup,cost\nA,12\nB,53\nA,89\nB,23",
+      "inputs": {
+        "csv": "group,cost\nA,12\nB,53\nA,89\nB,23",
+        "types": [
+          "text",
+          "integer"
+        ],
+        "group_by": [
+          "group"
+        ],
+        "measure": "cost"
+      },
+      "path": [
+        "groups",
+        0,
+        "sum"
+      ]
+    },
+    "permitted_focus": "recipe.csv_summary",
+    "expected": "101"
+  },
+  {
+    "id": "queue-1",
+    "family": "queue",
+    "request": {
+      "task": "What is the peak number of open cases in these timestamped events [[2, 8], [4, 10], [1, 5]]? Each interval includes its start but excludes its end.",
+      "inputs": {
+        "events": [
+          {
+            "case": "0",
+            "task": "work",
+            "start": 2,
+            "end": 8,
+            "resource": null,
+            "row": 0
+          },
+          {
+            "case": "1",
+            "task": "work",
+            "start": 4,
+            "end": 10,
+            "resource": null,
+            "row": 1
+          },
+          {
+            "case": "2",
+            "task": "work",
+            "start": 1,
+            "end": 5,
+            "resource": null,
+            "row": 2
+          }
+        ]
+      },
+      "path": [
+        "peak"
+      ]
+    },
+    "permitted_focus": "process.work_in_progress",
+    "expected": "3"
+  },
+  {
+    "id": "combinations-2",
+    "family": "combinations",
+    "request": {
+      "task": "How many combinations of 3 objects can be chosen from 8 distinct objects without regard to order?",
+      "inputs": {
+        "n": 8,
+        "k": 3
+      },
+      "path": [
+        "combinations_exact"
+      ]
+    },
+    "permitted_focus": "math.combinatorics_counts",
+    "expected": "56"
+  },
+  {
+    "id": "radix-2",
+    "family": "radix",
+    "request": {
+      "task": "Convert the base 8 integer 27 to a decimal integer.",
+      "inputs": {
+        "value": "27",
+        "from_base": 8,
+        "to_base": 10
+      },
+      "path": [
+        "converted"
+      ]
+    },
+    "permitted_focus": "math.integer_base_convert",
+    "expected": "23"
+  },
+  {
+    "id": "length-2",
+    "family": "length",
+    "request": {
+      "task": "Convert 2 inches to millimeters. Give the exact result to two decimal places.",
+      "inputs": {
+        "from_unit": "in",
+        "to_unit": "mm",
+        "value": "2",
+        "places": 2
+      },
+      "path": [
+        "conversion",
+        "converted",
+        "display"
+      ]
+    },
+    "permitted_focus": "recipe.unit_report",
+    "expected": "50.8"
+  },
+  {
+    "id": "reading-2",
+    "family": "reading",
+    "request": {
+      "task": "At 120 words per minute, how many seconds of reading time does the following text require, rounded up to a whole second? Text: We saw four children playing under an oak tree",
+      "inputs": {
+        "text": "We saw four children playing under an oak tree",
+        "words_per_minute": 120
+      },
+      "path": [
+        "seconds_rounded_up"
+      ]
+    },
+    "permitted_focus": "text.reading_estimate",
+    "expected": "5"
+  },
+  {
+    "id": "calendar-2",
+    "family": "calendar",
+    "request": {
+      "task": "Count business days from 2026-02-04 through 2026-02-13 inclusive. Exclude Saturday, Sunday and the holiday 2026-02-07.",
+      "inputs": {
+        "start": "2026-02-04",
+        "end": "2026-02-13",
+        "weekend": [
+          5,
+          6
+        ],
+        "holidays": [
+          "2026-02-07"
+        ]
+      },
+      "path": [
+        "business_days"
+      ]
+    },
+    "permitted_focus": "calendar.business_days",
+    "expected": "8"
+  },
+  {
+    "id": "forecast-2",
+    "family": "forecast",
+    "request": {
+      "task": "Find the mean absolute error (MAE) between actual [17, 18, 11, 14] and predicted [15, 19, 12, 15].",
+      "inputs": {
+        "actual": [
+          17,
+          18,
+          11,
+          14
+        ],
+        "predicted": [
+          15,
+          19,
+          12,
+          15
+        ]
+      },
+      "path": [
+        "mae"
+      ]
+    },
+    "permitted_focus": "ultra.validation.point",
+    "expected": "1.25"
+  },
+  {
+    "id": "regret-2",
+    "family": "regret",
+    "request": {
+      "task": "Find the smallest worst-case regret for these payoff rows [[7, 15, 4], [17, 10, 15], [6, 9, 4]]. Regret is the best in each column minus the entry. Return the minimum of the row maxima.",
+      "inputs": {
+        "payoffs": [
+          [
+            7,
+            15,
+            4
+          ],
+          [
+            17,
+            10,
+            15
+          ],
+          [
+            6,
+            9,
+            4
+          ]
+        ]
+      },
+      "path": [
+        "value"
+      ]
+    },
+    "permitted_focus": "decision.regret",
+    "expected": "5"
+  },
+  {
+    "id": "graph-2",
+    "family": "graph",
+    "request": {
+      "task": "What is the cycle rank of this connected undirected simple graph with nodes ['A', 'B', 'C', 'D', 'E'] and edges [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'E'], ['A', 'D']]? Use edges minus nodes plus one.",
+      "inputs": {
+        "diagram": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "edges": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "D",
+              "E"
+            ],
+            [
+              "A",
+              "D"
+            ]
+          ]
+        }
+      },
+      "path": [
+        "forest",
+        "cycle_rank"
+      ]
+    },
+    "permitted_focus": "recipe.diagram_audit",
+    "expected": "1"
+  },
+  {
+    "id": "csv-2",
+    "family": "csv",
+    "request": {
+      "task": "What is the sum of cost for group A only in this CSV?\ngroup,cost\nA,32\nB,35\nA,17\nB,13\nA,16",
+      "inputs": {
+        "csv": "group,cost\nA,32\nB,35\nA,17\nB,13\nA,16",
+        "types": [
+          "text",
+          "integer"
+        ],
+        "group_by": [
+          "group"
+        ],
+        "measure": "cost"
+      },
+      "path": [
+        "groups",
+        0,
+        "sum"
+      ]
+    },
+    "permitted_focus": "recipe.csv_summary",
+    "expected": "65"
+  },
+  {
+    "id": "queue-2",
+    "family": "queue",
+    "request": {
+      "task": "What is the peak number of open cases in these timestamped events [[0, 6], [9, 13], [0, 7], [4, 12]]? Each interval includes its start but excludes its end.",
+      "inputs": {
+        "events": [
+          {
+            "case": "0",
+            "task": "work",
+            "start": 0,
+            "end": 6,
+            "resource": null,
+            "row": 0
+          },
+          {
+            "case": "1",
+            "task": "work",
+            "start": 9,
+            "end": 13,
+            "resource": null,
+            "row": 1
+          },
+          {
+            "case": "2",
+            "task": "work",
+            "start": 0,
+            "end": 7,
+            "resource": null,
+            "row": 2
+          },
+          {
+            "case": "3",
+            "task": "work",
+            "start": 4,
+            "end": 12,
+            "resource": null,
+            "row": 3
+          }
+        ]
+      },
+      "path": [
+        "peak"
+      ]
+    },
+    "permitted_focus": "process.work_in_progress",
+    "expected": "3"
+  },
+  {
+    "id": "combinations-3",
+    "family": "combinations",
+    "request": {
+      "task": "How many combinations of 4 objects can be chosen from 12 distinct objects without regard to order?",
+      "inputs": {
+        "n": 12,
+        "k": 4
+      },
+      "path": [
+        "combinations_exact"
+      ]
+    },
+    "permitted_focus": "math.combinatorics_counts",
+    "expected": "495"
+  },
+  {
+    "id": "radix-3",
+    "family": "radix",
+    "request": {
+      "task": "Convert the base 16 integer FF to a decimal integer.",
+      "inputs": {
+        "value": "FF",
+        "from_base": 16,
+        "to_base": 10
+      },
+      "path": [
+        "converted"
+      ]
+    },
+    "permitted_focus": "math.integer_base_convert",
+    "expected": "255"
+  },
+  {
+    "id": "length-3",
+    "family": "length",
+    "request": {
+      "task": "Convert 3.5 inches to millimeters. Give the exact result to two decimal places.",
+      "inputs": {
+        "from_unit": "in",
+        "to_unit": "mm",
+        "value": "3.5",
+        "places": 2
+      },
+      "path": [
+        "conversion",
+        "converted",
+        "display"
+      ]
+    },
+    "permitted_focus": "recipe.unit_report",
+    "expected": "88.90"
+  },
+  {
+    "id": "reading-3",
+    "family": "reading",
+    "request": {
+      "task": "At 100 words per minute, how many seconds of reading time does the following text require, rounded up to a whole second? Text: A small parcel went through two sorting stations and arrived on Friday",
+      "inputs": {
+        "text": "A small parcel went through two sorting stations and arrived on Friday",
+        "words_per_minute": 100
+      },
+      "path": [
+        "seconds_rounded_up"
+      ]
+    },
+    "permitted_focus": "text.reading_estimate",
+    "expected": "8"
+  },
+  {
+    "id": "calendar-3",
+    "family": "calendar",
+    "request": {
+      "task": "Count business days from 2026-03-05 through 2026-03-18 inclusive. Exclude Saturday, Sunday and the holiday 2026-03-08.",
+      "inputs": {
+        "start": "2026-03-05",
+        "end": "2026-03-18",
+        "weekend": [
+          5,
+          6
+        ],
+        "holidays": [
+          "2026-03-08"
+        ]
+      },
+      "path": [
+        "business_days"
+      ]
+    },
+    "permitted_focus": "calendar.business_days",
+    "expected": "10"
+  },
+  {
+    "id": "forecast-3",
+    "family": "forecast",
+    "request": {
+      "task": "Find the mean absolute error (MAE) between actual [12, 19, 18, 9] and predicted [12, 14, 16, 14].",
+      "inputs": {
+        "actual": [
+          12,
+          19,
+          18,
+          9
+        ],
+        "predicted": [
+          12,
+          14,
+          16,
+          14
+        ]
+      },
+      "path": [
+        "mae"
+      ]
+    },
+    "permitted_focus": "ultra.validation.point",
+    "expected": "3"
+  },
+  {
+    "id": "regret-3",
+    "family": "regret",
+    "request": {
+      "task": "Find the smallest worst-case regret for these payoff rows [[0, 16, 1, 14], [9, 11, 19, 20], [7, 14, 1, 1], [3, 20, 16, 8]]. Regret is the best in each column minus the entry. Return the minimum of the row maxima.",
+      "inputs": {
+        "payoffs": [
+          [
+            0,
+            16,
+            1,
+            14
+          ],
+          [
+            9,
+            11,
+            19,
+            20
+          ],
+          [
+            7,
+            14,
+            1,
+            1
+          ],
+          [
+            3,
+            20,
+            16,
+            8
+          ]
+        ]
+      },
+      "path": [
+        "value"
+      ]
+    },
+    "permitted_focus": "decision.regret",
+    "expected": "9"
+  },
+  {
+    "id": "graph-3",
+    "family": "graph",
+    "request": {
+      "task": "What is the cycle rank of this connected undirected simple graph with nodes ['A', 'B', 'C', 'D', 'E', 'F'] and edges [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'E'], ['E', 'F'], ['A', 'F'], ['C', 'E']]? Use edges minus nodes plus one.",
+      "inputs": {
+        "diagram": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "edges": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "D",
+              "E"
+            ],
+            [
+              "E",
+              "F"
+            ],
+            [
+              "A",
+              "F"
+            ],
+            [
+              "C",
+              "E"
+            ]
+          ]
+        }
+      },
+      "path": [
+        "forest",
+        "cycle_rank"
+      ]
+    },
+    "permitted_focus": "recipe.diagram_audit",
+    "expected": "2"
+  },
+  {
+    "id": "csv-3",
+    "family": "csv",
+    "request": {
+      "task": "What is the sum of cost for group A only in this CSV?\ngroup,cost\nA,45\nB,36\nA,31\nB,8\nA,15\nB,48",
+      "inputs": {
+        "csv": "group,cost\nA,45\nB,36\nA,31\nB,8\nA,15\nB,48",
+        "types": [
+          "text",
+          "integer"
+        ],
+        "group_by": [
+          "group"
+        ],
+        "measure": "cost"
+      },
+      "path": [
+        "groups",
+        0,
+        "sum"
+      ]
+    },
+    "permitted_focus": "recipe.csv_summary",
+    "expected": "91"
+  },
+  {
+    "id": "queue-3",
+    "family": "queue",
+    "request": {
+      "task": "What is the peak number of open cases in these timestamped events [[7, 12], [10, 19], [13, 22], [12, 19], [10, 18]]? Each interval includes its start but excludes its end.",
+      "inputs": {
+        "events": [
+          {
+            "case": "0",
+            "task": "work",
+            "start": 7,
+            "end": 12,
+            "resource": null,
+            "row": 0
+          },
+          {
+            "case": "1",
+            "task": "work",
+            "start": 10,
+            "end": 19,
+            "resource": null,
+            "row": 1
+          },
+          {
+            "case": "2",
+            "task": "work",
+            "start": 13,
+            "end": 22,
+            "resource": null,
+            "row": 2
+          },
+          {
+            "case": "3",
+            "task": "work",
+            "start": 12,
+            "end": 19,
+            "resource": null,
+            "row": 3
+          },
+          {
+            "case": "4",
+            "task": "work",
+            "start": 10,
+            "end": 18,
+            "resource": null,
+            "row": 4
+          }
+        ]
+      },
+      "path": [
+        "peak"
+      ]
+    },
+    "permitted_focus": "process.work_in_progress",
+    "expected": "4"
+  },
+  {
+    "id": "combinations-4",
+    "family": "combinations",
+    "request": {
+      "task": "How many combinations of 8 objects can be chosen from 16 distinct objects without regard to order?",
+      "inputs": {
+        "n": 16,
+        "k": 8
+      },
+      "path": [
+        "combinations_exact"
+      ]
+    },
+    "permitted_focus": "math.combinatorics_counts",
+    "expected": "12870"
+  },
+  {
+    "id": "radix-4",
+    "family": "radix",
+    "request": {
+      "task": "Convert the base 2 integer 100101 to a decimal integer.",
+      "inputs": {
+        "value": "100101",
+        "from_base": 2,
+        "to_base": 10
+      },
+      "path": [
+        "converted"
+      ]
+    },
+    "permitted_focus": "math.integer_base_convert",
+    "expected": "37"
+  },
+  {
+    "id": "length-4",
+    "family": "length",
+    "request": {
+      "task": "Convert 12.25 inches to millimeters. Give the exact result to two decimal places.",
+      "inputs": {
+        "from_unit": "in",
+        "to_unit": "mm",
+        "value": "12.25",
+        "places": 2
+      },
+      "path": [
+        "conversion",
+        "converted",
+        "display"
+      ]
+    },
+    "permitted_focus": "recipe.unit_report",
+    "expected": "311.150"
+  },
+  {
+    "id": "reading-4",
+    "family": "reading",
+    "request": {
+      "task": "At 90 words per minute, how many seconds of reading time does the following text require, rounded up to a whole second? Text: The new library opens at noon on weekdays and closes its doors before sunset",
+      "inputs": {
+        "text": "The new library opens at noon on weekdays and closes its doors before sunset",
+        "words_per_minute": 90
+      },
+      "path": [
+        "seconds_rounded_up"
+      ]
+    },
+    "permitted_focus": "text.reading_estimate",
+    "expected": "10"
+  },
+  {
+    "id": "calendar-4",
+    "family": "calendar",
+    "request": {
+      "task": "Count business days from 2026-04-06 through 2026-04-23 inclusive. Exclude Saturday, Sunday and the holiday 2026-04-09.",
+      "inputs": {
+        "start": "2026-04-06",
+        "end": "2026-04-23",
+        "weekend": [
+          5,
+          6
+        ],
+        "holidays": [
+          "2026-04-09"
+        ]
+      },
+      "path": [
+        "business_days"
+      ]
+    },
+    "permitted_focus": "calendar.business_days",
+    "expected": "13"
+  },
+  {
+    "id": "forecast-4",
+    "family": "forecast",
+    "request": {
+      "task": "Find the mean absolute error (MAE) between actual [15, 19, 9, 15, 12, 9, 16, 12] and predicted [19, 19, 4, 10, 12, 8, 20, 7].",
+      "inputs": {
+        "actual": [
+          15,
+          19,
+          9,
+          15,
+          12,
+          9,
+          16,
+          12
+        ],
+        "predicted": [
+          19,
+          19,
+          4,
+          10,
+          12,
+          8,
+          20,
+          7
+        ]
+      },
+      "path": [
+        "mae"
+      ]
+    },
+    "permitted_focus": "ultra.validation.point",
+    "expected": "3"
+  },
+  {
+    "id": "regret-4",
+    "family": "regret",
+    "request": {
+      "task": "Find the smallest worst-case regret for these payoff rows [[2, 14], [18, 2], [4, 15], [5, 19]]. Regret is the best in each column minus the entry. Return the minimum of the row maxima.",
+      "inputs": {
+        "payoffs": [
+          [
+            2,
+            14
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            5,
+            19
+          ]
+        ]
+      },
+      "path": [
+        "value"
+      ]
+    },
+    "permitted_focus": "decision.regret",
+    "expected": "13"
+  },
+  {
+    "id": "graph-4",
+    "family": "graph",
+    "request": {
+      "task": "What is the cycle rank of this connected undirected simple graph with nodes ['A', 'B', 'C', 'D', 'E', 'F', 'G'] and edges [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'E'], ['E', 'F'], ['F', 'G'], ['A', 'F'], ['B', 'G'], ['A', 'E']]? Use edges minus nodes plus one.",
+      "inputs": {
+        "diagram": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ],
+          "edges": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "D",
+              "E"
+            ],
+            [
+              "E",
+              "F"
+            ],
+            [
+              "F",
+              "G"
+            ],
+            [
+              "A",
+              "F"
+            ],
+            [
+              "B",
+              "G"
+            ],
+            [
+              "A",
+              "E"
+            ]
+          ]
+        }
+      },
+      "path": [
+        "forest",
+        "cycle_rank"
+      ]
+    },
+    "permitted_focus": "recipe.diagram_audit",
+    "expected": "3"
+  },
+  {
+    "id": "csv-4",
+    "family": "csv",
+    "request": {
+      "task": "What is the sum of cost for group A only in this CSV?\ngroup,cost\nA,80\nB,25\nA,58\nB,58\nA,6\nB,67\nA,77",
+      "inputs": {
+        "csv": "group,cost\nA,80\nB,25\nA,58\nB,58\nA,6\nB,67\nA,77",
+        "types": [
+          "text",
+          "integer"
+        ],
+        "group_by": [
+          "group"
+        ],
+        "measure": "cost"
+      },
+      "path": [
+        "groups",
+        0,
+        "sum"
+      ]
+    },
+    "permitted_focus": "recipe.csv_summary",
+    "expected": "221"
+  },
+  {
+    "id": "queue-4",
+    "family": "queue",
+    "request": {
+      "task": "What is the peak number of open cases in these timestamped events [[15, 21], [11, 20], [7, 13], [7, 9], [6, 8], [3, 9]]? Each interval includes its start but excludes its end.",
+      "inputs": {
+        "events": [
+          {
+            "case": "0",
+            "task": "work",
+            "start": 15,
+            "end": 21,
+            "resource": null,
+            "row": 0
+          },
+          {
+            "case": "1",
+            "task": "work",
+            "start": 11,
+            "end": 20,
+            "resource": null,
+            "row": 1
+          },
+          {
+            "case": "2",
+            "task": "work",
+            "start": 7,
+            "end": 13,
+            "resource": null,
+            "row": 2
+          },
+          {
+            "case": "3",
+            "task": "work",
+            "start": 7,
+            "end": 9,
+            "resource": null,
+            "row": 3
+          },
+          {
+            "case": "4",
+            "task": "work",
+            "start": 6,
+            "end": 8,
+            "resource": null,
+            "row": 4
+          },
+          {
+            "case": "5",
+            "task": "work",
+            "start": 3,
+            "end": 9,
+            "resource": null,
+            "row": 5
+          }
+        ]
+      },
+      "path": [
+        "peak"
+      ]
+    },
+    "permitted_focus": "process.work_in_progress",
+    "expected": "4"
+  },
+  {
+    "id": "combinations-5",
+    "family": "combinations",
+    "request": {
+      "task": "How many combinations of 4 objects can be chosen from 27 distinct objects without regard to order?",
+      "inputs": {
+        "n": 27,
+        "k": 4
+      },
+      "path": [
+        "combinations_exact"
+      ]
+    },
+    "permitted_focus": "math.combinatorics_counts",
+    "expected": "17550"
+  },
+  {
+    "id": "radix-5",
+    "family": "radix",
+    "request": {
+      "task": "Convert the base 16 integer 1B3 to a decimal integer.",
+      "inputs": {
+        "value": "1B3",
+        "from_base": 16,
+        "to_base": 10
+      },
+      "path": [
+        "converted"
+      ]
+    },
+    "permitted_focus": "math.integer_base_convert",
+    "expected": "435"
+  },
+  {
+    "id": "length-5",
+    "family": "length",
+    "request": {
+      "task": "Convert 17.8 inches to millimeters. Give the exact result to two decimal places.",
+      "inputs": {
+        "from_unit": "in",
+        "to_unit": "mm",
+        "value": "17.8",
+        "places": 2
+      },
+      "path": [
+        "conversion",
+        "converted",
+        "display"
+      ]
+    },
+    "permitted_focus": "recipe.unit_report",
+    "expected": "452.12"
+  },
+  {
+    "id": "reading-5",
+    "family": "reading",
+    "request": {
+      "task": "At 140 words per minute, how many seconds of reading time does the following text require, rounded up to a whole second? Text: Every April we take a train across the valley to visit the orchard and count the trees",
+      "inputs": {
+        "text": "Every April we take a train across the valley to visit the orchard and count the trees",
+        "words_per_minute": 140
+      },
+      "path": [
+        "seconds_rounded_up"
+      ]
+    },
+    "permitted_focus": "text.reading_estimate",
+    "expected": "8"
+  },
+  {
+    "id": "calendar-5",
+    "family": "calendar",
+    "request": {
+      "task": "Count business days from 2026-05-07 through 2026-05-28 inclusive. Exclude Saturday, Sunday and the holiday 2026-05-10.",
+      "inputs": {
+        "start": "2026-05-07",
+        "end": "2026-05-28",
+        "weekend": [
+          5,
+          6
+        ],
+        "holidays": [
+          "2026-05-10"
+        ]
+      },
+      "path": [
+        "business_days"
+      ]
+    },
+    "permitted_focus": "calendar.business_days",
+    "expected": "16"
+  },
+  {
+    "id": "forecast-5",
+    "family": "forecast",
+    "request": {
+      "task": "Find the mean absolute error (MAE) between actual [20, 14, 20, 17, 20, 14, 19, 9] and predicted [15, 11, 25, 18, 21, 17, 20, 12].",
+      "inputs": {
+        "actual": [
+          20,
+          14,
+          20,
+          17,
+          20,
+          14,
+          19,
+          9
+        ],
+        "predicted": [
+          15,
+          11,
+          25,
+          18,
+          21,
+          17,
+          20,
+          12
+        ]
+      },
+      "path": [
+        "mae"
+      ]
+    },
+    "permitted_focus": "ultra.validation.point",
+    "expected": "2.75"
+  },
+  {
+    "id": "regret-5",
+    "family": "regret",
+    "request": {
+      "task": "Find the smallest worst-case regret for these payoff rows [[3, 18, 17], [7, 5, 20], [12, 6, 14], [18, 8, 14], [10, 11, 15]]. Regret is the best in each column minus the entry. Return the minimum of the row maxima.",
+      "inputs": {
+        "payoffs": [
+          [
+            3,
+            18,
+            17
+          ],
+          [
+            7,
+            5,
+            20
+          ],
+          [
+            12,
+            6,
+            14
+          ],
+          [
+            18,
+            8,
+            14
+          ],
+          [
+            10,
+            11,
+            15
+          ]
+        ]
+      },
+      "path": [
+        "value"
+      ]
+    },
+    "permitted_focus": "decision.regret",
+    "expected": "8"
+  },
+  {
+    "id": "graph-5",
+    "family": "graph",
+    "request": {
+      "task": "What is the cycle rank of this connected undirected simple graph with nodes ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] and edges [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'E'], ['E', 'F'], ['F', 'G'], ['G', 'H'], ['D', 'G'], ['A', 'D'], ['C', 'H'], ['B', 'E']]? Use edges minus nodes plus one.",
+      "inputs": {
+        "diagram": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ],
+          "edges": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "D",
+              "E"
+            ],
+            [
+              "E",
+              "F"
+            ],
+            [
+              "F",
+              "G"
+            ],
+            [
+              "G",
+              "H"
+            ],
+            [
+              "D",
+              "G"
+            ],
+            [
+              "A",
+              "D"
+            ],
+            [
+              "C",
+              "H"
+            ],
+            [
+              "B",
+              "E"
+            ]
+          ]
+        }
+      },
+      "path": [
+        "forest",
+        "cycle_rank"
+      ]
+    },
+    "permitted_focus": "recipe.diagram_audit",
+    "expected": "4"
+  },
+  {
+    "id": "csv-5",
+    "family": "csv",
+    "request": {
+      "task": "What is the sum of cost for group A only in this CSV?\ngroup,cost\nA,31\nB,16\nA,75\nB,32\nA,73\nB,79\nA,80\nB,49",
+      "inputs": {
+        "csv": "group,cost\nA,31\nB,16\nA,75\nB,32\nA,73\nB,79\nA,80\nB,49",
+        "types": [
+          "text",
+          "integer"
+        ],
+        "group_by": [
+          "group"
+        ],
+        "measure": "cost"
+      },
+      "path": [
+        "groups",
+        0,
+        "sum"
+      ]
+    },
+    "permitted_focus": "recipe.csv_summary",
+    "expected": "259"
+  },
+  {
+    "id": "queue-5",
+    "family": "queue",
+    "request": {
+      "task": "What is the peak number of open cases in these timestamped events [[13, 19], [4, 10], [3, 5], [8, 16], [1, 8], [2, 5], [7, 11]]? Each interval includes its start but excludes its end.",
+      "inputs": {
+        "events": [
+          {
+            "case": "0",
+            "task": "work",
+            "start": 13,
+            "end": 19,
+            "resource": null,
+            "row": 0
+          },
+          {
+            "case": "1",
+            "task": "work",
+            "start": 4,
+            "end": 10,
+            "resource": null,
+            "row": 1
+          },
+          {
+            "case": "2",
+            "task": "work",
+            "start": 3,
+            "end": 5,
+            "resource": null,
+            "row": 2
+          },
+          {
+            "case": "3",
+            "task": "work",
+            "start": 8,
+            "end": 16,
+            "resource": null,
+            "row": 3
+          },
+          {
+            "case": "4",
+            "task": "work",
+            "start": 1,
+            "end": 8,
+            "resource": null,
+            "row": 4
+          },
+          {
+            "case": "5",
+            "task": "work",
+            "start": 2,
+            "end": 5,
+            "resource": null,
+            "row": 5
+          },
+          {
+            "case": "6",
+            "task": "work",
+            "start": 7,
+            "end": 11,
+            "resource": null,
+            "row": 6
+          }
+        ]
+      },
+      "path": [
+        "peak"
+      ]
+    },
+    "permitted_focus": "process.work_in_progress",
+    "expected": "4"
+  },
+  {
+    "id": "combinations-6",
+    "family": "combinations",
+    "request": {
+      "task": "How many combinations of 5 objects can be chosen from 52 distinct objects without regard to order?",
+      "inputs": {
+        "n": 52,
+        "k": 5
+      },
+      "path": [
+        "combinations_exact"
+      ]
+    },
+    "permitted_focus": "math.combinatorics_counts",
+    "expected": "2598960"
+  },
+  {
+    "id": "radix-6",
+    "family": "radix",
+    "request": {
+      "task": "Convert the base 8 integer 7021 to a decimal integer.",
+      "inputs": {
+        "value": "7021",
+        "from_base": 8,
+        "to_base": 10
+      },
+      "path": [
+        "converted"
+      ]
+    },
+    "permitted_focus": "math.integer_base_convert",
+    "expected": "3601"
+  },
+  {
+    "id": "length-6",
+    "family": "length",
+    "request": {
+      "task": "Convert 104.75 inches to millimeters. Give the exact result to two decimal places.",
+      "inputs": {
+        "from_unit": "in",
+        "to_unit": "mm",
+        "value": "104.75",
+        "places": 2
+      },
+      "path": [
+        "conversion",
+        "converted",
+        "display"
+      ]
+    },
+    "permitted_focus": "recipe.unit_report",
+    "expected": "2660.650"
+  },
+  {
+    "id": "reading-6",
+    "family": "reading",
+    "request": {
+      "task": "At 175 words per minute, how many seconds of reading time does the following text require, rounded up to a whole second? Text: When the rain stopped the team packed up their tools checked the bridge and took the long road back to town",
+      "inputs": {
+        "text": "When the rain stopped the team packed up their tools checked the bridge and took the long road back to town",
+        "words_per_minute": 175
+      },
+      "path": [
+        "seconds_rounded_up"
+      ]
+    },
+    "permitted_focus": "text.reading_estimate",
+    "expected": "8"
+  },
+  {
+    "id": "calendar-6",
+    "family": "calendar",
+    "request": {
+      "task": "Count business days from 2026-06-08 through 2026-07-03 inclusive. Exclude Saturday, Sunday and the holiday 2026-06-11.",
+      "inputs": {
+        "start": "2026-06-08",
+        "end": "2026-07-03",
+        "weekend": [
+          5,
+          6
+        ],
+        "holidays": [
+          "2026-06-11"
+        ]
+      },
+      "path": [
+        "business_days"
+      ]
+    },
+    "permitted_focus": "calendar.business_days",
+    "expected": "19"
+  },
+  {
+    "id": "forecast-6",
+    "family": "forecast",
+    "request": {
+      "task": "Find the mean absolute error (MAE) between actual [13, 8, 17, 13, 11, 9, 14, 15] and predicted [18, 6, 17, 8, 15, 7, 14, 17].",
+      "inputs": {
+        "actual": [
+          13,
+          8,
+          17,
+          13,
+          11,
+          9,
+          14,
+          15
+        ],
+        "predicted": [
+          18,
+          6,
+          17,
+          8,
+          15,
+          7,
+          14,
+          17
+        ]
+      },
+      "path": [
+        "mae"
+      ]
+    },
+    "permitted_focus": "ultra.validation.point",
+    "expected": "2.5"
+  },
+  {
+    "id": "regret-6",
+    "family": "regret",
+    "request": {
+      "task": "Find the smallest worst-case regret for these payoff rows [[0, 1, 11, 3], [1, 2, 2, 19], [14, 19, 11, 12], [2, 2, 18, 13], [20, 19, 16, 11]]. Regret is the best in each column minus the entry. Return the minimum of the row maxima.",
+      "inputs": {
+        "payoffs": [
+          [
+            0,
+            1,
+            11,
+            3
+          ],
+          [
+            1,
+            2,
+            2,
+            19
+          ],
+          [
+            14,
+            19,
+            11,
+            12
+          ],
+          [
+            2,
+            2,
+            18,
+            13
+          ],
+          [
+            20,
+            19,
+            16,
+            11
+          ]
+        ]
+      },
+      "path": [
+        "value"
+      ]
+    },
+    "permitted_focus": "decision.regret",
+    "expected": "7"
+  },
+  {
+    "id": "graph-6",
+    "family": "graph",
+    "request": {
+      "task": "What is the cycle rank of this connected undirected simple graph with nodes ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'] and edges [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'E'], ['E', 'F'], ['F', 'G'], ['G', 'H'], ['H', 'I'], ['F', 'I'], ['C', 'F'], ['A', 'C'], ['D', 'I'], ['E', 'I']]? Use edges minus nodes plus one.",
+      "inputs": {
+        "diagram": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ],
+          "edges": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "D",
+              "E"
+            ],
+            [
+              "E",
+              "F"
+            ],
+            [
+              "F",
+              "G"
+            ],
+            [
+              "G",
+              "H"
+            ],
+            [
+              "H",
+              "I"
+            ],
+            [
+              "F",
+              "I"
+            ],
+            [
+              "C",
+              "F"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "D",
+              "I"
+            ],
+            [
+              "E",
+              "I"
+            ]
+          ]
+        }
+      },
+      "path": [
+        "forest",
+        "cycle_rank"
+      ]
+    },
+    "permitted_focus": "recipe.diagram_audit",
+    "expected": "5"
+  },
+  {
+    "id": "csv-6",
+    "family": "csv",
+    "request": {
+      "task": "What is the sum of cost for group A only in this CSV?\ngroup,cost\nA,11\nB,41\nA,17\nB,90\nA,88\nB,62\nA,3\nB,49\nA,2",
+      "inputs": {
+        "csv": "group,cost\nA,11\nB,41\nA,17\nB,90\nA,88\nB,62\nA,3\nB,49\nA,2",
+        "types": [
+          "text",
+          "integer"
+        ],
+        "group_by": [
+          "group"
+        ],
+        "measure": "cost"
+      },
+      "path": [
+        "groups",
+        0,
+        "sum"
+      ]
+    },
+    "permitted_focus": "recipe.csv_summary",
+    "expected": "121"
+  },
+  {
+    "id": "queue-6",
+    "family": "queue",
+    "request": {
+      "task": "What is the peak number of open cases in these timestamped events [[13, 20], [5, 14], [4, 9], [0, 9], [9, 16], [0, 2], [11, 19], [12, 15]]? Each interval includes its start but excludes its end.",
+      "inputs": {
+        "events": [
+          {
+            "case": "0",
+            "task": "work",
+            "start": 13,
+            "end": 20,
+            "resource": null,
+            "row": 0
+          },
+          {
+            "case": "1",
+            "task": "work",
+            "start": 5,
+            "end": 14,
+            "resource": null,
+            "row": 1
+          },
+          {
+            "case": "2",
+            "task": "work",
+            "start": 4,
+            "end": 9,
+            "resource": null,
+            "row": 2
+          },
+          {
+            "case": "3",
+            "task": "work",
+            "start": 0,
+            "end": 9,
+            "resource": null,
+            "row": 3
+          },
+          {
+            "case": "4",
+            "task": "work",
+            "start": 9,
+            "end": 16,
+            "resource": null,
+            "row": 4
+          },
+          {
+            "case": "5",
+            "task": "work",
+            "start": 0,
+            "end": 2,
+            "resource": null,
+            "row": 5
+          },
+          {
+            "case": "6",
+            "task": "work",
+            "start": 11,
+            "end": 19,
+            "resource": null,
+            "row": 6
+          },
+          {
+            "case": "7",
+            "task": "work",
+            "start": 12,
+            "end": 15,
+            "resource": null,
+            "row": 7
+          }
+        ]
+      },
+      "path": [
+        "peak"
+      ]
+    },
+    "permitted_focus": "process.work_in_progress",
+    "expected": "5"
+  }
+]
