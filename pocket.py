@@ -173,7 +173,7 @@ def run_ref(a):
             raise Refusal("INVALID_ID", "Registry entry has an invalid ID.")
         if a.extra:
             raise Refusal("INPUT_INVALID", "Use --args for a bound route; extra flags are only for smoke checks.")
-        return bound(matches[0]["name"], a.arguments, a.run, matches[0]["kind"])
+        return bound(matches[0]["name"], a.arguments, a.run, matches[0]["kind"], expected_idx=matches[0]["idx"])
     if any(type(row["idx"]) is not int or row["idx"] < 0 for row in found):
         raise Refusal("INVALID_ID", "Registry entry has an invalid ID.")
     bindings = [(row.pop("_record_count"), row.pop("_identity_count"), row.pop("_invoke_count")) for row in found]
@@ -208,43 +208,55 @@ def run_ref(a):
     return output(out, out["run"]["exit_code"])
 
 
-def bound(route, arguments, run, kind=None):
+def bound(route, arguments, run, kind=None, expected_idx=None):
     if route.startswith("ultra."):
+        if expected_idx is not None:
+            raise Refusal("IDENTITY_CONFLICT", "Catalog ID cannot redirect to an offline operation.")
         if not run and arguments is None:
             return core.local("offline.describe", {"id": route})
         args = core.read_json(arguments) if arguments is not None else {}
         return core.local("offline.call", {"id": route, "args": args, "mode": "execute" if run else "plan"})
     if activation.blocked({"name": route}):
         raise Refusal("POLICY_BLOCKED", "Route is subject to an explicit denial.")
+    if expected_idx is not None and not DB.is_file():
+        raise Refusal("CATALOG_UNAVAILABLE", "Selected route catalog no longer exists.", 4)
     if DB.is_file():
-        match = rows("""SELECT r.idx,r.kind,
-          (SELECT count(*) FROM records other WHERE other.idx=r.idx) AS _record_count
-          FROM records r WHERE r.name COLLATE BINARY=? AND r.kind COLLATE BINARY IN ('local','remote')""", (route,))
-        if len(match) != 1:
+        # Base identity and all conflicting invocation rows come from one
+        # statement snapshot. The fallback ID must still designate this route.
+        matches = rows("""SELECT r.idx AS _base_idx,r.kind AS _base_kind,
+          (SELECT count(*) FROM records other WHERE other.idx=r.idx) AS _record_count,
+          (SELECT count(*) FROM records other WHERE other.name COLLATE BINARY=r.name
+            AND other.kind COLLATE BINARY IN ('local','remote')) AS _name_count,
+          i.* FROM records r LEFT JOIN
+            (SELECT *,1 AS _present FROM invoke_registry) i
+            ON i.idx=r.idx OR i.name COLLATE BINARY=r.name
+          WHERE r.name COLLATE BINARY=? AND r.kind COLLATE BINARY IN ('local','remote')""", (route,))
+        if not matches or any(row["_name_count"] != 1 for row in matches):
             raise Refusal("NOT_FOUND", "Select an exact bound route from the catalog.")
-        if type(match[0]["idx"]) is not int or match[0]["idx"] < 0:
+        base = matches[0]
+        idx, base_kind = base["_base_idx"], base["_base_kind"]
+        if type(idx) is not int or idx < 0:
             raise Refusal("INVALID_ID", "Registry entry has an invalid ID.")
-        if match[0]["_record_count"] != 1:
-            raise Refusal("IDENTITY_CONFLICT", "Bound route does not have one unique record ID.")
-        if kind is not None and kind != match[0]["kind"]:
+        if base["_record_count"] != 1 or (expected_idx is not None and idx != expected_idx):
+            raise Refusal("IDENTITY_CONFLICT", "Bound route does not have the selected unique record ID.")
+        if kind is not None and kind != base_kind:
             raise Refusal("NOT_FOUND", "Catalog route kind no longer matches.")
-        if activation.blocked({"idx": match[0]["idx"], "name": route}):
+        if activation.blocked({"idx": idx, "name": route}):
             raise Refusal("POLICY_BLOCKED", "Route is subject to an explicit denial.")
-        registry = rows("SELECT * FROM invoke_registry WHERE idx=? OR name COLLATE BINARY=?",
-                        (match[0]["idx"], route))
+        registry = [row for row in matches if row["_present"] == 1]
         if any(activation.blocked(row) or (isinstance(row.get("invoke_status"), str)
                 and activation.category(row) == "quarantined") for row in registry):
             raise Refusal("POLICY_BLOCKED", "Catalog route has a blocked or quarantined invocation record.")
         if len(registry) > 1 or any(
                 type(row["idx"]) is not int
-                or (row["idx"], row["kind"], row["name"]) != (match[0]["idx"], match[0]["kind"], route)
+                or (row["idx"], row["kind"], row["name"]) != (idx, base_kind, route)
                 for row in registry):
             raise Refusal("IDENTITY_CONFLICT", "Catalog route and invocation identity do not uniquely agree.")
         if any(not isinstance(row.get("invoke_status"), str)
                or row["invoke_status"] not in (activation.ACTIVE | activation.HOST)
                for row in registry):
             raise Refusal("ROUTE_NOT_ADMITTED", "Catalog invocation status is not an admitted route declaration.")
-        kind = match[0]["kind"]
+        kind = base_kind
     # Retain the original execute interface for verified standalone app installations.
     if kind is None and not (APP / "MCPLaunch.py").is_file():
         raise Refusal("BRIDGE_UNAVAILABLE", "Restore the reviewed body for original routes.", 4)

@@ -37,7 +37,7 @@ class RouteContracts(unittest.TestCase):
     def test_bound_plan_without_extra_preserved(self):
         with patch.object(pocket,"DB",self.db),patch.object(pocket,"bound",return_value=0) as bound:
             self.assertEqual(pocket.run_ref(self.args([])),0)
-            bound.assert_called_once_with("bound.fixture",None,False,"remote")
+            bound.assert_called_once_with("bound.fixture",None,False,"remote",expected_idx=1)
     def test_invocable_discovery_matches_policy_and_limit(self):
         a=types.SimpleNamespace(cmd="routes-list",kind="remote",invocable=True,limit=2)
         with patch.object(activation,"DENIED",{"fixture-denied","deny-marker"}),patch.object(pocket,"DB",self.db),patch.object(pocket,"parse",return_value=a),contextlib.redirect_stdout(io.StringIO()) as out:
@@ -59,7 +59,7 @@ class RouteContracts(unittest.TestCase):
             c.close()
         with patch.object(pocket,"DB",self.db),patch.object(pocket,"bound",return_value=0) as bound:
             self.assertEqual(pocket.run_ref(self.args([])),0)
-            bound.assert_called_once_with("bound.fixture",None,False,"remote")
+            bound.assert_called_once_with("bound.fixture",None,False,"remote",expected_idx=1)
 
     def test_non_ascii_decimal_refused_before_lookup(self):
         a=self.args([]);a.id="\u0661"
@@ -219,3 +219,28 @@ class RouteContracts(unittest.TestCase):
         with patch.object(activation,"DENIED",{"fixture-denied","deny-marker"}),patch.object(pocket,"DB",self.db),patch.object(pocket,"parse",return_value=a),contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(pocket.main(),0)
         self.assertEqual([r["idx"] for r in json.loads(out.getvalue())],[4,8])
+
+    def test_numeric_fallback_refuses_reassigned_identity(self):
+        actual=pocket.bound
+        def reassigned(*args,**kwargs):
+            with closing(sqlite3.connect(self.db)) as c,c:
+                c.execute("UPDATE records SET idx=99 WHERE idx=1")
+            return actual(*args,**kwargs)
+        with patch.object(pocket,"DB",self.db),patch.object(pocket,"bound",side_effect=reassigned),patch.object(pocket,"mcp_call",return_value={"status":"PLANNED"}) as bridge,contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(self.args([]))
+            self.assertEqual(err.exception.code,"IDENTITY_CONFLICT")
+            bridge.assert_not_called()
+
+    def test_catalog_id_cannot_redirect_to_offline_namespace(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("UPDATE records SET name='ultra.synthetic' WHERE idx=1")
+        with patch.object(pocket,"DB",self.db),patch.object(pocket.core,"local") as local:
+            with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(self.args([]))
+            self.assertEqual(err.exception.code,"IDENTITY_CONFLICT")
+            local.assert_not_called()
+
+    def test_bound_catalog_identity_and_registry_use_one_query(self):
+        with patch.object(pocket,"DB",self.db),patch.object(pocket,"rows",wraps=pocket.rows) as rows,patch.object(pocket,"mcp_call",return_value={"status":"PLANNED"}) as bridge,contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(pocket.bound("bound.fixture",None,False),0)
+            rows.assert_called_once()
+            bridge.assert_called_once()
