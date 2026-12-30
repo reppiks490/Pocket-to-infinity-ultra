@@ -121,3 +121,14 @@ class LiteralSearch(unittest.TestCase):
         self.assertIsNone(results[0]["invoke_status"])
         self.assertIsNone(results[0]["installed_path"])
         self.assertEqual(results[1]["invoke_status"],"active")
+
+    def test_malformed_base_identity_cannot_publish_invocation_status(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("INSERT INTO records VALUES(9,'local','corrupt'||char(0)||'suffix','fixture query','fixture','','ready')")
+            c.execute("INSERT INTO invoke_registry VALUES(9,'local','corrupt'||char(0)||'suffix','active','path','')")
+        with patch.object(pocket,"DB",self.db):
+            r=pocket.registry_search(types.SimpleNamespace(query="fixture query",kind=None,limit=3))[0]
+        self.assertEqual(r["idx"],9)
+        self.assertEqual(r["record_identity_valid"],0)
+        self.assertIsNone(r["name"])
+        self.assertIsNone(r["invoke_status"])

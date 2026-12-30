@@ -23,6 +23,11 @@ APP = ROOT / "app"
 ACTIVATED = ROOT / "activated"
 
 
+def catalog_identity_valid(value):
+    return int(isinstance(value, str) and bool(value.strip())
+               and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value))
+
+
 def rows(sql, args=()):
     if not DB.is_file() or DB.resolve() != DB:
         raise Refusal("CATALOG_UNAVAILABLE", "Restore the verified body for registry records. Offline ULTRA tools remain available.", 4)
@@ -31,6 +36,7 @@ def rows(sql, args=()):
     try:
         with_db.execute("PRAGMA trusted_schema=OFF")
         with_db.execute("PRAGMA query_only=ON")
+        with_db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
         return [dict(r) for r in with_db.execute(sql, args)]
     finally:
         with_db.close()
@@ -147,6 +153,7 @@ def registry_search(a):
     sql += """ GROUP BY r.idx ORDER BY rank,r.idx LIMIT ?
              ), r AS (
                  SELECT idx,count(*) n,
+                        CASE WHEN count(*)=1 THEN max(pocket_identity_valid(kind) AND pocket_identity_valid(name)) END AS valid,
                         CASE WHEN count(*)=1 THEN max(kind) END AS kind,
                         CASE WHEN count(*)=1 THEN max(name) END AS name,
                         CASE WHEN count(*)=1 THEN max(description) END AS description,
@@ -171,14 +178,14 @@ def registry_search(a):
                  FROM invoke_registry WHERE typeof(idx)='integer' AND idx>=0
                    AND idx IN (SELECT idx FROM selected WHERE typeof(idx)='integer' AND idx>=0) GROUP BY idx
              )
-             SELECT r.idx,r.kind,r.name,r.description,r.origin,r.url,r.status,
-                    CASE WHEN r.n=1 THEN f.ref_class END AS ref_class,
-                    CASE WHEN r.n=1 THEN f.installed_status END AS installed_status,
-                    CASE WHEN r.n=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN i.invoke_status END AS invoke_status,
-                    CASE WHEN r.n=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN i.installed_path END AS installed_path,
-                    CASE WHEN r.n=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN i.blocker END AS blocker,
-                    CASE WHEN r.n=1 AND i.n=1 THEN CASE WHEN r.n=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN 1 ELSE 0 END END AS invoke_identity_match,
-                    r.n AS record_match_count,coalesce(f.n,0) AS ref_match_count,coalesce(i.n,0) AS invoke_match_count
+             SELECT r.idx,CASE WHEN r.valid=1 THEN r.kind END AS kind,CASE WHEN r.valid=1 THEN r.name END AS name,CASE WHEN r.valid=1 THEN r.description END AS description,CASE WHEN r.valid=1 THEN r.origin END AS origin,CASE WHEN r.valid=1 THEN r.url END AS url,CASE WHEN r.valid=1 THEN r.status END AS status,
+                    CASE WHEN r.valid=1 THEN f.ref_class END AS ref_class,
+                    CASE WHEN r.valid=1 THEN f.installed_status END AS installed_status,
+                    CASE WHEN r.valid=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN i.invoke_status END AS invoke_status,
+                    CASE WHEN r.valid=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN i.installed_path END AS installed_path,
+                    CASE WHEN r.valid=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN i.blocker END AS blocker,
+                    CASE WHEN r.n=1 AND i.n=1 THEN CASE WHEN r.valid=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN 1 ELSE 0 END END AS invoke_identity_match,
+                    r.valid AS record_identity_valid,r.n AS record_match_count,coalesce(f.n,0) AS ref_match_count,coalesce(i.n,0) AS invoke_match_count
              FROM selected s JOIN r ON r.idx=s.idx
              LEFT JOIN f ON f.idx=r.idx LEFT JOIN i ON i.idx=r.idx
              ORDER BY s.rank,r.idx"""
