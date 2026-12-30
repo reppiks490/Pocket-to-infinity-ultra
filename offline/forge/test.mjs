@@ -4,7 +4,8 @@ import assert from 'node:assert/strict'
 import {create} from '../engine.mjs'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
-import {check,canonical} from '../engine.mjs'
+import {check,canonical,hash} from '../engine.mjs'
+import {checkPlanReceipt} from './composer.mjs'
 import {exactID,workflowSchema} from './mcp-schemas.mjs'
 check('ultra.validation.point',exactID)
 assert.throws(()=>check('bad route',exactID),/pattern/)
@@ -32,6 +33,14 @@ assert.throws(()=>check({},{type:'object',maxProperties:-1}),/invalid property b
 assert.throws(()=>check({},{type:'object',minProperties:3,maxProperties:2}),/invalid property bounds/)
 console.log('Object property count controls PASS')
 console.log('Exclusive schema branch controls PASS')
+const planTool={id:'ultra.fixture',pack:'fixture',input:{type:'object'},output:{type:'object'}}
+const planArgs={x:1}
+const planReceipt={status:'SHAPE_CHECKED',route:planTool.id,pack:planTool.pack,mode:'plan',permission:'local_compute',offline:true,attempt_count:0,retry_count:0,request_id:'fixture',input_sha256:await hash(planArgs)}
+await checkPlanReceipt(planReceipt,planTool,planArgs)
+for(const changed of [{input_sha256:'0'.repeat(64)},{route:'ultra.other'},{mode:'execute'},{attempt_count:1},{result:{}},{result_sha256:'0'.repeat(64)},{validated_output:true},{bytes:0}]){
+ await assert.rejects(()=>checkPlanReceipt({...planReceipt,...changed},planTool,planArgs),/could not be verified/)
+}
+console.log('Plan receipt binding controls PASS')
 const root=fileURLToPath(new URL('../',import.meta.url))
 globalThis.fetch=()=>{throw Error('Unexpected network access')}
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
