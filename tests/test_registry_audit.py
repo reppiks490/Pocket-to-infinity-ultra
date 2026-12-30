@@ -268,3 +268,15 @@ class RegistryAudit(unittest.TestCase):
                 "OR CAST(i.kind AS BLOB) IS NOT CAST(r.kind AS BLOB) "
                 "OR CAST(i.name AS BLOB) IS NOT CAST(r.name AS BLOB))").fetchone()[0]
         self.assertEqual(audit.audit(self.db)["relations"]["invoke_identity_mismatch_ids"], expected)
+
+    def test_foreign_key_receipt_distinguishes_vacuous_check_from_declared_relationships(self):
+        first=audit.audit(self.db)
+        self.assertEqual(first["foreign_key_scope"],{"declared_constraints":0,"status":"none_declared"})
+        self.write("CREATE TABLE parent(a INTEGER,b INTEGER,PRIMARY KEY(a,b));"
+                   "CREATE TABLE child(a INTEGER,b INTEGER,FOREIGN KEY(a,b) REFERENCES parent(a,b));"
+                   "CREATE TABLE second(a INTEGER,b INTEGER,FOREIGN KEY(a,b) REFERENCES parent(a,b));"
+                   "INSERT INTO parent VALUES(1,2); INSERT INTO child VALUES(1,2);")
+        second=audit.audit(self.db)
+        self.assertEqual(second["foreign_key_scope"],{"declared_constraints":2,"status":"checked"})
+        self.assertEqual(second["sqlite_checks"]["foreign_key_check"],"ok")
+        self.assertFalse(second["execution_verified"])

@@ -86,6 +86,15 @@ def audit(filename):
             # or the full list of violations from a malformed database.
             require(db.execute("PRAGMA foreign_key_check").fetchone() is None,
                     "snapshot foreign key integrity check failed")
+            # Count distinct declared relationships, not component columns.
+            # A successful check with zero declarations is vacuous.
+            fk_constraints = db.execute("""
+                SELECT count(*) FROM (
+                  SELECT t.name,f.id FROM pragma_table_list t
+                  JOIN pragma_foreign_key_list(t.name,'main') f
+                  WHERE t.schema='main' AND t.type='table'
+                  GROUP BY t.name,f.id
+                )""").fetchone()[0]
             counts = {}
             for table in TABLES:
                 rows, distinct, invalid = db.execute(
@@ -156,6 +165,8 @@ def audit(filename):
         return {"schema_version": 1, "snapshot_sha256": measured, "snapshot_bytes": before[2], "status": "REVIEW" if issues else "CONSISTENT",
                 "tables": counts, "relations": relations, "coverage": coverage, "name_resolution": name_resolution, "execution_verified": False,
                 "scope": "structural_snapshot_only",
+                "foreign_key_scope": {"declared_constraints": fk_constraints,
+                                      "status": "checked" if fk_constraints else "none_declared"},
                 # Read-only SQLite integrity_check does not certify arbitrary CHECK constraints.
                 "sqlite_checks": {"integrity_check": "ok", "foreign_key_check": "ok",
                                   "check_constraints": "not_verified"}}
