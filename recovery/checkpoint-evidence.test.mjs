@@ -62,7 +62,7 @@ const cases = [
     "FRESH_HOST_EXECUTION_UNPROVEN"
   ],
   [
-    "private audience unproved",
+    "storage audience unproved",
     {
       "snapshotUtc": "2026-12-30T02:18:38Z",
       "latestActivationUtc": "2026-12-30T02:50:00Z",
@@ -74,7 +74,7 @@ const cases = [
         "reportedInvocable": 1954
       }
     },
-    "PRIVATE_STORAGE_UNPROVEN"
+    "STORAGE_AUDIENCE_UNPROVEN"
   ],
   [
     "baseline reconciliation missing",
@@ -137,12 +137,13 @@ const cases = [
       },
       "postSnapshotDeltaVerified": true,
       "wholeArchiveDigestVerified": true,
-      "privateStorageVerified": true,
       "fullSourceVerified": true,
       "catalogDatabaseVerified": true,
       "freshHostExecutionVerified": true,
       "baselineReconciliationVerified": true,
-      "distinctExecutionReceiptsVerified": true
+      "distinctExecutionReceiptsVerified": true,
+      "storageAudienceVerified": true,
+      "publicContentSanitized": true
     },
     "TIMESTAMP_UNCONFIRMED"
   ],
@@ -162,12 +163,13 @@ const cases = [
       },
       "postSnapshotDeltaVerified": true,
       "wholeArchiveDigestVerified": true,
-      "privateStorageVerified": true,
       "fullSourceVerified": true,
       "catalogDatabaseVerified": true,
       "freshHostExecutionVerified": true,
       "baselineReconciliationVerified": true,
-      "distinctExecutionReceiptsVerified": true
+      "distinctExecutionReceiptsVerified": true,
+      "storageAudienceVerified": true,
+      "publicContentSanitized": true
     },
     "ARCHIVE_INTEGRITY_UNPROVEN"
   ],
@@ -187,12 +189,13 @@ const cases = [
       },
       "postSnapshotDeltaVerified": false,
       "wholeArchiveDigestVerified": true,
-      "privateStorageVerified": true,
       "fullSourceVerified": true,
       "catalogDatabaseVerified": true,
       "freshHostExecutionVerified": true,
       "baselineReconciliationVerified": true,
-      "distinctExecutionReceiptsVerified": true
+      "distinctExecutionReceiptsVerified": true,
+      "storageAudienceVerified": true,
+      "publicContentSanitized": true
     },
     "POST_SNAPSHOT_ACTIVATION_NOT_ACCOUNTED"
   ],
@@ -212,14 +215,41 @@ const cases = [
       },
       "postSnapshotDeltaVerified": true,
       "wholeArchiveDigestVerified": true,
-      "privateStorageVerified": true,
       "fullSourceVerified": true,
       "catalogDatabaseVerified": true,
       "freshHostExecutionVerified": true,
       "baselineReconciliationVerified": true,
-      "distinctExecutionReceiptsVerified": true
+      "distinctExecutionReceiptsVerified": true,
+      "storageAudienceVerified": true,
+      "publicContentSanitized": true
     },
     "INVENTORY_PARTIAL"
+  ],
+  [
+    "public content not sanitized",
+    {
+      "snapshotUtc": "2026-12-30T02:18:38Z",
+      "latestActivationUtc": "2026-12-30T02:50:00Z",
+      "expectedParts": 18,
+      "verifiedParts": 18,
+      "inventory": {
+        "registeredWebRoutes": 1000,
+        "localNativeEntries": 0,
+        "offlineCalculationIds": 83,
+        "catalogReferences": 8326,
+        "reportedInvocable": 1954
+      },
+      "postSnapshotDeltaVerified": true,
+      "wholeArchiveDigestVerified": true,
+      "fullSourceVerified": true,
+      "catalogDatabaseVerified": true,
+      "freshHostExecutionVerified": true,
+      "baselineReconciliationVerified": true,
+      "distinctExecutionReceiptsVerified": true,
+      "storageAudienceVerified": true,
+      "publicContentSanitized": false
+    },
+    "PUBLIC_CONTENT_SANITIZATION_UNPROVEN"
   ],
   [
     "complete synthetic evidence",
@@ -237,12 +267,13 @@ const cases = [
       },
       "postSnapshotDeltaVerified": true,
       "wholeArchiveDigestVerified": true,
-      "privateStorageVerified": true,
       "fullSourceVerified": true,
       "catalogDatabaseVerified": true,
       "freshHostExecutionVerified": true,
       "baselineReconciliationVerified": true,
-      "distinctExecutionReceiptsVerified": true
+      "distinctExecutionReceiptsVerified": true,
+      "storageAudienceVerified": true,
+      "publicContentSanitized": true
     },
     null
   ]
