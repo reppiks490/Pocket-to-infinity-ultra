@@ -75,4 +75,7 @@ def audit(root):
     return {"wave": "U2", "source_sha256": source_hash, "approval": "separate_explicit_approval_required",
             "catalog_available": available, "candidates": len(items), "registry_samples": len(matches),
             "sample_counts": dict(Counter(r["sample_status"] for r in items)),
+            "sample_slug_match_counts": dict(Counter(
+                "matched" if r.get("slug_matches") is True else
+                "mismatched" if r.get("slug_matches") is False else "unknown" for r in items)),
             "dispatches": 0, "registry_changes": 0, "activated": 0, "items": items}
