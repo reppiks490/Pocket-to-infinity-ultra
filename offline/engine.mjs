@@ -6,7 +6,11 @@ export function check(v,s={},path='input',depth=0) {
  if(s.enum&&!s.enum.includes(v))fail('is outside the available choices')
  const type=Array.isArray(v)?'array':v===null?'null':typeof v
  if(s.type && ![s.type].flat().includes(type) && !([s.type].flat().includes('integer')&&Number.isSafeInteger(v)))fail('must be '+s.type)
- if(type==='string'&&(v.length<(s.minLength??0)||v.length>(s.maxLength??16000000)))fail('has invalid length')
+ if(type==='string'){
+  if(v.length<(s.minLength??0)||v.length>(s.maxLength??16000000))fail('has invalid length')
+  // Patterns come only from reviewed first-party schemas, not caller data.
+  if(s.pattern!==undefined&&(typeof s.pattern!=='string'||!new RegExp(s.pattern).test(v)))fail('does not match declared pattern')
+ }
  if(type==='number'&&(!Number.isFinite(v)||v<s.minimum||v>s.maximum||v<=s.exclusiveMinimum||v>=s.exclusiveMaximum))fail('is outside numeric bounds')
  if(type==='array'){
    if(v.length<(s.minItems??0)||v.length>(s.maxItems??100000))fail('has invalid item count')

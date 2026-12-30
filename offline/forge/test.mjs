@@ -5,6 +5,13 @@ import {create} from '../engine.mjs'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import {check,canonical} from '../engine.mjs'
+import {exactID,workflowSchema} from './mcp-schemas.mjs'
+check('ultra.validation.point',exactID)
+assert.throws(()=>check('bad route',exactID),/pattern/)
+assert.throws(()=>check({steps:[{name:'BAD',tool:'ultra.validation.point',args:{}}]},workflowSchema),/pattern/)
+assert.throws(()=>check({steps:[{name:'ok',tool:'ultra.validation.point',args:{}}],idempotencyKey:'bad key'},workflowSchema),/pattern/)
+check('prefix abc suffix',{type:'string',pattern:'abc'})
+console.log('Declared string-pattern controls PASS')
 const root=fileURLToPath(new URL('../',import.meta.url))
 globalThis.fetch=()=>{throw Error('Unexpected network access')}
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
