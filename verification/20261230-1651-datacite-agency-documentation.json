@@ -1,0 +1,84 @@
+{
+  "scope": "Existing public DOI agency and bibliographic singleton metadata",
+  "base": "beb6cf2f613ee304721b33af7376ca71d8e8ffe4",
+  "docs": [
+    "https://support.datacite.org/docs/api-get-doi",
+    "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    "https://support.datacite.org/docs/doi-states"
+  ],
+  "input": {
+    "doi": "10.14454/qdd3-ps68"
+  },
+  "receipts": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "crossref.agency",
+      "attempted": true,
+      "input_sha256": "cc870d4b5eefc7a78651262a33864eee3b430bee34437a7fc20b8205e76a3d55",
+      "result_sha256": "890b74544087ee53c06e07bc28b63744bd2734abe2daa7bb25584b0383fcc531",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 325,
+      "result": {
+        "source_url": "https://api.crossref.org/works/10.14454%2Fqdd3-ps68/agency",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "DOI": "10.14454/qdd3-ps68",
+          "agency": {
+            "id": "datacite",
+            "label": "DataCite"
+          }
+        },
+        "returned_count": 1
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "datacite.doi",
+      "attempted": true,
+      "input_sha256": "cc870d4b5eefc7a78651262a33864eee3b430bee34437a7fc20b8205e76a3d55",
+      "result_sha256": "ea82f32976701a3a9674f37eac158b9fa5c50d6d74c30bb329e839f91e6a771d",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 754,
+      "result": {
+        "source_url": "https://api.datacite.org/dois/10.14454%2Fqdd3-ps68",
+        "source_provider": "api.datacite.org",
+        "records": {
+          "doi": "10.14454/qdd3-ps68",
+          "titles": [
+            {
+              "lang": null,
+              "title": "DataCite Metadata Schema Documentation for the Publication and Citation of Research Data and Other Research Outputs v4.7",
+              "titleType": null
+            }
+          ],
+          "publicationYear": 2026,
+          "publisher": "DataCite",
+          "types": {
+            "ris": "RPRT",
+            "bibtex": "article",
+            "citeproc": "article-journal",
+            "schemaOrg": "ScholarlyArticle",
+            "resourceType": "Documentation",
+            "resourceTypeGeneral": "Text"
+          },
+          "url": "https://datacite-metadata-schema.readthedocs.io/en/4.7/",
+          "state": "findable"
+        },
+        "returned_count": 1
+      }
+    }
+  ],
+  "checks": {
+    "agency_identity": true,
+    "same_requested_id": true,
+    "findable": true,
+    "publisher": true
+  },
+  "finding": "Crossref reports DataCite registration authority for the exact DOI. DataCite’s actual findable record preserves producer resourceType Documentation and resourceTypeGeneral Text, distinct from citation-format mappings. Do not infer journal article status from format alone. No fulltext, related content, external access or new route registration. Extra fulltext parameter planning was refused by authorization review before invocation; not a runtime contract test."
+}
