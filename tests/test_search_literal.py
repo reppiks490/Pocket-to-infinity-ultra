@@ -181,3 +181,11 @@ class LiteralSearch(unittest.TestCase):
                 self.assertEqual(err.exception.code,"INPUT_INVALID")
                 rows.assert_not_called()
         self.assertEqual(self.search("é"*2048),[])
+
+    def test_ascii_case_insensitive_exact_name_outranks_partial_local(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("INSERT INTO records VALUES(0,'local','TARGET-extra','x','fixture','','ready')")
+            c.execute("INSERT INTO records VALUES(9,'remote','TARGET','x','fixture','','ready')")
+            c.execute("INSERT INTO records VALUES(10,'remote','target','x','fixture','','ready')")
+        self.assertEqual(self.search("target",limit=3),[10,9,0])
+        self.assertEqual(self.search("TARGET",limit=1),[9])

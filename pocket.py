@@ -149,12 +149,14 @@ def registry_search(a):
     # identity or multiply results.
     sql = """WITH selected AS (
                  SELECT r.idx,min(CASE WHEN r.name COLLATE BINARY=? THEN 0
-                             WHEN r.kind COLLATE BINARY='local' THEN 1
-                             WHEN r.kind COLLATE BINARY='remote' THEN 2 ELSE 3 END) AS rank
+                             WHEN typeof(r.name)='text' AND r.name COLLATE NOCASE=?
+                               AND length(CAST(r.name AS BLOB))=length(CAST(? AS BLOB)) THEN 1
+                             WHEN r.kind COLLATE BINARY='local' THEN 2
+                             WHEN r.kind COLLATE BINARY='remote' THEN 3 ELSE 4 END) AS rank
                  FROM records r
                  WHERE typeof(r.idx)='integer' AND r.idx>=0
                  AND (r.name LIKE ? ESCAPE char(92) OR r.description LIKE ? ESCAPE char(92) OR r.origin LIKE ? ESCAPE char(92))"""
-    args = [a.query, q, q, q]
+    args = [a.query, a.query, a.query, q, q, q]
     if a.kind:
         sql += " AND r.kind COLLATE BINARY=?"
         args.append(a.kind)
