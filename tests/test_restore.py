@@ -152,6 +152,25 @@ class RestoreTest(unittest.TestCase):
         self.write_lines(self.lines[1:])
         self.assertIn("exactly one", self.rejected())
 
+    def test_swapped_parts_with_refreshed_part_hashes_cannot_match_whole(self):
+        self.pack(("data", b"fixture"))
+        first=self.parts/"part-0";second=self.parts/"part-1"
+        a,b=first.read_bytes(),second.read_bytes()
+        self.assertNotEqual(a,b)
+        first.write_bytes(b);second.write_bytes(a)
+        self.write_lines([self.lines[0],self.lines[1],digest(a)+" *part-1",digest(b)+" *part-0"])
+        self.assertIn("whole-archive",self.run_cli(dry=True,fail=True))
+        self.assertIn("whole-archive",self.rejected())
+
+    def test_digest_receipt_does_not_qualify_truncated_archive(self):
+        payload=gzip.compress(tar_bytes([("file",b"fixture")]))[:-5]
+        self.package(payload)
+        self.assertEqual(self.run_cli(dry=True)["status"],"VERIFIED_DIGESTS")
+        self.rejected()
+        self.pack(("file",b"fixture"))
+        self.run_cli()
+        self.assertEqual((self.dest/"file").read_bytes(),b"fixture")
+
     def test_malformed_or_ambiguous_manifest(self):
         self.pack(("data", b"x"))
         head, two, one, zero = self.lines
