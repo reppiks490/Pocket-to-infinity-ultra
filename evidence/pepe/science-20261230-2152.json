@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-12-30T21:52:00Z",
+  "base": "e0edb062e2e3c0419f4e3988538632121a327d3b",
+  "route": "worldbank.indicator",
+  "observations": [
+    {
+      "arguments": {
+        "indicator": "SE.PRM.ENRR"
+      },
+      "status": "EXECUTED",
+      "attempted": true,
+      "input_sha256": "7cd2b4509e45d1e04b7acc660d8351e748783cbc367a463ac8e399bd8643f103",
+      "result_sha256": "5459ee6f14c228a2cf645b510ec1493f5d20a10b625136a7e5cf275bfff2b4e2",
+      "source": "https://api.worldbank.org/v2/indicator/SE.PRM.ENRR?format=json",
+      "records": [
+        {
+          "id": "SE.PRM.ENRR",
+          "name": "School enrollment, primary (% gross)",
+          "unit": "",
+          "source": {
+            "id": "2",
+            "value": "World Development Indicators"
+          }
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indicator": "SE.PRM.NENR"
+      },
+      "status": "EXECUTED",
+      "attempted": true,
+      "input_sha256": "2cf4f8634cbe16a9ce935bff293fdcc5141239831daba9b4d4e432ced5a376e1",
+      "result_sha256": "df650297fb22998923e03f0c2eabcc4e312089a687364a33f4d2facbead1bb99",
+      "source": "https://api.worldbank.org/v2/indicator/SE.PRM.NENR?format=json",
+      "records": [
+        {
+          "id": "SE.PRM.NENR",
+          "name": "School enrollment, primary (% net)",
+          "unit": "",
+          "source": {
+            "id": "2",
+            "value": "World Development Indicators"
+          }
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indicator": 123
+      },
+      "status": "REFUSED",
+      "attempted": false,
+      "detail": "Invalid text"
+    }
+  ],
+  "checks": {
+    "positive_exact_ids": true,
+    "distinct_labels": true,
+    "blank_unit_preserved": true,
+    "invalid_refused_before_dispatch": true
+  },
+  "scope": "Public indicator definitions only; gross includes any age, net official school age. No observations, individual data, new route or deployment."
+}
