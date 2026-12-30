@@ -63,6 +63,9 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise RedirectRefused("redirect refused")
 
 def fetch(path, auth):
+    if type(auth) is not bool:
+        print(json.dumps({"error_code": "INPUT_INVALID"}))
+        sys.exit(1)
     # Require a visible ASCII origin-relative path/query, without fragments.
     if (not isinstance(path, str) or len(path) > 4096 or not path.startswith("/") or path.startswith("//")
             or "#" in path or "\\" in path or any(not 33 <= ord(c) <= 126 for c in path)

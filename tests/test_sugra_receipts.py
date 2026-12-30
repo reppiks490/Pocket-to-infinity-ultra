@@ -150,4 +150,18 @@ class ConnectorReceipts(unittest.TestCase):
             m.main(["health"]);fetch.assert_called_once_with("/health",auth=False)
         with patch.object(m,"fetch") as fetch:
             m.main(["get","/fixture"]);fetch.assert_called_once_with("/fixture",auth=True)
+    def test_auth_mode_must_be_explicit_boolean_before_broker_or_transport(self):
+        for auth in (None,0,1,"false",[]):
+            with self.subTest(auth=auth),patch.object(m,"add_surrogate_to_request") as broker,patch.object(m.urllib.request,"build_opener") as transport,contextlib.redirect_stdout(io.StringIO()) as out:
+                transport.side_effect=RuntimeError("fixture")
+                with self.assertRaises(SystemExit) as err:m.fetch("/fixture",auth=auth)
+                self.assertEqual(err.exception.code,1)
+                self.assertEqual(json.loads(out.getvalue()),{"error_code":"INPUT_INVALID"})
+                broker.assert_not_called();transport.assert_not_called()
+
+    def test_exact_path_budget_is_admitted_to_fake_transport(self):
+        opener=MagicMock()
+        with patch.object(m.urllib.request,"build_opener",return_value=opener),patch.object(m,"read_json_response",return_value={}),patch.object(m,"add_surrogate_to_request") as broker,contextlib.redirect_stdout(io.StringIO()):
+            m.fetch("/"+"x"*4095,auth=True)
+            broker.assert_called_once();opener.open.assert_called_once()
 if __name__=="__main__": unittest.main()
