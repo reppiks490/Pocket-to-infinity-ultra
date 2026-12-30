@@ -1,0 +1,143 @@
+{
+  "date_utc": "2026-12-30",
+  "scope": "Public World Bank classification metadata; not income estimates, financial advice, or proof of lending eligibility. The income endpoint returns only first five records.",
+  "receipts": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "worldbank.country",
+      "attempted": true,
+      "input_sha256": "43ee15e7cd6a7df759ef571ce6509eadc04963a77352cccac630920bb6696bee",
+      "result_sha256": "99c2a39dfc4128f8dfe85e75744eafe84369833a2b98c3ef666effee2ba4b2cb",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 62,
+      "request_id": "9c45b4d8-0738-4600-828b-36954950c665",
+      "result": {
+        "source_url": "https://api.worldbank.org/v2/country/CAN?format=json",
+        "source_provider": "api.worldbank.org",
+        "records": [
+          {
+            "id": "CAN",
+            "iso2Code": "CA",
+            "name": "Canada",
+            "region": {
+              "id": "NAC",
+              "iso2code": "XU",
+              "value": "North America"
+            },
+            "incomeLevel": {
+              "id": "HIC",
+              "iso2code": "XD",
+              "value": "High income"
+            },
+            "capitalCity": "Ottawa"
+          }
+        ],
+        "returned_count": 1
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "worldbank.income_levels",
+      "attempted": true,
+      "input_sha256": "a03c8657a575356de5937110fc9038dafa42d659089628586aa8f8d73924cd16",
+      "result_sha256": "66e6c63459b866839c43f3ade8e0adbe3b57e61b5bfcff9b38bb1bd20ea8aea0",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 119,
+      "request_id": "316cd1e8-a2e4-49c5-bfac-43ead3b04191",
+      "result": {
+        "source_url": "https://api.worldbank.org/v2/incomelevel?format=json&per_page=5",
+        "source_provider": "api.worldbank.org",
+        "records": [
+          {
+            "id": "HIC",
+            "iso2code": "XD",
+            "value": "High income"
+          },
+          {
+            "id": "INX",
+            "iso2code": "XY",
+            "value": "Not classified"
+          },
+          {
+            "id": "LIC",
+            "iso2code": "XM",
+            "value": "Low income"
+          },
+          {
+            "id": "LMC",
+            "iso2code": "XN",
+            "value": "Lower middle income"
+          },
+          {
+            "id": "LMY",
+            "iso2code": "XO",
+            "value": "Low & middle income"
+          }
+        ],
+        "returned_count": 5
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "worldbank.lending_types",
+      "attempted": true,
+      "input_sha256": "a03c8657a575356de5937110fc9038dafa42d659089628586aa8f8d73924cd16",
+      "result_sha256": "e459c429110387b13c602b628734c697db204e19335ac6b01a73e17735d4d853",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 1708,
+      "request_id": "6de5527a-9ccb-4846-97f5-856a5bb26005",
+      "result": {
+        "source_url": "https://api.worldbank.org/v2/lendingtype?format=json&per_page=5",
+        "source_provider": "api.worldbank.org",
+        "records": [
+          {
+            "id": "IBD",
+            "iso2code": "XF",
+            "value": "IBRD"
+          },
+          {
+            "id": "IDB",
+            "iso2code": "XH",
+            "value": "Blend"
+          },
+          {
+            "id": "IDX",
+            "iso2code": "XI",
+            "value": "IDA"
+          },
+          {
+            "id": "LNX",
+            "iso2code": "XX",
+            "value": "Not classified"
+          }
+        ],
+        "returned_count": 4
+      }
+    }
+  ],
+  "negative": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "REFUSED",
+    "route": "worldbank.country",
+    "attempted": false,
+    "detail": "Invalid text"
+  },
+  "checks": {
+    "country_exact": true,
+    "income_classification_join": true,
+    "distinct_unclassified_codes": true,
+    "counts": true,
+    "numeric_country_refused": true
+  }
+}
