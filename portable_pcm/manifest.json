@@ -1,0 +1,41 @@
+[
+  {
+    "name": "pocket_native_pcm_audit",
+    "description": "Inspect bounded canonical signed-16 PCM WAV sample metrics using actual local FFmpeg decode; no audio generation, paths or links.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wav_base64": {
+          "type": "string",
+          "maxLength": 100000
+        }
+      },
+      "required": [
+        "wav_base64"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "pocket_native_pcm_compare",
+    "description": "Compare equal-layout canonical PCM WAV sample bytes using installed FFmpeg; no perceptual or music recognition claim.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "left_wav_base64": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "right_wav_base64": {
+          "type": "string",
+          "maxLength": 100000
+        }
+      },
+      "required": [
+        "left_wav_base64",
+        "right_wav_base64"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
