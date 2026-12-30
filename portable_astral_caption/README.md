@@ -1,0 +1,5 @@
+# Astral T-216 selected timed text tools
+
+Four bounded local operations for caller-supplied captions: coverage, cut, clear overlaps and rational frame alignment. Original owner-published source at cee49ec3c8f50781b9c6849ca183fe63f8c6b8e4, selected functions only from lab_cutroom.py and lab_files_time.py. Exact source blobs in caption_ops.py. Original general lab runtime not imported. Coverage reporting uses explicit rational half-even rounding, so Python and JS agree on ties. No audio or protected text fetch, no provider access or external files.
+
+Run `python -B verify.py /tmp/caption-cases.json` then `node verify.mjs /tmp/caption-cases.json`. 581 positive, 32 refusals each, reproduced against direct and registered Python, standalone JS, actual Worker and generated browser. All prior 1107 site contracts and 814 local examples preserved, clean portable 1111/818, 329 checksums, SHA256 c5674ce1cba59cc0f012e0b1b9eb8c6bc7027c9572702232e54bd8eac9b6688e. Distinct from existing native caption audit/retime/segment/SRT/WebVTT tools. No deployment.
