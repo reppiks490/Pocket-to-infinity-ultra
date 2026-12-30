@@ -1,0 +1,43 @@
+{
+  "checked_utc": "2026-12-30T18:21:00Z",
+  "route": "crossref.type_metadata",
+  "test": "Distinct conference proceedings and individual proceedings article identities.",
+  "observations": [
+    {
+      "status": "EXECUTED",
+      "id": "proceedings",
+      "label": "Proceedings",
+      "source_url": "https://api.crossref.org/v1/types/proceedings",
+      "result_sha256": "7ce6dadffba7ab5bb7e368763d0fd634ea64faa489002b35d703b950b7a0af03",
+      "request_id": "bb968db9-7957-48d6-b075-adfc892e2198",
+      "returned_count": 1
+    },
+    {
+      "status": "EXECUTED",
+      "id": "proceedings-article",
+      "label": "Proceedings Article",
+      "source_url": "https://api.crossref.org/v1/types/proceedings-article",
+      "result_sha256": "e773859d828fdd60df641e47c5bea1a74f6d3e849bf1b96d488027e755013ee4",
+      "request_id": "af1b7a1f-35bf-4527-abe2-a6e6d4eaf279",
+      "returned_count": 1
+    }
+  ],
+  "negative_controls": [
+    {
+      "arguments": {},
+      "status": "REFUSED",
+      "attempted": false
+    },
+    {
+      "arguments": {
+        "id": "proceedings"
+      },
+      "status": "REFUSED",
+      "attempted": false
+    }
+  ],
+  "interpretation": "Use exact distinct work type IDs; a proceedings collection is not an individual conference article. No fulltext, paper counts or new activation claims.",
+  "source": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+  "license": "Official public no-signup metadata API; no abstracts retrieved.",
+  "new_routes": 0
+}
