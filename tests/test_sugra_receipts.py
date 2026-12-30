@@ -187,4 +187,9 @@ class ConnectorReceipts(unittest.TestCase):
         self.assertLessEqual(len(encoded),8000)
         self.assertEqual(json.loads(encoded),value)
 
+    def test_response_requires_unicode_scalar_text_without_coercion(self):
+        for value in ({"text":chr(0xd800)},{chr(0xdfff):"fixture"},{"nested":[chr(0xd800)]}):
+            self.assertEqual(self.fake(value),(1,{"error_code":"INVALID_RESPONSE"}))
+        self.assertEqual(self.fake({"text":"é😀"}),(0,{"text":"é😀"}))
+
 if __name__=="__main__": unittest.main()

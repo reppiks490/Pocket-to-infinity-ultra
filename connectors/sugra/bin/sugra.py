@@ -40,6 +40,7 @@ def encode_response(value):
             minimum_chars += len(item) + 1
             if len(item) > 8000:
                 raise PayloadLimit()
+            item.encode("utf-8", errors="strict")
         elif type(item) is dict:
             if len(item) > budget - len(pending):
                 raise PayloadLimit()
@@ -48,6 +49,7 @@ def encode_response(value):
                     raise ValueError("nontext response key")
                 if len(key) > 8000:
                     raise PayloadLimit()
+                key.encode("utf-8", errors="strict")
                 minimum_chars += len(key) + 3
                 if minimum_chars > 8000:
                     raise PayloadLimit()
