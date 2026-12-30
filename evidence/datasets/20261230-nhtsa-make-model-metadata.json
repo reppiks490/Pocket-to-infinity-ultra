@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-30T06:24:00Z",
+  "scope": "Public NHTSA manufacturer catalogue; bounded metadata, not VIN, owner details, certification or full model/type coverage.",
+  "base": "d8a632ba3cd31b2db9ec737caeb3fea1ee6e2bd5",
+  "calls": [
+    {
+      "route": "nhtsa_vpic.make_types",
+      "input_sha256": "12b36067de9e904bc2f14406e8437fe341df034e7096b36b906652387806841f",
+      "result_sha256": "351e90075eae4e0e1b0ebc42d902d28572a9ac3d62346b97a9124c640b53a568",
+      "source": "https://vpic.nhtsa.dot.gov/api/vehicles/GetVehicleTypesForMakeId/448?format=json",
+      "records": [
+        {
+          "VehicleTypeId": 2,
+          "VehicleTypeName": "Passenger Car"
+        },
+        {
+          "VehicleTypeId": 3,
+          "VehicleTypeName": "Truck"
+        },
+        {
+          "VehicleTypeId": 7,
+          "VehicleTypeName": "Multipurpose Passenger Vehicle (MPV)"
+        }
+      ],
+      "returned_count": 3
+    },
+    {
+      "route": "nhtsa_vpic.make_year_models",
+      "input_sha256": "fbb4cf2070f6904ffb6a93cadbbed95aa196767b872439352a67b9db6dd0682e",
+      "result_sha256": "7c17c1d1da8d80676dda1ecab5cadf3cee73227cbe568c1814039a4dc8520a90",
+      "source": "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeIdYear/makeId/448/modelyear/2024?format=json",
+      "records": [
+        {
+          "Make_ID": 448,
+          "Make_Name": "TOYOTA",
+          "Model_ID": 2208,
+          "Model_Name": "Corolla"
+        },
+        {
+          "Make_ID": 448,
+          "Make_Name": "TOYOTA",
+          "Model_ID": 2209,
+          "Model_Name": "Prius"
+        },
+        {
+          "Make_ID": 448,
+          "Make_Name": "TOYOTA",
+          "Model_ID": 2211,
+          "Model_Name": "Land Cruiser"
+        },
+        {
+          "Make_ID": 448,
+          "Make_Name": "TOYOTA",
+          "Model_ID": 2213,
+          "Model_Name": "Highlander"
+        },
+        {
+          "Make_ID": 448,
+          "Make_Name": "TOYOTA",
+          "Model_ID": 2216,
+          "Model_Name": "4Runner"
+        }
+      ],
+      "returned_count": 5
+    }
+  ],
+  "control": {
+    "year": 0,
+    "status": "REFUSED",
+    "attempted": false,
+    "detail": "Invalid bounded integer"
+  },
+  "conclusion": "Exact make ID matched all returned model metadata, distinct model identifiers; vehicle types do not assign vehicle models to a type."
+}
