@@ -1,0 +1,42 @@
+{
+  "scope": "Existing public npm package metadata; no installation or execution",
+  "base": "c1bd84f5e30d1776ed22a4bcd9daf7fa7184a165",
+  "receipt": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "EXECUTED",
+    "route": "npm.version",
+    "attempted": true,
+    "input_sha256": "a9e29684af7724bc3a26a7c71ec12b7e367e32453d5eb8cde5061885ed7370c2",
+    "result_sha256": "b4c2ba83b4c217a4fb2d8b628b2928f664420e098c5753076f449c66432111f4",
+    "evidence_grade": "observed_public_rest",
+    "duration_ms": 102,
+    "result": {
+      "source_url": "https://registry.npmjs.org/rrule/2.8.1",
+      "source_provider": "registry.npmjs.org",
+      "records": {
+        "name": "rrule",
+        "version": "2.8.1",
+        "description": "JavaScript library for working with recurrence rules for calendar dates.",
+        "license": "BSD-3-Clause",
+        "dependencies": {
+          "tslib": "^2.4.0"
+        },
+        "peerDependencies": {},
+        "repository": {
+          "url": "git://github.com/jakubroztocil/rrule.git",
+          "type": "git"
+        },
+        "homepage": "http://jakubroztocil.github.io/rrule/",
+        "dist.integrity": "sha512-hM3dHSBMeaJ0Ktp7W38BJZ7O1zOgaFEsn41PDk+yHoEtfLV+PoJt9E9xAlZiWgf/iqEqionN0ebHFZIDAp+iGw=="
+      },
+      "returned_count": 1
+    }
+  },
+  "official_upstream": "https://github.com/jkbrzt/rrule",
+  "official_package_manifest": "https://github.com/jkbrzt/rrule/blob/master/package.json",
+  "source_identity": "Registry 2.8.1 declares BSD-3-Clause and tslib ^2.4.0; repository main package manifest declares BSD-3-Clause but its version was 2.8.0 when read. Exact release tag/commit could not be retrieved through normal GitHub connector. No upstream pin or inspected matching release license claim.",
+  "decision": "Do not install, copy or register rrule at this time. ULTRA already offers calendar.recurrence_preview in portable_unified manifest and W82 has monthly weekday/calendar methods. Preserve bounded offline preview and avoid duplicate operations. Any future general recurrence enhancement must be independent, finite, input-only, tested against RFC 5545 and must not create events or schedule agents.",
+  "local_route_manifest_blob": "d045d16d290024a381b1f9b88fab95c8b8f5b0ee"
+}
