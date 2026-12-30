@@ -1,0 +1,103 @@
+{
+  "date_utc": "2026-12-30",
+  "pr": 28,
+  "base": "f69852965fad99dcdfe720eaf48883c0ae90115c",
+  "head": "e3723de358ff669316c458e3ec53580ce8eaf96e",
+  "draft": true,
+  "merged": false,
+  "main_comparison": "identical",
+  "files": [
+    {
+      "path": "portable_tables/ALGORITHM_VERIFICATION.json",
+      "pinned_blob": "0853473fef60ff90c3b4fc961e1a24637e8e9d15",
+      "branch_blob": "0853473fef60ff90c3b4fc961e1a24637e8e9d15",
+      "exact": true
+    },
+    {
+      "path": "portable_tables/README.md",
+      "pinned_blob": "56f0e785a83b3781f789187f04cfaea7d9242d9d",
+      "branch_blob": "56f0e785a83b3781f789187f04cfaea7d9242d9d",
+      "exact": true
+    },
+    {
+      "path": "portable_tables/manifest_candidate.json",
+      "pinned_blob": "fa1636a8783da86c614f9350cd6df0a24f312c1f",
+      "branch_blob": "fa1636a8783da86c614f9350cd6df0a24f312c1f",
+      "exact": true
+    },
+    {
+      "path": "portable_tables/table_ops.mjs",
+      "pinned_blob": "675a2b879b4e7bfe11d9274bcb1203c63a3f3c47",
+      "branch_blob": "675a2b879b4e7bfe11d9274bcb1203c63a3f3c47",
+      "exact": true
+    },
+    {
+      "path": "portable_tables/verify_table_ops.mjs",
+      "pinned_blob": "0824dfbd2e9a5a17cf81ee5f7b66d60721849e84",
+      "branch_blob": "0824dfbd2e9a5a17cf81ee5f7b66d60721849e84",
+      "exact": true
+    }
+  ],
+  "additive_only": true,
+  "current_unified_count": 166,
+  "algorithm_receipt": {
+    "routes": 6,
+    "positive_controls": 15,
+    "refusal_controls": 26,
+    "checks": [
+      "CSV typed values",
+      "quoted comma and CRLF",
+      "empty text preserved",
+      "header only",
+      "numeric exponent",
+      "group sum null and zero",
+      "empty grand total",
+      "pivot zero versus all null",
+      "pivot absent cell",
+      "exact product code join",
+      "typed key distinction",
+      "composite keys no collision",
+      "numeric profile",
+      "mixed profile",
+      "unpivot preserves zero/null",
+      "unterminated quote",
+      "ragged row",
+      "nonfinite numeric text",
+      "leading-zero numeric coercion",
+      "invalid boolean",
+      "numeric bound",
+      "duplicate header",
+      "unexpected text after quote",
+      "input bound",
+      "non-numeric measure",
+      "unknown group column",
+      "duplicate pivot columns",
+      "duplicate right keys",
+      "null join key",
+      "output header collision",
+      "nested cell",
+      "row cap",
+      "overlap retain and measure",
+      "unpivot output cap",
+      "unknown fields table.parse_delimited",
+      "unknown fields table.group_summary",
+      "unknown fields table.pivot_summary",
+      "unknown fields table.join_exact",
+      "unknown fields table.profile",
+      "unknown fields table.unpivot",
+      "unregistered route"
+    ],
+    "scope": "Direct isolated V8 algorithm execution, not Node/MCP integration",
+    "status": "ALGORITHMS_VERIFIED_NATIVE_ADMISSION_PENDING",
+    "base": "f69852965fad99dcdfe720eaf48883c0ae90115c",
+    "native_node_test": false,
+    "unified_mcp_test": false
+  },
+  "scope": "Exact draft branch source and receipt verification. Native Node and unified MCP not executed; existing deployed count unchanged.",
+  "archive_transfer_status": {
+    "issue": 5,
+    "state": "open",
+    "updated_at": "2026-12-30T04:24:18Z",
+    "comments": 6
+  }
+}
