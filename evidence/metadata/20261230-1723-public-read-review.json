@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-30T17:23Z",
+  "baseline": "d2fca8d2d80590a7a88b25a079d50f49c9e14718",
+  "purpose": "Existing public read-only route verification and documentation-gap review; no added routes, installs or deployment.",
+  "scholarly": {
+    "source_docs": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    "print": {
+      "source": "https://api.crossref.org/journals/0028-0836",
+      "input_sha256": "bf6b1e9916c1459ded3cb7cd029e1651cdbf8ad7e8606eaaad77eae518131df6",
+      "result_sha256": "73761c6d85c6117ef4dc404e2362ebbf133c264b643f1eb2383fb0faee147d06"
+    },
+    "electronic": {
+      "source": "https://api.crossref.org/journals/1476-4687",
+      "input_sha256": "636872435c93d03c0b0a25f37a060fea68bf13c549cc088912c24db0b977c64a",
+      "result_sha256": "9026dac9dc751302f3ba2960169eb36ceaf381f0299a55e9c1de08e42dae405a"
+    },
+    "records_equal": true,
+    "title": "Nature",
+    "issns": [
+      "0028-0836",
+      "1476-4687"
+    ],
+    "counts": {
+      "current-dois": 13434,
+      "backfile-dois": 435112,
+      "total-dois": 448546
+    },
+    "counts_add_up": true,
+    "references_coverage": {
+      "current": 0.6362215274676195,
+      "backfile": 0.3926069609663719
+    },
+    "limitation": "Both ISSNs return one journal identity; do not sum duplicate DOI totals. Coverage is deposited metadata, not complete literature or fulltext."
+  },
+  "package": {
+    "source": "https://registry.npmjs.org/papaparse/5.4.1",
+    "input_sha256": "e5a8116f91c99edb40368fda3b16545b3c37f231d79a9aed75a5f4116cf146ba",
+    "result_sha256": "ac057f1f69f2f8be4bf44e859d56ae8f49c7711d915addf7f16314cd06848169",
+    "name": "papaparse",
+    "version": "5.4.1",
+    "registry_license": "MIT",
+    "repository": "git+https://github.com/mholt/PapaParse.git",
+    "integrity": "sha512-HipMsgJkZu8br23pW15uvo6sib6wne/4woLZPlFf3rpDyMe9ywEXUsuD7+6K9PRkJlVT51j/sCOYDKGGS3ZJrw==",
+    "official_source": "https://github.com/mholt/PapaParse",
+    "limitations": "Registry metadata only; exact matching source tag was not verified, package not fetched or run. Existing data.csv_parse and doc.csv_parse overlap; no added tool."
+  },
+  "science": {
+    "source": "https://techdocs.gbif.org/en/openapi/",
+    "replacement_docs": "https://techdocs.gbif.org/en/openapi/v2/taxon",
+    "finding": "Official documentation marks Species API deprecated in favor of Taxon API. Taxon keys are dataset-scoped. Existing taxon match plan with no inputs refused, not executed. No migration implemented or tested; preserve existing routes and avoid assuming identifier equivalence.",
+    "release_notes": "https://www.gbif.org/release-notes"
+  }
+}
