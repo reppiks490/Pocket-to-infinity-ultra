@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-30T20:23Z",
+  "package": "humanize",
+  "version": "4.11.0",
+  "registry": {
+    "source": "https://pypi.org/pypi/humanize/4.11.0/json",
+    "requires_python": ">=3.9",
+    "license": "MIT",
+    "license_expression": null,
+    "requirements": [
+      "freezegun; extra == \"tests\"",
+      "pytest; extra == \"tests\"",
+      "pytest-cov; extra == \"tests\""
+    ],
+    "input_sha256": "81bce14019ed9ab2d1ca3daa396a016071f44b8bad55b519b0940ef9c9b529f6",
+    "result_sha256": "365048aedf7e4b39e29de215743fef0e3d4d8b9672006ff87c3795fb8f7dc611"
+  },
+  "source": {
+    "commit": "073a00b4cae648cb79e494eefb0389f5b038ffce",
+    "url": "https://github.com/python-humanize/humanize/commit/073a00b4cae648cb79e494eefb0389f5b038ffce",
+    "license_path": "LICENCE",
+    "license_blob": "e0687959f9e19e8bee8783424885bca65477fa28",
+    "license": "MIT"
+  },
+  "current_live_name_screen": [
+    "text.literal_case_format"
+  ],
+  "controls": [
+    {
+      "input": 1024,
+      "result": "1,024 byte",
+      "expected": "1,024 byte",
+      "passed": true
+    },
+    {
+      "input": 1536,
+      "result": "1.5 KiB",
+      "expected": "1.5 KiB",
+      "passed": true
+    },
+    {
+      "input": 1500,
+      "result": "1.5 kB",
+      "expected": "1.5 kB",
+      "passed": true
+    }
+  ],
+  "conclusion": "Registry and pinned source license align. Built-in Intl synthetic byte formatting checks are not native humanize invocation. Review exact semantic overlap and locale behavior before adding a distinct utility; no install, downloaded package, route increment, or hosted tool claim."
+}
