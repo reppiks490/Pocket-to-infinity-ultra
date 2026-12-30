@@ -28,11 +28,25 @@ transformations are preserved by merge `f5fddc21b4cabf247b24de689221faef9ac5c5d7
 The later main expansion `12a33ddc1a96006a7be014119be87cb2808cc6d8` is
 preserved by merge `d9293aee20e083cbd6214a42b4d679548d7aa02a`, including its
 frontier-wave-4 and new-horizons-wave-2 evidence and updated task queue.
-The source started with 207 native worker routes and now has 213, including
-the six table transformations from that main commit. It includes the six
-existing bounded PNG operations and the T-012 planner and catalog.
-The integrated catalog now exposes 251 local IDs including one study, or
-1,340 when the optional W08 package contributes 1,089 routes (four shared
+Main commits `8da2f3fd07b24852f0c2942a1bc7bf7628835725` and
+`5f0e336e35ce6bbea93e28cd1be1a4faa79de5ef` add six abstract diagram workers
+and seven exact text/math utilities. They are preserved by merge
+`545bf3b8d91518e56d32da07c62e6f4384a77b41`. The later upstream commit
+`5c3ebff399bf69f8fad0b439e8e16c3019e25694` adds current T-016 and T-017
+ownership claims and is preserved by merge
+`1de75277e21cef14cca8129cc0e3c04440b02156`. Main commit
+`b20c80b2362b9631f9455399e16c12b3b61a8a38` adds a separately hosted,
+read-only public metadata MCP with four fixed provider operations. Merge
+`a698d71197e37dce8c1c44f3965c053755bbd52c` preserves it. That connector is
+network-dependent and remains outside the 226-operation offline pack and
+264-ID local catalog. See
+[`reports/ORBIT-PUBLIC-METADATA.md`](reports/ORBIT-PUBLIC-METADATA.md).
+The source started with 207
+native worker routes and now has 226, including six typed table transforms,
+six abstract graph operations and seven offline text/math utilities. It also
+includes six bounded PNG operations and the T-012 planner and catalog.
+The integrated catalog exposes 264 local IDs including one study, or
+1,353 when the optional W08 package contributes 1,089 routes (four shared
 routes resolve to their existing implementation). It does not claim 1,000
 distinct new capabilities. The final T-013 source commit, all merge parents
 and the complete changed-file list are recorded in the downloadable handoff
@@ -51,21 +65,26 @@ also registered with typed outputs and a six-step filter/sort/derive/group/
 quality workflow. Atlas now imports bounded local CSV files on-device, lets
 the user choose data types and operation fields, and builds the six-step table
 workflow while omitting the source filename. The browser only drafts JSON;
-Pocket runs it after plan review. See
+Pocket runs it after plan review. Pocket also exposes 13 newly merged local
+text/math and diagram operations with explicit output contracts, example
+fixtures and two composable review recipes. See
 [the T-013 report](reports/ORBIT-IMAGE.md) for exact changed files, setup,
 receipts and merge steps. T-012's 239/1,328 counts below are its historic
-checkpoint and are superseded by this current 251/1,340 reconciliation.
+checkpoint and are superseded by this current 264/1,353 reconciliation.
 
 The CSV editor's behavior and mobile viewport replay are documented in
 [the table studio report](reports/ORBIT-TABLE-STUDIO.md). The current source
 HEAD, tree, source hash, parent commits and changed-file inventories are
 recorded in `BASELINE.json` and the ZIP's `COMMITS.txt`.
 
+The utility and abstract graph worker bounds, contracts, provenance and
+receipts are in [the utility/diagram report](reports/ORBIT-UTILITIES-DIAGRAMS.md).
+
 ## T-012 · offline composition
 
 At the T-012 checkpoint, `pilot counts` reported 239 registered local IDs
 including one study and 1,328 with the optional W08 ZIP. Those counts are
-historical; the current T-013 counts are 251 and 1,340 above. The earlier 83
+historical; the current T-013 counts are 264 and 1,353 above. The earlier 83
 and nine counts below describe component sets. Start with [the T-012
 report](reports/ORBIT.md). The final branch model/orbit/T-012 preserves the
 integration checkpoint `8e30469c7b28cf8fa5c4ec5614a822ed822a77cc` and main at

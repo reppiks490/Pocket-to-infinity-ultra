@@ -57,9 +57,10 @@ def main():
             page.on("request",lambda request:external_requests.append(request.url) if request.url.startswith(("https://","http://")) and "127.0.0.1" not in request.url and "localhost" not in request.url else None)
             page.goto("http://127.0.0.1:%d/atlas.html"%server.server_port,wait_until="load")
             totals=page.locator("#totals").inner_text()
-            assert totals.startswith("251 ROUTES"),totals
+            assert totals.startswith("264 ROUTES"),totals
             assert page.locator("#imageStudio").is_visible()
             assert page.locator("#tableStudio").is_visible()
+            assert page.locator("#utilityStudio").is_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= 390")
             page.locator("#quickContact").click()
             selected=[{"name":"private-source-name-%d.png"%i,"mimeType":"image/png",
@@ -165,6 +166,28 @@ def main():
             page.locator("#tableFile").set_input_files({"name":"forty-one.csv","mimeType":"text/csv","buffer":forty_one.encode()})
             wait_for_text(page,"#tableStatus",lambda value:"exceeds 40 columns" in value)
             assert not page.locator("#tableControls").is_visible()
+            page.once("dialog",lambda dialog:dialog.accept())
+            page.locator("#quickText").click()
+            wait_for_text(page,"#status",lambda value:value=="Ready for Pocket to validate.")
+            text_flow=json.loads(page.locator("#json").text_content())
+            assert [step["route"] for step in text_flow["steps"]]==[
+                "text.reading_estimate","text.ari_readability","text.unicode_inventory","text.literal_case_format"]
+            text_result=runner.run(text_flow,runner.plan(text_flow)["plan_sha256"],"atlas-text")
+            assert text_result["status"]=="EXECUTED"
+            assert text_result["result"]["case"]["formatted"]=="pocket-atlas-tools"
+            page.locator("#browse").click()
+            page.once("dialog",lambda dialog:dialog.accept())
+            page.locator("#quickDiagram").click()
+            wait_for_text(page,"#status",lambda value:value=="Ready for Pocket to validate.")
+            diagram_flow=json.loads(page.locator("#json").text_content())
+            assert [step["route"] for step in diagram_flow["steps"]]==[
+                "diagram.adjacency_matrix","diagram.from_adjacency","diagram.compare_structure",
+                "diagram.degree_summary","diagram.components","diagram.forest_summary"]
+            diagram_result=runner.run(diagram_flow,runner.plan(diagram_flow)["plan_sha256"],"atlas-diagram")
+            assert diagram_result["status"]=="EXECUTED"
+            assert diagram_result["result"]["compare"]["unchanged"]
+            assert diagram_result["result"]["components"]["component_count"]==2
+            assert diagram_result["result"]["forest"]["cycle_rank"]==1
             assert page.evaluate("document.documentElement.scrollWidth <= 390")
             assert not external_requests,external_requests
             assert not script_errors,script_errors
@@ -177,6 +200,9 @@ def main():
             "table_pocket_runs":1,"zero_denominator_checked":True,
             "invalid_quoted_csv_refused":True,"invalid_numeric_refused":True,
             "40_column_boundary":"accepted","41_column_boundary":"refused",
+            "text_quickstart_routes":4,"text_pocket_runs":1,
+            "diagram_quickstart_routes":6,"diagram_pocket_runs":1,
+            "diagram_matrix_roundtrip":True,
             "source_filename_excluded":True,
             "external_requests":0,"page_errors":0,
             "wall_seconds":round(time.monotonic()-started,3),

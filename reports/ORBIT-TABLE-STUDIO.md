@@ -64,9 +64,10 @@ check, not a physical handset.
 
 The Atlas change adds zero worker operations or route IDs. It makes the six
 existing typed table operations directly usable from a local file in the
-mobile workflow. Current counts remain 213 native operations, 251 Orbit IDs
-including one study, and 1,340 IDs when the optional W08 local package is
-included under the recorded four-name overlap rule.
+mobile workflow. Current counts are 226 native operations, 264 Orbit IDs
+including one study, and 1,353 IDs when the optional W08 local package is
+included under the recorded four-name overlap rule. The mobile receipt also
+replays the text-inspection and abstract-diagram audit quickstarts.
 
 ## Files
 

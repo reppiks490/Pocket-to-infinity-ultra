@@ -1,0 +1,139 @@
+{
+  "inputs": {
+    "diagram": {
+      "nodes": [
+        "Hub",
+        "Alpha",
+        "Beta",
+        "Leaf",
+        "Solo"
+      ],
+      "edges": [
+        [
+          "Hub",
+          "Alpha"
+        ],
+        [
+          "Alpha",
+          "Beta"
+        ],
+        [
+          "Beta",
+          "Hub"
+        ],
+        [
+          "Beta",
+          "Leaf"
+        ]
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "matrix",
+      "route": "diagram.adjacency_matrix",
+      "args": {
+        "diagram": {
+          "$input": "diagram"
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "roundtrip",
+      "route": "diagram.from_adjacency",
+      "args": {
+        "nodes": {
+          "$from": "matrix",
+          "path": [
+            "nodes"
+          ]
+        },
+        "matrix": {
+          "$from": "matrix",
+          "path": [
+            "matrix"
+          ]
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "compare",
+      "route": "diagram.compare_structure",
+      "args": {
+        "before": {
+          "$input": "diagram"
+        },
+        "after": {
+          "$from": "roundtrip",
+          "path": [
+            "diagram"
+          ]
+        }
+      },
+      "checks": [
+        {
+          "path": [
+            "unchanged"
+          ],
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "degrees",
+      "route": "diagram.degree_summary",
+      "args": {
+        "diagram": {
+          "$input": "diagram"
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "components",
+      "route": "diagram.components",
+      "args": {
+        "diagram": {
+          "$input": "diagram"
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "forest",
+      "route": "diagram.forest_summary",
+      "args": {
+        "diagram": {
+          "$input": "diagram"
+        }
+      },
+      "checks": []
+    }
+  ],
+  "return": {
+    "roundtrip": {
+      "$from": "roundtrip",
+      "path": [
+        "diagram"
+      ]
+    },
+    "comparison": {
+      "$from": "compare",
+      "path": []
+    },
+    "degrees": {
+      "$from": "degrees",
+      "path": []
+    },
+    "components": {
+      "$from": "components",
+      "path": []
+    },
+    "forest": {
+      "$from": "forest",
+      "path": []
+    }
+  }
+}

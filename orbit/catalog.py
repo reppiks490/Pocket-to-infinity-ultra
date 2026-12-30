@@ -15,11 +15,11 @@ from . import decision, evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
-    "orbit/native_examples.json": "fc0ea733b82e950bc80c899af149fdfc38d4d17e7ccb6d6d17f2ffe3ba077cb2",
+    "orbit/native_examples.json": "4dcf07f26235349a37315a8ba162f1e4fbd6957c570a11553c9f6c15f22d9bee",
     "orbit/node_examples.json": "21e16d49226157517864931f1f48f51fb4fbc06a3c2436206c89683aaf4f15f3",
-    "orbit/atlas.html": "e667c23f2ccfb1ce644f62b0bdcfcbe5b648bb857390bd0cccce1ca5b91b1cc4",
-    "portable_unified/source_pins.json": "5a49db6d4b08cdad839e801cb5d96586d69c7e7e61d051a5034d704f5ffe4942",
-    "portable_unified/unified.py": "6dd7b7c2e022da0d98b4d45fd5c17eaa25d658a46bba7105de8ed92f5d994992",
+    "orbit/atlas.html": "d32f5b990a6081e14e8f084b0457f3c5541f23721775322de340631d2722e034",
+    "portable_unified/source_pins.json": "bfd711c504554f415e532b1e9ca78df0251ab6c5bcc0decdbe0810ec37b48926",
+    "portable_unified/unified.py": "fb0f763b5635800716eda7166536c96ede0cd725fb83daafee4bf8223ab18371",
     "orbit/extra.json": "4475c90bc53bf56704d731f0a55235b9b6904f3999150cee2f72319f2a1ad277",
 }
 MANIFEST = "398d859f34c3d641f440f8490ae3564389af724ab1c9244bf41efc72ce7a32c2"
@@ -162,6 +162,23 @@ class Catalog:
             "duplicate_groups":"array","missing_required":"array","missing_counts":"object",
             "valid":"boolean"
         }
+        output_contracts={
+            "text.reading_estimate":{"word_count":"integer","words_per_minute":"integer","seconds_exact":"object","seconds_rounded_up":"integer","estimate_only":"boolean"},
+            "text.ari_readability":{"characters_alnum":"integer","words":"integer","sentence_like_chunks":"integer","ari_exact":"object","ari_estimate":"number","heuristic_only":"boolean"},
+            "text.unicode_inventory":{"codepoint_count":"integer","unique_codepoints":"integer","unicode_data_version":"string","items":"array","normalization_applied":"boolean"},
+            "math.integer_base_convert":{"from_base":"integer","to_base":"integer","converted":"string","decimal":"string"},
+            "math.integer_to_english":{"integer":"integer","words":"string","convention":"string"},
+            "math.combinatorics_counts":{"n":"integer","k":"integer","combinations_exact":"string","permutations_exact":"string","factorial_n_exact":"string"},
+            "text.literal_case_format":{"style":"string","formatted":"string","word_count":"integer","literal_only":"boolean"},
+            "diagram.degree_summary":{"node_count":"integer","edge_count":"integer","degrees":"array","isolates":"array","degree_sum":"integer"},
+            "diagram.components":{"component_count":"integer","components":"array","connected":"boolean"},
+            "diagram.forest_summary":{"node_count":"integer","edge_count":"integer","component_count":"integer","components":"array","cycle_rank":"integer","is_forest":"boolean","is_tree":"boolean"},
+            "diagram.adjacency_matrix":{"nodes":"array","matrix":"array","edge_count":"integer"},
+            "diagram.from_adjacency":{"diagram":"object","edge_count":"integer"},
+            "diagram.compare_structure":{"added_nodes":"array","removed_nodes":"array","added_edges":"array","removed_edges":"array","unchanged_nodes":"integer","unchanged_edges":"integer","unchanged":"boolean"}
+        }
+        for name,fields in output_contracts.items():
+            self.entries[name]["outputs"]=fields
         for name, schema in extra.items():
             self.add(name,titles[name],"offline",schema,available=node)
         for name, d in self.runtime.catalog.items():
@@ -212,8 +229,9 @@ class Catalog:
         return deepcopy(out)
 
     def counts(self):
+        from .recipes import RECIPES
         return dict(ids=len(self.entries), by_engine=dict(Counter(d["engine"] for d in self.entries.values())),
-                    workflows=1, overlap_ids_removed=len(self.overlap), excluded_public=self.external,
+                    workflows=len(RECIPES), overlap_ids_removed=len(self.overlap), excluded_public=self.external,
                     node_on_path=bool(offline_cli.node_runtime()), verified_live_registry=False,
                     inventory_sha256=self.version,
                     note="Registered IDs include one study. Availability indicates launcher presence only. Dependencies and valid inputs are checked at execution.")

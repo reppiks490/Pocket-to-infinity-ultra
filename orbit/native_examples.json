@@ -250,7 +250,7 @@
   },
   "code.python_outline": {
     "args": {
-      "source": "import math as m\nfrom . import sample\nclass Plot:\n    async def draw(self, /, x, *args, k=1, **kw):\n        return x\n    class Inner:\n        pass\ndef label():\n    return \"\u03b1\"\nraise RuntimeError(\"must not execute\")\n"
+      "source": "import math as m\nfrom . import sample\nclass Plot:\n    async def draw(self, /, x, *args, k=1, **kw):\n        return x\n    class Inner:\n        pass\ndef label():\n    return \"α\"\nraise RuntimeError(\"must not execute\")\n"
     },
     "output_keys": {
       "imports": "array",
@@ -695,7 +695,7 @@
           "title": "Next field season"
         }
       ],
-      "subtitle": "Spring field trial \u00b7 Illustrative results",
+      "subtitle": "Spring field trial · Illustrative results",
       "title": "The kelp nursery"
     },
     "output_keys": {
@@ -949,7 +949,7 @@
       "pairs": [
         [
           "Light",
-          "Lumi\u00e8re"
+          "Lumière"
         ],
         [
           "Map",
@@ -1242,7 +1242,7 @@
       "pairs": [
         [
           "Light",
-          "Lumi\u00e8re"
+          "Lumière"
         ],
         [
           "Map",
@@ -1292,7 +1292,7 @@
       "pairs": [
         [
           "Light",
-          "Lumi\u00e8re"
+          "Lumière"
         ],
         [
           "Map",
@@ -1338,7 +1338,7 @@
   },
   "html.outline": {
     "args": {
-      "html": "<h1>\u03b1 &amp; beta</h1>\n<h3>One <em>detail</em></h3>\n<h2>Second</h2>\n<h2>Third</h2>"
+      "html": "<h1>α &amp; beta</h1>\n<h3>One <em>detail</em></h3>\n<h2>Second</h2>\n<h2>Third</h2>"
     },
     "output_keys": {
       "headings": "array",
@@ -1396,7 +1396,7 @@
   },
   "html.text_blocks": {
     "args": {
-      "html": "<p>\u03b1 &amp; <strong> beta</strong><br>line</p>\n<ul><li>Container<ul><li>Leaf</li></ul></li><li>Next</li></ul>\n<pre>  a\n b\n</pre>\n<blockquote><p>Quoted</p></blockquote>"
+      "html": "<p>α &amp; <strong> beta</strong><br>line</p>\n<ul><li>Container<ul><li>Leaf</li></ul></li><li>Next</li></ul>\n<pre>  a\n b\n</pre>\n<blockquote><p>Quoted</p></blockquote>"
     },
     "output_keys": {
       "blocks": "array",
@@ -3408,7 +3408,7 @@
   },
   "text.paragraph_spans": {
     "args": {
-      "text": "\u03b1 first\r\ncontinued\r\n\r\n \t\r\nBeta\n\nlast"
+      "text": "α first\r\ncontinued\r\n\r\n \t\r\nBeta\n\nlast"
     },
     "output_keys": {
       "offset_unit": "string",
@@ -3434,7 +3434,7 @@
   "text.segment_chunks": {
     "args": {
       "max_chars": 32,
-      "text": "\ud83c\udf31 Alpha word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word END"
+      "text": "🌱 Alpha word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word END"
     },
     "output_keys": {
       "chunks": "array",
@@ -3471,12 +3471,358 @@
           "start": null
         }
       ],
-      "text": "\ud83c\udf31 banana rose rose"
+      "text": "🌱 banana rose rose"
     },
     "output_keys": {
       "offset_unit": "string",
       "quotes": "array",
       "source_sha256": "string"
+    }
+  },
+  "text.reading_estimate": {
+    "args": {
+      "text": "Pocket puts local tools within reach.",
+      "words_per_minute": 240
+    },
+    "output_keys": {
+      "word_count": "integer",
+      "words_per_minute": "integer",
+      "seconds_exact": "object",
+      "seconds_rounded_up": "integer",
+      "estimate_only": "boolean"
+    }
+  },
+  "text.ari_readability": {
+    "args": {
+      "text": "Pocket puts local tools within reach."
+    },
+    "output_keys": {
+      "characters_alnum": "integer",
+      "words": "integer",
+      "sentence_like_chunks": "integer",
+      "ari_exact": "object",
+      "ari_estimate": "number",
+      "heuristic_only": "boolean"
+    }
+  },
+  "text.unicode_inventory": {
+    "args": {
+      "text": "Pocket · Pócket"
+    },
+    "output_keys": {
+      "codepoint_count": "integer",
+      "unique_codepoints": "integer",
+      "unicode_data_version": "string",
+      "items": "array",
+      "normalization_applied": "boolean"
+    }
+  },
+  "math.integer_base_convert": {
+    "args": {
+      "value": "DAD",
+      "from_base": 36,
+      "to_base": 10
+    },
+    "output_keys": {
+      "from_base": "integer",
+      "to_base": "integer",
+      "converted": "string",
+      "decimal": "string"
+    }
+  },
+  "math.integer_to_english": {
+    "args": {
+      "integer": 1000001
+    },
+    "output_keys": {
+      "integer": "integer",
+      "words": "string",
+      "convention": "string"
+    }
+  },
+  "math.combinatorics_counts": {
+    "args": {
+      "n": 52,
+      "k": 5
+    },
+    "output_keys": {
+      "n": "integer",
+      "k": "integer",
+      "combinations_exact": "string",
+      "permutations_exact": "string",
+      "factorial_n_exact": "string"
+    }
+  },
+  "text.literal_case_format": {
+    "args": {
+      "words": [
+        "Pocket",
+        "Toolbox"
+      ],
+      "style": "snake"
+    },
+    "output_keys": {
+      "style": "string",
+      "formatted": "string",
+      "word_count": "integer",
+      "literal_only": "boolean"
+    }
+  },
+  "diagram.degree_summary": {
+    "args": {
+      "diagram": {
+        "nodes": [
+          "Hub",
+          "Alpha",
+          "Beta",
+          "Leaf",
+          "Solo"
+        ],
+        "edges": [
+          [
+            "Hub",
+            "Alpha"
+          ],
+          [
+            "Alpha",
+            "Beta"
+          ],
+          [
+            "Beta",
+            "Hub"
+          ],
+          [
+            "Beta",
+            "Leaf"
+          ]
+        ]
+      }
+    },
+    "output_keys": {
+      "node_count": "integer",
+      "edge_count": "integer",
+      "degrees": "array",
+      "isolates": "array",
+      "degree_sum": "integer"
+    }
+  },
+  "diagram.components": {
+    "args": {
+      "diagram": {
+        "nodes": [
+          "Hub",
+          "Alpha",
+          "Beta",
+          "Leaf",
+          "Solo"
+        ],
+        "edges": [
+          [
+            "Hub",
+            "Alpha"
+          ],
+          [
+            "Alpha",
+            "Beta"
+          ],
+          [
+            "Beta",
+            "Hub"
+          ],
+          [
+            "Beta",
+            "Leaf"
+          ]
+        ]
+      }
+    },
+    "output_keys": {
+      "component_count": "integer",
+      "components": "array",
+      "connected": "boolean"
+    }
+  },
+  "diagram.forest_summary": {
+    "args": {
+      "diagram": {
+        "nodes": [
+          "Hub",
+          "Alpha",
+          "Beta",
+          "Leaf",
+          "Solo"
+        ],
+        "edges": [
+          [
+            "Hub",
+            "Alpha"
+          ],
+          [
+            "Alpha",
+            "Beta"
+          ],
+          [
+            "Beta",
+            "Hub"
+          ],
+          [
+            "Beta",
+            "Leaf"
+          ]
+        ]
+      }
+    },
+    "output_keys": {
+      "node_count": "integer",
+      "edge_count": "integer",
+      "component_count": "integer",
+      "components": "array",
+      "cycle_rank": "integer",
+      "is_forest": "boolean",
+      "is_tree": "boolean"
+    }
+  },
+  "diagram.adjacency_matrix": {
+    "args": {
+      "diagram": {
+        "nodes": [
+          "Hub",
+          "Alpha",
+          "Beta",
+          "Leaf",
+          "Solo"
+        ],
+        "edges": [
+          [
+            "Hub",
+            "Alpha"
+          ],
+          [
+            "Alpha",
+            "Beta"
+          ],
+          [
+            "Beta",
+            "Hub"
+          ],
+          [
+            "Beta",
+            "Leaf"
+          ]
+        ]
+      }
+    },
+    "output_keys": {
+      "nodes": "array",
+      "matrix": "array",
+      "edge_count": "integer"
+    }
+  },
+  "diagram.from_adjacency": {
+    "args": {
+      "nodes": [
+        "Hub",
+        "Alpha",
+        "Beta",
+        "Solo"
+      ],
+      "matrix": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "output_keys": {
+      "diagram": "object",
+      "edge_count": "integer"
+    }
+  },
+  "diagram.compare_structure": {
+    "args": {
+      "before": {
+        "nodes": [
+          "Hub",
+          "Alpha",
+          "Beta",
+          "Leaf",
+          "Solo"
+        ],
+        "edges": [
+          [
+            "Hub",
+            "Alpha"
+          ],
+          [
+            "Alpha",
+            "Beta"
+          ],
+          [
+            "Beta",
+            "Hub"
+          ],
+          [
+            "Beta",
+            "Leaf"
+          ]
+        ]
+      },
+      "after": {
+        "nodes": [
+          "Hub",
+          "Alpha",
+          "Beta",
+          "Leaf",
+          "Solo"
+        ],
+        "edges": [
+          [
+            "Hub",
+            "Alpha"
+          ],
+          [
+            "Alpha",
+            "Beta"
+          ],
+          [
+            "Beta",
+            "Hub"
+          ],
+          [
+            "Beta",
+            "Solo"
+          ]
+        ]
+      }
+    },
+    "output_keys": {
+      "added_nodes": "array",
+      "removed_nodes": "array",
+      "added_edges": "array",
+      "removed_edges": "array",
+      "unchanged_nodes": "integer",
+      "unchanged_edges": "integer",
+      "unchanged": "boolean"
     }
   }
 }

@@ -118,3 +118,13 @@ accessed or modified. The later frontier/horizons main expansion
 `d9293aee20e083cbd6214a42b4d679548d7aa02a`. The Atlas now turns local bounded
 CSVs into reviewed six-step table workflows; see
 [`ORBIT-TABLE-STUDIO.md`](ORBIT-TABLE-STUDIO.md).
+
+Latest main adds six bounded abstract graph operations and seven offline
+text/math utilities, now registered with explicit contracts and witnessed
+examples. Orbit exposes 264 IDs (including one study) and the optional W08
+bridge reconciles to 1,353 combined local IDs after four shared names. The
+`text_inspection` and `diagram_audit` recipes have Atlas quickstarts; details
+and execution evidence are in
+[`ORBIT-UTILITIES-DIAGRAMS.md`](ORBIT-UTILITIES-DIAGRAMS.md). The later main
+claim commit `5c3ebff399bf69f8fad0b439e8e16c3019e25694` is merged by
+`1de75277e21cef14cca8129cc0e3c04440b02156`.

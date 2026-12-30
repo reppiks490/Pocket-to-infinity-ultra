@@ -96,6 +96,9 @@ aside{display:grid;gap:14px}
 #tablePreview th,#tablePreview td{border:1px solid var(--line);padding:5px 7px;text-align:left;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
 #tablePreview th{position:sticky;top:0;background:#171d33;color:var(--cyan)}
 #buildTableFlow{margin-top:12px}
+#utilityStudio{margin:0 0 18px;border-color:#41476b;background:linear-gradient(120deg,#161d36,#101629)}
+#utilityStudio p{margin-top:5px;color:#c2c9df}
+#utilityStudio .actions{margin-top:12px}
 #previewPanel{display:grid;gap:10px}
 #previewPanel textarea{min-height:100px}
 #resultFile{width:100%;margin-top:5px}
@@ -161,6 +164,13 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0}
    <button id="buildTableFlow" class="strong" disabled>Build six-step Pocket workflow</button>
   </div>
   <small>Blank cells become explicit nulls. Columns start as text; change numeric or Boolean fields deliberately. Review the plan before execution. No upload, install or account access.</small>
+ </section>
+ <section id="utilityStudio" class="box" aria-label="Math and diagram workflows">
+  <div class="eyebrow">Knowledge quickstarts</div>
+  <h2>Turn abstract inputs into checked results</h2>
+  <p>Compose deterministic text analysis or component-graph checks. These examples use synthetic inputs and fixed local routes.</p>
+  <div class="actions"><button id="quickText">Build text inspection flow</button><button id="quickDiagram" class="strong">Build diagram audit flow</button></div>
+  <small>The text score is a heuristic; diagram labels are literal, abstract names. Pocket checks the plan before execution.</small>
  </section>
  <div id="list" class="list"></div>
  <button id="page" hidden>Show more</button>
@@ -438,6 +448,27 @@ $('tableFile').onchange=async()=>{
  }catch(err){csvDataset=null;$('tableControls').hidden=true;$('tableStatus').textContent=err.message;$('tableStatus').className='warn';$('tableFile').value=''}
 };
 $('buildTableFlow').onclick=()=>{try{tableWorkflow()}catch(err){$('tableStatus').textContent=err.message;$('tableStatus').className='warn'}};
+function knowledgeWorkflow(kind){
+ const routes=kind==='text'
+  ? ['text.reading_estimate','text.ari_readability','text.unicode_inventory','text.literal_case_format']
+  : ['diagram.adjacency_matrix','diagram.from_adjacency','diagram.compare_structure','diagram.degree_summary','diagram.components','diagram.forest_summary'];
+ if(steps.length&&!confirm('Replace the current workflow with this synthetic quickstart?'))return;
+ const entries=routes.map(route=>catalog.find(c=>c.route===route&&c.available));
+ if(entries.some(x=>!x))return announce('A required local worker is unavailable.');
+ let args;
+ if(kind==='text'){
+  const text='Pocket puts useful local tools within reach.';
+  args=[{text,words_per_minute:240},{text},{text},{words:['Pocket','Atlas','Tools'],style:'kebab'}];
+ }else{
+  const diagram={nodes:['Hub','Alpha','Beta','Leaf','Solo'],edges:[['Hub','Alpha'],['Alpha','Beta'],['Beta','Hub'],['Beta','Leaf']]};
+  args=[{diagram},{nodes:{$from:'matrix',path:['nodes']},matrix:{$from:'matrix',path:['matrix']}},
+        {before:diagram,after:{$from:'roundtrip',path:['diagram']}},{diagram},{diagram},{diagram}];
+ }
+ steps=entries.map((entry,i)=>({id:kind==='text'?['reading','readability','unicode','case'][i]:['matrix','roundtrip','compare','degrees','components','forest'][i],entry,text:stringify(args[i])}));
+ $('allResults').checked=true;draw();tab('flow');announce(kind==='text'?'Built four text checks.':'Built six abstract graph checks.');
+}
+$('quickText').onclick=()=>knowledgeWorkflow('text');
+$('quickDiagram').onclick=()=>knowledgeWorkflow('diagram');
 function localPng(file){
  return new Promise(async(resolve,reject)=>{
   try{

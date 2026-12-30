@@ -17,7 +17,7 @@ def digest(obj):
 
 
 def load(name):
-    return json.loads((ROOT/"examples"/f"orbit-{name}.json").read_text())
+    return json.loads((ROOT/"examples"/f"orbit-{name.replace('_','-')}.json").read_text())
 
 
 def verify(quick=False):
@@ -100,7 +100,7 @@ def verify(quick=False):
                     row=run(f,name)
                     samples[name]=dict(result=row["result"],result_sha256=row["result_sha256"],
                                        steps=row["steps"])
-                for name in ("decision","evidence","forecast","transform"):
+                for name in ("decision","evidence","forecast","transform","text_inspection","diagram_audit"):
                     row=run(load(name),"demo_"+name)
                     tests[name]=dict(steps=row["steps"],result_sha256=row["result_sha256"])
                 f=load("evidence")

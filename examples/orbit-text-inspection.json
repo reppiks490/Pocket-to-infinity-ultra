@@ -1,0 +1,77 @@
+{
+  "inputs": {
+    "text": "Pocket puts local tools within reach.",
+    "words_per_minute": 240,
+    "words": [
+      "Pocket",
+      "Toolbox"
+    ],
+    "style": "snake"
+  },
+  "steps": [
+    {
+      "id": "reading",
+      "route": "text.reading_estimate",
+      "args": {
+        "text": {
+          "$input": "text"
+        },
+        "words_per_minute": {
+          "$input": "words_per_minute"
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "readability",
+      "route": "text.ari_readability",
+      "args": {
+        "text": {
+          "$input": "text"
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "unicode",
+      "route": "text.unicode_inventory",
+      "args": {
+        "text": {
+          "$input": "text"
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "case",
+      "route": "text.literal_case_format",
+      "args": {
+        "words": {
+          "$input": "words"
+        },
+        "style": {
+          "$input": "style"
+        }
+      },
+      "checks": []
+    }
+  ],
+  "return": {
+    "reading": {
+      "$from": "reading",
+      "path": []
+    },
+    "readability": {
+      "$from": "readability",
+      "path": []
+    },
+    "unicode": {
+      "$from": "unicode",
+      "path": []
+    },
+    "case": {
+      "$from": "case",
+      "path": []
+    }
+  }
+}

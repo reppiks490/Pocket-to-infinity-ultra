@@ -1,13 +1,13 @@
 {
-  "registered_ids": 251,
+  "registered_ids": 264,
   "calculation_or_study_examples": 114,
-  "recipes": 6,
-  "other_examples": 4,
-  "replayed": 124,
+  "recipes": 8,
+  "other_examples": 6,
+  "replayed": 128,
   "refusals": 4,
-  "mcp_tool_calls": 498,
+  "mcp_tool_calls": 512,
   "external_calls": 0,
-  "seconds": 87.13,
+  "seconds": 72.097,
   "result_digests": {
     "ultra.calculus.jet": "0f151960e18537a8bfe7b1024d5ed07181adb1d49cdc1fc134088b4039797bc4",
     "ultra.calculus.direction": "9e91093234be301a16e570f5d77a8fb62bd79a7536147ddad9a12669f8c94ba3",
@@ -965,6 +965,353 @@
           "route": "html.extract_tables"
         }
       ]
+    },
+    "text_inspection": {
+      "result": {
+        "case": {
+          "formatted": "pocket_toolbox",
+          "literal_only": true,
+          "style": "snake",
+          "word_count": 2
+        },
+        "readability": {
+          "ari_estimate": 5.91,
+          "ari_exact": {
+            "denominator": 200,
+            "numerator": 1181
+          },
+          "characters_alnum": 31,
+          "heuristic_only": true,
+          "sentence_like_chunks": 1,
+          "words": 6
+        },
+        "reading": {
+          "estimate_only": true,
+          "seconds_exact": {
+            "denominator": 2,
+            "numerator": 3
+          },
+          "seconds_rounded_up": 2,
+          "word_count": 6,
+          "words_per_minute": 240
+        },
+        "unicode": {
+          "codepoint_count": 37,
+          "items": [
+            {
+              "category": "Zs",
+              "codepoint": "U+0020",
+              "count": 5,
+              "name": "SPACE"
+            },
+            {
+              "category": "Po",
+              "codepoint": "U+002E",
+              "count": 1,
+              "name": "FULL STOP"
+            },
+            {
+              "category": "Lu",
+              "codepoint": "U+0050",
+              "count": 1,
+              "name": "LATIN CAPITAL LETTER P"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+0061",
+              "count": 2,
+              "name": "LATIN SMALL LETTER A"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+0063",
+              "count": 3,
+              "name": "LATIN SMALL LETTER C"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+0065",
+              "count": 2,
+              "name": "LATIN SMALL LETTER E"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+0068",
+              "count": 2,
+              "name": "LATIN SMALL LETTER H"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+0069",
+              "count": 2,
+              "name": "LATIN SMALL LETTER I"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+006B",
+              "count": 1,
+              "name": "LATIN SMALL LETTER K"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+006C",
+              "count": 3,
+              "name": "LATIN SMALL LETTER L"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+006E",
+              "count": 1,
+              "name": "LATIN SMALL LETTER N"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+006F",
+              "count": 4,
+              "name": "LATIN SMALL LETTER O"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+0070",
+              "count": 1,
+              "name": "LATIN SMALL LETTER P"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+0072",
+              "count": 1,
+              "name": "LATIN SMALL LETTER R"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+0073",
+              "count": 2,
+              "name": "LATIN SMALL LETTER S"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+0074",
+              "count": 4,
+              "name": "LATIN SMALL LETTER T"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+0075",
+              "count": 1,
+              "name": "LATIN SMALL LETTER U"
+            },
+            {
+              "category": "Ll",
+              "codepoint": "U+0077",
+              "count": 1,
+              "name": "LATIN SMALL LETTER W"
+            }
+          ],
+          "normalization_applied": false,
+          "unicode_data_version": "15.0.0",
+          "unique_codepoints": 18
+        }
+      },
+      "result_sha256": "0e4ecc388e8f6a323ed490e53ed59071da3103b75e2bb5664e3fe874cd1d25e5",
+      "steps": [
+        {
+          "bytes": 131,
+          "checks": 0,
+          "id": "reading",
+          "input_sha256": "cfec256d3e361a5b4c055b1b246457ceae01b7f3f03fd81dd75edafe70516d3f",
+          "result_sha256": "7eabdaca61743addf71b75c13d34ad23278a9c22f1c393d4d96f085023874389",
+          "route": "text.reading_estimate"
+        },
+        {
+          "bytes": 149,
+          "checks": 0,
+          "id": "readability",
+          "input_sha256": "8e03527590d4363a28537a99f4b901f6f933b8deb54a2e74c4096eb90098698c",
+          "result_sha256": "c10a40dc7c22ebd7ae0a1bc6004b89c91154f27c87273bce786e49e61f26d530",
+          "route": "text.ari_readability"
+        },
+        {
+          "bytes": 1515,
+          "checks": 0,
+          "id": "unicode",
+          "input_sha256": "8e03527590d4363a28537a99f4b901f6f933b8deb54a2e74c4096eb90098698c",
+          "result_sha256": "24e7686d78f11765fa33fb10ede1e1215e51babfc1ae606194e1c81761053f8c",
+          "route": "text.unicode_inventory"
+        },
+        {
+          "bytes": 81,
+          "checks": 0,
+          "id": "case",
+          "input_sha256": "6e0bbcdddccb92c23b87071dd1f48d7d6edd30477949ab53ab680fc4bfa88f4c",
+          "result_sha256": "b3580cb8899fa614d7de4491a3abd6243aeb26e6e9b82d2ef72de3a95f839004",
+          "route": "text.literal_case_format"
+        }
+      ]
+    },
+    "diagram_audit": {
+      "result": {
+        "comparison": {
+          "added_edges": [],
+          "added_nodes": [],
+          "removed_edges": [],
+          "removed_nodes": [],
+          "unchanged": true,
+          "unchanged_edges": 4,
+          "unchanged_nodes": 5
+        },
+        "components": {
+          "component_count": 2,
+          "components": [
+            [
+              "Hub",
+              "Alpha",
+              "Beta",
+              "Leaf"
+            ],
+            [
+              "Solo"
+            ]
+          ],
+          "connected": false
+        },
+        "degrees": {
+          "degree_sum": 8,
+          "degrees": [
+            {
+              "degree": 2,
+              "node": "Hub"
+            },
+            {
+              "degree": 2,
+              "node": "Alpha"
+            },
+            {
+              "degree": 3,
+              "node": "Beta"
+            },
+            {
+              "degree": 1,
+              "node": "Leaf"
+            },
+            {
+              "degree": 0,
+              "node": "Solo"
+            }
+          ],
+          "edge_count": 4,
+          "isolates": [
+            "Solo"
+          ],
+          "node_count": 5
+        },
+        "forest": {
+          "component_count": 2,
+          "components": [
+            {
+              "cycle_rank": 1,
+              "edges": 4,
+              "nodes": [
+                "Hub",
+                "Alpha",
+                "Beta",
+                "Leaf"
+              ],
+              "tree": false
+            },
+            {
+              "cycle_rank": 0,
+              "edges": 0,
+              "nodes": [
+                "Solo"
+              ],
+              "tree": true
+            }
+          ],
+          "cycle_rank": 1,
+          "edge_count": 4,
+          "is_forest": false,
+          "is_tree": false,
+          "node_count": 5
+        },
+        "roundtrip": {
+          "edges": [
+            [
+              "Hub",
+              "Alpha"
+            ],
+            [
+              "Hub",
+              "Beta"
+            ],
+            [
+              "Alpha",
+              "Beta"
+            ],
+            [
+              "Beta",
+              "Leaf"
+            ]
+          ],
+          "nodes": [
+            "Hub",
+            "Alpha",
+            "Beta",
+            "Leaf",
+            "Solo"
+          ]
+        }
+      },
+      "result_sha256": "50a2ea299b487ed4d01dab6356d443a8210681981698126eea95a57c50f00225",
+      "steps": [
+        {
+          "bytes": 132,
+          "checks": 0,
+          "id": "matrix",
+          "input_sha256": "b188b966d550c23d4ae985a60d4b294eac463f7783bf877943be14528964343d",
+          "result_sha256": "653082f001cdd8aaa709744de6e88a1f734870d2269fd3307b1a93f4287c62cf",
+          "route": "diagram.adjacency_matrix"
+        },
+        {
+          "bytes": 213,
+          "checks": 0,
+          "id": "degrees",
+          "input_sha256": "b188b966d550c23d4ae985a60d4b294eac463f7783bf877943be14528964343d",
+          "result_sha256": "7c0ac1eb5883d0642c1d5c71d8541d773f6a52e44ce0bbbbed95de2b7420ab21",
+          "route": "diagram.degree_summary"
+        },
+        {
+          "bytes": 93,
+          "checks": 0,
+          "id": "components",
+          "input_sha256": "b188b966d550c23d4ae985a60d4b294eac463f7783bf877943be14528964343d",
+          "result_sha256": "b4a7a965920c09c4765df17a686b8e322a5a42debc89e8e9b6a4bbc31df61209",
+          "route": "diagram.components"
+        },
+        {
+          "bytes": 249,
+          "checks": 0,
+          "id": "forest",
+          "input_sha256": "b188b966d550c23d4ae985a60d4b294eac463f7783bf877943be14528964343d",
+          "result_sha256": "c77fa4dbd1246010071115b21d1b8cb74fd5271d6af106290ff2ff0221d351d5",
+          "route": "diagram.forest_summary"
+        },
+        {
+          "bytes": 147,
+          "checks": 0,
+          "id": "roundtrip",
+          "input_sha256": "e3c3b3195c715cc8e65d657a92eab16cc7a63c63d8eb89c472699883dadb7c77",
+          "result_sha256": "5c892e2adbb1de3f37f4eafdb62bfa8e4bbbc22d6e721e34c5e3aaf4f438c366",
+          "route": "diagram.from_adjacency"
+        },
+        {
+          "bytes": 130,
+          "checks": 1,
+          "id": "compare",
+          "input_sha256": "69c01fd05e3ae86c0f37ccf02d44a745e1079b7a3a03ed4bf7721f9c47710703",
+          "result_sha256": "4af962ff5d6ac719e3cb50148c07a06cc4d1bfb7c71709216e7b34050bca931a",
+          "route": "diagram.compare_structure"
+        }
+      ]
     }
   },
   "examples": {
@@ -1155,6 +1502,96 @@
         }
       ],
       "result_sha256": "42ae3c603c386f07b7277e2ca2e11109aad16dc220ae793d0944d314004c217b"
+    },
+    "text_inspection": {
+      "steps": [
+        {
+          "bytes": 131,
+          "checks": 0,
+          "id": "reading",
+          "input_sha256": "cfec256d3e361a5b4c055b1b246457ceae01b7f3f03fd81dd75edafe70516d3f",
+          "result_sha256": "7eabdaca61743addf71b75c13d34ad23278a9c22f1c393d4d96f085023874389",
+          "route": "text.reading_estimate"
+        },
+        {
+          "bytes": 149,
+          "checks": 0,
+          "id": "readability",
+          "input_sha256": "8e03527590d4363a28537a99f4b901f6f933b8deb54a2e74c4096eb90098698c",
+          "result_sha256": "c10a40dc7c22ebd7ae0a1bc6004b89c91154f27c87273bce786e49e61f26d530",
+          "route": "text.ari_readability"
+        },
+        {
+          "bytes": 1515,
+          "checks": 0,
+          "id": "unicode",
+          "input_sha256": "8e03527590d4363a28537a99f4b901f6f933b8deb54a2e74c4096eb90098698c",
+          "result_sha256": "24e7686d78f11765fa33fb10ede1e1215e51babfc1ae606194e1c81761053f8c",
+          "route": "text.unicode_inventory"
+        },
+        {
+          "bytes": 81,
+          "checks": 0,
+          "id": "case",
+          "input_sha256": "6e0bbcdddccb92c23b87071dd1f48d7d6edd30477949ab53ab680fc4bfa88f4c",
+          "result_sha256": "b3580cb8899fa614d7de4491a3abd6243aeb26e6e9b82d2ef72de3a95f839004",
+          "route": "text.literal_case_format"
+        }
+      ],
+      "result_sha256": "0e4ecc388e8f6a323ed490e53ed59071da3103b75e2bb5664e3fe874cd1d25e5"
+    },
+    "diagram_audit": {
+      "steps": [
+        {
+          "bytes": 132,
+          "checks": 0,
+          "id": "matrix",
+          "input_sha256": "b188b966d550c23d4ae985a60d4b294eac463f7783bf877943be14528964343d",
+          "result_sha256": "653082f001cdd8aaa709744de6e88a1f734870d2269fd3307b1a93f4287c62cf",
+          "route": "diagram.adjacency_matrix"
+        },
+        {
+          "bytes": 213,
+          "checks": 0,
+          "id": "degrees",
+          "input_sha256": "b188b966d550c23d4ae985a60d4b294eac463f7783bf877943be14528964343d",
+          "result_sha256": "7c0ac1eb5883d0642c1d5c71d8541d773f6a52e44ce0bbbbed95de2b7420ab21",
+          "route": "diagram.degree_summary"
+        },
+        {
+          "bytes": 93,
+          "checks": 0,
+          "id": "components",
+          "input_sha256": "b188b966d550c23d4ae985a60d4b294eac463f7783bf877943be14528964343d",
+          "result_sha256": "b4a7a965920c09c4765df17a686b8e322a5a42debc89e8e9b6a4bbc31df61209",
+          "route": "diagram.components"
+        },
+        {
+          "bytes": 249,
+          "checks": 0,
+          "id": "forest",
+          "input_sha256": "b188b966d550c23d4ae985a60d4b294eac463f7783bf877943be14528964343d",
+          "result_sha256": "c77fa4dbd1246010071115b21d1b8cb74fd5271d6af106290ff2ff0221d351d5",
+          "route": "diagram.forest_summary"
+        },
+        {
+          "bytes": 147,
+          "checks": 0,
+          "id": "roundtrip",
+          "input_sha256": "e3c3b3195c715cc8e65d657a92eab16cc7a63c63d8eb89c472699883dadb7c77",
+          "result_sha256": "5c892e2adbb1de3f37f4eafdb62bfa8e4bbbc22d6e721e34c5e3aaf4f438c366",
+          "route": "diagram.from_adjacency"
+        },
+        {
+          "bytes": 130,
+          "checks": 1,
+          "id": "compare",
+          "input_sha256": "69c01fd05e3ae86c0f37ccf02d44a745e1079b7a3a03ed4bf7721f9c47710703",
+          "result_sha256": "4af962ff5d6ac719e3cb50148c07a06cc4d1bfb7c71709216e7b34050bca931a",
+          "route": "diagram.compare_structure"
+        }
+      ],
+      "result_sha256": "50a2ea299b487ed4d01dab6356d443a8210681981698126eea95a57c50f00225"
     }
   }
 }

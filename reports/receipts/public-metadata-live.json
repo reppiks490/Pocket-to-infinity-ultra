@@ -1,0 +1,74 @@
+{
+  "cli_mcp_prize_metadata_match": true,
+  "distinct_provider_operations": 4,
+  "live_cli_calls": 1,
+  "live_mcp_calls": 4,
+  "provider_responses": [
+    {
+      "arguments": {
+        "year": 2020
+      },
+      "data_license": "CC0-1.0",
+      "http_status": 200,
+      "projected_result_sha256": "44b43be2adba4424b76907606017d287ed359a8a5026afc1f7e9fdec17727733",
+      "response_sha256": "e71e47f9eb1258a7389e931d5bfbb2a0e68c649f8831a10bc5a9f81c155e944f",
+      "retrieved_at_utc": "2026-12-30T15:18:15.722512+00:00",
+      "route": "culture.prize_year_metadata",
+      "source_provider": "Nobel Prize Outreach",
+      "source_url": "https://api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=2020&limit=6"
+    },
+    {
+      "arguments": {
+        "year": 2020
+      },
+      "data_license": "CC0-1.0",
+      "http_status": 200,
+      "projected_result_sha256": "44b43be2adba4424b76907606017d287ed359a8a5026afc1f7e9fdec17727733",
+      "response_sha256": "e71e47f9eb1258a7389e931d5bfbb2a0e68c649f8831a10bc5a9f81c155e944f",
+      "retrieved_at_utc": "2026-12-30T15:18:17.198323+00:00",
+      "route": "culture.prize_year_metadata",
+      "source_provider": "Nobel Prize Outreach",
+      "source_url": "https://api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=2020&limit=6"
+    },
+    {
+      "arguments": {},
+      "data_license": "CC0-1.0",
+      "http_status": 200,
+      "projected_result_sha256": "99caa6b9e5b08d8052534a1dcd9844444c3202b9b24946d5abaceee9c200ad78",
+      "response_sha256": "b5a60d5715ae725acd47acf071db4e112535d6cf08663cc18088f916dcadf12b",
+      "retrieved_at_utc": "2026-12-30T15:18:18.366721+00:00",
+      "route": "culture.met_departments",
+      "source_provider": "The Metropolitan Museum of Art",
+      "source_url": "https://collectionapi.metmuseum.org/public/collection/v1/departments"
+    },
+    {
+      "arguments": {
+        "object_id": 437133
+      },
+      "data_license": "CC0-1.0",
+      "http_status": 200,
+      "projected_result_sha256": "63e9b1e65dc596123ac921be586f1f4a404e6853510dc959cf36edbe9bde9b9c",
+      "response_sha256": "1342ecc93d3aac44eda6ea10cda8628d1f3a5e539ba488d72fa5e1775d93b6d6",
+      "retrieved_at_utc": "2026-12-30T15:18:19.660415+00:00",
+      "route": "culture.met_object_metadata",
+      "source_provider": "The Metropolitan Museum of Art",
+      "source_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437133"
+    },
+    {
+      "arguments": {
+        "limit": 3,
+        "title_query": "sunflowers"
+      },
+      "data_license": "CC0-1.0",
+      "http_status": 200,
+      "projected_result_sha256": "fad3ed19d38e9a7db1872e50a6dee8155ef2d81361f3c9d55d4a554757369260",
+      "response_sha256": "3fbd98accc3ba515b507e01f52cb545e2d40df6aefba93fff25c057599a6e962",
+      "retrieved_at_utc": "2026-12-30T15:18:20.394514+00:00",
+      "route": "culture.met_title_ids",
+      "source_provider": "The Metropolitan Museum of Art",
+      "source_url": "https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=sunflowers&title=true&offset=0&limit=3"
+    }
+  ],
+  "result": "PASS",
+  "scope": "Five read-only public metadata calls. Receipt stores source, response hashes and projected-result hashes; no raw provider response, identities, images, credentials, or account data."
+}

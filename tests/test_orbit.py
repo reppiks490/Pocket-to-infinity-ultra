@@ -33,10 +33,30 @@ class Pipeline(unittest.TestCase):
 
     def test_inventory_reconciled(self):
         counts=self.catalog.counts()
-        self.assertEqual(counts["ids"],207+6+7+10+12+9)
+        self.assertEqual(counts["ids"],264)
         self.assertEqual(counts["overlap_ids_removed"],76)
-        self.assertEqual(counts["workflows"],1)
+        self.assertEqual(counts["workflows"],10)
         self.assertNotIn("public_read",counts["by_engine"])
+
+    def test_new_utility_and_diagram_workflows_are_typed_and_composed(self):
+        text=self.execute(recipes.prepare("text_inspection",self.inputs["text_inspection"]),"text-tools")
+        self.assertEqual(text["status"],"EXECUTED")
+        self.assertTrue(text["result"]["readability"]["heuristic_only"])
+        self.assertFalse(text["result"]["unicode"]["normalization_applied"])
+        self.assertEqual(text["result"]["case"]["formatted"],"pocket_toolbox")
+        graph=self.inputs["diagram_audit"]["diagram"]
+        audit=self.execute(recipes.prepare("diagram_audit",self.inputs["diagram_audit"]),"diagram-tools")
+        self.assertEqual(audit["status"],"EXECUTED")
+        roundtrip=audit["result"]["roundtrip"]
+        self.assertEqual(roundtrip["nodes"],graph["nodes"])
+        canonical=lambda value:{tuple(sorted(edge)) for edge in value["edges"]}
+        self.assertEqual(canonical(roundtrip),canonical(graph))
+        self.assertTrue(audit["result"]["comparison"]["unchanged"])
+        self.assertEqual(audit["result"]["components"]["component_count"],2)
+        self.assertEqual(audit["result"]["forest"]["cycle_rank"],1)
+        for route in ("math.integer_base_convert","diagram.compare_structure","text.unicode_inventory"):
+            self.assertTrue(self.catalog.entries[route]["outputs"])
+            self.assertIn(route,self.catalog.examples)
 
     def test_without_node(self):
         with patch.dict(os.environ,PATH=""):

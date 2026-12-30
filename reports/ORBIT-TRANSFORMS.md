@@ -19,11 +19,14 @@ include a null value and zero denominator; the example's explicit `null`
 policy reports the zero instead of aborting. Setting the policy to `refuse`
 fails the derive step and returns no partial result.
 
-The merged worker pack now contains 213 fixed local operations. The Orbit
-catalog contains 251 local IDs, including one study; W08 adds 1,089 distinct
-local IDs and shares four names, for 1,340 total. The 6 table transformations
-are part of the current main source, not new T-013 IDs. The 6 PNG routes were
-already present in the 207-operation base.
+The merged worker pack now contains 226 fixed local operations. The Orbit
+catalog contains 264 local IDs, including one study; W08 adds 1,089 distinct
+local IDs and shares four names, for 1,353 total. The 6 table transformations
+are part of the current main source, not new T-013 IDs. The six PNG routes
+were already present in the 207-operation base. Six abstract diagram tools
+and seven text/math utilities were added by later main commits and registered
+in Orbit with contracts, examples and two composed recipes; see
+[`ORBIT-UTILITIES-DIAGRAMS.md`](ORBIT-UTILITIES-DIAGRAMS.md).
 
 ## Run
 
@@ -61,4 +64,6 @@ Pocket's six-step planner receipt is
 [`orbit-transform.json`](receipts/orbit-transform.json); its suite checks
 exact numeric results, replay, typed output-field matching, invalid recipe
 bounds and fail-closed division. The full source-pack verification runs all
-213 operations and negative controls without external calls.
+226 operations and negative controls without external calls; see
+[`unified-226.json`](receipts/unified-226.json). Historical 213-operation
+evidence remains available separately.

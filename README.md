@@ -31,6 +31,34 @@ python3 -IBS pocket.py pilot plan - < examples/orbit-transform.json
 
 The mobile Atlas can also turn a bounded local CSV into the same six-step review flow. It starts each column as text, leaves numeric/Boolean conversion to the user, keeps filenames out of the workflow, and does not upload or run calculations in the browser. See [the CSV studio](reports/ORBIT-TABLE-STUDIO.md).
 
+Pocket also provides seven standard-library text and exact-integer utilities
+and six bounded abstract graph operations. The `text_inspection` workflow
+reports reading estimates, ARI readability, literal Unicode inventory and
+explicit token casing. `diagram_audit` validates a simple undirected graph,
+round-trips its adjacency matrix, and reports degrees, components and cycle
+structure. These are deterministic local computations with explicit bounds
+and refusal cases; they do not claim to understand prose or identify real
+systems. See [the utility and diagram contracts](reports/ORBIT-UTILITIES-DIAGRAMS.md).
+
+```sh
+python3 -IBS pocket.py pilot plan - < examples/orbit-text-inspection.json
+python3 -IBS pocket.py pilot plan - < examples/orbit-diagram-audit.json
+```
+
+An optional independent MCP provides four bounded, read-only educational
+metadata calls to the Nobel Prize and Metropolitan Museum public APIs. It is a
+network connector with explicit provider attribution, no credentials, no
+images, and no automatic retries; it does not change the offline route counts.
+Start it only when the host permits outbound HTTPS:
+
+```sh
+python3 -IB portable_public_metadata/native_public_metadata.py list
+python3 -IB portable_public_metadata/native_public_metadata.py mcp
+python3 -IB portable_public_metadata/verify_metadata.py
+```
+
+See [provider limits and live receipts](reports/ORBIT-PUBLIC-METADATA.md).
+
 ```sh
 python3 -IBS pocket.py pilot atlas > Pocket-Atlas.html
 python3 -IBS pocket.py pilot plan - < examples/orbit-image.json

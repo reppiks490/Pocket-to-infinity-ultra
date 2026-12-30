@@ -126,6 +126,29 @@ def typed_table_review():
            running=ref("running"),rolling=ref("rolling"),quality=ref("quality"))
 
 
+def text_inspection():
+    return [
+        step("reading","text.reading_estimate",dict(text=arg("text"),words_per_minute=arg("words_per_minute"))),
+        step("readability","text.ari_readability",dict(text=arg("text"))),
+        step("unicode","text.unicode_inventory",dict(text=arg("text"))),
+        step("case","text.literal_case_format",dict(words=arg("words"),style=arg("style")))
+    ],dict(reading=ref("reading"),readability=ref("readability"),unicode=ref("unicode"),case=ref("case"))
+
+
+def diagram_audit():
+    diagram=arg("diagram")
+    return [
+        step("matrix","diagram.adjacency_matrix",dict(diagram=diagram)),
+        step("roundtrip","diagram.from_adjacency",dict(nodes=ref("matrix","nodes"),matrix=ref("matrix","matrix"))),
+        step("compare","diagram.compare_structure",dict(before=diagram,after=ref("roundtrip","diagram")),
+             dict(path=["unchanged"],equals=True)),
+        step("degrees","diagram.degree_summary",dict(diagram=diagram)),
+        step("components","diagram.components",dict(diagram=diagram)),
+        step("forest","diagram.forest_summary",dict(diagram=diagram))
+    ],dict(roundtrip=ref("roundtrip","diagram"),comparison=ref("compare"),
+           degrees=ref("degrees"),components=ref("components"),forest=ref("forest"))
+
+
 RECIPES={
     "evidence_report":("Find and audit exact quotations in supplied documents, then produce a readable HTML report.",
         dict(query="string",documents="array",characters="integer"),quotes),
@@ -146,7 +169,11 @@ RECIPES={
         dict(table="object",conditions="array",combine="string",sort_keys="array",left="string",
              right="string",op="string",output_column="string",zero_division="string",
              group_by="array",missing="string",window="integer",min_periods="integer",
-             statistic="string",key_columns="array",required_columns="array"),typed_table_review)
+             statistic="string",key_columns="array",required_columns="array"),typed_table_review),
+    "text_inspection":("Estimate reading time, compute a heuristic readability score, inspect exact Unicode codepoints and format explicit identifiers.",
+        dict(text="string",words_per_minute="integer",words="array",style="string"),text_inspection),
+    "diagram_audit":("Convert a bounded simple graph to an adjacency matrix and back, then report structure, degrees, components and cycles.",
+        dict(diagram="object"),diagram_audit)
 }
 
 
@@ -194,5 +221,13 @@ def prepare(name,inputs):
                 type(inputs["conditions"]) is list and 1<=len(inputs["conditions"])<=20 and
                 type(inputs["sort_keys"]) is list and 1<=len(inputs["sort_keys"])<=8,
                 "table transform inputs")
+    if name=="text_inspection":
+        require(1<=len(inputs["text"])<=4096 and any(c.isalnum() for c in inputs["text"]),
+                "text inspection expects 1–4,096 characters with at least one letter or digit")
+        require(type(inputs["words"]) is list and 1<=len(inputs["words"])<=64 and
+                inputs["style"] in ("snake","kebab","camel","pascal","title","upper_snake") and
+                60<=inputs["words_per_minute"]<=600,"text inspection limits")
+    if name=="diagram_audit":
+        require(type(inputs["diagram"]) is dict,"diagram object required")
     steps,output=build()
     return {"inputs":bound,"steps":steps,"return":output}
