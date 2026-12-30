@@ -203,12 +203,22 @@ def bound(route, arguments, run, kind=None):
             return core.local("offline.describe", {"id": route})
         args = core.read_json(arguments) if arguments is not None else {}
         return core.local("offline.call", {"id": route, "args": args, "mode": "execute" if run else "plan"})
-    if kind is None and DB.is_file():
+    if activation.blocked({"name": route}):
+        raise Refusal("POLICY_BLOCKED", "Route is subject to an explicit denial.")
+    if DB.is_file():
         match = rows("SELECT idx,kind FROM records WHERE name COLLATE BINARY=? AND kind COLLATE BINARY IN ('local','remote')", (route,))
         if len(match) != 1:
             raise Refusal("NOT_FOUND", "Select an exact bound route from the catalog.")
         if type(match[0]["idx"]) is not int or match[0]["idx"] < 0:
             raise Refusal("INVALID_ID", "Registry entry has an invalid ID.")
+        if kind is not None and kind != match[0]["kind"]:
+            raise Refusal("NOT_FOUND", "Catalog route kind no longer matches.")
+        if activation.blocked({"idx": match[0]["idx"], "name": route}):
+            raise Refusal("POLICY_BLOCKED", "Route is subject to an explicit denial.")
+        registry = rows("SELECT * FROM invoke_registry WHERE idx=? OR name COLLATE BINARY=?",
+                        (match[0]["idx"], route))
+        if any(activation.category(row) in ("policy_blocked", "quarantined") for row in registry):
+            raise Refusal("POLICY_BLOCKED", "Catalog route has a blocked or quarantined invocation record.")
         kind = match[0]["kind"]
     # Retain the original execute interface for verified standalone app installations.
     if kind is None and not (APP / "MCPLaunch.py").is_file():

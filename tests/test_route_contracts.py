@@ -116,3 +116,19 @@ class RouteContracts(unittest.TestCase):
             with self.assertRaises(pocket.Refusal) as err: pocket.bound("bad.bound",None,True)
             self.assertEqual(err.exception.code,"INVALID_ID")
             bridge.assert_not_called()
+
+    def test_direct_bound_quarantined_registry_row_refused(self):
+        with closing(sqlite3.connect(self.db)) as c, c:
+            c.execute("INSERT INTO invoke_registry VALUES(1,'remote','bound.fixture','quarantined','','','')")
+        with patch.object(pocket,"DB",self.db),patch.object(pocket,"mcp_call") as bridge:
+            with self.assertRaises(pocket.Refusal) as err: pocket.bound("bound.fixture",None,True)
+            self.assertEqual(err.exception.code,"POLICY_BLOCKED")
+            bridge.assert_not_called()
+
+    def test_direct_bound_denied_marker_refused(self):
+        with closing(sqlite3.connect(self.db)) as c, c:
+            c.execute("INSERT INTO records VALUES(12,'remote','denied.fixture')")
+        with patch.object(activation,"DENIED",{"denied"}),patch.object(pocket,"DB",self.db),patch.object(pocket,"mcp_call") as bridge:
+            with self.assertRaises(pocket.Refusal) as err: pocket.bound("denied.fixture",None,True)
+            self.assertEqual(err.exception.code,"POLICY_BLOCKED")
+            bridge.assert_not_called()
