@@ -20,6 +20,7 @@ PINS = {
     "lakes.zip": "f2eed3c738a93010770acb0ba44273ea6a83b053641588bc902d9d6fd1cdafcb",
     "iau-facts.txt": "84fac0c90f1b19abc491c2793469e0caa7b003ad1bc93a790ca41147010d0eb0",
     "jpl-table.html": "9f7b30ca81cc548a879565bb3f70e6899a38ff5877cb1ff16bb04892f9c4d742",
+    "jpl-elements.json": "9d6474418e2720f7afb9698750f910c0731cbbf5e1c08d89e89090d2735be5a8",
 }
 
 
@@ -100,13 +101,16 @@ def sky():
         stars.append([l[:18].strip(), l[18:36].strip(), l[61:64].strip(),
                       float(l[103:114]), float(l[114:125]), None if mag == "_" else float(mag),
                       l[88], l[36:49].strip()])
-    elements = {}
-    text = re.sub(r"<[^>]*>", " ", source("jpl-table.html").decode())
-    lines = text.split("Table 1", 1)[1].split("Table 2a", 1)[0].splitlines()
-    for i, line in enumerate(lines):
-        match = re.match(r"^(Mercury|Venus|EM Bary|Mars|Jupiter|Saturn|Uranus|Neptune)\s+(.*)$", line)
-        if match and not match[2].startswith("="):
-            elements[match[1]] = [list(map(float, text.split())) for text in (match[2], lines[i + 1])]
+    if (Path(sys.argv[1]) / "jpl-elements.json").exists():
+        elements = json.loads(source("jpl-elements.json"))
+    else:
+        elements = {}
+        text = re.sub(r"<[^>]*>", " ", source("jpl-table.html").decode())
+        lines = text.split("Table 1", 1)[1].split("Table 2a", 1)[0].splitlines()
+        for i, line in enumerate(lines):
+            match = re.match(r"^(Mercury|Venus|EM Bary|Mars|Jupiter|Saturn|Uranus|Neptune)\s+(.*)$", line)
+            if match and not match[2].startswith("="):
+                elements[match[1]] = [list(map(float, text.split())) for text in (match[2], lines[i + 1])]
     if len(stars) != 451 or len(elements) != 8 or any(len(t) != 6 for v in elements.values() for t in v):
         raise ValueError("review changed coordinates or elements")
     return {"stars": stars, "orbits": elements}

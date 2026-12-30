@@ -57,6 +57,8 @@ Azimuth increases clockwise from true north. Airless topocentric center altitude
 
 ## Reproduction
 
+The optional Pocket Field input ZIP preserves the original GeoNames, IAU, Natural Earth, HYG and OpenNGC data files with the credits above. Its `jpl-elements.json` retains only the numerical Table 1 elements and rates from NASA/JPL-Caltech. The converter accepts this pinned numerical file or the original pinned JPL HTML. Both paths produce identical sky data. The input kit includes both converters, source credits and the observatory database license. Extraction and conversion require no service or package installation.
+
 The processed data is included for offline use. To reproduce it from matching archived editions, run `python3 -I -B field_atlas/data/convert.py SOURCE_DIR NEW_DIR`. The converter verifies all input hashes in its PINS table and never fetches or executes source files. For a deliberate data refresh, review upstream changes and attribution before updating the pins. Check the generated files against the table below.
 
 | File | SHA-256 |
