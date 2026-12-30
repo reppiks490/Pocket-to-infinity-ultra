@@ -1,5 +1,5 @@
 {
-  "entrypoints": 213,
+  "entrypoints": 219,
   "suites": {
     "exchange": {
       "entrypoints": 68,
@@ -481,6 +481,141 @@
         ]
       ],
       "scope": "Synthetic batch data parsed, filtered, sorted, derived, grouped windows and exact key QA to editable workbook; no provider calls."
+    },
+    "diagram": {
+      "entrypoints": 6,
+      "positive_calls": 20,
+      "refusals": 29,
+      "scope": "Abstract component diagram calculations; exact known outputs and refusal checks"
+    },
+    "diagram_transport": {
+      "distinct_routes": 8,
+      "positive_calls": 8,
+      "direct_transport_refusals": 6,
+      "unified_refusals": 2,
+      "workbook_readbacks": 1,
+      "degree_rows": [
+        [
+          "Part",
+          "Degree"
+        ],
+        [
+          "Shelf",
+          2
+        ],
+        [
+          "Bracket",
+          2
+        ],
+        [
+          "Bolt",
+          2
+        ],
+        [
+          "Panel",
+          1
+        ],
+        [
+          "Trim",
+          1
+        ],
+        [
+          "Spare",
+          0
+        ]
+      ],
+      "component_rows": [
+        [
+          "Component",
+          "Parts",
+          "Edges",
+          "Cycle rank"
+        ],
+        [
+          1,
+          3,
+          3,
+          1
+        ],
+        [
+          2,
+          2,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          0
+        ]
+      ],
+      "matrix_rows": [
+        [
+          "Part",
+          "Shelf",
+          "Bracket",
+          "Bolt",
+          "Panel",
+          "Trim",
+          "Spare"
+        ],
+        [
+          "Shelf",
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          "Bracket",
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          "Bolt",
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "Panel",
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          "Trim",
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          "Spare",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "scope": "Synthetic abstract component diagram to editable workbook, exact adjacency and structure comparison; no external exploration or provider calls."
     }
   },
   "gateway_boundary_controls": 8,
