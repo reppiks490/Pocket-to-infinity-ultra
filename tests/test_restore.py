@@ -238,6 +238,20 @@ class RestoreTest(unittest.TestCase):
         self.assertEqual(report["listed_files"], 1)
         self.assertEqual(report["file_manifest_sha256"], digest(entry.encode()))
 
+    def test_complete_regular_file_manifest_refuses_unlisted_file(self):
+        self.pack(("folder/a",b"a"),("folder/b",b"b"),("alias",(tarfile.SYMTYPE,"folder/a")))
+        f=self.parts/"files.sha256"
+        f.write_text(digest(b"a")+"  folder/a\n")
+        self.assertIn("unlisted regular file",self.rejected("--files-sums",f.name,"--require-complete-files"))
+        f.write_text(digest(b"a")+"  folder/a\n"+digest(b"b")+"  folder/b\n")
+        report=self.run_cli("--files-sums",f.name,"--require-complete-files",
+                            "--files-manifest-sha256",digest(f.read_bytes()))
+        self.assertEqual(report["listed_files"],2)
+        self.assertEqual(report["regular_file_paths"],2)
+        self.assertTrue(report["complete_regular_files"])
+        self.assertTrue((self.dest/"alias").is_symlink())
+        self.assertFalse(report["activated"] or report["executed"])
+
     def test_registry_counts_and_id_integrity(self):
         path = self.root / "db"
         db = sqlite3.connect(path)

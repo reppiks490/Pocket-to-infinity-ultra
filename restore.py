@@ -257,7 +257,7 @@ def unpack(stream, root, links, max_bytes, max_members):
     return {"members": count, "file_bytes": size, "links": link_count}
 
 
-def check_files(directory, name, root, limit, pin=None):
+def check_files(directory, name, root, limit, pin=None, require_complete=False):
     """Check a separate, trusted list of individual files relative to the body."""
     require(ASSET.fullmatch(name), "use a file manifest inside --parts-dir")
     require(pin is None or DIGEST.fullmatch(pin), "invalid file manifest SHA-256 pin")
@@ -288,10 +288,32 @@ def check_files(directory, name, root, limit, pin=None):
                 while block := f.read(CHUNK):
                     measured.update(block)
             require(measured.hexdigest() == expected, f"hash mismatch file check {checks}")
-    require(checks, "empty file manifest")
-    measured = digest.hexdigest()
-    require(pin is None or pin.lower() == measured, "file manifest SHA-256 mismatch")
-    return {"listed_files": checks, "file_manifest_sha256": measured}
+        require(checks, "empty file manifest")
+        measured = digest.hexdigest()
+        require(pin is None or pin.lower() == measured, "file manifest SHA-256 mismatch")
+        result = {"listed_files": checks, "file_manifest_sha256": measured,
+                  "complete_regular_files": False}
+        if require_complete:
+            # Count ordinary file paths, including hardlink paths, without
+            # following or certifying symlinks or directory metadata.
+            def walk_error(error):
+                raise error
+            total = 0
+            for directory_path, _, filenames in os.walk(root, followlinks=False, onerror=walk_error):
+                for filename in filenames:
+                    item = Path(directory_path) / filename
+                    mode = item.lstat().st_mode
+                    if stat.S_ISLNK(mode):
+                        continue
+                    require(stat.S_ISREG(mode), "unexpected nonregular staged file")
+                    total += 1
+                    require(total <= limit, "complete file check exceeds member budget")
+                    require(db.execute("SELECT 1 FROM seen WHERE path=?",
+                                      (str(item.relative_to(root)),)).fetchone() is not None,
+                            "unlisted regular file")
+            require(total == checks, "file manifest coverage mismatch")
+            result.update(regular_file_paths=total, complete_regular_files=True)
+    return result
 
 
 def check_registry(root, expected):
@@ -356,7 +378,7 @@ def restore(a):
             with decoded(archive, name) as stream, tempfile.TemporaryFile("w+t", dir=work) as links:
                 report.update(unpack(stream, root, links, a.max_bytes, a.max_members))
         if a.files_sums:
-            report.update(check_files(directory, a.files_sums, root, a.max_members, a.files_manifest_sha256))
+            report.update(check_files(directory, a.files_sums, root, a.max_members, a.files_manifest_sha256, a.require_complete_files))
         counts = {"total": a.expect_records, "local": a.expect_local, "remote": a.expect_remote}
         if any(v is not None for v in counts.values()):
             report["registry"] = check_registry(root, counts)
@@ -374,6 +396,7 @@ def main():
     mode.add_argument("--verify-only", action="store_true", help="just verify both checksum levels")
     parser.add_argument("--files-sums", help="optional trusted SHA256SUMS for staged body files")
     parser.add_argument("--files-manifest-sha256", help="out-of-band digest of --files-sums")
+    parser.add_argument("--require-complete-files", action="store_true", help="require the file manifest to list every staged regular file path; excludes symlinks and directory metadata")
     parser.add_argument("--max-archive-bytes", type=int, default=128 << 30, help="compressed bytes before staging or digest verification")
     parser.add_argument("--max-bytes", type=int, default=128 << 30)
     parser.add_argument("--max-members", type=int, default=2_000_000)
@@ -381,6 +404,8 @@ def main():
     parser.add_argument("--expect-local", type=int)
     parser.add_argument("--expect-remote", type=int)
     a = parser.parse_args()
+    if a.require_complete_files and not a.files_sums:
+        parser.error("--require-complete-files requires --files-sums")
     if a.files_manifest_sha256 is not None and not a.files_sums:
         parser.error("--files-manifest-sha256 requires --files-sums")
     if a.verify_only and a.files_sums:
