@@ -8735,5 +8735,460 @@
         "additionalProperties": false
       }
     }
+  ],
+  "diagram": [
+    {
+      "name": "diagram.degree_summary",
+      "description": "Count simple diagram degrees and isolated abstract labels.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "diagram": {
+            "type": "object",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "maxItems": 128
+              },
+              "edges": {
+                "type": "array",
+                "maxItems": 512,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "required": [
+              "nodes",
+              "edges"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "diagram"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "diagram.components",
+      "description": "Partition abstract undirected component diagrams.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "diagram": {
+            "type": "object",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "maxItems": 128
+              },
+              "edges": {
+                "type": "array",
+                "maxItems": 512,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "required": [
+              "nodes",
+              "edges"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "diagram"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "diagram.forest_summary",
+      "description": "Classify abstract simple diagram tree/forest and independent cycle count.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "diagram": {
+            "type": "object",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "maxItems": 128
+              },
+              "edges": {
+                "type": "array",
+                "maxItems": 512,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "required": [
+              "nodes",
+              "edges"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "diagram"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "diagram.adjacency_matrix",
+      "description": "Convert diagram edges to symmetric zero-one adjacency in input node order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "diagram": {
+            "type": "object",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "maxItems": 128
+              },
+              "edges": {
+                "type": "array",
+                "maxItems": 512,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "required": [
+              "nodes",
+              "edges"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "diagram"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "diagram.from_adjacency",
+      "description": "Convert symmetric zero-one adjacency with zero diagonal to simple diagram.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+            },
+            "maxItems": 128
+          },
+          "matrix": {
+            "type": "array",
+            "maxItems": 128,
+            "items": {
+              "type": "array",
+              "maxItems": 128,
+              "items": {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "nodes",
+          "matrix"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "diagram.compare_structure",
+      "description": "Exact added/removed abstract diagram nodes/edges independent of ordering.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "before": {
+            "type": "object",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "maxItems": 128
+              },
+              "edges": {
+                "type": "array",
+                "maxItems": 512,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "required": [
+              "nodes",
+              "edges"
+            ],
+            "additionalProperties": false
+          },
+          "after": {
+            "type": "object",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                },
+                "maxItems": 128
+              },
+              "edges": {
+                "type": "array",
+                "maxItems": 512,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "required": [
+              "nodes",
+              "edges"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "before",
+          "after"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "utilities": [
+    {
+      "name": "text.reading_estimate",
+      "description": "Estimate reading time from explicit words per minute and documented token rule.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "words_per_minute": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 600
+          }
+        },
+        "required": [
+          "text",
+          "words_per_minute"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "text.ari_readability",
+      "description": "Heuristic English-oriented Automated Readability Index with explicit counts and exact coefficient arithmetic.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 20000
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "text.unicode_inventory",
+      "description": "Count literal Unicode codepoints and standard names/categories without normalization.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "math.integer_base_convert",
+      "description": "Convert bounded signed integer digit strings between bases 2–36, exact output.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "maxLength": 129
+          },
+          "from_base": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 36
+          },
+          "to_base": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 36
+          }
+        },
+        "required": [
+          "value",
+          "from_base",
+          "to_base"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "math.integer_to_english",
+      "description": "Render a bounded signed integer as US English cardinal number words.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "integer": {
+            "type": "integer",
+            "minimum": -999999999999,
+            "maximum": 999999999999
+          }
+        },
+        "required": [
+          "integer"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "math.combinatorics_counts",
+      "description": "Compute exact combinations, permutations and factorial as decimal strings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "k": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "n",
+          "k"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "text.literal_case_format",
+      "description": "Format caller-supplied explicit ASCII words into a literal case style.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "words": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "snake",
+              "kebab",
+              "camel",
+              "pascal",
+              "title",
+              "upper_snake"
+            ]
+          }
+        },
+        "required": [
+          "words",
+          "style"
+        ],
+        "additionalProperties": false
+      }
+    }
   ]
 }
