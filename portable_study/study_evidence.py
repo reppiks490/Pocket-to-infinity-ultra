@@ -50,6 +50,24 @@ def mapped(page):
     return ''.join(chars), positions
 
 
+def check_rate(span, claim):
+    """One literal nonnegative count ratio and one percentage. Decimal half up."""
+    if span is None:
+        return 'unresolved'
+    counts = re.findall(r'(?<![\w.,/+\-−])([0-9]{1,10})(?:\s*/\s*|\s+(?:out of|of)\s+)'
+                        r'([0-9]{1,10})(?![\w/]|[.,][0-9])', span)
+    rates = re.findall(r'(?<![\w.,/+\-−])([0-9]{1,3})(?:\.([0-9]{1,6}))?\s*%', claim)
+    if len(counts) != 1 or len(rates) != 1 or claim.count('%') != 1:
+        return 'unresolved'
+    num, den = map(int,counts[0])
+    if den == 0 or num > den:
+        return 'unresolved'
+    integral, decimal = rates[0]
+    scale = 10**len(decimal)
+    rounded = (200*num*scale + den)//(2*den)
+    return 'consistent' if rounded == int(integral+decimal) else 'mismatch'
+
+
 def audit(sources, claims):
     require(type(sources) is list and len(sources) <= 25, "Supply up to 25 sources")
     require(type(claims) is list and len(claims) <= 40, "Supply up to 40 citations")
@@ -71,7 +89,8 @@ def audit(sources, claims):
             pages[num] = raw, *mapped(raw)
 
     for item in claims:
-        fields(item, ('id','source_id','claim','quote'), ('page',))
+        fields(item, ('id','source_id','claim','quote'), ('page','check_rate'))
+        require(type(item.get('check_rate',False)) is bool, 'check_rate must be boolean')
         cid, sid = identifier(item['id']), identifier(item['source_id'])
         require(cid not in seen, "Duplicate claim ID")
         seen.add(cid)
@@ -81,6 +100,7 @@ def audit(sources, claims):
         title, pages = index.get(sid, ('Unlisted source', {}))
         row = dict(id=cid, source_id=sid, title=title, page=p, quote=q, claim=text(item['claim'],300),
                    status='not_found', start=None, end=None, span_sha256=None, page_sha256=None)
+        span = None
         if sid not in index:
             row['status'] = 'missing_source'
         elif p and p not in pages:
@@ -104,5 +124,7 @@ def audit(sources, claims):
                 span = raw[start:end]
                 row.update(page=num, start=start, end=end, span_sha256=digest(span),
                            page_sha256=digest(raw), status='exact' if q == span else 'normalized')
+        row['rate_status'] = ('unchecked' if not item.get('check_rate') else
+                              check_rate(span, item['claim']))
         results.append(row)
     return results

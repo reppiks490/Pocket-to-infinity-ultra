@@ -45,3 +45,20 @@ class Evidence(unittest.TestCase):
             with self.assertRaises(ValueError): self.audit(self.sources,claims)
         for sources in [self.sources*2, [dict(self.sources[0],pages=self.sources[0]['pages']*2)]]:
             with self.assertRaises(ValueError): self.audit(sources,[self.claim])
+
+    def test_requested_proportion_uses_decimal_rounding_only_on_anchored_numbers(self):
+        for source, claim, verdict in [
+            ('30 of 50','80%','mismatch'),('30/50','60%','consistent'),
+            ('1 out of 8','13%','consistent'),('1/8','12.4%','mismatch'),
+            ('100/100','100.00%','consistent'),('3/0','30%','unresolved'),
+            ('1000 of 500','20%','unresolved'),('1/2 and 1/4','50%','unresolved'),
+            ('3.1/2','50%','unresolved'),('1/2','-50%','unresolved'),
+            ('1/2','50% and 10%','unresolved'), ('-1/2','50%','unresolved'),
+            ('12/31/2024', '39%','unresolved'),('2 of 3','66.67%','consistent')]:
+            with self.subTest(source=source, claim=claim):
+                self.sources[0]['pages'][0]['text'] = source
+                r = self.check(quote=source,claim=claim,check_rate=True)
+                self.assertEqual(r['rate_status'],verdict)
+                self.assertEqual(r['status'],'exact')
+        self.assertEqual(self.check(quote='30/50',claim='60%',check_rate=True)['rate_status'],'unresolved')
+        with self.assertRaises(ValueError):self.check(check_rate=1)
