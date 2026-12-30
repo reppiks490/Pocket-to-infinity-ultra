@@ -52,4 +52,33 @@ class CatalogHealth(unittest.TestCase):
             self.assertEqual((x["total"],x["executable"],x["references"]),(3,2,1))
             self.assertEqual((x["local"],x["LOCAL"]),(1,1))
             self.assertEqual(p.read_bytes(),before)
+    def test_counts_and_invocation_rows_share_one_read_snapshot(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"catalog.sqlite"
+            connect=sqlite3.connect
+            with closing(connect(p)) as db, db:
+                self.assertEqual(db.execute("PRAGMA journal_mode=WAL").fetchone()[0],"wal")
+                db.executescript("CREATE TABLE records(kind TEXT); CREATE TABLE invoke_registry(idx INTEGER,name TEXT,installed_path TEXT,invoke_status TEXT,entrypoint TEXT); INSERT INTO records VALUES ('local'); INSERT INTO invoke_registry VALUES(1,'one','','metadata_only','');")
+            changed=[]
+            class Reader:
+                def __init__(self,*args,**kwargs):self.db=connect(*args,**kwargs)
+                @property
+                def row_factory(self):return self.db.row_factory
+                @row_factory.setter
+                def row_factory(self,value):self.db.row_factory=value
+                def close(self):self.db.close()
+                def execute(self,sql,*args):
+                    result=self.db.execute(sql,*args)
+                    if sql.startswith("SELECT kind,count(*)") and not changed:
+                        with closing(connect(p)) as writer, writer:
+                            writer.execute("INSERT INTO records VALUES ('remote')")
+                            writer.execute("INSERT INTO invoke_registry VALUES(2,'two','','metadata_only','')")
+                        changed.append(True)
+                    return result
+            with patch.object(pocket.sqlite3,"connect",side_effect=Reader):
+                x=self.inventory(p)
+            self.assertEqual(changed,[True])
+            self.assertEqual(x["total"],1)
+            self.assertEqual(x["registry"]["rows"],1)
+            self.assertEqual(self.inventory(p)["total"],2)
 if __name__=="__main__": unittest.main()

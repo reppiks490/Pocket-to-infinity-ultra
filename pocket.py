@@ -88,6 +88,23 @@ def mcp_call(tool, arguments):
     return result
 
 
+def catalog_counts_and_refs():
+    """One SQLite snapshot for both record and invocation aggregates."""
+    if not DB.is_file() or DB.resolve() != DB:
+        raise Refusal("CATALOG_UNAVAILABLE", "Restore the verified catalog snapshot.", 4)
+    db = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True, timeout=5)
+    try:
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA trusted_schema=OFF")
+        db.execute("PRAGMA query_only=ON")
+        db.execute("BEGIN")
+        counts = {r["kind"]: r["n"] for r in db.execute("SELECT kind,count(*) n FROM records GROUP BY kind COLLATE BINARY")}
+        refs = [dict(r) for r in db.execute("SELECT idx,name,installed_path,invoke_status,entrypoint FROM invoke_registry")]
+        return counts, refs
+    finally:
+        db.close()
+
+
 def inventory():
     info = core.manifest()
     result = {"catalog_available": False, "catalog_status": "missing",
@@ -98,11 +115,10 @@ def inventory():
     if not DB.exists() and not DB.is_symlink():
         return result
     try:
-        counts = {r["kind"]: r["n"] for r in rows("SELECT kind,count(*) n FROM records GROUP BY kind COLLATE BINARY")}
+        counts, refs = catalog_counts_and_refs()
         if any(not isinstance(k, str) or not k.strip() or k in result
                or any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in k) for k in counts):
             raise ValueError("Invalid catalog kind")
-        refs = rows("SELECT idx,name,installed_path,invoke_status,entrypoint FROM invoke_registry")
         classes = Counter(activation.category(r) for r in refs)
         valid = set()
         for rec in refs:
