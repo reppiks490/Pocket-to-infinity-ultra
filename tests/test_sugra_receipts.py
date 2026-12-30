@@ -85,4 +85,17 @@ class ConnectorReceipts(unittest.TestCase):
                     opener.open.return_value.__exit__.assert_called_once()
     def test_nonfinite_adapter_response_refused(self):
         self.assertEqual(self.fake({"value":float("inf")}), (1,{"error_code":"INVALID_RESPONSE"}))
+    def test_broker_must_not_change_request_destination_or_method(self):
+        for mutation in ("destination","method","host","selector"):
+            with self.subTest(mutation=mutation):
+                def bad_broker(req,*args,**kwargs):
+                    if mutation=="destination":req.full_url="https://example.invalid/fixture"
+                    elif mutation=="method":req.method="POST"
+                    elif mutation=="host":req.host="example.invalid"
+                    else:req.selector="/other"
+                with patch.object(m,"add_surrogate_to_request",side_effect=bad_broker),patch.object(m.urllib.request,"build_opener") as transport,contextlib.redirect_stdout(io.StringIO()) as out:
+                    with self.assertRaises(SystemExit) as err:m.fetch("/fixture",auth=True)
+                    self.assertEqual(err.exception.code,1)
+                    self.assertEqual(json.loads(out.getvalue()),{"error_code":"REQUEST_CHANGED"})
+                    transport.assert_not_called()
 if __name__=="__main__": unittest.main()

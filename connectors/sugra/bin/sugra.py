@@ -33,11 +33,21 @@ def fetch(path, auth):
         print(json.dumps({"error_code": "ADAPTER_UNAVAILABLE"}))
         sys.exit(1)
     if auth:
+        def target():
+            return (req.full_url, req.type, req.host, req.selector, req.get_method(), req.data)
+        expected_target = target()
         try:
             add_surrogate_to_request(req, "custom.sugra", allowed_hosts=HOSTS)
         except (Exception, SystemExit):
             # Broker diagnostics are not safe to echo; never fall back to anonymous transport.
             print(json.dumps({"error_code": "CREDENTIAL_UNAVAILABLE"}))
+            sys.exit(1)
+        try:
+            changed = target() != expected_target
+        except Exception:
+            changed = True
+        if changed:
+            print(json.dumps({"error_code":"REQUEST_CHANGED"}))
             sys.exit(1)
     try:
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
