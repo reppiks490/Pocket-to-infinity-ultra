@@ -1,0 +1,35 @@
+{
+  "observed_at": "2026-12-30T11:53:00Z",
+  "baseline": "ea72ffc0e0a0ffcf7bc003df16b27772a60cddb1",
+  "upstream": "python/cpython@v3.12.16",
+  "source_pins": [
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Doc/library/html.parser.rst",
+      "blob_sha": "606d93639c4eb2ee4b4f2d2036ee4fa97c45bca3"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Doc/library/html.rst",
+      "blob_sha": "9aa39ba9a42b0fdb4cadf0940c01cedb73ac10cc"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Lib/html/parser.py",
+      "blob_sha": "c5d2340b712cd6c33d5c91097f59a007ef756b18"
+    }
+  ],
+  "license": {
+    "source": "https://github.com/python/cpython/blob/v3.12.16/LICENSE",
+    "blob_sha": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+    "scope": "PSF-2.0, no upstream code vendored."
+  },
+  "confirmed": [
+    "HTMLParser is event-based and permissive; matching start/end structure is not guaranteed. It does not create a browser-rendered DOM.",
+    "Character-reference conversion is normally enabled but script/style-like raw text differs; Python 3.12.13 introduced scripting argument.",
+    "html.escape converts literal text markup characters and optionally quote characters; use explicit text escaping when generating inert documents."
+  ],
+  "recommended_validation": [
+    "Only process bounded supplied text; do not retrieve URLs, render scripts or follow embedded content.",
+    "Explicitly validate the restricted structural subset and reject unsupported tables or nesting instead of claiming general HTML5 conformance.",
+    "Generate new report markup only from typed plain text with fixed structure; do not copy supplied markup through as active content. Independently inspect the resulting document structure."
+  ],
+  "limitations": "Documentation and source identity only. No execution, installed module verification, package install or new route claimed."
+}
