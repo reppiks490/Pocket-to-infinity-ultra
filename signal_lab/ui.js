@@ -291,7 +291,7 @@ $('run').onclick=()=>{
  resetOutput()
  let args
  if($('args').value.length>1000000){set('feedback','Input exceeds one million characters.');return}
- try{args=JSON.parse($('args').value)}catch{set('feedback','Invalid JSON. Edit the input or reload the example.');return}
+ try{args=strictJSON($('args').value)}catch(e){set('feedback',e.message+' Edit the input or reload the example.');return}
  calculate(selected().id,args,reply=>{
   toolPacket=reply;$('result').hidden=false
   const output=JSON.stringify(reply.result,null,2)
@@ -304,3 +304,60 @@ $('saveTool').onclick=()=>download(selected().id+'.json',JSON.stringify(toolPack
 calculate('catalog',{},entries=>{
  tools=entries;set('toolbox',tools.length+' tools');search();demo(0)
 })
+
+// Static, script-free report for a recipient without the analysis workbench.
+$('savePage').onclick=()=>{
+ const documentData=reportDocument(packet)
+ const doc=document.implementation.createHTMLDocument(documentData.title)
+ doc.documentElement.lang='en'
+ function add(parent,tag,text,attrs={}){
+  const el=doc.createElement(tag)
+  if(text!==null)el.textContent=text
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)
+  parent.append(el)
+  return el
+ }
+ add(doc.head,'meta',null,{charset:'utf-8'})
+ add(doc.head,'meta',null,{name:'viewport',content:'width=device-width, initial-scale=1'})
+ add(doc.head,'meta',null,{'http-equiv':'Content-Security-Policy',content:"default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"})
+ add(doc.head,'style','body{font:16px/1.55 system-ui;color:#1e1c30;max-width:720px;margin:auto;padding:20px;overflow-wrap:anywhere}h1{line-height:1.16}h2{font-size:21px;color:#584493}figure{margin:18px 0;break-inside:avoid}img{width:100%;border-radius:12px}figcaption,caption{font-size:14px;color:#47445a}table{border-collapse:collapse;width:100%}td,th,caption{text-align:left;padding:7px}td,th{border-bottom:1px solid #deddec;font-variant-numeric:tabular-nums}ul{padding-left:22px}section{break-inside:avoid;border-top:1px solid #deddec;padding-bottom:14px}')
+ const main=add(doc.body,'main',null)
+ add(main,'h1',documentData.title)
+ add(main,'p',documentData.subtitle)
+ const old={view,cursor}
+ try{
+  cursor=null
+  for(const [name,label] of [
+   ['trace','Amplitude by time in seconds. Coral markers indicate repaired samples.'],
+   ['spectrum','Relative density in dB by frequency in Hz.'],
+   ['map','Frequency in Hz by elapsed seconds. Bright cells have higher power.']
+  ]){
+   view=name;draw()
+   const fig=add(main,'figure',null)
+   add(fig,'img',null,{alt:label,src:canvas.toDataURL('image/png')})
+   add(fig,'figcaption',label)
+  }
+ }finally{view=old.view;cursor=old.cursor;draw()}
+ for(const {heading,paragraphs,bullets,table} of documentData.sections){
+  const section=add(main,'section',null)
+  add(section,'h2',heading)
+  paragraphs.forEach(p=>add(section,'p',p))
+  if(bullets.length){
+   const ul=add(section,'ul',null)
+   bullets.forEach(v=>add(ul,'li',v))
+  }
+  if(table){
+   const t=add(section,'table',null)
+   add(t,'caption',table.caption)
+   const head=add(add(t,'thead',null),'tr',null)
+   table.headers.forEach(v=>add(head,'th',v,{scope:'col'}))
+   const body=add(t,'tbody',null)
+   table.rows.forEach(row=>{
+    const tr=add(body,'tr',null)
+    row.forEach(v=>add(tr,'td',v))
+   })
+  }
+ }
+ download('signal.html','<!doctype html>'+doc.documentElement.outerHTML,'text/html;charset=utf-8')
+ $('exports').close()
+}

@@ -36,6 +36,11 @@ self.onmessage=async event=>{
     if re.search(r"^\s*(?:export|import)\b", js, re.M):
         raise ValueError("All runtime imports must be bundled")
     page, ui = read("screen.html"), read("ui.js")
+    for utility in ("strict.mjs", "document.mjs"):
+        body = read(utility)
+        if body.count("export function ") != 1 or re.search(r"^import ", body, re.M):
+            raise ValueError("Unexpected browser utility")
+        ui = body.replace("export function ", "function ") + "\n" + ui
     if "</script" in ui.lower():
         raise ValueError("Invalid inline script")
     return page.replace("/*__ENGINE__*/", json.dumps(js, ensure_ascii=True).replace("<", r"\u003c")).replace("/*__UI__*/", ui)

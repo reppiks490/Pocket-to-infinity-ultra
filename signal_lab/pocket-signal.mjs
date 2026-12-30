@@ -1,3 +1,5 @@
+import {reportDocument} from './document.mjs'
+import {strictJSON as parse} from './strict.mjs'
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads'
 import {once} from 'node:events'
 import {catalog,plan,describe,dispatch,workflow} from './core.mjs'
@@ -7,9 +9,6 @@ const line=x=>JSON.stringify(x)+'\n'
 const send=async x=>{if(!process.stdout.write(line(x)))await once(process.stdout,'drain')}
 const plain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)
 const validId=x=>Number.isSafeInteger(x)||(typeof x==='string'&&x.length<=128)
-function parse(text){
- try{return JSON.parse(text)}catch{throw Error('Invalid JSON.')}
-}
 async function input(arg){
  if(arg!==undefined&&arg!=='-'){
   if(Buffer.byteLength(arg)>frameLimit)throw Error('Input exceeds 4 MiB.')
@@ -51,6 +50,11 @@ async function cli([op,id,arg]){
   case 'describe': return send(describe(id))
   case 'example': return send(describe(id).example)
   case 'plan': return send(plan(id,await input(arg)))
+  case 'document': {
+   const reply=await task({op:'run',id:'lab.report',args:await input(id)}).promise
+   if(reply.error)throw Error(reply.error)
+   return send(reportDocument(reply.data))
+  }
   case 'chain':
   case 'run': {
    const args=await input(op==='chain'?id:arg)
@@ -59,7 +63,7 @@ async function cli([op,id,arg]){
    return send(reply.data)
   }
   case 'mcp': return serve()
-  default: throw Error('Use list | describe ID | example ID | plan ID [JSON] | run ID [JSON] | chain [JSON] | mcp. Omit JSON to read stdin.')
+  default: throw Error('Use list | describe ID | example ID | plan ID [JSON] | run ID [JSON] | chain [JSON] | document [JSON] | mcp. Omit JSON to read stdin.')
  }
 }
 
@@ -77,7 +81,7 @@ async function serve(){
  let state='new',version
  async function accept(text){
   let msg
-  try{msg=JSON.parse(text)}catch{return error(null,-32700,'Invalid JSON.')}
+  try{msg=parse(text)}catch{return error(null,-32700,'Invalid JSON.')}
   if(!plain(msg)||msg.jsonrpc!=='2.0'||typeof msg.method!=='string')return error(null,-32600,'Invalid request.')
   const {method,id,params={}}=msg
   if(id===undefined){
@@ -104,6 +108,7 @@ async function serve(){
   if(state!=='ready')return error(id,-32002,'Complete initialization first.')
   if(method==='tools/list')return success(id,{tools:listing})
   if(method!=='tools/call')return error(id,-32601,'Method not found.')
+  if(Object.keys(params).some(k=>!['name','arguments','_meta'].includes(k)))return error(id,-32602,'Invalid tool fields.')
   if(typeof params.name!=='string'||!plain(params.arguments??{})||params.arguments===null)
    return error(id,-32602,'Invalid tool request.')
   try{describe(params.name)}catch{return error(id,-32602,'Unknown tool.')}

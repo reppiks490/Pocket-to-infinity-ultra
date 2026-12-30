@@ -73,6 +73,10 @@ def main():
         assert all(float(row[2]) == value for row, value in zip(rows[1:], report['result']['values']))
         png = download(page, '#save', '#saveImage', '.png', folder)
         assert png.startswith(b'\x89PNG') and len(png) > 3000
+        static = download(page, '#save', '#savePage', '.html', folder).decode()
+        assert static.count('data:image/png;base64,') == 3
+        assert '<script' not in static and report['receipt']['outputHash'] in static
+        assert 'Peak to peak' in static and 'Vibration sample' not in static
         q('#sample').tap()
         q('[data-demo="1"]').tap()
         expect(q('#title')).to_have_text("Frequency sweep")
@@ -108,6 +112,9 @@ def main():
         q('#run').tap()
         expect(q('#feedback')).to_contain_text('Invalid JSON')
         expect(q('#result')).to_be_hidden()
+        q('#args').fill('{"values":[1,2],"values":[3,4]}')
+        q('#run').tap()
+        expect(q('#feedback')).to_contain_text('Duplicate JSON')
         q('#search').fill('')
         # Run every example in the bundled browser worker, not only in Node.
         ids = q('#tool option').evaluate_all("nodes=>nodes.map(n=>n.value)")
@@ -122,7 +129,7 @@ def main():
         assert not errors, errors[:1]
         assert [r for r in requests if not r.startswith('blob:')] == [URL], requests
         print(f"Offline Chromium {browser.version} passed • four widths, touch + keyboard, all {len(ids)} "
-              "examples, malformed input, jitter + gap recovery, JSON/CSV/PNG exports, zero external requests")
+              "examples, malformed input, jitter + gap recovery, HTML/JSON/CSV/PNG exports, zero external requests")
         browser.close()
 
 

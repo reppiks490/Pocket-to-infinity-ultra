@@ -45,7 +45,9 @@ try{
   assert.ok(!JSON.stringify(badReply).includes('must-never-echo'))
  }
  const deep=request('tools/call',11,{name:'sensor.read',arguments:{bad:'REPLACE'}})
- assert.equal((await send(deep.replace('"REPLACE"','['.repeat(10000)+']'.repeat(10000)),11)).result.isError,true)
+ assert.equal((await send(deep.replace('"REPLACE"','['.repeat(10000)+']'.repeat(10000)),null)).error.code,-32700)
+ assert.equal((await send('{"jsonrpc":"2.0","id":1,"method":"ping","me\\u0074hod":"ping"}\n',null)).error.code,-32700)
+ assert.equal((await send(request('tools/call',12,{...params(catalog[0]),target:'other'}),12)).error.code,-32602)
  assert.equal((await send('???\n',null)).error.code,-32700)
  assert.equal((await send(' '.repeat(4194305)+'\n',null)).error.code,-32600)
  assert.equal((await send(request('tools/call',4,{name:'no-such-tool'}),4)).error.code,-32602)
@@ -78,6 +80,7 @@ assert.equal(cli(['plan','sensor.read'],JSON.stringify(example)).writes,false)
 assert.equal(cli(['run','sensor.read',JSON.stringify(example)]).result.sampleRate,4)
 const pipeline=[{id:'sensor.read',args:example},{id:'sensor.levels',args:{values:{from:0,field:'values'}}}]
 assert.equal(cli(['chain'],JSON.stringify(pipeline)).result.peakToPeak,7)
+assert.equal(invoke(['run','sensor.levels'],'{"values":[1,2],"values":[3,4]}').status,1)
 assert.equal(invoke(['run','bad'],'{').status,1)
 assert.equal(invoke(['run','sensor.read'],'a'.repeat(4194305)).status,1)
 console.log('CLI + MCP stdio passed • '+catalog.length+' example results and '+catalog.length+' malformed calls, cancellation, duplicate and busy ids, framing, old client and recovery')
