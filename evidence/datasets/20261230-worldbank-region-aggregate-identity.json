@@ -1,0 +1,144 @@
+{
+  "date_utc": "2026-12-30",
+  "scope": "Public geographic coding metadata, not a complete directory or evidence of sovereign status. The country API also returns aggregates; callers must distinguish them. Region directory id is empty; code is the join key.",
+  "receipts": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "worldbank.regions",
+      "attempted": true,
+      "input_sha256": "a03c8657a575356de5937110fc9038dafa42d659089628586aa8f8d73924cd16",
+      "result_sha256": "47190a97e42cfc6a5b12433b136e38abfa8a85d0c927aaf7481169f2d08bc499",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 154,
+      "request_id": "55db8d2f-cd04-4b22-a6e5-2d3257395044",
+      "result": {
+        "source_url": "https://api.worldbank.org/v2/region?format=json&per_page=5",
+        "source_provider": "api.worldbank.org",
+        "records": [
+          {
+            "id": "",
+            "code": "AFE",
+            "iso2code": "ZH",
+            "name": "Africa Eastern and Southern"
+          },
+          {
+            "id": "",
+            "code": "AFR",
+            "iso2code": "A9",
+            "name": "Africa"
+          },
+          {
+            "id": "",
+            "code": "AFW",
+            "iso2code": "ZI",
+            "name": "Africa Western and Central"
+          },
+          {
+            "id": "",
+            "code": "ARB",
+            "iso2code": "1A",
+            "name": "Arab World"
+          },
+          {
+            "id": "",
+            "code": "CAA",
+            "iso2code": "C9",
+            "name": "Sub-Saharan Africa (IFC classification)"
+          }
+        ],
+        "returned_count": 5
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "worldbank.country",
+      "attempted": true,
+      "input_sha256": "dfd18e9d614c81d21e634e270a7703a7bc7738f337cd6f6cecd443ebd9fffc10",
+      "result_sha256": "54721138b1454cb76b9aa152c91b1edd486e44cb9c295ada057bfa91bfdb3f95",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 72,
+      "request_id": "3d94c67f-0480-419f-8363-bd95b5183a37",
+      "result": {
+        "source_url": "https://api.worldbank.org/v2/country/AFE?format=json",
+        "source_provider": "api.worldbank.org",
+        "records": [
+          {
+            "id": "AFE",
+            "iso2Code": "ZH",
+            "name": "Africa Eastern and Southern",
+            "region": {
+              "id": "NA",
+              "iso2code": "NA",
+              "value": "Aggregates"
+            },
+            "incomeLevel": {
+              "id": "NA",
+              "iso2code": "NA",
+              "value": "Aggregates"
+            },
+            "capitalCity": ""
+          }
+        ],
+        "returned_count": 1
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "worldbank.country",
+      "attempted": true,
+      "input_sha256": "f6ea9cdac1b500f6fb9b109f85ef204c563e432a15bd0744538fea2d6e72a4b8",
+      "result_sha256": "400af9a1a85ab40b641d6fcc8a521429a8b38f5a6c2ba1d66d69c26246071693",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 46,
+      "request_id": "b2477497-a830-4b0d-acc5-29f936664c76",
+      "result": {
+        "source_url": "https://api.worldbank.org/v2/country/AFW?format=json",
+        "source_provider": "api.worldbank.org",
+        "records": [
+          {
+            "id": "AFW",
+            "iso2Code": "ZI",
+            "name": "Africa Western and Central",
+            "region": {
+              "id": "NA",
+              "iso2code": "NA",
+              "value": "Aggregates"
+            },
+            "incomeLevel": {
+              "id": "NA",
+              "iso2code": "NA",
+              "value": "Aggregates"
+            },
+            "capitalCity": ""
+          }
+        ],
+        "returned_count": 1
+      }
+    }
+  ],
+  "negative": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "REFUSED",
+    "route": "worldbank.regions",
+    "attempted": false,
+    "detail": "Missing or unapproved input fields"
+  },
+  "checks": {
+    "bounded_directory": true,
+    "blank_id_preserved": true,
+    "distinct_codes": true,
+    "aggregate_join": true,
+    "unapproved_field_refused": true
+  }
+}
