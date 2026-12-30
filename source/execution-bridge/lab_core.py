@@ -151,5 +151,6 @@ def routes():
     import lab_colorwork
     import lab_artstudio
     import lab_presentation
+    import lab_readers
     return {key:Route(op.description, "Pocket portable lab 1.0", "local_compute", op.execute,
                       op.validate, input_schema=op.schema) for key,op in TOOLS.items()}

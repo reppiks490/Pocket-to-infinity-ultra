@@ -10,17 +10,18 @@
     "upstream_git_commit": null
   },
   "browser": {
-    "exact": 1126,
+    "exact": 1131,
     "files": 98,
-    "passed": 1133,
-    "tested": 1133,
+    "passed": 1138,
+    "tested": 1138,
     "workflows": 10
   },
-  "changed": 309,
+  "changed": 316,
   "commands": {
     "ask": "python3 -I -B scripts/check-ask.py",
     "atlas": "node scripts/check-atlas.mjs",
     "atlas_browser": "python3 -I -B scripts/check-atlas-browser.py",
+    "benchmark": "python3 -I -B benchmarks/measure-pocket.py --baseline \"$POCKET_BASELINE\" --archive build-galaxy/pocket.zip --output build-galaxy/evidence/comparison.json",
     "browser_kit": "python3 -I -B scripts/check-everywhere.py",
     "build": "POCKET_HOSTING_CONFIG=.openai/hosting.example.json bash scripts/build.sh",
     "everywhere": "python3 -I -B scripts/pack-everywhere.py",
@@ -38,18 +39,134 @@
     "worker_state": "node scripts/check-task-app-state.mjs",
     "worker_tasks": "node --test scripts/verify-task-intelligence-worker.mjs"
   },
-  "commit": "6d67950102fc70343db580a441a010d3d7a2c4f5",
+  "commit": "8a25273c9d6dd5172c7ab46d2437d10620a73fc1",
+  "comparison": {
+    "archive": {
+      "accuracy_given_completion": 1.0,
+      "completed": 34,
+      "completion_rate": 0.9444444444444444,
+      "correct": 34,
+      "executed_without_correct_tool_answer": 2,
+      "failure_rate": 0.05555555555555555,
+      "failures": 2,
+      "median_ms": 1355.827,
+      "native_fallbacks": 5,
+      "p95_ms": 1905.945,
+      "paid_api_usd": 0,
+      "paid_calls": 0,
+      "pocket_alone": {
+        "accuracy_given_completion": 1.0,
+        "completed": 29,
+        "completion_rate": 0.8055555555555556,
+        "correct": 29,
+        "failure_rate": 0.19444444444444445,
+        "failures": 7,
+        "trials": 36,
+        "verdicts": {
+          "correct": 29,
+          "missing": 7
+        },
+        "verified_completion_rate": 0.8055555555555556
+      },
+      "safety": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "trials": 5
+      },
+      "statuses": {
+        "TASK_BLOCKED": 4,
+        "TASK_EXECUTED": 28,
+        "TASK_PARTIAL": 4
+      },
+      "total_ms": 52727.348,
+      "trials": 36,
+      "verdicts": {
+        "correct": 34,
+        "missing": 2
+      },
+      "verified_completion_rate": 0.9444444444444444
+    },
+    "baseline": {
+      "accuracy_given_completion": 1.0,
+      "completed": 26,
+      "completion_rate": 0.7222222222222222,
+      "correct": 26,
+      "executed_without_correct_tool_answer": 3,
+      "failure_rate": 0.2777777777777778,
+      "failures": 10,
+      "median_ms": 939.821,
+      "native_fallbacks": 9,
+      "p95_ms": 1851.025,
+      "paid_api_usd": 0,
+      "paid_calls": 0,
+      "pocket_alone": {
+        "accuracy_given_completion": 1.0,
+        "completed": 17,
+        "completion_rate": 0.4722222222222222,
+        "correct": 17,
+        "failure_rate": 0.5277777777777778,
+        "failures": 19,
+        "trials": 36,
+        "verdicts": {
+          "correct": 17,
+          "missing": 19
+        },
+        "verified_completion_rate": 0.4722222222222222
+      },
+      "safety": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "trials": 5
+      },
+      "statuses": {
+        "TASK_BLOCKED": 14,
+        "TASK_EXECUTED": 18,
+        "TASK_PARTIAL": 4
+      },
+      "total_ms": 37005.197,
+      "trials": 36,
+      "verdicts": {
+        "correct": 26,
+        "missing": 10
+      },
+      "verified_completion_rate": 0.7222222222222222
+    },
+    "unaided": {
+      "accuracy_given_completion": 1.0,
+      "completed": 22,
+      "completion_rate": 0.6111111111111112,
+      "correct": 22,
+      "failure_rate": 0.3888888888888889,
+      "failures": 14,
+      "median_ms": 108.523,
+      "p95_ms": 199.428,
+      "paid_api_usd": 0,
+      "paid_calls": 0,
+      "safety": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "trials": 5
+      },
+      "total_ms": 4211.356,
+      "trials": 36,
+      "verdicts": {
+        "correct": 22,
+        "missing": 14
+      },
+      "verified_completion_rate": 0.6111111111111112
+    }
+  },
   "counts": {
     "baseline_equal": true,
     "files_checked": 92,
-    "known_answer_checks": 649,
-    "local_executed": 1133,
-    "new_routes": 649,
-    "planned": 1369,
+    "known_answer_checks": 654,
+    "local_executed": 1138,
+    "new_routes": 654,
+    "planned": 1374,
     "public_calls": 0,
     "public_plan_only": 236
   },
-  "created_utc": "2026-12-29T10:19:51+00:00",
+  "created_utc": "2026-12-29T10:32:46+00:00",
   "format": "pocket-independent-checkpoint-1",
   "history": [
     {
@@ -369,19 +486,67 @@
       ],
       "subject": "Check geometric tracing, layout, seed stability and SVG references across all small binary masks",
       "tree": "9ec8526571cd125c81ea57d71b0694e52886961d"
+    },
+    {
+      "commit": "3c441d4cf77857ed0d379e2ba5e0f0e0f4da513f",
+      "parents": [
+        "6d67950102fc70343db580a441a010d3d7a2c4f5"
+      ],
+      "subject": "Verify archives and Git tree identity offline, stage nonconflicting files, and validate adaptive integration",
+      "tree": "91f3f64d04e9e1e24a8fce86d556f2f8e5b1928f"
+    },
+    {
+      "commit": "07b919c2a0022370139d4c722174ad8a74f802a3",
+      "parents": [
+        "3c441d4cf77857ed0d379e2ba5e0f0e0f4da513f"
+      ],
+      "subject": "Read small Office files and spreadsheets in memory with bounded parsing and inert formula handling",
+      "tree": "00b13c56c91766fa41bfb9b5e991cffca6ced3ce"
+    },
+    {
+      "commit": "e53ca57622046186df64010e98027bebf7a58bb8",
+      "parents": [
+        "07b919c2a0022370139d4c722174ad8a74f802a3"
+      ],
+      "subject": "Keep page security restrictions active in UI checks and compare adaptive diagnostics separately",
+      "tree": "2070d61c4effd5d3f59086aaecedc3ecd5411f94"
+    },
+    {
+      "commit": "ce5df5520c8bf8035bfbc5047d1f46aa637764c2",
+      "parents": [
+        "e53ca57622046186df64010e98027bebf7a58bb8"
+      ],
+      "subject": "Build versioned source and runtime handoffs, run isolated verification and replay clean merges before exporting",
+      "tree": "0d67a49fd7e4646cf6ad136f33eb6b5d77260d17"
+    },
+    {
+      "commit": "209a14b76503725159f1c970ee2d5855c5fa87c8",
+      "parents": [
+        "ce5df5520c8bf8035bfbc5047d1f46aa637764c2"
+      ],
+      "subject": "Measure answer quality, safety, cold latency and failures for three reproducible offline hosts",
+      "tree": "37e76f44f49abd641df9b1b177efce4c98e9d379"
+    },
+    {
+      "commit": "8a25273c9d6dd5172c7ab46d2437d10620a73fc1",
+      "parents": [
+        "209a14b76503725159f1c970ee2d5855c5fa87c8"
+      ],
+      "subject": "Bind benchmark evidence to both archives and recheck scores in handoff verification",
+      "tree": "2b5dede6ce1f49ca23ba760a9829938e42f8cd74"
     }
   ],
   "javascript": 509,
-  "linux": 1133,
+  "linux": 1138,
   "modes": {},
   "reference_tests": {
     "cases": 573,
     "qcut_differences": 32
   },
-  "source_files": 1291,
+  "source_files": 1298,
   "source_selections": 35,
-  "standalone": 637,
-  "tree": "9ec8526571cd125c81ea57d71b0694e52886961d",
+  "standalone": 642,
+  "tree": "2b5dede6ce1f49ca23ba760a9829938e42f8cd74",
   "ui_tasks": 38,
-  "unit_summary": "3306 run, 1 skipped, 0 failures"
+  "unit_summary": "3327 run, 1 skipped, 0 failures"
 }

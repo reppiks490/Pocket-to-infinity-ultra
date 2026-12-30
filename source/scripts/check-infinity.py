@@ -42,6 +42,14 @@ class Handler(BaseHTTPRequestHandler):
 
 def compare_same(actual,reference,path=""):
     if type(reference) in (float,int):
+        # A normalized error estimate divides a difference of close trajectories
+        # by a tiny tolerance. Compare this diagnostic independently, requiring
+        # both integrators to meet their acceptance bound. States keep the
+        # same precision as all other numerical outputs.
+        if path=="/accuracy/max_accepted_error_ratio":
+            assert type(actual) in (int,float) and 0<=reference<=1 and 0<=actual<=1
+            if abs(actual-reference)<=1e-7:
+                return
         if type(actual) in (int,float) and math.isclose(reference,actual,rel_tol=1e-8,abs_tol=1e-9):
             return
     elif type(actual)==type(reference):
@@ -110,6 +118,7 @@ def verify_run(page, engine, rows, tools):
                 result["checks"].append(record)
             except Exception as exc:
                 result["failures"].append({"route":name,"detail":str(exc)[:130]})
+    result['tolerances']={"absolute":1e-9,"relative":1e-8,"max_accepted_error_ratio_absolute":1e-7}
     result['compare_seconds']=round(time.monotonic()-started,3)
 
 

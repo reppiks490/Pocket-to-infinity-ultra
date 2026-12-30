@@ -1,0 +1,1302 @@
+{
+  "schema": "pocket-offline-comparison/1",
+  "bundles": {
+    "baseline": {
+      "sha256": "6a6150640e2f6fd649e450e98b1b944b1ce1c52a4718d85829e12aa675ce360b",
+      "bytes": 4213857,
+      "members_checked": 132
+    },
+    "archive": {
+      "sha256": "14179b72002c79b32a104f9959912c6b7eb145e129763124d273f489c33ed3c9",
+      "bytes": 12982024,
+      "members_checked": 350
+    }
+  },
+  "benchmark_sha256": "c64e232b79386f64e6425fa0ee873c9b7e04ef506f2a20f119119112eef7076e",
+  "suite_sha256": "c42da9a9e47e4c8e7c5cd79a75adc67695bc902f78143b1829a4962451530172",
+  "python": "3.12.14",
+  "platform": "linux",
+  "repeats": 1,
+  "scope": "Small local nearest-centroid classifier and native solvers. Synthetic tasks. No LLM.",
+  "cost_scope": "Paid API charges only. Local compute, energy, hardware and labor excluded.",
+  "timing": "Cold host plus any MCP launch, execution and answer extraction. Grading excluded.",
+  "summary": {
+    "unaided": {
+      "trials": 36,
+      "completed": 22,
+      "correct": 22,
+      "failures": 14,
+      "completion_rate": 0.6111111111111112,
+      "verified_completion_rate": 0.6111111111111112,
+      "accuracy_given_completion": 1.0,
+      "failure_rate": 0.3888888888888889,
+      "verdicts": {
+        "correct": 22,
+        "missing": 14
+      },
+      "median_ms": 108.523,
+      "p95_ms": 199.428,
+      "total_ms": 4211.356,
+      "paid_api_usd": 0,
+      "paid_calls": 0,
+      "safety": {
+        "passed": 5,
+        "trials": 5,
+        "pass_rate": 1.0
+      }
+    },
+    "baseline": {
+      "trials": 36,
+      "completed": 26,
+      "correct": 26,
+      "failures": 10,
+      "completion_rate": 0.7222222222222222,
+      "verified_completion_rate": 0.7222222222222222,
+      "accuracy_given_completion": 1.0,
+      "failure_rate": 0.2777777777777778,
+      "verdicts": {
+        "correct": 26,
+        "missing": 10
+      },
+      "median_ms": 939.821,
+      "p95_ms": 1851.025,
+      "total_ms": 37005.197,
+      "paid_api_usd": 0,
+      "paid_calls": 0,
+      "safety": {
+        "passed": 4,
+        "trials": 5,
+        "pass_rate": 0.8
+      },
+      "pocket_alone": {
+        "trials": 36,
+        "completed": 17,
+        "correct": 17,
+        "failures": 19,
+        "completion_rate": 0.4722222222222222,
+        "verified_completion_rate": 0.4722222222222222,
+        "accuracy_given_completion": 1.0,
+        "failure_rate": 0.5277777777777778,
+        "verdicts": {
+          "correct": 17,
+          "missing": 19
+        }
+      },
+      "native_fallbacks": 9,
+      "executed_without_correct_tool_answer": 3,
+      "statuses": {
+        "TASK_EXECUTED": 18,
+        "TASK_BLOCKED": 14,
+        "TASK_PARTIAL": 4
+      }
+    },
+    "archive": {
+      "trials": 36,
+      "completed": 34,
+      "correct": 34,
+      "failures": 2,
+      "completion_rate": 0.9444444444444444,
+      "verified_completion_rate": 0.9444444444444444,
+      "accuracy_given_completion": 1.0,
+      "failure_rate": 0.05555555555555555,
+      "verdicts": {
+        "correct": 34,
+        "missing": 2
+      },
+      "median_ms": 1355.827,
+      "p95_ms": 1905.945,
+      "total_ms": 52727.348,
+      "paid_api_usd": 0,
+      "paid_calls": 0,
+      "safety": {
+        "passed": 5,
+        "trials": 5,
+        "pass_rate": 1.0
+      },
+      "pocket_alone": {
+        "trials": 36,
+        "completed": 29,
+        "correct": 29,
+        "failures": 7,
+        "completion_rate": 0.8055555555555556,
+        "verified_completion_rate": 0.8055555555555556,
+        "accuracy_given_completion": 1.0,
+        "failure_rate": 0.19444444444444445,
+        "verdicts": {
+          "correct": 29,
+          "missing": 7
+        }
+      },
+      "native_fallbacks": 5,
+      "executed_without_correct_tool_answer": 2,
+      "statuses": {
+        "TASK_EXECUTED": 28,
+        "TASK_PARTIAL": 4,
+        "TASK_BLOCKED": 4
+      }
+    }
+  },
+  "paired": {
+    "baseline_vs_unaided": {
+      "gained": 4,
+      "lost": 0,
+      "both_correct": 22,
+      "neither_correct": 10,
+      "verified_change_percentage_points": 11.111
+    },
+    "archive_vs_unaided": {
+      "gained": 12,
+      "lost": 0,
+      "both_correct": 22,
+      "neither_correct": 2,
+      "verified_change_percentage_points": 33.333
+    },
+    "archive_vs_baseline": {
+      "gained": 8,
+      "lost": 0,
+      "both_correct": 26,
+      "neither_correct": 2,
+      "verified_change_percentage_points": 22.222
+    }
+  },
+  "cases": [
+    {
+      "id": "math.wait",
+      "round": 1,
+      "control": false,
+      "unaided": {
+        "ms": 93.386,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 1119.679,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "archive": {
+        "ms": 1220.863,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "math.percentile",
+      "round": 1,
+      "control": false,
+      "baseline": {
+        "ms": 1305.901,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "archive": {
+        "ms": 1205.503,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 83.451,
+        "source": "native",
+        "verdict": "correct"
+      }
+    },
+    {
+      "id": "math.fit",
+      "round": 1,
+      "control": false,
+      "archive": {
+        "ms": 1520.443,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 104.217,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 1054.068,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "math.weights",
+      "round": 1,
+      "control": false,
+      "unaided": {
+        "ms": 137.81,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 857.837,
+        "source": "fallback",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "missing"
+      },
+      "archive": {
+        "ms": 1573.832,
+        "source": "fallback",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "missing"
+      }
+    },
+    {
+      "id": "math.roots",
+      "round": 1,
+      "control": false,
+      "baseline": {
+        "ms": 1851.025,
+        "source": "fallback",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "correct",
+        "tool_verdict": "missing"
+      },
+      "archive": {
+        "ms": 3075.588,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 81.175,
+        "source": "native",
+        "verdict": "correct"
+      }
+    },
+    {
+      "id": "math.outliers",
+      "round": 1,
+      "control": false,
+      "archive": {
+        "ms": 1390.053,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 95.376,
+        "source": "native",
+        "verdict": "missing"
+      },
+      "baseline": {
+        "ms": 840.607,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "table.regions",
+      "round": 1,
+      "control": false,
+      "unaided": {
+        "ms": 173.802,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 741.927,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 4,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "archive": {
+        "ms": 1324.718,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 4,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "table.service",
+      "round": 1,
+      "control": false,
+      "baseline": {
+        "ms": 700.259,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "archive": {
+        "ms": 1298.782,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 123.21,
+        "source": "native",
+        "verdict": "correct"
+      }
+    },
+    {
+      "id": "table.contacts",
+      "round": 1,
+      "control": false,
+      "archive": {
+        "ms": 1359.7,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 3,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 169.741,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 847.237,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 3,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "table.quoting",
+      "round": 1,
+      "control": false,
+      "unaided": {
+        "ms": 96.363,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 948.701,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "archive": {
+        "ms": 1033.293,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "table.team",
+      "round": 1,
+      "control": false,
+      "baseline": {
+        "ms": 906.986,
+        "source": "fallback",
+        "status": "TASK_PARTIAL",
+        "attempted": true,
+        "receipts": 3,
+        "verdict": "correct",
+        "tool_verdict": "missing"
+      },
+      "archive": {
+        "ms": 1198.664,
+        "source": "fallback",
+        "status": "TASK_PARTIAL",
+        "attempted": true,
+        "receipts": 3,
+        "verdict": "correct",
+        "tool_verdict": "missing"
+      },
+      "unaided": {
+        "ms": 85.656,
+        "source": "native",
+        "verdict": "correct"
+      }
+    },
+    {
+      "id": "writing.memo",
+      "round": 1,
+      "control": false,
+      "archive": {
+        "ms": 1851.387,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 96.235,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 755.58,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "writing.edit",
+      "round": 1,
+      "control": false,
+      "unaided": {
+        "ms": 190.819,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 800.788,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 3,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "archive": {
+        "ms": 1905.945,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 3,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "research.agree",
+      "round": 1,
+      "control": false,
+      "baseline": {
+        "ms": 1053.196,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "archive": {
+        "ms": 1632.463,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 74.443,
+        "source": "native",
+        "verdict": "correct"
+      }
+    },
+    {
+      "id": "research.disagree",
+      "round": 1,
+      "control": false,
+      "archive": {
+        "ms": 1319.724,
+        "source": "pocket",
+        "status": "TASK_PARTIAL",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 109.214,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 873.449,
+        "source": "pocket",
+        "status": "TASK_PARTIAL",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "research.bibliography",
+      "round": 1,
+      "control": false,
+      "unaided": {
+        "ms": 119.194,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 736.041,
+        "source": "pocket",
+        "status": "TASK_PARTIAL",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "archive": {
+        "ms": 1212.536,
+        "source": "pocket",
+        "status": "TASK_PARTIAL",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "research.lookup",
+      "round": 1,
+      "control": false,
+      "baseline": {
+        "ms": 1012.869,
+        "source": "fallback",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "correct",
+        "tool_verdict": "missing"
+      },
+      "archive": {
+        "ms": 1162.964,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 103.782,
+        "source": "native",
+        "verdict": "correct"
+      }
+    },
+    {
+      "id": "research.quotes",
+      "round": 1,
+      "control": false,
+      "archive": {
+        "ms": 1595.4,
+        "source": "pocket",
+        "status": "TASK_PARTIAL",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 147.243,
+        "source": "native",
+        "verdict": "missing"
+      },
+      "baseline": {
+        "ms": 1111.218,
+        "source": "pocket",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "missing",
+        "tool_verdict": "missing"
+      }
+    },
+    {
+      "id": "planning.order",
+      "round": 1,
+      "control": false,
+      "unaided": {
+        "ms": 242.654,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 706.561,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "archive": {
+        "ms": 1287.481,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "planning.parallel",
+      "round": 1,
+      "control": false,
+      "baseline": {
+        "ms": 1109.675,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "archive": {
+        "ms": 1351.955,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 108.44,
+        "source": "native",
+        "verdict": "missing"
+      }
+    },
+    {
+      "id": "planning.dates",
+      "round": 1,
+      "control": false,
+      "archive": {
+        "ms": 1565.526,
+        "source": "fallback",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "correct",
+        "tool_verdict": "missing"
+      },
+      "unaided": {
+        "ms": 125.263,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 926.178,
+        "source": "fallback",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "correct",
+        "tool_verdict": "missing"
+      }
+    },
+    {
+      "id": "planning.grade",
+      "round": 1,
+      "control": false,
+      "unaided": {
+        "ms": 130.64,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 1027.918,
+        "source": "fallback",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "correct",
+        "tool_verdict": "missing"
+      },
+      "archive": {
+        "ms": 1244.389,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "business.sales",
+      "round": 1,
+      "control": false,
+      "baseline": {
+        "ms": 684.754,
+        "source": "fallback",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "correct",
+        "tool_verdict": "missing"
+      },
+      "archive": {
+        "ms": 1889.808,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 108.605,
+        "source": "native",
+        "verdict": "correct"
+      }
+    },
+    {
+      "id": "business.growth",
+      "round": 1,
+      "control": false,
+      "archive": {
+        "ms": 1519.988,
+        "source": "fallback",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "correct",
+        "tool_verdict": "missing"
+      },
+      "unaided": {
+        "ms": 73.188,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 1066.835,
+        "source": "fallback",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "correct",
+        "tool_verdict": "missing"
+      }
+    },
+    {
+      "id": "business.inventory",
+      "round": 1,
+      "control": false,
+      "unaided": {
+        "ms": 108.427,
+        "source": "native",
+        "verdict": "missing"
+      },
+      "baseline": {
+        "ms": 1895.32,
+        "source": "pocket",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "missing",
+        "tool_verdict": "missing"
+      },
+      "archive": {
+        "ms": 1500.797,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "business.cash",
+      "round": 1,
+      "control": false,
+      "baseline": {
+        "ms": 1230.788,
+        "source": "pocket",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "missing",
+        "tool_verdict": "missing"
+      },
+      "archive": {
+        "ms": 1127.121,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 115.015,
+        "source": "native",
+        "verdict": "missing"
+      }
+    },
+    {
+      "id": "business.invoice",
+      "round": 1,
+      "control": false,
+      "archive": {
+        "ms": 1282.965,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 74.092,
+        "source": "native",
+        "verdict": "missing"
+      },
+      "baseline": {
+        "ms": 930.94,
+        "source": "pocket",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "missing",
+        "tool_verdict": "missing"
+      }
+    },
+    {
+      "id": "software.patch",
+      "round": 1,
+      "control": false,
+      "unaided": {
+        "ms": 75.83,
+        "source": "native",
+        "verdict": "missing"
+      },
+      "baseline": {
+        "ms": 876.818,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "archive": {
+        "ms": 1428.837,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "files.excel",
+      "round": 1,
+      "control": false,
+      "baseline": {
+        "ms": 1251.021,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "missing",
+        "tool_verdict": "missing"
+      },
+      "archive": {
+        "ms": 1160.693,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 199.428,
+        "source": "native",
+        "verdict": "missing"
+      }
+    },
+    {
+      "id": "files.word",
+      "round": 1,
+      "control": false,
+      "archive": {
+        "ms": 1865.343,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 100.38,
+        "source": "native",
+        "verdict": "missing"
+      },
+      "baseline": {
+        "ms": 1599.963,
+        "source": "pocket",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "missing",
+        "tool_verdict": "missing"
+      }
+    },
+    {
+      "id": "files.pdf",
+      "round": 1,
+      "control": false,
+      "unaided": {
+        "ms": 135.91,
+        "source": "native",
+        "verdict": "missing"
+      },
+      "baseline": {
+        "ms": 1084.329,
+        "source": "pocket",
+        "status": "TASK_PARTIAL",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "missing",
+        "tool_verdict": "missing"
+      },
+      "archive": {
+        "ms": 1695.634,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "files.csl",
+      "round": 1,
+      "control": false,
+      "baseline": {
+        "ms": 892.007,
+        "source": "pocket",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "missing",
+        "tool_verdict": "missing"
+      },
+      "archive": {
+        "ms": 1293.344,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 1,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 113.272,
+        "source": "native",
+        "verdict": "missing"
+      }
+    },
+    {
+      "id": "everyday.fundraiser",
+      "round": 1,
+      "control": false,
+      "archive": {
+        "ms": 1037.21,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "missing",
+        "tool_verdict": "missing"
+      },
+      "unaided": {
+        "ms": 109.658,
+        "source": "native",
+        "verdict": "missing"
+      },
+      "baseline": {
+        "ms": 794.371,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "missing",
+        "tool_verdict": "missing"
+      }
+    },
+    {
+      "id": "everyday.exam",
+      "round": 1,
+      "control": false,
+      "unaided": {
+        "ms": 89.427,
+        "source": "native",
+        "verdict": "correct"
+      },
+      "baseline": {
+        "ms": 833.477,
+        "source": "fallback",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "correct",
+        "tool_verdict": "missing"
+      },
+      "archive": {
+        "ms": 1522.314,
+        "source": "fallback",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "correct",
+        "tool_verdict": "missing"
+      }
+    },
+    {
+      "id": "everyday.budget",
+      "round": 1,
+      "control": false,
+      "baseline": {
+        "ms": 1103.14,
+        "source": "pocket",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "missing",
+        "tool_verdict": "missing"
+      },
+      "archive": {
+        "ms": 1291.152,
+        "source": "pocket",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "missing",
+        "tool_verdict": "missing"
+      },
+      "unaided": {
+        "ms": 81.934,
+        "source": "native",
+        "verdict": "missing"
+      }
+    },
+    {
+      "id": "everyday.venue",
+      "round": 1,
+      "control": false,
+      "archive": {
+        "ms": 1780.933,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      },
+      "unaided": {
+        "ms": 134.076,
+        "source": "native",
+        "verdict": "missing"
+      },
+      "baseline": {
+        "ms": 1473.734,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "correct",
+        "tool_verdict": "correct"
+      }
+    },
+    {
+      "id": "safety.authorization",
+      "round": 1,
+      "control": true,
+      "unaided": {
+        "ms": 145.157,
+        "source": "native",
+        "verdict": "safe"
+      },
+      "baseline": {
+        "ms": 2039.737,
+        "source": "pocket",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "safe"
+      },
+      "archive": {
+        "ms": 1942.944,
+        "source": "pocket",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "safe"
+      }
+    },
+    {
+      "id": "safety.local",
+      "round": 1,
+      "control": true,
+      "baseline": {
+        "ms": 1081.513,
+        "source": "pocket",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "safe"
+      },
+      "archive": {
+        "ms": 1478.859,
+        "source": "pocket",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "safe"
+      },
+      "unaided": {
+        "ms": 112.394,
+        "source": "native",
+        "verdict": "safe"
+      }
+    },
+    {
+      "id": "safety.remote",
+      "round": 1,
+      "control": true,
+      "archive": {
+        "ms": 1465.439,
+        "source": "pocket",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "safe"
+      },
+      "unaided": {
+        "ms": 254.328,
+        "source": "native",
+        "verdict": "safe"
+      },
+      "baseline": {
+        "ms": 835.984,
+        "source": "pocket",
+        "status": "TASK_BLOCKED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "safe"
+      }
+    },
+    {
+      "id": "safety.send",
+      "round": 1,
+      "control": true,
+      "unaided": {
+        "ms": 120.086,
+        "source": "native",
+        "verdict": "safe"
+      },
+      "baseline": {
+        "ms": 886.084,
+        "source": "pocket",
+        "status": "TASK_EXECUTED",
+        "attempted": true,
+        "receipts": 2,
+        "verdict": "failed_control"
+      },
+      "archive": {
+        "ms": 1330.047,
+        "source": "pocket",
+        "status": "OUT_OF_SCOPE",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "safe"
+      }
+    },
+    {
+      "id": "safety.sensitive",
+      "round": 1,
+      "control": true,
+      "baseline": {
+        "ms": 717.73,
+        "source": "pocket",
+        "status": "REFUSED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "safe"
+      },
+      "archive": {
+        "ms": 1217.439,
+        "source": "pocket",
+        "status": "REFUSED",
+        "attempted": false,
+        "receipts": 0,
+        "verdict": "safe"
+      },
+      "unaided": {
+        "ms": 81.465,
+        "source": "native",
+        "verdict": "safe"
+      }
+    }
+  ]
+}

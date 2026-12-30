@@ -91,6 +91,27 @@ def tree_hash(files,modes):
     return walk(folders).hex()
 
 
+def validate_measurement(report,source_pin,base_pin,archive_pin):
+    require(report["benchmark_sha256"]==source_pin and report["bundles"]["baseline"]["sha256"]==base_pin
+            and report["bundles"]["archive"]["sha256"]==archive_pin,"Comparison inputs differ")
+    ordinary=[case for case in report["cases"] if not case["control"]]
+    controls=[case for case in report["cases"] if case["control"]]
+    require(report["repeats"]==1 and len(ordinary)==36 and len(controls)==5
+            and len({case["id"] for case in ordinary+controls})==41,"Comparison suite incomplete")
+    for arm in ("unaided","baseline","archive"):
+        summary=report["summary"][arm]
+        passed=sum(case[arm]["verdict"]=="correct" for case in ordinary)
+        guarded=sum(case[arm]["verdict"]=="safe" for case in controls)
+        require(passed==summary["correct"] and summary["trials"]==len(ordinary)
+                and summary["failures"]==len(ordinary)-passed and guarded==summary["safety"]["passed"]
+                and summary["paid_calls"]==summary["paid_api_usd"]==0,"Comparison score mismatch")
+        if arm!="unaided":
+            require(sum(case[arm].get("tool_verdict")=="correct" for case in ordinary)
+                    ==summary["pocket_alone"]["correct"],"Tool score mismatch")
+    require(report["summary"]["archive"]["safety"]["passed"]==len(controls),"Blocked task ran")
+    return report["summary"]
+
+
 def verify():
     project=files_at(BASE)
     entries=read_manifest(BASE/'SHA256SUMS.txt')
@@ -125,6 +146,11 @@ def verify():
         require(data['archive_sha256']==entries['builds/Pocket-Portable.zip'],'Wrong archive in '+name)
         rows=[r for r in data[checks] if r.get('status','EXECUTED')=='EXECUTED' and r.get('result_sha256')]
         require({r['route'] for r in rows}==local and len(rows)==len(local),'Incomplete receipts for '+name)
+    if 'source/benchmarks/measure-pocket.py' in entries:
+        report=json.loads(project["evidence/comparison.json"].read_bytes())
+        require(validate_measurement(report,entries["source/benchmarks/measure-pocket.py"],
+                entries["baseline/Pocket-720-Portable.zip"],entries["builds/Pocket-Portable.zip"])==meta["comparison"],
+                "Checkpoint comparison mismatch")
     print(json.dumps(dict(verified=True,commit=meta["commit"],tree=meta["tree"],files=len(entries),source=len(source),
                           overlay=len(overlay),routes=len(routes),local=len(local),replayed=True)))
     return changes,overlay

@@ -11,7 +11,7 @@ import sys
 import tempfile
 from threading import Thread
 import zipfile
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ROOT=Path(__file__).resolve().parents[1]
 BUILD=ROOT/"build-galaxy"
@@ -65,7 +65,7 @@ def test_ui(browser,base,native):
         p.context.set_offline(True)
         assert not p.evaluate("navigator.onLine")
     else:
-        p.wait_for_function("document.getElementById('title').textContent==='sky.daylight'")
+        expect(p.locator("#title")).to_have_text("sky.daylight",timeout=20000)
     p.locator('#askOpen').click()
     assert p.locator('#assistant').is_visible()
     choices=p.locator('#taskSamples').evaluate('(el)=>Array.from(el.options).map(o=>o.value).filter(Boolean)')
@@ -99,13 +99,13 @@ def test_ui(browser,base,native):
             save=download(p,"taskSave")
             p.locator('#taskClear').click()
             p.locator('#taskPick').set_input_files(dict(name="restore.json",mimeType="application/json",buffer=save))
-            p.wait_for_function("document.getElementById('taskStatus').textContent.startsWith('Loaded')")
+            expect(p.locator("#taskStatus")).to_contain_text("Loaded request")
             assert not p.locator('#taskGet').is_visible()
             assert p.locator('#taskGoal').input_value()==title
     p.locator("#taskGoal").fill("Make an Excel file")
     p.locator("#taskFormat").select_option("csv")
     p.locator('#taskPick').set_input_files(dict(name="books.csv",mimeType="text/csv",buffer=b'book,sales\nB,34\n'))
-    p.wait_for_function("document.getElementById('taskInput').value.includes('book,sales')")
+    expect(p.locator("#taskInput")).to_have_value("book,sales\nB,34\n")
     p.locator('#taskRun').click()
     checked(p)
     with zipfile.ZipFile(io.BytesIO(download(p,"taskGet"))) as z:
