@@ -125,3 +125,23 @@ class RegistryAudit(unittest.TestCase):
         report=audit.audit(self.db)
         self.assertEqual(report["status"],"REVIEW")
         self.assertEqual(report["coverage"]["bound_reference_overlap_ids"],1)
+
+    def test_snapshot_receipt_binds_exact_bytes_not_just_counts(self):
+        first=audit.audit(self.db)
+        self.assertEqual(first["snapshot_sha256"],hashlib.sha256(self.db.read_bytes()).hexdigest())
+        self.assertEqual(first["snapshot_bytes"],self.db.stat().st_size)
+        self.write("UPDATE records SET name='uno' WHERE idx=1; UPDATE invoke_registry SET name='uno' WHERE idx=1;")
+        second=audit.audit(self.db)
+        self.assertEqual(first["tables"],second["tables"])
+        self.assertEqual(second["status"],"CONSISTENT")
+        self.assertNotEqual(first["snapshot_sha256"],second["snapshot_sha256"])
+        self.assertEqual(second["snapshot_sha256"],hashlib.sha256(self.db.read_bytes()).hexdigest())
+
+    def test_snapshot_mutation_before_digest_refused(self):
+        from unittest.mock import patch
+        real=audit.digest_snapshot
+        def changed(path,expected):
+            self.write("UPDATE records SET name='mutation' WHERE idx=1")
+            return real(path,expected)
+        with patch.object(audit,"digest_snapshot",side_effect=changed):
+            with self.assertRaises(audit.AuditRefusal):audit.audit(self.db)

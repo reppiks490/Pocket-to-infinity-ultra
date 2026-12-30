@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Read-only structural reconciliation for an explicitly supplied, checkpointed catalog COPY.
 
-Not a migration, activation, license, or execution check. Returns aggregate counts only.
+Not a migration, activation, license, or execution check. Returns aggregate counts
+and a local snapshot digest; treat the digest as project data.
 """
 import argparse
 from contextlib import closing
+import hashlib
 import json
 import os
 import re
@@ -32,7 +34,25 @@ def snapshot(path):
             "snapshot must be a regular file of at most 512 MiB")
     require(not any(os.path.lexists(str(path) + suffix) for suffix in ("-wal", "-journal", "-shm")),
             "snapshot must be a checkpointed offline copy")
+    return identity(info)
+
+def identity(info):
     return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+def digest_snapshot(path, expected):
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+    fd = os.open(path, flags)
+    with os.fdopen(fd, "rb") as source:
+        info = os.fstat(source.fileno())
+        require(stat.S_ISREG(info.st_mode) and identity(info) == expected, "snapshot changed before hashing")
+        remaining = info.st_size
+        digest = hashlib.sha256()
+        while block := source.read(min(1 << 20, remaining + 1)):
+            remaining -= len(block)
+            require(remaining >= 0, "snapshot grew during hashing")
+            digest.update(block)
+        require(remaining == 0 and identity(os.fstat(source.fileno())) == expected, "snapshot changed during hashing")
+        return digest.hexdigest()
 
 def valid_identity(value):
     # Unlike SQLite trim(), str.strip() includes Unicode whitespace.
@@ -110,11 +130,12 @@ def audit(filename):
                     f"SELECT count(*) FROM (SELECT CAST(name AS BLOB) FROM {table} "
                     f"WHERE {VALID} AND valid_identity(name){scope} "
                     f"GROUP BY CAST(name AS BLOB) HAVING count(DISTINCT idx)>1)").fetchone()[0]
+        measured = digest_snapshot(path, before)
         require(snapshot(path) == before, "snapshot changed during audit")
         issues = counts["records"]["rows"] == 0 or any(row.get(k,0) for row in counts.values()
                      for k in ("invalid_id_rows","duplicate_ids","invalid_identity_rows"))
         issues |= any(v for k,v in relations.items() if not k.endswith("_matched_ids"))
-        return {"schema_version": 1, "status": "REVIEW" if issues else "CONSISTENT",
+        return {"schema_version": 1, "snapshot_sha256": measured, "snapshot_bytes": before[2], "status": "REVIEW" if issues else "CONSISTENT",
                 "tables": counts, "relations": relations, "coverage": coverage, "name_resolution": name_resolution, "execution_verified": False,
                 "scope": "structural_snapshot_only"}
     except AuditRefusal:
