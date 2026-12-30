@@ -18,7 +18,7 @@ from verify_forward import verify,digest,check,extract_json
 sys.path.insert(0,str(ROOT/"field_atlas"))
 from build import encode_module, create as make_field
 
-MODULES=("contracts","portal","tasks","icons","art","panels","studio","home")
+MODULES=("contracts","portal","tasks","archive","host","icons","art","panels","studio","home")
 def module_bundle():
     code=["(()=>{'use strict';"]
     seen=set()
