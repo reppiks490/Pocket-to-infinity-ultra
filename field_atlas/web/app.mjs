@@ -9,6 +9,7 @@ import {phaseGlyph} from '../lib/visual.mjs';
 import {viewer} from './viewer.mjs';
 import {dayline} from './dayline.mjs';
 import {toolLibrary} from './library.mjs';
+import {observatory} from './observing.mjs';
 import {fieldPack} from '../lib/pack.mjs';
 import {$,icon,initIcons,duration,when,km,bearing,region,entry,metric,degree,windowText,notify,showDialog,download,message} from './widgets.mjs';
 
@@ -37,8 +38,8 @@ export function boot() {
   const copy=v=>JSON.parse(JSON.stringify(v));
   Object.defineProperty(window,'PocketField',{value:Object.freeze({
     version:VERSION,list:()=>copy(api.list()),get:n=>copy(api.get(n)),search:q=>copy(api.search(q)),
-    plan:(q,c={})=>copy(api.plan(q,c)),call:async(n,a)=>copy(await api.call(n,copy(a))),
-    ask:async(q,c={})=>copy(await api.ask(q,c)),flow:async v=>copy(await api.flow(copy(v))),
+    plan:(q,c={})=>copy(api.plan(q,copy(c))),call:async(n,a)=>copy(await api.call(n,copy(a))),
+    ask:async(q,c={})=>copy(await api.ask(q,copy(c))),flow:async v=>copy(await api.flow(copy(v))),
     pack:async v=>fieldPack(api,copy(v))
   })});
   function formTime(ms) {
@@ -101,6 +102,9 @@ export function boot() {
       '<p>'+esc(golden)+'</p>';
     $('photo').onclick=()=>lib.open('field.light_windows',args());
   }
+  const optics=observatory(api,state,current,name=>{
+    state.target=name;reflect();
+  },()=>valid);
   function skyPanel() {
     const {p,date,ms,target,minAltitude}=state;
     const body=sky.target(target),at=horizontal(ms,p,body.equ(ms));
@@ -117,7 +121,9 @@ export function boot() {
     $('readings').innerHTML='<div class="select-target"><label>Observing target<input id="target-input" list="targets" value="'+esc(target)+
       '" autocomplete="off" maxlength="64"></label><button id="choose-target" class="border-button" type="button">Locate</button></div>'+
       '<div class="tags">'+options.map(n=>'<button type="button" data-star="'+esc(n)+'" class="'+(n===target?'on':'')+'">'+esc(n)+'</button>').join('')+'</div>'+
-      metric(icon('compass'),body.name+' now',at.alt<0?'Below the horizon':sunAlt>-.833?'Above horizon in daylight':'Geometric position',
+      '<div class="optics"><button id="open-objects" class="border-button" type="button">'+icon('search')+'Find objects</button>'+
+      '<button id="open-finder" class="border-button" type="button">'+icon('locate')+'Finder chart</button></div>'+
+      metric(icon('compass'),(body.catalogSource && body.name!==body.label?body.label+' · ':'')+body.name+' now',at.alt<0?'Below the horizon':sunAlt>-.833?'Above horizon in daylight':'Geometric position',
         round(at.alt,1)+'° high',bearing(at.az)+' '+(compass(at.az)??''))+
       metric(icon('star'),'Observing window','Above '+minAltitude+'° · Sun below −12°',best?windowText(best):explanation,best?'Peak '+when(best.best.local):'');
     const choose=text=>{
@@ -128,6 +134,8 @@ export function boot() {
       } catch(e) {notify(safeError(e).message);}
     };
     $('choose-target').onclick=()=>choose($('target-input').value);
+    $('open-objects').onclick=()=>optics.browse();
+    $('open-finder').onclick=()=>optics.finder();
     $('target-input').onkeydown=e=>{if(e.key==='Enter') choose(e.target.value);};
     $('readings').querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>choose(b.dataset.star));
     primary('star','Save sky chart',()=>generate('sky'));
@@ -256,6 +264,7 @@ export function boot() {
     ['guide','Field guide','Printable local day, night, Moon and sky','HTML',()=>['field.field_guide',
       {...args(),time:state.time,target:state.target,...(state.fold?{fold:state.fold}:{})}]],
     ['sky','Overhead sky chart','Named stars and planets at this time','SVG',()=>['field.star_chart',{...current(),target:state.target}]],
+    ['finder','Finder chart','12° detail centered on the current target','SVG',()=>['field.finder_chart',{...current(),target:state.target}]],
     ['target','Observing calendar','Selected target above 20° with Sun below −12°','ICS',()=>['field.calendar',{...args(),target:state.target,mode:'target'}]],
     ['dark','Moonless night','Dark intervals with the Moon below the horizon','ICS',()=>['field.calendar',{...args(),mode:'dark'}]],
     ['golden','Golden light','Photography windows when the Sun is −4° to 6°','ICS',()=>['field.calendar',{...args(),mode:'golden'}]],

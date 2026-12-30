@@ -9,8 +9,9 @@ import re
 ROOT=Path(__file__).resolve().parent
 MODULES = (
     "lib/core", "lib/places", "lib/coordinates", "lib/geometry", "lib/time", "lib/sky",
-    "lib/events", "lib/survey", "lib/globe", "lib/visual", "lib/outputs", "lib/pack", "lib/solar", "lib/dial", "lib/catalog",
-    "lib/intent", "lib/engine", "web/widgets", "web/dayline", "web/viewer", "web/library", "web/app",
+    "lib/events", "lib/survey", "lib/globe", "lib/visual", "lib/outputs", "lib/pack", "lib/solar", "lib/dial",
+    "lib/observatory", "lib/finder", "lib/catalog",
+    "lib/intent", "lib/engine", "web/widgets", "web/dayline", "web/viewer", "web/library", "web/observing", "web/app",
 )
 DEPS = re.compile(r"^import \{([a-zA-Z0-9_$, ]+)\} from '(\.{1,2}/[\w/.]+\.mjs)';$", re.M)
 EXPORT = re.compile(r"^export ((?:async )?(?:function|class|const) )([\w$]+)",re.M)
@@ -46,8 +47,8 @@ def create():
     code="(()=>{'use strict';\n"+"".join(modules)+"\nM_app.boot();\n})();"
     pin=base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
     facts={}
-    pins=dict(re.findall(r"^  (places|earth|sky):'([a-f0-9]{64})'", (ROOT/"runtime.mjs").read_text(),re.M))
-    for name in ("places","earth","sky"):
+    pins=dict(re.findall(r"^  (places|earth|sky|observatory):'([a-f0-9]{64})'", (ROOT/"runtime.mjs").read_text(),re.M))
+    for name in ("places","earth","sky","observatory"):
         member=ROOT/"data"/"bundle"/(name+".json")
         raw=member.read_bytes()
         if member.is_symlink() or hashlib.sha256(raw).hexdigest()!=pins[name]:

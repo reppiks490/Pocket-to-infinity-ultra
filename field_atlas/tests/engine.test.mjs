@@ -18,7 +18,7 @@ test('every field example validates, executes through MCP and produces the same 
   const init=await rpc(req(0,'initialize',{protocolVersion:'2025-06-18'}));
   assert.equal(init.result.protocolVersion,'2025-06-18');
   const inventory=(await rpc(req(1,'tools/list'))).result.tools;
-  assert.equal(inventory.length,48);
+  assert.equal(inventory.length,53);
   assert.equal(new Set(inventory.map(x=>x.name)).size,inventory.length);
   for (const [i,t] of inventory.entries()) {
     const spec=atlas.get(t.name);

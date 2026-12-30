@@ -40,6 +40,11 @@ const hints={
   moon_day:'moon moonrise moonset lunar phase illumination',
   lunar_phases:'next full moon phases lunar quarter new moon',
   star_search:'star name magnitude IAU constellation designation',
+  object_search:'catalog object Messier constellation HYG NGC IC deep sky galaxy cluster nebula Andromeda',
+  visible_objects:'visible bright objects galaxies nebulae clusters Messier overhead',
+  identify:'identify object star light direction nearest pointing bearing azimuth altitude',
+  camera_frame:'lens camera focal length field view frame sensor crop pixels optical optics photography',
+  finder_chart:'finder chart centered detail zoom telescope binoculars printable svg map',
   sky_now:'above horizon visible tonight overhead stars zenith sky planets',
   position:'position altitude azimuth compass direction locate star planet',
   target_track:'target track position altitude over time samples',
@@ -153,7 +158,10 @@ export function planRequest(text,context,world,sky,byName) {
   const intent=m?m[1]:line,where=m?clean(m[2]):context.place;
   const t=fold(intent);
   let id='',body=context.target;
-  if (/\b(?:golden|blue) hour|\bphotograph|\blight windows/.test(t)) id='light_windows';
+  if (/\b(?:finder chart|finder map|close up chart)\b/.test(t)) id='finder_chart';
+  else if (/\b(?:visible|above|show|brightest|find)\b/.test(t) && /\b(?:galaxies|nebulae|clusters|deep sky objects|messier objects)\b/.test(t))
+    id='visible_objects';
+  else if (/\b(?:golden|blue) hour|\bphotograph|\blight windows/.test(t)) id='light_windows';
   else if(/\b(?:sunrise|sunset|dawn|dusk|twilight|daylight|sun times)\b/.test(t)) id='daylight';
   else if(/\b(?:moonrise|moonset|moon phase|moon times)\b/.test(t)) id='moon_day';
   else if(/\b(?:dark sky|darkest|moonless|stargazing)\b/.test(t)) id='dark_sky';
@@ -162,18 +170,23 @@ export function planRequest(text,context,world,sky,byName) {
   else if(/\b(?:sky now|above the horizon|overhead|visible stars|sky view|what s visible)\b/.test(t)) id='sky_now';
   else if(/\b(?:utc|local time|clock time)\b/.test(t)) id='local_clock';
   else if(/\b(?:observe|watch|see|visible|find|locate|position|where is|altitude|azimuth)\b/.test(t)) {
-    const matches=sky.items.filter(b=>[b.ascii,b.name].some(n=>n && (' '+t+' ').includes(' '+fold(n)+' ')));
+    id=clock || /\b(?:position|where is|locate|altitude|azimuth)\b/.test(t)?'position':'observe';
+  }
+  if(['position','observe','star_chart','finder_chart','field_guide'].includes(id)) {
+    const matches=sky.mentions(t);
     if (matches.length>1) return ask('Name just one target, or use field.separation.',['target']);
     body=matches[0]?.name || body;
-    id=clock || /\b(?:position|where is|locate|altitude|azimuth)\b/.test(t)?'position':'observe';
   }
   if(!id) return ask('Choose one of the matching operations and supply explicit inputs.',['task']);
   if(!where) return ask('Name an indexed city or provide coordinates.',['place']);
   const place=resolve(where);
-  if(['position','observe'].includes(id) && !body) return ask('Name a planet, Moon or indexed star.',['target']);
-  if(['position','star_chart','sky_now'].includes(id)) {
-    const value=at(place,id==='star_chart'?'22:00':null);
+  if(['position','observe','finder_chart'].includes(id) && !body) return ask('Name one target, such as Jupiter, Sirius or M31.',['target']);
+  if(['position','star_chart','sky_now','finder_chart','visible_objects'].includes(id)) {
+    const value=at(place,['star_chart','finder_chart'].includes(id)?'22:00':null);
     if(!value) return ask('Supply local date and time or an explicit instant.',['date','time']);
+    if(id==='visible_objects') return ready(id,{place,at:value,
+      category:/\bgalaxies\b/.test(t)?'galaxy':/\bclusters\b/.test(t)?'cluster':/\bnebulae\b/.test(t)?'nebula':'deep',
+      ...(/\bmessier\b/.test(t)?{messierOnly:true}:{})});
     return ready(id,{place,at:value,...(body && id!=='sky_now'?{target:body}:{})});
   }
   if(!day) return ask('Supply a local calendar day in YYYY-MM-DD.',['date']);

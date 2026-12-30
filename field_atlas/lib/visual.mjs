@@ -79,7 +79,7 @@ export function worldSvg(earth,places,ms) {
   return svg(w,h,title,'Great-circle route over land, lakes and solar shading. '+places.map(v=>v.name).join(' to '),body);
 }
 
-const colors={planet:'#ffca91',star:'#d8f2ff',moon:'#e2dbff',sun:'#ffd78f'};
+const colors={planet:'#ffca91',star:'#d8f2ff',moon:'#e2dbff',sun:'#ffd78f',deep:'#65ebc1'};
 function skyXY(az,alt) {
   const r=310*(90-alt)/90;
   return {x:360-r*Math.sin(az*D),y:360-r*Math.cos(az*D)};
@@ -128,7 +128,8 @@ export function skySvg(sky,p,ms,{maxMagnitude=4,focus='',compact=false}={}) {
     stars+='<g><title>'+esc(o.name)+' · '+round(o.altitudeDeg,1)+'°</title>';
     if(r>=2.5) stars+=dot(x,y,r*2.4,'fill="'+color+'" opacity=".09"');
     if(active) stars+=dot(x,y,16,'fill="none" stroke="#7ef9dd" stroke-width="1.8" stroke-dasharray="6 4"');
-    stars+=o.kind==='moon'?phaseGlyph(n(x),n(y),10,m.litPercent,m.waxing):
+    stars+=o.kind==='deep'?dot(x,y,6,'fill="#081124" stroke="#65ebc1" stroke-width="2"'):
+      o.kind==='moon'?phaseGlyph(n(x),n(y),10,m.litPercent,m.waxing):
       dot(x,y,r,'fill="'+(active?'#7ef9dd':color)+'"');
     stars+='</g>';
     if(r>=3 || active) occupied.push([x-r-3,y-r-3,x+r+3,y+r+3]);
@@ -158,6 +159,7 @@ export function skySvg(sky,p,ms,{maxMagnitude=4,focus='',compact=false}={}) {
     txt(686,73,p.zone,14,'#9fb5cf','text-anchor="end"'))+
     '<g transform="translate(0 '+startY+')">'+disk+'</g>'+
     (compact?'':txt(360,847,'Look up · East is left · Circle center is directly overhead',15,'#c4d7ea','text-anchor="middle"')+
-    txt(360,876,'IAU WGSN · JPL orbital elements · Geometry only, visibility varies',13,'#97abc8','text-anchor="middle"'));
+    txt(360,876,'IAU WGSN · JPL orbital elements · Geometry only, visibility varies',13,'#97abc8','text-anchor="middle"')+
+    (featured?.catalogSource?txt(360,896,sky.credit.attribution+' '+sky.credit.license,9,'#97abc8','text-anchor="middle"'):''));
   return svg(720,compact?720:906,title,light+'. '+obs.length+' objects geometrically above the horizon. East is on the left.',body);
 }

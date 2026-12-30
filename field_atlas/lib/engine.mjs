@@ -3,6 +3,7 @@ import {routes} from './catalog.mjs';
 import {suggest,planRequest} from './intent.mjs';
 import {makePlaces} from './places.mjs';
 import {makeSky} from './sky.mjs';
+import {extendSky} from './observatory.mjs';
 import {canonical,sha} from './outputs.mjs';
 
 const utf8=new TextEncoder();
@@ -121,7 +122,7 @@ export async function chain(plan,invoke) {
 }
 
 export function createAtlas(data) {
-  const world=makePlaces(data.places),sky=makeSky(data.sky),byName=routes(world,sky,data.earth);
+  const world=makePlaces(data.places),sky=extendSky(makeSky(data.sky),data.observatory),byName=routes(world,sky,data.earth);
   const list=()=>Array.from(byName.values(),t=>t.descriptor);
   function get(name) {
     const tool=byName.get(name);
@@ -135,6 +136,9 @@ export function createAtlas(data) {
     demand(fits(input,MAX_BYTES),'BOUNDS','Input exceeds the operation limit.');
     validate(tool.descriptor.inputSchema,input);
     const result=await tool.run(input);
+    const targetKeys=['target','first','second'];
+    if(!result.credit && targetKeys.some(k=>typeof input[k]==='string' &&
+        (tool.group==='Sky'||tool.group==='Exports') && sky.target(input[k]).catalogSource)) result.credit=sky.credit;
     checkTree(result,180000,true);
     validate(tool.descriptor.outputSchema,result,'result');
     demand(fits(result,2300000),'OUTPUT_BOUNDS','Reduce the output size.');
