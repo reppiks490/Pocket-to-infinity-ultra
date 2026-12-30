@@ -43,7 +43,11 @@ def fetch(path, auth):
             print(json.dumps({"error_code": "CREDENTIAL_UNAVAILABLE"}))
             sys.exit(1)
         try:
-            changed = target() != expected_target
+            host_headers = [value for mapping in (req.headers, req.unredirected_hdrs)
+                            for key, value in mapping.items() if key.casefold() == "host"]
+            changed = (target() != expected_target or any(
+                not isinstance(value, str) or value.lower() != expected_target[2].lower()
+                for value in host_headers))
         except Exception:
             changed = True
         if changed:

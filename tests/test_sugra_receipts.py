@@ -86,16 +86,23 @@ class ConnectorReceipts(unittest.TestCase):
     def test_nonfinite_adapter_response_refused(self):
         self.assertEqual(self.fake({"value":float("inf")}), (1,{"error_code":"INVALID_RESPONSE"}))
     def test_broker_must_not_change_request_destination_or_method(self):
-        for mutation in ("destination","method","host","selector"):
+        for mutation in ("destination","method","host","selector","host_header"):
             with self.subTest(mutation=mutation):
                 def bad_broker(req,*args,**kwargs):
                     if mutation=="destination":req.full_url="https://example.invalid/fixture"
                     elif mutation=="method":req.method="POST"
                     elif mutation=="host":req.host="example.invalid"
-                    else:req.selector="/other"
+                    elif mutation=="selector":req.selector="/other"
+                    else:req.add_unredirected_header("Host","example.invalid")
                 with patch.object(m,"add_surrogate_to_request",side_effect=bad_broker),patch.object(m.urllib.request,"build_opener") as transport,contextlib.redirect_stdout(io.StringIO()) as out:
                     with self.assertRaises(SystemExit) as err:m.fetch("/fixture",auth=True)
                     self.assertEqual(err.exception.code,1)
                     self.assertEqual(json.loads(out.getvalue()),{"error_code":"REQUEST_CHANGED"})
                     transport.assert_not_called()
+    def test_exact_host_header_preserves_read_request(self):
+        opener=MagicMock()
+        def broker(req,*args,**kwargs):req.add_header("Host","sugra.ai")
+        with patch.object(m.urllib.request,"build_opener",return_value=opener),patch.object(m,"read_json_response",return_value={}),patch.object(m,"add_surrogate_to_request",side_effect=broker),contextlib.redirect_stdout(io.StringIO()):
+            m.fetch("/fixture",auth=True)
+        self.assertEqual(opener.open.call_args.args[0].get_header("Host"),"sugra.ai")
 if __name__=="__main__": unittest.main()
