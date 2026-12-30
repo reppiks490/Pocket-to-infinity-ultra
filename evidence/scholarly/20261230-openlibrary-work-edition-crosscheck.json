@@ -1,0 +1,163 @@
+{
+  "checked_at": "2026-12-30T06:52:00Z",
+  "scope": "Public bibliographic catalog metadata only, no copyrighted book content or downloads. Work versus edition identity, title may differ across editions.",
+  "base": "c88856d7ee29db86872444cf374991193a593e5f",
+  "calls": [
+    {
+      "route": "openlibrary.work",
+      "source": "https://openlibrary.org/works/OL45804W.json",
+      "input_sha256": "582ffac9d5e07a57a491db0b3b6f89f846641d5539e74ba6a078ecb94bc60c90",
+      "result_sha256": "7413373f5a5e09e6e2bf69c4c1890bf0e1a4178c1f7e0c004c44bd7efe5495cf",
+      "records": {
+        "key": "/works/OL45804W",
+        "title": "Fantastic Mr Fox",
+        "authors": [
+          {
+            "author": {
+              "key": "/authors/OL34184A"
+            },
+            "type": {
+              "key": "/type/author_role"
+            }
+          }
+        ],
+        "created": {
+          "type": "/type/datetime",
+          "value": "2009-10-15T11:34:21.437031"
+        },
+        "last_modified": {
+          "type": "/type/datetime",
+          "value": "2026-12-24T19:18:30.419375"
+        },
+        "revision": 25,
+        "latest_revision": 25
+      }
+    },
+    {
+      "route": "openlibrary.work_editions",
+      "source": "https://openlibrary.org/works/OL45804W/editions.json?limit=3",
+      "input_sha256": "558bb7c0a05ddc8a087760bfe1ccd93139075c6643584211110507c5b73dc316",
+      "result_sha256": "9a65a16b299fc356ec420c0dd6781c79d46ccc5fd8e0e82dcbdb865404e4243f",
+      "records": [
+        {
+          "key": "/books/OL57649219M",
+          "title": "Mar shuʻal ha-mehulal",
+          "works": [
+            {
+              "key": "/works/OL45804W"
+            }
+          ],
+          "publish_date": "2005",
+          "publishers": [
+            "Zemorah-Bitan"
+          ],
+          "languages": [
+            {
+              "key": "/languages/heb"
+            }
+          ],
+          "revision": 5,
+          "last_modified": {
+            "type": "/type/datetime",
+            "value": "2026-08-29T22:46:18.919740"
+          }
+        },
+        {
+          "key": "/books/OL51048152M",
+          "title": "Fantastic Mr Fox",
+          "works": [
+            {
+              "key": "/works/OL45804W"
+            }
+          ],
+          "publish_date": "2024",
+          "publishers": [
+            "Penguin Books, Limited"
+          ],
+          "isbn_13": [
+            "9780241677377"
+          ],
+          "languages": [
+            {
+              "key": "/languages/eng"
+            }
+          ],
+          "revision": 4,
+          "last_modified": {
+            "type": "/type/datetime",
+            "value": "2026-08-29T22:46:18.919740"
+          }
+        },
+        {
+          "key": "/books/OL50652985M",
+          "title": "Penguin Readers Level 2",
+          "works": [
+            {
+              "key": "/works/OL45804W"
+            }
+          ],
+          "publish_date": "2024",
+          "publishers": [
+            "Penguin Books, Limited"
+          ],
+          "isbn_13": [
+            "9780241610923"
+          ],
+          "languages": [
+            {
+              "key": "/languages/eng"
+            }
+          ],
+          "revision": 6,
+          "last_modified": {
+            "type": "/type/datetime",
+            "value": "2026-12-21T15:22:55.293744"
+          }
+        }
+      ]
+    },
+    {
+      "route": "openlibrary.edition",
+      "source": "https://openlibrary.org/books/OL51048152M.json",
+      "input_sha256": "c5ef83b1d25b60c4800fbce6044e5a9251d7ba9226cdb1551e7a02cd8da6945c",
+      "result_sha256": "1eac4e8411fc2a735f60e7a47313a9ae3f707e87daf26e84a680620ba1784996",
+      "records": {
+        "key": "/books/OL51048152M",
+        "title": "Fantastic Mr Fox",
+        "works": [
+          {
+            "key": "/works/OL45804W"
+          }
+        ],
+        "publish_date": "2024",
+        "publishers": [
+          "Penguin Books, Limited"
+        ],
+        "isbn_13": [
+          "9780241677377"
+        ],
+        "languages": [
+          {
+            "key": "/languages/eng"
+          }
+        ],
+        "created": {
+          "type": "/type/datetime",
+          "value": "2024-02-17T07:20:41.696991"
+        },
+        "last_modified": {
+          "type": "/type/datetime",
+          "value": "2026-08-29T22:46:18.919740"
+        },
+        "revision": 4,
+        "latest_revision": 4
+      }
+    }
+  ],
+  "control": {
+    "status": "REFUSED",
+    "attempted": false,
+    "detail": "Invalid public query identifier"
+  },
+  "conclusion": "All three sampled editions point to exact work; one exact edition read matches list ISBN, revision, publication year and modified time. Bounded sample, not complete edition universe."
+}
