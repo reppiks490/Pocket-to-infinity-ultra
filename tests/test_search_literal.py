@@ -189,3 +189,14 @@ class LiteralSearch(unittest.TestCase):
             c.execute("INSERT INTO records VALUES(10,'remote','target','x','fixture','','ready')")
         self.assertEqual(self.search("target",limit=3),[10,9,0])
         self.assertEqual(self.search("TARGET",limit=1),[9])
+
+    def test_name_substring_outranks_metadata_only_matches(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("INSERT INTO records VALUES(0,'local','unrelated','needle','fixture','','ready')")
+            c.execute("INSERT INTO records VALUES(9,'remote','prefix-needle','x','fixture','','ready')")
+            c.execute("INSERT INTO records VALUES(10,'local','prefix-needle','x','fixture','','ready')")
+            c.execute("INSERT INTO records VALUES(11,'skill','prefix-needle','x','fixture','','ready')")
+            c.execute("INSERT INTO records VALUES(12,'remote','unrelated','x','needle','','ready')")
+        self.assertEqual(self.search("needle",limit=5),[10,9,11,0,12])
+        self.assertEqual(self.search("needle",limit=2),[10,9])
+        self.assertEqual(self.search("needle","remote"),[9,12])
