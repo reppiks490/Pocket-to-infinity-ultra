@@ -183,4 +183,11 @@ class DoctorSummary(unittest.TestCase):
             with patch.object(pocket,"DB",db),patch.object(pocket,"parse",return_value=types.SimpleNamespace(cmd="get",name="valid")),contextlib.redirect_stdout(io.StringIO()) as out:
                 self.assertEqual(pocket.main(),0)
             self.assertEqual(json.loads(out.getvalue())[0]["description"],"fixture")
+    def test_invalid_exact_lookup_input_refuses_before_any_lookup(self):
+        import types
+        for name in (""," ","name\x00suffix","name\n",chr(0xd800),"é"*2049,True):
+            with self.subTest(name_type=type(name)),patch.object(pocket,"parse",return_value=types.SimpleNamespace(cmd="get",name=name)),patch.object(pocket,"rows") as rows,patch.object(pocket.core,"local") as local:
+                with self.assertRaises(pocket.Refusal) as err:pocket.main()
+                self.assertEqual(err.exception.code,"INPUT_INVALID")
+                rows.assert_not_called();local.assert_not_called()
 if __name__=="__main__":unittest.main()

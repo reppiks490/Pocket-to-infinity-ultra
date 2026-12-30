@@ -301,6 +301,16 @@ def main():
     if a.cmd == "refs":
         return output(rows("SELECT class,installed_status,count(*) n FROM ref_install GROUP BY class,installed_status"))
     if a.cmd == "get":
+        name = a.name
+        if (not isinstance(name, str) or not name.strip() or len(name) > 4096
+                or any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in name)):
+            raise Refusal("INPUT_INVALID", "Use a nonblank exact name without controls, at most 4096 UTF-8 bytes.")
+        try:
+            name_size = len(name.encode("utf-8"))
+        except UnicodeError:
+            raise Refusal("INPUT_INVALID", "Exact name must be valid UTF-8.") from None
+        if name_size > 4096:
+            raise Refusal("INPUT_INVALID", "Exact name exceeds 4096 UTF-8 bytes.")
         if a.name.startswith("ultra."):
             return core.local("offline.describe", {"id": a.name})
         if a.name.isdecimal():
