@@ -170,6 +170,16 @@ class Planner(unittest.TestCase):
         self.assertEqual(v["focus"],"decision.regret")
         self.assertEqual(self.apply(v)["status"],"EXECUTED")
 
+    def test_complete_contract_and_partial_recipe(self):
+        matrix=[[3,0],[4,1],[1,6]]
+        chosen=self.plan(task="Find the smallest worst case regret across payoff rows",
+                         inputs=dict(payoffs=matrix))
+        self.assertEqual(chosen["focus"],"decision.regret")
+        self.assertEqual(self.apply(chosen)["result"]["value"],3)
+        larger=self.plan(task="Rank options and measure the value of information across scenarios",
+                         inputs=dict(payoffs=matrix,counts=[[1,2],[3,1]]))
+        self.assertEqual(larger["focus"],"recipe.scenario_choice")
+
 
 class Retrieval(unittest.TestCase):
     def setUp(self):

@@ -1,0 +1,68 @@
+{
+  "transport": "MCP 2025-06-18, local stdio",
+  "network_calls": 0,
+  "comparison": "Same approved plan and result hash. Full plan plus execution compared with guide, apply and one selected field. Includes JSON-RPC framing. Excludes handshake and separate recovery tests. Timings are single-run observations.",
+  "cases": [
+    {
+      "recipe": "process_review",
+      "steps": 10,
+      "inputs_sha256": "a9fdd5478dec62b9d7666f8bae3195595a8f830fdbb526c2bf551213f0b775fc",
+      "exact_result_sha256": "319bc205ee2ddaee7f55645607f84169ad0fca2f1d6fd5663d1eb3ba551d7eed",
+      "exact_result_bytes": 298112,
+      "selected_path": [
+        "queue",
+        "peak"
+      ],
+      "selected_value": 4,
+      "full_request_bytes": 114942,
+      "guided_request_bytes": 55839,
+      "full_reply_bytes": 353287,
+      "guided_reply_bytes": 2679,
+      "reply_savings_percent": 99.24,
+      "full_ms": 2430.571,
+      "guided_ms": 2610.593,
+      "complete_result_pages": 92,
+      "lossless_recovery": true,
+      "multibyte_boundary_test": true,
+      "duplicate_replayed": true,
+      "wrong_assertion_detected": true,
+      "stale_digest_rejected": true,
+      "unapproved_rejected": true,
+      "forgotten": true
+    },
+    {
+      "recipe": "nonlinear_response",
+      "steps": 4,
+      "inputs_sha256": "f1ca191d23d46df73c565381b39fa4a465d7a8b9808da287f631046d43b00128",
+      "exact_result_sha256": "3e6ed57462fd58595cad0dc8a9578b2ca8a948a5d72d66bb481636cb8285e014",
+      "exact_result_bytes": 31860,
+      "selected_path": [
+        "fit",
+        "df"
+      ],
+      "selected_value": 242,
+      "full_request_bytes": 11042,
+      "guided_request_bytes": 4623,
+      "full_reply_bytes": 35116,
+      "guided_reply_bytes": 1962,
+      "reply_savings_percent": 94.41,
+      "full_ms": 843.302,
+      "guided_ms": 1080.63,
+      "complete_result_pages": 9,
+      "lossless_recovery": true,
+      "multibyte_boundary_test": true,
+      "duplicate_replayed": true,
+      "wrong_assertion_detected": true,
+      "stale_digest_rejected": true,
+      "unapproved_rejected": true,
+      "forgotten": true
+    }
+  ],
+  "controls": {
+    "external_action_blocked": true,
+    "changed_path_blocked": true,
+    "request_id_collision_blocked": true,
+    "invalid_domain_stopped_before_result": true,
+    "explicit_resume_required": true
+  }
+}

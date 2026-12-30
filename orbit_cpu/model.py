@@ -72,13 +72,15 @@ class Model:
         self.cos=np.cos(phase).astype(np.float32)
         self.sin=np.sin(phase).astype(np.float32)
 
-    def forward(self,ids,cache=None,select=None):
+    def forward(self,ids,cache=None,select=None,*,include_stop=False):
         n=len(ids)
         offset=0 if cache is None else cache.length
         require(1<=n and offset+n<=LENGTH and all(type(i) is int and 0<=i<49152 for i in ids),
                 "Use 1 to 1024 tokens in this local model.")
+        require(type(include_stop) is bool and (not include_stop or select is not None))
         if select is not None:
-            require(1<=len(select)<=128 and all(type(i) is int and 17<=i<49152 for i in select))
+            require(1<=len(select)<=128 and all(type(i) is int and
+                    (17<=i<49152 or include_stop and i==2) for i in select))
         h=self.embedding[ids]
         cos=self.cos[offset:offset+n]
         sin=self.sin[offset:offset+n]
@@ -143,4 +145,34 @@ class Model:
             current=[k]
             tokens.append(k)
         return dict(text=self.codec.decode(tokens),input_tokens=len(ids),output_tokens=len(tokens),
+                    finish=status,used_tools=False)
+
+    def number(self,prompt,max_tokens=16):
+        """Greedily decode the same fixed decimal grammar for any question.
+
+        A format constraint supplies neither the answer nor its length, sign
+        or precision. The model may still choose a completely wrong value.
+        """
+        from .grammar import allowed
+        require(type(max_tokens) is int and 1<=max_tokens<=96)
+        context=self.codec.prompt(prompt)
+        require(len(context)+max_tokens<=LENGTH,"Leave room for the response.")
+        codes={k:self.codec.encode(k) for k in "0123456789-."}
+        require(all(len(ids)==1 for ids in codes.values()))
+        codes[""]=[2]  # Fixed end-of-message symbol, never user supplied.
+        memory=Memory()
+        answer=""
+        current=context
+        status="LENGTH"
+        for left in range(max_tokens,0,-1):
+            choices=allowed(answer,left)
+            selection=[codes[c][0] for c in choices]
+            logits=self.forward(current,cache=memory,select=selection,include_stop=True)
+            symbol=choices[int(logits.argmax())]
+            if symbol=="":
+                status="STOP"
+                break
+            answer+=symbol
+            current=codes[symbol]
+        return dict(text=answer,input_tokens=len(context),output_tokens=len(answer),
                     finish=status,used_tools=False)

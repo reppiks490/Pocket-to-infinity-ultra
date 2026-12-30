@@ -12,7 +12,11 @@ VALUE=re.compile(r"[-+]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?")
 def scalar(value):
     require(type(value) in (str,int,float) and len(str(value))<=64 and VALUE.fullmatch(str(value)),
             "Choose one finite numeric output. Text is never interpreted as an instruction.")
-    require(Decimal(str(value)).is_finite(),"Expected a finite value.")
+    try:
+        valid=Decimal(str(value)).is_finite()
+    except InvalidOperation:
+        valid=False
+    require(valid,"Expected a finite value.")
     return str(value)
 
 
@@ -41,16 +45,19 @@ def model_or_none(folder):
     return Model(folder)
 
 
-def reply(model,question,checked=None,limit=12):
+def reply(model,question,checked=None,limit=12,*,decimal_only=False):
+    def generate(text):
+        fn=model.number if decimal_only else model.answer
+        return fn(text,limit)
     if checked is None:
         require(model is not None,"The optional CPU language model is unavailable.")
-        return dict(status="MODEL_ONLY",completion=model.answer(prompt(question),limit))
+        return dict(status="MODEL_ONLY",completion=generate(prompt(question)))
     value=scalar(checked["value"])
     # The measured value has priority. Model text is never sent to any operation.
     out=dict(status="LOCAL_RESULT",value=checked["value"],evidence=checked,model_used=False)
     if model is not None:
         try:
-            completion=model.answer(prompt(question,value),limit)
+            completion=generate(prompt(question,value))
         except (ValueError,ArithmeticError,MemoryError):
             out.update(model_status="UNAVAILABLE")
             return out

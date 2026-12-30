@@ -16,7 +16,7 @@ def run(args,task):
     require(type(task) is dict and type(task.get("task")) is str)
     if args.direct:
         require(args.model_directory is not None and not args.approve)
-        return reply(model_or_none(args.model_directory),task["task"],limit=args.tokens)
+        return reply(model_or_none(args.model_directory),task["task"],limit=args.tokens,decimal_only=args.decimal_only)
     with Pilot() as pilot:
         if not args.approve:
             p=pilot.review(task)
@@ -27,14 +27,18 @@ def run(args,task):
     model=None
     try:
         model=model_or_none(args.model_directory)
-    except (ValueError,OSError,ImportError):
+    except (ValueError,OSError,ImportError,MemoryError):
         pass
-    return reply(model,task["task"],evidence,args.tokens)
+    result=reply(model,task["task"],evidence,args.tokens,decimal_only=args.decimal_only)
+    if args.model_directory is not None and model is None:
+        result["model_status"]="UNAVAILABLE"
+    return result
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-directory",type=Path)
+    parser.add_argument("--decimal-only",action="store_true",help="Restrict the optional model to a signed decimal number")
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument("--approve")
     mode.add_argument("--direct",action="store_true",help="Use just the question text and optional CPU host")
@@ -43,7 +47,7 @@ if __name__=="__main__":
     os.umask(0o077)
     try:
         result=run(args,parse(sys.stdin.buffer.read(420001),420000))
-    except (ValueError,OSError,ImportError,KeyError,TypeError,RuntimeError):
+    except (ValueError,OSError,ImportError,KeyError,TypeError,RuntimeError,MemoryError):
         result=dict(status="REFUSED",reason="Check the fields, model data, host dependencies, plan approval and requested numeric path.")
     print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
     sys.exit(2 if result["status"]=="REFUSED" else 0)

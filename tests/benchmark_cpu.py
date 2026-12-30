@@ -48,7 +48,7 @@ def summary(records,kind):
         output_tokens=sum(r[kind].get("output_tokens",0) for r in records))
 
 
-def benchmark(folder):
+def benchmark(folder,limit=LIMIT,decimal_only=False):
     fixture=(ROOT/"examples/orbit-cpu-benchmark.json").read_bytes()
     cases=json.loads(fixture)
     require(cases==examples() and len(cases)==60)
@@ -68,7 +68,7 @@ def benchmark(folder):
             # Balance which arm gets the first run. No demonstration answers or
             # correctness labels are passed to either the model or the planner.
             def direct():
-                response,ms=timed(lambda:reply(model,request["task"],limit=LIMIT))
+                response,ms=timed(lambda:reply(model,request["task"],limit=limit,decimal_only=decimal_only))
                 row["model"]=dict(score(response["completion"],c["expected"]),ms=ms)
 
             def aided():
@@ -97,7 +97,7 @@ def benchmark(folder):
                     row["projection"]=dict(value=value,node_sha256=checked["node_sha256"],
                         result_sha256=checked["result_sha256"],steps=checked["steps"],ms=ms,
                         outcome="CORRECT" if Decimal(value)==Decimal(c["expected"]) else "INCORRECT")
-                    response,elapsed=timed(lambda:reply(model,request["task"],checked,LIMIT))
+                    response,elapsed=timed(lambda:reply(model,request["task"],checked,limit,decimal_only=decimal_only))
                     row["assisted"]=dict(score(response["completion"],c["expected"]),ms=round(ms+elapsed,3),
                         model_ms=elapsed)
                     pilot.forget(plan)
@@ -117,7 +117,8 @@ def benchmark(folder):
     kinds=("model","assisted","projection")
     transitions=Counter((r["model"]["outcome"]=="CORRECT",r["assisted"]["outcome"]=="CORRECT") for r in results)
     return dict(host=REPO,model_revision=REVISION,python=platform.python_version(),numpy=np.__version__,
-        seed=SEED,fixture_sha256=hashlib.sha256(fixture).hexdigest(),max_tokens=LIMIT,
+        seed=SEED,fixture_sha256=hashlib.sha256(fixture).hexdigest(),max_tokens=limit,
+        output_grammar="decimal" if decimal_only else "free_text",
         runtime="NumPy FP32 inference over pinned BF16 data, greedy decoding, CPU",
         task_scope="Fixed synthetic numeric questions in ten families. Typed inputs and output paths are supplied to the assisted client. No autonomous extraction from prose.",
         scoring="Exactly one numeric occurrence in the completion, equal to the independent decimal answer. Explanatory text is allowed. Every non-success counts as a failure.",
@@ -135,5 +136,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model_directory",type=Path)
     parser.add_argument("--run-reviewed-fixtures",action="store_true",required=True)
+    parser.add_argument("--tokens",type=int,choices=(12,96),default=LIMIT)
+    parser.add_argument("--decimal-only",action="store_true")
     args=parser.parse_args()
-    print(json.dumps(benchmark(args.model_directory),ensure_ascii=False,allow_nan=False,indent=2))
+    print(json.dumps(benchmark(args.model_directory,args.tokens,args.decimal_only),ensure_ascii=False,allow_nan=False,indent=2))

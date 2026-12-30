@@ -45,6 +45,25 @@ and three workflows. The updated total is 302 Orbit IDs with 38 available
 directly in Atlas. Attaching the pinned W08 runtime yields 1,391 IDs,
 including the same single study. All 18 NIST reference datasets and 30
 fitted cases are reproducible offline from the numeric extracts.
+
+The [guided client](reports/ORBIT-GUIDE.md) and [CPU experiments](reports/ORBIT-CPU.md)
+continue from source `96b36697dd947e690510dfb605f571c6d40da71a`. Initial
+model and guide work was recorded at `512744f593c97726db446d0c38c4532998a417d7`.
+Main `c7bb3809ea26aea1a4cdd4be9550644ee223dde7` was joined in
+`02f882d7e40e50b6eb5e0514f0bc7bac5607c1e3`. The [optional, licensed
+data kit](https://github.com/reppiks490/Pocket-to-infinity-ultra/tree/81c0e562c98a437bb459d9158b13ea02b31c2c11/orbit_delivery/cpu-12fd25f77366)
+has nine hash-checked parts. It does not install software or activate a registry.
+
+Four MCP controls select a plan, execute it after explicit approval,
+read or check a bounded part of a saved result, and forget the records.
+These controls do not increase calculation counts. The independently
+verified number remains visible if the optional model answers incorrectly.
+On 60 fixed structured tasks the decimal-only comparison measured one
+correct model answer alone, 21 when supplied with the value, and 60 correct
+checked calculations. Review the limitations in the CPU report. Arbitrary
+prose extraction, unseen-task accuracy and live operation remain unproven.
+Use [Orbit delivery notes](lanes/offline-composition.md) for the published
+archives. Pepe owns review and integration of these branch checkpoints.
 Physical handset testing and broader task comparisons remain open.
 Do not treat the inventory as a proof of general task accuracy.
 

@@ -1,6 +1,6 @@
 """Build and verify a complete, credential-free ZIP from a reviewed Git commit.
 
-Both the baseline archive and the fixture are optional, byte-pinned inputs.
+The baseline, fixture and optional CPU data are byte-pinned inputs.
 Never upload a private baseline to a public branch. No network or installation.
 """
 import argparse
@@ -75,7 +75,8 @@ def source_at(commit,dst):
         check(kind=="blob" and mode in ("100644","100755"),"Unexpected non-file in source")
         table[rel]=(mode,sha)
     check(len(set(k.casefold() for k in table))==len(table),"Case-colliding source names")
-    raw=subprocess.check_output(["git","-C",str(ROOT),"archive","--format=tar",commit])
+    raw=subprocess.check_output(["git","-C",str(ROOT),"archive","--format=tar",commit,
+                                 "--",".",":(exclude)orbit_delivery"])
     records=[]
     with tarfile.open(fileobj=io.BytesIO(raw),mode="r:") as tf:
         for item in tf:
@@ -154,12 +155,12 @@ def archive(root,dst,when):
             info=ZipInfo(name,when)
             info.create_system=3
             info.external_attr=(stat.S_IFREG|(0o755 if p.stat().st_mode&0o111 else 0o644))<<16
-            info.compress_type=ZIP_STORED if p.suffix==".zip" else ZIP_DEFLATED
+            info.compress_type=ZIP_STORED if p.suffix in (".zip",".safetensors") else ZIP_DEFLATED
             with out.open(info,"w") as w,p.open("rb") as f:
                 shutil.copyfileobj(f,w,1024*1024)
 
 
-def replay(file,target,original,counts):
+def replay(file,target,original,counts,model=None):
     with ZipFile(file) as z:
         check(z.testzip() is None,"ZIP CRC mismatch")
         names=z.namelist()
@@ -176,6 +177,10 @@ def replay(file,target,original,counts):
     command(src,"scripts/freeze_labs.py","--check")
     check(command(src,"pocket.py","pilot","atlas")==(extracted/"Pocket-Atlas.html").read_bytes(),
           "Atlas export drift")
+    comparison=extracted/"Pocket-Trials.html"
+    if comparison.exists():
+        check(command(src,"scripts/orbit_benchmark_report.py")==comparison.read_bytes(),
+              "CPU report changed on extraction")
     payload=json.loads((src/"examples/orbit-process-review.json").read_bytes())
     raw=json.dumps(payload,separators=(",",":"))
     plan=json.loads(command(src,"pocket.py","pilot","plan",raw))
@@ -187,17 +192,42 @@ def replay(file,target,original,counts):
         check(file_hash(extracted/"W08/Pocket-W08-complete-source.zip")==W08_SOURCE,"W08 source changed")
         actual=json.loads(command(src,"tests/check_orbit_portable.py",str(w08)))
         check(actual["inventory"]["ids"]==counts["combined_ids"],"W08 integration mismatch")
+    if model:
+        info=json.loads(command(src,"scripts/fetch_cpu_data.py",str(extracted/"Optional/model")))
+        check(model==info and info["tensor_count"]==272,"Model verification drift")
     return {"clean_extraction":True,"crc":True,"all_files_identical":True,"atlas_regenerated":True,
+            "model_data_verified":bool(model),
+            "comparison_regenerated":comparison.exists(),
             "members":len(names),"replayed_process_result_sha256":run["result_sha256"]}
 
 
-def build(out,revision,main,source,portable):
+def include_model(directory,root,src):
+    """Quarantined numeric data, exact file list, never from an arbitrary folder walk."""
+    report=json.loads(command(src,"scripts/fetch_cpu_data.py",str(directory)))
+    files=report["files"]
+    check(set(files)=={"config.json","tokenizer.json","tokenizer_config.json","model.safetensors"}
+          and report["license"]=="Apache-2.0" and report["bytes"]==271169733,"Model manifest mismatch")
+    dest=root/"Optional/model"
+    dest.mkdir(parents=True)
+    for name,data in files.items():
+        path=directory/name
+        check(path.is_file() and not path.is_symlink(),"Unexpected model input")
+        shutil.copyfile(path,dest/name)
+        check(file_hash(dest/name)==data["sha256"],"Input changed during copy")
+    for file in ["LICENSE-Apache-2.0.txt","README.md"]:
+        shutil.copyfile(src/"orbit_cpu"/file,dest.parent/file)
+    save(dest.parent/"DATA-MANIFEST.json",report)
+    return report
+
+
+def build(out,revision,main,source,portable,model_data=None):
     check(not out.resolve().is_relative_to(ROOT),"Use an output directory outside this repository.")
     out.mkdir(exist_ok=True,parents=True)
     head=git("rev-parse","--verify",revision+"^{commit}")
     git("merge-base","--is-ancestor",CLAIM,head)
     base=git("merge-base",head,main)
     check(bool(portable)==bool(source),"Supply both W08 packages or neither")
+    check(not model_data or source,"Quarantined data belong only in the private full distribution")
     kind="Full" if source else "Source"
     filename="Pocket-"+kind+"-T318-"+head[:12]+".zip"
     check(not any((out/(filename+s)).exists() for s in ("",".sha256",".verified.json")),"Keep existing checkpoint")
@@ -218,11 +248,15 @@ def build(out,revision,main,source,portable):
                 with ZipFile(path) as z:
                     check(z.testzip() is None,"Baseline ZIP damaged")
                 shutil.copyfile(path,root/"W08"/label)
+        model=include_model(model_data,root,src) if model_data else None
         counts=inventory(root,src,portable)
         (root/"Pocket-Atlas.html").write_bytes(command(src,"pocket.py","pilot","atlas"))
+        if (src/"scripts/orbit_benchmark_report.py").exists():
+            (root/"Pocket-Trials.html").write_bytes(command(src,"scripts/orbit_benchmark_report.py"))
         meta=dict(branch=BRANCH,start=START,claim=CLAIM,integrated_main=base,head=head,
                   tree=git("rev-parse",head+"^{tree}"),parents=git("show","-s","--format=%P",head).split(),
-                  source_files=len(rows),w08_source_sha256=W08_SOURCE if source else None,
+                  source_files=len(rows),model_revision=model["revision"] if model else None,
+                  w08_source_sha256=W08_SOURCE if source else None,
                   w08_portable_sha256=W08_PORTABLE if source else None)
         save(root/"BASELINE.json",meta)
         for label,ref in [("MAIN",base),("START",START)]:
@@ -235,6 +269,9 @@ def build(out,revision,main,source,portable):
         note=("Includes the complete W08 source and the exact portable runtime in `W08/`. "
               "This checkpoint has "+str(counts["combined_ids"])+" combined registered IDs including one study."
               if source else "Includes this branch’s complete source. The separate historical W08 input is optional and excluded from this distribution.")
+        note+=("\n\nOptional unmodified SmolLM2 data, license and provenance are in `Optional/`. "
+               "Keep them outside the source and Git. They are never loaded by default."
+               if model else "\n\nOptional model data are excluded. The checked guide works independently.")
         (root/"HANDOFF.md").write_text(f"""# Pocket to Infinity · Orbit T-318
 
 Source commit `{head}` on `{BRANCH}`, tree `{meta['tree']}`.
@@ -247,6 +284,7 @@ Full parents, history and file-level changes are in `BASELINE.json`,
 ## What runs
 
 Open `Pocket-Atlas.html` offline or work from `ULTRA/source/`.
+{("Explore the recorded benchmark and all completions in `Pocket-Trials.html`." if (root/"Pocket-Trials.html").exists() else "")}
 This revision has {counts['orbit_ids']} registered Orbit IDs including one study,
 {counts['device_subset']} of these support direct on-device execution, and
 {counts['workflows']} reusable workflows. Inspect `ROUTE-RECONCILIATION.json`.
@@ -275,7 +313,7 @@ snapshot/STORAGE-LINKS.md are replaced with explanatory notes.
         (root/"SHA256SUMS").write_text(checks)
         dst=work/filename
         archive(root,dst,when)
-        proof=replay(dst,work/"extract",root,counts)
+        proof=replay(dst,work/"extract",root,counts,model)
         result=dict(meta,**proof,filename=filename,bytes=dst.stat().st_size,sha256=file_hash(dst),inventory=counts)
         save(work/(filename+".verified.json"),result)
         (work/(filename+".sha256")).write_text(f"{result['sha256']}  {filename}\n")
@@ -291,5 +329,6 @@ if __name__=="__main__":
     parser.add_argument("--main",default="origin/main")
     parser.add_argument("--w08-source",type=Path)
     parser.add_argument("--w08-portable",type=Path)
+    parser.add_argument("--model-data",type=Path,help="Private full archives only. Verified optional CPU data.")
     args=parser.parse_args()
-    build(args.output.resolve(),args.revision,args.main,args.w08_source,args.w08_portable)
+    build(args.output.resolve(),args.revision,args.main,args.w08_source,args.w08_portable,args.model_data)

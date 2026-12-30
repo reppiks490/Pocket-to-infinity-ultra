@@ -1,0 +1,56 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "numpy": "2.3.5",
+  "network_calls": 0,
+  "tensor_samples": 816,
+  "text_round_trips": 10,
+  "negative_controls": 15,
+  "full_vocabulary_logits": 49152,
+  "independent_fp64_max_error": 2.560530007933437e-05,
+  "max_projection_error": 0.0,
+  "cache_max_errors": [
+    3.62396240234375e-05,
+    3.147125244140625e-05,
+    2.7179718017578125e-05
+  ],
+  "same_top_token": 2068,
+  "short_probes": {
+    "What is the capital of France? Answer in one word.": {
+      "text": "The capital of France is Paris.",
+      "input_tokens": 42,
+      "output_tokens": 7,
+      "finish": "STOP",
+      "used_tools": false,
+      "expected": "Paris",
+      "mentions_expected": true
+    },
+    "What is 7 times 3? Answer with just the number.": {
+      "text": "To find the answer to the question \"What is 7",
+      "input_tokens": 44,
+      "output_tokens": 12,
+      "finish": "LENGTH",
+      "used_tools": false,
+      "expected": "21",
+      "mentions_expected": false
+    }
+  },
+  "choice_distribution": {
+    "choice": "A",
+    "probabilities": [
+      0.9321107282323268,
+      0.06788927176767325
+    ],
+    "input_tokens": 53,
+    "scored_tokens": 2
+  },
+  "decimal_probe": {
+    "text": "7.75",
+    "input_tokens": 45,
+    "output_tokens": 4,
+    "finish": "STOP",
+    "used_tools": false
+  },
+  "stop_projection_error": 3.814697265625e-06,
+  "seconds": 14.1
+}

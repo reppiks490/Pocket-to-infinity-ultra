@@ -18,6 +18,23 @@ python3 -IBS pocket.py pilot run - --approve REVIEWED_SHA256 < examples/orbit-ev
 
 For stdio, use `python3 -IBS /absolute/path/to/pocket.py pilot serve`. See [T-012](reports/ORBIT.md) for dependencies, verifications, deduplicated IDs, limits and wiring. Use [the snapshot checker](reports/ORBIT-PARTS.md) to audit local chunks without executing anything.
 
+## Guided calculations for small hosts
+
+The [guide](reports/ORBIT-GUIDE.md) can select a local calculation from
+a task description and named input fields, identify missing data, prepare
+a reviewable plan and return one verified field from a larger result.
+Use the same JSON file on both calls. Replace the placeholder with the
+`review_sha256` from the first call only after inspecting the proposal.
+
+```sh
+python3 -IBS scripts/cpu_assist.py < examples/orbit-checked-choice.json
+python3 -IBS scripts/cpu_assist.py --approve REVIEWED_DIGEST < examples/orbit-checked-choice.json
+```
+
+This path requires no model. The [optional CPU host](reports/ORBIT-CPU.md)
+adds a local text response and reports disagreements separately. Inspect the
+paired comparisons with `python3 -IBS scripts/orbit_benchmark_report.py > Pocket-Trials.html`.
+
 ## Local image studio
 
 The current Atlas also composes bounded PNG transforms. Generate a fresh page, tap **Build contact sheet flow** or **Build resize audit flow**, then choose local PNG files in step 1. Atlas embeds those bytes into the JSON you review and save. It does not upload images or run tools in the browser. Pocket executes the approved local flow; a result JSON can be imported back into Atlas to verify each PNG's supplied SHA-256 and download the artifact. Pillow is optional and the six image routes are marked unavailable when the isolated worker runtime cannot import it. See [the T-013 handoff](reports/ORBIT-IMAGE.md) and [image worker bounds](portable_image/README.md).

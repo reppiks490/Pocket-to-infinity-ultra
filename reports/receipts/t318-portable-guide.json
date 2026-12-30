@@ -1,0 +1,97 @@
+{
+  "inventory": {
+    "ids": 1391,
+    "by_engine": {
+      "exchange": 68,
+      "charts": 8,
+      "design": 7,
+      "raster": 5,
+      "pcm": 2,
+      "offline": 83,
+      "tables": 6,
+      "text": 7,
+      "config": 5,
+      "planning": 6,
+      "html": 5,
+      "measure": 6,
+      "image": 6,
+      "transforms": 6,
+      "diagram": 6,
+      "utilities": 7,
+      "research": 10,
+      "portable": 1089,
+      "decision": 12,
+      "evidence": 9,
+      "process": 18,
+      "instrument": 13,
+      "response": 7
+    },
+    "on_device": 38,
+    "workflows": 15,
+    "overlap_ids_removed": 80,
+    "excluded_public": 293,
+    "node_on_path": true,
+    "verified_live_registry": false,
+    "inventory_sha256": "5f00dc42bafce650070441e7b622c1522121161cae77513a22849c73e295479b",
+    "note": "Registered IDs include one study. Availability indicates launcher presence only. Dependencies and valid inputs are checked at execution."
+  },
+  "portable_sha256": "29773b9d9cbec7ec42325de763709a3693409d14d01c714ee460f609e6d85027",
+  "shared_names": [
+    "calendar.free_windows",
+    "doc.markdown_table_parse",
+    "doc.markdown_table_render",
+    "doc.xlsx_read"
+  ],
+  "portable_examples_admitted": 1089,
+  "runtime_only_schemas": 43,
+  "execution": {
+    "status": "EXECUTED",
+    "request_id": "production",
+    "plan_sha256": "d431ae5dc2dcc2e7cc29601183507ced006e4db8039862664244c3a2031c6e69",
+    "result": {
+      "delivery_schedule": [
+        5,
+        0,
+        7,
+        0
+      ],
+      "demand_minus_deliveries": [
+        0,
+        0,
+        -4,
+        4
+      ],
+      "total_cost": 26
+    },
+    "result_sha256": "21864df95f5f5e04404c3cee9b93e9e5a3b201b612452ae4dd54c33e610c273e",
+    "steps": [
+      {
+        "id": "read",
+        "route": "table.parse_delimited",
+        "input_sha256": "cc089a088fa3a54b81551f932e6aa007d16e12c86a1cfa90dca55989caf4d015",
+        "result_sha256": "25e6b530aa59be640b2e052a9d11ebe4d504c59b4dbd6bfeb022d6eddd95479a",
+        "bytes": 115,
+        "checks": 1
+      },
+      {
+        "id": "batches",
+        "route": "demand.fresh_batches",
+        "input_sha256": "1a93709afe952416978b3f851d5c457fca83d0f06a69a0cd99f2798f509fc625",
+        "result_sha256": "87d06fb16da0260eea863973af1a3b5ecf6e2f6d971826b9a1019a5f4317ed2b",
+        "bytes": 101,
+        "checks": 2
+      },
+      {
+        "id": "errors",
+        "route": "ultra.validation.point",
+        "input_sha256": "577a5684ba495dc07d0667acea1a62632badc3b2989b0b2daa39636fa4264978",
+        "result_sha256": "8322933d3c146500d45a27c8afbb49ef18076bbeb2909f976e0d2d86fed8a348",
+        "bytes": 90,
+        "checks": 1
+      }
+    ],
+    "reused_steps": 0,
+    "replayed": false
+  },
+  "external_calls": 0
+}

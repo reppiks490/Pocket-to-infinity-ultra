@@ -151,7 +151,11 @@ def rank(catalog,entries,query,inputs,focus=None):
         if supplied:
             score+=1.5*precision+.65*coverage
             if not (required-supplied) and supplied<=known:
-                score+=1.4
+                # A workflow may match several words but require additional
+                # measurements. Prefer an equally relevant self-contained
+                # operation when every provided argument satisfies its schema.
+                _,_,invalid=input_state(catalog,item,inputs)
+                score+=1.4 if invalid else 1.95
                 reasons.append("complete field set")
             elif precision:
                 reasons.append("matching input fields")
