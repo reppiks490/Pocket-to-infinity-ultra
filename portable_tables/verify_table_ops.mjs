@@ -1,4 +1,7 @@
 import { makeOperations } from './table_ops.mjs';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
 function verifyOperations(make) {
   const api=make(), checks=[];let pass=0,refused=0;
   const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -32,6 +35,7 @@ function verifyOperations(make) {
   reject("table.parse_delimited",{...pa,text:"sku,region,qty,flag\n001,North,01,true"},"leading-zero numeric coercion");
   reject("table.parse_delimited",{...pa,text:"sku,region,qty,flag\n001,North,1,True"},"invalid boolean");
   reject("table.parse_delimited",{...pa,text:"sku,region,qty,flag\n001,North,1000000000001,true"},"numeric bound");
+  reject("table.parse_delimited",{text:"x\n1e-999",delimiter:",",types:["number"],null_tokens:[]},"nonzero numeric underflow");
   reject("table.parse_delimited",{...pa,text:"sku,sku,qty,flag\n001,North,1,true"},"duplicate header");
   reject("table.parse_delimited",{...pa,text:'sku,region,qty,flag\n"001"x,North,1,true'},"unexpected text after quote");
   reject("table.parse_delimited",{...pa,text:"x".repeat(100001)},"input bound");
@@ -47,6 +51,25 @@ function verifyOperations(make) {
   reject("table.unpivot",{table:{headers:["a","b"],rows:Array.from({length:501},()=>[1,2])},retain:[],measure_columns:["a","b"]},"unpivot output cap");
   for(const n of api.names)reject(n,{extra:true},"unknown fields "+n);
   reject("arbitrary.command",{},"unregistered route");
-  return {routes:api.names.length,positive_controls:pass,refusal_controls:refused,checks,scope:"Direct isolated V8 algorithm execution, not Node/MCP integration"};
+  return {routes:api.names.length,positive_controls:pass,refusal_controls:refused,checks,scope:"Fixed bounded table operations and independent synthetic controls"};
 }
-console.log(JSON.stringify(verifyOperations(makeOperations),null,2));
+const flag=process.argv[2];
+if(process.argv.length>3||![undefined,'--cli','--unified'].includes(flag))throw Error('Invalid fixture mode');
+const here=new URL('./',import.meta.url);
+const expected=JSON.parse(readFileSync(new URL('manifest_candidate.json',here),'utf8'));
+const base=flag==='--unified'?
+ ['python3','-I','-B',fileURLToPath(new URL('../portable_unified/unified.py',here))]:
+ [process.execPath,'--disable-proto=throw','--max-old-space-size=256',fileURLToPath(new URL('native_table.mjs',here))];
+const runner=()=>{
+ const names=expected.map(r=>r.name);
+ const listing=spawnSync(base[0],[...base.slice(1),'list'],{encoding:'utf8',timeout:45000,maxBuffer:2000000});
+ if(listing.status!==0)throw Error('List failed');
+ const actual=JSON.parse(listing.stdout).filter(x=>names.includes(x.name));
+ if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('Descriptor mismatch');
+ return {names,call(name,args){
+  const r=spawnSync(base[0],[...base.slice(1),'call',name],{input:JSON.stringify(args),encoding:'utf8',timeout:45000,maxBuffer:3000000});
+  if(r.status!==0)throw Error('Native operation refused');
+  return JSON.parse(r.stdout);
+ }};
+};
+console.log(JSON.stringify(verifyOperations(flag?runner:makeOperations),null,2));
