@@ -1,0 +1,56 @@
+{
+  "checked_utc": "2026-12-30T18:52:00Z",
+  "test": "Preserve daily versus monthly temporal metadata and daily rate units.",
+  "observations": [
+    {
+      "route": "nasa_power.daily_parameters",
+      "status": "EXECUTED",
+      "input_sha256": "19bc5c3ade415460b29f2369a605251c8d5b70fb57e41f559f57c528b3607ec9",
+      "result_sha256": "63657f50f3533e8e1dc7f26877824bfe45a180360111dcfa6588a5674e61d03e",
+      "request_id": "e096eea3-c41b-497a-8b88-d761360319bd",
+      "source": "https://power.larc.nasa.gov/api/system/manager/parameters?community=SB&temporal=DAILY&parameter=PRECTOTCORR",
+      "metadata": {
+        "code": "PRECTOTCORR",
+        "community": "SB",
+        "temporal": "DAILY",
+        "name": "Precipitation Corrected",
+        "units": "mm/day",
+        "type": "METEOROLOGY",
+        "calculated": false,
+        "source_attribution": "NASA Langley Research Center POWER Project",
+        "referencing_guide": "https://power.larc.nasa.gov/docs/referencing/"
+      }
+    },
+    {
+      "route": "nasa_power.monthly_parameters",
+      "status": "EXECUTED",
+      "input_sha256": "19bc5c3ade415460b29f2369a605251c8d5b70fb57e41f559f57c528b3607ec9",
+      "result_sha256": "4024a0ddc0fb9b44bf9d927b9ff7a1fce963b9989b224edc07259c1fc017861f",
+      "request_id": "a12c4d3e-2016-4bcd-a1ce-2ed5c29e8244",
+      "source": "https://power.larc.nasa.gov/api/system/manager/parameters?community=SB&temporal=MONTHLY&parameter=PRECTOTCORR",
+      "metadata": {
+        "code": "PRECTOTCORR",
+        "community": "SB",
+        "temporal": "MONTHLY",
+        "name": "Precipitation Corrected",
+        "units": "mm/day",
+        "type": "METEOROLOGY",
+        "calculated": false,
+        "source_attribution": "NASA Langley Research Center POWER Project",
+        "referencing_guide": "https://power.larc.nasa.gov/docs/referencing/"
+      }
+    }
+  ],
+  "assertions": {
+    "same_code": true,
+    "distinct_temporal": true,
+    "same_rate_unit": true
+  },
+  "interpretation": "Monthly metadata is mm/day, not mm/month. Preserve the temporal key and rate unit; do not label monthly values as accumulated total without documented conversion. No observation records accessed.",
+  "sources": [
+    "https://power.larc.nasa.gov/docs/tutorials/parameters/",
+    "https://power.larc.nasa.gov/docs/faqs/data/",
+    "https://power.larc.nasa.gov/docs/referencing/"
+  ],
+  "new_routes": 0
+}
