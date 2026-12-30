@@ -2,6 +2,12 @@
 
 The shared integration owner is Dà or the appointed Pocket maintainer. The source lane is [model/astral/T-216](https://github.com/reppiks490/Pocket-to-infinity-ultra/tree/model/astral/T-216). These are merge handoffs. No changes have been deployed. For the cross-workspace rule see [AGENTS.md](AGENTS.md).
 
+## Integrated Home · checkpoint 02
+
+[**Download the full integrated ZIP**](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/ef0a9d677be555f28779540b1ebf13c8022659f5/pocket_delivery/Pocket-Home-02-cee49ec3c8.zip) · [SHA-256](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/ef0a9d677be555f28779540b1ebf13c8022659f5/pocket_delivery/Pocket-Home-02-cee49ec3c8.zip.sha256) · [Source](https://github.com/reppiks490/Pocket-to-infinity-ultra/tree/cee49ec3c8f50781b9c6849ca183fe63f8c6b8e4) · [Browser evidence](https://github.com/reppiks490/Pocket-to-infinity-ultra/blob/cee49ec3c8f50781b9c6849ca183fe63f8c6b8e4/reports/home/browser.json)
+
+90,664,346 bytes, 2,185 entries. GitHub download and SHA-256 verified without signing in. Extract into a new folder. Open builds/Home/index.html in a full, compatible browser. This edition includes Home, Galaxy, Star Atlas, Field Atlas, Workbench, Studio, portable downloads, exact baseline, merge directions and receipts. Browser replay matched 1,211 local contracts, 53 field contracts and 34 compositions. The 236 provider routes stayed disabled. This checkpoint predates the latest touch, install and visual refinements.
+
 ## Recovery release and Field Atlas
 
 [Download the complete offline recovery ZIP](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/fcd9a1c1967bedd93c9021ef3f53aac0d1897fb7/pocket_delivery/Pocket-Recovery-01-d78de3a95b.zip) · [SHA-256](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/fcd9a1c1967bedd93c9021ef3f53aac0d1897fb7/pocket_delivery/Pocket-Recovery-01-d78de3a95b.zip.sha256)
