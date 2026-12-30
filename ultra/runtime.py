@@ -55,9 +55,9 @@ def tokens(s):
     return set(re.findall(r"[a-z0-9]+",s.casefold()))
 
 
-def ranked(entries, query, limit=10):
+def ranked(entries, query, limit=10, *, maximum=100):
     require(isinstance(query,str) and 0 < len(query) <= 256 and tokens(query), "empty or invalid query")
-    require(type(limit) is int and 1 <= limit <= 100, "limit must be 1 to 100")
+    require(type(limit) is int and 1 <= limit <= maximum, "limit outside supported range")
     q = tokens(query)
     found = []
     for d in entries:

@@ -4,6 +4,8 @@
 
 The initial GitHub checkout was `4817512a95f8b2997182c30ae8e22b25722d3fc2`. This integration includes the concurrent handoff revision `4e67ec94450582a5bab0185fc563567b12493dec` and the independent invocation work `d48523edcb1fc7851300fb00ca4256bdbf420ad6`. It also preserves the concurrent SQLite URI regression checks from `c7c2c3f1faef2175c22bbf5efe6648a4f93b4ff6`. The Python rows helper and CLI use the same read-only URI handling. All upstream branches retain their original history. The integration branch is `codex/ultra-research-runtime`.
 
+The first verified integration was `3c6465afe904a76d948d63a488322da507d6acc1`. A follow-up incorporates search limits from `ebc9018ab9d9cb3a3e273d38325a7cb2a896d06b` and JSON argument validation from `3083803f1ebb662d896c9e6d931973d465391fe8`. The search CLI accepts 0 through 1,000 results. A zero limit avoids opening the database. MCP and route discovery retain the tighter 1 through 100 page size. Malformed or non-object argument JSON returns exit 2 before the CLI opens an optional portable ZIP or dispatches an MCP call.
+
 For a clean integration, fetch the branch and inspect the compare view against your current main. Preserve local modifications in a separate worktree. The invocation tests now use the public CLI with temporary SQLite records. Keep the new `ultra/` Python modules together with `pocket.py`. Run all tests from a trusted source checkout before merging. No command here requires deployment or modifying an existing body.
 
 ```sh
@@ -28,7 +30,7 @@ python3 -IBS pocket.py queue
 
 | Evidence | Result |
 | --- | --- |
-| Python 3.12.14 and 3.13.5, Linux x86-64 | Same 96 tests passed on each, no skips. See [3.12](receipts/qa-312.log) and [3.13](receipts/qa-313.log). |
+| Python 3.12.14 and 3.13.5, Linux x86-64 | Same 105 tests passed on each, no skips. See [3.12](receipts/qa-312.log) and [3.13](receipts/qa-313.log). |
 | Clean clone | Nine research routes and one workflow. [Example output](receipts/study.json) and [doctor](receipts/doctor.json). |
 | Optional W08 replay | [1,386 plans and 1,093 executed local examples](receipts/w08.json). No public reads executed. |
 | Skill scan | [One complete project skill](receipts/skill.json) with two contextual references. No activation. |

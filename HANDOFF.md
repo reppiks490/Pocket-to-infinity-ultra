@@ -9,6 +9,9 @@ The integration includes the sandbox work from d48523edcb1fc7851300fb00ca4256bdb
 and the concurrent handoff update from 4e67ec94450582a5bab0185fc563567b12493dec.
 The integration also retains SQLite path handling and tests from
 c7c2c3f1faef2175c22bbf5efe6648a4f93b4ff6.
+The follow-up to 3c6465afe904a76d948d63a488322da507d6acc1 integrates
+ebc9018ab9d9cb3a3e273d38325a7cb2a896d06b (search limits) and
+3083803f1ebb662d896c9e6d931973d465391fe8 (JSON request checks).
 The optional Muse body includes the SQLite catalog and
 activated environments. The GitHub release listing was empty at the December
 30 integration check. Do not assume an archive, live registry, profile or
@@ -230,7 +233,9 @@ Use the branch commit hash in the GitHub link or run `git rev-parse HEAD` after 
 - A  `tests/test_registry_uri.py`
 - A  `tests/test_research.py`
 - A  `tests/test_restore.py`
+- A  `tests/test_route_arguments.py`
 - A  `tests/test_runtime.py`
+- A  `tests/test_search_bounds.py`
 - A  `tests/test_skills.py`
 - M  `ultra/REPORT-INVOKE-EXEC.md`
 - A  `ultra/__init__.py`

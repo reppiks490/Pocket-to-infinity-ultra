@@ -22,9 +22,13 @@ def rows(sql, args=()):
         return [dict(row) for row in c.execute(sql, args)]
 
 
+class UsageError(Refusal):
+    """Bad arguments detected before dispatch. CLI exit status 2."""
+
+
 class Parser(argparse.ArgumentParser):
     def error(self, message):
-        raise Refusal("invalid command or option, see --help")
+        raise UsageError("invalid command or option, see --help")
 
 
 def options():
@@ -58,8 +62,20 @@ def options():
 
 
 def dispatch(a):
-    if hasattr(a,"limit"):
-        require(1<=a.limit<=100,"limit must be 1 to 100")
+    if a.cmd == "search":
+        if not 0 <= a.limit <= 1000:
+            raise UsageError("search limit must be 0 to 1000")
+        if a.limit == 0:
+            return [],0
+    elif hasattr(a,"limit") and not 1 <= a.limit <= 100:
+        raise UsageError("route limit must be 1 to 100")
+    if a.cmd == "execute":
+        try:
+            data = parse(sys.stdin.buffer.read(524289) if a.arguments=="-" else a.arguments)
+        except Refusal as exc:
+            raise UsageError("execute requires valid bounded JSON") from exc
+        if type(data) is not dict:
+            raise UsageError("execute requires a JSON object")
     if a.cmd == "vet-skills":
         from ultra.skills import scan, diff
         result = scan(a.directory)
@@ -110,7 +126,7 @@ def dispatch(a):
     if a.cmd in ("search","routes"):
         candidates = [d for d in rt.catalog.values() if not getattr(a,"kind",None) or
                       a.kind=={"local_compute":"local","public_read":"remote"}.get(d["kind"],d["kind"])]
-        hits = runtime.ranked(candidates,a.query,a.limit)
+        hits = runtime.ranked(candidates,a.query,a.limit,maximum=1000 if a.cmd=="search" else 100)
         if a.cmd=="search":
             rows = registry.catalog(ROOT,a.query,a.kind,a.limit)
             return (hits+rows)[:a.limit],0
@@ -119,8 +135,6 @@ def dispatch(a):
             out["installed"] = exchange(app,[("pocket_execution_routes",dict(query=a.query,limit=a.limit))],a.node)[0]
         return out,0
     if a.cmd=="execute":
-        data = parse(sys.stdin.buffer.read(524289) if a.arguments=="-" else a.arguments)
-        require(type(data) is dict, "supply a JSON object")
         mode = "plan" if a.plan else "execute"
         if a.route in rt.catalog:
             r = rt.call(a.route,data,mode)
@@ -135,6 +149,8 @@ def dispatch(a):
 def main():
     try:
         out, code = dispatch(options())
+    except UsageError as exc:
+        out,code = dict(status="REFUSED",reason=str(exc)),2
     except Refusal as exc:
         out,code = dict(status="REFUSED",reason=str(exc)),3
     except (OSError, sqlite3.Error, KeyError, TypeError, ValueError, RuntimeError, OverflowError):
