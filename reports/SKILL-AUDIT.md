@@ -6,7 +6,7 @@ The repository now includes the local scanner for queue item 5. It treats a supp
 
 ```sh
 python3 -B pocket.py vet-skills skill
-python3 -B pocket.py vet-skills skill --expect-sha256 22c09947681c405b4cb6261cd0e4ce5f6ed7f8755307a343d6a8d957f7ead784
+python3 -B pocket.py vet-skills skill --expect-sha256 9aaadcb7a78c160c2cf2019b074fee355db14b84bc25cf53449c7e1993f48ceb
 ```
 
 Pass a local directory to inspect the complete bundle, including hidden plugin manifests, hook configuration, MCP launch definitions and companion scripts. Passing an individual file limits coverage to that one file. Check the full tree before considering any adaptation. There is no clean-to-active transition.
@@ -51,3 +51,5 @@ The earlier ECC and ruflo results belong to other snapshots. Their artifacts wer
 The previous refreshed skill was pinned as 31549c573f74841d2519a01824e450811f6e91002ef32ff95908cce6374379b1. Its repeat scan read one 7,671-byte document. The skill SHA-256 was 11656e1699940f327524504e9177a300bc46408633e51eecfb26a2b8551bab46. The scanner again requested manual review for credential terminology, network text and tool permissions. No files were skipped and none activated. The next revision clarifies the historical/current boundary and approval gates. Its 8,746-byte skill SHA-256 is 8fd9b2aea0d559558000ba5ff22c1c80880118bce7979108a5029d4e7f3c622c; scanner result review, no block or skipped files, activation false. Current pin yields review; prior pin yields changed. See [the updated receipt](SKILL-SCAN.json).
 
 The post-merge native declaration boundary adds no authority. At owner main 37667d3f131c3b0dc137ad521f63d0718cf19c2c, a new static scan of this revised skill read 9285 bytes, file SHA-256 299569f250467fe801592c374389fceaa0233b3dc65a1aab38d8409cad561194, bundle 22c09947681c405b4cb6261cd0e4ce5f6ed7f8755307a343d6a8d957f7ead784. Current pin returned review, the previous pin returned changed; no skipped or blocked files, activation false. No recovered native code was executed.
+
+A further revision clarifies discovery-only requests and typed failure receipts as non-authorizing evidence. Static skill scan read 10164 bytes; file SHA-256 fa4a58e87f617043ea900b0fb24836337e54ad7d7daebf5e184f0ab90a530dab; current bundle 9aaadcb7a78c160c2cf2019b074fee355db14b84bc25cf53449c7e1993f48ceb, review, activation false, no skipped/block. Prior bundle returned changed. No tool or native invocation was performed as part of this scan.
