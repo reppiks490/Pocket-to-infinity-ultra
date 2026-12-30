@@ -158,6 +158,8 @@ def main():
     elif a.cmd == "refs":
         print(json.dumps(rows("SELECT class,installed_status,count(*) n FROM ref_install GROUP BY class,installed_status"),indent=1))
     elif a.cmd == "search":
+        if not 0 <= a.limit <= 1000:
+            ap.error("search --limit must be between 0 and 1000")
         q = f"%{a.query}%"
         sql = "SELECT records.idx,records.kind AS kind,records.name AS name,records.description,records.origin,records.url,records.status,ref_install.class AS ref_class,ref_install.installed_status,invoke_registry.invoke_status,invoke_registry.installed_path,invoke_registry.blocker FROM records LEFT JOIN ref_install ON ref_install.idx=records.idx LEFT JOIN invoke_registry ON invoke_registry.idx=records.idx WHERE (records.name LIKE ? OR records.description LIKE ? OR records.origin LIKE ?)"
         args=[q,q,q]
