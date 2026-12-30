@@ -33,6 +33,16 @@ regenerate pins to suppress an unexplained mismatch. Lab scripts are embedded
 in the local Atlas export and are also runnable through CLI and stdio MCP.
 No live registry, release, site, credential or market changes are required.
 
+Checkpoint `b18d030b2218eaba12cf53a307c656e31e61076b` is preserved in
+merge `b9903797c6b611c9109ec3b7301e3b6533cdc7ca` with main
+`24562fdd7b1f76a4e4aac23109a7c92a726f04eb`. The [runtime guide](reports/ORBIT-RUNTIME.md)
+includes a full local W08 sweep, packaging commands and dependencies.
+All 1,093 local W08 example calls returned verified result digests. Four
+IDs overlap the source. The combined total is 1,371 registered IDs,
+including the forecast review study. Semantic overlap remains unaudited.
+Physical handset testing, additional science workflows and task comparisons
+remain open. Do not treat the inventory as a proof of general task accuracy.
+
 ## Prior checkpoint · T-013 local image studio
 
 The current integration is branch `model/orbit/T-013`. Its task-claim baseline
