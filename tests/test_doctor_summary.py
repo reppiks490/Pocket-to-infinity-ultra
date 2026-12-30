@@ -19,4 +19,20 @@ class DoctorSummary(unittest.TestCase):
         self.assertIn("Node unavailable",out)
         self.assertIn("Catalog: invalid",out)
         self.assertIn("Bridge: present; not a connectivity test",out)
+    def test_legacy_inventory_present_is_not_runnable(self):
+        x={"offline":{"registered":83,"node_on_path":True},"catalog_available":True,"bridge_present":True}
+        code,out=self.run_doctor(["--summary"],x)
+        self.assertEqual(code,0)
+        self.assertIn("Catalog: present",out)
+        self.assertIn("Node on PATH (version not tested)",out)
+        self.assertIn("Registration is not a completed invocation.",out)
+        self.assertNotIn("Catalog: ready",out)
+    def test_ready_catalog_does_not_imply_connectivity(self):
+        x={"offline":{"registered":83,"node_on_path":False},"catalog_available":True,"catalog_status":"ready","bridge_present":False}
+        code,out=self.run_doctor(["--summary"],x)
+        self.assertEqual(code,0)
+        self.assertIn("Catalog: ready",out)
+        self.assertIn("Bridge: missing",out)
+        self.assertIn("Node unavailable",out)
+        self.assertIn("Registration is not a completed invocation.",out)
 if __name__=="__main__":unittest.main()
