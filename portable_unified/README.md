@@ -1,9 +1,9 @@
 # Pocket ULTRA: one local MCP endpoint
 
-This additive integration makes the 201 reviewed local exchange, chart, document,
-design, raster, PCM, calculus, forecast-evaluation, statistical synthesis, artwork, inventory planning, table comparison, text/evidence, configuration/source-review, project/calendar planning, static HTML report and measurement arithmetic operations available from a single local process. It does not
-create 201 new operations: it reunites 90 reviewed recovered W82 entries,
-76 pre-existing ULTRA methods, six new first-party bounded table operations, seven new text/evidence operations, five new configuration/source-review operations, six new project/calendar planning operations, five new static HTML operations, and six new measurement arithmetic operations. No provider calls or host permission changes.
+This additive integration makes the 207 reviewed local exchange, chart, document,
+design, raster, PCM, calculus, forecast-evaluation, statistical synthesis, artwork, inventory planning, table comparison, text/evidence, configuration/source-review, project/calendar planning, static HTML report, measurement arithmetic and PNG transform operations available from a single local process. It does not
+create 207 new operations: it reunites 90 reviewed recovered W82 entries,
+76 pre-existing ULTRA methods, six new first-party bounded table operations, seven new text/evidence operations, five new configuration/source-review operations, six new project/calendar planning operations, five new static HTML operations, six new measurement arithmetic operations, and six new PNG transform operations. No provider calls or host permission changes.
 
 From the repository root, using Python 3.12 and Node 22 or newer:
 ```sh
@@ -17,8 +17,8 @@ Python executable with arguments `-I -B /absolute/path/to/portable_unified/unifi
 The client must grant local execution itself. This is not a hosted/free-tier
 ChatGPT connector, and it cannot install itself in a chat.
 
-The gateway verifies 173 pinned repository files and the 201-descriptor manifest
-on startup, dispatches an exact known name to one of fourteen fixed reviewed local
+The gateway verifies 184 pinned repository files and the 207-descriptor manifest
+on startup, dispatches an exact known name to one of fifteen fixed reviewed local
 programs, and rejects unknown routes, extra routing fields, duplicate JSON keys,
 nonfinite values, oversized requests and invalid operation arguments. Each call
 runs with its own temporary directory, no shell, and a 45-second timeout.
@@ -27,7 +27,7 @@ XlsxWriter, openpyxl and ReportLab; raster rendering uses Inkscape and Pillow; P
 Verification additionally uses pdftotext. Availability is checked by real
 execution, not inferred from a discoverable descriptor.
 
-The regression harness runs the four original exact suites and the PCM, numerical, research, artwork, operations, table, text, configuration, planning, HTML and measurement suites and then reruns their
+The regression harness runs the four original exact suites and the PCM, numerical, research, artwork, operations, table, text, configuration, planning, HTML, measurement and PNG transform suites and then reruns their
 same operation/artifact fixtures through the unified endpoint. Only transport
 assertions are adapted (single server identity, filtered discovery, common error
 envelope, and larger outer request limit). It compares suite result counts and

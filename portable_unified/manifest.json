@@ -8054,5 +8054,238 @@
         "additionalProperties": false
       }
     }
+  ],
+  "image": [
+    {
+      "name": "image.png_crop",
+      "description": "Crop exact bounded decoded PNG pixels by half-open rectangle within source.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "png_base64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          },
+          "left": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 511
+          },
+          "top": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 511
+          },
+          "right": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "bottom": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          }
+        },
+        "required": [
+          "png_base64",
+          "left",
+          "top",
+          "right",
+          "bottom"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "image.png_resize_nearest",
+      "description": "Resize bounded PNG using explicit nearest-neighbor to preserve exact pixel palette.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "png_base64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          }
+        },
+        "required": [
+          "png_base64",
+          "width",
+          "height"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "image.png_pad",
+      "description": "Place PNG onto explicit RGBA canvas at fixed nonclipping coordinates; preserve source pixels.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "png_base64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "left": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 511
+          },
+          "top": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 511
+          },
+          "background_rgba": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          }
+        },
+        "required": [
+          "png_base64",
+          "width",
+          "height",
+          "left",
+          "top",
+          "background_rgba"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "image.png_alpha_composite",
+      "description": "RGBA source-over composition for equal-sized bounded PNGs; actual decoded pixels only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "base_png_base64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          },
+          "overlay_png_base64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          }
+        },
+        "required": [
+          "base_png_base64",
+          "overlay_png_base64"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "image.png_contact_sheet",
+      "description": "Place 2–6 bounded PNG tiles centered in explicit grid cells, no scaling or external resources.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "images": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 6,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100000
+            }
+          },
+          "columns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "cell_width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "cell_height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "gap": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 32
+          },
+          "background_rgba": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          }
+        },
+        "required": [
+          "images",
+          "columns",
+          "cell_width",
+          "cell_height",
+          "gap",
+          "background_rgba"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "image.png_palette_histogram",
+      "description": "Count exact decoded RGBA colors by decreasing frequency and deterministic tie order; not perceptual grouping.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "png_base64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 128
+          }
+        },
+        "required": [
+          "png_base64",
+          "limit"
+        ],
+        "additionalProperties": false
+      }
+    }
   ]
 }
