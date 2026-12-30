@@ -128,6 +128,20 @@ def catalog_counts_and_refs():
         db.close()
 
 
+def active_entrypoint_metadata_valid(text):
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("duplicate entrypoint key")
+        return obj
+    try:
+        value = json.loads(text, object_pairs_hook=unique)
+        json.dumps(value, allow_nan=False)
+        return isinstance(value, dict) or (isinstance(value, list) and all(isinstance(item, dict) for item in value))
+    except (ValueError, RecursionError):
+        return False
+
+
 def inventory():
     info = core.manifest()
     result = {"catalog_available": False, "catalog_status": "missing",
@@ -158,10 +172,7 @@ def inventory():
             # Only active smoke declarations require structured entrypoints.
             # Preserve legacy metadata-only text and absent optional entrypoints.
             if metadata_ok and kind == "declared_active" and rec.get("entrypoint"):
-                try:
-                    metadata_ok = isinstance(json.loads(rec["entrypoint"]), (dict, list))
-                except (ValueError, RecursionError):
-                    metadata_ok = False
+                metadata_ok = active_entrypoint_metadata_valid(rec["entrypoint"])
             if not metadata_ok:
                 invalid_metadata += 1
             classes[kind] += 1

@@ -161,4 +161,17 @@ class CatalogHealth(unittest.TestCase):
             self.assertEqual(report["registry"]["classes"],{"declared_active":2,"other_or_unknown":1})
             self.assertEqual(report["registry"]["metadata_invalid_rows"],2)
             self.assertEqual([call.args[0]["idx"] for call in inspect.call_args_list],[3])
+    def test_active_entrypoint_rejects_ambiguous_or_nonobject_entries(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"catalog.sqlite"
+            with closing(sqlite3.connect(p)) as db,db:
+                db.executescript("CREATE TABLE records(idx INTEGER,kind TEXT,name TEXT); CREATE TABLE invoke_registry(idx INTEGER,kind TEXT,name TEXT,installed_path TEXT,invoke_status TEXT,entrypoint TEXT);")
+                values=[(1,'duplicate','{"type":"fixture","type":"other"}'),(2,'scalar','[{"type":"fixture"},1]'),(3,'nonfinite','{"x":NaN}'),(4,'valid','[{"type":"fixture"}]')]
+                db.executemany("INSERT INTO records VALUES(?,'tool',?)",[(i,n) for i,n,_ in values])
+                db.executemany("INSERT INTO invoke_registry VALUES(?,'tool',?,'','invocable_now',?)",values)
+            with patch.object(pocket.activation,"inspect",return_value={"dir":"fixture"}) as inspect:
+                report=self.inventory(p)
+            self.assertEqual(report["registry"]["classes"],{"declared_active":4})
+            self.assertEqual(report["registry"]["metadata_invalid_rows"],3)
+            self.assertEqual([c.args[0]["idx"] for c in inspect.call_args_list],[4])
 if __name__=="__main__": unittest.main()
