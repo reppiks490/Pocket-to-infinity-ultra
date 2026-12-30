@@ -1,0 +1,146 @@
+{
+  "date_utc": "2026-12-30",
+  "scope": "Three public journal bibliographic records and exact DOI readback. Journal works projection does not include per-record ISSN; container titles and DOI identity match, not independent proof of each individual ISSN or precise publication day. Month-only dates preserved.",
+  "receipts": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "crossref.journal_works",
+      "attempted": true,
+      "input_sha256": "ab1d206ba2f3815da0cfe07064117586259feae36f05184d2dffe84a58669e6f",
+      "result_sha256": "d7ab96b82e1efe40850edbd65585c508fdf27f64986ecff60139f286b433288b",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 9190,
+      "request_id": "c3f37aa6-423d-4a21-9a90-c170025623bf",
+      "result": {
+        "source_url": "https://api.crossref.org/journals/0028-0836/works?rows=3",
+        "source_provider": "api.crossref.org",
+        "records": [
+          {
+            "DOI": "10.1038/d41586-022-04447-0",
+            "title": [
+              "Molecular engineering enables bright blue LEDs"
+            ],
+            "published": {
+              "date-parts": [
+                [
+                  2022,
+                  12,
+                  21
+                ]
+              ]
+            },
+            "container-title": [
+              "Nature"
+            ],
+            "type": "journal-article",
+            "publisher": "Springer Science and Business Media LLC",
+            "URL": "https://doi.org/10.1038/d41586-022-04447-0",
+            "is-referenced-by-count": 3
+          },
+          {
+            "DOI": "10.1038/245450a0",
+            "title": [
+              "Nature of the Lower D Region of the Ionosphere"
+            ],
+            "published": {
+              "date-parts": [
+                [
+                  1973,
+                  10
+                ]
+              ]
+            },
+            "container-title": [
+              "Nature"
+            ],
+            "type": "journal-article",
+            "publisher": "Springer Science and Business Media LLC",
+            "URL": "https://doi.org/10.1038/245450a0",
+            "is-referenced-by-count": 5
+          },
+          {
+            "DOI": "10.1038/202508a0",
+            "title": [
+              "Split Tolerance"
+            ],
+            "published": {
+              "date-parts": [
+                [
+                  1964,
+                  5
+                ]
+              ]
+            },
+            "container-title": [
+              "Nature"
+            ],
+            "type": "journal-article",
+            "publisher": "Springer Science and Business Media LLC",
+            "URL": "https://doi.org/10.1038/202508a0",
+            "is-referenced-by-count": 4
+          }
+        ],
+        "returned_count": 3
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "crossref.work",
+      "attempted": true,
+      "input_sha256": "a74a804301165265ae053f6ae03251139b24a3aa4881d304cee417a4de9f6a91",
+      "result_sha256": "4367e98e71fb7a6b7b205ba98fe5aa106c4281eebcb58c99300c6ea6a999d7e9",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 53,
+      "request_id": "276fcfdc-844b-41b0-ae93-24f766d70ea5",
+      "result": {
+        "source_url": "https://api.crossref.org/works/10.1038%2F245450a0",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "DOI": "10.1038/245450a0",
+          "title": [
+            "Nature of the Lower D Region of the Ionosphere"
+          ],
+          "published": {
+            "date-parts": [
+              [
+                1973,
+                10
+              ]
+            ]
+          },
+          "container-title": [
+            "Nature"
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "URL": "https://doi.org/10.1038/245450a0",
+          "is-referenced-by-count": 5
+        },
+        "returned_count": 1
+      }
+    }
+  ],
+  "negative": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "REFUSED",
+    "route": "crossref.journal_works",
+    "attempted": false,
+    "detail": "Invalid bounded integer"
+  },
+  "checks": {
+    "bounded_sample": true,
+    "distinct_dois": true,
+    "container_titles": true,
+    "exact_work_projection": true,
+    "month_precision_preserved": true,
+    "oversize_refused": true
+  }
+}
