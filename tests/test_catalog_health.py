@@ -1,4 +1,5 @@
 import unittest,tempfile,pathlib,sqlite3,sys
+from contextlib import closing
 from unittest.mock import patch
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 import pocket,offline_cli
@@ -15,7 +16,7 @@ class CatalogHealth(unittest.TestCase):
     def test_invalid_present(self):
         with tempfile.TemporaryDirectory() as d:
             p=pathlib.Path(d)/"bad.sqlite"
-            with sqlite3.connect(p) as db: db.execute("CREATE TABLE unrelated(id INTEGER)")
+            with closing(sqlite3.connect(p)) as db, db: db.execute("CREATE TABLE unrelated(id INTEGER)")
             before=p.read_bytes(); x=self.inventory(p)
             self.assertFalse(x["catalog_available"]);self.assertEqual(x["catalog_status"],"invalid")
             self.assertIsNone(x["total"]);self.assertEqual(x["offline"]["registered"],1)
@@ -23,7 +24,7 @@ class CatalogHealth(unittest.TestCase):
     def test_valid(self):
         with tempfile.TemporaryDirectory() as d:
             p=pathlib.Path(d)/"valid.sqlite"
-            with sqlite3.connect(p) as db:
+            with closing(sqlite3.connect(p)) as db, db:
                 db.executescript("CREATE TABLE records(kind TEXT); CREATE TABLE invoke_registry(idx INTEGER,name TEXT,installed_path TEXT,invoke_status TEXT,entrypoint TEXT); INSERT INTO records VALUES ('local'),('tool');")
             before=p.read_bytes();x=self.inventory(p)
             self.assertTrue(x["catalog_available"]);self.assertEqual(x["catalog_status"],"ready")
