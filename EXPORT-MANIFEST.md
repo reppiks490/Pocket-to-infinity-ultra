@@ -117,3 +117,10 @@ Counts at refresh: {
  "references": 14717
 }
 Invocable 2,310 (post-U4; U5 in flight). Archive body: 501/501 chunks linked in ACCESS.md, expire ~2027-01-01 UTC, T-001 Releases move pending. Excluded from git: catalog.sqlite + references/activated/frontier bytes (archive parts), discovery-mcp-awesome-manifest.json 54MB (local ultra/, in next archive), venvs (rebuildable), secrets (none, KEYS.md inventory only).
+
+## Entirety accounting 2026-12-30 15:11 CT
+- Git (this repo): brain text, reports U1-U5, ultra manifests/lanes, site-fix, skill, Sugra connector, scripts, index counts, ACCESS/HANDOFF/KEYS/COORDINATION/TASKS. Commits 78d1a46b, 6ec6276d, 568a0bb6, 31bedc7d, 5bc357d7, 864b63a5 (125 files).
+- Archive body Dec 29 snapshot: 501/501 chunks linked ACCESS.md, expire ~2027-01-01 UTC, whole sha256 8372747c...c4bc7. T-001: download/verify/restore/upload to Releases before expiry.
+- Delta 2026-12-30: 55MB, 2 chunks linked ACCESS.md, expire 2027-01-01 21:17-21:21 UTC, sha256 32e1c8ea...bca9.
+- Only-on-VM accounted: frontier/reference bytes post-snapshot (manifests in git), activated venvs (rebuildable pinned), catalog.sqlite current (in delta), snapshots/parts50 25G (same as linked chunks).
+- Excluded: secrets none; binary/large = archive links.
