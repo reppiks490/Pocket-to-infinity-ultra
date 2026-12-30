@@ -104,15 +104,17 @@ def catalog_counts_and_refs():
         matched = None
         if all(identity_columns <= {r[1] for r in db.execute(f"PRAGMA table_info({table})")}
                for table in ("records", "invoke_registry")):
-            matched = db.execute("""WITH r AS (
+            matched = {row[0] for row in db.execute("""WITH r AS (
                 SELECT idx,min(kind) kind,min(name) name FROM records
                 WHERE typeof(idx)='integer' AND idx>=0 GROUP BY idx HAVING count(*)=1
               ), i AS (
                 SELECT idx,min(kind) kind,min(name) name FROM invoke_registry
                 WHERE typeof(idx)='integer' AND idx>=0 GROUP BY idx HAVING count(*)=1
               )
-              SELECT count(*) FROM i JOIN r ON i.idx=r.idx
-              AND i.kind COLLATE BINARY=r.kind AND i.name COLLATE BINARY=r.name""").fetchone()[0]
+              SELECT i.idx FROM i JOIN r ON i.idx=r.idx
+              AND typeof(i.kind)='text' AND typeof(i.name)='text'
+              AND typeof(r.kind)='text' AND typeof(r.name)='text'
+              AND i.kind COLLATE BINARY=r.kind AND i.name COLLATE BINARY=r.name""")}
         return counts, refs, matched
     finally:
         db.close()
@@ -135,7 +137,7 @@ def inventory():
         classes = Counter(activation.category(r) for r in refs)
         valid = set()
         for rec in refs:
-            if activation.category(rec) == "declared_active":
+            if matched is not None and type(rec["idx"]) is int and rec["idx"] in matched and activation.category(rec) == "declared_active":
                 act = activation.inspect(rec, ACTIVATED)
                 if act and not act.get("broken"):
                     valid.add(act["dir"])
@@ -148,9 +150,9 @@ def inventory():
     result["references"] = result["total"] - result["executable"]
     result["registry"] = {"rows": len(refs), "classes": dict(classes),
                           "identity_status": "checked" if matched is not None else "unavailable",
-                          "identity_matched_rows": matched,
-                          "identity_unmatched_or_ambiguous_rows": len(refs)-matched if matched is not None else None,
-                          "distinct_valid_smoke_paths": len(valid), "dispatched": 0}
+                          "identity_matched_rows": len(matched) if matched is not None else None,
+                          "identity_unmatched_or_ambiguous_rows": len(refs)-len(matched) if matched is not None else None,
+                          "distinct_valid_smoke_paths": len(valid) if matched is not None else None, "dispatched": 0}
     result["catalog_available"] = True
     result["catalog_status"] = "ready"
     return result

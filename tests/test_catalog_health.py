@@ -94,4 +94,25 @@ class CatalogHealth(unittest.TestCase):
             self.assertEqual(report["registry"]["identity_matched_rows"],1)
             self.assertEqual(report["registry"]["identity_unmatched_or_ambiguous_rows"],3)
             self.assertEqual(p.read_bytes(),before)
+    def test_smoke_paths_only_inspected_for_exact_unique_identity(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"catalog.sqlite"
+            with closing(sqlite3.connect(p)) as db,db:
+                db.executescript("CREATE TABLE records(idx INTEGER,kind TEXT,name TEXT); CREATE TABLE invoke_registry(idx INTEGER,kind TEXT,name TEXT,installed_path TEXT,invoke_status TEXT,entrypoint TEXT); INSERT INTO records VALUES(1,'tool','matched'),(2,'tool','different'); INSERT INTO invoke_registry VALUES(1,'tool','matched','','invocable_now',''),(2,'tool','conflict','','invocable_now','');")
+            with patch.object(pocket.activation,"inspect",side_effect=lambda row,_:{"dir":str(row["idx"])}) as inspect:
+                report=self.inventory(p)
+            self.assertEqual(report["registry"]["classes"],{"declared_active":2})
+            self.assertEqual(report["registry"]["distinct_valid_smoke_paths"],1)
+            self.assertEqual([call.args[0]["idx"] for call in inspect.call_args_list],[1])
+    def test_legacy_unknown_identity_does_not_inspect_active_path(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"catalog.sqlite"
+            with closing(sqlite3.connect(p)) as db,db:
+                db.executescript("CREATE TABLE records(kind TEXT); CREATE TABLE invoke_registry(idx INTEGER,name TEXT,installed_path TEXT,invoke_status TEXT,entrypoint TEXT); INSERT INTO records VALUES ('tool'); INSERT INTO invoke_registry VALUES(1,'legacy','','invocable_now','');")
+            with patch.object(pocket.activation,"inspect") as inspect:
+                report=self.inventory(p)
+            self.assertEqual(report["registry"]["identity_status"],"unavailable")
+            self.assertEqual(report["registry"]["classes"],{"declared_active":1})
+            self.assertIsNone(report["registry"]["distinct_valid_smoke_paths"])
+            inspect.assert_not_called()
 if __name__=="__main__": unittest.main()
