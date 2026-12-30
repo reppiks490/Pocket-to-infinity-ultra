@@ -1,0 +1,65 @@
+{
+  "statcan.changed_tables": {
+    "origin": "https://www150.statcan.gc.ca",
+    "path": "/t1/wds/rest/getChangedCubeList/{date}",
+    "fields": {
+      "date": {
+        "type": "string",
+        "max": 10,
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 10
+      }
+    },
+    "query": {},
+    "pointer": "/object",
+    "kind": "list",
+    "pick": [
+      "productId",
+      "releaseTime"
+    ],
+    "sample": {
+      "date": "2017-12-07",
+      "limit": 10
+    },
+    "accept": "application/json",
+    "description": "Statistics Canada daily changed public data tables (product ID and original release time); bounded sample, not full release coverage.",
+    "minimum_interval_ms": 6000
+  },
+  "statcan.table_csv_locator": {
+    "origin": "https://www150.statcan.gc.ca",
+    "path": "/t1/wds/rest/getFullTableDownloadCSV/{product_id}/{language}",
+    "fields": {
+      "product_id": {
+        "type": "integer",
+        "min": 10000000,
+        "max": 99999999
+      },
+      "language": {
+        "type": "string",
+        "max": 2,
+        "pattern": "en|fr",
+        "default": "en"
+      }
+    },
+    "query": {},
+    "pointer": "/object",
+    "kind": "object",
+    "pick": [
+      "productId",
+      "language",
+      "download_url"
+    ],
+    "sample": {
+      "product_id": 14100287,
+      "language": "en"
+    },
+    "accept": "application/json",
+    "description": "Statistics Canada official table archive locator for one exact product ID and language; returns metadata URL only, does not fetch archive.",
+    "minimum_interval_ms": 6000
+  }
+}

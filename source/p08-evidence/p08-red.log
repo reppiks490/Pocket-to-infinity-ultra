@@ -1,0 +1,107 @@
+======================================================================
+FAIL: test_count_refusal (test_p08_research.ResearchTests.test_count_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pocket-p08-1722/execution-bridge/test_p08_research.py", line 20, in test_count_refusal
+    self.call("research.reconcile",{"results":[{**CROSS,"returned_count":0}]},"REFUSED")
+  File "/tmp/pocket-p08-1722/execution-bridge/test_p08_research.py", line 9, in call
+    r=self.e.run(route,a,"execute"); self.assertEqual(r["status"],status,r);return r.get("result")
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNBOUND' != 'REFUSED'
+- UNBOUND
++ REFUSED
+ : {'request_id': 'c52857b9-baa6-4630-8669-24b665f78cff', 'route': 'research.reconcile', 'started_at': '2026-12-28T17:27:08.948638+00:00', 'mode': 'execute', 'attempted': False, 'production_write_authorized': False, 'paid_call_authorized': False, 'trading_authorized': False, 'status': 'UNBOUND', 'detail': 'Catalog presence does not grant execution; connect and review a supported adapter.'}
+
+======================================================================
+FAIL: test_cutoff (test_p08_research.ResearchTests.test_cutoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pocket-p08-1722/execution-bridge/test_p08_research.py", line 27, in test_cutoff
+    r=self.call("research.cutoff",{"cutoff":"2020-01-02T00:00:00Z","observations":[{"published_at":"2020-01-01","observed_at":"2020-01-01T12:00:00Z"},{"published_at":"2020-01-01T10:00:00Z","observed_at":"2020-01-01T12:00:00Z"},{"published_at":"2020-01-01T10:00:00Z","observed_at":"2020-01-03T00:00:00Z"}]})
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pocket-p08-1722/execution-bridge/test_p08_research.py", line 9, in call
+    r=self.e.run(route,a,"execute"); self.assertEqual(r["status"],status,r);return r.get("result")
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNBOUND' != 'EXECUTED'
+- UNBOUND
++ EXECUTED
+ : {'request_id': '076a79d3-6cbf-44e3-9fd8-07831d8eb0cd', 'route': 'research.cutoff', 'started_at': '2026-12-28T17:27:08.951178+00:00', 'mode': 'execute', 'attempted': False, 'production_write_authorized': False, 'paid_call_authorized': False, 'trading_authorized': False, 'status': 'UNBOUND', 'detail': 'Catalog presence does not grant execution; connect and review a supported adapter.'}
+
+======================================================================
+FAIL: test_doi_absent_not_merged_by_title (test_p08_research.ResearchTests.test_doi_absent_not_merged_by_title)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pocket-p08-1722/execution-bridge/test_p08_research.py", line 15, in test_doi_absent_not_merged_by_title
+    r=self.call("research.reconcile",{"results":[CROSS,s]});self.assertEqual(len(r["works"]),2)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pocket-p08-1722/execution-bridge/test_p08_research.py", line 9, in call
+    r=self.e.run(route,a,"execute"); self.assertEqual(r["status"],status,r);return r.get("result")
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNBOUND' != 'EXECUTED'
+- UNBOUND
++ EXECUTED
+ : {'request_id': '0fd75db5-f707-417e-a09f-d9ae5c9ea61d', 'route': 'research.reconcile', 'started_at': '2026-12-28T17:27:08.953166+00:00', 'mode': 'execute', 'attempted': False, 'production_write_authorized': False, 'paid_call_authorized': False, 'trading_authorized': False, 'status': 'UNBOUND', 'detail': 'Catalog presence does not grant execution; connect and review a supported adapter.'}
+
+======================================================================
+FAIL: test_origin_refusal (test_p08_research.ResearchTests.test_origin_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pocket-p08-1722/execution-bridge/test_p08_research.py", line 18, in test_origin_refusal
+    self.call("research.reconcile",{"results":[{**CROSS,"source_url":"https://api.crossref.org.evil.test/works/abc"}]},"REFUSED")
+  File "/tmp/pocket-p08-1722/execution-bridge/test_p08_research.py", line 9, in call
+    r=self.e.run(route,a,"execute"); self.assertEqual(r["status"],status,r);return r.get("result")
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNBOUND' != 'REFUSED'
+- UNBOUND
++ REFUSED
+ : {'request_id': '0d5c20f7-c8fe-4e00-8f10-9dc4cbfe88bb', 'route': 'research.reconcile', 'started_at': '2026-12-28T17:27:08.953757+00:00', 'mode': 'execute', 'attempted': False, 'production_write_authorized': False, 'paid_call_authorized': False, 'trading_authorized': False, 'status': 'UNBOUND', 'detail': 'Catalog presence does not grant execution; connect and review a supported adapter.'}
+
+======================================================================
+FAIL: test_query (test_p08_research.ResearchTests.test_query)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pocket-p08-1722/execution-bridge/test_p08_research.py", line 22, in test_query
+    r=self.call("research.query_plan",{"terms":["cell temperature","nanoscale"],"limit":2})
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pocket-p08-1722/execution-bridge/test_p08_research.py", line 9, in call
+    r=self.e.run(route,a,"execute"); self.assertEqual(r["status"],status,r);return r.get("result")
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNBOUND' != 'EXECUTED'
+- UNBOUND
++ EXECUTED
+ : {'request_id': 'a7cf139c-5f64-482f-8f40-9fd5bfa653a5', 'route': 'research.query_plan', 'started_at': '2026-12-28T17:27:08.956049+00:00', 'mode': 'execute', 'attempted': False, 'production_write_authorized': False, 'paid_call_authorized': False, 'trading_authorized': False, 'status': 'UNBOUND', 'detail': 'Catalog presence does not grant execution; connect and review a supported adapter.'}
+
+======================================================================
+FAIL: test_reconcile_conflicts (test_p08_research.ResearchTests.test_reconcile_conflicts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pocket-p08-1722/execution-bridge/test_p08_research.py", line 11, in test_reconcile_conflicts
+    r=self.call("research.reconcile",{"results":[CROSS,EPMC]});self.assertEqual(len(r["works"]),1)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pocket-p08-1722/execution-bridge/test_p08_research.py", line 9, in call
+    r=self.e.run(route,a,"execute"); self.assertEqual(r["status"],status,r);return r.get("result")
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNBOUND' != 'EXECUTED'
+- UNBOUND
++ EXECUTED
+ : {'request_id': '70ba65ff-6efe-488b-b076-3d9a61ef42cc', 'route': 'research.reconcile', 'started_at': '2026-12-28T17:27:08.957591+00:00', 'mode': 'execute', 'attempted': False, 'production_write_authorized': False, 'paid_call_authorized': False, 'trading_authorized': False, 'status': 'UNBOUND', 'detail': 'Catalog presence does not grant execution; connect and review a supported adapter.'}
+
+======================================================================
+FAIL: test_revision (test_p08_research.ResearchTests.test_revision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pocket-p08-1722/execution-bridge/test_p08_research.py", line 32, in test_revision
+    r=self.call("research.revision_diff",{"previous":CROSS,"current":later});self.assertEqual(r["changed"],["title"])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pocket-p08-1722/execution-bridge/test_p08_research.py", line 9, in call
+    r=self.e.run(route,a,"execute"); self.assertEqual(r["status"],status,r);return r.get("result")
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNBOUND' != 'EXECUTED'
+- UNBOUND
++ EXECUTED
+ : {'request_id': 'b94f3c7d-711e-4d87-82f0-ac66ae5740a7', 'route': 'research.revision_diff', 'started_at': '2026-12-28T17:27:08.959911+00:00', 'mode': 'execute', 'attempted': False, 'production_write_authorized': False, 'paid_call_authorized': False, 'trading_authorized': False, 'status': 'UNBOUND', 'detail': 'Catalog presence does not grant execution; connect and review a supported adapter.'}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.111s
+
+FAILED (failures=7)

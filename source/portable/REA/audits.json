@@ -1,0 +1,1218 @@
+{
+  "langchain-ai/langgraph": {
+    "repo": "langchain-ai/langgraph",
+    "revision": "b792412387b682fae4e5468f39e197d6bafccd52",
+    "category": "Agents & orchestration",
+    "audit": "MIT; Python 3.11+. StateGraph(state_schema).compile() builds a graph; invoke(state mapping) returns updated state. Deps: langchain-core, checkpoint/SDK/prebuilt, Pydantic. Test/build: pytest; Hatchling. Optional checkpoint/provider integrations need backing service or credentials/network. [LICENSE](https://github.com/langchain-ai/langgraph/blob/b792412387b682fae4e5468f39e197d6bafccd52/LICENSE) · [manifest](https://github.com/langchain-ai/langgraph/blob/b792412387b682fae4e5468f39e197d6bafccd52/libs/langgraph/pyproject.toml) · [source](https://github.com/langchain-ai/langgraph/blob/b792412387b682fae4e5468f39e197d6bafccd52/libs/langgraph/langgraph/graph/state.py#L135-L150)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "crewAIInc/crewAI": {
+    "repo": "crewAIInc/crewAI",
+    "revision": "7122963e4f05905a6c9581f8669830f362b4c5a6",
+    "category": "Agents & orchestration",
+    "audit": "MIT; Python 3.10–3.13. Crew.kickoff(inputs: dict, input_files?) returns CrewOutput or CrewStreamingOutput. Deps: crewai-core/cli, Pydantic, OpenAI, telemetry. Test/build: pytest; Hatchling. Live model calls need provider credentials/network; tools determine other access. [LICENSE](https://github.com/crewAIInc/crewAI/blob/7122963e4f05905a6c9581f8669830f362b4c5a6/LICENSE) · [manifest/CLI](https://github.com/crewAIInc/crewAI/blob/7122963e4f05905a6c9581f8669830f362b4c5a6/lib/crewai/pyproject.toml) · [source](https://github.com/crewAIInc/crewAI/blob/7122963e4f05905a6c9581f8669830f362b4c5a6/lib/crewai/src/crewai/crew.py#L1014-L1019)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "567-labs/instructor": {
+    "repo": "567-labs/instructor",
+    "revision": "b01fff4e01ecab2bdcea6ad24e795bc3f549b89d",
+    "category": "Agents & orchestration",
+    "audit": "MIT; Python 3.10+. from_openai(OpenAI or AsyncOpenAI, ...) returns an Instructor client; structured completion takes messages and a Pydantic response model, returns validated typed output or stream. Deps: OpenAI, HTTPX, Pydantic. Test/build: pytest; Hatchling. Integration calls need provider credentials/network. [LICENSE](https://github.com/567-labs/instructor/blob/b01fff4e01ecab2bdcea6ad24e795bc3f549b89d/LICENSE) · [manifest](https://github.com/567-labs/instructor/blob/b01fff4e01ecab2bdcea6ad24e795bc3f549b89d/pyproject.toml) · [source](https://github.com/567-labs/instructor/blob/b01fff4e01ecab2bdcea6ad24e795bc3f549b89d/instructor/v2/core/client.py#L1020-L1035)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "microsoft/agent-framework": {
+    "repo": "microsoft/agent-framework",
+    "revision": "0a4e3ab5584aeb0db0d44340daa52047159e0da7",
+    "category": "Agents & orchestration",
+    "audit": "MIT; Python 3.11+ and .NET projects. go/ has only README, no Go module. Python Agent.run(messages, stream, session, tools, options, ...) returns agent response or streamed updates. Deps: Python core uses Pydantic, msgspec, OpenTelemetry, YAML; provider/tool integrations optional. Test/build: pytest in python/; Flit; .NET SDK via dotnet/global.json. Provider credentials/network and tool-specific permissions. [LICENSE](https://github.com/microsoft/agent-framework/blob/0a4e3ab5584aeb0db0d44340daa52047159e0da7/LICENSE) · [manifest](https://github.com/microsoft/agent-framework/blob/0a4e3ab5584aeb0db0d44340daa52047159e0da7/python/packages/core/pyproject.toml) · [Agent API](https://github.com/microsoft/agent-framework/blob/0a4e3ab5584aeb0db0d44340daa52047159e0da7/python/packages/core/agent_framework/_agents.py#L2228-L2258) · [.NET pin](https://github.com/microsoft/agent-framework/blob/0a4e3ab5584aeb0db0d44340daa52047159e0da7/dotnet/global.json)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "openai/openai-agents-python": {
+    "repo": "openai/openai-agents-python",
+    "revision": "d5880694c1e9abc9879ed9c833ac7908950a34e1",
+    "category": "Agents & orchestration",
+    "audit": "MIT; Python 3.10+. Runner.run(agent, input) / run_sync accepts Agent and string/message input; result exposes final_output and run items. Deps: OpenAI, Pydantic, MCP, requests. Test/build: pytest; Hatchling. Live model calls need network/provider credentials; tools add their own permissions. [LICENSE](https://github.com/openai/openai-agents-python/blob/d5880694c1e9abc9879ed9c833ac7908950a34e1/LICENSE) · [manifest](https://github.com/openai/openai-agents-python/blob/d5880694c1e9abc9879ed9c833ac7908950a34e1/pyproject.toml) · [Runner](https://github.com/openai/openai-agents-python/blob/d5880694c1e9abc9879ed9c833ac7908950a34e1/src/agents/run.py#L353-L389)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "huggingface/smolagents": {
+    "repo": "huggingface/smolagents",
+    "revision": "e31bf18292d54d7708759a6b026f88f7cf06b6cc",
+    "category": "Agents & orchestration",
+    "audit": "Apache-2.0; Python 3.10+. CodeAgent.run(task, images?, additional_args?, ...) returns value or RunResult; ToolCallingAgent is another runner. Deps: HF Hub, requests, Rich, Jinja2, Pillow. Test/build: pytest; setuptools. CodeAgent executes generated Python through executor; import/tool access must be constrained. Provider calls need network/credentials. [LICENSE](https://github.com/huggingface/smolagents/blob/e31bf18292d54d7708759a6b026f88f7cf06b6cc/LICENSE) · [manifest](https://github.com/huggingface/smolagents/blob/e31bf18292d54d7708759a6b026f88f7cf06b6cc/pyproject.toml) · [source](https://github.com/huggingface/smolagents/blob/e31bf18292d54d7708759a6b026f88f7cf06b6cc/src/smolagents/agents.py#L438-L446) · [CodeAgent](https://github.com/huggingface/smolagents/blob/e31bf18292d54d7708759a6b026f88f7cf06b6cc/src/smolagents/agents.py#L1508-L1515)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "deepset-ai/haystack": {
+    "repo": "deepset-ai/haystack",
+    "revision": "1a48575e134e80d0666cb22af7b8ffeeef4a9b61",
+    "category": "Agents & orchestration",
+    "audit": "Apache-2.0; Python 3.11+. Pipeline.run(data: dict) returns component outputs as dict. Deps: Haystack/Pydantic core and optional model/vector-store integrations. Test/build: hatch run test:unit; Hatchling. Provider/service credentials and network only for chosen integrations. [LICENSE](https://github.com/deepset-ai/haystack/blob/1a48575e134e80d0666cb22af7b8ffeeef4a9b61/LICENSE) · [manifest](https://github.com/deepset-ai/haystack/blob/1a48575e134e80d0666cb22af7b8ffeeef4a9b61/pyproject.toml) · [source](https://github.com/deepset-ai/haystack/blob/1a48575e134e80d0666cb22af7b8ffeeef4a9b61/haystack/core/pipeline/pipeline.py#L201-L209)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "BerriAI/litellm": {
+    "repo": "BerriAI/litellm",
+    "revision": "ce4f16b27c7e16ff6f8b8cb4181fab445d5a143d",
+    "category": "Agents & orchestration",
+    "audit": "MIT except separately licensed litellm/enterprise; Python 3.10+. completion(model, messages, ...) returns OpenAI-shaped response or stream; CLI scripts: litellm, lite, litellm-proxy. Deps: litellm-runtime, OpenAI/HTTPX, YAML, tokenizer/Hub. Test/build: pytest; uv build backend. Provider credentials/network; proxy needs port and configured secrets. [LICENSE](https://github.com/BerriAI/litellm/blob/ce4f16b27c7e16ff6f8b8cb4181fab445d5a143d/LICENSE) · [manifest](https://github.com/BerriAI/litellm/blob/ce4f16b27c7e16ff6f8b8cb4181fab445d5a143d/pyproject.toml) · [source](https://github.com/BerriAI/litellm/blob/ce4f16b27c7e16ff6f8b8cb4181fab445d5a143d/litellm/main.py#L4847-L4856)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "modelcontextprotocol/servers": {
+    "repo": "modelcontextprotocol/servers",
+    "revision": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+    "category": "Agents & orchestration",
+    "audit": "mixed MIT/Apache-2.0 transition; docs CC-BY-4.0; TypeScript/Node workspaces plus Python servers. Collection, not one server. Filesystem package has mcp-server-filesystem stdio command and createServer(allowedDirectories, options) -> MCP server. Deps: MCP server SDK, Zod, minimatch. Test/build: npm run test --workspaces / npm run build --workspaces. Filesystem capability is allowlisted and may be read-only. [LICENSE](https://github.com/modelcontextprotocol/servers/blob/aeb33c4a7f9761f1428760579209344cbb7cb997/LICENSE) · [root manifest](https://github.com/modelcontextprotocol/servers/blob/aeb33c4a7f9761f1428760579209344cbb7cb997/package.json) · [filesystem package](https://github.com/modelcontextprotocol/servers/blob/aeb33c4a7f9761f1428760579209344cbb7cb997/src/filesystem/package.json) · [factory](https://github.com/modelcontextprotocol/servers/blob/aeb33c4a7f9761f1428760579209344cbb7cb997/src/filesystem/server.ts#L379-L385)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "vercel/ai": {
+    "repo": "vercel/ai",
+    "revision": "9a541c6b469b68fa45bb76d90ee1b578adb93abc",
+    "category": "Agents & orchestration",
+    "audit": "Apache-2.0; TypeScript for Node/edge. generateText({model, prompt or messages, ...}) returns text/steps/usage; streamText also exported. Deps: AI SDK provider/provider-utils, Zod. Test/build: pnpm test / pnpm build. Provider credentials/network needed; no app server. [LICENSE](https://github.com/vercel/ai/blob/9a541c6b469b68fa45bb76d90ee1b578adb93abc/LICENSE) · [package](https://github.com/vercel/ai/blob/9a541c6b469b68fa45bb76d90ee1b578adb93abc/packages/ai/package.json) · [source](https://github.com/vercel/ai/blob/9a541c6b469b68fa45bb76d90ee1b578adb93abc/packages/ai/src/generate-text/generate-text.ts#L241-L248)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "langchain-ai/langchain": {
+    "repo": "langchain-ai/langchain",
+    "revision": "fa7da1c8db821b751c5a32814e9e89b2cba6ec54",
+    "category": "Agents & orchestration",
+    "audit": "MIT; Python monorepo. libs/langchain package is named langchain-classic; repo also has langchain-core and langchain packages. BaseChatModel.invoke(LanguageModelInput) returns AIMessage; library, no repo CLI. Deps: core, text-splitters, LangSmith, Pydantic. Test/build: pytest; Hatchling. Model integrations need provider credentials/network. [LICENSE](https://github.com/langchain-ai/langchain/blob/fa7da1c8db821b751c5a32814e9e89b2cba6ec54/LICENSE) · [core manifest](https://github.com/langchain-ai/langchain/blob/fa7da1c8db821b751c5a32814e9e89b2cba6ec54/libs/core/pyproject.toml) · [invoke](https://github.com/langchain-ai/langchain/blob/fa7da1c8db821b751c5a32814e9e89b2cba6ec54/libs/core/langchain_core/language_models/chat_models.py#L568-L575)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "langgenius/dify": {
+    "repo": "langgenius/dify",
+    "revision": "d37a0064d11d5fb757db547f48146ba9ab045bdd",
+    "category": "Agents & orchestration",
+    "audit": "modified Apache-2.0: restrictions on multi-tenant use and removing branding. Python API plus TypeScript web app. api/app.py exports Flask WSGI app from create_app(); HTTP routes accept API requests and return HTTP/JSON. Deps: Flask, SQLAlchemy/Alembic, Celery/integrations. Test/build: pytest for API and web package scripts. Full app needs database/cache, worker, model credentials, HTTP ports. [LICENSE](https://github.com/langgenius/dify/blob/d37a0064d11d5fb757db547f48146ba9ab045bdd/LICENSE) · [API manifest](https://github.com/langgenius/dify/blob/d37a0064d11d5fb757db547f48146ba9ab045bdd/api/pyproject.toml) · [app](https://github.com/langgenius/dify/blob/d37a0064d11d5fb757db547f48146ba9ab045bdd/api/app.py#L67-L70) · [factory](https://github.com/langgenius/dify/blob/d37a0064d11d5fb757db547f48146ba9ab045bdd/api/app_factory.py#L161-L168)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "n8n-io/n8n": {
+    "repo": "n8n-io/n8n",
+    "revision": "ca25871c6441f7f94dc135aec451136aafbcfd28",
+    "category": "Agents & orchestration",
+    "audit": "Sustainable Use License for non-EE main-branch source; .ee files/directories require Enterprise License. TypeScript/Node. n8n CLI starts service; Start.run() initializes from settings/database. Workflow JSON is automation payload; running app exposes HTTP/webhooks. Deps: workspace packages. Test/build: pnpm test / pnpm build. Needs DB, credentials/secrets, HTTP/webhook ports, configured node integrations. [LICENSE](https://github.com/n8n-io/n8n/blob/ca25871c6441f7f94dc135aec451136aafbcfd28/LICENSE.md) · [EE license](https://github.com/n8n-io/n8n/blob/ca25871c6441f7f94dc135aec451136aafbcfd28/LICENSE_EE.md) · [CLI package](https://github.com/n8n-io/n8n/blob/ca25871c6441f7f94dc135aec451136aafbcfd28/packages/cli/package.json) · [Start.run](https://github.com/n8n-io/n8n/blob/ca25871c6441f7f94dc135aec451136aafbcfd28/packages/cli/src/commands/start.ts#L486-L494)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "langfuse/langfuse": {
+    "repo": "langfuse/langfuse",
+    "revision": "43c522f871e8402fd643b90035c83b51c0bbdda0",
+    "category": "Agents & orchestration",
+    "audit": "MIT outside EE paths; ee/, web/src/ee/, worker/src/ee/, shared EE dirs have separate license. TypeScript Next.js web/worker plus Rust AI gateway. POST /api/chatCompletion validates JSON with projectId, messages, optional tools/structured-output schema; returns chat output/stream. Deps: web/worker workspaces. Test/build: pnpm --dir web test / pnpm --dir web build. Self-host requires PostgreSQL, ClickHouse, Redis, storage/config secrets and provider credentials. [LICENSE](https://github.com/langfuse/langfuse/blob/43c522f871e8402fd643b90035c83b51c0bbdda0/LICENSE) · [web manifest](https://github.com/langfuse/langfuse/blob/43c522f871e8402fd643b90035c83b51c0bbdda0/web/package.json) · [route](https://github.com/langfuse/langfuse/blob/43c522f871e8402fd643b90035c83b51c0bbdda0/web/src/app/api/chatCompletion/route.ts#L1-L6) · [handler](https://github.com/langfuse/langfuse/blob/43c522f871e8402fd643b90035c83b51c0bbdda0/web/src/features/playground/server/chatCompletionHandler.ts#L27-L35)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "run-llama/llama_index": {
+    "repo": "run-llama/llama_index",
+    "revision": "84453fa82764fb8053e4ab9e32d68be486f1230d",
+    "category": "Agents & orchestration",
+    "audit": "MIT; Python 3.11+ monorepo. Aggregator depends on llama-index-core and OpenAI LLM/embedding integrations. VectorStoreIndex.from_documents(Sequence[Document], storage_context?, transformations?, ...) returns an index. Test/build: pytest; Hatchling. Provider keys/network for model/embedding; vector-store service credentials as configured. [LICENSE](https://github.com/run-llama/llama_index/blob/84453fa82764fb8053e4ab9e32d68be486f1230d/LICENSE) · [manifest](https://github.com/run-llama/llama_index/blob/84453fa82764fb8053e4ab9e32d68be486f1230d/pyproject.toml) · [source](https://github.com/run-llama/llama_index/blob/84453fa82764fb8053e4ab9e32d68be486f1230d/llama-index-core/llama_index/core/indices/base.py#L89-L97)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "vllm-project/vllm": {
+    "repo": "vllm-project/vllm",
+    "revision": "32a5b8bc8b30fc18d3874560309a08ce29b8eaa0",
+    "category": "LLM systems",
+    "audit": "Apache-2.0; Python/C++/CUDA/Rust, Python 3.11–3.14. vllm CLI dispatches serve; OpenAI-compatible HTTP accepts chat/completion JSON and returns JSON/SSE. Deps: Torch 2.14, CUDA/native build. Test/build: pytest; setuptools/CMake. Needs GPU memory, CUDA driver, model weights; Hub access if remote. [LICENSE](https://github.com/vllm-project/vllm/blob/32a5b8bc8b30fc18d3874560309a08ce29b8eaa0/LICENSE) · [manifest/CLI](https://github.com/vllm-project/vllm/blob/32a5b8bc8b30fc18d3874560309a08ce29b8eaa0/pyproject.toml) · [main](https://github.com/vllm-project/vllm/blob/32a5b8bc8b30fc18d3874560309a08ce29b8eaa0/vllm/entrypoints/cli/main.py#L39-L47)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "ollama/ollama": {
+    "repo": "ollama/ollama",
+    "revision": "6f1fe30200629b1fe58bd3307e698ba2cfef65da",
+    "category": "LLM systems",
+    "audit": "MIT; Go plus C/C++/CMake backends. ollama serve starts API; GenerateHandler accepts JSON GenerateRequest (model/prompt/options), returns JSON or stream. Deps: Go, llama.cpp/backends. Test/build: go test ./... / go build ./.... Model files need disk; GPU optional by backend; server port and pull network as needed. [LICENSE](https://github.com/ollama/ollama/blob/6f1fe30200629b1fe58bd3307e698ba2cfef65da/LICENSE) · [go.mod](https://github.com/ollama/ollama/blob/6f1fe30200629b1fe58bd3307e698ba2cfef65da/go.mod) · [main](https://github.com/ollama/ollama/blob/6f1fe30200629b1fe58bd3307e698ba2cfef65da/main.go#L11-L13) · [handler](https://github.com/ollama/ollama/blob/6f1fe30200629b1fe58bd3307e698ba2cfef65da/server/routes.go#L319-L327)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "ggml-org/llama.cpp": {
+    "repo": "ggml-org/llama.cpp",
+    "revision": "fb89eb95f8936e56d5ca22241a37f5cb1075dadb",
+    "category": "LLM systems",
+    "audit": "MIT; C/C++/CMake, Python utilities. llama-server exposes /completion, /v1/completions, /v1/chat/completions: JSON prompt/messages -> JSON/SSE; also inference binaries/libraries. Deps: ggml/CMake and optional backends. Test/build: CMake configure/build with LLAMA_BUILD_TESTS=ON, then CTest. Needs GGUF model; GPU backend SDK/driver if enabled. [LICENSE](https://github.com/ggml-org/llama.cpp/blob/fb89eb95f8936e56d5ca22241a37f5cb1075dadb/LICENSE) · [CMake](https://github.com/ggml-org/llama.cpp/blob/fb89eb95f8936e56d5ca22241a37f5cb1075dadb/CMakeLists.txt) · [routes](https://github.com/ggml-org/llama.cpp/blob/fb89eb95f8936e56d5ca22241a37f5cb1075dadb/tools/server/server.cpp#L201-L210)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "sgl-project/sglang": {
+    "repo": "sgl-project/sglang",
+    "revision": "d13945b5875cd5d253fa3061b76fd200eebf7a76",
+    "category": "LLM systems",
+    "audit": "Apache-2.0; Python/Rust, Python 3.11+. sglang CLI launches server; run_server(server_args) selects HTTP/gRPC/encoder; OpenAI-compatible JSON -> generation JSON/stream. Deps: Torch, CUDA/NVCC, FlashInfer. Test/build: pytest; setuptools/Rust. GPU/driver and model weights; network for downloads. [LICENSE](https://github.com/sgl-project/sglang/blob/d13945b5875cd5d253fa3061b76fd200eebf7a76/LICENSE) · [Python manifest/CLI](https://github.com/sgl-project/sglang/blob/d13945b5875cd5d253fa3061b76fd200eebf7a76/python/pyproject.toml) · [source](https://github.com/sgl-project/sglang/blob/d13945b5875cd5d253fa3061b76fd200eebf7a76/python/sglang/launch_server.py#L20-L29)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "huggingface/transformers": {
+    "repo": "huggingface/transformers",
+    "revision": "4c65d3e7283797846c02152f6fcec1d8bc86823c",
+    "category": "LLM systems",
+    "audit": "Apache-2.0; Python with optional native backends. pipeline(task, model?, tokenizer?, ...) returns task-specific callable; text/image/audio input -> task-specific structured result. Deps: Hub, tokenizers, optional Torch/TF/JAX. Test/build: pytest tests; setuptools. CPU supported where model allows; accelerator runtime optional; Hub/gated model auth/network as needed. [LICENSE](https://github.com/huggingface/transformers/blob/4c65d3e7283797846c02152f6fcec1d8bc86823c/LICENSE) · [manifest](https://github.com/huggingface/transformers/blob/4c65d3e7283797846c02152f6fcec1d8bc86823c/pyproject.toml) · [pipeline](https://github.com/huggingface/transformers/blob/4c65d3e7283797846c02152f6fcec1d8bc86823c/src/transformers/pipelines/__init__.py#L469-L481)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "deepspeedai/DeepSpeed": {
+    "repo": "deepspeedai/DeepSpeed",
+    "revision": "be6e3cce7fa251ddeec759ddd3415981a56a5725",
+    "category": "LLM systems",
+    "audit": "Apache-2.0; Python/C++/CUDA. deepspeed.initialize(args, model, optimizer, model_parameters, training_data, ...) returns engine, optimizer, loader, scheduler. Deps: PyTorch/native ops. Test/build: pytest tests; setup.py. Torch must preexist for native compilation; GPU/CUDA and distributed ports/network for those modes. [LICENSE](https://github.com/deepspeedai/DeepSpeed/blob/be6e3cce7fa251ddeec759ddd3415981a56a5725/LICENSE) · [setup](https://github.com/deepspeedai/DeepSpeed/blob/be6e3cce7fa251ddeec759ddd3415981a56a5725/setup.py) · [initialize](https://github.com/deepspeedai/DeepSpeed/blob/be6e3cce7fa251ddeec759ddd3415981a56a5725/deepspeed/__init__.py#L440-L448)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "ml-explore/mlx": {
+    "repo": "ml-explore/mlx",
+    "revision": "5cb41f977edc3c907519e2769792936831c25ae0",
+    "category": "LLM systems",
+    "audit": "MIT; Python API backed by C++/Metal. mlx.nn.Linear maps arrays (..., in_dims) to (..., out_dims); no top-level CLI. Deps: CMake, setuptools, native MLX. Test/build: pytest configured for python/tests; CMake-backed package build. Apple Silicon/Metal accelerates; CPU fallback. [LICENSE](https://github.com/ml-explore/mlx/blob/5cb41f977edc3c907519e2769792936831c25ae0/LICENSE) · [pyproject](https://github.com/ml-explore/mlx/blob/5cb41f977edc3c907519e2769792936831c25ae0/pyproject.toml) · [Linear](https://github.com/ml-explore/mlx/blob/5cb41f977edc3c907519e2769792936831c25ae0/python/mlx/nn/layers/linear.py#L26-L40)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "unslothai/unsloth": {
+    "repo": "unslothai/unsloth",
+    "revision": "32bd904edcc27555336379f7c8b1acaedb177b00",
+    "category": "LLM systems",
+    "audit": "Apache-2.0; Python/Torch/Transformers and MLX paths. FastLanguageModel.from_pretrained(...) returns model/tokenizer pair; CLI entry unsloth. Deps: Transformers, Torch, PEFT/Hub and GPU/MLX integrations. Test/build: pytest tests; setuptools. CUDA GPU/memory for CUDA path; Hub network/auth for remote weights. [LICENSE](https://github.com/unslothai/unsloth/blob/32bd904edcc27555336379f7c8b1acaedb177b00/LICENSE) · [manifest/CLI](https://github.com/unslothai/unsloth/blob/32bd904edcc27555336379f7c8b1acaedb177b00/pyproject.toml) · [loader](https://github.com/unslothai/unsloth/blob/32bd904edcc27555336379f7c8b1acaedb177b00/unsloth/models/loader.py#L2366-L2378)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "flashinfer-ai/flashinfer": {
+    "repo": "flashinfer-ai/flashinfer",
+    "revision": "700e6ac93ecc9f9d2eeeb0e240cc98694b26e649",
+    "category": "LLM systems",
+    "audit": "Apache-2.0 with separately listed third-party licenses; Python/C++/CUDA. BatchDecodeWithPagedKVCacheWrapper accepts query and paged KV-cache tensors, runs decode attention into tensor output. CLI flashinfer is cache/tooling, not model server. Deps: TVM FFI, CUDA/NCCL. Test/build: pytest tests; custom setuptools backend. Requires CUDA GPU, compatible toolkit/compiler, caller-supplied GPU workspace/cache. [LICENSE](https://github.com/flashinfer-ai/flashinfer/blob/700e6ac93ecc9f9d2eeeb0e240cc98694b26e649/LICENSE) · [manifest](https://github.com/flashinfer-ai/flashinfer/blob/700e6ac93ecc9f9d2eeeb0e240cc98694b26e649/pyproject.toml) · [wrapper](https://github.com/flashinfer-ai/flashinfer/blob/700e6ac93ecc9f9d2eeeb0e240cc98694b26e649/flashinfer/decode.py#L1499-L1503) · [run](https://github.com/flashinfer-ai/flashinfer/blob/700e6ac93ecc9f9d2eeeb0e240cc98694b26e649/flashinfer/decode.py#L3730-L3738)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "triton-lang/triton": {
+    "repo": "triton-lang/triton",
+    "revision": "7b35e54aea340b84b74a02c2cbf010e385bea89e",
+    "category": "LLM systems",
+    "audit": "MIT; Python frontend with C++/LLVM runtime. @triton.jit turns a Python kernel into a JIT kernel; caller launches with grid/tensor/scalar args, writing output to supplied GPU buffers. Deps: CMake, Ninja, nanobind, LLVM. Test/build: pytest/unit tests; setuptools+CMake. GPU runtime/driver to run kernels; compiler backend toolchain to build. [LICENSE](https://github.com/triton-lang/triton/blob/7b35e54aea340b84b74a02c2cbf010e385bea89e/LICENSE) · [manifest](https://github.com/triton-lang/triton/blob/7b35e54aea340b84b74a02c2cbf010e385bea89e/pyproject.toml) · [jit](https://github.com/triton-lang/triton/blob/7b35e54aea340b84b74a02c2cbf010e385bea89e/python/triton/runtime/jit.py#L973-L991)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "NVIDIA/TensorRT-LLM": {
+    "repo": "NVIDIA/TensorRT-LLM",
+    "revision": "1782d5f2a58478877053a48a696bf5125db9fac7",
+    "category": "LLM systems",
+    "audit": "Apache-2.0 except explicitly listed binary/kernel directories under NVIDIA Software License Agreement; Python/C++/CUDA. LLM(model, ...) and generate(GenerationInputs, SamplingParams?) return RequestOutput(s). Deps: TensorRT, CUDA, Torch/native code. Test/build: pytest tests; setuptools/native build. Requires NVIDIA GPU, compatible driver/TensorRT and model weights. [LICENSE](https://github.com/NVIDIA/TensorRT-LLM/blob/1782d5f2a58478877053a48a696bf5125db9fac7/LICENSE) · [manifest](https://github.com/NVIDIA/TensorRT-LLM/blob/1782d5f2a58478877053a48a696bf5125db9fac7/pyproject.toml) · [generate](https://github.com/NVIDIA/TensorRT-LLM/blob/1782d5f2a58478877053a48a696bf5125db9fac7/tensorrt_llm/llmapi/llm.py#L861-L869) · [class](https://github.com/NVIDIA/TensorRT-LLM/blob/1782d5f2a58478877053a48a696bf5125db9fac7/tensorrt_llm/llmapi/llm.py#L2885-L2894)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "pytorch/ao": {
+    "repo": "pytorch/ao",
+    "revision": "3e2683f61744f8de603b58414ce5ef837eb593d9",
+    "category": "LLM systems",
+    "audit": "BSD-3-Clause; Python/PyTorch quantization. quantize_(model: torch.nn.Module, config: AOBaseConfig, ...) mutates model in place. Test/build: pytest test; setuptools. pyproject says Torch must already be installed and build uses --no-build-isolation; accelerator path needs matching driver. [LICENSE](https://github.com/pytorch/ao/blob/3e2683f61744f8de603b58414ce5ef837eb593d9/LICENSE) · [manifest](https://github.com/pytorch/ao/blob/3e2683f61744f8de603b58414ce5ef837eb593d9/pyproject.toml) · [quantize_](https://github.com/pytorch/ao/blob/3e2683f61744f8de603b58414ce5ef837eb593d9/torchao/quantization/quant_api.py#L292-L300)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "axolotl-ai-cloud/axolotl": {
+    "repo": "axolotl-ai-cloud/axolotl",
+    "revision": "96b794baccc552f3956a3a015692c20e5ac9f618",
+    "category": "LLM systems",
+    "audit": "Apache-2.0; Python 3.12+. axolotl train config.yml maps to Click train(config, launcher, cloud, sweep, ...); training writes checkpoints/metrics. Deps: Torch, Transformers, Accelerate, Datasets, TRL, PEFT. Test/build: pytest; setuptools. Training needs accelerator/memory and local data/output; Hub auth/network as needed. [LICENSE](https://github.com/axolotl-ai-cloud/axolotl/blob/96b794baccc552f3956a3a015692c20e5ac9f618/LICENSE) · [manifest/CLI](https://github.com/axolotl-ai-cloud/axolotl/blob/96b794baccc552f3956a3a015692c20e5ac9f618/pyproject.toml) · [train](https://github.com/axolotl-ai-cloud/axolotl/blob/96b794baccc552f3956a3a015692c20e5ac9f618/src/axolotl/cli/main.py#L113-L124)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "open-webui/open-webui": {
+    "repo": "open-webui/open-webui",
+    "revision": "8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4",
+    "category": "LLM systems",
+    "audit": "custom Open WebUI License with branding restrictions; Python backend plus TS/Svelte frontend. open-webui CLI serves FastAPI; POST /api/chat/completions accepts OpenAI-shaped JSON and returns JSON/stream. Deps: FastAPI, Uvicorn, Pydantic, auth/database/frontend. Test/build: pytest backend and frontend package scripts. Needs model endpoint/provider, persistent DB/data, host port, credentials. [LICENSE](https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/LICENSE) · [manifest/CLI](https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/pyproject.toml) · [app](https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/backend/open_webui/main.py#L611-L620) · [route](https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/backend/open_webui/main.py#L1098-L1105)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "huggingface/diffusers": {
+    "repo": "huggingface/diffusers",
+    "revision": "c15a6b0ebf732d8e2aa43784943769f1b8b14670",
+    "category": "LLM systems",
+    "audit": "Apache-2.0; Python/PyTorch. DiffusionPipeline.from_pretrained(repo_or_path, ...) loads a pipeline; task prompt/image/audio input yields task-specific typed output. Deps: Torch, Hub, optional Transformers/Accelerate. Test/build: pytest tests; setuptools. GPU recommended; weights need disk/memory and Hub network/auth unless local. [LICENSE](https://github.com/huggingface/diffusers/blob/c15a6b0ebf732d8e2aa43784943769f1b8b14670/LICENSE) · [manifest](https://github.com/huggingface/diffusers/blob/c15a6b0ebf732d8e2aa43784943769f1b8b14670/pyproject.toml) · [loader](https://github.com/huggingface/diffusers/blob/c15a6b0ebf732d8e2aa43784943769f1b8b14670/src/diffusers/pipelines/pipeline_utils.py#L639-L645)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "apache/spark": {
+    "repo": "apache/spark",
+    "revision": "f445487161d42e8e6548d0b1e9585df3723811b2",
+    "category": "Data engineering",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/apache/spark/blob/f445487161d42e8e6548d0b1e9585df3723811b2/LICENSE)). Runtime/deps: Scala/JVM with Java and Hadoop-facing modules; Maven reactor in [pom.xml](https://github.com/apache/spark/blob/f445487161d42e8e6548d0b1e9585df3723811b2/pom.xml). Surface: [SparkSubmit.main](https://github.com/apache/spark/blob/f445487161d42e8e6548d0b1e9585df3723811b2/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L1029) accepts app class/JAR, deploy options and app args and submits a distributed job; applications consume RDD/DataFrame/Dataset data and actions/write calls return results or persist output. Check: ./dev/run-tests. Needs JVM, cluster/network, writable temp/log paths, and access to input/output stores.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "apache/flink": {
+    "repo": "apache/flink",
+    "revision": "73016c44d024cff4bed0016aa67827cbf1df8da9",
+    "category": "Data engineering",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/apache/flink/blob/73016c44d024cff4bed0016aa67827cbf1df8da9/LICENSE)). Runtime/deps: Java/Scala on the JVM, Maven; root build pins supported JDKs and module tests in [pom.xml](https://github.com/apache/flink/blob/73016c44d024cff4bed0016aa67827cbf1df8da9/pom.xml). Surface: [CliFrontend.main](https://github.com/apache/flink/blob/73016c44d024cff4bed0016aa67827cbf1df8da9/flink-clients/src/main/java/org/apache/flink/client/cli/CliFrontend.java#L1320) dispatches job/run/list/cancel operations; DataStream/Table jobs take event streams or bounded sources and produce job status plus configured sinks. Check: ./mvnw test. Needs a configured local or remote cluster, network, and writable checkpoint/state storage.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "apache/iceberg": {
+    "repo": "apache/iceberg",
+    "revision": "a51e57f996cf1d8a22562fc60288cbb4da942fbd",
+    "category": "Data engineering",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/apache/iceberg/blob/a51e57f996cf1d8a22562fc60288cbb4da942fbd/LICENSE)). Runtime/deps: JVM library and connector modules; JDK 17 or 21 and Gradle in [build.gradle](https://github.com/apache/iceberg/blob/a51e57f996cf1d8a22562fc60288cbb4da942fbd/build.gradle). Surface: library only, no repository-level server CLI; [Catalog](https://github.com/apache/iceberg/blob/a51e57f996cf1d8a22562fc60288cbb4da942fbd/api/src/main/java/org/apache/iceberg/catalog/Catalog.java#L32) takes namespace/table identifiers and schemas for create/load/drop and returns table/catalog objects. Check: ./gradlew test. Needs the selected catalog implementation and credentials/permissions for its metadata and object-storage backends.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "apache/arrow": {
+    "repo": "apache/arrow",
+    "revision": "ac59924e8cc15edc0b9ea6ec9ec8718cee85134d",
+    "category": "Data engineering",
+    "audit": "License: Apache-2.0 ([LICENSE.txt](https://github.com/apache/arrow/blob/ac59924e8cc15edc0b9ea6ec9ec8718cee85134d/LICENSE.txt)). Runtime/deps: C++ core plus Python bindings; PyArrow uses scikit-build-core/CMake in [python/pyproject.toml](https://github.com/apache/arrow/blob/ac59924e8cc15edc0b9ea6ec9ec8718cee85134d/python/pyproject.toml). Surface: library, no general server CLI; [pyarrow.table](https://github.com/apache/arrow/blob/ac59924e8cc15edc0b9ea6ec9ec8718cee85134d/python/pyarrow/table.pxi#L6086) converts Python column data/names/schema to an in-memory Arrow Table (also RecordBatch/IPC APIs). Check: build the C++/Python package with CMake; pytest for the Python package. Needs compiler/CMake and memory; no service permission by default.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "apache/kafka": {
+    "repo": "apache/kafka",
+    "revision": "56d1eb871ee11c7fa5183184dc8b11a330c437f6",
+    "category": "Data engineering",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/apache/kafka/blob/56d1eb871ee11c7fa5183184dc8b11a330c437f6/LICENSE)). Runtime/deps: Java/Scala, Gradle; [build.gradle](https://github.com/apache/kafka/blob/56d1eb871ee11c7fa5183184dc8b11a330c437f6/build.gradle). Surface: [kafka.Kafka.main](https://github.com/apache/kafka/blob/56d1eb871ee11c7fa5183184dc8b11a330c437f6/core/src/main/scala/kafka/Kafka.scala#L73) starts a broker from properties; Producer/Consumer APIs accept topic-key-value records and return acknowledgements/records and offsets. Check: ./gradlew unitTest. Needs JVM, network listener ports, writable log directories, and broker security configuration.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "apache/beam": {
+    "repo": "apache/beam",
+    "revision": "f3b32c2b826c5a8a2016c8e0a18b7b277733f159",
+    "category": "Data engineering",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/apache/beam/blob/f3b32c2b826c5a8a2016c8e0a18b7b277733f159/LICENSE)). Runtime/deps: multi-SDK project (Java, Python, Go); Gradle root build in [build.gradle.kts](https://github.com/apache/beam/blob/f3b32c2b826c5a8a2016c8e0a18b7b277733f159/build.gradle.kts). Surface: SDK library, no single repo service; Python [Pipeline.run](https://github.com/apache/beam/blob/f3b32c2b826c5a8a2016c8e0a18b7b277733f159/sdks/python/apache_beam/pipeline.py#L562) executes a transform DAG over PCollections and returns PipelineResult; runner determines sinks/results. Check: ./gradlew test (SDK-specific tests may use their language runner). Needs a selected runner; non-local runners need their service credentials, network and storage.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "pola-rs/polars": {
+    "repo": "pola-rs/polars",
+    "revision": "f6852baeafd9b3462ee51b79b5efa3a690352edd",
+    "category": "Data engineering",
+    "audit": "License: MIT ([LICENSE](https://github.com/pola-rs/polars/blob/f6852baeafd9b3462ee51b79b5efa3a690352edd/LICENSE)). Runtime/deps: Rust workspace with Arrow/dataframe crates and a CLI in [Cargo.toml](https://github.com/pola-rs/polars/blob/f6852baeafd9b3462ee51b79b5efa3a690352edd/Cargo.toml). Surface: [polars-cli main](https://github.com/pola-rs/polars/blob/f6852baeafd9b3462ee51b79b5efa3a690352edd/crates/polars-cli/src/main.rs#L50) reads its CLI input/script and prints a tabular result; Rust library APIs operate on DataFrame/LazyFrame and return frames or write files. Check: cargo test --workspace. Needs local file access; remote/cloud sources require their enabled feature and credentials.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "duckdb/duckdb": {
+    "repo": "duckdb/duckdb",
+    "revision": "963fdefcd1046f08835a685cf7ededad2c471994",
+    "category": "Data engineering",
+    "audit": "License: MIT ([LICENSE](https://github.com/duckdb/duckdb/blob/963fdefcd1046f08835a685cf7ededad2c471994/LICENSE)). Runtime/deps: C++/CMake database core and shell. Surface: [shell main](https://github.com/duckdb/duckdb/blob/963fdefcd1046f08835a685cf7ededad2c471994/tools/shell/shell_main.cpp#L12) accepts SQL/file/database arguments; Connection query APIs return query results and can persist tables in a local database file. Check/build: CMake configure/build, then the built unit-test target. Needs local disk for database files; extensions and remote sources may need network.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "ClickHouse/ClickHouse": {
+    "repo": "ClickHouse/ClickHouse",
+    "revision": "55ea23c4d8a1165ab8ed70fa7f61c0e62d7ad62b",
+    "category": "Data engineering",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/ClickHouse/ClickHouse/blob/55ea23c4d8a1165ab8ed70fa7f61c0e62d7ad62b/LICENSE)). Runtime/deps: C++/CMake, bundled server/client applications. Surface: [program dispatcher](https://github.com/ClickHouse/ClickHouse/blob/55ea23c4d8a1165ab8ed70fa7f61c0e62d7ad62b/programs/main.cpp#L648) dispatches client/server commands; SQL over native or HTTP protocols returns tabular results and writes database parts. Check/build: CMake build and ctest. Needs writable data/log paths, ports, sufficient memory/disk, and credentials for remote storage.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "dbt-labs/dbt-core": {
+    "repo": "dbt-labs/dbt-core",
+    "revision": "b0c589603a98a6966d301aa50fc751b074e0938a",
+    "category": "Data engineering",
+    "audit": "License: Apache-2.0 ([LICENSE at current repo name](https://github.com/dbt-labs/dbt/blob/b0c589603a98a6966d301aa50fc751b074e0938a/LICENSE)). Runtime/deps: the pinned revision is a Rust workspace, not the older Python-only layout; root [Cargo.toml](https://github.com/dbt-labs/dbt/blob/b0c589603a98a6966d301aa50fc751b074e0938a/Cargo.toml) and dbt CLI crate manifest confirm it. Surface: [dbt CLI main](https://github.com/dbt-labs/dbt/blob/b0c589603a98a6966d301aa50fc751b074e0938a/crates/dbt-sa-cli/src/main.rs#L11) parses dbt commands; project models/config and warehouse SQL yield compiled/run relations plus manifest/run artifacts. Check/build: cargo test --workspace. Needs project/profile file access, warehouse adapter, DB credentials and network.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "dagster-io/dagster": {
+    "repo": "dagster-io/dagster",
+    "revision": "0706cc7f933f825ea3f66187156b1164620a7df9",
+    "category": "Data engineering",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/dagster-io/dagster/blob/0706cc7f933f825ea3f66187156b1164620a7df9/LICENSE)). Runtime/deps: Python package family in [pyproject.toml](https://github.com/dagster-io/dagster/blob/0706cc7f933f825ea3f66187156b1164620a7df9/pyproject.toml), with Click CLI and web UI. Surface: [CLI main](https://github.com/dagster-io/dagster/blob/0706cc7f933f825ea3f66187156b1164620a7df9/python_modules/dagster/dagster/_cli/__init__.py#L49) starts commands such as code server; jobs/ops/assets take configured resources and materialize outputs/events. Check: pytest python_modules/dagster. Needs user code locations, metadata/event storage and permissions for each resource integration.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "apache/airflow": {
+    "repo": "apache/airflow",
+    "revision": "0aa8d5533248d6982ff584f0a1bd6e572ce1bfe1",
+    "category": "Data engineering",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/apache/airflow/blob/0aa8d5533248d6982ff584f0a1bd6e572ce1bfe1/LICENSE)). Runtime/deps: Python package with provider extras; console script maps to airflow.__main__:main in [pyproject.toml](https://github.com/apache/airflow/blob/0aa8d5533248d6982ff584f0a1bd6e572ce1bfe1/pyproject.toml#L69). Surface: [CLI main](https://github.com/apache/airflow/blob/0aa8d5533248d6982ff584f0a1bd6e572ce1bfe1/airflow-core/src/airflow/__main__.py#L41) and scheduler/webserver consume Python DAG/task definitions and emit task state, logs and metadata. Check: breeze testing tests. Needs metadata DB, executor/workers, broker for distributed executors, writable logs, and network/credentials for providers.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "PrefectHQ/prefect": {
+    "repo": "PrefectHQ/prefect",
+    "revision": "e39064a660db1ded9abe9f76f87e3f0f5a6c6884",
+    "category": "Data engineering",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/PrefectHQ/prefect/blob/e39064a660db1ded9abe9f76f87e3f0f5a6c6884/LICENSE)). Runtime/deps: Python, Pydantic/FastAPI/SQLAlchemy integrations and CLI script in [pyproject.toml](https://github.com/PrefectHQ/prefect/blob/e39064a660db1ded9abe9f76f87e3f0f5a6c6884/pyproject.toml). Surface: [module entrypoint](https://github.com/PrefectHQ/prefect/blob/e39064a660db1ded9abe9f76f87e3f0f5a6c6884/src/prefect/__main__.py#L1) calls the CLI app; @flow/@task functions accept Python values and return task outputs/states. Check: uv run pytest. Needs API/server database for orchestration, worker process, and configured credentials/network for remote tasks.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "dlt-hub/dlt": {
+    "repo": "dlt-hub/dlt",
+    "revision": "28bbd7e7d34b4365cd6f2db048624e3adbdb3361",
+    "category": "Data engineering",
+    "audit": "License: Apache-2.0 ([LICENSE.txt](https://github.com/dlt-hub/dlt/blob/28bbd7e7d34b4365cd6f2db048624e3adbdb3361/LICENSE.txt)). Runtime/deps: Python loading library; CLI script and optional destination clients in [pyproject.toml](https://github.com/dlt-hub/dlt/blob/28bbd7e7d34b4365cd6f2db048624e3adbdb3361/pyproject.toml). Surface: [module entrypoint](https://github.com/dlt-hub/dlt/blob/28bbd7e7d34b4365cd6f2db048624e3adbdb3361/dlt/__main__.py#L1) invokes CLI; pipeline/source/resource APIs accept iterable records and schemas, then emit load packages/state in configured destinations. Check: uv run pytest. Needs source/destination network access, secrets, and writable local state/workspace.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "great-expectations/great_expectations": {
+    "repo": "great-expectations/great_expectations",
+    "revision": "8af0e83b93a538f6a7e6438efdaa892ad2fb4f00",
+    "category": "Data engineering",
+    "audit": "License: Apache-2.0 ([LICENSE at current repo name](https://github.com/fivetran/great_expectations/blob/8af0e83b93a538f6a7e6438efdaa892ad2fb4f00/LICENSE)). Runtime/deps: Python with pandas/SQLAlchemy and optional execution-engine integrations; [pyproject.toml](https://github.com/fivetran/great_expectations/blob/8af0e83b93a538f6a7e6438efdaa892ad2fb4f00/pyproject.toml) and setup metadata. Surface: [CLI main(argv)](https://github.com/fivetran/great_expectations/blob/8af0e83b93a538f6a7e6438efdaa892ad2fb4f00/great_expectations/__main__.py#L96) dispatches commands; Validator/Checkpoint inputs are batches plus expectation suites and outputs are validation results/actions. Check: pytest. Needs datasource access, local project/config writes, and DB/object-store credentials for configured backends.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "pgvector/pgvector": {
+    "repo": "pgvector/pgvector",
+    "revision": "e0ad4e01eb0177d3f2506463f80a28d244bf8779",
+    "category": "Databases & search",
+    "audit": "License: PostgreSQL License ([LICENSE](https://github.com/pgvector/pgvector/blob/e0ad4e01eb0177d3f2506463f80a28d244bf8779/LICENSE)). Runtime/deps: C extension loaded by PostgreSQL; Makefile links PostgreSQL headers and regression tests. Surface: [_PG_init](https://github.com/pgvector/pgvector/blob/e0ad4e01eb0177d3f2506463f80a28d244bf8779/src/vector.c#L52) registers extension types/operators; SQL vector literals and distance/index operators produce numeric distances and ranked rows ([SQL API](https://github.com/pgvector/pgvector/blob/e0ad4e01eb0177d3f2506463f80a28d244bf8779/sql/vector.sql)). Check: make installcheck. Needs matching PostgreSQL server/dev headers; installation and CREATE EXTENSION require server filesystem/package permissions (often database superuser for extension creation).",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "qdrant/qdrant": {
+    "repo": "qdrant/qdrant",
+    "revision": "59dc45d1027ff33546093a6448b28a53d719544b",
+    "category": "Databases & search",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/qdrant/qdrant/blob/59dc45d1027ff33546093a6448b28a53d719544b/LICENSE)). Runtime/deps: Rust service, Tokio/Tonic and storage crates in [Cargo.toml](https://github.com/qdrant/qdrant/blob/59dc45d1027ff33546093a6448b28a53d719544b/Cargo.toml). Surface: [main](https://github.com/qdrant/qdrant/blob/59dc45d1027ff33546093a6448b28a53d719544b/src/main.rs#L379) launches the peer/server; REST/gRPC point APIs accept IDs, vectors and payloads and return points/search hits. Check: cargo test --workspace. Needs writable storage volume, API ports, and optional auth/TLS configuration.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "milvus-io/milvus": {
+    "repo": "milvus-io/milvus",
+    "revision": "bc3b307a80f1baf6c99bda58ac765ebeff95d4fa",
+    "category": "Databases & search",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/milvus-io/milvus/blob/bc3b307a80f1baf6c99bda58ac765ebeff95d4fa/LICENSE)). Runtime/deps: Go entrypoint plus C++ core and service modules; [go.mod](https://github.com/milvus-io/milvus/blob/bc3b307a80f1baf6c99bda58ac765ebeff95d4fa/go.mod). Surface: [cmd main](https://github.com/milvus-io/milvus/blob/bc3b307a80f1baf6c99bda58ac765ebeff95d4fa/cmd/main.go#L26) dispatches standalone/cluster commands; collection schemas, scalar fields and vectors go in, query/search results come out over SDK/gRPC APIs. Check: make test. Needs persistent storage and network; distributed deployments also need their configured metadata, message-queue and object-storage services.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "weaviate/weaviate": {
+    "repo": "weaviate/weaviate",
+    "revision": "61bce215508628708407b79e6e7358c02aa3ecde",
+    "category": "Databases & search",
+    "audit": "License: BSD-3-Clause for files outside wl; wl subtree is separately licensed ([LICENSE](https://github.com/weaviate/weaviate/blob/61bce215508628708407b79e6e7358c02aa3ecde/LICENSE)). Runtime/deps: Go service, gRPC/HTTP and optional modules in [go.mod](https://github.com/weaviate/weaviate/blob/61bce215508628708407b79e6e7358c02aa3ecde/go.mod). Surface: [server main](https://github.com/weaviate/weaviate/blob/61bce215508628708407b79e6e7358c02aa3ecde/cmd/weaviate-server/main.go#L29) configures/serves REST API; object/schema/vector inputs yield object, GraphQL and vector-search results. Check: go test ./... . Needs writable data path and HTTP/gRPC ports; external vectorizer modules need their own network/keys.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "chroma-core/chroma": {
+    "repo": "chroma-core/chroma",
+    "revision": "de23e66316caa9edbc571427c9d9e617a8abf458",
+    "category": "Databases & search",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/chroma-core/chroma/blob/de23e66316caa9edbc571427c9d9e617a8abf458/LICENSE)). Runtime/deps: Python API with Rust bindings, FastAPI/Uvicorn and Maturin in [pyproject.toml](https://github.com/chroma-core/chroma/blob/de23e66316caa9edbc571427c9d9e617a8abf458/pyproject.toml). Surface: [CLI app](https://github.com/chroma-core/chroma/blob/de23e66316caa9edbc571427c9d9e617a8abf458/chromadb/cli/cli.py#L48) starts/dispatches CLI; Client/Collection accepts ids, documents, embeddings and metadata and returns IDs, distances and metadata from queries. Check: pytest. Needs writable persistence directory and server port; embedding providers may need model files/network.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "redis/redis": {
+    "repo": "redis/redis",
+    "revision": "adc59568d403fb2cfb8b5bb6c80ba7bf979b57e7",
+    "category": "Databases & search",
+    "audit": "License: Redis 8 contribution code is tri-licensed RSALv2, SSPLv1 or AGPLv3; older files/releases may be BSD-3-Clause ([LICENSE.txt](https://github.com/redis/redis/blob/adc59568d403fb2cfb8b5bb6c80ba7bf979b57e7/LICENSE.txt)). Runtime/deps: C server and Makefile build. Surface: [server main](https://github.com/redis/redis/blob/adc59568d403fb2cfb8b5bb6c80ba7bf979b57e7/src/server.c#L8479) starts RESP service; commands take keys/values/streams and return protocol replies, with optional persistence. Check: make test. Needs listening port, memory, writable persistence/log paths, and configured ACL/auth.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "postgres/postgres": {
+    "repo": "postgres/postgres",
+    "revision": "38938db4fe459518cf5bf8c7a86601a86087d967",
+    "category": "Databases & search",
+    "audit": "License: PostgreSQL License, verified in [COPYRIGHT](https://github.com/postgres/postgres/blob/38938db4fe459518cf5bf8c7a86601a86087d967/COPYRIGHT). Runtime/deps: C server/client libraries; Meson build in [meson.build](https://github.com/postgres/postgres/blob/38938db4fe459518cf5bf8c7a86601a86087d967/meson.build). Surface: [postgres main](https://github.com/postgres/postgres/blob/38938db4fe459518cf5bf8c7a86601a86087d967/src/backend/main/main.c#L71) dispatches server/backend modes; SQL over wire protocol returns rows/status and commits persisted data. Check/build: meson compile -C build; meson test -C build. Needs a writable data directory owned by the service user and configured network/auth; runtime should use a non-root service account.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "mongodb/mongo": {
+    "repo": "mongodb/mongo",
+    "revision": "9bdaf60de172e582c5150ad4ad1724661c51b93a",
+    "category": "Databases & search",
+    "audit": "License: SSPL v1 for the Community server ([LICENSE-Community.txt](https://github.com/mongodb/mongo/blob/9bdaf60de172e582c5150ad4ad1724661c51b93a/LICENSE-Community.txt)). Runtime/deps: C++ server, SCons build system and BSON/wire protocol. Surface: [mongod_main](https://github.com/mongodb/mongo/blob/9bdaf60de172e582c5150ad4ad1724661c51b93a/src/mongo/db/mongod_main.cpp#L2135) starts the database process; BSON CRUD/query documents return matched documents and write results. Check/build: python3 buildscripts/scons.py mongod; test with the SCons test harness. Needs data/log directory permissions, network bind/auth/TLS configuration and non-root runtime.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "etcd-io/etcd": {
+    "repo": "etcd-io/etcd",
+    "revision": "ebc79446e22b1771bc940bc5833cb7f5ecf01383",
+    "category": "Databases & search",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/etcd-io/etcd/blob/ebc79446e22b1771bc940bc5833cb7f5ecf01383/LICENSE)). Runtime/deps: Go/gRPC; [go.mod](https://github.com/etcd-io/etcd/blob/ebc79446e22b1771bc940bc5833cb7f5ecf01383/go.mod). Surface: [server main](https://github.com/etcd-io/etcd/blob/ebc79446e22b1771bc940bc5833cb7f5ecf01383/server/main.go#L30) starts etcd; etcdctl/client key-value, lease and watch requests return revisions, values and events. Check: go test ./... . Needs persistent data directory, client/peer ports, and TLS certificates if secure cluster mode is enabled.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "cockroachdb/cockroach": {
+    "repo": "cockroachdb/cockroach",
+    "revision": "11147ab57483aac4cbd8bf18193ff0492f409db6",
+    "category": "Databases & search",
+    "audit": "License: CockroachDB Software License (custom terms; license-key/non-production limits stated in [LICENSE](https://github.com/cockroachdb/cockroach/blob/11147ab57483aac4cbd8bf18193ff0492f409db6/LICENSE)). Runtime/deps: Go binary plus SQL/RPC cluster services; [go.mod](https://github.com/cockroachdb/cockroach/blob/11147ab57483aac4cbd8bf18193ff0492f409db6/go.mod). Surface: [CLI Main](https://github.com/cockroachdb/cockroach/blob/11147ab57483aac4cbd8bf18193ff0492f409db6/pkg/cli/cli.go#L55) dispatches server and SQL commands; SQL/transactions return rows and transaction status. Check: go test ./pkg/cli. Needs cluster ports, persistent disk and TLS/cert configuration for secure deployments; license key for applicable use.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "pingcap/tidb": {
+    "repo": "pingcap/tidb",
+    "revision": "0a1dcb4f6b886d7b3327a119eff2cfbbc33d465d",
+    "category": "Databases & search",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/pingcap/tidb/blob/0a1dcb4f6b886d7b3327a119eff2cfbbc33d465d/LICENSE)). Runtime/deps: Go SQL server, TiKV/PD client dependencies in [go.mod](https://github.com/pingcap/tidb/blob/0a1dcb4f6b886d7b3327a119eff2cfbbc33d465d/go.mod). Surface: [tidb-server main](https://github.com/pingcap/tidb/blob/0a1dcb4f6b886d7b3327a119eff2cfbbc33d465d/cmd/tidb-server/main.go#L416) starts MySQL-compatible service; SQL protocol inputs return rows/status. Check: go test ./... . Needs TiKV/PD endpoints for distributed storage, MySQL port, persistent storage and TLS/auth settings.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "supabase/supabase": {
+    "repo": "supabase/supabase",
+    "revision": "a999533493fb15e2699f280eb032a0816e060b5a",
+    "category": "Databases & search",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/supabase/supabase/blob/a999533493fb15e2699f280eb032a0816e060b5a/LICENSE)). Runtime/deps: TypeScript/Node, pnpm/Turbo workspace; [root package.json](https://github.com/supabase/supabase/blob/a999533493fb15e2699f280eb032a0816e060b5a/package.json) and Studio package. Surface: this repository includes the Studio web app, not a single database server binary; [Studio start instance](https://github.com/supabase/supabase/blob/a999533493fb15e2699f280eb032a0816e060b5a/apps/studio/start.ts#L60) configures TanStack Start request/server functions, and routes accept HTTP/UI requests and return pages/API responses. Check: pnpm --filter studio test/build. Needs Node memory (dev script reserves 8 GB), Supabase API URL/keys and network access to the deployed/local backend.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "meilisearch/meilisearch": {
+    "repo": "meilisearch/meilisearch",
+    "revision": "0c7f8f472f1ab978256a83c4825899bd53cba075",
+    "category": "Databases & search",
+    "audit": "License: mixed: MIT base, BSL-1.1 EE paths, and OpenLDAP for the LMDB connector ([LICENSE](https://github.com/meilisearch/meilisearch/blob/0c7f8f472f1ab978256a83c4825899bd53cba075/LICENSE)). Runtime/deps: Rust/Actix server and LMDB in [Cargo.toml](https://github.com/meilisearch/meilisearch/blob/0c7f8f472f1ab978256a83c4825899bd53cba075/Cargo.toml). Surface: [async main](https://github.com/meilisearch/meilisearch/blob/0c7f8f472f1ab978256a83c4825899bd53cba075/crates/meilisearch/src/main.rs#L79) builds/starts HTTP server; JSON document batches and search queries yield task IDs and ranked hits. Check: cargo test --workspace. Needs data directory, HTTP port and master/API key; optional remote embedding providers need credentials/network.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "Typesense/typesense": {
+    "repo": "Typesense/typesense",
+    "revision": "107fca9068542f5abc12c524b359c4a9d7389b1a",
+    "category": "Databases & search",
+    "audit": "License: GPL-3.0 ([LICENSE.txt](https://github.com/Typesense/typesense/blob/107fca9068542f5abc12c524b359c4a9d7389b1a/LICENSE.txt)). Runtime/deps: C++/CMake with bundled external dependency builds in [CMakeLists.txt](https://github.com/Typesense/typesense/blob/107fca9068542f5abc12c524b359c4a9d7389b1a/CMakeLists.txt). Surface: [main](https://github.com/Typesense/typesense/blob/107fca9068542f5abc12c524b359c4a9d7389b1a/src/main/main.cpp#L13) starts server; collection schemas and JSON docs/search requests return indexed/search-hit JSON. Check/build: CMake build and ctest. Needs persistent data path, HTTP port and API key; build may fetch bundled dependencies.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "elastic/elasticsearch": {
+    "repo": "elastic/elasticsearch",
+    "revision": "5a9caa10234cc9584875c6824bad22e510ff11d7",
+    "category": "Databases & search",
+    "audit": "License: per-file triple AGPLv3/SSPLv1/Elastic-2.0 by default, with Apache-compatible or Elastic-only files identified by headers ([LICENSE.txt](https://github.com/elastic/elasticsearch/blob/5a9caa10234cc9584875c6824bad22e510ff11d7/LICENSE.txt)). Runtime/deps: Java/Gradle server with Lucene; [build.gradle](https://github.com/elastic/elasticsearch/blob/5a9caa10234cc9584875c6824bad22e510ff11d7/build.gradle). Surface: [Elasticsearch.main](https://github.com/elastic/elasticsearch/blob/5a9caa10234cc9584875c6824bad22e510ff11d7/server/src/main/java/org/elasticsearch/bootstrap/Elasticsearch.java#L94) starts the node; REST JSON index/search documents return hits/aggregations. Check: ./gradlew test. Needs JVM/heap, writable data path, network, and bootstrap/security configuration; run as non-root.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "kubernetes/kubernetes": {
+    "repo": "kubernetes/kubernetes",
+    "revision": "61b3841fb8dc311affbbc448a5a98760ee44a363",
+    "category": "Cloud infrastructure",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/kubernetes/kubernetes/blob/61b3841fb8dc311affbbc448a5a98760ee44a363/LICENSE)). Runtime: Go 1.27. Callable `app.NewAPIServerCommand() *cobra.Command` ([server.go, L74](https://github.com/kubernetes/kubernetes/blob/61b3841fb8dc311affbbc448a5a98760ee44a363/cmd/kube-apiserver/app/server.go#L74)); CLI flags/options and cluster config start the API server, which serves HTTP/REST and watch streams. Deps: Cobra, Kubernetes apiserver/client-go, etcd, gRPC/protobuf ([go.mod](https://github.com/kubernetes/kubernetes/blob/61b3841fb8dc311affbbc448a5a98760ee44a363/go.mod)). Build/test: `make WHAT=cmd/kube-apiserver`, `make test` (Makefile defines build/test targets). Needs: cluster/network; kubelet/container runtime and elevated privileges for full integration/e2e paths.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "docker/compose": {
+    "repo": "docker/compose",
+    "revision": "051fa5e1c71ba3e3e97d99b890c2620ef40b4f0c",
+    "category": "Cloud infrastructure",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/docker/compose/blob/051fa5e1c71ba3e3e97d99b890c2620ef40b4f0c/LICENSE)). Runtime: Go 1.26; Docker CLI plugin. Callable `main` → `pluginMain` → Cobra root command ([cmd/main.go, L38, L85](https://github.com/docker/compose/blob/051fa5e1c71ba3e3e97d99b890c2620ef40b4f0c/cmd/main.go#L38)); argv plus Compose YAML/env become container/network operations and CLI text/exit status. Deps: Docker CLI, Compose spec, Moby/containerd, Cobra ([go.mod](https://github.com/docker/compose/blob/051fa5e1c71ba3e3e97d99b890c2620ef40b4f0c/go.mod)). Build/test: `go build ./...`, `go test ./...`. Needs: Docker daemon/socket for actual compose up/down; registry/network for image pulls.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "containerd/containerd": {
+    "repo": "containerd/containerd",
+    "revision": "a7eb7e606585e0ff68ba6d6b8baa08fe5a368cf3",
+    "category": "Cloud infrastructure",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/containerd/containerd/blob/a7eb7e606585e0ff68ba6d6b8baa08fe5a368cf3/LICENSE)). Runtime: Go 1.25. CLI/server entry `cmd/containerd/main.main` ([main.go, L29](https://github.com/containerd/containerd/blob/a7eb7e606585e0ff68ba6d6b8baa08fe5a368cf3/cmd/containerd/main.go#L29)); flags/config drive a gRPC container runtime daemon; `ctr` is a separate CLI (`cmd/ctr/main.go`). Deps: gRPC/protobuf, OCI image/runtime specs, runc shims, containerd API ([go.mod](https://github.com/containerd/containerd/blob/a7eb7e606585e0ff68ba6d6b8baa08fe5a368cf3/go.mod)). Build/test: `make`, `make test` (or `go test ./...`). Needs: Linux namespaces, cgroups, mounts and usually root; Windows/macOS support is narrower.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "hashicorp/terraform": {
+    "repo": "hashicorp/terraform",
+    "revision": "ff79b3b490ca06ec4acc0003212f46a0e89c9008",
+    "category": "Cloud infrastructure",
+    "audit": "License: Business Source License 1.1 with an additional use grant; changes to MPL-2.0 on each licensed version’s change date ([LICENSE](https://github.com/hashicorp/terraform/blob/ff79b3b490ca06ec4acc0003212f46a0e89c9008/LICENSE)). Runtime: Go 1.27. `main`/`realMain` dispatch the CLI ([main.go, L53, L57](https://github.com/hashicorp/terraform/blob/ff79b3b490ca06ec4acc0003212f46a0e89c9008/main.go#L53)); argv, `.tf`/HCL and variable inputs produce plan/state/output data and provider RPCs. Deps: HCL, go-plugin, go-cty, HashiCorp provider/backends, OpenTelemetry ([go.mod](https://github.com/hashicorp/terraform/blob/ff79b3b490ca06ec4acc0003212f46a0e89c9008/go.mod)). Build/test: `go build ./...`, `go test ./...`. Needs: provider/backend network and credentials when using remote providers/state; no special hardware.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "pulumi/pulumi": {
+    "repo": "pulumi/pulumi",
+    "revision": "e3d0a4128163f9d42ebd5671bc873e28b31582b5",
+    "category": "Cloud infrastructure",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/pulumi/pulumi/blob/e3d0a4128163f9d42ebd5671bc873e28b31582b5/LICENSE)). Runtime: Go CLI plus language-host/plugin ecosystem. `pkg/cmd/pulumi/main.main` starts CLI ([main.go, L60](https://github.com/pulumi/pulumi/blob/e3d0a4128163f9d42ebd5671bc873e28b31582b5/pkg/cmd/pulumi/main.go#L60)); stack/project files and argv yield preview/update/destroy plans, state and provider calls. Deps: Go modules, gRPC/protobuf, provider plugins and language runtimes ([go.mod](https://github.com/pulumi/pulumi/blob/e3d0a4128163f9d42ebd5671bc873e28b31582b5/go.mod)). Build/test: `go build ./...`, `go test ./...`. Needs: cloud/provider credentials and network; target-specific language runtimes.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "ansible/ansible": {
+    "repo": "ansible/ansible",
+    "revision": "c27ae0968dfa143a908519e396b89db35d1a12bd",
+    "category": "Cloud infrastructure",
+    "audit": "License: GPL-3.0 ([COPYING](https://github.com/ansible/ansible/blob/c27ae0968dfa143a908519e396b89db35d1a12bd/COPYING)). Runtime: Python. Callable `bin/ansible-playbook` `PlaybookCLI.run()`/`main(args)` ([entry script, L88, L229](https://github.com/ansible/ansible/blob/c27ae0968dfa143a908519e396b89db35d1a12bd/bin/ansible-playbook#L88)); YAML playbook + inventory/vars → remote task results and changed-host output. Deps: Python, PyYAML, Jinja2 and controller-side connection/collection plugins ([pyproject.toml](https://github.com/ansible/ansible/blob/c27ae0968dfa143a908519e396b89db35d1a12bd/pyproject.toml)). Build/test: `python -m pip install -e .`; `ansible-test units` / `ansible-test sanity`. Needs: SSH/WinRM and target credentials; `become` or system permissions when tasks require them.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "helm/helm": {
+    "repo": "helm/helm",
+    "revision": "b7d816c989077db831c8a6b7f80bd7f4fe7fd71b",
+    "category": "Cloud infrastructure",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/helm/helm/blob/b7d816c989077db831c8a6b7f80bd7f4fe7fd71b/LICENSE)). Runtime: Go. CLI `cmd/helm/helm.main` ([helm.go, L31](https://github.com/helm/helm/blob/b7d816c989077db831c8a6b7f80bd7f4fe7fd71b/cmd/helm/helm.go#L31)); chart/archive/repository and values inputs → rendered manifests, release state or Kubernetes API calls. Deps: Cobra, Kubernetes client libraries, chart/YAML tooling ([go.mod](https://github.com/helm/helm/blob/b7d816c989077db831c8a6b7f80bd7f4fe7fd71b/go.mod)). Build/test: `go build ./...`, `go test ./...`. Needs: kubeconfig/cluster for install/upgrade; registry/repository network for chart pulls.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "argoproj/argo-cd": {
+    "repo": "argoproj/argo-cd",
+    "revision": "afca940b99eef84f44618ef3f57b50320ae827da",
+    "category": "Cloud infrastructure",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/argoproj/argo-cd/blob/afca940b99eef84f44618ef3f57b50320ae827da/LICENSE)). Runtime: Go CLI, API server and controllers. `commands.NewCommand() *cobra.Command` wires CLI ([root.go, L33](https://github.com/argoproj/argo-cd/blob/afca940b99eef84f44618ef3f57b50320ae827da/cmd/argocd/commands/root.go#L33)); argv, app/project specs and Git sources → RPC/API responses and Kubernetes reconciliation. Deps: Cobra, Kubernetes APIs, gRPC, Git and repo-server components ([go.mod](https://github.com/argoproj/argo-cd/blob/afca940b99eef84f44618ef3f57b50320ae827da/go.mod)). Build/test: `go build ./...`, `go test ./...`. Needs: Kubernetes cluster/RBAC, Git and registry/network credentials.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "fluxcd/flux2": {
+    "repo": "fluxcd/flux2",
+    "revision": "9cc17d9339616a8589e1e97108466bbd5dfacfd1",
+    "category": "Cloud infrastructure",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/fluxcd/flux2/blob/9cc17d9339616a8589e1e97108466bbd5dfacfd1/LICENSE)). Runtime: Go CLI plus Kubernetes controllers. `cmd/flux/main.main` ([main.go, L191](https://github.com/fluxcd/flux2/blob/9cc17d9339616a8589e1e97108466bbd5dfacfd1/cmd/flux/main.go#L191)); command flags and Git/OCI/Kubernetes references → CLI output and reconciled cluster objects. Deps: Cobra, Kubernetes/controller-runtime, Flux APIs and source clients ([go.mod](https://github.com/fluxcd/flux2/blob/9cc17d9339616a8589e1e97108466bbd5dfacfd1/go.mod)). Build/test: `make build`, `make test` (Go module commands also apply). Needs: cluster/RBAC, network, and repository/registry credentials.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "caddyserver/caddy": {
+    "repo": "caddyserver/caddy",
+    "revision": "5d7ae8cad6598afddddab8fe68dcae058d67b0d6",
+    "category": "Cloud infrastructure",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/caddyserver/caddy/blob/5d7ae8cad6598afddddab8fe68dcae058d67b0d6/LICENSE)). Runtime: Go. Binary `cmd/caddy/main.main` and Caddy command dispatch ([main.go, L40](https://github.com/caddyserver/caddy/blob/5d7ae8cad6598afddddab8fe68dcae058d67b0d6/cmd/caddy/main.go#L40)); Caddyfile/JSON and flags → HTTP/TLS proxy service, admin API and logs. Deps: Caddy modules, CertMagic, Go networking ([go.mod](https://github.com/caddyserver/caddy/blob/5d7ae8cad6598afddddab8fe68dcae058d67b0d6/go.mod)). Build/test: `go build ./cmd/caddy`, `go test ./...`. Needs: filesystem access for config/cert storage; ports 80/443 need privilege or capability on Unix; ACME needs network.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "envoyproxy/envoy": {
+    "repo": "envoyproxy/envoy",
+    "revision": "8e992fc377eeabe40b5e70ae770b85c925113321",
+    "category": "Cloud infrastructure",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/envoyproxy/envoy/blob/8e992fc377eeabe40b5e70ae770b85c925113321/LICENSE)). Runtime: C++ proxy, built with Bazel. `source/exe/main.cc::main(int argc, char** argv)` ([main.cc, L16](https://github.com/envoyproxy/envoy/blob/8e992fc377eeabe40b5e70ae770b85c925113321/source/exe/main.cc#L16)); argv/bootstrap YAML or xDS config plus network streams → proxied HTTP/TCP responses, stats and logs. Deps: Bazel, Envoy extensions, protobuf, Abseil, BoringSSL (see root `MODULE.bazel`/BUILD files). Build/test: `bazel build //source/exe:envoy-static`; `bazel test //test/...`. Needs: substantial build RAM/disk; listener ports/network; root only for privileged ports.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "traefik/traefik": {
+    "repo": "traefik/traefik",
+    "revision": "b66bd2d9997f3e101644213552880acd6442bf78",
+    "category": "Cloud infrastructure",
+    "audit": "License: MIT ([LICENSE.md](https://github.com/traefik/traefik/blob/b66bd2d9997f3e101644213552880acd6442bf78/LICENSE.md)). Runtime: Go. `main`/`runCmd` in `cmd/traefik/traefik.go` ([L55, L93](https://github.com/traefik/traefik/blob/b66bd2d9997f3e101644213552880acd6442bf78/cmd/traefik/traefik.go#L55)); static/dynamic YAML/TOML/provider config and requests → routed HTTP/TCP responses, metrics and logs. Deps: Go, Cobra, provider clients (Docker/Kubernetes/etc.), ACME and telemetry packages ([go.mod](https://github.com/traefik/traefik/blob/b66bd2d9997f3e101644213552880acd6442bf78/go.mod)). Build/test: `go build ./...`, `go test ./...`. Needs: provider APIs/network; low port permissions for standard HTTP/HTTPS ports.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "hashicorp/nomad": {
+    "repo": "hashicorp/nomad",
+    "revision": "d7d6b9c2844222284be750cc647d8c363498c5b4",
+    "category": "Cloud infrastructure",
+    "audit": "License: Business Source License 1.1, additional use grant, change license MPL-2.0 ([LICENSE](https://github.com/hashicorp/nomad/blob/d7d6b9c2844222284be750cc647d8c363498c5b4/LICENSE)). Runtime: Go CLI/agent/server. `main` → `Run(args []string)` ([main.go, L82, L86](https://github.com/hashicorp/nomad/blob/d7d6b9c2844222284be750cc647d8c363498c5b4/main.go#L82)); job HCL/JSON and flags → allocations, HTTP API and scheduler events. Deps: HCL, HashiCorp Raft/memberlist/plugin libraries, Consul-compatible integrations ([go.mod](https://github.com/hashicorp/nomad/blob/d7d6b9c2844222284be750cc647d8c363498c5b4/go.mod)). Build/test: `go build ./...`, `go test ./...`. Needs: cluster ports/network; root or capabilities for some task drivers, mounts and networking.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "temporalio/temporal": {
+    "repo": "temporalio/temporal",
+    "revision": "3d5633b060526deb3c357ed5158a7518b1004c45",
+    "category": "Cloud infrastructure",
+    "audit": "License: MIT ([LICENSE](https://github.com/temporalio/temporal/blob/3d5633b060526deb3c357ed5158a7518b1004c45/LICENSE)). Runtime: Go server. `cmd/server/main.main` and `buildCLI()` ([main.go, L29, L43](https://github.com/temporalio/temporal/blob/3d5633b060526deb3c357ed5158a7518b1004c45/cmd/server/main.go#L29)); flags/config and gRPC workflow/task traffic → server RPCs, persisted workflow state and visibility results. Deps: gRPC/protobuf, persistence drivers, search/metrics clients ([go.mod](https://github.com/temporalio/temporal/blob/3d5633b060526deb3c357ed5158a7518b1004c45/go.mod)). Build/test: `go build ./cmd/server`, `go test ./...`. Needs: configured persistence DB and network; external workers/SDKs are separate programs.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "open-telemetry/opentelemetry-collector": {
+    "repo": "open-telemetry/opentelemetry-collector",
+    "revision": "b9b1982ddf5d86996b4edfd8a2c57de36e1eca42",
+    "category": "Cloud infrastructure",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/open-telemetry/opentelemetry-collector/blob/b9b1982ddf5d86996b4edfd8a2c57de36e1eca42/LICENSE)). Runtime: Go collector binary. `cmd/otelcorecol/main` constructs/runs `otelcol.CollectorSettings` ([main.go, L19, L23](https://github.com/open-telemetry/opentelemetry-collector/blob/b9b1982ddf5d86996b4edfd8a2c57de36e1eca42/cmd/otelcorecol/main.go#L19)); YAML pipeline config and telemetry batches → receiver/processor/exporter output. Deps: Collector component API, OTLP, gRPC/protobuf ([go.mod](https://github.com/open-telemetry/opentelemetry-collector/blob/b9b1982ddf5d86996b4edfd8a2c57de36e1eca42/go.mod)). Build/test: `go build ./cmd/otelcorecol`, `go test ./...`. Needs: configured listening ports, backend credentials/network; no specific accelerator.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "prometheus/prometheus": {
+    "repo": "prometheus/prometheus",
+    "revision": "af9983c9b63dba93ac6ae78f1bc2b806bce8aec5",
+    "category": "Observability",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/prometheus/prometheus/blob/af9983c9b63dba93ac6ae78f1bc2b806bce8aec5/LICENSE)). Runtime/deps: Go server plus web UI; [go.mod](https://github.com/prometheus/prometheus/blob/af9983c9b63dba93ac6ae78f1bc2b806bce8aec5/go.mod). Surface: [server main](https://github.com/prometheus/prometheus/blob/af9983c9b63dba93ac6ae78f1bc2b806bce8aec5/cmd/prometheus/main.go#L417) reads flags/config; scrape targets and PromQL queries produce time-series samples/vectors. Check: go test ./... . Needs scrape network access, config file, listen port and writable TSDB directory.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "grafana/grafana": {
+    "repo": "grafana/grafana",
+    "revision": "464bb773dae6c7a308d6ac5c9c7d08bba1f96853",
+    "category": "Observability",
+    "audit": "License: AGPL-3.0 ([LICENSE](https://github.com/grafana/grafana/blob/464bb773dae6c7a308d6ac5c9c7d08bba1f96853/LICENSE)). Runtime/deps: Go backend and TypeScript/React frontend; [go.mod](https://github.com/grafana/grafana/blob/464bb773dae6c7a308d6ac5c9c7d08bba1f96853/go.mod), [package.json](https://github.com/grafana/grafana/blob/464bb773dae6c7a308d6ac5c9c7d08bba1f96853/package.json). Surface: [CLI main/MainApp](https://github.com/grafana/grafana/blob/464bb773dae6c7a308d6ac5c9c7d08bba1f96853/pkg/cmd/grafana/main.go#L33) starts server/CLI; dashboard JSON and datasource queries yield panels, alert state and API responses. Check: make test-go (plus frontend package tests). Needs metadata DB, plugin/data-source access, network and writable data/log paths.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "jaegertracing/jaeger": {
+    "repo": "jaegertracing/jaeger",
+    "revision": "fffa21ab476991dabe21f344582c204f594c90bc",
+    "category": "Observability",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/jaegertracing/jaeger/blob/fffa21ab476991dabe21f344582c204f594c90bc/LICENSE)). Runtime/deps: Go and OpenTelemetry Collector components; [go.mod](https://github.com/jaegertracing/jaeger/blob/fffa21ab476991dabe21f344582c204f594c90bc/go.mod). Surface: [jaeger main](https://github.com/jaegertracing/jaeger/blob/fffa21ab476991dabe21f344582c204f594c90bc/cmd/jaeger/main.go#L12) dispatches service modes; OTLP/Jaeger spans in, trace search/detail results out. Check: make test. Needs receiver/query ports and configured trace storage (memory for development, persistent backend for production).",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "elastic/apm-server": {
+    "repo": "elastic/apm-server",
+    "revision": "2a00d3c7120c89297f92aa8414e77c73a3a36d71",
+    "category": "Observability",
+    "audit": "License: Apache-2.0 default with other compatible/Elastic-licensed code called out in [LICENSE.txt](https://github.com/elastic/apm-server/blob/2a00d3c7120c89297f92aa8414e77c73a3a36d71/LICENSE.txt). Runtime/deps: Go, Elastic Beat and OTel-related packages in [go.mod](https://github.com/elastic/apm-server/blob/2a00d3c7120c89297f92aa8414e77c73a3a36d71/go.mod). Surface: [main](https://github.com/elastic/apm-server/blob/2a00d3c7120c89297f92aa8414e77c73a3a36d71/cmd/apm-server/main.go#L27) boots the intake server; agent transaction/error/metric events yield indexed telemetry and health/status responses. Check: mage test. Needs Elasticsearch endpoint/credentials, intake ports and agent network access.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "signoz/signoz": {
+    "repo": "signoz/signoz",
+    "revision": "f1f0c2183a8e6600679083e01afaedee9220f7e8",
+    "category": "Observability",
+    "audit": "License: MIT Expat outside ee/ and cmd/enterprise; those subtrees use ee/LICENSE ([LICENSE](https://github.com/SigNoz/signoz/blob/f1f0c2183a8e6600679083e01afaedee9220f7e8/LICENSE)). Runtime/deps: Go backend and frontend; [go.mod](https://github.com/SigNoz/signoz/blob/f1f0c2183a8e6600679083e01afaedee9220f7e8/go.mod). Surface: [community main](https://github.com/SigNoz/signoz/blob/f1f0c2183a8e6600679083e01afaedee9220f7e8/cmd/community/main.go#L10) launches community services; OpenTelemetry metrics/traces/logs in, ClickHouse-backed query results and UI/API responses out. Check: make test. Needs ClickHouse, collector/ingest ports, storage and network; enterprise path has separate license.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "open-telemetry/opentelemetry-collector-contrib": {
+    "repo": "open-telemetry/opentelemetry-collector-contrib",
+    "revision": "ef2d7fe4c83481e6159c66ac9bce9a7f0dcbeb6a",
+    "category": "Observability",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/ef2d7fe4c83481e6159c66ac9bce9a7f0dcbeb6a/LICENSE)). Runtime/deps: Go Collector component modules; root [go.mod](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/ef2d7fe4c83481e6159c66ac9bce9a7f0dcbeb6a/go.mod) explicitly says it is not used to build an official binary. Surface: no checked-in general main; component API [hostmetrics NewFactory](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/ef2d7fe4c83481e6159c66ac9bce9a7f0dcbeb6a/receiver/hostmetricsreceiver/factory.go#L72) registers receiver configs that emit metric pdata to a Collector pipeline; exporters consume signal pdata. Check: make test. Needs a Collector distribution/builder and each component’s network/credentials; host metrics needs OS/proc/sysfs visibility.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "grafana/loki": {
+    "repo": "grafana/loki",
+    "revision": "9b9d3f77e3eb33bfc4a09c723b630d8b90d8cc7a",
+    "category": "Observability",
+    "audit": "License: AGPL-3.0 ([LICENSE](https://github.com/grafana/loki/blob/9b9d3f77e3eb33bfc4a09c723b630d8b90d8cc7a/LICENSE)). Runtime/deps: Go service; [go.mod](https://github.com/grafana/loki/blob/9b9d3f77e3eb33bfc4a09c723b630d8b90d8cc7a/go.mod). Surface: [main](https://github.com/grafana/loki/blob/9b9d3f77e3eb33bfc4a09c723b630d8b90d8cc7a/cmd/loki/main.go#L44) launches service; log push streams and label/log queries produce stored streams and range-query results. Check: make test. Needs HTTP/gRPC ports, writable local or object storage, and bucket credentials for remote storage.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "grafana/mimir": {
+    "repo": "grafana/mimir",
+    "revision": "f4e0c39b817eec1e9a9a6911494a61c19e43d016",
+    "category": "Observability",
+    "audit": "License: AGPL-3.0 ([LICENSE](https://github.com/grafana/mimir/blob/f4e0c39b817eec1e9a9a6911494a61c19e43d016/LICENSE)). Runtime/deps: Go distributed metrics service; [go.mod](https://github.com/grafana/mimir/blob/f4e0c39b817eec1e9a9a6911494a61c19e43d016/go.mod). Surface: [main](https://github.com/grafana/mimir/blob/f4e0c39b817eec1e9a9a6911494a61c19e43d016/cmd/mimir/main.go#L82) initializes selected modules; Prometheus remote-write samples and PromQL queries yield stored samples/query vectors. Check: make test. Needs object storage, ring/cluster networking, ports and credentials.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "grafana/tempo": {
+    "repo": "grafana/tempo",
+    "revision": "97820b5198e0a016ca9e56b89ea8e8f3bde9a1a9",
+    "category": "Observability",
+    "audit": "License: AGPL-3.0 ([LICENSE](https://github.com/grafana/tempo/blob/97820b5198e0a016ca9e56b89ea8e8f3bde9a1a9/LICENSE)). Runtime/deps: Go tracing backend; [go.mod](https://github.com/grafana/tempo/blob/97820b5198e0a016ca9e56b89ea8e8f3bde9a1a9/go.mod). Surface: [main](https://github.com/grafana/tempo/blob/97820b5198e0a016ca9e56b89ea8e8f3bde9a1a9/cmd/tempo/main.go#L47) loads config and starts app; OTLP/Jaeger spans in, trace-by-ID/search results out. Check: make test. Needs object store or configured local storage, receiver/query ports and storage credentials.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "opensearch-project/OpenSearch": {
+    "repo": "opensearch-project/OpenSearch",
+    "revision": "91e2816fb5926e7cb1ce90920778b40d72926ea1",
+    "category": "Observability",
+    "audit": "License: Apache-2.0 ([LICENSE.txt](https://github.com/opensearch-project/OpenSearch/blob/91e2816fb5926e7cb1ce90920778b40d72926ea1/LICENSE.txt)). Runtime/deps: Java/Gradle server and Lucene; [build.gradle](https://github.com/opensearch-project/OpenSearch/blob/91e2816fb5926e7cb1ce90920778b40d72926ea1/build.gradle). Surface: [OpenSearch.main](https://github.com/opensearch-project/OpenSearch/blob/91e2816fb5926e7cb1ce90920778b40d72926ea1/server/src/main/java/org/opensearch/bootstrap/OpenSearch.java#L86) starts node; REST JSON docs/queries yield hits and aggregations. Check: ./gradlew test. Needs JVM/heap, writable data path, ports and security/TLS configuration; run as non-root.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "getsentry/sentry": {
+    "repo": "getsentry/sentry",
+    "revision": "e1b3f9b1ba95ce90f98809c831e6e7e988455d82",
+    "category": "Observability",
+    "audit": "License: Functional Source License 1.1, Apache 2.0 Future License (FSL-1.1-Apache-2.0) ([LICENSE.md](https://github.com/getsentry/sentry/blob/e1b3f9b1ba95ce90f98809c831e6e7e988455d82/LICENSE.md)). Runtime/deps: Python/Django plus TypeScript frontend and worker services; [pyproject.toml](https://github.com/getsentry/sentry/blob/e1b3f9b1ba95ce90f98809c831e6e7e988455d82/pyproject.toml). Surface: [module entrypoint](https://github.com/getsentry/sentry/blob/e1b3f9b1ba95ce90f98809c831e6e7e988455d82/src/sentry/__main__.py#L1) calls runner CLI main; event/issue APIs accept envelopes/events and query params, returning issue/event data and alert/task state. Check: pytest. Needs PostgreSQL, Redis, Kafka/worker and Snuba/ClickHouse stack, object storage as configured, and service network/credentials.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "victoriametrics/VictoriaMetrics": {
+    "repo": "victoriametrics/VictoriaMetrics",
+    "revision": "dc941f10a3c03c11f20aad378fb9d73b340ee0a9",
+    "category": "Observability",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/VictoriaMetrics/VictoriaMetrics/blob/dc941f10a3c03c11f20aad378fb9d73b340ee0a9/LICENSE)). Runtime/deps: Go multi-binary metrics suite; [go.mod](https://github.com/VictoriaMetrics/VictoriaMetrics/blob/dc941f10a3c03c11f20aad378fb9d73b340ee0a9/go.mod). Surface: [victoria-metrics main](https://github.com/VictoriaMetrics/VictoriaMetrics/blob/dc941f10a3c03c11f20aad378fb9d73b340ee0a9/app/victoria-metrics/main.go#L56) starts server and HTTP listener; Prometheus remote-write/import and query APIs exchange samples and time-series results. Check: make test. Needs writable storage path, HTTP ports and network access to remote-write/query clients.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "apache/skywalking": {
+    "repo": "apache/skywalking",
+    "revision": "35b22a9f4fcd5785f7be60cd6eb0b01959f578b5",
+    "category": "Observability",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/apache/skywalking/blob/35b22a9f4fcd5785f7be60cd6eb0b01959f578b5/LICENSE)). Runtime/deps: Java OAP server plus agents/receivers; Maven multi-module build in [pom.xml](https://github.com/apache/skywalking/blob/35b22a9f4fcd5785f7be60cd6eb0b01959f578b5/pom.xml). Surface: [OAPServerStartUp.main](https://github.com/apache/skywalking/blob/35b22a9f4fcd5785f7be60cd6eb0b01959f578b5/oap-server/server-starter/src/main/java/org/apache/skywalking/oap/server/starter/OAPServerStartUp.java#L22) launches OAP; agent traces/metrics/logs enter receiver protocols and query/alert APIs return service telemetry. Check: ./mvnw test. Needs JVM/heap, receiver/query ports and configured storage backend credentials.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "vectordotdev/vector": {
+    "repo": "vectordotdev/vector",
+    "revision": "96b79cf4c649d5f467c3e5f62c913ec36553a416",
+    "category": "Observability",
+    "audit": "License: MPL-2.0 ([LICENSE](https://github.com/vectordotdev/vector/blob/96b79cf4c649d5f467c3e5f62c913ec36553a416/LICENSE)). Runtime/deps: Rust/Tokio pipeline in [Cargo.toml](https://github.com/vectordotdev/vector/blob/96b79cf4c649d5f467c3e5f62c913ec36553a416/Cargo.toml). Surface: [main](https://github.com/vectordotdev/vector/blob/96b79cf4c649d5f467c3e5f62c913ec36553a416/src/main.rs#L16) starts CLI/agent; config-defined sources emit events, transforms reshape them and sinks write/forward them. Check: cargo test --workspace. Needs read access to source files/sockets, writable buffers/state and network/credentials for configured sinks.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "parca-dev/parca": {
+    "repo": "parca-dev/parca",
+    "revision": "6e9ce8d05b371e0f4512a515858c13aedf217d21",
+    "category": "Observability",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/parca-dev/parca/blob/6e9ce8d05b371e0f4512a515858c13aedf217d21/LICENSE)). Runtime/deps: Go profiling service with web UI; [go.mod](https://github.com/parca-dev/parca/blob/6e9ce8d05b371e0f4512a515858c13aedf217d21/go.mod). Surface: [main](https://github.com/parca-dev/parca/blob/6e9ce8d05b371e0f4512a515858c13aedf217d21/cmd/parca/main.go#L35) starts API/UI; pprof/continuous profiles in, profile series and flamegraph/query results out. Check: go test ./... . Needs storage path/object store and ports; live Linux eBPF profiling requires kernel support and appropriate BPF/perf capabilities.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "microsoft/vscode": {
+    "repo": "microsoft/vscode",
+    "revision": "5a56265bc564145b0f4ca5a774abff090fe89144",
+    "category": "Developer tools",
+    "audit": "License: MIT ([LICENSE.txt](https://github.com/microsoft/vscode/blob/5a56265bc564145b0f4ca5a774abff090fe89144/LICENSE.txt)). Runtime: TypeScript/JavaScript on Node/Electron. `src/vs/code/node/cli.ts::main(argv: string[]): Promise<void>` ([L44](https://github.com/microsoft/vscode/blob/5a56265bc564145b0f4ca5a774abff090fe89144/src/vs/code/node/cli.ts#L44)); argv/paths/commands → process actions, IPC/UI startup and exit status. Deps: Electron, Node, Monaco/VS Code workbench packages ([package.json](https://github.com/microsoft/vscode/blob/5a56265bc564145b0f4ca5a774abff090fe89144/package.json)). Build/test: `npm run compile`, `npm test` (repo scripts); needs desktop/display for GUI, filesystem access, optional network for extensions.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "neovim/neovim": {
+    "repo": "neovim/neovim",
+    "revision": "9c253fcaff2e71071a03207ed05a92c83fe64662",
+    "category": "Developer tools",
+    "audit": "License: Apache-2.0 with Vim-licensed contributed parts ([LICENSE.txt](https://github.com/neovim/neovim/blob/9c253fcaff2e71071a03207ed05a92c83fe64662/LICENSE.txt)). Runtime: C editor with Lua configuration/plugins. `src/nvim/main.c::main(argc, argv)` ([L261](https://github.com/neovim/neovim/blob/9c253fcaff2e71071a03207ed05a92c83fe64662/src/nvim/main.c#L261)); argv, files/stdin and keystrokes → buffers, terminal UI and file writes. Deps: CMake, libuv, LuaJIT/Lua, tree-sitter ([CMakeLists.txt](https://github.com/neovim/neovim/blob/9c253fcaff2e71071a03207ed05a92c83fe64662/CMakeLists.txt)). Build/test: `make`, `make test`. Needs: terminal/display; ordinary filesystem permissions.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "astral-sh/ruff": {
+    "repo": "astral-sh/ruff",
+    "revision": "a9021780829f902e04e3ab0f1991c66e1f09c220",
+    "category": "Developer tools",
+    "audit": "License: MIT ([LICENSE](https://github.com/astral-sh/ruff/blob/a9021780829f902e04e3ab0f1991c66e1f09c220/LICENSE)). Runtime: Rust CLI plus Python tooling integration. `crates/ruff/src/main.rs::main() -> ExitCode` ([L30](https://github.com/astral-sh/ruff/blob/a9021780829f902e04e3ab0f1991c66e1f09c220/crates/ruff/src/main.rs#L30)); paths/stdin and pyproject config → lint/format diagnostics or rewritten files. Deps: Rust workspace, clap, Python parser/formatter crates ([Cargo.toml](https://github.com/astral-sh/ruff/blob/a9021780829f902e04e3ab0f1991c66e1f09c220/Cargo.toml)). Build/test: `cargo build -p ruff`, `cargo test -p ruff`. Needs: file read/write for `--fix`; no GPU.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "astral-sh/uv": {
+    "repo": "astral-sh/uv",
+    "revision": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
+    "category": "Developer tools",
+    "audit": "License: dual Apache-2.0/MIT ([LICENSE-APACHE](https://github.com/astral-sh/uv/blob/26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d/LICENSE-APACHE), [LICENSE-MIT](https://github.com/astral-sh/uv/blob/26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d/LICENSE-MIT)). Runtime: Rust CLI (`crates/uv/src/bin/uv.rs::main`, L11); project/requirements/lock inputs and argv → resolved lockfile, installed environment or build artifacts ([entry](https://github.com/astral-sh/uv/blob/26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d/crates/uv/src/bin/uv.rs#L11)). Deps: Rust workspace, registry/Git clients, Python packaging/build-backend support ([Cargo.toml](https://github.com/astral-sh/uv/blob/26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d/Cargo.toml)). Build/test: `cargo build`, `cargo test`. Needs: write access to cache/venvs; network for package/Git sources.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "biomejs/biome": {
+    "repo": "biomejs/biome",
+    "revision": "5fa13724e17153f654b5a1f16240ec7a762b7e00",
+    "category": "Developer tools",
+    "audit": "License: dual Apache-2.0/MIT ([LICENSE-APACHE](https://github.com/biomejs/biome/blob/5fa13724e17153f654b5a1f16240ec7a762b7e00/LICENSE-APACHE), [LICENSE-MIT](https://github.com/biomejs/biome/blob/5fa13724e17153f654b5a1f16240ec7a762b7e00/LICENSE-MIT)). Runtime: Rust CLI with JS/TS tooling packages. `crates/biome_cli/src/main.rs::main() -> ExitCode` ([L37](https://github.com/biomejs/biome/blob/5fa13724e17153f654b5a1f16240ec7a762b7e00/crates/biome_cli/src/main.rs#L37)); source paths/config → diagnostics, formatted files or JSON. Deps: Rust workspace and parser/formatter/linter crates; Node packages wrap CLI ([Cargo.toml](https://github.com/biomejs/biome/blob/5fa13724e17153f654b5a1f16240ec7a762b7e00/Cargo.toml), [package.json](https://github.com/biomejs/biome/blob/5fa13724e17153f654b5a1f16240ec7a762b7e00/package.json)). Build/test: `cargo build -p biome_cli`, `cargo test -p biome_cli`. Needs: filesystem writes for `--write`; no special hardware.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "denoland/deno": {
+    "repo": "denoland/deno",
+    "revision": "5dc81de6790f4e801eb44cc78f2a313ed11b31f7",
+    "category": "Developer tools",
+    "audit": "License: MIT ([LICENSE.md](https://github.com/denoland/deno/blob/5dc81de6790f4e801eb44cc78f2a313ed11b31f7/LICENSE.md)). Runtime: Rust CLI/runtime for JS, TypeScript and WebAssembly. `cli/main.rs::main()` ([L3](https://github.com/denoland/deno/blob/5dc81de6790f4e801eb44cc78f2a313ed11b31f7/cli/main.rs#L3)); script/URL/stdin + flags → stdout, generated files or HTTP server. Deps: V8, Tokio, SWC and Rust workspace crates ([Cargo.toml](https://github.com/denoland/deno/blob/5dc81de6790f4e801eb44cc78f2a313ed11b31f7/Cargo.toml)). Build/test: `cargo build -p deno`, `cargo test -p deno`. Needs: runtime permissions are opt-in for file, network, env and subprocess access (`--allow-*`); CPU only unless app-specific.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "oven-sh/bun": {
+    "repo": "oven-sh/bun",
+    "revision": "43ab102b1ac9af5b20e06553111791dacedea711",
+    "category": "Developer tools",
+    "audit": "License: Bun is MIT; bundled/static-linked JavaScriptCore/WebKit portions are LGPL-2 (see pinned license text) ([LICENSE.md](https://github.com/oven-sh/bun/blob/43ab102b1ac9af5b20e06553111791dacedea711/LICENSE.md)). Runtime/language: pinned root is a Rust workspace plus JS runtime sources; `Cargo.toml` and package metadata declare build components. Callable surface gap: the pin contains `src/cli` as a symlink to `runtime/cli`, but the target is not present in the pinned tree/API view; `src/bun.js.rs` is not itself a `main` function. Therefore a concrete CLI entrypoint is **not confirmed from this pin**. Inputs/outputs for the advertised runtime are not attributed here without an entrypoint. Deps: Rust workspace, JavaScriptCore/WebKit and bundled native libraries ([Cargo.toml](https://github.com/oven-sh/bun/blob/43ab102b1ac9af5b20e06553111791dacedea711/Cargo.toml)). Build/test: `cargo build`, `cargo test` are workspace-level candidates; CLI-specific build cannot be verified at this pin. Needs: native toolchain/JSC build dependencies; CLI surface gap above.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "rust-lang/rust-analyzer": {
+    "repo": "rust-lang/rust-analyzer",
+    "revision": "7840703b44218e2f35f330868757f40bdd6228cf",
+    "category": "Developer tools",
+    "audit": "License: dual Apache-2.0/MIT ([LICENSE-APACHE](https://github.com/rust-lang/rust-analyzer/blob/7840703b44218e2f35f330868757f40bdd6228cf/LICENSE-APACHE), [LICENSE-MIT](https://github.com/rust-lang/rust-analyzer/blob/7840703b44218e2f35f330868757f40bdd6228cf/LICENSE-MIT)). Runtime: Rust language server. Binary `main`/`run_server` ([main.rs, L28, L184](https://github.com/rust-lang/rust-analyzer/blob/7840703b44218e2f35f330868757f40bdd6228cf/crates/rust-analyzer/src/bin/main.rs#L28)); LSP JSON-RPC over stdio, workspace/Cargo metadata → diagnostics, completion, navigation/edit responses. Deps: Rust workspace, LSP server/protocol, Cargo metadata and proc-macro crates ([Cargo.toml](https://github.com/rust-lang/rust-analyzer/blob/7840703b44218e2f35f330868757f40bdd6228cf/Cargo.toml)). Build/test: `cargo build -p rust-analyzer`, `cargo test`. Needs: read workspace and invoke Cargo; proc-macro expansion may execute workspace build scripts.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "tokio-rs/tokio": {
+    "repo": "tokio-rs/tokio",
+    "revision": "07717f4bdbb6c72ed608ca8d5417869ebcea0033",
+    "category": "Developer tools",
+    "audit": "License: MIT ([LICENSE](https://github.com/tokio-rs/tokio/blob/07717f4bdbb6c72ed608ca8d5417869ebcea0033/LICENSE)). Runtime: Rust async library, no standalone product CLI. Public `tokio::runtime::Builder`/`Runtime::block_on` and `tokio::spawn` provide callable API ([runtime module](https://github.com/tokio-rs/tokio/blob/07717f4bdbb6c72ed608ca8d5417869ebcea0033/tokio/src/runtime/mod.rs), [crate exports](https://github.com/tokio-rs/tokio/blob/07717f4bdbb6c72ed608ca8d5417869ebcea0033/tokio/src/lib.rs)); input is a `Future`, output is its result/`JoinHandle`, with I/O/timers behind enabled features. Deps: Rust workspace, mio, bytes, tracing and optional macros ([Cargo.toml](https://github.com/tokio-rs/tokio/blob/07717f4bdbb6c72ed608ca8d5417869ebcea0033/Cargo.toml)). Build/test: `cargo build`, `cargo test --workspace`. Needs: OS async I/O facilities; no accelerator.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "swc-project/swc": {
+    "repo": "swc-project/swc",
+    "revision": "4b196d8720454da249b64b45d1ae7f9e11d86f5c",
+    "category": "Developer tools",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/swc-project/swc/blob/4b196d8720454da249b64b45d1ae7f9e11d86f5c/LICENSE)). Runtime: Rust compiler/transforms with Node/WASM bindings. Real CLI entry `bindings/swc_cli/src/main.rs::main() -> Result<()>` ([L1](https://github.com/swc-project/swc/blob/4b196d8720454da249b64b45d1ae7f9e11d86f5c/bindings/swc_cli/src/main.rs#L1)); files/CLI config → transpiled JS/CSS and optional source maps. Deps: Rust workspace, SWC parser/AST/codegen/transforms; JS bindings and wasm toolchain ([Cargo.toml](https://github.com/swc-project/swc/blob/4b196d8720454da249b64b45d1ae7f9e11d86f5c/Cargo.toml)). Build/test: `cargo build -p swc_cli`, `cargo test`. Needs: file access; Node only for JS binding workflows.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "evanw/esbuild": {
+    "repo": "evanw/esbuild",
+    "revision": "f6058f8364fe7ab91ca57a83e02577ed74c9cae4",
+    "category": "Developer tools",
+    "audit": "License: MIT ([LICENSE.md](https://github.com/evanw/esbuild/blob/f6058f8364fe7ab91ca57a83e02577ed74c9cae4/LICENSE.md)). Runtime: Go native binary plus JavaScript API. `cmd/esbuild/main.main` ([L159](https://github.com/evanw/esbuild/blob/f6058f8364fe7ab91ca57a83e02577ed74c9cae4/cmd/esbuild/main.go#L159)); input files/stdin and build options → output files, metafile, warnings/errors; JS `build` API returns a result object. Deps: Go core, Node packages and platform-specific native executables ([go.mod](https://github.com/evanw/esbuild/blob/f6058f8364fe7ab91ca57a83e02577ed74c9cae4/go.mod), [lib/package.json](https://github.com/evanw/esbuild/blob/f6058f8364fe7ab91ca57a83e02577ed74c9cae4/lib/package.json)). Build/test: `go build ./cmd/esbuild`, `go test ./...`. Needs: Node for npm API; filesystem writes for bundle output.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "vitest-dev/vitest": {
+    "repo": "vitest-dev/vitest",
+    "revision": "93d427155b07b36b2b3d4cf7c2178002e184e7ad",
+    "category": "Developer tools",
+    "audit": "License: MIT ([LICENSE](https://github.com/vitest-dev/vitest/blob/93d427155b07b36b2b3d4cf7c2178002e184e7ad/LICENSE)). Runtime: TypeScript/Node test runner. `packages/vitest/src/node/cli.ts` executes `createCLI().parse()` ([L1](https://github.com/vitest-dev/vitest/blob/93d427155b07b36b2b3d4cf7c2178002e184e7ad/packages/vitest/src/node/cli.ts#L1)); argv/config/test files → assertions, coverage and reporter output/exit code. Deps: Vite, Vite Node, test runner/browser/coverage packages ([package.json](https://github.com/vitest-dev/vitest/blob/93d427155b07b36b2b3d4cf7c2178002e184e7ad/package.json)). Build/test: `pnpm build`, `pnpm test` (workspace scripts). Needs: Node; browser tests require an installed browser/runtime.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "microsoft/playwright": {
+    "repo": "microsoft/playwright",
+    "revision": "1d501a17bf9cef61bb063be22919c9c6a81dbc6c",
+    "category": "Developer tools",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/microsoft/playwright/blob/1d501a17bf9cef61bb063be22919c9c6a81dbc6c/LICENSE)). Runtime: TypeScript/Node API and CLI. `BrowserType.launch(options: LaunchOptions): Promise<Browser>` ([browserType.ts, L67](https://github.com/microsoft/playwright/blob/1d501a17bf9cef61bb063be22919c9c6a81dbc6c/packages/playwright-core/src/client/browserType.ts#L67)); launch options plus page actions/URLs → Browser/Page objects, navigation results, screenshots/downloads. Deps: Node, browser protocol clients and Chromium/Firefox/WebKit builds ([package.json](https://github.com/microsoft/playwright/blob/1d501a17bf9cef61bb063be22919c9c6a81dbc6c/package.json)). Build/test: `npm run build`, `npm test` (repo scripts). Needs: browser binaries and OS shared libraries; sandbox/container settings may need adjustment for browser processes.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "pnpm/pnpm": {
+    "repo": "pnpm/pnpm",
+    "revision": "c2196a439494b734f741e625c69f58b2835f321a",
+    "category": "Developer tools",
+    "audit": "License: MIT ([LICENSE](https://github.com/pnpm/pnpm/blob/c2196a439494b734f741e625c69f58b2835f321a/LICENSE)). Runtime: pnpm workspace has TypeScript/Node package code and Rust CLI components; pinned Rust entry `pnpm/crates/cli/src/bin/main.rs::main` ([L11](https://github.com/pnpm/pnpm/blob/c2196a439494b734f741e625c69f58b2835f321a/pnpm/crates/cli/src/bin/main.rs#L11)). `package.json`/workspace manifests + CLI args → lockfile, package links/store and install output. Deps: Node ecosystem resolver/package graph, Rust crates, registry and filesystem tooling ([package.json](https://github.com/pnpm/pnpm/blob/c2196a439494b734f741e625c69f58b2835f321a/package.json), [Cargo.toml](https://github.com/pnpm/pnpm/blob/c2196a439494b734f741e625c69f58b2835f321a/Cargo.toml)). Build/test: `pnpm build`, `pnpm test` for JS workspace; `cargo test` for Rust workspace. Needs: writable package store/workspace; network for remote registries.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "BurntSushi/ripgrep": {
+    "repo": "BurntSushi/ripgrep",
+    "revision": "496a9db8afade4e21334133af92fabff15f7cf4e",
+    "category": "Developer tools",
+    "audit": "License: Unlicense for ripgrep plus MIT-licensed components ([UNLICENSE](https://github.com/BurntSushi/ripgrep/blob/496a9db8afade4e21334133af92fabff15f7cf4e/UNLICENSE), [COPYING](https://github.com/BurntSushi/ripgrep/blob/496a9db8afade4e21334133af92fabff15f7cf4e/COPYING)). Runtime: Rust CLI. `crates/core/main.rs::main` → search/files/types modes ([L43, L107](https://github.com/BurntSushi/ripgrep/blob/496a9db8afade4e21334133af92fabff15f7cf4e/crates/core/main.rs#L43)); pattern + paths/stdin → matching lines/JSON and exit code. Deps: Rust workspace, regex, ignore/globset and terminal printer crates ([Cargo.toml](https://github.com/BurntSushi/ripgrep/blob/496a9db8afade4e21334133af92fabff15f7cf4e/Cargo.toml)). Build/test: `cargo build`, `cargo test`. Needs: read access to searched paths; no specialized hardware.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "vercel/next.js": {
+    "repo": "vercel/next.js",
+    "revision": "cd6276449c2801e17245ea65d9c22e489d9b23ca",
+    "category": "Web & app frameworks",
+    "audit": "MIT; TypeScript/JavaScript, Node plus Rust SWC pieces. next dev/build/start [directory] are CLI commands; NextServer is server API. Project directory -> HTTP app or .next build. Deps: Next env/SWC, PostCSS. Test/build: pnpm test-unit / pnpm build. Needs filesystem access and host port; app-specific services supplied by app. [license](https://github.com/vercel/next.js/blob/cd6276449c2801e17245ea65d9c22e489d9b23ca/license.md) · [package](https://github.com/vercel/next.js/blob/cd6276449c2801e17245ea65d9c22e489d9b23ca/packages/next/package.json) · [CLI](https://github.com/vercel/next.js/blob/cd6276449c2801e17245ea65d9c22e489d9b23ca/packages/next/src/bin/next.ts#L204-L211) · [server](https://github.com/vercel/next.js/blob/cd6276449c2801e17245ea65d9c22e489d9b23ca/packages/next/src/server/next.ts#L180-L190)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "vitejs/vite": {
+    "repo": "vitejs/vite",
+    "revision": "744c1c3c6a98234674b51a081467c4c17e16337f",
+    "category": "Web & app frameworks",
+    "audit": "MIT; TypeScript/Node. createServer(config) returns dev server; build(config) produces build result; vite CLI accepts project/config. Project files/plugins/config -> HTTP server or built assets. Deps: Rolldown, PostCSS, tinyglobby. Test/build: pnpm test / pnpm build. Needs filesystem reads/writes and dev port. [LICENSE](https://github.com/vitejs/vite/blob/744c1c3c6a98234674b51a081467c4c17e16337f/LICENSE) · [package](https://github.com/vitejs/vite/blob/744c1c3c6a98234674b51a081467c4c17e16337f/packages/vite/package.json) · [exports](https://github.com/vitejs/vite/blob/744c1c3c6a98234674b51a081467c4c17e16337f/packages/vite/src/node/index.ts#L37-L39)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "vuejs/core": {
+    "repo": "vuejs/core",
+    "revision": "79fb253e7fc416c8d38f2473cec57aa9527a74df",
+    "category": "Web & app frameworks",
+    "audit": "MIT; TypeScript/JavaScript. createApp(rootComponent, props?) returns App; mount(container) renders component tree to DOM. Library, not app CLI. Deps: Vue runtime/compiler packages. Test/build: pnpm test / pnpm build. Browser DOM or SSR host; no provider credentials. [LICENSE](https://github.com/vuejs/core/blob/79fb253e7fc416c8d38f2473cec57aa9527a74df/LICENSE) · [package](https://github.com/vuejs/core/blob/79fb253e7fc416c8d38f2473cec57aa9527a74df/packages/vue/package.json) · [createApp](https://github.com/vuejs/core/blob/79fb253e7fc416c8d38f2473cec57aa9527a74df/packages/runtime-dom/src/index.ts#L104-L110)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "angular/angular": {
+    "repo": "angular/angular",
+    "revision": "712a14a9a12f0ae80bfca94a35e28ce813f2f477",
+    "category": "Web & app frameworks",
+    "audit": "MIT; TypeScript/JavaScript, Bazel repo. bootstrapApplication(RootComponent, options?) returns Promise<ApplicationRef> from component/providers. Angular CLI is separate package/repository. Deps: tslib/compiler/platform packages. Test/build: pnpm test (Bazelisk) / pnpm build. Needs browser DOM and Node/Bazel toolchain. [LICENSE](https://github.com/angular/angular/blob/712a14a9a12f0ae80bfca94a35e28ce813f2f477/LICENSE) · [core package](https://github.com/angular/angular/blob/712a14a9a12f0ae80bfca94a35e28ce813f2f477/packages/core/package.json) · [API](https://github.com/angular/angular/blob/712a14a9a12f0ae80bfca94a35e28ce813f2f477/packages/platform-browser/src/browser.ts#L123-L130) · [scripts](https://github.com/angular/angular/blob/712a14a9a12f0ae80bfca94a35e28ce813f2f477/package.json)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "sveltejs/kit": {
+    "repo": "sveltejs/kit",
+    "revision": "11552240a30470d68f036c6dcdc57d8ae64b0b37",
+    "category": "Web & app frameworks",
+    "audit": "MIT; TypeScript/JavaScript, Node. svelte-kit bin supports dev/build; json(data, init) -> Response; redirect(status, location) and error(status, ...) are server helpers. Deps: Vite, cookie/devalue/sirv. Test/build: pnpm test:unit / pnpm --filter @sveltejs/kit build. Project files and dev port; app owns DB/API permissions. [LICENSE](https://github.com/sveltejs/kit/blob/11552240a30470d68f036c6dcdc57d8ae64b0b37/LICENSE) · [package](https://github.com/sveltejs/kit/blob/11552240a30470d68f036c6dcdc57d8ae64b0b37/packages/kit/package.json) · [helpers](https://github.com/sveltejs/kit/blob/11552240a30470d68f036c6dcdc57d8ae64b0b37/packages/kit/src/exports/index.js#L83-L87) · [json](https://github.com/sveltejs/kit/blob/11552240a30470d68f036c6dcdc57d8ae64b0b37/packages/kit/src/exports/index.js#L159-L163)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "remix-run/react-router": {
+    "repo": "remix-run/react-router",
+    "revision": "be57755bccfb62233f3dbf456317a30ceadbe2b0",
+    "category": "Web & app frameworks",
+    "audit": "MIT; TypeScript/React libraries plus @react-router/dev CLI in monorepo. createBrowserRouter(routeObjects, options?) returns DataRouter; route loaders/actions receive request/params/context and return data/Response/redirect. Deps: React peer, route-pattern, cookie-es. Test/build: pnpm test / pnpm build. Browser/Node runtime; external services depend on app handlers. [LICENSE](https://github.com/remix-run/react-router/blob/be57755bccfb62233f3dbf456317a30ceadbe2b0/LICENSE.md) · [package](https://github.com/remix-run/react-router/blob/be57755bccfb62233f3dbf456317a30ceadbe2b0/packages/react-router/package.json) · [router](https://github.com/remix-run/react-router/blob/be57755bccfb62233f3dbf456317a30ceadbe2b0/packages/react-router/lib/dom/lib.tsx#L648-L656)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "solidjs/solid": {
+    "repo": "solidjs/solid",
+    "revision": "1e18a6f44fd0f8179f3261e074a0a5013da044d0",
+    "category": "Web & app frameworks",
+    "audit": "MIT; TypeScript/JavaScript UI library. createSignal(initial) returns reactive getter/setter; components render through DOM runtime. Deps: @solidjs/signals, seroval. Test/build: pnpm test / pnpm build. Browser DOM; no standalone CLI or remote service. [LICENSE](https://github.com/solidjs/solid/blob/1e18a6f44fd0f8179f3261e074a0a5013da044d0/LICENSE) · [package](https://github.com/solidjs/solid/blob/1e18a6f44fd0f8179f3261e074a0a5013da044d0/packages/solid/package.json) · [export](https://github.com/solidjs/solid/blob/1e18a6f44fd0f8179f3261e074a0a5013da044d0/packages/solid/src/index.ts#L120-L126)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "withastro/astro": {
+    "repo": "withastro/astro",
+    "revision": "b85ac60e6684e477f3677867285c2695121c055c",
+    "category": "Web & app frameworks",
+    "audit": "MIT; TypeScript/JavaScript, Node and Rust compiler package. astro dev/build CLI consumes project/config/routes -> dev server or static/server output. Deps: Astro compiler, Vite integration/runtime. Test/build: pnpm test / pnpm build. Filesystem output and local port; integrations may need credentials/services. [LICENSE](https://github.com/withastro/astro/blob/b85ac60e6684e477f3677867285c2695121c055c/LICENSE) · [package](https://github.com/withastro/astro/blob/b85ac60e6684e477f3677867285c2695121c055c/packages/astro/package.json) · [CLI](https://github.com/withastro/astro/blob/b85ac60e6684e477f3677867285c2695121c055c/packages/astro/src/cli/index.ts#L48-L52) · [build](https://github.com/withastro/astro/blob/b85ac60e6684e477f3677867285c2695121c055c/packages/astro/src/core/build/index.ts#L61-L76)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "nuxt/nuxt": {
+    "repo": "nuxt/nuxt",
+    "revision": "3a4fd0df57790d0c10627b56cc4d376752fb2a74",
+    "category": "Web & app frameworks",
+    "audit": "MIT; TypeScript/JavaScript, Node. nuxi/nuxt CLI; createNuxt, loadNuxt, build create/load/build project. Deps: Nuxt CLI, Nitro, Vite builder/schema. Test/build: pnpm test / pnpm build. Project/build file access and dev server port. [LICENSE](https://github.com/nuxt/nuxt/blob/3a4fd0df57790d0c10627b56cc4d376752fb2a74/LICENSE) · [package](https://github.com/nuxt/nuxt/blob/3a4fd0df57790d0c10627b56cc4d376752fb2a74/packages/nuxt/package.json) · [exports](https://github.com/nuxt/nuxt/blob/3a4fd0df57790d0c10627b56cc4d376752fb2a74/packages/nuxt/src/index.ts#L1-L2)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "tailwindlabs/tailwindcss": {
+    "repo": "tailwindlabs/tailwindcss",
+    "revision": "4a74dde2ee972de7f58548ac6f8b626ffc19f002",
+    "category": "Web & app frameworks",
+    "audit": "MIT; TypeScript/Rust native oxide pieces. compile(css, opts?) returns build(candidates) -> CSS string plus source map/features; separate @tailwindcss/cli package. Deps: native oxide/Lightning CSS. Test/build: pnpm test / pnpm build. Needs CSS/content reads and output writes; CLI needs Node/native package. [LICENSE](https://github.com/tailwindlabs/tailwindcss/blob/4a74dde2ee972de7f58548ac6f8b626ffc19f002/LICENSE) · [core package](https://github.com/tailwindlabs/tailwindcss/blob/4a74dde2ee972de7f58548ac6f8b626ffc19f002/packages/tailwindcss/package.json) · [compile](https://github.com/tailwindlabs/tailwindcss/blob/4a74dde2ee972de7f58548ac6f8b626ffc19f002/packages/tailwindcss/src/index.ts#L861-L869) · [CLI](https://github.com/tailwindlabs/tailwindcss/blob/4a74dde2ee972de7f58548ac6f8b626ffc19f002/packages/%40tailwindcss-cli/src/index.ts#L25-L30)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "storybookjs/storybook": {
+    "repo": "storybookjs/storybook",
+    "revision": "3d6ef1aff4780e20614d22af7b9fe14a87c8a04b",
+    "category": "Web & app frameworks",
+    "audit": "MIT; TypeScript/JavaScript, Node. storybook package bin dispatches CLI dev/build/init from argv; stories/config directory -> local UI or static site. Deps: core, esbuild/OXC. Test: pnpm test (Vitest); no root build script in inspected manifest. Needs filesystem access to stories/assets and server port. [LICENSE](https://github.com/storybookjs/storybook/blob/3d6ef1aff4780e20614d22af7b9fe14a87c8a04b/LICENSE) · [core package/bin](https://github.com/storybookjs/storybook/blob/3d6ef1aff4780e20614d22af7b9fe14a87c8a04b/code/core/package.json) · [dispatcher](https://github.com/storybookjs/storybook/blob/3d6ef1aff4780e20614d22af7b9fe14a87c8a04b/code/core/src/bin/dispatcher.ts#L33-L40)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "fastapi/fastapi": {
+    "repo": "fastapi/fastapi",
+    "revision": "3c09ba28f63082a0ff1ab44ad699596d7f4d3673",
+    "category": "Web & app frameworks",
+    "audit": "MIT; Python 3.11+. FastAPI() creates Starlette ASGI app; route handlers consume request/path/query/body and return values/responses; OpenAPI generated. fastapi CLI declared. Deps: Starlette, Pydantic, AnyIO. Test/build: pytest; PDM backend. ASGI server/port to serve; DB/provider access app-configured. [LICENSE](https://github.com/fastapi/fastapi/blob/3c09ba28f63082a0ff1ab44ad699596d7f4d3673/LICENSE) · [manifest/CLI](https://github.com/fastapi/fastapi/blob/3c09ba28f63082a0ff1ab44ad699596d7f4d3673/pyproject.toml) · [class](https://github.com/fastapi/fastapi/blob/3c09ba28f63082a0ff1ab44ad699596d7f4d3673/fastapi/applications.py#L58-L74)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "encode/starlette": {
+    "repo": "encode/starlette",
+    "revision": "a82d6354056b4a4e6454d95868677077b7fbb60d",
+    "category": "Web & app frameworks",
+    "audit": "BSD-3-Clause; Python 3.11+. Repo redirects to Kludex/starlette; pinned SHA resolves there. Starlette(routes, middleware, ...) is ASGI callable (scope, receive, send) -> ASGI events/responses. Deps: AnyIO, typing extensions. Test/build: pytest; Hatchling. Needs ASGI server/port; database/provider access caller-defined. [license](https://github.com/Kludex/starlette/blob/a82d6354056b4a4e6454d95868677077b7fbb60d/LICENSE.md) · [manifest](https://github.com/Kludex/starlette/blob/a82d6354056b4a4e6454d95868677077b7fbb60d/pyproject.toml) · [ASGI app](https://github.com/Kludex/starlette/blob/a82d6354056b4a4e6454d95868677077b7fbb60d/starlette/applications.py#L20-L26) · [call](https://github.com/Kludex/starlette/blob/a82d6354056b4a4e6454d95868677077b7fbb60d/starlette/applications.py#L92-L98)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "nestjs/nest": {
+    "repo": "nestjs/nest",
+    "revision": "cc01faea7adbe6a549707b5d77a9016e97b8fc64",
+    "category": "Web & app frameworks",
+    "audit": "MIT; TypeScript/Node. NestFactory.create(rootModule, options?) returns INestApplication; caller listens on port. Core API callable; @nestjs/cli separate. Deps: Nest common, path-to-regexp, tslib, RxJS/reflect-metadata at app runtime. Test/build: npm test / npm run build. Needs project files and port; external services are app config. [LICENSE](https://github.com/nestjs/nest/blob/cc01faea7adbe6a549707b5d77a9016e97b8fc64/LICENSE) · [package](https://github.com/nestjs/nest/blob/cc01faea7adbe6a549707b5d77a9016e97b8fc64/packages/core/package.json) · [NestFactory](https://github.com/nestjs/nest/blob/cc01faea7adbe6a549707b5d77a9016e97b8fc64/packages/core/nest-factory.ts#L68-L85) · [scripts](https://github.com/nestjs/nest/blob/cc01faea7adbe6a549707b5d77a9016e97b8fc64/package.json)",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "django/django": {
+    "repo": "django/django",
+    "revision": "5f877541b4050cec98ed613259ddf1eb9a298765",
+    "category": "Web & app frameworks",
+    "audit": "BSD-3-Clause; Python 3.12+. django-admin/django call execute_from_command_line(argv); project supplies settings and WSGI/ASGI app. CLI input command/options -> effects or server responses. Deps: asgiref, sqlparse. Test: python tests/runtests.py; setuptools. App needs writable project/media/static dirs, configured DB and server port/network. [LICENSE](https://github.com/django/django/blob/5f877541b4050cec98ed613259ddf1eb9a298765/LICENSE) · [manifest/commands](https://github.com/django/django/blob/5f877541b4050cec98ed613259ddf1eb9a298765/pyproject.toml) · [source](https://github.com/django/django/blob/5f877541b4050cec98ed613259ddf1eb9a298765/django/core/management/__init__.py#L437-L443)",
+    "upstream": "setup_required",
+    "portable_equivalents": [
+      "publishing.slug"
+    ]
+  },
+  "pytorch/pytorch": {
+    "repo": "pytorch/pytorch",
+    "revision": "812f1196604f995822f2b4d108018f8abf8a98e2",
+    "category": "ML & scientific computing",
+    "audit": "License: BSD-style PyTorch/Caffe2 license and third-party notices ([LICENSE](https://github.com/pytorch/pytorch/blob/812f1196604f995822f2b4d108018f8abf8a98e2/LICENSE)). Runtime: Python API with C++/CUDA native backend. Callable `torch.Tensor` class ([`_tensor.py`, L102](https://github.com/pytorch/pytorch/blob/812f1196604f995822f2b4d108018f8abf8a98e2/torch/_tensor.py#L102)); tensor constructors/ops accept scalar/list/NumPy/tensor inputs and return shaped tensors, autograd graphs or module outputs. Deps: Python, CMake/C++, NumPy, CUDA/ROCm optional ([pyproject.toml](https://github.com/pytorch/pytorch/blob/812f1196604f995822f2b4d108018f8abf8a98e2/pyproject.toml), [setup.py](https://github.com/pytorch/pytorch/blob/812f1196604f995822f2b4d108018f8abf8a98e2/setup.py)). Build/test: `python setup.py develop`; `python test/run_test.py`. Needs: large native build; GPU only for CUDA/ROCm use, with matching drivers/toolkit.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "jax-ml/jax": {
+    "repo": "jax-ml/jax",
+    "revision": "53fd57c020affe7b2768a1eb2a6516779d6a77e2",
+    "category": "ML & scientific computing",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/jax-ml/jax/blob/53fd57c020affe7b2768a1eb2a6516779d6a77e2/LICENSE)). Runtime: Python transformation API with XLA/native `jaxlib`. `jax.jit(fun, ...)` ([api.py, L153](https://github.com/jax-ml/jax/blob/53fd57c020affe7b2768a1eb2a6516779d6a77e2/jax/_src/api.py#L153)); Python callable/array pytrees → compiled callable returning array pytrees; `grad` returns derivative functions. Deps: Python, NumPy, `jaxlib`/XLA ([pyproject.toml](https://github.com/jax-ml/jax/blob/53fd57c020affe7b2768a1eb2a6516779d6a77e2/pyproject.toml)). Build/test: `python -m pip install -e .`, `python -m pytest tests`. Needs: CPU by default; CUDA/TPU plugin and compatible hardware/driver for accelerator execution.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "keras-team/keras": {
+    "repo": "keras-team/keras",
+    "revision": "95fa416b7f1ec67a3aa6127185be7148325c1351",
+    "category": "ML & scientific computing",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/keras-team/keras/blob/95fa416b7f1ec67a3aa6127185be7148325c1351/LICENSE)). Runtime: Python high-level neural network API. `Trainer.fit(x, y, ...)` inherited by `keras.Model` ([trainer.py, L540](https://github.com/keras-team/keras/blob/95fa416b7f1ec67a3aa6127185be7148325c1351/keras/src/trainers/trainer.py#L540)); arrays/datasets plus labels → training history/metrics/weights; `predict(x)` yields output arrays. Deps: Python, NumPy, selected TensorFlow/JAX/PyTorch backend ([pyproject.toml](https://github.com/keras-team/keras/blob/95fa416b7f1ec67a3aa6127185be7148325c1351/pyproject.toml)). Build/test: `python -m pip install -e .`, `python -m pytest keras`. Needs: backend-specific native stack; GPU optional.",
+    "upstream": "setup_required",
+    "portable_equivalents": [
+      "ml.log_cosh",
+      "ml.msle",
+      "ml.adjusted_r2"
+    ]
+  },
+  "scikit-learn/scikit-learn": {
+    "repo": "scikit-learn/scikit-learn",
+    "revision": "56bd8ca33cd82c83da38e13240b8e7746d3b79c5",
+    "category": "ML & scientific computing",
+    "audit": "License: BSD-3-Clause ([COPYING](https://github.com/scikit-learn/scikit-learn/blob/56bd8ca33cd82c83da38e13240b8e7746d3b79c5/COPYING)). Runtime: Python with Cython/C/C++ extensions. `train_test_split(*arrays, test_size, ...)` ([`_split.py`, L2771](https://github.com/scikit-learn/scikit-learn/blob/56bd8ca33cd82c83da38e13240b8e7746d3b79c5/sklearn/model_selection/_split.py#L2771)); feature arrays `(n_samples, n_features)` and labels → train/test partitions; estimator `.fit/.predict` consumes arrays/sparse matrices and returns predictions. Deps: NumPy, SciPy, joblib, threadpoolctl; Meson native build ([pyproject.toml](https://github.com/scikit-learn/scikit-learn/blob/56bd8ca33cd82c83da38e13240b8e7746d3b79c5/pyproject.toml), [meson.build](https://github.com/scikit-learn/scikit-learn/blob/56bd8ca33cd82c83da38e13240b8e7746d3b79c5/meson.build)). Build/test: `python -m pip install -e .`, `python -m pytest sklearn`. Needs: native compiler/BLAS; CPU-oriented, no GPU required.",
+    "upstream": "setup_required",
+    "portable_equivalents": [
+      "ml.adjusted_rand",
+      "ml.v_measure",
+      "ml.fowlkes_mallows"
+    ]
+  },
+  "ray-project/ray": {
+    "repo": "ray-project/ray",
+    "revision": "735198cba089456f72a59d174eca556a9b0f260d",
+    "category": "ML & scientific computing",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/ray-project/ray/blob/735198cba089456f72a59d174eca556a9b0f260d/LICENSE)). Runtime: Python API plus C++/Java workers. `ray.init()` and `RemoteFunction.remote()` ([`__init__.py`](https://github.com/ray-project/ray/blob/735198cba089456f72a59d174eca556a9b0f260d/python/ray/__init__.py), [`remote_function.py`, L41](https://github.com/ray-project/ray/blob/735198cba089456f72a59d174eca556a9b0f260d/python/ray/remote_function.py#L41)); Python function/args → `ObjectRef`, `ray.get` resolves result values; `ray.init` creates/attaches runtime. Deps: Python, grpc/protobuf, cloudpickle, C++ worker binaries ([pyproject.toml](https://github.com/ray-project/ray/blob/735198cba089456f72a59d174eca556a9b0f260d/pyproject.toml)). Build/test: `python -m pip install -e .`, `python -m pytest python/ray/tests`. Needs: worker processes, local ports or cluster access; GPU optional and resource-requested.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "mlflow/mlflow": {
+    "repo": "mlflow/mlflow",
+    "revision": "1f18cfbbcdcf443752fddf54c74d7cafd6ef954e",
+    "category": "ML & scientific computing",
+    "audit": "License: Apache-2.0 ([LICENSE.txt](https://github.com/mlflow/mlflow/blob/1f18cfbbcdcf443752fddf54c74d7cafd6ef954e/LICENSE.txt)). Runtime: Python tracking/model API and CLI. `start_run(...) -> ActiveRun` ([fluent.py, L532](https://github.com/mlflow/mlflow/blob/1f18cfbbcdcf443752fddf54c74d7cafd6ef954e/mlflow/tracking/fluent.py#L532)); experiment/params/metrics/artifacts → run ID and stored records/files. Deps: Python, SQLAlchemy, Flask, cloudpickle and model integrations ([pyproject.toml](https://github.com/mlflow/mlflow/blob/1f18cfbbcdcf443752fddf54c74d7cafd6ef954e/pyproject.toml)). Build/test: `python -m pip install -e .`, `python -m pytest tests`. Needs: local file/SQLite store or DB/object store; network/credentials for remote tracking and artifact stores.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "huggingface/datasets": {
+    "repo": "huggingface/datasets",
+    "revision": "adb6f8cb62607f6f13440a474a4b02877f81fc72",
+    "category": "ML & scientific computing",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/huggingface/datasets/blob/adb6f8cb62607f6f13440a474a4b02877f81fc72/LICENSE)). Runtime: Python. `load_dataset(path, name/config, split, ...)` ([load.py, L1352](https://github.com/huggingface/datasets/blob/adb6f8cb62607f6f13440a474a4b02877f81fc72/src/datasets/load.py#L1352)); dataset identifier/files/config → `Dataset` or `DatasetDict` (Arrow-backed rows/features). Deps: PyArrow, fsspec, Hugging Face Hub and dill ([pyproject.toml](https://github.com/huggingface/datasets/blob/adb6f8cb62607f6f13440a474a4b02877f81fc72/pyproject.toml)). Build/test: `python -m pip install -e .`, `python -m pytest tests`. Needs: local cache write and network for Hub/remote files; no GPU.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "Lightning-AI/pytorch-lightning": {
+    "repo": "Lightning-AI/pytorch-lightning",
+    "revision": "8baa3ab474b101e7eb682e0e6e3876fc050d7aa9",
+    "category": "ML & scientific computing",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/Lightning-AI/pytorch-lightning/blob/8baa3ab474b101e7eb682e0e6e3876fc050d7aa9/LICENSE)). Runtime: Python orchestration over PyTorch. `Trainer.fit(model, train_dataloaders, val_dataloaders, ...)` ([trainer.py, L533](https://github.com/Lightning-AI/pytorch-lightning/blob/8baa3ab474b101e7eb682e0e6e3876fc050d7aa9/src/lightning/pytorch/trainer/trainer.py#L533)); model/dataloaders or datamodule → training state, metrics/checkpoints; `predict` produces prediction batches. Deps: PyTorch, torchmetrics, packaging and distributed backends ([pyproject.toml](https://github.com/Lightning-AI/pytorch-lightning/blob/8baa3ab474b101e7eb682e0e6e3876fc050d7aa9/pyproject.toml)). Build/test: `python -m pip install -e .`, `python -m pytest tests`. Needs: CPU or selected accelerator; distributed training needs worker/network setup.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "dmlc/xgboost": {
+    "repo": "dmlc/xgboost",
+    "revision": "ecb1891b321e26f9db2c9f50144bbda7d76fa24b",
+    "category": "ML & scientific computing",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/dmlc/xgboost/blob/ecb1891b321e26f9db2c9f50144bbda7d76fa24b/LICENSE)). Runtime: C++ core with Python/R/JVM interfaces. `XGBClassifier.fit(X, y, ...)` and `.predict(X)` ([sklearn.py, L1793, L1805, L1920](https://github.com/dmlc/xgboost/blob/ecb1891b321e26f9db2c9f50144bbda7d76fa24b/python-package/xgboost/sklearn.py#L1793)); feature matrix/labels → fitted booster and prediction arrays. Deps: C++/CMake, NumPy/SciPy, optional CUDA ([CMakeLists.txt](https://github.com/dmlc/xgboost/blob/ecb1891b321e26f9db2c9f50144bbda7d76fa24b/CMakeLists.txt)). Build/test: `cmake -S . -B build`, `cmake --build build`; `python -m pytest tests/python`. Needs: OpenMP/compiler; GPU only for CUDA tree methods.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "lightgbm-org/LightGBM": {
+    "repo": "lightgbm-org/LightGBM",
+    "revision": "61af503b9df930f6074d23eb736e0f4e3422de65",
+    "category": "ML & scientific computing",
+    "audit": "License: MIT ([LICENSE](https://github.com/lightgbm-org/LightGBM/blob/61af503b9df930f6074d23eb736e0f4e3422de65/LICENSE)). Runtime: C++ core with Python/R bindings. `LGBMClassifier.fit(X, y, ...)`/`.predict(X)` ([sklearn.py, L1771, L1958, L2175](https://github.com/lightgbm-org/LightGBM/blob/61af503b9df930f6074d23eb736e0f4e3422de65/python-package/lightgbm/sklearn.py#L1771)); dense/sparse/pandas features and labels → Booster, scores/class labels. Deps: CMake, OpenMP, NumPy/SciPy; optional GPU/OpenCL ([CMakeLists.txt](https://github.com/lightgbm-org/LightGBM/blob/61af503b9df930f6074d23eb736e0f4e3422de65/CMakeLists.txt)). Build/test: `cmake -S . -B build`, `cmake --build build`; `python -m pytest tests`. Needs: compiler/OpenMP; GPU only for configured GPU backend.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "catboost/catboost": {
+    "repo": "catboost/catboost",
+    "revision": "47bc2706cbacad49fd5a4ad7e83a21bb017af6ea",
+    "category": "ML & scientific computing",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/catboost/catboost/blob/47bc2706cbacad49fd5a4ad7e83a21bb017af6ea/LICENSE)). Runtime: C++ engine with Python package. `CatBoostClassifier.fit(X, y, ...)`/`.predict(data, ...)` ([core.py, L5010, L5608, L5739](https://github.com/catboost/catboost/blob/47bc2706cbacad49fd5a4ad7e83a21bb017af6ea/catboost/python-package/catboost/core.py#L5010)); arrays/DataFrames plus labels/categorical feature indices → trained model and class/score arrays. Deps: C++ native libraries, Python/NumPy/pandas; CMake/Ya build files ([CMakeLists.txt](https://github.com/catboost/catboost/blob/47bc2706cbacad49fd5a4ad7e83a21bb017af6ea/CMakeLists.txt)). Build/test: `cmake -S . -B build`, `cmake --build build`; package tests under `catboost/python-package`. Needs: CPU; GPU task type requires CUDA-capable GPU/toolkit.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "opencv/opencv": {
+    "repo": "opencv/opencv",
+    "revision": "16f4c7aef1524cb38dd9cfea8b82167116d648d0",
+    "category": "ML & scientific computing",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/opencv/opencv/blob/16f4c7aef1524cb38dd9cfea8b82167116d648d0/LICENSE)). Runtime: C++ library with Python/Java bindings. `cv::resize(InputArray, OutputArray, ...)` ([imgproc.hpp, L2141](https://github.com/opencv/opencv/blob/16f4c7aef1524cb38dd9cfea8b82167116d648d0/modules/imgproc/include/opencv2/imgproc.hpp#L2141)); image `Mat`/array plus output size/interpolation → resized image `Mat`. Deps: CMake, compiler, codecs and optional contrib modules ([CMakeLists.txt](https://github.com/opencv/opencv/blob/16f4c7aef1524cb38dd9cfea8b82167116d648d0/CMakeLists.txt)). Build/test: `cmake -S . -B build`, `cmake --build build`, `ctest --test-dir build`. Needs: camera/video device permissions for capture; CUDA/OpenCL optional.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "pandas-dev/pandas": {
+    "repo": "pandas-dev/pandas",
+    "revision": "784e1bab7bf51a49de967e02395e9bd6352886be",
+    "category": "ML & scientific computing",
+    "audit": "License: BSD-3-Clause ([LICENSE](https://github.com/pandas-dev/pandas/blob/784e1bab7bf51a49de967e02395e9bd6352886be/LICENSE)). Runtime: Python/Cython/C. `DataFrame(data, index, columns, ...)` ([frame.py, L502](https://github.com/pandas-dev/pandas/blob/784e1bab7bf51a49de967e02395e9bd6352886be/pandas/core/frame.py#L502)); mappings/arrays/records → labeled 2-D `DataFrame` with shape `(rows, columns)`; `read_csv` returns a DataFrame ([readers.py, L1359](https://github.com/pandas-dev/pandas/blob/784e1bab7bf51a49de967e02395e9bd6352886be/pandas/io/parsers/readers.py#L1359)). Deps: NumPy, dateutil, pytz/tzdata, optional PyArrow ([pyproject.toml](https://github.com/pandas-dev/pandas/blob/784e1bab7bf51a49de967e02395e9bd6352886be/pyproject.toml)). Build/test: `python -m pip install -e .`, `python -m pytest pandas`. Needs: native compiler for source build; no accelerator.",
+    "upstream": "setup_required",
+    "portable_equivalents": [
+      "distribution.quantile_cut"
+    ]
+  },
+  "numpy/numpy": {
+    "repo": "numpy/numpy",
+    "revision": "506924f675cf461a8a87626f849f687a7a075899",
+    "category": "ML & scientific computing",
+    "audit": "License: BSD-3-Clause ([LICENSE.txt](https://github.com/numpy/numpy/blob/506924f675cf461a8a87626f849f687a7a075899/LICENSE.txt)). Runtime: Python API backed by C/C++/Fortran. Callable `numpy.concatenate(arrays, axis, out, ...)` ([multiarray.py, L198](https://github.com/numpy/numpy/blob/506924f675cf461a8a87626f849f687a7a075899/numpy/_core/multiarray.py#L198)); sequence of compatible arrays → ndarray with concatenated dimension; `numpy.dot` is another exposed operation. Deps: Meson, C/C++/Fortran compiler and BLAS/LAPACK ([pyproject.toml](https://github.com/numpy/numpy/blob/506924f675cf461a8a87626f849f687a7a075899/pyproject.toml), [meson.build](https://github.com/numpy/numpy/blob/506924f675cf461a8a87626f849f687a7a075899/meson.build)). Build/test: `python -m pip install -e .`, `python -m pytest numpy`. Needs: native toolchain; CPU.",
+    "upstream": "setup_required",
+    "portable_equivalents": [
+      "distribution.bin_widths"
+    ]
+  },
+  "scipy/scipy": {
+    "repo": "scipy/scipy",
+    "revision": "83dfeddb444704344b5747330b929ecdfaa8e325",
+    "category": "ML & scientific computing",
+    "audit": "License: BSD-3-Clause ([LICENSE.txt](https://github.com/scipy/scipy/blob/83dfeddb444704344b5747330b929ecdfaa8e325/LICENSE.txt)). Runtime: Python with C/C++/Fortran extensions. `scipy.optimize.minimize(fun, x0, ...) -> OptimizeResult` ([`_minimize.py`, L56](https://github.com/scipy/scipy/blob/83dfeddb444704344b5747330b929ecdfaa8e325/scipy/optimize/_minimize.py#L56)); objective plus initial vector/constraints → solution vector, status and objective metadata. Deps: NumPy, Meson, compilers, BLAS/LAPACK ([pyproject.toml](https://github.com/scipy/scipy/blob/83dfeddb444704344b5747330b929ecdfaa8e325/pyproject.toml), [meson.build](https://github.com/scipy/scipy/blob/83dfeddb444704344b5747330b929ecdfaa8e325/meson.build)). Build/test: `python -m pip install -e .`, `python -m pytest scipy`. Needs: native compiler and BLAS/LAPACK; CPU.",
+    "upstream": "setup_required",
+    "portable_equivalents": [
+      "distribution.relative_entropy"
+    ]
+  },
+  "ros2/ros2": {
+    "repo": "ros2/ros2",
+    "revision": "f248de1fd1c3c2d1807057793df975748bb24e7c",
+    "category": "Robotics, security & systems",
+    "audit": "License: **unconfirmed**; pinned meta-repository has no license file and GitHub metadata had no SPDX assertion ([pinned tree](https://github.com/ros2/ros2/tree/f248de1fd1c3c2d1807057793df975748bb24e7c)). Runtime/language: no compiled runtime in this repo. `ros2.repos` is a VCS source manifest; input is the manifest and `vcs import src < ros2.repos` checks out referenced repositories, output is a workspace tree. It exposes no callable application API or build target by itself ([manifest](https://github.com/ros2/ros2/blob/f248de1fd1c3c2d1807057793df975748bb24e7c/ros2.repos)). Build/test: import the workspace then `colcon build` / `colcon test`; those commands build referenced repos, not this meta-repo. Needs: network and filesystem access to fetch them; later ROS use depends on DDS and device permissions.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "ros2/rclcpp": {
+    "repo": "ros2/rclcpp",
+    "revision": "e116786d4a1b01d0e39deff3b6515437dc897138",
+    "category": "Robotics, security & systems",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/ros2/rclcpp/blob/e116786d4a1b01d0e39deff3b6515437dc897138/LICENSE)). Runtime: C++ ROS 2 client library. Callable `rclcpp::init`, `rclcpp::Node`, `create_subscription` and `spin` are exported by the public headers ([public node/API headers](https://github.com/ros2/rclcpp/tree/e116786d4a1b01d0e39deff3b6515437dc897138/rclcpp/include/rclcpp)); node options/topic/message/callback → typed messages and callback delivery. Deps: ROS 2 `rcl`, `rmw`, message types, ament/CMake ([package.xml](https://github.com/ros2/rclcpp/blob/e116786d4a1b01d0e39deff3b6515437dc897138/rclcpp/package.xml)). Build/test: `colcon build --packages-up-to rclcpp`, `colcon test --packages-select rclcpp`. Needs: selected DDS/RMW implementation and network; device access for robotics applications.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "google-deepmind/mujoco": {
+    "repo": "google-deepmind/mujoco",
+    "revision": "b4fbedb5801ef367621d726c3596371f4792bdcd",
+    "category": "Robotics, security & systems",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/google-deepmind/mujoco/blob/b4fbedb5801ef367621d726c3596371f4792bdcd/LICENSE)). Runtime: C/C++ physics engine with Python bindings. C API `mj_step(const mjModel*, mjData*)` ([mujoco.h, L204](https://github.com/google-deepmind/mujoco/blob/b4fbedb5801ef367621d726c3596371f4792bdcd/include/mujoco/mujoco.h#L204)); parsed model plus mutable simulation state → updated position/velocity/contacts in `mjData`. Deps: CMake, C/C++, Python bindings/NumPy, optional rendering stack ([CMakeLists.txt](https://github.com/google-deepmind/mujoco/blob/b4fbedb5801ef367621d726c3596371f4792bdcd/CMakeLists.txt)). Build/test: `cmake -S . -B build`, `cmake --build build`, `ctest --test-dir build`. Needs: CPU simulation; rendering needs display/OpenGL (GPU optional).",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "Farama-Foundation/Gymnasium": {
+    "repo": "Farama-Foundation/Gymnasium",
+    "revision": "289e35fe0893bcf05a4a98d60467ca8c6ac09a7c",
+    "category": "Robotics, security & systems",
+    "audit": "License: MIT ([LICENSE](https://github.com/Farama-Foundation/Gymnasium/blob/289e35fe0893bcf05a4a98d60467ca8c6ac09a7c/LICENSE)). Runtime: Python environment API. `gymnasium.make(id, **kwargs) -> Env` ([registration.py, L650](https://github.com/Farama-Foundation/Gymnasium/blob/289e35fe0893bcf05a4a98d60467ca8c6ac09a7c/gymnasium/envs/registration.py#L650)); environment ID/config → `Env`; `reset` returns `(observation, info)` and `step(action)` returns `(observation, reward, terminated, truncated, info)`. Deps: NumPy, cloudpickle and optional environment/render packages ([pyproject.toml](https://github.com/Farama-Foundation/Gymnasium/blob/289e35fe0893bcf05a4a98d60467ca8c6ac09a7c/pyproject.toml)). Build/test: `python -m pip install -e .`, `python -m pytest tests`. Needs: env-specific simulator extras; rendering needs display; no GPU for core API.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "MoveIt/moveit2": {
+    "repo": "MoveIt/moveit2",
+    "revision": "93e077cff05639ada919116809d93aaf7d2e6e5d",
+    "category": "Robotics, security & systems",
+    "audit": "License: BSD-3-Clause ([LICENSE.txt](https://github.com/MoveIt/moveit2/blob/93e077cff05639ada919116809d93aaf7d2e6e5d/LICENSE.txt)). Runtime: C++ ROS 2 packages. `move_group.cpp::main(argc, argv)` starts `MoveGroupExe` ([L91, L230](https://github.com/MoveIt/moveit2/blob/93e077cff05639ada919116809d93aaf7d2e6e5d/moveit_ros/move_group/src/move_group.cpp#L230)); robot model/planning scene plus motion-plan request → trajectory/plan response via ROS actions/services. Deps: ROS 2, `moveit_core`, planning pipeline plugins, OMPL and robot-description packages ([package manifests](https://github.com/MoveIt/moveit2/tree/93e077cff05639ada919116809d93aaf7d2e6e5d)). Build/test: `colcon build --packages-up-to move_group`, `colcon test --packages-select move_group`. Needs: ROS middleware and robot model; physical robot access only when controlling hardware, not for planning simulation.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "OWASP/Amass": {
+    "repo": "OWASP/Amass",
+    "revision": "a284d25a890cbb561a53410080a3fd96bbaa7312",
+    "category": "Robotics, security & systems",
+    "audit": "(canonical slug `owasp-amass/amass`) — License: Apache-2.0 ([LICENSE](https://github.com/owasp-amass/amass/blob/a284d25a890cbb561a53410080a3fd96bbaa7312/LICENSE)). Runtime: Go CLI/asset-discovery engine. `cmd/amass/main.main` ([L68](https://github.com/owasp-amass/amass/blob/a284d25a890cbb561a53410080a3fd96bbaa7312/cmd/amass/main.go#L68)); argv/config, domains and data-source credentials → discovered DNS/host/ASN records and reports. Deps: Go module graph, DNS/networking, data-source integrations ([go.mod](https://github.com/owasp-amass/amass/blob/a284d25a890cbb561a53410080a3fd96bbaa7312/go.mod)). Build/test: `go build ./...`, `go test ./...`. Needs: network/DNS and optional API credentials; scan only authorized scopes.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "aquasecurity/trivy": {
+    "repo": "aquasecurity/trivy",
+    "revision": "fc4a3ddbc1abd981f8f62b45da8af8f2d21b7750",
+    "category": "Robotics, security & systems",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/aquasecurity/trivy/blob/fc4a3ddbc1abd981f8f62b45da8af8f2d21b7750/LICENSE)). Runtime: Go CLI and library. `main`/`run` ([cmd/trivy/main.go, L18, L32](https://github.com/aquasecurity/trivy/blob/fc4a3ddbc1abd981f8f62b45da8af8f2d21b7750/cmd/trivy/main.go#L18)); image/filesystem/repository/Kubernetes target + scan options → vulnerability/misconfiguration/secret/license findings (table/JSON/SARIF). Deps: Go modules, OCI/image clients, vulnerability DB and scanner packages ([go.mod](https://github.com/aquasecurity/trivy/blob/fc4a3ddbc1abd981f8f62b45da8af8f2d21b7750/go.mod)). Build/test: `go build ./cmd/trivy`, `go test ./...`. Needs: read access to targets, registry/Docker access where used, network to update DB.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "semgrep/semgrep": {
+    "repo": "semgrep/semgrep",
+    "revision": "1ddf67633d7d8330ca701918e1904a750772017c",
+    "category": "Robotics, security & systems",
+    "audit": "License: LGPL-2.1 ([LICENSE](https://github.com/semgrep/semgrep/blob/1ddf67633d7d8330ca701918e1904a750772017c/LICENSE)). Runtime: Python CLI plus native analysis engine. Click `cli(ctx)` is callable entry ([cli.py, L73](https://github.com/semgrep/semgrep/blob/1ddf67633d7d8330ca701918e1904a750772017c/cli/src/semgrep/cli.py#L73)); source paths + Semgrep rule YAML/registry identifiers → match findings, autofixes and JSON/SARIF. Deps: Python/Click, OCaml/Rust native core and parser packages ([cli/pyproject.toml](https://github.com/semgrep/semgrep/blob/1ddf67633d7d8330ca701918e1904a750772017c/cli/pyproject.toml), [cli/Makefile](https://github.com/semgrep/semgrep/blob/1ddf67633d7d8330ca701918e1904a750772017c/cli/Makefile)). Build/test: `cd cli && python -m pip install -e .`; `cd cli && python -m pytest tests`. Needs: source read/write for autofix; network/account only for registry or hosted features.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "projectdiscovery/nuclei": {
+    "repo": "projectdiscovery/nuclei",
+    "revision": "42800df23b0182ddd646a392fc79439cc5af8a2b",
+    "category": "Robotics, security & systems",
+    "audit": "License: MIT ([LICENSE.md](https://github.com/projectdiscovery/nuclei/blob/42800df23b0182ddd646a392fc79439cc5af8a2b/LICENSE.md)). Runtime: Go scanning CLI. `cmd/nuclei/main.main` ([L79](https://github.com/projectdiscovery/nuclei/blob/42800df23b0182ddd646a392fc79439cc5af8a2b/cmd/nuclei/main.go#L79)); URLs/hosts, YAML templates, headers/auth/options → match events/findings and text/JSONL output. Deps: Go modules, HTTP/DNS/SSL clients, template engine ([go.mod](https://github.com/projectdiscovery/nuclei/blob/42800df23b0182ddd646a392fc79439cc5af8a2b/go.mod)). Build/test: `go build ./cmd/nuclei`, `go test ./...`. Needs: network access to target/template sources and credentials as configured; use authorized targets.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "gitleaks/gitleaks": {
+    "repo": "gitleaks/gitleaks",
+    "revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
+    "category": "Robotics, security & systems",
+    "audit": "License: MIT ([LICENSE](https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/LICENSE)). Runtime: Go CLI. Root `main.main` ([main.go, L11](https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/main.go#L11)); Git repo/path/diff/stdin plus rules/config → secret findings, redacted text/JSON/SARIF and exit code. Deps: Go modules, Git/diff parsers and regex/rule engine ([go.mod](https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/go.mod)). Build/test: `go build ./...`, `go test ./...`. Needs: read access to repository/history; no network unless fetching repos externally.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "google/osv-scanner": {
+    "repo": "google/osv-scanner",
+    "revision": "39c075afd740cfff8a573a85e51547500e22147d",
+    "category": "Robotics, security & systems",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/google/osv-scanner/blob/39c075afd740cfff8a573a85e51547500e22147d/LICENSE)). Runtime: Go CLI. `cmd/osv-scanner/main.main` ([L13](https://github.com/google/osv-scanner/blob/39c075afd740cfff8a573a85e51547500e22147d/cmd/osv-scanner/main.go#L13)); lockfiles/SBOM/package input → package/version vulnerability records and JSON/table output. Deps: Go modules, ecosystem lockfile parsers, OSV API client ([go.mod](https://github.com/google/osv-scanner/blob/39c075afd740cfff8a573a85e51547500e22147d/go.mod)). Build/test: `go build ./cmd/osv-scanner`, `go test ./...`. Needs: network for OSV queries/database refresh; file read for manifests/SBOM.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "sigstore/cosign": {
+    "repo": "sigstore/cosign",
+    "revision": "7fb3d1192b6cb37f4ea1eac61dd2aa0d48458fcc",
+    "category": "Robotics, security & systems",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/sigstore/cosign/blob/7fb3d1192b6cb37f4ea1eac61dd2aa0d48458fcc/LICENSE)). Runtime: Go CLI/library. `cmd/cosign/main.main` ([L36](https://github.com/sigstore/cosign/blob/7fb3d1192b6cb37f4ea1eac61dd2aa0d48458fcc/cmd/cosign/main.go#L36)); image/OCI digest, key or identity and flags → signature/attestation or verification result. Deps: Go modules, Sigstore Fulcio/Rekor clients, OCI registry clients ([go.mod](https://github.com/sigstore/cosign/blob/7fb3d1192b6cb37f4ea1eac61dd2aa0d48458fcc/go.mod)). Build/test: `go build ./cmd/cosign`, `go test ./...`. Needs: signing key/KMS/HSM or identity flow, registry access and network; protect private key material.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "open-policy-agent/opa": {
+    "repo": "open-policy-agent/opa",
+    "revision": "229de47370d1f7b118a06d6cf7108cccdaef9edf",
+    "category": "Robotics, security & systems",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/open-policy-agent/opa/blob/229de47370d1f7b118a06d6cf7108cccdaef9edf/LICENSE)). Runtime: Go CLI, embedded API and HTTP server. Root `main.main` ([main.go, L14](https://github.com/open-policy-agent/opa/blob/229de47370d1f7b118a06d6cf7108cccdaef9edf/main.go#L14)); Rego modules + JSON input → policy decision/result JSON; server exposes REST endpoints. Deps: Go modules, Rego parser/evaluator, HTTP and bundle clients ([go.mod](https://github.com/open-policy-agent/opa/blob/229de47370d1f7b118a06d6cf7108cccdaef9edf/go.mod)). Build/test: `go build ./...`, `go test ./...`. Needs: policy/data file access and network only for bundle/server integrations; no special hardware.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "bytecodealliance/wasmtime": {
+    "repo": "bytecodealliance/wasmtime",
+    "revision": "85de7f208d80ddbce37ae7457bd836ed88af250c",
+    "category": "Robotics, security & systems",
+    "audit": "License: Apache-2.0 ([LICENSE](https://github.com/bytecodealliance/wasmtime/blob/85de7f208d80ddbce37ae7457bd836ed88af250c/LICENSE)). Runtime: Rust WebAssembly engine with CLI and embedding API. Public `Engine`, `Module`, `Store`, `Linker` re-exports in [`lib.rs`](https://github.com/bytecodealliance/wasmtime/blob/85de7f208d80ddbce37ae7457bd836ed88af250c/crates/wasmtime/src/lib.rs); Wasm bytes/module plus imports and host state → typed function results/traps; WASI gives explicitly configured host I/O. Deps: Rust workspace, Cranelift, Wasmtime runtime and optional WASI crates ([Cargo.toml](https://github.com/bytecodealliance/wasmtime/blob/85de7f208d80ddbce37ae7457bd836ed88af250c/Cargo.toml)). Build/test: `cargo build`, `cargo test -p wasmtime`. Needs: executable-memory support for JIT; host filesystem/network are not exposed to guest unless configured.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  },
+  "llvm/llvm-project": {
+    "repo": "llvm/llvm-project",
+    "revision": "be45a88a5a745318bec35eba598f01d7989696e2",
+    "category": "Robotics, security & systems",
+    "audit": "License: Apache-2.0 with LLVM Exceptions ([llvm/LICENSE.TXT](https://github.com/llvm/llvm-project/blob/be45a88a5a745318bec35eba598f01d7989696e2/llvm/LICENSE.TXT)). Runtime: C/C++ compiler/toolchain monorepo. `clang_main(argc, argv, ToolContext)` is the Clang driver entry in [`clang/tools/driver/driver.cpp`, L242](https://github.com/llvm/llvm-project/blob/be45a88a5a745318bec35eba598f01d7989696e2/clang/tools/driver/driver.cpp#L242); source/IR + flags → diagnostics, object files, assembly or linked executable. Deps: CMake, Ninja, C/C++ toolchain, LLVM/Clang project components ([CMakeLists.txt](https://github.com/llvm/llvm-project/blob/be45a88a5a745318bec35eba598f01d7989696e2/llvm/CMakeLists.txt)). Build/test: `cmake -G Ninja -S llvm -B build -DLLVM_ENABLE_PROJECTS=clang`, `ninja -C build clang`, `ninja -C build check-clang`. Needs: large build RAM/disk and compiler; no accelerator.",
+    "upstream": "setup_required",
+    "portable_equivalents": []
+  }
+}

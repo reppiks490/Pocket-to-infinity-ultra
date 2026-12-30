@@ -1,0 +1,77 @@
+{
+  "description": "Bounded local-only workflow with dependency branches, pause after two steps and explicit checkpoint resume. Caller must copy returned checkpoint and same steps; checkpoint is verified by deterministic replay.",
+  "steps": [
+    {
+      "id": "means",
+      "route": "math.summary",
+      "arguments": {
+        "values": [
+          2,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "id": "text",
+      "route": "text.metrics",
+      "arguments": {
+        "text": "hello world"
+      }
+    },
+    {
+      "id": "combined",
+      "route": "math.quantile",
+      "arguments": {
+        "values": [
+          {
+            "$ref": "means",
+            "path": "/mean"
+          },
+          {
+            "$ref": "text",
+            "path": "/words"
+          }
+        ],
+        "q": 0.5
+      }
+    },
+    {
+      "id": "hash",
+      "route": "math.sha256",
+      "arguments": {
+        "text": "done"
+      },
+      "when": {
+        "$ref": "text",
+        "path": "/words",
+        "equals": 2
+      }
+    },
+    {
+      "id": "other",
+      "route": "math.sha256",
+      "arguments": {
+        "text": "not used"
+      },
+      "when": {
+        "$ref": "text",
+        "path": "/words",
+        "equals": 3
+      }
+    },
+    {
+      "id": "skip",
+      "route": "text.metrics",
+      "arguments": {
+        "text": {
+          "$ref": "other",
+          "path": "/sha256"
+        }
+      }
+    }
+  ],
+  "initial_controls": {
+    "max_new_steps": 2
+  }
+}

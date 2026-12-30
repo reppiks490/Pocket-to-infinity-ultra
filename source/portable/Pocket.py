@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Pocket by name. Only local tools run. Supply --example, --args or a JSON object on stdin."""
+import argparse
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+
+ROOT=Path(__file__).resolve().parent
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(ROOT/'source'/'execution-bridge'))
+from pocket_executor import Executor, canonical, digest, ProviderError
+from security_boundary import parse_frame, MAX_FRAME_BYTES
+from workflow import run_workflow
+from local_delivery import run_local_task
+
+
+def offline(*a,**kw):
+    raise ProviderError("External calls disabled")
+
+
+def checked(value):
+    if not isinstance(value,dict) or not isinstance(value.get('file'),dict):
+        return canonical(value)+b'\n'
+    raw=base64.b64decode(value['file']['base64'],validate=True)
+    pin=hashlib.sha256(raw).hexdigest()
+    if pin!=value.get('sha256',pin) or len(raw)!=value.get('bytes',len(raw)):
+        raise ValueError("Invalid file proof")
+    return raw
+
+
+def save(path,data):
+    # Exclusive creation also refuses symlinks. No existing output is replaced.
+    with os.fdopen(os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|getattr(os,'O_BINARY',0),0o600),'wb') as f:
+        f.write(data)
+
+
+def emit(value):
+    sys.stdout.buffer.write(canonical(value)+b'\n')
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self,message):
+        self.exit(2,'Check options or use --help.\n')
+
+
+def main():
+    parser=Parser(description=__doc__,allow_abbrev=False)
+    dest=parser.add_mutually_exclusive_group(required=True)
+    dest.add_argument('route',nargs='?',help='Exact route or workflow name.')
+    dest.add_argument('--find',metavar='QUERY',help='Search local names and descriptions.')
+    dest.add_argument('--describe',metavar='NAME',help='Show contract and starter input.')
+    dest.add_argument('--goal',help='Ask for a local task. Provide inputs as a JSON object.')
+    args=parser.add_mutually_exclusive_group()
+    args.add_argument('--example',action='store_true',help='Run the shipped example for this name.')
+    args.add_argument('--args',help='Public JSON input. Use stdin for private data.')
+    args.add_argument('--input',type=Path,help='Input JSON file.')
+    parser.add_argument('--format',choices=('json','text','csv','note','python','outline','numbers','passages'),default='json',
+                        help='Decode local task input as JSON, UTF-8 CSV, numbers, title plus note, slide outline or plain text.')
+    parser.add_argument('--plan',action='store_true')
+    parser.add_argument('--out',type=Path,help='Save verified file bytes or result JSON to a new path.')
+    parser.add_argument('--receipt',type=Path,help='Save the complete response to a new path.')
+    a=parser.parse_args()
+    if a.format!='json' and not a.goal:
+        parser.error('use --format with --goal')
+    if a.out and (a.plan or a.out==a.receipt):
+        parser.error('incompatible output')
+    index=json.loads((ROOT/'ROUTE-INVENTORY.json').read_bytes())['routes']
+    recipes=json.loads((ROOT/'recipes.json').read_bytes())
+    local={r['route']:r for r in index if r['kind']=='local_compute'}
+    by_name={**local,**{r['route']:r for r in recipes}}
+    if a.find is not None:
+        terms=a.find.casefold().split()
+        emit([dict(route=n,description=r['description']) for n,r in by_name.items()
+              if all(t in (n+' '+r['description']).casefold() for t in terms)])
+        return 0
+    if a.goal is None and (a.describe or a.route) not in by_name:
+        emit(dict(status='UNAVAILABLE_LOCALLY',attempted=False,action='Use --find or an authorized external host.'))
+        return 1
+    if a.describe:
+        emit(by_name[a.describe])
+        return 0
+    if (a.out and os.path.lexists(a.out)) or (a.receipt and os.path.lexists(a.receipt)):
+        parser.exit(2,'Output already exists. Choose a new name.\n')
+    if a.example:
+        if a.goal:
+            parser.error('no example')
+        data=by_name[a.route]['example_arguments']
+    else:
+        if a.args is not None:
+            raw=a.args.encode()
+        elif a.input:
+            with a.input.open('rb') as f:
+                raw=f.read(MAX_FRAME_BYTES+1)
+        else:
+            raw=b'' if sys.stdin.isatty() else sys.stdin.buffer.read(MAX_FRAME_BYTES+1)
+        if len(raw)>MAX_FRAME_BYTES:
+            raise ValueError()
+        data=parse_frame(raw or b'{}') if a.format=='json' else {}
+    if not isinstance(data,dict):
+        raise ValueError()
+    mode='plan' if a.plan else 'execute'
+    engine=Executor(http=offline)
+    if a.goal:
+        supplied={"inputs":data} if a.format=='json' else {"format":a.format,"text":raw.decode("utf-8-sig")}
+        response=run_local_task(engine,{"goal":a.goal,"mode":mode,**supplied})
+        art=response['artifact']
+        result=art.get("file",art.get("value",art))
+        if 'value' in art and digest(art['value'])!=art.get("value_sha256"):
+            raise ValueError()
+    elif a.route in local:
+        response=engine.run(a.route,data,mode)
+        result=response.get('result')
+        if response['status']=='EXECUTED' and response.get('result_sha256')!=digest(result):
+            raise ValueError()
+    else:
+        steps=data.get('steps')
+        if (set(data)!={'steps'} or not isinstance(steps,list) or not 1<=len(steps)<=16
+            or any(not isinstance(s,dict) or s.get('route') not in local for s in steps)
+            or [s['route'] for s in steps]!=[s['route'] for s in by_name[a.route]['example_arguments']['steps']]):
+            raise ValueError()
+        response=run_workflow(engine,steps,mode)
+        result=None
+        if response['status']=='WORKFLOW_EXECUTED':
+            if response['result_sha256']!=digest(response['steps']):
+                raise ValueError()
+            result=response['steps'][-1]['receipt']['result']
+    success=response['status'] in ('EXECUTED','WORKFLOW_EXECUTED','TASK_EXECUTED',
+                                   'TASK_PLANNED','READY_TO_TEST','WORKFLOW_PLANNED')
+    if a.receipt:
+        save(a.receipt,canonical(response)+b'\n')
+    if a.out and success:
+        raw=checked(result)
+        save(a.out,raw)
+        emit(dict(status=response['status'],bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+    else:
+        emit(response)
+    return 0 if success else 1
+
+
+if __name__=='__main__':
+    try:
+        raise SystemExit(main())
+    except (ValueError,TypeError,KeyError,OSError,RecursionError):
+        sys.exit("Check inputs, output paths and package integrity. Use --describe for the exact contract.")

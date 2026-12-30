@@ -1,0 +1,266 @@
+[
+  {
+    "name": "siemens_maps_geocode",
+    "title": "Geocode an address",
+    "description": "Resolves an address or place name to one point (lat, lng), with name, category and address when it is a point of interest. Use it before placing a marker, measuring a distance or answering \"where is\". Results come from Amazon Location Service through maps.siemens-cdn.com, without Google. Do not use it to find Siemens partners (siemens_maps_partners_near) or several candidates for a vague query (siemens_maps_search_places).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300,
+          "description": "Address or place name, for example \"Werner-von-Siemens-Str. 1, Munich\"."
+        },
+        "region": {
+          "description": "ISO 3166-1 alpha-2 country code that biases the result, for example \"DE\".",
+          "type": "string",
+          "pattern": "^[A-Za-z]{2}$"
+        }
+      },
+      "required": [
+        "address"
+      ]
+    },
+    "annotations": {
+      "title": "Geocode an address",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    },
+    "outputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "address": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "lat",
+        "lng"
+      ],
+      "additionalProperties": {}
+    }
+  },
+  {
+    "name": "siemens_maps_search_places",
+    "title": "Search places",
+    "description": "Finds up to 10 places (businesses, landmarks, addresses) for a text query, each with position, name, category and address. Use it when a query can match several places (\"Siemens offices in Munich\", \"train station Zug\"). Do not use it for Siemens partners (use siemens_maps_partners_near) or for one exact address (use siemens_maps_geocode).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300,
+          "description": "What to look for, for example \"Siemens Erlangen\" or \"train station Zug\"."
+        },
+        "region": {
+          "description": "ISO 3166-1 alpha-2 country code that biases the result, for example \"DE\".",
+          "type": "string",
+          "pattern": "^[A-Za-z]{2}$"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "annotations": {
+      "title": "Search places",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    },
+    "outputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number"
+              },
+              "lng": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "category": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "address": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "lat",
+              "lng",
+              "name",
+              "category",
+              "address"
+            ],
+            "additionalProperties": {}
+          }
+        }
+      },
+      "required": [
+        "results"
+      ],
+      "additionalProperties": {}
+    }
+  },
+  {
+    "name": "siemens_maps_route",
+    "title": "Route between places",
+    "description": "Distance and travel time between an origin and a destination, optionally through waypoints, by car (driving, default) or on foot (walking), plus a directions map embed URL. Use it for \"how far\" and \"how long does it take\" questions. Do not use it for public transport, bicycle or flight routes (transit, bicycling and flying return an error) or for turn-by-turn navigation.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300,
+          "description": "Coordinates as \"lat,lng\" (for example \"48.1374,11.5755\") or an address or place name."
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300,
+          "description": "Coordinates as \"lat,lng\" (for example \"48.1374,11.5755\") or an address or place name."
+        },
+        "mode": {
+          "description": "Travel mode: driving (default) or walking. transit, bicycling and flying are refused.",
+          "type": "string",
+          "enum": [
+            "driving",
+            "walking",
+            "transit",
+            "bicycling",
+            "flying"
+          ]
+        },
+        "waypoints": {
+          "description": "Up to 8 stops in order. Coordinates as \"lat,lng\" (for example \"48.1374,11.5755\") or an address or place name.",
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 300
+          }
+        },
+        "avoid": {
+          "description": "Road features to avoid, driving only: \"tolls\", \"ferries\" or both.",
+          "maxItems": 2,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "tolls",
+              "ferries"
+            ]
+          }
+        }
+      },
+      "required": [
+        "origin",
+        "destination"
+      ]
+    },
+    "annotations": {
+      "title": "Route between places",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    },
+    "outputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "distance_km": {
+          "type": "number"
+        },
+        "duration_min": {
+          "type": "number"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number"
+              },
+              "lng": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "lat",
+              "lng"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "embed_url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "distance_km",
+        "duration_min",
+        "points",
+        "embed_url"
+      ],
+      "additionalProperties": {}
+    }
+  }
+]

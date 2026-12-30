@@ -1,0 +1,63 @@
+{
+  "hackernews.feed_ids": {
+    "origin": "https://hacker-news.firebaseio.com",
+    "path": "/v0/{feed}.json",
+    "fields": {
+      "feed": {
+        "type": "string",
+        "max": 12,
+        "pattern": "topstories|newstories|beststories|askstories|showstories|jobstories"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 10
+      }
+    },
+    "query": {},
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "id",
+      "feed",
+      "rank"
+    ],
+    "sample": {
+      "feed": "topstories",
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "Official Hacker News bounded public feed ID ranking, no user accounts or comments; dynamic sample, not full coverage.",
+    "minimum_interval_ms": 6000
+  },
+  "hackernews.story_metadata": {
+    "origin": "https://hacker-news.firebaseio.com",
+    "path": "/v0/item/{id}.json",
+    "fields": {
+      "id": {
+        "type": "integer",
+        "min": 1,
+        "max": 1000000000
+      }
+    },
+    "query": {},
+    "pointer": "/item",
+    "kind": "object",
+    "pick": [
+      "id",
+      "type",
+      "title",
+      "time",
+      "score",
+      "descendants",
+      "discussion_url"
+    ],
+    "sample": {
+      "id": 8863
+    },
+    "accept": "application/json",
+    "description": "Official Hacker News public story or job metadata only: exact ID, title, source epoch, optional aggregate counts, canonical discussion URL. No user/comment details or external link fetching.",
+    "minimum_interval_ms": 6000
+  }
+}

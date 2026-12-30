@@ -1,0 +1,429 @@
+[
+  {
+    "route": "workflow.csv_excel",
+    "description": "Turn a CSV into an editable Excel workbook. Text and leading zeroes are preserved.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "table",
+          "route": "data.csv_parse",
+          "arguments": {
+            "text": "Site,Depth,Reading\nCliff,25,19.8\nReef,30,21.2\nCove,15,20.7\n"
+          }
+        },
+        {
+          "id": "export",
+          "route": "doc.xlsx_create",
+          "arguments": {
+            "headers": {
+              "$ref": "table",
+              "path": "/columns"
+            },
+            "rows": {
+              "$ref": "table",
+              "path": "/rows"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true
+  },
+  {
+    "route": "workflow.csv_report",
+    "description": "Cast measurements, summarise each site and turn the grouped results into a printable table.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "table",
+          "route": "data.csv_parse",
+          "arguments": {
+            "text": "Site,Count\nNorth,10\nNorth,2\nSouth,8\n"
+          }
+        },
+        {
+          "id": "cast",
+          "route": "data.cast_columns",
+          "arguments": {
+            "rows": {
+              "$ref": "table",
+              "path": "/rows"
+            },
+            "types": {
+              "Count": "number"
+            }
+          }
+        },
+        {
+          "id": "totals",
+          "route": "data.aggregate",
+          "arguments": {
+            "rows": {
+              "$ref": "cast",
+              "path": "/rows"
+            },
+            "group": "Site",
+            "value": "Count"
+          }
+        },
+        {
+          "id": "report",
+          "route": "doc.web_table",
+          "arguments": {
+            "title": "Site totals",
+            "headers": [
+              "key",
+              "count",
+              "sum",
+              "mean"
+            ],
+            "rows": {
+              "$ref": "totals",
+              "path": "/groups"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true
+  },
+  {
+    "route": "workflow.code_inventory",
+    "description": "Turn Python import statements into a spreadsheet without running the supplied code.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "parse",
+          "route": "source.python_imports",
+          "arguments": {
+            "code": "from collections import Counter\nimport math as m\n"
+          }
+        },
+        {
+          "id": "file",
+          "route": "doc.xlsx_create",
+          "arguments": {
+            "sheet": "Dependencies",
+            "headers": {
+              "$ref": "parse",
+              "path": "/columns"
+            },
+            "rows": {
+              "$ref": "parse",
+              "path": "/imports"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true
+  },
+  {
+    "route": "workflow.swatch_book",
+    "description": "Generate a color ramp and build an Adobe Swatch Exchange file.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "gradient",
+          "route": "palette.gradient",
+          "arguments": {
+            "stops": [
+              "#081D37",
+              "#20C4DC",
+              "#FDE5A0"
+            ],
+            "steps": 9
+          }
+        },
+        {
+          "id": "file",
+          "route": "palette.ase",
+          "arguments": {
+            "colors": {
+              "$ref": "gradient",
+              "path": "/colors"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true
+  },
+  {
+    "route": "workflow.notes_brief",
+    "description": "Extract key sentences from notes and create an editable Word brief.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "extract",
+          "route": "retrieve.summarize",
+          "arguments": {
+            "sentences": [
+              "Oxygen sensor A passed calibration.",
+              "Sensor B needs calibration.",
+              "The team will retest sensor B on Monday."
+            ],
+            "k": 2
+          }
+        },
+        {
+          "id": "report",
+          "route": "doc.docx_create",
+          "arguments": {
+            "title": "Field notes",
+            "paragraphs": [
+              {
+                "$ref": "extract",
+                "path": "/summary"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "workflow": true
+  },
+  {
+    "route": "workflow.code_review",
+    "description": "Read a registered tool's Python source and inspect the signature without executing it.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "read",
+          "route": "rea.source",
+          "arguments": {
+            "route": "ml.adjusted_rand"
+          }
+        },
+        {
+          "id": "analyze",
+          "route": "source.python_signatures",
+          "arguments": {
+            "code": {
+              "$ref": "read",
+              "path": "/source"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true
+  },
+  {
+    "route": "workflow.stock_policy",
+    "description": "Estimate demand and dispersion from observations, then calculate a replenishment trigger.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "daily",
+          "route": "math.summary",
+          "arguments": {
+            "values": [
+              10,
+              8,
+              12,
+              11,
+              14,
+              9,
+              6
+            ]
+          }
+        },
+        {
+          "id": "order",
+          "route": "stock.reorder_point",
+          "arguments": {
+            "days": 5,
+            "service": 0.95,
+            "daily_mean": {
+              "$ref": "daily",
+              "path": "/mean"
+            },
+            "daily_sd": {
+              "$ref": "daily",
+              "path": "/population_stddev"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true
+  },
+  {
+    "route": "workflow.sheet_plan",
+    "description": "Lay out parts on sheets with gaps and rotation, then draw the placements as a dimensioned SVG.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "nest",
+          "route": "layout.nest",
+          "arguments": {
+            "sheet": [
+              240,
+              120
+            ],
+            "parts": [
+              [
+                115,
+                70
+              ],
+              [
+                100,
+                50
+              ],
+              [
+                90,
+                50
+              ],
+              [
+                70,
+                42
+              ],
+              [
+                66,
+                60
+              ],
+              [
+                45,
+                36
+              ]
+            ],
+            "gap": 2
+          }
+        },
+        {
+          "id": "render",
+          "route": "layout.sheet_svg",
+          "arguments": {
+            "sheet": {
+              "$ref": "nest",
+              "path": "/sheet"
+            },
+            "placements": {
+              "$ref": "nest",
+              "path": "/placements"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true
+  },
+  {
+    "route": "workflow.carton_plan",
+    "description": "Pack a carton with full support and draw an isometric study of the result.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "pack",
+          "route": "layout.cargo",
+          "arguments": {
+            "carton": [
+              10,
+              8,
+              8
+            ],
+            "boxes": [
+              [
+                6,
+                4,
+                4
+              ],
+              [
+                4,
+                4,
+                4
+              ],
+              [
+                5,
+                4,
+                4
+              ],
+              [
+                5,
+                4,
+                4
+              ],
+              [
+                7,
+                3,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "render",
+          "route": "layout.cargo_svg",
+          "arguments": {
+            "carton": {
+              "$ref": "pack",
+              "path": "/carton"
+            },
+            "placements": {
+              "$ref": "pack",
+              "path": "/placements"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true
+  },
+  {
+    "route": "workflow.cluster_quality",
+    "description": "Assign data points to clusters, then measure separation independently with pointwise silhouettes.",
+    "example_arguments": {
+      "steps": [
+        {
+          "id": "fit",
+          "route": "learn.kmeans",
+          "arguments": {
+            "x": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                9,
+                9
+              ],
+              [
+                10,
+                9
+              ],
+              [
+                11,
+                10
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "k": 2
+          }
+        },
+        {
+          "id": "score",
+          "route": "learn.silhouette",
+          "arguments": {
+            "x": {
+              "$ref": "fit",
+              "path": "/samples"
+            },
+            "labels": {
+              "$ref": "fit",
+              "path": "/labels"
+            }
+          }
+        }
+      ]
+    },
+    "workflow": true
+  }
+]

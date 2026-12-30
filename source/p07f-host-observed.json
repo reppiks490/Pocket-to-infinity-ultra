@@ -1,0 +1,25 @@
+{
+  "source": "actual authorized public host read; reduced fields only; replay not fresh call",
+  "observed_at": "2026-12-28T19:52:29.621Z",
+  "base": "8f629da32ebb218922d6fe962bd4822fe94d0128",
+  "declaration": "declare const tools: { mcp__codex_apps__github_fetch_commit(args: {\n  // Commit SHA.\n  commit_sha: string;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n}): Promise<CallToolResult<{\n  // Fetched GitHub commit payload.\n  commit: { [key: string]: unknown; };\n  // Unified diff for the commit, when requested.\n  diff?: string | null;\n  // Display title for this GitHub commit.\n  display_title: string;\n  // Browser URL for this GitHub commit; empty when unavailable.\n  display_url: string;\n  // Display title for the commit.\n  title?: string | null;\n  // Canonical URL for the commit.\n  url?: string | null;\n}>>; };",
+  "request": {
+    "repo_full_name": "octocat/Hello-World",
+    "commit_sha": "553c2077f0edc3d5dc5d17262f6aa498e69d6f8e"
+  },
+  "result": {
+    "isError": false,
+    "structuredContent": {
+      "url": "https://github.com/octocat/Hello-World/commit/553c2077f0edc3d5dc5d17262f6aa498e69d6f8e",
+      "display_url": "https://github.com/octocat/Hello-World/commit/553c2077f0edc3d5dc5d17262f6aa498e69d6f8e",
+      "commit": {
+        "sha": "553c2077f0edc3d5dc5d17262f6aa498e69d6f8e",
+        "url": "https://api.github.com/repos/octocat/Hello-World/commits/553c2077f0edc3d5dc5d17262f6aa498e69d6f8e",
+        "html_url": "https://github.com/octocat/Hello-World/commit/553c2077f0edc3d5dc5d17262f6aa498e69d6f8e",
+        "display_url": "https://github.com/octocat/Hello-World/commit/553c2077f0edc3d5dc5d17262f6aa498e69d6f8e",
+        "repository_full_name": "octocat/Hello-World",
+        "created_at": "2011-01-26T19:06:08Z"
+      }
+    }
+  }
+}

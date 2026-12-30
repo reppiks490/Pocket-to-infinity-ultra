@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080911"><title>Pocket to Infinity · Galaxy</title>
+<meta name="description" content="Explore the Pocket to Infinity galaxy of AI capabilities, run calculations and find tools for your next project.">
+<style>__STYLE__</style></head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 64 36" width="54" fill="none" aria-hidden="true"><defs><linearGradient id="logo"><stop stop-color="#65dfff"/><stop offset=".48" stop-color="#baadff"/><stop offset="1" stop-color="#ffabba"/></linearGradient></defs><path stroke="url(#logo)" stroke-width="5.5" d="M32 18C25 10 21 5 15 5C-2 5 -1 31 15 31C26 31 38 5 49 5C65 5 65 31 49 31C43 31 39 26 32 18Z"/><path stroke="#080912" stroke-width="10" d="m26 11 12 14"/><path stroke="#b4adff" stroke-width="5.5" d="m25 10 14 16"/></svg><span>Pocket <em>to</em> Infinity</span></div>
+<nav><a id="workbench" href="/workbench" hidden aria-label="Local workbench" title="Local workbench">✦<span>Workbench</span></a><button id="atlas" aria-label="Mission Atlas" title="Mission Atlas"><b aria-hidden="true">⌘</b><span>Atlas</span></button><button id="ai" data-icon="code" aria-label="AI access"><span>AI access</span></button><button id="save" data-icon="download" aria-label="Download Pocket"><span>Download</span></button><i></i><button id="motion" aria-label="Pause motion"></button><button id="full" title="Full screen"></button></nav>
+</header>
+<main>
+<section id="catalog" aria-label="Catalog">
+<div class="tools">
+<div class="heading"><h1>Explore</h1><span id="total">Loading…</span></div>
+<div class="search"><span data-icon="search"></span><input type="search" id="query" placeholder="Search topics or route IDs" aria-label="Search the galaxy" autocomplete="off" maxlength="512"><kbd>/</kbd><button id="clearQuery" data-icon="close" aria-label="Clear search" title="Clear search" hidden></button></div>
+<div class="filters"><label><select id="topic" aria-label="Category"></select></label><label><select id="kind" aria-label="Record type"></select></label></div>
+<div class="tabs"><button id="all" aria-pressed="true">Everything</button><button id="run" data-icon="play">Executable</button><button id="stars" data-icon="star">Saved</button></div>
+<div id="matchKinds" role="status" aria-live="polite" aria-atomic="true"></div>
+<p id="legacyStarsNotice" role="status" hidden></p>
+</div>
+<div id="list" role="listbox" tabindex="0" aria-label="Capability records"><div id="belt"></div></div>
+<div class="foot"><span id="meter"></span><span class="hint">↑ ↓ &nbsp; Browse &nbsp; ↵ &nbsp; Open</span><button id="reset">Reset</button></div>
+</section>
+<section id="viewport" aria-label="Interactive star field">
+<canvas id="multiverse" aria-hidden="true"></canvas>
+<div class="horizon"><span>GALAXY VIEW</span><i></i><span id="coordinates"></span></div>
+<button id="backlist" data-icon="list">Show library</button>
+<section id="preview"><div id="eyebrow"></div><h2 id="title">Pocket to Infinity</h2><p id="summary">Loading the catalog…</p><div class="actions"><button class="primary" id="launch"><span id="action">Explore capability</span><i data-icon="arrow"></i></button><button id="bookmark" aria-label="Save item"></button></div></section>
+<div id="controls"><button id="prev" aria-label="Previous item" data-icon="left"></button><button id="next" aria-label="Next item" data-icon="arrow"></button></div>
+</section></main>
+<div id="flying" hidden><span id="destination"></span><button id="skip">Skip flight</button></div>
+<dialog id="detail" aria-labelledby="itemTitle"><button class="close" data-icon="close" aria-label="Close"></button><div id="body"></div></dialog>
+<noscript>Enable JavaScript to explore Pocket to Infinity.</noscript>
+<!--SNAPSHOT-->
+<script>__BROWSER__</script></body></html>

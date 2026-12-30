@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';import {writeFile} from 'node:fs/promises';import worker from '../dist/server/index.js';
+const env={POCKET_EXECUTION_ENABLED:'true',POCKET_EXECUTION_OWNER_EMAIL:'owner@example.test'};let id=0;
+async function call(name){const r=await worker.fetch(new Request('https://pocket.test/mcp',{method:'POST',headers:{'content-type':'application/json','oai-authenticated-user-email':'owner@example.test','oai-authenticated-user-id':'p01e-local'},body:JSON.stringify({jsonrpc:'2.0',id:++id,method:'tools/call',params:{name:'pocket_execution',arguments:{operation:'execute',route:'pypi.index',arguments:{package:name}}}})}),env,{});return JSON.parse((await r.json()).result.content[0].text)}
+let old=globalThis.fetch,raw,calls=0;
+globalThis.fetch=async(url,opts)=>{assert.equal(url,'https://pypi.org/simple/numpy/');assert.equal(opts.redirect,'error');assert.equal(opts.headers.Authorization,undefined);calls++;return new Response(raw,{headers:{'content-type':'application/vnd.pypi.simple.v1+json'}})};
+const adversarial=['{"name":"x","meta":{"n":9007199254740993}}','{"name":"x","meta":{"n":-9007199254740993}}','{"name":"x","meta":{"n":9.007199254740993e15}}',JSON.stringify({name:'x',...Object.fromEntries(Array.from({length:2200},(_,i)=>[String(i)+'k'.repeat(1024),null]))}),'{"name":"x","\\ud800":null}','\ufeff{"name":"x"}','{"name":"x","files":['];
+for(raw of adversarial){const r=await call('numpy');assert.equal(r.status,'PROVIDER_FAILED',JSON.stringify(r))}
+const positives=['{"name":"x","meta":{"n":9007199254740991}}','{"name":"x","meta":{"n":-9007199254740991}}','{"name":"x","meta":{"n":1.5}}','{"name":"x","meta":{"n":1e-15}}','{"name":"x","files":[{"ignored":"'+'x'.repeat(3000000)+'"}]}'];
+for(raw of positives){const r=await call('numpy');assert.equal(r.status,'EXECUTED',JSON.stringify(r));assert.deepEqual(r.result.records,Object.fromEntries(Object.entries(JSON.parse(raw)).filter(([k])=>['name','meta'].includes(k))))}
+assert.equal(calls,12);globalThis.fetch=old;
+const live=[];for(const name of ['numpy','httpx']){const r=await call(name);assert.equal(r.status,'EXECUTED',JSON.stringify(r));live.push({name,result:r.result,hash:r.result_sha256,observed_at:r.finished_at});console.log(name,r.status,r.result.records.versions.length,r.result_sha256)}
+await writeFile('../p01e-worker.json',JSON.stringify({negative:adversarial.length,positive:positives.length,live},null,2));console.log('Worker exact numeric / key memory / malformed / real PyPI PASS')

@@ -1,0 +1,424 @@
+[
+  {
+    "label": "model normal",
+    "route": "huggingface.model",
+    "args": {
+      "model": "demo/Example"
+    },
+    "body": {
+      "id": "demo/Example",
+      "modelId": "demo/Example",
+      "private": false,
+      "gated": "auto",
+      "downloads": 12,
+      "pipeline_tag": "text-classification",
+      "unused": "ignore"
+    },
+    "good": true,
+    "expected": {
+      "id": "demo/Example",
+      "modelId": "demo/Example",
+      "private": false,
+      "gated": "auto",
+      "downloads": 12,
+      "pipeline_tag": "text-classification"
+    }
+  },
+  {
+    "label": "model missing public state",
+    "route": "huggingface.model",
+    "args": {
+      "model": "demo/Example"
+    },
+    "body": {
+      "id": "demo/Example",
+      "modelId": "demo/Example",
+      "gated": "auto",
+      "downloads": 12,
+      "pipeline_tag": "text-classification",
+      "unused": "ignore"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "model unknown public state",
+    "route": "huggingface.model",
+    "args": {
+      "model": "demo/Example"
+    },
+    "body": {
+      "id": "demo/Example",
+      "modelId": "demo/Example",
+      "private": null,
+      "gated": "auto",
+      "downloads": 12,
+      "pipeline_tag": "text-classification",
+      "unused": "ignore"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "model true private",
+    "route": "huggingface.model",
+    "args": {
+      "model": "demo/Example"
+    },
+    "body": {
+      "id": "demo/Example",
+      "modelId": "demo/Example",
+      "private": true,
+      "gated": "auto",
+      "downloads": 12,
+      "pipeline_tag": "text-classification",
+      "unused": "ignore"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "model wrong public state type",
+    "route": "huggingface.model",
+    "args": {
+      "model": "demo/Example"
+    },
+    "body": {
+      "id": "demo/Example",
+      "modelId": "demo/Example",
+      "private": "false",
+      "gated": "auto",
+      "downloads": 12,
+      "pipeline_tag": "text-classification",
+      "unused": "ignore"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "model other repo",
+    "route": "huggingface.model",
+    "args": {
+      "model": "demo/Example"
+    },
+    "body": {
+      "id": "demo/Other",
+      "modelId": "demo/Other",
+      "private": false,
+      "gated": "auto",
+      "downloads": 12,
+      "pipeline_tag": "text-classification",
+      "unused": "ignore"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "model missing ID",
+    "route": "huggingface.model",
+    "args": {
+      "model": "demo/Example"
+    },
+    "body": {
+      "private": false,
+      "gated": "auto",
+      "downloads": 12,
+      "pipeline_tag": "text-classification",
+      "unused": "ignore"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "model wrong ID type",
+    "route": "huggingface.model",
+    "args": {
+      "model": "demo/Example"
+    },
+    "body": {
+      "id": 12,
+      "modelId": "demo/Example",
+      "private": false,
+      "gated": "auto",
+      "downloads": 12,
+      "pipeline_tag": "text-classification",
+      "unused": "ignore"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "model gated field unknown",
+    "route": "huggingface.model",
+    "args": {
+      "model": "demo/Example"
+    },
+    "body": {
+      "id": "demo/Example",
+      "modelId": "demo/Example",
+      "private": false,
+      "gated": null,
+      "downloads": 12,
+      "pipeline_tag": "text-classification",
+      "unused": "ignore"
+    },
+    "good": true,
+    "expected": {
+      "id": "demo/Example",
+      "modelId": "demo/Example",
+      "private": false,
+      "gated": null,
+      "downloads": 12,
+      "pipeline_tag": "text-classification"
+    }
+  },
+  {
+    "label": "dataset normal",
+    "route": "huggingface.dataset",
+    "args": {
+      "dataset": "demo/Corpus"
+    },
+    "body": {
+      "id": "demo/Corpus",
+      "private": false,
+      "gated": false,
+      "downloads": 2,
+      "tags": [
+        "language:en"
+      ],
+      "unused": "ignore"
+    },
+    "good": true,
+    "expected": {
+      "id": "demo/Corpus",
+      "private": false,
+      "gated": false,
+      "downloads": 2,
+      "tags": [
+        "language:en"
+      ]
+    }
+  },
+  {
+    "label": "dataset missing public state",
+    "route": "huggingface.dataset",
+    "args": {
+      "dataset": "demo/Corpus"
+    },
+    "body": {
+      "id": "demo/Corpus",
+      "gated": false,
+      "downloads": 2,
+      "tags": [
+        "language:en"
+      ],
+      "unused": "ignore"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "dataset unknown public state",
+    "route": "huggingface.dataset",
+    "args": {
+      "dataset": "demo/Corpus"
+    },
+    "body": {
+      "id": "demo/Corpus",
+      "private": null,
+      "gated": false,
+      "downloads": 2,
+      "tags": [
+        "language:en"
+      ],
+      "unused": "ignore"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "dataset true private",
+    "route": "huggingface.dataset",
+    "args": {
+      "dataset": "demo/Corpus"
+    },
+    "body": {
+      "id": "demo/Corpus",
+      "private": true,
+      "gated": false,
+      "downloads": 2,
+      "tags": [
+        "language:en"
+      ],
+      "unused": "ignore"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "dataset wrong public state type",
+    "route": "huggingface.dataset",
+    "args": {
+      "dataset": "demo/Corpus"
+    },
+    "body": {
+      "id": "demo/Corpus",
+      "private": "false",
+      "gated": false,
+      "downloads": 2,
+      "tags": [
+        "language:en"
+      ],
+      "unused": "ignore"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "dataset other repo",
+    "route": "huggingface.dataset",
+    "args": {
+      "dataset": "demo/Corpus"
+    },
+    "body": {
+      "id": "demo/Other",
+      "private": false,
+      "gated": false,
+      "downloads": 2,
+      "tags": [
+        "language:en"
+      ],
+      "unused": "ignore",
+      "modelId": "demo/Other"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "dataset missing ID",
+    "route": "huggingface.dataset",
+    "args": {
+      "dataset": "demo/Corpus"
+    },
+    "body": {
+      "private": false,
+      "gated": false,
+      "downloads": 2,
+      "tags": [
+        "language:en"
+      ],
+      "unused": "ignore"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "dataset wrong ID type",
+    "route": "huggingface.dataset",
+    "args": {
+      "dataset": "demo/Corpus"
+    },
+    "body": {
+      "id": 12,
+      "private": false,
+      "gated": false,
+      "downloads": 2,
+      "tags": [
+        "language:en"
+      ],
+      "unused": "ignore"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "dataset gated field unknown",
+    "route": "huggingface.dataset",
+    "args": {
+      "dataset": "demo/Corpus"
+    },
+    "body": {
+      "id": "demo/Corpus",
+      "private": false,
+      "gated": null,
+      "downloads": 2,
+      "tags": [
+        "language:en"
+      ],
+      "unused": "ignore"
+    },
+    "good": true,
+    "expected": {
+      "id": "demo/Corpus",
+      "private": false,
+      "gated": null,
+      "downloads": 2,
+      "tags": [
+        "language:en"
+      ]
+    }
+  },
+  {
+    "label": "model alias-only legacy",
+    "route": "huggingface.model",
+    "args": {
+      "model": "demo/Example"
+    },
+    "body": {
+      "modelId": "demo/Example",
+      "private": false
+    },
+    "good": true,
+    "expected": {
+      "modelId": "demo/Example",
+      "private": false
+    }
+  },
+  {
+    "label": "model conflicting ID aliases",
+    "route": "huggingface.model",
+    "args": {
+      "model": "demo/Example"
+    },
+    "body": {
+      "id": "demo/Example",
+      "modelId": "demo/Other",
+      "private": false,
+      "gated": "auto",
+      "downloads": 12,
+      "pipeline_tag": "text-classification",
+      "unused": "ignore"
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "dataset model alias only",
+    "route": "huggingface.dataset",
+    "args": {
+      "dataset": "demo/Corpus"
+    },
+    "body": {
+      "modelId": "demo/Corpus",
+      "private": false
+    },
+    "good": false,
+    "expected": null
+  },
+  {
+    "label": "model absent gate metadata",
+    "route": "huggingface.model",
+    "args": {
+      "model": "demo/Example"
+    },
+    "body": {
+      "id": "demo/Example",
+      "private": false
+    },
+    "good": true,
+    "expected": {
+      "id": "demo/Example",
+      "private": false
+    }
+  }
+]

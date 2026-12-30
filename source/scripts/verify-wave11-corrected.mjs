@@ -1,0 +1,5 @@
+import worker from '../dist/server/index.js';import assert from 'node:assert/strict';import {writeFile} from 'node:fs/promises';
+const env={POCKET_EXECUTION_ENABLED:"true",POCKET_EXECUTION_OWNER_EMAIL:"owner@example.test"};
+let r=await worker.fetch(new Request('https://pocket.test/mcp',{method:'POST',headers:{'content-type':'application/json','oai-authenticated-user-email':'owner@example.test','oai-authenticated-user-id':'verified-fixture'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'pocket_execution',arguments:{operation:'execute',route:'depsdev.download_stats',arguments:{system:'npm',name:'lodash'}}}})}),env,{});
+let j=JSON.parse((await r.json()).result.content[0].text);assert.equal(j.status,'EXECUTED');assert.ok(j.result.records.downloads30Days||j.result.records.totalDownloads);
+let receipt={route:j.route??'depsdev.download_stats',status:j.status,hash:j.result_sha256,count:j.result.returned_count,projected_keys:Object.keys(j.result.records)}; console.log(receipt);await writeFile('wave11-corrected-verification.json',JSON.stringify(receipt,null,2)+'\n');

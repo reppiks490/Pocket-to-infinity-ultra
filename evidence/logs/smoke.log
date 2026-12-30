@@ -1,0 +1,65 @@
+{
+  "status": "INTEGRITY_VERIFIED",
+  "plugin_version": "0.22.0",
+  "manifest_sha256": "4b9579e355f7e41e595a892bbd8030563ab2223366c18b488d579e0b9a7ad21a",
+  "external_manifest_pin": false,
+  "verified_files": 349,
+  "bundle_bytes": 24285365,
+  "mcp_manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+    "mcpServers": {
+      "pocket-execution": {
+        "type": "stdio",
+        "command": "python",
+        "args": [
+          "-I",
+          "-B",
+          "${PLUGIN_ROOT}/MCPLaunch.py"
+        ],
+        "cwd": "${PLUGIN_ROOT}"
+      }
+    }
+  },
+  "authenticity_proven": false,
+  "host_installed": false,
+  "archive_sha256": "21c4b782cbd94a8b5bc10241df128c4691addfae4a2d37d73274911e173d62be",
+  "external_archive_pin": true,
+  "smoke": "PASSED",
+  "runtime": "3.12.14",
+  "platform": "linux",
+  "declared_routes": 1369,
+  "verified_route_pages": 14,
+  "route_page_cap": 5000,
+  "route_kinds": {
+    "local_compute": 1133,
+    "public_read": 236
+  },
+  "executed_local_samples": 3,
+  "unicode_wire_verified": true,
+  "executed_local_workflows": 1,
+  "external_execution_verified": 0,
+  "external_plan_only": true,
+  "unsafe_route_refused": true,
+  "invalid_input_refused": true,
+  "host_entitlements_verified": false,
+  "desktop_smoke": "PASSED",
+  "checks": [
+    "desktop-page",
+    "security-headers-token",
+    "local-execute",
+    "missing-token",
+    "wrong-token",
+    "wrong-origin",
+    "wrong-host",
+    "cross-site",
+    "unbound-write",
+    "malformed-json",
+    "wrong-content-type",
+    "unknown-path",
+    "oversize",
+    "invalid-arguments"
+  ],
+  "external_provider_calls": 0,
+  "browser_opened": false,
+  "host_installation_verified": false
+}

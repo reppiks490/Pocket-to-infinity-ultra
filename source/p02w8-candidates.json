@@ -1,0 +1,66 @@
+{
+  "treasury.operating_cash_balances": {
+    "origin": "https://api.fiscaldata.treasury.gov",
+    "path": "/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {
+      "sort": "-record_date",
+      "page[size]": "$limit",
+      "fields": "record_date,account_type,close_today_bal,open_today_bal,open_month_bal"
+    },
+    "pointer": "/data",
+    "kind": "list",
+    "pick": [
+      "record_date",
+      "account_type",
+      "close_today_bal",
+      "open_today_bal",
+      "open_month_bal"
+    ],
+    "sample": {
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "US Treasury daily cash balance table, reported figures in millions; preserve raw account labels and nulls, not live cash.",
+    "minimum_interval_ms": 5000
+  },
+  "treasury.reporting_exchange_rates": {
+    "origin": "https://api.fiscaldata.treasury.gov",
+    "path": "/services/api/fiscal_service/v1/accounting/od/rates_of_exchange",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {
+      "sort": "-record_date,country_currency_desc",
+      "page[size]": "$limit",
+      "fields": "record_date,country,currency,country_currency_desc,exchange_rate"
+    },
+    "pointer": "/data",
+    "kind": "list",
+    "pick": [
+      "record_date",
+      "country",
+      "currency",
+      "country_currency_desc",
+      "exchange_rate"
+    ],
+    "sample": {
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "US Treasury published reporting exchange rates, not real-time or tradable FX quotes; preserve source date and raw rate strings.",
+    "minimum_interval_ms": 5000
+  }
+}

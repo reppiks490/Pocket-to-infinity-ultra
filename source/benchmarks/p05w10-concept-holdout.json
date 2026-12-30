@@ -1,0 +1,330 @@
+[
+  {
+    "id": "D31",
+    "domain": "additional practical",
+    "route": "dev.path_portability_audit",
+    "prompt": "Check for Windows filename conflicts before shipping this bundle",
+    "arguments": {
+      "paths": [
+        "src/File.js",
+        "SRC/file.js",
+        "PRN"
+      ]
+    },
+    "expect": {
+      "portable": false,
+      "invalid_indices": [
+        2
+      ],
+      "case_or_duplicate_groups": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "id": "D32",
+    "domain": "additional practical",
+    "route": "data.join_cardinality",
+    "prompt": "Estimate potential pairs when joining customer records with invoices",
+    "arguments": {
+      "left": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        }
+      ],
+      "right": [
+        {
+          "id": 1
+        },
+        {
+          "id": 1
+        },
+        {
+          "id": 3
+        }
+      ],
+      "left_keys": [
+        "id"
+      ],
+      "right_keys": [
+        "id"
+      ],
+      "pair_budget": 3
+    },
+    "expect": {
+      "inner_pairs": 2,
+      "full_pairs": 4,
+      "full_within_budget": false
+    }
+  },
+  {
+    "id": "D33",
+    "domain": "additional practical",
+    "route": "data.interval_coverage",
+    "prompt": "Which uncovered time gaps remain between these meeting slots?",
+    "arguments": {
+      "rows": [
+        {
+          "team": "a",
+          "s": 0,
+          "e": 3
+        },
+        {
+          "team": "a",
+          "s": 4,
+          "e": 6
+        }
+      ],
+      "group_keys": [
+        "team"
+      ],
+      "start": "s",
+      "end": "e"
+    },
+    "expect": {
+      "groups": [
+        {
+          "group": [
+            "a"
+          ],
+          "covered": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "gaps": [
+            [
+              3,
+              4
+            ]
+          ],
+          "covered_duration": 5,
+          "gap_duration": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "D34",
+    "domain": "additional practical",
+    "route": "dev.checksum_list_parse",
+    "prompt": "Extract normalized records from this SHA512 manifest",
+    "arguments": {
+      "algorithm": "sha512",
+      "lines": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB *bundle.zip"
+      ]
+    },
+    "expect": {
+      "count": 1,
+      "entries": [
+        {
+          "path": "bundle.zip",
+          "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "mode": "binary"
+        }
+      ],
+      "bytes_verified": false
+    }
+  },
+  {
+    "id": "D35",
+    "domain": "additional practical",
+    "route": "dev.lock_version_inventory",
+    "prompt": "Find multiple package versions installed in dependency tree paths",
+    "arguments": {
+      "entries": [
+        [
+          "one/a",
+          "a",
+          "0.9.0",
+          "h"
+        ],
+        [
+          "two/a",
+          "a",
+          "1.0.0",
+          "j"
+        ]
+      ]
+    },
+    "expect": {
+      "occurrences": 2,
+      "multiple_exact_versions": [
+        "a"
+      ],
+      "same_version_integrity_disagreements": []
+    }
+  },
+  {
+    "id": "D36",
+    "domain": "additional practical",
+    "route": "research.source_agreement",
+    "prompt": "Compare source digest records at the research observation cutoff",
+    "arguments": {
+      "cutoff": "2025-01-01T00:00:00Z",
+      "observations": [
+        {
+          "identifier": {
+            "kind": "doi",
+            "value": "10.1000/a"
+          },
+          "source": "a",
+          "observed_at": "2025-01-01T00:00:00Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "identifier": {
+            "kind": "doi",
+            "value": "10.1000/a"
+          },
+          "source": "b",
+          "observed_at": "2025-01-02T00:00:00Z",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    "expect": {
+      "after_cutoff_indices": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "D37",
+    "domain": "additional practical",
+    "route": "text.edit_distance",
+    "prompt": "Minimum character substitutions and edits needed to match these strings",
+    "arguments": {
+      "left": "cat",
+      "right": "cut"
+    },
+    "expect": {
+      "distance": 1
+    }
+  },
+  {
+    "id": "D38",
+    "domain": "additional practical",
+    "route": "dev.openapi_skeleton",
+    "prompt": "Draft a basic interface description for this product endpoint",
+    "arguments": {
+      "title": "Products",
+      "version": "1.0.0",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/products",
+          "operation_id": "listProducts",
+          "summary": "List products",
+          "parameters": [],
+          "request_fields": [],
+          "response_status": 200,
+          "response_fields": [
+            {
+              "name": "count",
+              "type": "integer",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "operation_count": 1,
+      "path_count": 1,
+      "server_started": false
+    }
+  },
+  {
+    "id": "D39",
+    "domain": "additional practical",
+    "route": "data.csv_render",
+    "prompt": "Turn this little table into an importable comma-separated report",
+    "arguments": {
+      "rows": [
+        {
+          "sku": "P",
+          "amount": 5
+        }
+      ],
+      "columns": [
+        "sku",
+        "amount"
+      ]
+    },
+    "expect": {
+      "text": "sku,amount\nP,5\n"
+    }
+  },
+  {
+    "id": "D40",
+    "domain": "additional practical",
+    "route": "optimize.assignment",
+    "prompt": "Choose who should handle each customer case at minimal combined effort",
+    "arguments": {
+      "costs": [
+        [
+          1,
+          8
+        ],
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    "expect": {
+      "cost": 3,
+      "assignment": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "D41",
+    "domain": "additional practical",
+    "route": "dev.path_portability_audit",
+    "prompt": "Will everyone on a different operating system be able to unpack this?",
+    "arguments": {
+      "paths": [
+        "a/file",
+        "A/FILE"
+      ]
+    },
+    "expect": {
+      "portable": false,
+      "case_or_duplicate_groups": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "id": "D42",
+    "domain": "additional practical",
+    "route": "text.edit_distance",
+    "prompt": "How far are these two strings apart?",
+    "arguments": {
+      "left": "abc",
+      "right": "abd"
+    },
+    "expect": {
+      "distance": 1
+    }
+  }
+]

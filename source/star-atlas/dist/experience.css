@@ -1,0 +1,122 @@
+/* Shared chrome and navigation for the catalog, interactive examples and editor. */
+:root{--sky-ink:#0c0f1b;--paper:#151929;--ice:#8de4ff}
+#studio-root,#missions-root{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;height:calc(100% - var(--header));scrollbar-color:#495270 #080b14;scrollbar-width:thin;position:relative}
+#mast{background:linear-gradient(112deg,#0b0d17,#090c17 40%,#0a0c15);z-index:8}
+#mast .utilities{gap:4px}
+#mast .utilities button:not(#command-open){min-width:37px;min-height:40px;width:40px;height:40px;padding:0}
+#mast .utilities button:not(#command-open)>span{display:none}
+#command-open{background:#151825;border:1px solid #bacdff24;min-height:36px;height:36px;border-radius:10px;padding:0 9px;color:#c7cdeb}
+#command-open:hover{background:#1d2236;border-color:#b9bfff6b}
+#command-open kbd{font-size:.76rem;white-space:nowrap;background:none;border:none;padding:0}
+#mast .utilities .icon{width:20px;height:20px}
+#mast .utilities .icon-search{width:17px;height:17px}
+#mast .utilities #access{margin-left:5px}
+#mast .nav-item .icon-mix{color:#9ce2f7}
+#mast #spaces{gap:clamp(14px,1.6vw,36px)}
+#mast #studio[aria-pressed=true]{color:#9ce2f7}
+#mast #studio[aria-pressed=true]:after{background:#9ce2f7}
+#mast #missions[aria-pressed=true]{color:#b4e9ff}
+#mast #missions[aria-pressed=true]:after{background:#8de3ff}
+body:is([data-page=studio],[data-page=missions]) #expand{display:none}
+#mast .nav-item{padding:0 4px}
+#combine{height:49px;min-height:46px;padding:0 19px;color:#f2f5ff;font-weight:580;letter-spacing:-.015em;gap:10px;background:linear-gradient(122deg,#202344d6,#111b33de);border:1px solid #a3c8f955}
+#combine:hover{background:linear-gradient(122deg,#333560,#18243e);border-color:#93d8ff88}
+#combine .icon{color:#a4e3ff}
+.row small.web{color:#a2d9ff}
+.row small.web svg{width:14px;height:14px}
+#saved-projects{padding:0 var(--inset) 16px}
+.project-shelf{background:linear-gradient(105deg,#181833,#172037);border:1px solid #9bbbff50;width:100%;justify-content:flex-start;color:#e4e7fb}
+.project-shelf .icon-mix{color:#92e1ff}
+.project-shelf svg:last-child{margin-left:auto}
+#selection #intro{max-width:min(98%,568px)}
+@media (min-width:1101px) and (max-width:1320px){
+  #mast #spaces{gap:clamp(8px,1.15vw,16px);padding-left:15px}
+  #mast .utilities{gap:2px;padding-right:15px}
+  #mast .utilities i{margin-inline:5px}
+  #mast .nav-item{font-size:.88rem;gap:7px}
+  #mast .utilities button:not(#command-open){width:37px}
+  #command-open{gap:6px}
+}
+@media (min-width:761px) and (max-width:1139px){
+  #mast #spaces{gap:clamp(9px,1.18vw,14px);padding-left:8px}
+  #mast .utilities{padding:0 11px;gap:0}
+  #mast .utilities #command-open{width:38px;padding:0;border:0;background:none}
+  #mast .utilities #command-open kbd,#mast .utilities i,#mast #access,#mast #saved-count{display:none}
+  #mast .nav-item{gap:7px;font-size:.86rem;padding:0 2px}
+  #mast #menu{display:flex;margin-right:7px;min-width:33px;width:33px}
+  #mast .utilities{padding-right:0}
+  #mast #brand{width:calc(var(--rail) - 28px)}
+  #selection-buttons #combine{height:46px;min-height:44px;padding-inline:15px}
+  #selection-buttons #share{display:none}
+  #mast #motion{display:none}
+}
+@media (min-width:761px) and (max-width:980px){
+  #mast #spaces{gap:17px}
+  #mast #spaces .icon{display:none}
+  #mast #brand{width:max-content;padding-right:24px}
+  #mast #expand{display:none}
+  #selection-buttons #combine{width:44px;height:44px;padding:0}
+  #selection-buttons #combine span{display:none}
+}
+@media (min-width:761px) and (max-width:850px){
+  #mast #brand{padding-right:13px}
+  #mast #download,#pager #surprise{display:none}
+  #mast #spaces{gap:12px}
+  #mast .utilities{padding-left:4px}
+}
+@media(max-width:760px){
+  :root{--header:calc(101px + env(safe-area-inset-top))}
+  #mast{padding:env(safe-area-inset-top) 9px 0 16px;align-content:start;flex-wrap:wrap}
+  #mast #brand{height:50px;width:auto}
+  #mast .utilities{display:flex;gap:1px;padding:0;margin-left:auto;height:50px}
+  #mast .utilities button:not(#command-open),#mast .utilities i,#mast #command-open kbd{display:none}
+  #mast .utilities #command-open,#mast #menu{display:flex;border:none;background:none;height:40px;min-height:40px;width:38px;padding:0}
+  #mast .utilities #command-open .icon{width:20px;height:20px}
+  #mast #spaces{order:5;display:flex;gap:0;padding:0;height:51px;width:calc(100% + 16px);margin:0 -6px 0 -12px;flex-basis:calc(100% + 16px)}
+  #mast #spaces .nav-item{height:51px;min-height:0;flex:1;padding:0 2px 6px;display:flex;flex-direction:column;gap:4px;font-size:.68rem;letter-spacing:-.01em}
+  #mast #spaces .nav-item span{display:block}
+  #mast #spaces #saved-count{display:none}
+  #mast #spaces .nav-item .icon{width:19px;height:19px}
+  #mast #spaces .nav-item:after{inset-inline:14px}
+  #mast #spaces #tours span{font-size:0}
+  #mast #spaces #tours span:after{content:"Tours";font-size:.68rem}
+  #combine{height:44px;width:44px;min-height:44px;padding:0}
+  #selection-buttons #combine span{display:none}
+  #selection-buttons #star{width:44px;height:44px}
+  #selection-buttons #explore{padding:0 13px;font-size:.85rem}
+  #saved-projects{padding:0 var(--inset) 7px}
+  .project-shelf{min-height:38px}
+  #space{flex-basis:clamp(266px,46dvh,530px)}
+}
+@media(max-width:412px){
+  #selection-buttons #explore{font-size:.815rem;padding-inline:11px}
+  #selection-buttons{gap:6px}
+  #selection-buttons #explore .icon{display:none}
+  #pager{right:12px}
+  #pager .duo button{width:36px}
+}
+@media(max-width:355px){
+  #selection-buttons #star,#selection-buttons #combine{width:38px;height:38px;min-height:38px}
+  #selection-buttons #explore{font-size:.78rem;padding:0 10px}
+  #pager .duo button{width:30px}
+}
+@media(max-width:760px) and (max-height:580px){
+  :root{--header:calc(52px + env(safe-area-inset-top))}
+  #mast{flex-wrap:nowrap;padding-left:9px}
+  #mast #brand{width:auto}
+  #mast #brand>span{display:none}
+  #mast #spaces{order:0;flex-basis:auto;flex:1;margin:0 5px}
+  #mast #spaces .nav-item{padding-bottom:0;gap:2px;font-size:.62rem}
+  #mast #spaces #tours span:after{font-size:.62rem}
+  #mast .utilities{display:none}
+  #space{flex-basis:clamp(190px,44dvh,260px)}
+}
+@media(max-height:460px) and (orientation:landscape){
+  #space{flex-basis:initial}
+  #workspace{display:grid}
+  #mast .nav-item .icon{display:none}
+  #selection-buttons #combine{min-height:38px;height:38px}
+  #selection-buttons #star{height:38px;min-height:38px}
+  #selection-buttons #explore{min-height:38px}
+  #selection-buttons #explore .icon{display:none}
+}

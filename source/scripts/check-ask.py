@@ -1,0 +1,162 @@
+"""Run the actual task dialog, downloads and command line against a fresh extraction."""
+import base64
+import hashlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from threading import Thread
+import zipfile
+from playwright.sync_api import sync_playwright
+
+ROOT=Path(__file__).resolve().parents[1]
+BUILD=ROOT/"build-galaxy"
+OUT=BUILD/"evidence"
+page_bytes=(BUILD/"Pocket-Infinity.html").read_bytes()
+archive=BUILD/"pocket.zip"
+sha=lambda x:hashlib.sha256(x).hexdigest()
+report={"page_sha256":sha(page_bytes),"archive_sha256":sha(archive.read_bytes()),"runs":[],"errors":[],"requests":[]}
+spec=json.loads((OUT/"infinity.json").read_text())
+assert report["page_sha256"]==spec["page_sha256"] and report["archive_sha256"]==spec["archive_sha256"]
+
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path!="/":
+            self.send_error(404)
+            return
+        self.send_response(200)
+        self.send_header("Content-Type","text/html; charset=utf-8")
+        self.send_header("Content-Length",str(len(page_bytes)))
+        self.end_headers()
+        self.wfile.write(page_bytes)
+    def log_message(self,*a):
+        pass
+
+
+def download(page,id):
+    with page.expect_download() as ev:
+        page.locator('#'+id).click()
+    data=ev.value.path().read_bytes()
+    assert data
+    return data
+
+
+def checked(page):
+    page.locator('#taskStatus[data-state=ok],#taskStatus[data-state=error]').wait_for(timeout=90000)
+    note=page.locator('#taskStatus')
+    assert note.get_attribute("data-state")=="ok",note.inner_text()
+    return json.loads(download(page,'taskReceipt'))
+
+
+def test_ui(browser,base,native):
+    p=browser.new_page(viewport={"width":390 if native else 1400,"height":844 if native else 940},
+                       has_touch=native,is_mobile=native,reduced_motion='reduce')
+    p.set_default_timeout(12000)
+    p.on("pageerror",lambda e:report["errors"].append(str(e)[:200]))
+    p.on("request",lambda r:report["requests"].append(r.method+" "+r.url.split(base)[1].split("?")[0]
+             if r.url.startswith(base) else 'memory' if r.url.startswith(('blob:','data:')) else 'UNEXPECTED'))
+    p.goto(base+("/" if native else "/workbench?tool=sky.daylight"))
+    if native:
+        p.context.set_offline(True)
+        assert not p.evaluate("navigator.onLine")
+    else:
+        p.wait_for_function("document.getElementById('title').textContent==='sky.daylight'")
+    p.locator('#askOpen').click()
+    assert p.locator('#assistant').is_visible()
+    choices=p.locator('#taskSamples').evaluate('(el)=>Array.from(el.options).map(o=>o.value).filter(Boolean)')
+    assert len(choices)>=19
+    for i in choices:
+        p.locator('#taskSamples').select_option(value=i)
+        title=p.locator('#taskGoal').input_value()
+        assert not p.locator('#taskGet').is_visible()
+        p.locator('#taskPlan').click()
+        planned=checked(p)
+        assert planned["status"]=="TASK_PLANNED" and not planned["attempted"],title
+        p.locator('#taskRun').click()
+        response=checked(p)
+        assert response['status']=='TASK_EXECUTED' and response["workflow_sha256"]==planned["workflow_sha256"],title
+        assert all(r['hash_verified'] for r in response['receipts']),title
+        artifact=response['artifact']
+        raw=download(p,'taskGet')
+        if 'file' in artifact:
+            assert artifact['file']['sha256']==sha(raw)
+            if raw[:2]==b"PK":
+                with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                    assert not z.testzip()
+        else:
+            assert json.loads(raw)==artifact['value']
+        report['runs'].append(dict(mode="browser-python" if native else "desktop",goal=title,
+                                  routes=[s['route'] for s in response['steps']],bytes=len(raw),sha256=sha(raw)))
+        assert p.locator('#assistant').evaluate('e=>e.scrollWidth<=e.clientWidth')
+        if i==("12" if native else "1"):
+            p.screenshot(path=str(OUT/("ask-mobile.png" if native else "ask.png")))
+        if i=='1':
+            save=download(p,"taskSave")
+            p.locator('#taskClear').click()
+            p.locator('#taskPick').set_input_files(dict(name="restore.json",mimeType="application/json",buffer=save))
+            p.wait_for_function("document.getElementById('taskStatus').textContent.startsWith('Loaded')")
+            assert not p.locator('#taskGet').is_visible()
+            assert p.locator('#taskGoal').input_value()==title
+    p.locator("#taskGoal").fill("Make an Excel file")
+    p.locator("#taskFormat").select_option("csv")
+    p.locator('#taskPick').set_input_files(dict(name="books.csv",mimeType="text/csv",buffer=b'book,sales\nB,34\n'))
+    p.wait_for_function("document.getElementById('taskInput').value.includes('book,sales')")
+    p.locator('#taskRun').click()
+    checked(p)
+    with zipfile.ZipFile(io.BytesIO(download(p,"taskGet"))) as z:
+        assert b"34" in z.read("xl/worksheets/sheet1.xml")
+    p.locator("#taskGoal").fill("Send this file by email")
+    p.locator("#taskRun").click()
+    p.locator("#taskStatus[data-state=error]").wait_for()
+    assert not p.locator("#taskGet").is_visible()
+    assert not json.loads(download(p,"taskReceipt"))["attempted"]
+    p.locator("#taskClear").click()
+    assert p.locator('#taskHistory').is_hidden()
+    p.close()
+
+
+def test_cli(d):
+    # Twenty kilobytes of input expands to a file larger than an ordinary MCP task response.
+    args=[sys.executable,"-I","-S","-B",str(d/"Pocket.py"),"--goal","Make a PDF","--format","note","--out","output.pdf"]
+    result=subprocess.run(args,cwd=d,input=b"Field guide\n"+b"Chart "*3200,capture_output=True,check=True,timeout=25)
+    raw=(d/"output.pdf").read_bytes()
+    assert raw.startswith(b"%PDF") and len(raw)>32768 and sha(raw)==json.loads(result.stdout)["sha256"]
+    assert subprocess.run(args,cwd=d,input=b"New\nOther",capture_output=True).returncode!=0
+    assert raw==(d/"output.pdf").read_bytes()
+    report["cli"]={"bytes":len(raw),"sha256":sha(raw),"refused_overwrite":True}
+    for args,data,name in [
+        (["--goal","Find the mean","--format","numbers"],b"1,2,3","answer.json"),
+        (["doc.csv_write","--example"],b"","table.csv")]:
+        subprocess.run([sys.executable,"-I","-S","-B",str(d/"Pocket.py"),*args,"--out",name],
+                       cwd=d,input=data,capture_output=True,check=True,timeout=25)
+    assert json.loads((d/"answer.json").read_text())["mean"]==2 and (d/"table.csv").stat().st_size>2
+
+
+with tempfile.TemporaryDirectory(prefix="Ask Pocket ") as tmp:
+    root=Path(tmp)
+    with zipfile.ZipFile(archive) as z:
+        z.extractall(root)
+    test_cli(root)
+    sys.path.insert(0,tmp)
+    import Launch
+    with Launch.make_server() as desktop, ThreadingHTTPServer(('127.0.0.1',0),Handler) as files, sync_playwright() as p:
+        for server in [desktop,files]:
+            Thread(target=server.serve_forever,daemon=True).start()
+        browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'))
+        try:
+            report['chromium']=browser.version
+            test_ui(browser,desktop.origin,False)
+            test_ui(browser,'http://127.0.0.1:'+str(files.server_port),True)
+            assert not report['errors'] and 'UNEXPECTED' not in report['requests']
+            assert {r for r in report['requests'] if r.startswith('POST')}=={'POST /api/local-task'}
+            print(len(report['runs']),"verified UI requests, file selection, plan review, export, restore and CLI checks passed")
+            (OUT/"ask.json").write_text(json.dumps(report,indent=2)+"\n")
+        finally:
+            browser.close()
+            desktop.shutdown()
+            files.shutdown()

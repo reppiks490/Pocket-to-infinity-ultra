@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';import{writeFile}from'node:fs/promises';import worker from '../dist/server/index.js';
+const env={POCKET_EXECUTION_ENABLED:'true',POCKET_EXECUTION_OWNER_EMAIL:'owner@example.test'};let id=0,calls=0,make;const old=globalThis.fetch,realNow=Date.now;let fake=realNow();Date.now=()=>fake;
+globalThis.fetch=async(url,opts)=>{calls++;assert.equal(opts.redirect,'error');return make()};
+async function call(route,args){const r=await worker.fetch(new Request('https://pocket.test/mcp',{method:'POST',headers:{'content-type':'application/json','oai-authenticated-user-email':'owner@example.test','oai-authenticated-user-id':'p01i-local'},body:JSON.stringify({jsonrpc:'2.0',id:++id,method:'tools/call',params:{name:'pocket_execution',arguments:{operation:'execute',route,arguments:args}}})}),env,{});return JSON.parse((await r.json()).result.content[0].text)}
+const out=[],failures=[];
+for(const [route,args,body] of [['crossref.member',{id:'78'},JSON.stringify({message:{id:78,'primary-name':'fixture',prefix:[],counts:{}}})],['pypi.index',{package:'httpx'},'{"name":"httpx","versions":["1.0"]}']]){
+ for(const [label,headers,want] of [['unknown transfer',{'transfer-encoding':'gzip'},'PROVIDER_FAILED'],['identity transfer',{'transfer-encoding':'identity'},'PROVIDER_FAILED'],['stacked transfer',{'transfer-encoding':'gzip, chunked'},'PROVIDER_FAILED'],['unknown content',{'content-encoding':'mystery'},'PROVIDER_FAILED'],['stacked content',{'content-encoding':'gzip, br'},'PROVIDER_FAILED'],['identity',{'content-encoding':'identity'},'EXECUTED'],['chunked-decoded',{'transfer-encoding':'chunked'},'EXECUTED'],['gzip-decoded',{'content-encoding':'gzip','content-length':'7'},'EXECUTED'],['close-delimited',{},'EXECUTED']]){
+  fake+=601000;let cancelled=0;make=()=>new Response(new ReadableStream({start(c){c.enqueue(new TextEncoder().encode(body));c.close()},cancel(){cancelled++}}),{headers:{'content-type':'application/json',...headers}});
+  const r=await call(route,args);if(r.status!==want)failures.push([route,label,r.status,want]);out.push({route,label,status:r.status,want,cancelled});
+ }
+}
+Date.now=realNow;globalThis.fetch=old;await writeFile(process.argv.includes('--baseline')?'p01i-worker-red.json':'p01i-worker-proof.json',JSON.stringify({checks:out,failures,calls},null,2));console.log(JSON.stringify({checks:out.length,failures,calls}));assert.equal(failures.length,0);

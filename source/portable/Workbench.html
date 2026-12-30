@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b17">
+<title>Workbench · Pocket to Infinity</title>
+<style>
+:root{color-scheme:dark;--line:#b2caff25;--hint:#a5b6d5;--ice:#85e9ed;--violet:#bdb1ff;--panel:#101628}
+*{box-sizing:border-box}
+body{margin:0;color:#f2f5ff;background:radial-gradient(ellipse at 80% 0%,#212242,transparent 54%),#080b17;font:15px/1.48 "Inter",system-ui,sans-serif;min-height:100vh}
+header,main{max-width:1440px;margin:auto;padding:0 clamp(14px,3vw,48px)}
+header,nav,.row,.signal{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{min-height:76px;justify-content:space-between;border-bottom:1px solid var(--line)}
+strong{font-size:18px;font-weight:650;letter-spacing:-.65px}
+b{font-weight:550}
+.logo{font:48px/1 Georgia;color:var(--ice);vertical-align:-5px}
+nav{gap:4px}a,button,select,input,textarea{color:inherit;font:inherit}
+a{text-decoration:none;color:var(--hint);padding:10px}
+button,select,input,textarea{border-radius:10px;border:1px solid var(--line);min-height:44px;background:#151c32;padding:9px 14px}
+button,select{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:#86c4dc85;background:#213755}
+button:disabled{opacity:.45;cursor:default}
+input,textarea{width:100%;background:#080d1e}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+main{padding-top:26px;padding-bottom:42px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#182142,#191e40 45%,#333564);border:1px solid var(--line);border-radius:22px;padding:26px 32px;margin-bottom:22px}
+.hero svg{position:absolute;right:-22px;top:50%;transform:translateY(-50%);height:300px;width:540px;z-index:-1}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,4vw,52px);line-height:1.18;letter-spacing:-.05em;font-weight:570}
+.hero p{margin:8px 0 18px;color:#c0cbe5}.hero button{background:#0c142cd9;color:#d6ddff;border-color:#cadcff38}
+.eyebrow,.signal,label{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--hint);text-transform:uppercase}
+.signal{letter-spacing:.07em;color:var(--ice);gap:8px}.signal:before{content:"";width:7px;height:7px;border-radius:50%;background:#66f4ca;box-shadow:0 0 12px #42ebba}
+.split{display:grid;grid-template-columns:minmax(265px,29%) minmax(0,1fr);gap:20px}
+aside,article{background:var(--panel);border-radius:20px;border:1px solid var(--line);min-width:0}
+aside{padding:16px}article{padding:clamp(16px,2vw,28px)}
+#hits{overflow:auto;max-height:470px;margin:0 -6px;padding:2px}
+#hits button{display:block;text-align:left;width:100%;min-height:60px;background:transparent;border-color:transparent;overflow-wrap:anywhere;padding:9px 12px}
+#hits button:hover{background:#1c2744}#hits button[aria-pressed=true]{background:#243252;border-color:#92cbff50}
+#hits small{color:var(--hint);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hits button[aria-pressed=true] b{color:var(--ice)}
+#total{margin:12px 0}.row{gap:8px}select{max-width:100%;width:100%;margin-top:8px}
+#title{letter-spacing:-.035em;font-size:clamp(22px,2.6vw,34px);font-weight:540;overflow-wrap:anywhere}
+#desc{margin:.5em 0 1.15em;color:#c0cce7;max-width:70ch}
+#fields{margin-bottom:12px;color:var(--hint);font-size:13px}
+label{display:block;margin-bottom:6px}
+textarea,pre,code{font:14px/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace}
+textarea{resize:vertical;min-height:168px;tab-size:2;padding:16px;color:#d2e5fb}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:440px;background:#080e1e;border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:0}
+#easy label{margin-top:12px}#easy textarea{min-height:102px}#easy textarea.short{min-height:56px;height:64px}#easy button{margin-top:5px}summary{color:#b9cbef;cursor:pointer;padding:12px 0;min-height:44px}
+#actions{margin:12px 0 20px}button.primary{background:linear-gradient(115deg,#81e7ed,#b7c4ff);color:#0b1431;border:none;font-weight:680;padding:10px 24px}
+#result{border-top:1px solid var(--line);padding-top:16px}#note{flex:1;min-width:150px;color:var(--hint);overflow-wrap:anywhere}
+#note[data-state=ok]{color:#79f3c8}#note[data-state=error]{color:#ffb6a8}
+#visual{display:block;max-width:100%;max-height:310px;border-radius:9px;margin-top:14px;background:white}
+[hidden]{display:none!important}
+@media(max-width:800px){.split{grid-template-columns:1fr;gap:14px}#hits{max-height:144px}.hero{padding:20px}.hero svg{opacity:.4;right:-205px}.hero p{max-width:80%}header{gap:2px;padding-block:8px}nav{gap:0}a{padding:8px}main{padding-top:14px}.signal{font-size:10px}.hero button{font-size:13px;padding:8px 10px}textarea,input,select{font-size:16px}#hits button{min-height:48px}#hits small{display:none}.hero{margin-bottom:14px}article{scroll-margin:10px}}
+dialog{width:min(1040px,96vw);max-width:96vw;max-height:92dvh;background:#10162a;color:#eff4ff;border:1px solid #364766;border-radius:18px;padding:clamp(14px,2.4vw,27px);overscroll-behavior:contain}
+dialog::backdrop{background:#020511c9;backdrop-filter:blur(6px)}
+body:has(dialog[open]){overflow:hidden}
+.shelfbar{justify-content:space-between}.shelfbar h2{font-size:26px;letter-spacing:-1px}
+#shelfNote{margin:8px 0;color:var(--hint);font-size:14px}
+#shelfNote[data-state=error]{color:#ffb3a8}
+.shelfColumns{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:22px}
+.tabs{margin:18px 0 14px;border-bottom:1px solid var(--line);padding-bottom:15px}
+.tabs button{background:transparent;border-color:transparent}
+.tabs button[aria-pressed=true]{color:#b1f6ff;background:#203a50;border-color:#76dfff55}
+#kitList{max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+#kitList button{text-align:left;display:block;overflow-wrap:anywhere;line-height:1.3;background:transparent;border-color:transparent}
+#kitList button[aria-pressed=true]{color:var(--ice);background:#20324c;border-color:#74c2eb66}
+#kitList button:hover{background:#20294b}
+#kitTotal{margin:12px 2px}
+#kitDetail{overflow-wrap:anywhere;max-height:53vh;overflow:auto;background:#0b1022;border-radius:14px;border:1px solid var(--line);padding:20px}
+#kitDetail h3{font-size:clamp(19px,2.5vw,30px);letter-spacing:-.035em;font-weight:550;margin:8px 0}
+#kitDetail p{color:#bdcce4;line-height:1.5;font-size:14px;margin:12px 0}
+#kitDetail code{font-size:12px;color:#b8c5e2}
+#kitDetail a{display:block;color:var(--ice);padding-left:0}
+#kitDetail .eyebrow{color:var(--ice)}
+#kitDetail pre{font-size:12px}
+#library{color:var(--ice)}
+@media(max-width:780px){
+ .shelfColumns{display:block}#kitList{max-height:132px}#kitDetail{margin-top:12px;padding:15px;max-height:none;overflow:visible}
+ .tabs{gap:4px;margin-top:12px}.tabs button{font-size:13px;padding:8px}
+ #kitList button{font-size:14px}.shelfbar h2{font-size:22px}
+ #kits button{font-size:13px;padding:9px}
+ #kitDetail button{font-size:14px}.shelfbar{position:sticky;top:-14px;z-index:2;background:#10162a;padding-block:6px}
+}
+#askOpen{background:linear-gradient(110deg,#8ae9ef,#c3c6ff);color:#091634;font-weight:650;border:0;margin-right:4px}
+#askOpen span{font-size:17px;padding-right:7px}
+#assistant{width:min(1120px,96vw);padding:0}
+#assistant .shelfbar{position:sticky;top:0;background:#10162a;z-index:2;border-bottom:1px solid var(--line);padding:14px 24px}
+#assistant .shelfbar div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#assistant .shelfbar h2{font-weight:560}
+.askGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.askGrid section{padding:22px 24px;min-width:0}
+.askGrid section+section{background:linear-gradient(135deg,#111d35,#0d1429 55%);border-left:1px solid var(--line)}
+#assistant textarea{min-height:144px;width:100%;line-height:1.4;font-size:14px;margin-top:8px}
+#assistant select{margin:0}
+#assistant small{color:var(--hint);line-height:1.5;display:block;margin-block:6px 10px}
+#assistant label{margin:14px 0 5px}
+#assistant #taskGoal{padding:12px}
+#taskSamples{width:100%}
+#taskActions,#taskDownloads{margin:12px 0}
+#taskStatus{color:var(--hint);margin-top:12px;overflow-wrap:anywhere}
+#taskStatus[data-state=error]{color:#ffb8ad}
+#taskStatus[data-state=ok]{color:#83f5d3}
+#taskPreview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow:auto;line-height:1.5;font-size:14px}
+#taskPreview img{display:block;width:100%;max-height:310px;object-fit:contain;border-radius:10px;background:#fff}
+#taskPreview h3{font-size:22px;font-weight:580;letter-spacing:-.5px;margin:12px 0 4px}
+#taskPreview table{width:100%;table-layout:fixed;border-collapse:collapse}
+#taskPreview td{vertical-align:top;padding:7px 4px;border-bottom:1px solid var(--line)}
+#taskPreview td:first-child{width:43%;color:var(--hint)}
+#taskSteps{list-style:none;padding:0;margin:8px 0 14px;counter-reset:step}
+#taskSteps li{padding:12px 10px 12px 48px;position:relative;counter-increment:step;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+#taskSteps li:before{content:counter(step);position:absolute;left:0;top:12px;width:30px;line-height:30px;text-align:center;border-radius:50%;background:#354364;color:#cfddff}
+#taskSteps li.done:before{content:"✓";background:#173c41;color:#84f0db}
+#taskSteps code{display:block;letter-spacing:-.1px}
+#taskSteps small{margin:4px 0}
+#taskSteps .fail{color:#ffc6ba}
+#taskFoot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#taskPlanHash{overflow-wrap:anywhere;color:#9fb7d7;font-size:12px}
+#taskDownloads button{max-width:100%;overflow-wrap:anywhere}
+#taskHistory{width:auto;max-width:55%;font-size:13px}
+#taskStatus[data-state=working]:before{content:"";display:inline-block;background:var(--ice);width:8px;height:8px;border-radius:50%;margin-right:9px}
+@media(max-width:800px){
+ .askGrid{grid-template-columns:1fr}
+ .askGrid section{padding:16px}.askGrid section+section{border-left:0;border-top:1px solid var(--line)}
+ #assistant .shelfbar{padding:10px 15px}#assistant .shelfbar h2{font-size:19px}
+ #assistant .shelfbar div{gap:4px;min-width:0;flex:1}#assistant .shelfbar button{padding:7px 12px}
+ #assistant textarea,#assistant select{font-size:16px}#taskHistory{max-width:44%;font-size:12px!important}
+ #taskPreview{max-height:none}#taskReport{scroll-margin-top:100px}
+}
+</style>
+<header><strong><span class="logo">∞</span> Pocket to Infinity</strong><nav id="links"><a href="/">Galaxy</a><a href="/atlas">Star Atlas</a></nav><button id="library" hidden>Library</button><span class="signal" id="runtime">Local execution</span></header>
+<main>
+<div class="hero">
+<svg aria-hidden="true" viewBox="0 0 540 300" fill="none">
+<defs><radialGradient id="planet" cx=".34" cy=".2" r=".74"><stop stop-color="#bffbfa"/><stop offset=".21" stop-color="#5fb4de"/><stop offset=".46" stop-color="#6264b5"/><stop offset=".75" stop-color="#262458"/><stop offset="1" stop-color="#0d1131"/></radialGradient><linearGradient id="rings"><stop stop-color="#b298ff"/><stop offset=".5" stop-color="#9de7fa"/><stop offset="1" stop-color="#ffaad1"/></linearGradient></defs>
+<g transform="rotate(-19 289 151)" stroke="url(#rings)">
+<ellipse cx="289" cy="151" rx="254" ry="64" opacity=".4"/><ellipse cx="289" cy="151" rx="178" ry="35" stroke-width="6" opacity=".45"/>
+<circle cx="289" cy="151" r="98" fill="url(#planet)"/>
+<path d="M111 151a178 35 0 0 0 356 0" stroke-width="5"/><path d="M35 151a254 64 0 0 0 508 0" opacity=".7"/>
+<circle cx="135" cy="202" r="8" fill="#fff6cc"/><circle cx="464" cy="145" r="14" fill="url(#planet)"/>
+</g></svg>
+<h1>Workbench</h1><p id="sub">Loading your offline tools…</p><div class="row" id="picks"><button id="askOpen" hidden><span aria-hidden="true">✦</span>Ask Pocket</button></div></div>
+<div class="split">
+<aside><input id="search" type="search" aria-label="Find a local tool" placeholder="Search tools or paste a name" maxlength="160">
+<select id="category" aria-label="Tool group"><option value="">All local tools</option></select><div class="eyebrow" id="total" role="status"></div><div id="hits"></div></aside>
+<article><div class="eyebrow" id="type"></div><h2 id="title"></h2><p id="desc"></p><div id="fields"></div>
+<div id="easy" hidden></div><details id="json" open><summary>JSON inputs</summary><textarea aria-label="Inputs as JSON" spellcheck="false" id="input" rows="8"></textarea></details>
+<div class="row" id="actions"><button id="run" class="primary" disabled>Run</button><button id="stop" hidden>Stop</button><button id="reset">Load example</button><button id="source" hidden>View source</button><button id="bundle" hidden>Save standalone tool</button><button id="request">Save request</button></div>
+<section id="result"><div class="row"><p id="note" role="status">Review the example or enter your own values.</p><button id="download" class="primary" hidden></button><button id="receipt" hidden>Save receipt</button></div><img alt="Generated image preview" id="visual" hidden><pre id="output" hidden></pre></section></article>
+</div></main>
+<dialog id="assistant" aria-labelledby="askTitle">
+ <div class="row shelfbar"><div><h2 id="askTitle">Ask Pocket</h2><select id="taskHistory" aria-label="Recent requests" hidden></select></div><button id="askClose">Close</button></div>
+ <div class="askGrid">
+  <section>
+   <div class="eyebrow">Local task</div>
+   <small>Choose an example or describe a result. All processing stays on this device.</small>
+   <select id="taskSamples" aria-label="Try an example"></select>
+   <label for="taskGoal">What do you need?</label>
+   <input id="taskGoal" placeholder="Turn this CSV into an Excel workbook" maxlength="512" autocomplete="off">
+   <label for="taskFormat">Input format</label>
+   <select id="taskFormat"><option value="csv">CSV table</option><option value="note">Title and text</option><option value="numbers">Numbers</option><option value="text">Plain text</option><option value="python">Python source · read only</option><option value="outline">Slide outline</option><option value="json">JSON inputs</option></select>
+   <textarea id="taskInput" aria-describedby="taskHint" aria-label="Local data for this task" rows="7" autocomplete="off" spellcheck="false"></textarea>
+   <small id="taskHint"></small>
+   <div class="row"><input type="file" id="taskPick" accept=".json,.txt,.md,.csv,.py,.tsv,text/*,application/json" hidden><button id="taskFile">Open file</button><button id="taskSave">Save request</button><button id="taskClear">Clear</button></div>
+   <div class="row" id="taskActions"><button id="taskPlan">Review steps</button><button class="primary" id="taskRun">Run locally</button><button id="taskStop" hidden>Stop</button></div>
+  </section>
+  <section id="taskReport">
+   <div class="eyebrow" id="taskStage">Execution plan</div>
+   <p id="taskStatus" role="status"></p>
+   <ol id="taskSteps"></ol>
+   <div id="taskPreview"></div>
+   <div id="taskDownloads" class="row"><button class="primary" id="taskGet" hidden></button><button id="taskReceipt" hidden>Save receipt</button></div>
+   <details id="taskRaw" hidden><summary>Evidence and checks</summary><pre id="taskProof"></pre></details>
+   <div id="taskFoot"><div id="taskPlanHash"></div><small>Checks verify the operation, inputs and returned data. Review the content before relying on it. No data is published.</small></div>
+  </section>
+ </div>
+</dialog>
+<dialog id="shelf" aria-labelledby="shelfTitle">
+ <div class="row shelfbar"><h2 id="shelfTitle">Pocket library</h2><button id="closeShelf">Close</button></div>
+ <p id="shelfNote" role="status"></p>
+ <div id="kits" class="row" hidden>
+  <button id="licenses" hidden>Runtime licenses</button><button id="portableZip" class="primary">Save desktop ZIP</button>
+  <button id="galaxyPage">Save Galaxy</button><button id="atlasPage">Save Atlas</button>
+ </div>
+ <div class="row tabs">
+  <button id="kitTools">Python tools</button><button id="kitProjects">Source projects</button>
+  <button id="kitPublic">Connections</button>
+ </div>
+ <div class="shelfColumns">
+  <div><input aria-label="Filter library" placeholder="Search names or capabilities" id="kitSearch" type="search" maxlength="160"><div id="kitTotal" class="eyebrow" aria-live="polite"></div><div id="kitList"></div></div>
+  <section id="kitDetail" aria-live="polite"></section>
+ </div>
+</dialog>
+<!--POCKET_KIT-->
+<!--POCKET_BROWSER-->
+<!--POCKET_NATIVE-->
+<script>
+'use strict';
+(async()=>{
+ const $=id=>document.getElementById(id), create=name=>document.createElement(name);
+ const native=window.PocketNative, browser=native||window.PocketOffline, token='__POCKET_LOCAL_TOKEN__';
+ const json=v=>JSON.stringify(v,null,2), pretty=s=>s.replaceAll('_',' ');
+ const status=(s,t='')=>{$('note').textContent=s;$('note').dataset.state=t};
+ let current,ticket=0,preview;
+ const invalidate=()=>{
+   ticket++;$('stop').hidden=true;$('receipt').hidden=$('download').hidden=$('output').hidden=$('visual').hidden=true;
+   $('download').onclick=$('receipt').onclick=null;$('output').textContent='';
+   if(preview)URL.revokeObjectURL(preview);
+   $('run').disabled=!current;status('Ready to run locally.');
+ };
+ function save(blob,name){
+   const a=create('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ const saveJSON=(v,name)=>save(new Blob([json(v)],{type:'application/json'}),name+'.json');
+ // The large offline kit is read only when the owner opens the library.
+ const packed=$('offline-kit');
+ const hasKit=!!packed;
+ if(native){
+   native.attach(()=>openKit().desktop);
+   $('licenses').hidden=false;
+   $('licenses').onclick=()=>save(new Blob([native.notices()],{type:'text/plain'}),'Pocket-runtime-notices.txt')
+ }
+ $('stop').onclick=()=>{if(native)native.stop();invalidate();status('Stopped. Your inputs are still here.')};
+ let kit, library, shelfTab='tools';
+ const unpack=s=>{
+   const raw=atob(s),bytes=new Uint8Array(raw.length);
+   for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+   return bytes
+ };
+ const checkDigest=async(bytes,pin)=>{
+   if(!crypto.subtle)throw Error('Use a trusted local browser context for download verification.');
+   const sum=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+   if(sum!==pin)throw Error('Checksum mismatch. Restore the original file.');
+ };
+ const shelfNote=(line,fail=false)=>{$('shelfNote').textContent=line;$('shelfNote').dataset.state=fail?'error':'ok'};
+ function openKit(){
+   if(hasKit&&!kit){
+     kit=JSON.parse(packed.textContent);
+     packed.remove()
+   }
+   return kit
+ }
+ async function exportLocal(name,route){
+   const res=await post('execute',{route:name,arguments:route});
+   if(res.status!=='EXECUTED')throw Error(res.detail||res.status);
+   return {name:res.result.file.name,sha256:res.result.sha256,data:res.result.file.base64,bytes:res.result.bytes}
+ }
+ async function fetchItem(kind,name){
+   if(kind==='desktop')return kit.desktop;
+   if(kind==='documents')return kit.documents[name];
+   if(kind==='tools'&&hasKit)openKit();
+   if(kind==='tools')return kit?kit.tools[name]:await exportLocal('rea.tool_bundle',{route:name});
+   if(kind==='sources')return kit?kit.sources[name]:await exportLocal('rea.source_zip',{repo:name})
+ }
+ async function take(kind,name,button){
+   if(button)button.disabled=true;
+   try{
+     shelfNote('Checking the file against its SHA-256…');
+     const item=await fetchItem(kind,name);
+     let bytes, mime='application/zip';
+     if(kind==='documents'){
+       bytes=unpack(kit.desktop.data).slice(item.start,item.start+item.length);
+       if(item.compressed){
+         let stream;
+         try{stream=new DecompressionStream('deflate-raw')}catch{throw Error('This browser cannot extract the page. Save the desktop ZIP and open the page from there.')}
+         bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer())
+       }
+       mime='text/html'
+     }else bytes=unpack(item.data);
+     if(bytes.length!==item.bytes)throw Error('File length mismatch.');
+     await checkDigest(bytes,item.sha256);
+     save(new Blob([bytes],{type:mime}),item.name);
+     shelfNote('Verified '+item.name+' · '+item.bytes.toLocaleString()+' bytes. Your browser handles the save.')
+   }catch(e){shelfNote(e.message,true)}
+   finally{if(button)button.disabled=false}
+ }
+ const searchable=(text,q)=>q.toLowerCase().trim().split(/\s+/).every(w=>text.toLowerCase().includes(w));
+ async function enableShelf(rows,go){
+   if(browser&&!hasKit)return;
+   $('library').hidden=false;
+   let list=[],selected,filterId=0;
+   function tabButton(label,id){$(label).setAttribute('aria-pressed',shelfTab===id)}
+   function view(item,scroll=false){
+     selected=item;
+     for(const b of $('kitList').children)b.setAttribute('aria-pressed',String(b.dataset.key===item.id));
+     const panel=$('kitDetail');
+     panel.replaceChildren();
+     const add=(tag,text,cls='')=>{const n=create(tag);n.className=cls;n.textContent=text;panel.append(n);return n};
+     const button=(text,fn,primary=false)=>{const b=add('button',text,primary?'primary':'');b.onclick=()=>fn(b);return b};
+     const active=rows.some(t=>t.route===item.id);
+     const jump=(id,label)=>{
+       if(!rows.some(r=>r.route===id))return;
+       button(label,()=>{$('shelf').close();go(id)})
+     };
+     if(shelfTab==='tools'){
+       add('div',active?(browser?'Browser + standalone Python':'Local + standalone Python'):'Standalone Python 3.10+','eyebrow');
+       add('h3',item.id);
+       add('p',item.row.description);
+       button('Save .pyz',b=>take('tools',item.id,b),true);
+       jump(item.id,'Open tool');
+       add('p','The zipapp includes readable source, helpers, example data and integrity checks. Use Python 3.10 or newer. No pip install is needed.');
+       add('pre','python3 -I -B '+item.id+'.pyz --example');
+       add('p','For your own inputs, pipe a JSON object into the same command with --example removed.');
+       add('pre',json(item.row.example||item.row.example_arguments));
+       if(item.row.sha256)add('code','SHA-256  '+item.row.sha256)
+     }else if(shelfTab==='projects'){
+       const row=item.row, snap=row.snapshot;
+       add('div',snap?'Source files included':'Reference · setup required','eyebrow');
+       add('h3',item.id);
+       if(snap){
+         add('p',snap.license+' · '+snap.files.length+' files including the license');
+         button('Save source ZIP',b=>take('sources',item.id,b),true);
+         add('pre',snap.files.join('\n'));
+         add('code','Pinned commit  '+snap.revision)
+       }
+       if(row.portable_equivalents?.length){
+         add('p','Pocket implementations with separate, bounded inputs');
+         for(const id of row.portable_equivalents){
+           if(rows.some(r=>r.route===id))jump(id,id);
+           else if(kit?.tools[id])button('Save '+id,b=>take('tools',id,b))
+         }
+       }
+       add('p',row.audit);
+       if(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(item.id)&&/^[a-f0-9]{40}$/.test(row.revision)){
+         const a=add('a','View pinned source on GitHub');a.href='https://github.com/'+item.id+'/tree/'+row.revision;a.rel='noopener noreferrer';a.target='_blank'
+       }
+     }else{
+       add('div','Provider access required','eyebrow');add('h3',item.id);add('p',item.row.description);
+       add('p','This is a public read contract. This page makes no provider calls. Check host permissions, connectivity and the reviewed plan before sending public data in an authorized session.');
+       add('pre',json({tool:'pocket_execution_routes',arguments:{describe_route:item.id}}))
+     }
+     panel.scrollTop=0;
+     if(scroll&&innerWidth<=780)panel.scrollIntoView({block:'start'})
+   }
+   function filterShelf(){
+     const q=$('kitSearch').value;
+     const matches=list.filter(x=>searchable(x.key,q)).sort((a,b)=>Number(b.id.toLowerCase()===q.toLowerCase())-Number(a.id.toLowerCase()===q.toLowerCase())||a.id.localeCompare(b.id));
+     $('kitList').replaceChildren();$('kitList').scrollTop=0;
+     $('kitTotal').textContent=matches.length+' matches';
+     for(const x of matches){
+       const b=create('button');b.textContent=x.id;b.dataset.key=x.id;b.onclick=()=>view(x,true);$('kitList').append(b)
+     }
+     if(matches.length)view(matches[0]);else $('kitDetail').textContent='Try a shorter name or another tab.'
+   }
+   function render(type,focus=''){
+     shelfTab=type;
+     tabButton('kitTools','tools');tabButton('kitProjects','projects');tabButton('kitPublic','public');
+     const source=type==='tools'?Object.entries(library.tools):type==='projects'?Object.entries(library.projects):library.public_plans.map(x=>[x.route,x]);
+     list=source.map(([id,row])=>({id,row,key:[id,pretty(id),row.description||'',row.audit||'',row.snapshot?.license||'',...(row.portable_equivalents||[])].join(' ')}));
+     $('kitSearch').value=focus;filterShelf();
+     $('shelf').scrollTop=0
+   }
+   $('kitTools').onclick=()=>render('tools');
+   $('kitProjects').onclick=()=>render('projects');
+   $('kitPublic').onclick=()=>render('public');
+   $('kitSearch').oninput=()=>{cancelAnimationFrame(filterId);filterId=requestAnimationFrame(filterShelf)};
+   $('closeShelf').onclick=()=>$('shelf').close();
+   $('portableZip').onclick=()=>take('desktop','',$('portableZip'));
+   $('atlasPage').onclick=()=>take('documents','Pocket-Atlas.html',$('atlasPage'));
+   $('galaxyPage').onclick=()=>take('documents','Pocket-Galaxy.html',$('galaxyPage'));
+   $('library').onclick=async()=>{
+     $('shelf').showModal();shelfNote('Reading the bundled library…');
+     try{
+       if(!library){
+         library=openKit()||await (await fetch('/library.json')).json();
+         if(!kit)library.tools=Object.fromEntries(rows.filter(r=>r.standalone).map(r=>[r.route,r]));
+         $('kits').hidden=!kit
+       }
+       const n=Object.keys(library.tools).length,p=Object.keys(library.projects).length;
+       shelfNote(n+' standalone tools · '+p+' source projects · '+library.public_plans.length+' connection plans');
+       render('tools',Object.hasOwn(library.tools,current?.route)?current.route:'')
+     }catch(e){shelfNote('Library could not open. '+e.message,true)}
+   }
+ }
+
+ function enableTasks(tools){
+   if(browser&&!native)return;
+   const open=$('askOpen'),dialog=$('assistant'),goal=$('taskGoal'),data=$('taskInput'),format=$('taskFormat'),report=$('taskReport');
+   const recent=[],history=$('taskHistory'),planHistory=()=>{history.replaceChildren(new Option('Recent tasks',''));recent.forEach((r,i)=>history.add(new Option(r.goal.slice(0,48),String(i))));history.hidden=!recent.length};
+   const choose=$('taskSamples');
+   const use=id=>json(tools.find(r=>r.route===id)?.example_arguments||{});
+   const samples=[
+     ['Table → Excel','Turn this CSV into an Excel workbook','csv','region,quarter,units\nNorth,Q1,120\nSouth,Q1,105\nNorth,Q2,138\nSouth,Q2,119'],
+     ['Outline → PowerPoint','Make an editable PowerPoint slide deck','outline','A season on the coast\nField notes\n- Five observation sites\n- Twelve volunteer teams\nWhat changed\n- Three new observation points\n- Every route now has a guide'],
+     ['Table → dashboard','Build a searchable dashboard from my CSV','csv','park,year,trees\nEstuary,2025,83\nOrchard,2024,107\nMarsh,2026,149'],
+     ['Numbers → distribution','Draw a 5-bin histogram','numbers','12, 14, 14, 17, 18, 21, 21, 22, 31, 35, 40, 45'],
+     ['Text → cited summary','Compress this text to 18 words','text','A new volunteer trail opens in April. The trail links three coastal towns. The second leg follows an old railway. Volunteers survey the trail every Friday.'],
+     ['Notes → Word','Create a Word document','note','A day in the field\nThe western path was open by nine.\nWe found three observation sites along the river.'],
+     ['Notes → PDF','Write a PDF report','note','Workshop brief\nMeasure twice before the first cut.\nKeep the original sheet plan and record unused pieces.'],
+     ['Python → dependency sheet','Make an Excel file from Python imports','python','import math\nfrom collections import Counter\nfrom pathlib import Path'],
+     ['Working formulas','Calculate these spreadsheet cells','json',use('sheet.calculate')],
+     ['Numbers → reorder point','Find the reorder point for this demand','json',json({values:[10,13,12,11,11,10,13],service:.95,days:4})],
+     ['Citation-aware search','Make a focused digest of these notes','json',use('knowledge.focused_digest')],
+     ['Materials → cutting diagram','Draw a cutting diagram','json',use('layout.nest')],
+     ['Terrain → contour map','Draw a contour map','json',use('terrain.contour_svg')],
+     ['Trip → arrival time','Find the earliest arrival','json',use('transit.earliest')],
+     ['Location → sky map','Draw a star chart','json',use('sky.finder_chart')],
+     ['Scheduling constraints','Assign time slots','json',use('solver.time_slots')],
+     ['Color → contrast proof','Check my color palette','json',use('palette.audit')],
+     ['Save a standalone tool','Download standalone tool layout.nest','json','{}'],
+     ['Save pinned source files','Get source ZIP for mapbox/lineclip','json','{}']
+   ];
+   const hints={csv:'Include a header row. Quoted CSV fields are supported.',numbers:'Separate numbers with spaces, commas or line breaks.',text:'Paste plain text. Keep your input under 32 KiB.',note:'Put the title on the first line and the body below it.',python:'Imports are read from the code. The supplied program is never run.',outline:'Start with a title. Add one heading per slide and start each bullet with a dash and a space.',json:'Use a JSON object containing the fields for this request.'};
+   let version=0,previewURL=null,review=null,busy=false;
+   const note=(text,kind='')=>{$('taskStatus').textContent=text;$('taskStatus').dataset.state=kind};
+   const lock=v=>{
+     busy=v;
+     for(const key of ['taskPlan','taskRun','taskSamples','taskFile','taskHistory'])$(key).disabled=v;
+     $('taskStop').hidden=!v||!native
+   };
+   function reset(){
+     ++version;review=null;lock(false);
+     for(const key of ['taskGet','taskReceipt','taskRaw']){$(key).hidden=true;$(key).onclick=null}
+     $('taskRaw').open=false;$('taskProof').textContent=$('taskPlanHash').textContent='';
+     if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null}
+     $('taskStage').textContent='Execution plan';
+     $('taskSteps').replaceChildren();$('taskPreview').replaceChildren();
+     $('taskHint').textContent=hints[format.value]||'';
+     note('Review the proposed steps or run the task now. Pocket will check the inputs first.')
+   }
+   function restore(input){
+     goal.value=input.goal;format.value=input.format;data.value=input.text;reset()
+   }
+   function sample(i){
+     const t=samples[i];if(t)restore({goal:t[1],format:t[2],text:t[3]})
+   }
+   choose.add(new Option('Choose an example',''));
+   samples.forEach((t,i)=>choose.add(new Option(t[0],String(i))));
+   choose.onchange=()=>{if(choose.value!=='')sample(choose.value)};
+   history.onchange=()=>{if(history.value!==''){choose.value='';restore(recent[Number(history.value)]);history.value=''}};
+   for(const control of [goal,data,format])control.oninput=()=>{choose.value='';reset()};
+   function message(){
+     const goalText=goal.value.trim();
+     if(!goalText)throw Error('Describe the result you want.');
+     if(new TextEncoder().encode(data.value).length>32768)throw Error('Choose up to 32 KiB of input.');
+     return {goal:goalText,format:format.value,text:data.value}
+   }
+   $('taskClear').onclick=()=>{recent.length=0;planHistory();choose.value='';restore({goal:'',text:'',format:'text'});goal.focus()};
+   $('taskSave').onclick=()=>{try{saveJSON({schema:'pocket.local-task/1',...message()},'Pocket-request')}catch(e){note(e.message,'error')}};
+   $('taskFile').onclick=()=>$('taskPick').click();
+   $('taskPick').onchange=async()=>{
+     const f=$('taskPick').files[0],ticket=version;if(!f)return;$('taskPick').value='';
+     try{
+       if(f.size>65536)throw Error('Choose a text file of up to 32 KiB or an exported Pocket request.');
+       const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+       if(ticket!==version)return;
+       let fileType=f.name.split('.').pop().toLowerCase();
+       if(fileType==='json'){
+         let doc;
+         try{doc=JSON.parse(raw)}catch{}
+         if(doc?.schema==='pocket.local-task/1'){
+           if(typeof doc.goal!=='string'||doc.goal.length>512||typeof doc.text!=='string'||!Object.hasOwn(hints,doc.format))throw Error('Check your Pocket request file.');
+           restore(doc);choose.value='';note('Loaded request. Review before running.');return
+         }
+       }
+       if(f.size>32768)throw Error('This task supports up to 32 KiB of UTF-8 input.');
+       if(['json','csv','py'].includes(fileType))format.value=fileType==='py'?'python':fileType;
+       data.value=raw;choose.value='';reset()
+     }catch(e){if(ticket===version)note(e.message,'error')}
+   };
+   const show=(tag,text,host=$('taskPreview'))=>{const n=create(tag);n.textContent=text;host.append(n);return n};
+   function timeline(res){
+     const steps=$('taskSteps');steps.replaceChildren();
+     for(const s of res.steps||[]){
+       const receipt=res.receipts?.find(x=>x.id===s.id),li=create('li');
+       const ok=receipt?.hash_verified===true;
+       if(ok)li.className='done';
+       const key=show('code',s.route,li);
+       if(receipt&&!ok)key.className='fail';
+       const depends=s.depends_on?.length?' · after '+s.depends_on.join(', '):'';
+       show('small',(ok?'Inputs and result verified':receipt?.status||s.kind==='local_compute'&&'On this device'||'Requires provider access')+depends,li);
+       steps.append(li)
+     }
+     $('taskPlanHash').textContent=res.workflow_sha256?'Plan SHA-256  '+res.workflow_sha256:''
+   }
+   async function present(res,ticket){
+     const good=res.status==='TASK_EXECUTED',plan=res.status==='TASK_PLANNED';
+     timeline(res);
+     $('taskStage').textContent=good?'Result':plan?'Ready to run':'Review needed';
+     $('taskReceipt').hidden=false;
+     $('taskReceipt').textContent=plan?'Save plan':'Save receipt';
+     $('taskReceipt').onclick=()=>saveJSON(res,plan?'Pocket-plan':'Pocket-receipt');
+     $('taskRaw').hidden=false;
+     $('taskProof').textContent=JSON.stringify(res,(k,v)=>k==='base64'?'[file bytes included in receipt]':v,2);
+     if(plan){note('Ready. Run locally will use this exact plan.','ok');return}
+     if(!good){
+       const blockers=[...new Set([...(res.contradictions||[]),...(res.recovery||[]),...(res.missing_inputs||[]).map(x=>'Supply '+x)])];
+       if(res.permission_gates?.includes('allow_public_reads'))blockers.unshift('Choose a local tool. Public reads are disabled here.');
+       note(blockers.join(' ')||res.next_action||res.detail||res.status||'Check your inputs.','error');return
+     }
+     const art=res.artifact,f=art.file,get=$('taskGet');
+     if(f?.file){
+       const bytes=unpack(f.file.base64);
+       if(bytes.length!==f.bytes)throw Error('File length mismatch.');
+       await checkDigest(bytes,f.sha256);
+       if(ticket!==version)return;
+       const name=f.file.name,blob=new Blob([bytes],{type:f.file.mime});
+       if(['image/png','image/jpeg','image/svg+xml'].includes(f.file.mime)){
+         previewURL=URL.createObjectURL(blob);const img=create('img');img.src=previewURL;img.alt='Preview of '+name;$('taskPreview').append(img)
+       }
+       get.textContent='Save '+name;get.onclick=()=>save(blob,name);
+       note(f.bytes.toLocaleString()+' bytes · SHA-256 verified','ok')
+     }else if(Object.hasOwn(art,'value')){
+       const value=art.value,summary=value?.summary;
+       if(typeof summary==='string')show('p',summary);
+       const entries=Object.entries(value||{}).filter(([k,v])=>k!=='summary'&&['boolean','string','number'].includes(typeof v)&&String(v).length<150);
+       if(entries.length){
+         const table=create('table');
+         for(const [k,v] of entries.slice(0,10)){
+           const row=table.insertRow();row.insertCell().textContent=pretty(k);row.insertCell().textContent=String(v)
+         }
+         $('taskPreview').append(table)
+       }
+       if(!entries.length||Object.values(value||{}).some(x=>x&&typeof x==='object'))show('pre',json(value));
+       get.textContent='Save result';get.onclick=()=>saveJSON(value,'Pocket-result');note('Completed locally. Review the result and evidence.','ok')
+     }else{
+       const text=art.draft||json(art);show('p',text);
+       get.textContent='Save text';get.onclick=()=>save(new Blob([text],{type:'text/plain'}),'Pocket-output.txt');note('Done. Review the results.','ok')
+     }
+     get.hidden=false
+   }
+   async function act(run){
+     if(busy)return;
+     const saved=review;
+     reset();const ticket=version;
+     try{
+       const req=message();
+       lock(true);note(native&&!native.active()?'Starting Python on this device…':'Checking local inputs…','working');
+       if(innerWidth<801)report.scrollIntoView({block:'start'});
+       const plan=saved||await post('task',{...req,mode:'plan'});
+       if(version!==ticket)return;
+       if(plan.status==='TASK_PLANNED')review=plan;
+       if(!run||!review){await present(plan,ticket);return}
+       timeline(plan);
+       note('Running '+plan.steps.length+' local '+(plan.steps.length===1?'step':'steps')+'…','working');
+       const res=await post('task',{...req,mode:'execute',review:plan.workflow_sha256});
+       if(version!==ticket)return;
+       await present(res,ticket);
+       if(version!==ticket)return;
+       if(res.status==='TASK_EXECUTED'){
+         const i=recent.findIndex(x=>json(x)===json(req));if(i>=0)recent.splice(i,1);
+         recent.unshift(req);recent.length=Math.min(recent.length,8);planHistory()
+       }
+     }catch(e){if(ticket===version)note(e.message,'error')}
+     finally{if(ticket===version)lock(false)}
+   }
+   $('taskStop').onclick=()=>{if(native)native.stop();reset();note('Stopped. Inputs are available for another run.')};
+   $('taskPlan').onclick=()=>act(false);$('taskRun').onclick=()=>act(true);
+   data.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')act(true)};
+   $('askClose').onclick=()=>dialog.close();
+   open.hidden=false;open.onclick=()=>dialog.showModal();
+   choose.value='0';sample(0)
+ }
+
+ function read(){
+   const v=JSON.parse($('input').value);if(!v||Array.isArray(v)||typeof v!=='object')throw Error('Enter a JSON object.');
+   return v
+ }
+ async function post(path,data){
+   if(native)return native.call(path,data);
+   const r=await fetch('/api/local-'+path,{method:'POST',headers:{'X-Pocket-Token':token,'Content-Type':'application/json'},body:JSON.stringify(data)});
+   return r.json()
+ }
+ async function showFile(v){
+   const expected=ticket;
+   if(!v?.file?.base64)return;
+   const f=v.file,bytes=Uint8Array.from(atob(f.base64),c=>c.charCodeAt(0)),blob=new Blob([bytes],{type:f.mime});
+   if(v.bytes!==undefined&&bytes.length!==v.bytes)throw Error('File size mismatch.');
+   if(crypto.subtle&&v.sha256){const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');if(hash!==v.sha256)throw Error('File digest mismatch.')}
+   if(expected!==ticket)return;
+   $('download').textContent='Save '+f.name;$('download').onclick=()=>save(blob,f.name);$('download').hidden=false;
+   if(['image/png','image/svg+xml','image/jpeg'].includes(f.mime)){
+      preview=URL.createObjectURL(blob);$('visual').src=preview;$('visual').hidden=false
+   }
+ }
+ async function execute(inspect=false){
+   invalidate();const id=ticket;$('run').disabled=true;status('Working locally…');
+   try{
+     const a=inspect?{route:current.route}:read(),route=inspect?'rea.source':current.route;
+     const wf=!inspect&&current.workflow;
+     if(native&&native.engine(route)==='Python'){
+       $('stop').hidden=false;
+       status(native.active()?'Running in this browser…':'Starting the bundled Python engine. The first run takes a moment…')
+     }
+     const r=browser?await browser.run(route,a):wf?await post('workflow',{steps:a.steps,mode:'execute'}):await post('execute',{route,arguments:a});
+     if(id!==ticket)return;
+     if(!['EXECUTED','WORKFLOW_EXECUTED'].includes(r.status))throw Error(r.detail||r.steps?.find(s=>s.receipt.status!=='EXECUTED')?.receipt.detail||r.status);
+     const value=wf?r.steps.at(-1).receipt.result:r.result;
+     if(inspect){
+       $('output').textContent=value.module+'.py · line '+value.line+'\n\n'+value.source;
+       $('download').hidden=false;$('download').textContent='Save module';
+       $('download').onclick=async()=>{try{const res=await post('execute',{route:'rea.export_module',arguments:{route:a.route}});if(ticket!==id)return;
+         if(!res.result?.file)throw Error(res.detail||res.status);await showFile(res.result);if(ticket===id)$('download').click()}catch(e){status(e.message,'error')}};
+     }else{
+       await showFile(value);if(ticket!==id)return;
+       $('output').textContent=JSON.stringify(value,(k,v)=>k==='base64'?'[attached file]':v,2)
+     }
+     $('receipt').onclick=()=>saveJSON(r,route+'-receipt');$('receipt').hidden=$('output').hidden=false;
+     status(inspect?'Source loaded':wf?r.steps.length+' steps complete':r.runtime==='browser-python'?'Completed in this browser · Python':'Completed locally','ok')
+   }catch(e){if(id===ticket)status(e.message+' Check the inputs or reload the example.','error')}
+   finally{if(id===ticket){$('run').disabled=false;$('stop').hidden=true}}
+ }
+ // Keep easy inputs and the exact route arguments in sync. No file leaves this device.
+ function editor(){
+   const panel=$('easy'), raw=$('json'), el=$('input');
+   panel.replaceChildren();panel.hidden=true;
+   let a;
+   try{a=read()}catch{raw.open=true;return}
+   const fields=[], id=current.route;
+   const bind=(key,type,target=a,field=key)=>fields.push({key,type,target,field});
+   if(id==='workflow.csv_excel'&&a.steps?.[0]?.arguments?.text!=null){
+     bind('CSV data','csv',a.steps[0].arguments,'text');
+   }else if(id==='workflow.code_inventory'&&a.steps?.[0]?.arguments?.code!=null){
+     bind('Python source','long',a.steps[0].arguments,'code');
+   }else if(id==='workflow.notes_brief'&&a.steps?.[0]?.arguments?.sentences&&a.steps?.[1]?.arguments){
+     bind('Title','string',a.steps[1].arguments,'title');
+     bind('One sentence per line','lines',a.steps[0].arguments,'sentences');
+   }else if(id==='workflow.stock_policy'&&a.steps?.[0]?.arguments?.values&&a.steps?.[1]?.arguments){
+     bind('Daily demand','numbers',a.steps[0].arguments,'values');
+     for(const k of ['days','service'])bind(k,'number',a.steps[1].arguments);
+   }else if(!current.workflow){
+     for(const [key,v] of Object.entries(a)){
+       const type=typeof v;
+       if(type==='string')bind(key,v.includes('\n')||v.length>70?'long':'string');
+       else if(type==='number')bind(key,'number');
+       else if(Array.isArray(v)&&v.every(n=>typeof n==='number'))bind(key,'numbers');
+       else if(Array.isArray(v)&&v.every(n=>typeof n==='string'&&n&&!n.includes('\n')))bind(key,'lines');
+       else {raw.open=true;return}
+     }
+   }
+   if(!fields.length||fields.length>8){raw.open=true;return}
+   panel.hidden=false;raw.open=false;
+   const refresh=()=>{
+     try{
+       for(const f of fields){
+         const text=f.control.value;
+         const number=v=>{if(!v.trim()||!Number.isFinite(Number(v)))throw Error('Enter a finite number for '+pretty(f.key));return Number(v)};
+         f.target[f.field]=f.type==='number'?number(text):f.type==='numbers'?text.trim().split(/[,\s]+/).map(number):
+             f.type==='lines'?text.split(/\r?\n/).filter(s=>s.length):text
+       }
+       el.value=json(a);invalidate();
+     }catch(e){invalidate();$('run').disabled=true;status(e.message,'error')}
+   };
+   for(const [i,f] of fields.entries()){
+     const label=create('label'), v=f.target[f.field], multi=['long','csv','lines','numbers'].includes(f.type);
+     label.textContent=pretty(f.key)+(f.type==='numbers'?' · comma separated':f.type==='lines'&&!f.key.includes('line')?' · one per line':'');
+     const c=create(multi?'textarea':'input');c.id='easy-'+i;label.htmlFor=c.id;f.control=c;
+     if(f.type==='number')c.inputMode='decimal';
+     if(f.type==='numbers')c.className='short';
+     c.value=Array.isArray(v)?v.join(f.type==='numbers'?', ':'\n'):v;
+     c.oninput=refresh;
+     panel.append(label,c);
+     if(['long','csv','lines'].includes(f.type)){
+       const load=create('input'),pick=create('button');
+       load.type='file';load.hidden=true;load.accept='.txt,.csv,.md,.py,.json,.tsv,text/*';
+       pick.textContent=f.type==='csv'?'Open CSV file':'Open text file';
+       pick.onclick=()=>load.click();
+       load.onchange=async()=>{
+         const file=load.files[0];if(!file)return;load.value='';
+         const old=ticket;
+         try{
+           if(file.size>32768)throw Error('Choose a file under 32 KiB.');
+           const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+           if(old!==ticket||!c.isConnected)return;
+           c.value=text;refresh()
+         }catch(e){if(old===ticket){invalidate();$('run').disabled=true;status(e.message,'error')}}
+       };
+       panel.append(pick,load)
+     }
+   }
+ }
+ $('json').ontoggle=()=>{
+   if($('json').open)$('easy').hidden=true;
+   else if(current&&$('easy').hidden)editor()
+ };
+ const drafts=new Map();
+ function select(x,focus=false){
+   if(current)drafts.set(current.route,$('input').value);
+   current=x;invalidate();
+   $('title').textContent=x.route;$('type').textContent=x.workflow?'Local workflow':native?'In this browser · '+native.engine(x.route):browser?'In this browser':x.runtime?'Pocket extension':'Bundled tool';
+   $('desc').textContent=x.description;
+   $('fields').textContent=Object.entries(x.input_schema?.properties||{}).map(([key,val])=>key+' · '+val.type+(x.input_schema.required?.includes(key)?'':' (optional)')).join('    /    ');
+   $('input').value=drafts.get(x.route)??json(x.example_arguments);
+   editor();
+   $('source').hidden=!!browser&&!native||!x.runtime;
+   $('bundle').hidden=!!browser&&!native||!x.standalone;
+   for(const b of $('hits').children)b.setAttribute('aria-pressed',b.dataset.name===x.route);
+   if(focus&&innerWidth<=800)document.querySelector('article').scrollIntoView();
+ }
+ $('bundle').onclick=async()=>{
+   invalidate();const id=ticket;
+   status('Packing tool and local helpers…');
+   try{
+     if(native){await take('tools',current.route,$('bundle'));if(id===ticket)status($('shelfNote').textContent,$('shelfNote').dataset.state);return}
+     const r=await post('execute',{route:'rea.tool_bundle',arguments:{route:current.route}});
+     if(id!==ticket)return;
+     if(!r.result?.file)throw Error(r.detail||r.status);
+     await showFile(r.result);if(id!==ticket)return;
+     $('receipt').onclick=()=>saveJSON(r,current.route+'-export');$('receipt').hidden=false;
+     status('Standalone Python tool ready. Run the .pyz with Python 3.10+ and --example.','ok');
+     $('download').click()
+   }catch(e){if(id===ticket)status(e.message,'error')}
+ };
+ $('run').onclick=()=>execute();$('source').onclick=()=>execute(true);
+ $('input').oninput=invalidate;$('reset').onclick=()=>{invalidate();$('input').value=json(current.example_arguments);editor()};
+ $('request').onclick=()=>{try{const a=read();saveJSON(current.workflow?{steps:a.steps,mode:'plan'}:{route:current.route,arguments:a,mode:'plan'},current.route+'-request')}catch(e){status(e.message,'error')}};
+ $('input').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('run').disabled)execute()};
+ try{
+   if(browser){$('links').hidden=true;$('runtime').textContent='Browser · offline'}
+   const tools=browser?browser.tools:await (await fetch('/tools.json')).json();
+   $('sub').textContent=tools.length.toLocaleString('en-US')+' local tools. Run an example or bring your own data.';
+   const recipes=browser?browser.recipes:await (await fetch('/recipes.json')).json();
+   const rows=[...recipes,...tools];
+   for(const k of [...new Set(rows.map(x=>x.route.split('.')[0]))].sort())$('category').add(new Option(pretty(k),k));
+   function filter(){
+     const q=$('search').value.trim().toLowerCase(), group=$('category').value;
+     const parts=q.split(/\s+/);
+     const result=rows.filter(x=>(!group||x.route.split('.')[0]===group)&&parts.every(p=>(x.route+' '+pretty(x.route)+' '+x.description).toLowerCase().includes(p)));
+     result.sort((a,b)=>Number(b.route.startsWith(q))-Number(a.route.startsWith(q))||a.route.localeCompare(b.route));
+     $('total').textContent=result.length?result.length+' matches':'No matching tools. Try a shorter search.';
+     $('hits').replaceChildren();$('hits').scrollTop=0;
+     for(const x of result){
+       const b=create('button'),label=create('b'),small=create('small');label.textContent=x.route;small.textContent=x.description;
+       b.append(label,small);b.dataset.name=x.route;b.setAttribute('aria-pressed',x.route===current?.route);
+       b.onclick=()=>select(x,true);$('hits').append(b)
+     }
+   }
+   $('category').onchange=$('search').oninput=filter;
+   $('search').onkeydown=e=>{if(e.key==='Enter')$('hits').firstElementChild?.click()};
+   const picks=browser&&!native?[['CSV → Excel','workflow.csv_excel'],['Write a PDF','doc.pdf_create'],['Statistics','math.summary'],['Clustering','ml.adjusted_rand'],['Sunrise','sky.daylight'],['Chart','design.chart']]:
+     [['CSV → Excel','workflow.csv_excel'],['Write a PDF','doc.pdf_create'],['Search notes','retrieve.bm25'],['Sky chart','sky.finder_chart'],['Pack a carton','workflow.carton_plan']];
+   for(const [label,id] of picks){
+     const x=rows.find(r=>r.route===id);if(!x)continue;
+     const b=create('button');b.textContent=label;b.onclick=()=>{$('search').value=$('category').value='';filter();select(x,true)};$('picks').append(b)
+   }
+   filter();select(rows.find(x=>x.route===picks[0][1])||rows[0]);
+   enableTasks(tools);
+   await enableShelf(rows,id=>{$('search').value=id;$('category').value='';filter();select(rows.find(r=>r.route===id),true)});
+   if(hasKit){$('runtime').textContent=native?'Offline · Python + JS':'Offline edition';$('library').textContent='Downloads & source'}
+   const initial=new URLSearchParams(location.search).get('tool');
+   if(initial&&rows.some(x=>x.route===initial)){$('search').value=initial;filter();select(rows.find(x=>x.route===initial),true)}
+ }catch(e){status('Open Workbench from the Pocket launcher. '+e.message,'error')}
+})();
+</script></html>

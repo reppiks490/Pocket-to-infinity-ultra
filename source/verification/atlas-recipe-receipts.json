@@ -1,0 +1,354 @@
+{
+  "browser_local": {
+    "holdout": {
+      "status": "EXECUTED",
+      "recipe": "holdout",
+      "steps": [
+        {
+          "id": "predict",
+          "route": "forecast.holt",
+          "status": "EXECUTED",
+          "result": {
+            "level": 9,
+            "trend": 2,
+            "forecast": [
+              11,
+              13,
+              15
+            ]
+          }
+        },
+        {
+          "id": "evaluate",
+          "route": "forecast.errors",
+          "status": "EXECUTED",
+          "result": {
+            "mae": 0,
+            "rmse": 0,
+            "bias": 0
+          }
+        }
+      ]
+    },
+    "csv": {
+      "status": "EXECUTED",
+      "recipe": "csv",
+      "steps": [
+        {
+          "id": "parse",
+          "route": "data.csv_parse",
+          "status": "EXECUTED",
+          "result": {
+            "columns": [
+              "item",
+              "group"
+            ],
+            "rows": [
+              {
+                "item": "Oak",
+                "group": "A"
+              },
+              {
+                "item": "Pine",
+                "group": "B"
+              },
+              {
+                "item": "Maple",
+                "group": "A"
+              }
+            ]
+          }
+        },
+        {
+          "id": "schema",
+          "route": "data.schema_infer",
+          "status": "EXECUTED",
+          "result": {
+            "row_count": 3,
+            "columns": [
+              {
+                "name": "group",
+                "types": [
+                  "string"
+                ],
+                "missing": 0,
+                "nulls": 0
+              },
+              {
+                "name": "item",
+                "types": [
+                  "string"
+                ],
+                "missing": 0,
+                "nulls": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "count",
+          "route": "data.group_count",
+          "status": "EXECUTED",
+          "result": {
+            "groups": [
+              {
+                "value": "A",
+                "count": 2
+              },
+              {
+                "value": "B",
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "signal": {
+      "status": "EXECUTED",
+      "recipe": "signal",
+      "steps": [
+        {
+          "id": "spectrum",
+          "route": "signal.spectrum",
+          "status": "EXECUTED",
+          "result": {
+            "hz": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "amplitudes": [
+              0,
+              3.317337617977865e-17,
+              1,
+              1.3817714980464208e-16,
+              6.123233995736765e-17
+            ]
+          }
+        },
+        {
+          "id": "peaks",
+          "route": "signal.peaks",
+          "status": "EXECUTED",
+          "result": {
+            "indices": [
+              4
+            ],
+            "heights": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "climate": {
+      "status": "EXECUTED",
+      "recipe": "climate",
+      "steps": [
+        {
+          "id": "summary",
+          "route": "math.summary",
+          "status": "EXECUTED",
+          "result": {
+            "count": 6,
+            "minimum": 0.15,
+            "maximum": 0.42,
+            "mean": 0.28833333333333333,
+            "median": 0.29500000000000004,
+            "population_stddev": 0.10221165404307976
+          }
+        },
+        {
+          "id": "smooth",
+          "route": "math.moving_average",
+          "status": "EXECUTED",
+          "result": {
+            "values": [
+              0.19333333333333336,
+              0.25666666666666665,
+              0.30333333333333334,
+              0.3833333333333333
+            ]
+          }
+        }
+      ]
+    },
+    "writing": {
+      "status": "EXECUTED",
+      "recipe": "writing",
+      "steps": [
+        {
+          "id": "metrics",
+          "route": "text.metrics",
+          "status": "EXECUTED",
+          "result": {
+            "bytes": 35,
+            "characters": 35,
+            "words": 6,
+            "lines": 1
+          }
+        },
+        {
+          "id": "changes",
+          "route": "text.edit_distance",
+          "status": "EXECUTED",
+          "result": {
+            "distance": 6
+          }
+        }
+      ]
+    },
+    "geometry": {
+      "status": "EXECUTED",
+      "recipe": "geometry",
+      "steps": [
+        {
+          "id": "hull",
+          "route": "geometry.convex_hull",
+          "status": "EXECUTED",
+          "result": {
+            "hull": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "area",
+          "route": "geometry.polygon",
+          "status": "EXECUTED",
+          "result": {
+            "area": 12,
+            "perimeter": 14,
+            "centroid": [
+              2,
+              1.5
+            ]
+          }
+        }
+      ]
+    },
+    "finance": {
+      "status": "EXECUTED",
+      "recipe": "finance",
+      "steps": [
+        {
+          "id": "returns",
+          "route": "math.returns",
+          "status": "EXECUTED",
+          "result": {
+            "returns": [
+              0.03,
+              -0.04854368932038835,
+              0.09183673469387756,
+              0.028037383177570093
+            ]
+          }
+        },
+        {
+          "id": "drawdown",
+          "route": "math.drawdown",
+          "status": "EXECUTED",
+          "result": {
+            "values": [
+              0,
+              0,
+              -0.04854368932038835,
+              0,
+              0
+            ],
+            "maximum_drawdown": 0.04854368932038835
+          }
+        }
+      ]
+    },
+    "monitor": {
+      "status": "EXECUTED",
+      "recipe": "monitor",
+      "steps": [
+        {
+          "id": "summary",
+          "route": "math.summary",
+          "status": "EXECUTED",
+          "result": {
+            "count": 6,
+            "minimum": 2,
+            "maximum": 9,
+            "mean": 5.333333333333333,
+            "median": 5.5,
+            "population_stddev": 3.0368111930480994
+          }
+        },
+        {
+          "id": "shift",
+          "route": "forecast.split_mean",
+          "status": "EXECUTED",
+          "result": {
+            "split": 3,
+            "left_mean": 2.3333333333333335,
+            "right_mean": 8.333333333333334,
+            "gain": 54
+          }
+        }
+      ]
+    },
+    "discovery": {
+      "status": "EXECUTED",
+      "recipe": "discovery",
+      "steps": [
+        {
+          "id": "lookup",
+          "route": "pocket.search",
+          "status": "EXECUTED",
+          "result": [
+            {
+              "id": "PTI-08237",
+              "name": "Serena",
+              "description": "Trace symbol references across a codebase before making a targeted edit.",
+              "route": "uv tool install -p 3.13 serena-agent==2.1.0 && serena init",
+              "needs": null,
+              "license": "GPL-3.0-or-later for Serena application; SolidLSP component MIT",
+              "url": "https://github.com/oraios/serena",
+              "rev": "2.1.0",
+              "status": "official README says install via uv and avoid stale marketplace command; source-reviewed, install not run"
+            }
+          ]
+        }
+      ]
+    },
+    "distance": {
+      "status": "EXECUTED",
+      "recipe": "distance",
+      "steps": [
+        {
+          "id": "distance",
+          "route": "geo.great_circle",
+          "status": "EXECUTED",
+          "result": {
+            "km": 5570.2298736565235,
+            "bearing_deg": 51.2126168241972
+          }
+        }
+      ]
+    }
+  },
+  "worker_plans": 16,
+  "worker_executes": 10
+}

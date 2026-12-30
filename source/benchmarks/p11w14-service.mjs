@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';import{readFileSync}from'node:fs';import worker from '../dist/server/index.js';
+const ref=JSON.parse(readFileSync('p11w14-python.json','utf8')),env={POCKET_EXECUTION_ENABLED:'true',POCKET_EXECUTION_OWNER_EMAIL:'p11@example.test'};let id=0,calls=0;globalThis.fetch=async()=>{calls++;throw Error('no network')};
+async function call(a,auth=true){const r=await worker.fetch(new Request('https://pocket.test/mcp',{method:'POST',headers:auth?{'oai-authenticated-user-email':'p11@example.test','oai-authenticated-user-id':'p11'}:{},body:JSON.stringify({jsonrpc:'2.0',id:++id,method:'tools/call',params:{name:'pocket_execution',arguments:a}})}),env,{});return JSON.parse((await r.json()).result.content[0].text)}
+for(const c of ref.cases){const a={operation:'execute',route:c.route,arguments:c.args};const r=await call(a);assert.equal(r.status,'EXECUTED');assert.deepEqual(r.result,c.expected);assert.equal((await call(a,false)).status,'REFUSED')}
+for(const c of ref.controls){const a={operation:'execute',route:c.route,arguments:c.args};assert.equal((await call(a)).status,'REFUSED')}
+for(const w of ref.workflows){const a={operation:'workflow_execute',steps:w.steps,controls:w.controls};const r=await call(a);assert.equal(r.status,'WORKFLOW_EXECUTED');assert.deepEqual(r.outputs,w.outputs);assert.equal((await call(a,false)).status,'REFUSED')}
+assert.equal(calls,0);console.log(JSON.stringify({...ref.summary,owner_refusals:ref.cases.length+ref.workflows.length,network_calls:calls,workflows:ref.workflows},null,2));

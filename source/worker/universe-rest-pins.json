@@ -1,0 +1,5474 @@
+{
+  "registry.search_servers": {
+    "origin": "https://registry.modelcontextprotocol.io",
+    "path": "/v0.1/servers",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 300
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "search": "$query",
+      "limit": "$limit"
+    },
+    "pointer": "/servers",
+    "kind": "list",
+    "pick": [
+      "server.name",
+      "server.title",
+      "server.description",
+      "server.version",
+      "server.repository",
+      "server.remotes",
+      "server.packages",
+      "_meta"
+    ],
+    "sample": {
+      "query": "context7",
+      "limit": 3
+    },
+    "accept": "application/json"
+  },
+  "registry.latest_server": {
+    "origin": "https://registry.modelcontextprotocol.io",
+    "path": "/v0.1/servers/{name}/versions/latest",
+    "fields": {
+      "name": {
+        "type": "string",
+        "max": 250,
+        "pattern": "[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "server.name",
+      "server.title",
+      "server.description",
+      "server.version",
+      "server.repository",
+      "server.remotes",
+      "server.packages",
+      "_meta"
+    ],
+    "sample": {
+      "name": "io.github.upstash/context7"
+    },
+    "accept": "application/json"
+  },
+  "pypi.project": {
+    "origin": "https://pypi.org",
+    "path": "/pypi/{package}/json",
+    "fields": {
+      "package": {
+        "type": "string",
+        "max": 140,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_.-]*"
+      }
+    },
+    "query": {},
+    "pointer": "/info",
+    "kind": "object",
+    "pick": [
+      "name",
+      "version",
+      "summary",
+      "requires_python",
+      "requires_dist",
+      "project_urls",
+      "license_expression",
+      "license"
+    ],
+    "sample": {
+      "package": "httpx"
+    },
+    "accept": "application/json"
+  },
+  "pypi.version": {
+    "origin": "https://pypi.org",
+    "path": "/pypi/{package}/{version}/json",
+    "fields": {
+      "package": {
+        "type": "string",
+        "max": 140,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_.-]*"
+      },
+      "version": {
+        "type": "string",
+        "max": 80,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_.+~-]*"
+      }
+    },
+    "query": {},
+    "pointer": "/info",
+    "kind": "object",
+    "pick": [
+      "name",
+      "version",
+      "summary",
+      "requires_python",
+      "requires_dist",
+      "project_urls",
+      "license_expression",
+      "license"
+    ],
+    "sample": {
+      "package": "httpx",
+      "version": "0.28.1"
+    },
+    "accept": "application/json"
+  },
+  "pypi.index": {
+    "origin": "https://pypi.org",
+    "path": "/simple/{package}/",
+    "fields": {
+      "package": {
+        "type": "string",
+        "max": 140,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_.-]*"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "name",
+      "versions",
+      "meta"
+    ],
+    "sample": {
+      "package": "httpx"
+    },
+    "accept": "application/vnd.pypi.simple.v1+json"
+  },
+  "npm.latest": {
+    "origin": "https://registry.npmjs.org",
+    "path": "/{package}/latest",
+    "fields": {
+      "package": {
+        "type": "string",
+        "max": 180,
+        "pattern": "(?:@[a-zA-Z0-9_.-]+/)?[a-zA-Z0-9][a-zA-Z0-9_.-]*"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "name",
+      "version",
+      "description",
+      "license",
+      "dependencies",
+      "peerDependencies",
+      "engines",
+      "repository",
+      "homepage",
+      "dist.integrity"
+    ],
+    "sample": {
+      "package": "zod"
+    },
+    "accept": "application/json"
+  },
+  "npm.version": {
+    "origin": "https://registry.npmjs.org",
+    "path": "/{package}/{version}",
+    "fields": {
+      "package": {
+        "type": "string",
+        "max": 180,
+        "pattern": "(?:@[a-zA-Z0-9_.-]+/)?[a-zA-Z0-9][a-zA-Z0-9_.-]*"
+      },
+      "version": {
+        "type": "string",
+        "max": 80,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_.+~-]*"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "name",
+      "version",
+      "description",
+      "license",
+      "dependencies",
+      "peerDependencies",
+      "engines",
+      "repository",
+      "homepage",
+      "dist.integrity"
+    ],
+    "sample": {
+      "package": "zod",
+      "version": "3.23.8"
+    },
+    "accept": "application/json"
+  },
+  "npm.dist_tags": {
+    "origin": "https://registry.npmjs.org",
+    "path": "/-/package/{package}/dist-tags",
+    "fields": {
+      "package": {
+        "type": "string",
+        "max": 180,
+        "pattern": "(?:@[a-zA-Z0-9_.-]+/)?[a-zA-Z0-9][a-zA-Z0-9_.-]*"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [],
+    "sample": {
+      "package": "zod"
+    },
+    "accept": "application/json"
+  },
+  "npm.search": {
+    "origin": "https://registry.npmjs.org",
+    "path": "/-/v1/search",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 300
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "text": "$query",
+      "size": "$limit"
+    },
+    "pointer": "/objects",
+    "kind": "list",
+    "pick": [
+      "package.name",
+      "package.version",
+      "package.description",
+      "package.links.repository",
+      "package.license"
+    ],
+    "sample": {
+      "query": "typescript testing",
+      "limit": 3
+    },
+    "accept": "application/json"
+  },
+  "crossref.search": {
+    "origin": "https://api.crossref.org",
+    "path": "/works",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 300
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "query.bibliographic": "$query",
+      "rows": "$limit"
+    },
+    "pointer": "/message/items",
+    "kind": "list",
+    "pick": [
+      "DOI",
+      "title",
+      "published",
+      "container-title",
+      "type",
+      "publisher",
+      "URL",
+      "is-referenced-by-count"
+    ],
+    "sample": {
+      "query": "transformer attention",
+      "limit": 3
+    },
+    "accept": "application/json"
+  },
+  "crossref.work": {
+    "origin": "https://api.crossref.org",
+    "path": "/works/{doi}",
+    "fields": {
+      "doi": {
+        "type": "string",
+        "max": 260,
+        "pattern": "10\\.[0-9]{4,9}/[A-Za-z0-9._;()/:+%-]+"
+      }
+    },
+    "query": {},
+    "pointer": "/message",
+    "kind": "object",
+    "pick": [
+      "DOI",
+      "title",
+      "published",
+      "container-title",
+      "type",
+      "publisher",
+      "URL",
+      "is-referenced-by-count"
+    ],
+    "sample": {
+      "doi": "10.1038/nature12373"
+    },
+    "accept": "application/json"
+  },
+  "crossref.agency": {
+    "origin": "https://api.crossref.org",
+    "path": "/works/{doi}/agency",
+    "fields": {
+      "doi": {
+        "type": "string",
+        "max": 260,
+        "pattern": "10\\.[0-9]{4,9}/[A-Za-z0-9._;()/:+%-]+"
+      }
+    },
+    "query": {},
+    "pointer": "/message",
+    "kind": "object",
+    "pick": [
+      "DOI",
+      "agency"
+    ],
+    "sample": {
+      "doi": "10.1038/nature12373"
+    },
+    "accept": "application/json"
+  },
+  "crossref.journal_works": {
+    "origin": "https://api.crossref.org",
+    "path": "/journals/{issn}/works",
+    "fields": {
+      "issn": {
+        "type": "string",
+        "max": 9,
+        "pattern": "[0-9]{4}-[0-9Xx]{4}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "rows": "$limit"
+    },
+    "pointer": "/message/items",
+    "kind": "list",
+    "pick": [
+      "DOI",
+      "title",
+      "published",
+      "container-title",
+      "type",
+      "publisher",
+      "URL",
+      "is-referenced-by-count"
+    ],
+    "sample": {
+      "issn": "0028-0836",
+      "limit": 3
+    },
+    "accept": "application/json"
+  },
+  "crossref.member": {
+    "origin": "https://api.crossref.org",
+    "path": "/members/{id}",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 12,
+        "pattern": "[0-9]{1,12}"
+      }
+    },
+    "query": {},
+    "pointer": "/message",
+    "kind": "object",
+    "pick": [
+      "id",
+      "primary-name",
+      "prefix",
+      "counts"
+    ],
+    "sample": {
+      "id": "78"
+    },
+    "accept": "application/json"
+  },
+  "worldbank.country": {
+    "origin": "https://api.worldbank.org",
+    "path": "/v2/country/{country}",
+    "fields": {
+      "country": {
+        "type": "string",
+        "max": 3,
+        "pattern": "[A-Za-z]{2,3}"
+      }
+    },
+    "query": {
+      "format": "json"
+    },
+    "pointer": "/1",
+    "kind": "list",
+    "pick": [
+      "id",
+      "iso2Code",
+      "name",
+      "region",
+      "incomeLevel",
+      "capitalCity"
+    ],
+    "sample": {
+      "country": "US"
+    },
+    "accept": "application/json"
+  },
+  "worldbank.indicator": {
+    "origin": "https://api.worldbank.org",
+    "path": "/v2/indicator/{indicator}",
+    "fields": {
+      "indicator": {
+        "type": "string",
+        "max": 70,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_.-]*"
+      }
+    },
+    "query": {
+      "format": "json"
+    },
+    "pointer": "/1",
+    "kind": "list",
+    "pick": [
+      "id",
+      "name",
+      "unit",
+      "source",
+      "sourceNote",
+      "sourceOrganization",
+      "topics"
+    ],
+    "sample": {
+      "indicator": "NY.GDP.MKTP.CD"
+    },
+    "accept": "application/json"
+  },
+  "worldbank.series": {
+    "origin": "https://api.worldbank.org",
+    "path": "/v2/country/{country}/indicator/{indicator}",
+    "fields": {
+      "country": {
+        "type": "string",
+        "max": 3,
+        "pattern": "[A-Za-z]{2,3}"
+      },
+      "indicator": {
+        "type": "string",
+        "max": 70,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_.-]*"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json",
+      "per_page": "$limit"
+    },
+    "pointer": "/1",
+    "kind": "list",
+    "pick": [
+      "indicator",
+      "country",
+      "countryiso3code",
+      "date",
+      "value",
+      "unit",
+      "obs_status"
+    ],
+    "sample": {
+      "country": "US",
+      "indicator": "NY.GDP.MKTP.CD",
+      "limit": 5
+    },
+    "accept": "application/json"
+  },
+  "worldbank.sources": {
+    "origin": "https://api.worldbank.org",
+    "path": "/v2/source",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json",
+      "per_page": "$limit"
+    },
+    "pointer": "/1",
+    "kind": "list",
+    "pick": [
+      "id",
+      "name",
+      "description",
+      "url"
+    ],
+    "sample": {
+      "limit": 3
+    },
+    "accept": "application/json"
+  },
+  "treasury.public_debt": {
+    "origin": "https://api.fiscaldata.treasury.gov",
+    "path": "/services/api/fiscal_service/v2/accounting/od/debt_to_penny",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "sort": "-record_date",
+      "page[size]": "$limit",
+      "fields": "record_date,tot_pub_debt_out_amt,debt_held_public_amt,intragov_hold_amt"
+    },
+    "pointer": "/data",
+    "kind": "list",
+    "pick": [
+      "record_date",
+      "tot_pub_debt_out_amt",
+      "debt_held_public_amt",
+      "intragov_hold_amt"
+    ],
+    "sample": {
+      "limit": 3
+    },
+    "accept": "application/json"
+  },
+  "treasury.average_interest": {
+    "origin": "https://api.fiscaldata.treasury.gov",
+    "path": "/services/api/fiscal_service/v2/accounting/od/avg_interest_rates",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "sort": "-record_date",
+      "page[size]": "$limit",
+      "fields": "record_date,security_type_desc,security_desc,avg_interest_rate_amt"
+    },
+    "pointer": "/data",
+    "kind": "list",
+    "pick": [
+      "record_date",
+      "security_type_desc",
+      "security_desc",
+      "avg_interest_rate_amt"
+    ],
+    "sample": {
+      "limit": 3
+    },
+    "accept": "application/json"
+  },
+  "gbif.taxon": {
+    "origin": "https://api.gbif.org",
+    "path": "/v1/species/{key}",
+    "fields": {
+      "key": {
+        "type": "string",
+        "max": 12,
+        "pattern": "[0-9]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "key",
+      "scientificName",
+      "canonicalName",
+      "rank",
+      "taxonomicStatus",
+      "kingdom",
+      "phylum",
+      "class",
+      "order",
+      "family",
+      "genus",
+      "species"
+    ],
+    "sample": {
+      "key": "2435099"
+    },
+    "accept": "application/json"
+  },
+  "gbif.taxon_match": {
+    "origin": "https://api.gbif.org",
+    "path": "/v1/species/match",
+    "fields": {
+      "name": {
+        "type": "string",
+        "max": 120
+      }
+    },
+    "query": {
+      "name": "$name"
+    },
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "usageKey",
+      "scientificName",
+      "canonicalName",
+      "rank",
+      "status",
+      "confidence",
+      "matchType",
+      "kingdom",
+      "family",
+      "genus"
+    ],
+    "sample": {
+      "name": "Puma concolor"
+    },
+    "accept": "application/json"
+  },
+  "gbif.taxon_search": {
+    "origin": "https://api.gbif.org",
+    "path": "/v1/species/search",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 120
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "q": "$query",
+      "limit": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "key",
+      "scientificName",
+      "canonicalName",
+      "rank",
+      "taxonomicStatus",
+      "kingdom",
+      "phylum",
+      "class",
+      "order",
+      "family",
+      "genus",
+      "species"
+    ],
+    "sample": {
+      "query": "Puma concolor"
+    },
+    "accept": "application/json"
+  },
+  "gbif.children": {
+    "origin": "https://api.gbif.org",
+    "path": "/v1/species/{key}/children",
+    "fields": {
+      "key": {
+        "type": "string",
+        "max": 12,
+        "pattern": "[0-9]+"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "limit": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "key",
+      "scientificName",
+      "canonicalName",
+      "rank",
+      "taxonomicStatus",
+      "kingdom",
+      "phylum",
+      "class",
+      "order",
+      "family",
+      "genus",
+      "species"
+    ],
+    "sample": {
+      "key": "2435098"
+    },
+    "accept": "application/json"
+  },
+  "gbif.synonyms": {
+    "origin": "https://api.gbif.org",
+    "path": "/v1/species/{key}/synonyms",
+    "fields": {
+      "key": {
+        "type": "string",
+        "max": 12,
+        "pattern": "[0-9]+"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "limit": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "key",
+      "scientificName",
+      "canonicalName",
+      "rank",
+      "taxonomicStatus",
+      "kingdom",
+      "phylum",
+      "class",
+      "order",
+      "family",
+      "genus",
+      "species"
+    ],
+    "sample": {
+      "key": "2435099"
+    },
+    "accept": "application/json"
+  },
+  "gbif.vernacular": {
+    "origin": "https://api.gbif.org",
+    "path": "/v1/species/{key}/vernacularNames",
+    "fields": {
+      "key": {
+        "type": "string",
+        "max": 12,
+        "pattern": "[0-9]+"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "limit": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "vernacularName",
+      "language",
+      "source"
+    ],
+    "sample": {
+      "key": "2435099"
+    },
+    "accept": "application/json"
+  },
+  "gbif.dataset_search": {
+    "origin": "https://api.gbif.org",
+    "path": "/v1/dataset/search",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 120
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "q": "$query",
+      "limit": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "key",
+      "title",
+      "type",
+      "license",
+      "description",
+      "publishingOrganizationKey"
+    ],
+    "sample": {
+      "query": "birds"
+    },
+    "accept": "application/json"
+  },
+  "europepmc.search": {
+    "origin": "https://www.ebi.ac.uk",
+    "path": "/europepmc/webservices/rest/search",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 250
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "query": "$query",
+      "pageSize": "$limit",
+      "format": "json"
+    },
+    "pointer": "/resultList/result",
+    "kind": "list",
+    "pick": [
+      "id",
+      "source",
+      "doi",
+      "title",
+      "authorString",
+      "journalTitle",
+      "pubYear",
+      "citedByCount",
+      "isOpenAccess"
+    ],
+    "sample": {
+      "query": "machine learning"
+    },
+    "accept": "application/json"
+  },
+  "europepmc.citations": {
+    "origin": "https://www.ebi.ac.uk",
+    "path": "/europepmc/webservices/rest/{source}/{id}/citations",
+    "fields": {
+      "source": {
+        "type": "string",
+        "max": 6,
+        "pattern": "MED|PMC|PPR|AGR"
+      },
+      "id": {
+        "type": "string",
+        "max": 30,
+        "pattern": "[A-Za-z0-9]+"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json",
+      "pageSize": "$limit"
+    },
+    "pointer": "/citationList/citation",
+    "kind": "list",
+    "pick": [
+      "id",
+      "source",
+      "title",
+      "authorString",
+      "journalAbbreviation",
+      "pubYear"
+    ],
+    "sample": {
+      "source": "MED",
+      "id": "20485428"
+    },
+    "accept": "application/json"
+  },
+  "europepmc.references": {
+    "origin": "https://www.ebi.ac.uk",
+    "path": "/europepmc/webservices/rest/{source}/{id}/references",
+    "fields": {
+      "source": {
+        "type": "string",
+        "max": 6,
+        "pattern": "MED|PMC|PPR|AGR"
+      },
+      "id": {
+        "type": "string",
+        "max": 30,
+        "pattern": "[A-Za-z0-9]+"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json",
+      "pageSize": "$limit"
+    },
+    "pointer": "/referenceList/reference",
+    "kind": "list",
+    "pick": [
+      "id",
+      "source",
+      "title",
+      "authorString",
+      "journalAbbreviation",
+      "year"
+    ],
+    "sample": {
+      "source": "MED",
+      "id": "20485428"
+    },
+    "accept": "application/json"
+  },
+  "usgs.earthquake_query": {
+    "origin": "https://earthquake.usgs.gov",
+    "path": "/fdsnws/event/1/query",
+    "fields": {
+      "start": {
+        "type": "string",
+        "max": 10,
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+      },
+      "end": {
+        "type": "string",
+        "max": 10,
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "geojson",
+      "starttime": "$start",
+      "endtime": "$end",
+      "limit": "$limit",
+      "minmagnitude": "5",
+      "eventtype": "earthquake"
+    },
+    "pointer": "/features",
+    "kind": "list",
+    "pick": [
+      "id",
+      "properties.mag",
+      "properties.place",
+      "properties.time",
+      "properties.url",
+      "geometry.coordinates"
+    ],
+    "sample": {
+      "start": "2024-01-01",
+      "end": "2024-01-02"
+    },
+    "accept": "application/json"
+  },
+  "usgs.earthquake_count": {
+    "origin": "https://earthquake.usgs.gov",
+    "path": "/fdsnws/event/1/count",
+    "fields": {
+      "start": {
+        "type": "string",
+        "max": 10,
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+      },
+      "end": {
+        "type": "string",
+        "max": 10,
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+      }
+    },
+    "query": {
+      "format": "geojson",
+      "starttime": "$start",
+      "endtime": "$end",
+      "minmagnitude": "5",
+      "eventtype": "earthquake"
+    },
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "count",
+      "maxAllowed"
+    ],
+    "sample": {
+      "start": "2024-01-01",
+      "end": "2024-01-02"
+    },
+    "accept": "application/json"
+  },
+  "usgs.earthquake_event": {
+    "origin": "https://earthquake.usgs.gov",
+    "path": "/fdsnws/event/1/query",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 50,
+        "pattern": "[A-Za-z0-9_-]+"
+      }
+    },
+    "query": {
+      "format": "geojson",
+      "eventid": "$id"
+    },
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "id",
+      "properties.mag",
+      "properties.place",
+      "properties.time",
+      "properties.url",
+      "geometry.coordinates"
+    ],
+    "sample": {
+      "id": "us7000lff4"
+    },
+    "accept": "application/json"
+  },
+  "rubygems.package": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v1/gems/{name}.json",
+    "fields": {
+      "name": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "name",
+      "version",
+      "info",
+      "downloads",
+      "version_downloads",
+      "licenses",
+      "dependencies",
+      "homepage_uri",
+      "project_uri"
+    ],
+    "sample": {
+      "name": "rake"
+    },
+    "accept": "application/json"
+  },
+  "rubygems.search": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v1/search.json",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 120
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "query": "$query"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "name",
+      "version",
+      "info",
+      "downloads",
+      "version_downloads",
+      "licenses",
+      "dependencies",
+      "homepage_uri",
+      "project_uri"
+    ],
+    "sample": {
+      "query": "rake"
+    },
+    "accept": "application/json"
+  },
+  "rubygems.versions": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v1/versions/{name}.json",
+    "fields": {
+      "name": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "number",
+      "platform",
+      "created_at",
+      "sha",
+      "licenses",
+      "ruby_version",
+      "downloads_count",
+      "prerelease"
+    ],
+    "sample": {
+      "name": "rake"
+    },
+    "accept": "application/json"
+  },
+  "rubygems.latest": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v1/versions/{name}/latest.json",
+    "fields": {
+      "name": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "version"
+    ],
+    "sample": {
+      "name": "rake"
+    },
+    "accept": "application/json"
+  },
+  "rubygems.version": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v2/rubygems/{name}/versions/{version}.json",
+    "fields": {
+      "name": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+"
+      },
+      "version": {
+        "type": "string",
+        "max": 60,
+        "pattern": "[A-Za-z0-9_.+-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "name",
+      "version",
+      "info",
+      "downloads",
+      "version_downloads",
+      "licenses",
+      "dependencies",
+      "homepage_uri",
+      "project_uri"
+    ],
+    "sample": {
+      "name": "rake",
+      "version": "13.2.1"
+    },
+    "accept": "application/json"
+  },
+  "rubygems.downloads": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v1/downloads/{name}-{version}.json",
+    "fields": {
+      "name": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+"
+      },
+      "version": {
+        "type": "string",
+        "max": 60,
+        "pattern": "[A-Za-z0-9_.+-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "total_downloads",
+      "version_downloads"
+    ],
+    "sample": {
+      "name": "rake",
+      "version": "13.2.1"
+    },
+    "accept": "application/json"
+  },
+  "rubygems.new_packages": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v1/activity/latest.json",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "name",
+      "version",
+      "info",
+      "downloads",
+      "version_downloads",
+      "licenses",
+      "dependencies",
+      "homepage_uri",
+      "project_uri"
+    ],
+    "sample": {},
+    "accept": "application/json"
+  },
+  "rubygems.updated_packages": {
+    "origin": "https://rubygems.org",
+    "path": "/api/v1/activity/just_updated.json",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "name",
+      "number",
+      "version",
+      "sha",
+      "created_at",
+      "summary",
+      "platform"
+    ],
+    "sample": {},
+    "accept": "application/json"
+  },
+  "depsdev.package": {
+    "origin": "https://api.deps.dev",
+    "path": "/v3/systems/{system}/packages/{name}",
+    "fields": {
+      "system": {
+        "type": "string",
+        "max": 10,
+        "pattern": "npm|pypi|cargo|go|maven|nuget|rubygems"
+      },
+      "name": {
+        "type": "string",
+        "max": 180,
+        "pattern": "[A-Za-z0-9@_.:/+-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "packageKey",
+      "versions"
+    ],
+    "sample": {
+      "system": "npm",
+      "name": "lodash"
+    },
+    "accept": "application/json"
+  },
+  "depsdev.version": {
+    "origin": "https://api.deps.dev",
+    "path": "/v3/systems/{system}/packages/{name}/versions/{version}",
+    "fields": {
+      "system": {
+        "type": "string",
+        "max": 10,
+        "pattern": "npm|pypi|cargo|go|maven|nuget|rubygems"
+      },
+      "name": {
+        "type": "string",
+        "max": 180,
+        "pattern": "[A-Za-z0-9@_.:/+-]+"
+      },
+      "version": {
+        "type": "string",
+        "max": 60,
+        "pattern": "[A-Za-z0-9_.+-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "versionKey",
+      "licenses",
+      "publishedAt",
+      "isDefault",
+      "links",
+      "advisoryKeys",
+      "relatedProjects"
+    ],
+    "sample": {
+      "system": "npm",
+      "name": "lodash",
+      "version": "4.17.21"
+    },
+    "accept": "application/json"
+  },
+  "depsdev.requirements": {
+    "origin": "https://api.deps.dev",
+    "path": "/v3/systems/{system}/packages/{name}/versions/{version}:requirements",
+    "fields": {
+      "system": {
+        "type": "string",
+        "max": 10,
+        "pattern": "npm|pypi|cargo|go|maven|nuget|rubygems"
+      },
+      "name": {
+        "type": "string",
+        "max": 180,
+        "pattern": "[A-Za-z0-9@_.:/+-]+"
+      },
+      "version": {
+        "type": "string",
+        "max": 60,
+        "pattern": "[A-Za-z0-9_.+-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "versionKey",
+      "npm",
+      "pypi",
+      "cargo",
+      "go",
+      "maven",
+      "nuget",
+      "rubygems"
+    ],
+    "sample": {
+      "system": "npm",
+      "name": "express",
+      "version": "4.21.2"
+    },
+    "accept": "application/json"
+  },
+  "depsdev.download_stats": {
+    "origin": "https://api.deps.dev",
+    "path": "/v3/systems/{system}/packages/{name}:downloadStats",
+    "fields": {
+      "system": {
+        "type": "string",
+        "max": 10,
+        "pattern": "npm|pypi|cargo|go|maven|nuget|rubygems"
+      },
+      "name": {
+        "type": "string",
+        "max": 180,
+        "pattern": "[A-Za-z0-9@_.:/+-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "packageKey",
+      "observed",
+      "totalDownloads",
+      "downloads30Days"
+    ],
+    "sample": {
+      "system": "npm",
+      "name": "lodash"
+    },
+    "accept": "application/json"
+  },
+  "depsdev.project": {
+    "origin": "https://api.deps.dev",
+    "path": "/v3/projects/{project}",
+    "fields": {
+      "project": {
+        "type": "string",
+        "max": 180,
+        "pattern": "(?:github\\.com|gitlab\\.com|bitbucket\\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "projectKey",
+      "starsCount",
+      "forksCount",
+      "openIssuesCount",
+      "license",
+      "displayName",
+      "description",
+      "homepage"
+    ],
+    "sample": {
+      "project": "github.com/facebook/react"
+    },
+    "accept": "application/json"
+  },
+  "depsdev.project_versions": {
+    "origin": "https://api.deps.dev",
+    "path": "/v3/projects/{project}:packageversions",
+    "fields": {
+      "project": {
+        "type": "string",
+        "max": 180,
+        "pattern": "(?:github\\.com|gitlab\\.com|bitbucket\\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "projectKey",
+      "versions"
+    ],
+    "sample": {
+      "project": "github.com/facebook/react"
+    },
+    "accept": "application/json"
+  },
+  "debian.source_tree": {
+    "origin": "https://sources.debian.org",
+    "path": "/api/src/{package}/{version}/",
+    "fields": {
+      "package": {
+        "type": "string",
+        "max": 100,
+        "pattern": "[a-z0-9][a-z0-9+.-]+"
+      },
+      "version": {
+        "type": "string",
+        "max": 90,
+        "pattern": "[A-Za-z0-9.+:~_-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "package",
+      "version",
+      "content",
+      "directory",
+      "path"
+    ],
+    "sample": {
+      "package": "hello",
+      "version": "2.10-3"
+    },
+    "accept": "application/json"
+  },
+  "gitlab.project": {
+    "origin": "https://gitlab.com",
+    "path": "/api/v4/projects/{id}",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "id",
+      "name",
+      "path_with_namespace",
+      "description",
+      "web_url",
+      "default_branch",
+      "star_count",
+      "forks_count",
+      "visibility"
+    ],
+    "sample": {
+      "id": "gitlab-org/gitlab"
+    },
+    "accept": "application/json"
+  },
+  "gitlab.project_search": {
+    "origin": "https://gitlab.com",
+    "path": "/api/v4/projects",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 120
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "search": "$query",
+      "per_page": "$limit",
+      "visibility": "public"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "id",
+      "name",
+      "path_with_namespace",
+      "description",
+      "web_url",
+      "default_branch",
+      "star_count",
+      "visibility"
+    ],
+    "sample": {
+      "query": "gitlab"
+    },
+    "accept": "application/json"
+  },
+  "gitlab.branches": {
+    "origin": "https://gitlab.com",
+    "path": "/api/v4/projects/{id}/repository/branches",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "per_page": "$limit"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "name",
+      "merged",
+      "protected",
+      "default",
+      "commit.id",
+      "commit.title",
+      "commit.committed_date"
+    ],
+    "sample": {
+      "id": "gitlab-org/gitlab"
+    },
+    "accept": "application/json"
+  },
+  "gitlab.tags": {
+    "origin": "https://gitlab.com",
+    "path": "/api/v4/projects/{id}/repository/tags",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "per_page": "$limit"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "name",
+      "message",
+      "target",
+      "commit.id",
+      "commit.committed_date",
+      "protected"
+    ],
+    "sample": {
+      "id": "gitlab-org/gitlab"
+    },
+    "accept": "application/json"
+  },
+  "gitlab.commits": {
+    "origin": "https://gitlab.com",
+    "path": "/api/v4/projects/{id}/repository/commits",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "per_page": "$limit"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "id",
+      "short_id",
+      "title",
+      "committed_date",
+      "web_url"
+    ],
+    "sample": {
+      "id": "gitlab-org/gitlab"
+    },
+    "accept": "application/json"
+  },
+  "gitlab.tree": {
+    "origin": "https://gitlab.com",
+    "path": "/api/v4/projects/{id}/repository/tree",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "per_page": "$limit"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "id",
+      "name",
+      "type",
+      "path",
+      "mode"
+    ],
+    "sample": {
+      "id": "gitlab-org/gitlab"
+    },
+    "accept": "application/json"
+  },
+  "gitlab.branch": {
+    "origin": "https://gitlab.com",
+    "path": "/api/v4/projects/{id}/repository/branches/{branch}",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*"
+      },
+      "branch": {
+        "type": "string",
+        "max": 80,
+        "pattern": "[A-Za-z0-9_.-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "name",
+      "merged",
+      "protected",
+      "default",
+      "commit.id",
+      "commit.title"
+    ],
+    "sample": {
+      "id": "gitlab-org/gitlab",
+      "branch": "master"
+    },
+    "accept": "application/json"
+  },
+  "nasa.image_search": {
+    "origin": "https://images-api.nasa.gov",
+    "path": "/search",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 120
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "q": "$query",
+      "media_type": "image",
+      "page_size": "$limit"
+    },
+    "pointer": "/collection/items",
+    "kind": "list",
+    "pick": [
+      "href",
+      "data",
+      "links"
+    ],
+    "sample": {
+      "query": "Andromeda"
+    },
+    "accept": "application/json"
+  },
+  "nasa.asset_manifest": {
+    "origin": "https://images-api.nasa.gov",
+    "path": "/asset/{id}",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 100,
+        "pattern": "[A-Za-z0-9_-]+"
+      }
+    },
+    "query": {},
+    "pointer": "/collection/items",
+    "kind": "list",
+    "pick": [
+      "href"
+    ],
+    "sample": {
+      "id": "as11-40-5874"
+    },
+    "accept": "application/json"
+  },
+  "nasa.metadata_location": {
+    "origin": "https://images-api.nasa.gov",
+    "path": "/metadata/{id}",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 100,
+        "pattern": "[A-Za-z0-9_-]+"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "location"
+    ],
+    "sample": {
+      "id": "as11-40-5874"
+    },
+    "accept": "application/json"
+  },
+  "worldbank.regions": {
+    "origin": "https://api.worldbank.org",
+    "path": "/v2/region",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json",
+      "per_page": "$limit"
+    },
+    "pointer": "/1",
+    "kind": "list",
+    "pick": [
+      "id",
+      "code",
+      "iso2code",
+      "name"
+    ],
+    "sample": {},
+    "accept": "application/json"
+  },
+  "worldbank.income_levels": {
+    "origin": "https://api.worldbank.org",
+    "path": "/v2/incomelevel",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json",
+      "per_page": "$limit"
+    },
+    "pointer": "/1",
+    "kind": "list",
+    "pick": [
+      "id",
+      "iso2code",
+      "value"
+    ],
+    "sample": {},
+    "accept": "application/json"
+  },
+  "worldbank.lending_types": {
+    "origin": "https://api.worldbank.org",
+    "path": "/v2/lendingtype",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json",
+      "per_page": "$limit"
+    },
+    "pointer": "/1",
+    "kind": "list",
+    "pick": [
+      "id",
+      "iso2code",
+      "value"
+    ],
+    "sample": {},
+    "accept": "application/json"
+  },
+  "worldbank.topics": {
+    "origin": "https://api.worldbank.org",
+    "path": "/v2/topic",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json",
+      "per_page": "$limit"
+    },
+    "pointer": "/1",
+    "kind": "list",
+    "pick": [
+      "id",
+      "value",
+      "sourceNote"
+    ],
+    "sample": {},
+    "accept": "application/json"
+  },
+  "loc.collections": {
+    "origin": "https://www.loc.gov",
+    "path": "/collections/",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "fo": "json",
+      "at": "results",
+      "c": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "title",
+      "id",
+      "date",
+      "url",
+      "online_format",
+      "subject"
+    ],
+    "sample": {},
+    "accept": "application/json"
+  },
+  "loc.item": {
+    "origin": "https://www.loc.gov",
+    "path": "/item/{id}/",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 80,
+        "pattern": "[A-Za-z0-9_.-]+"
+      }
+    },
+    "query": {
+      "fo": "json",
+      "at": "item"
+    },
+    "pointer": "/item",
+    "kind": "object",
+    "pick": [
+      "title",
+      "id",
+      "date",
+      "url",
+      "subject",
+      "online_format",
+      "rights_advisory"
+    ],
+    "sample": {
+      "id": "2004672508"
+    },
+    "accept": "application/json"
+  },
+  "clinicaltrials.version": {
+    "origin": "https://clinicaltrials.gov",
+    "path": "/api/v2/version",
+    "fields": {},
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "apiVersion",
+      "dataTimestamp"
+    ],
+    "sample": {},
+    "accept": "application/json",
+    "description": "Read the ClinicalTrials.gov API version and dataset update timestamp."
+  },
+  "clinicaltrials.study": {
+    "origin": "https://clinicaltrials.gov",
+    "path": "/api/v2/studies/{nct_id}",
+    "fields": {
+      "nct_id": {
+        "type": "string",
+        "max": 11,
+        "pattern": "NCT[0-9]{8}"
+      }
+    },
+    "query": {
+      "fields": "NCTId,BriefTitle,OverallStatus,StudyType,EnrollmentCount,Condition,StartDate"
+    },
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "protocolSection.identificationModule.nctId",
+      "protocolSection.identificationModule.briefTitle",
+      "protocolSection.statusModule.overallStatus",
+      "protocolSection.designModule.studyType",
+      "protocolSection.designModule.enrollmentInfo.count",
+      "protocolSection.conditionsModule.conditions",
+      "protocolSection.statusModule.startDateStruct.date"
+    ],
+    "sample": {
+      "nct_id": "NCT04368728"
+    },
+    "accept": "application/json",
+    "description": "Read public trial registration metadata by NCT identifier; registration is not a clinical outcome or recommendation."
+  },
+  "clinicaltrials.search": {
+    "origin": "https://clinicaltrials.gov",
+    "path": "/api/v2/studies",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 180
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "query.cond": "$query",
+      "pageSize": "$limit",
+      "fields": "NCTId,BriefTitle,OverallStatus,StudyType,EnrollmentCount,Condition,StartDate",
+      "countTotal": "true"
+    },
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "totalCount",
+      "studies",
+      "nextPageToken"
+    ],
+    "sample": {
+      "query": "asthma",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Search the first bounded page of public trial registrations by condition, with total count and continuation token; not clinical advice."
+  },
+  "clinicaltrials.search_areas": {
+    "origin": "https://clinicaltrials.gov",
+    "path": "/api/v2/studies/search-areas",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 5,
+        "default": 2
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "name",
+      "areas"
+    ],
+    "sample": {
+      "limit": 2
+    },
+    "accept": "application/json",
+    "description": "Inspect public ClinicalTrials.gov query field and search-area metadata."
+  },
+  "nws.point": {
+    "origin": "https://api.weather.gov",
+    "path": "/points/{latitude},{longitude}",
+    "fields": {
+      "latitude": {
+        "type": "string",
+        "max": 10,
+        "pattern": "-?(?:[0-8]?[0-9](?:\\.[0-9]{1,4})?|90(?:\\.0{1,4})?)"
+      },
+      "longitude": {
+        "type": "string",
+        "max": 11,
+        "pattern": "-?(?:(?:[0-9]|[1-9][0-9]|1[0-7][0-9])(?:\\.[0-9]{1,4})?|180(?:\\.0{1,4})?)"
+      }
+    },
+    "query": {},
+    "pointer": "/properties",
+    "kind": "object",
+    "pick": [
+      "gridId",
+      "gridX",
+      "gridY",
+      "forecast",
+      "forecastHourly",
+      "observationStations",
+      "timeZone",
+      "relativeLocation.properties.city",
+      "relativeLocation.properties.state"
+    ],
+    "sample": {
+      "latitude": "39.7456",
+      "longitude": "-97.0892"
+    },
+    "accept": "application/json",
+    "description": "Map latitude and longitude to the National Weather Service forecast grid and observation station directory."
+  },
+  "nws.station": {
+    "origin": "https://api.weather.gov",
+    "path": "/stations/{station}",
+    "fields": {
+      "station": {
+        "type": "string",
+        "max": 8,
+        "pattern": "[A-Z0-9]{3,8}"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "geometry.coordinates",
+      "properties.stationIdentifier",
+      "properties.name",
+      "properties.timeZone",
+      "properties.elevation"
+    ],
+    "sample": {
+      "station": "KTOP"
+    },
+    "accept": "application/json",
+    "description": "Read National Weather Service station identity, elevation, location and time zone."
+  },
+  "nws.latest_observation": {
+    "origin": "https://api.weather.gov",
+    "path": "/stations/{station}/observations/latest",
+    "fields": {
+      "station": {
+        "type": "string",
+        "max": 8,
+        "pattern": "[A-Z0-9]{3,8}"
+      }
+    },
+    "query": {},
+    "pointer": "/properties",
+    "kind": "object",
+    "pick": [
+      "timestamp",
+      "temperature",
+      "dewpoint",
+      "windDirection",
+      "windSpeed",
+      "barometricPressure",
+      "relativeHumidity",
+      "visibility",
+      "textDescription"
+    ],
+    "sample": {
+      "station": "KTOP"
+    },
+    "accept": "application/json",
+    "description": "Read the latest reported weather station observation, including original units and timestamp."
+  },
+  "nws.observation_history": {
+    "origin": "https://api.weather.gov",
+    "path": "/stations/{station}/observations",
+    "fields": {
+      "station": {
+        "type": "string",
+        "max": 8,
+        "pattern": "[A-Z0-9]{3,8}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "limit": "$limit"
+    },
+    "pointer": "/features",
+    "kind": "list",
+    "pick": [
+      "properties.timestamp",
+      "properties.temperature",
+      "properties.dewpoint",
+      "properties.windDirection",
+      "properties.windSpeed",
+      "properties.barometricPressure",
+      "properties.relativeHumidity",
+      "properties.visibility",
+      "properties.textDescription"
+    ],
+    "sample": {
+      "station": "KTOP",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Read a bounded recent observation series for an NWS weather station."
+  },
+  "nws.forecast": {
+    "origin": "https://api.weather.gov",
+    "path": "/gridpoints/{office}/{x},{y}/forecast",
+    "fields": {
+      "office": {
+        "type": "string",
+        "max": 3,
+        "pattern": "[A-Z]{3}"
+      },
+      "x": {
+        "type": "integer",
+        "min": 0,
+        "max": 500
+      },
+      "y": {
+        "type": "integer",
+        "min": 0,
+        "max": 500
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {},
+    "pointer": "/properties/periods",
+    "kind": "list",
+    "pick": [
+      "number",
+      "name",
+      "startTime",
+      "endTime",
+      "isDaytime",
+      "temperature",
+      "temperatureUnit",
+      "probabilityOfPrecipitation",
+      "windSpeed",
+      "windDirection",
+      "shortForecast"
+    ],
+    "sample": {
+      "office": "TOP",
+      "x": 31,
+      "y": 80,
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Read the National Weather Service forecast periods for a specified office and grid cell."
+  },
+  "nws.hourly_forecast": {
+    "origin": "https://api.weather.gov",
+    "path": "/gridpoints/{office}/{x},{y}/forecast/hourly",
+    "fields": {
+      "office": {
+        "type": "string",
+        "max": 3,
+        "pattern": "[A-Z]{3}"
+      },
+      "x": {
+        "type": "integer",
+        "min": 0,
+        "max": 500
+      },
+      "y": {
+        "type": "integer",
+        "min": 0,
+        "max": 500
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {},
+    "pointer": "/properties/periods",
+    "kind": "list",
+    "pick": [
+      "number",
+      "name",
+      "startTime",
+      "endTime",
+      "isDaytime",
+      "temperature",
+      "temperatureUnit",
+      "probabilityOfPrecipitation",
+      "windSpeed",
+      "windDirection",
+      "shortForecast"
+    ],
+    "sample": {
+      "office": "TOP",
+      "x": 31,
+      "y": 80,
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Read bounded hourly National Weather Service forecast periods for a specified office and grid cell."
+  },
+  "openfda.food_enforcement": {
+    "origin": "https://api.fda.gov",
+    "path": "/food/enforcement.json",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 160
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 5,
+        "default": 2
+      }
+    },
+    "query": {
+      "search": "$query",
+      "limit": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "recall_number",
+      "classification",
+      "report_date",
+      "recall_initiation_date",
+      "reason_for_recall",
+      "product_description",
+      "recalling_firm",
+      "voluntary_mandated"
+    ],
+    "sample": {
+      "query": "classification:\"Class II\"",
+      "limit": 2
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 600,
+    "description": "Search historical public FDA food enforcement report metadata. Not a current recall alert or medical recommendation."
+  },
+  "openfda.drug_enforcement": {
+    "origin": "https://api.fda.gov",
+    "path": "/drug/enforcement.json",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 160
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 5,
+        "default": 2
+      }
+    },
+    "query": {
+      "search": "$query",
+      "limit": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "recall_number",
+      "classification",
+      "report_date",
+      "recall_initiation_date",
+      "reason_for_recall",
+      "product_description",
+      "recalling_firm",
+      "voluntary_mandated"
+    ],
+    "sample": {
+      "query": "classification:\"Class II\"",
+      "limit": 2
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 600,
+    "description": "Search historical public FDA drug enforcement report metadata. Not a current recall alert or medical recommendation."
+  },
+  "openfda.device_clearance": {
+    "origin": "https://api.fda.gov",
+    "path": "/device/510k.json",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 160
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 5,
+        "default": 2
+      }
+    },
+    "query": {
+      "search": "$query",
+      "limit": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "k_number",
+      "device_name",
+      "decision_date",
+      "decision_description",
+      "product_code",
+      "applicant",
+      "clearance_type"
+    ],
+    "sample": {
+      "query": "advisory_committee:cv",
+      "limit": 2
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 600,
+    "description": "Search public FDA 510(k) administrative clearance records, not an assessment of device suitability."
+  },
+  "openfda.drug_label_metadata": {
+    "origin": "https://api.fda.gov",
+    "path": "/drug/label.json",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 160
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 5,
+        "default": 1
+      }
+    },
+    "query": {
+      "search": "$query",
+      "limit": "$limit"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "id",
+      "set_id",
+      "version",
+      "effective_time",
+      "openfda.generic_name",
+      "openfda.brand_name",
+      "openfda.product_ndc",
+      "openfda.product_type",
+      "openfda.route"
+    ],
+    "sample": {
+      "query": "openfda.generic_name:ibuprofen",
+      "limit": 1
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 600,
+    "description": "Read public drug label version and identification metadata only; not clinical guidance."
+  },
+  "ncbi.entrez_search": {
+    "origin": "https://eutils.ncbi.nlm.nih.gov",
+    "path": "/entrez/eutils/esearch.fcgi",
+    "fields": {
+      "database": {
+        "type": "string",
+        "max": 10,
+        "pattern": "(?:pubmed|pmc|gene|protein|nuccore|taxonomy)"
+      },
+      "query": {
+        "type": "string",
+        "max": 180
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      },
+      "offset": {
+        "type": "integer",
+        "min": 0,
+        "max": 9900,
+        "default": 0
+      }
+    },
+    "query": {
+      "db": "$database",
+      "term": "$query",
+      "retmode": "json",
+      "retmax": "$limit",
+      "retstart": "$offset"
+    },
+    "pointer": "/esearchresult",
+    "kind": "object",
+    "pick": [
+      "count",
+      "retmax",
+      "retstart",
+      "idlist",
+      "querytranslation"
+    ],
+    "sample": {
+      "database": "pubmed",
+      "query": "asthma",
+      "limit": 3,
+      "offset": 0
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 600,
+    "description": "Search public NCBI Entrez database records and return bounded IDs with count and offset."
+  },
+  "ncbi.database_info": {
+    "origin": "https://eutils.ncbi.nlm.nih.gov",
+    "path": "/entrez/eutils/einfo.fcgi",
+    "fields": {
+      "database": {
+        "type": "string",
+        "max": 10,
+        "pattern": "(?:pubmed|pmc|gene|protein|nuccore|taxonomy)"
+      }
+    },
+    "query": {
+      "db": "$database",
+      "retmode": "json"
+    },
+    "pointer": "/einforesult/dbinfo",
+    "kind": "list",
+    "pick": [
+      "dbname",
+      "menuname",
+      "description",
+      "count",
+      "lastupdate"
+    ],
+    "sample": {
+      "database": "pubmed"
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 600,
+    "description": "Read public NCBI Entrez database identity, record count and update timestamp."
+  },
+  "ncbi.related_records": {
+    "origin": "https://eutils.ncbi.nlm.nih.gov",
+    "path": "/entrez/eutils/elink.fcgi",
+    "fields": {
+      "source_db": {
+        "type": "string",
+        "max": 10,
+        "pattern": "(?:pubmed|pmc|gene|protein|nuccore|taxonomy)"
+      },
+      "target_db": {
+        "type": "string",
+        "max": 10,
+        "pattern": "(?:pubmed|pmc|gene|protein|nuccore|taxonomy)"
+      },
+      "identifier": {
+        "type": "string",
+        "max": 15,
+        "pattern": "[1-9][0-9]{0,14}"
+      }
+    },
+    "query": {
+      "dbfrom": "$source_db",
+      "db": "$target_db",
+      "id": "$identifier",
+      "retmode": "json"
+    },
+    "pointer": "/linksets",
+    "kind": "list",
+    "pick": [
+      "dbfrom",
+      "ids",
+      "linksetdbs"
+    ],
+    "sample": {
+      "source_db": "pubmed",
+      "target_db": "pmc",
+      "identifier": "31452104"
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 600,
+    "description": "Read public NCBI Entrez record links between reviewed databases; metadata and record IDs only."
+  },
+  "noaa_coops.station": {
+    "origin": "https://api.tidesandcurrents.noaa.gov",
+    "path": "/mdapi/prod/webapi/stations/{station}.json",
+    "fields": {
+      "station": {
+        "type": "string",
+        "pattern": "[0-9]{7}",
+        "max": 7
+      }
+    },
+    "query": {
+      "units": "metric"
+    },
+    "pointer": "/stations",
+    "kind": "list",
+    "pick": [
+      "id",
+      "name",
+      "lat",
+      "lng",
+      "state",
+      "timezone",
+      "tidal"
+    ],
+    "sample": {
+      "station": "9414290"
+    },
+    "accept": "application/json",
+    "description": "NOAA CO-OPS station identity and geographic metadata",
+    "minimum_interval_ms": 1800
+  },
+  "noaa_coops.datums": {
+    "origin": "https://api.tidesandcurrents.noaa.gov",
+    "path": "/mdapi/prod/webapi/stations/{station}/datums.json",
+    "fields": {
+      "station": {
+        "type": "string",
+        "pattern": "[0-9]{7}",
+        "max": 7
+      }
+    },
+    "query": {
+      "units": "metric"
+    },
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "accepted",
+      "epoch",
+      "units",
+      "datums",
+      "OrthometricDatum"
+    ],
+    "sample": {
+      "station": "9414290"
+    },
+    "accept": "application/json",
+    "description": "NOAA CO-OPS tidal reference datums, preserve datum epoch and units",
+    "minimum_interval_ms": 1800
+  },
+  "noaa_coops.sensors": {
+    "origin": "https://api.tidesandcurrents.noaa.gov",
+    "path": "/mdapi/prod/webapi/stations/{station}/sensors.json",
+    "fields": {
+      "station": {
+        "type": "string",
+        "pattern": "[0-9]{7}",
+        "max": 7
+      }
+    },
+    "query": {
+      "units": "metric"
+    },
+    "pointer": "/sensors",
+    "kind": "list",
+    "pick": [
+      "status",
+      "sensorID",
+      "name",
+      "message",
+      "dcp"
+    ],
+    "sample": {
+      "station": "9414290"
+    },
+    "accept": "application/json",
+    "description": "NOAA CO-OPS installed observation sensors and status",
+    "minimum_interval_ms": 1800
+  },
+  "noaa_coops.details": {
+    "origin": "https://api.tidesandcurrents.noaa.gov",
+    "path": "/mdapi/prod/webapi/stations/{station}/details.json",
+    "fields": {
+      "station": {
+        "type": "string",
+        "pattern": "[0-9]{7}",
+        "max": 7
+      }
+    },
+    "query": {
+      "units": "metric"
+    },
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "established",
+      "removed",
+      "origyear",
+      "self"
+    ],
+    "sample": {
+      "station": "9414290"
+    },
+    "accept": "application/json",
+    "description": "NOAA CO-OPS installation and historical station metadata",
+    "minimum_interval_ms": 1800
+  },
+  "noaa_coops.harcon": {
+    "origin": "https://api.tidesandcurrents.noaa.gov",
+    "path": "/mdapi/prod/webapi/stations/{station}/harcon.json",
+    "fields": {
+      "station": {
+        "type": "string",
+        "pattern": "[0-9]{7}",
+        "max": 7
+      }
+    },
+    "query": {
+      "units": "metric"
+    },
+    "pointer": "/HarmonicConstituents",
+    "kind": "list",
+    "pick": [
+      "number",
+      "name",
+      "amplitude",
+      "phase",
+      "speed",
+      "description"
+    ],
+    "sample": {
+      "station": "9414290"
+    },
+    "accept": "application/json",
+    "description": "NOAA CO-OPS harmonic constituent metadata",
+    "minimum_interval_ms": 1800
+  },
+  "noaa_coops.products": {
+    "origin": "https://api.tidesandcurrents.noaa.gov",
+    "path": "/mdapi/prod/webapi/stations/{station}/products.json",
+    "fields": {
+      "station": {
+        "type": "string",
+        "pattern": "[0-9]{7}",
+        "max": 7
+      }
+    },
+    "query": {
+      "units": "metric"
+    },
+    "pointer": "/products",
+    "kind": "list",
+    "pick": [
+      "name",
+      "value"
+    ],
+    "sample": {
+      "station": "9414290"
+    },
+    "accept": "application/json",
+    "description": "NOAA CO-OPS station product directory, does not follow returned links",
+    "minimum_interval_ms": 1800
+  },
+  "noaa_coops.latest_water_level": {
+    "origin": "https://api.tidesandcurrents.noaa.gov",
+    "path": "/api/prod/datagetter",
+    "fields": {
+      "station": {
+        "type": "string",
+        "pattern": "[0-9]{7}",
+        "max": 7
+      }
+    },
+    "query": {
+      "date": "latest",
+      "datum": "MLLW",
+      "station": "$station",
+      "product": "water_level",
+      "application": "PocketPublicRead",
+      "time_zone": "gmt",
+      "units": "metric",
+      "format": "json"
+    },
+    "pointer": "/data",
+    "kind": "list",
+    "pick": [
+      "t",
+      "v",
+      "s",
+      "f",
+      "q"
+    ],
+    "sample": {
+      "station": "9414290"
+    },
+    "accept": "application/json",
+    "description": "Latest available NOAA water level observation; timestamp, value, quality flags, metric MLLW datum",
+    "minimum_interval_ms": 1800
+  },
+  "noaa_coops.today_predictions": {
+    "origin": "https://api.tidesandcurrents.noaa.gov",
+    "path": "/api/prod/datagetter",
+    "fields": {
+      "station": {
+        "type": "string",
+        "pattern": "[0-9]{7}",
+        "max": 7
+      }
+    },
+    "query": {
+      "date": "today",
+      "datum": "MLLW",
+      "interval": "hilo",
+      "station": "$station",
+      "product": "predictions",
+      "application": "PocketPublicRead",
+      "time_zone": "gmt",
+      "units": "metric",
+      "format": "json"
+    },
+    "pointer": "/predictions",
+    "kind": "list",
+    "pick": [
+      "t",
+      "v",
+      "type"
+    ],
+    "sample": {
+      "station": "9414290"
+    },
+    "accept": "application/json",
+    "description": "Today’s NOAA predicted high/low tide, not an observation",
+    "minimum_interval_ms": 1800
+  },
+  "federalregister.document": {
+    "origin": "https://www.federalregister.gov",
+    "path": "/api/v1/documents/{document}.json",
+    "fields": {
+      "document": {
+        "type": "string",
+        "pattern": "[0-9]{4}-[A-Z0-9]{3,12}",
+        "max": 17
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "document_number",
+      "title",
+      "type",
+      "publication_date",
+      "html_url"
+    ],
+    "sample": {
+      "document": "2026-01675"
+    },
+    "accept": "application/json",
+    "description": "Federal Register public document metadata; not legal determination",
+    "minimum_interval_ms": 1800
+  },
+  "federalregister.search": {
+    "origin": "https://www.federalregister.gov",
+    "path": "/api/v1/documents.json",
+    "fields": {
+      "query": {
+        "type": "string",
+        "pattern": "[^\\x00-\\x1f]{1,100}",
+        "max": 100
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "conditions[term]": "$query",
+      "per_page": "$limit",
+      "order": "newest"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "document_number",
+      "title",
+      "type",
+      "publication_date",
+      "html_url"
+    ],
+    "sample": {
+      "query": "water quality",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Search a bounded Federal Register document page, not legal advice",
+    "minimum_interval_ms": 1800
+  },
+  "federalregister.agency": {
+    "origin": "https://www.federalregister.gov",
+    "path": "/api/v1/agencies/{agency}.json",
+    "fields": {
+      "agency": {
+        "type": "string",
+        "pattern": "[a-z0-9-]{2,80}",
+        "max": 80
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "id",
+      "name",
+      "slug",
+      "url",
+      "short_name"
+    ],
+    "sample": {
+      "agency": "environmental-protection-agency"
+    },
+    "accept": "application/json",
+    "description": "Read the Federal Register agency identity record",
+    "minimum_interval_ms": 1800
+  },
+  "datacite.doi": {
+    "origin": "https://api.datacite.org",
+    "path": "/dois/{doi}",
+    "fields": {
+      "doi": {
+        "type": "string",
+        "pattern": "10\\.[0-9]{4,9}/[A-Za-z0-9._-]{1,120}",
+        "max": 145
+      }
+    },
+    "query": {},
+    "pointer": "/data/attributes",
+    "kind": "object",
+    "pick": [
+      "doi",
+      "titles",
+      "publicationYear",
+      "publisher",
+      "types",
+      "url",
+      "state"
+    ],
+    "sample": {
+      "doi": "10.14454/qdd3-ps68"
+    },
+    "accept": "application/json",
+    "description": "Read Findable DataCite DOI metadata only; no fulltext",
+    "minimum_interval_ms": 1800
+  },
+  "ons.datasets": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "limit": "$limit"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "id",
+      "title",
+      "description",
+      "state",
+      "links.latest_version.href"
+    ],
+    "sample": {
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "UK Office for National Statistics public dataset catalogue; bounded first page",
+    "minimum_interval_ms": 1800
+  },
+  "ons.dataset": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets/{dataset}",
+    "fields": {
+      "dataset": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "id",
+      "title",
+      "description",
+      "state",
+      "links.latest_version.href",
+      "links.editions.href"
+    ],
+    "sample": {
+      "dataset": "cpih01"
+    },
+    "accept": "application/json",
+    "description": "UK ONS dataset identity, coverage and latest published version link",
+    "minimum_interval_ms": 1800
+  },
+  "ons.editions": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets/{dataset}/editions",
+    "fields": {
+      "dataset": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "limit": "$limit"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "edition",
+      "id",
+      "state",
+      "links.latest_version.href"
+    ],
+    "sample": {
+      "dataset": "cpih01",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "List a bounded page of published editions of a UK ONS dataset",
+    "minimum_interval_ms": 1800
+  },
+  "ons.edition": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets/{dataset}/editions/{edition}",
+    "fields": {
+      "dataset": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "edition": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "edition",
+      "id",
+      "state",
+      "links.latest_version.href",
+      "links.versions.href"
+    ],
+    "sample": {
+      "dataset": "cpih01",
+      "edition": "time-series"
+    },
+    "accept": "application/json",
+    "description": "Read a UK ONS dataset edition and version catalogue links",
+    "minimum_interval_ms": 1800
+  },
+  "ons.versions": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets/{dataset}/editions/{edition}/versions",
+    "fields": {
+      "dataset": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "edition": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "limit": "$limit"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "id",
+      "version",
+      "release_date",
+      "state",
+      "edition",
+      "links.version.href"
+    ],
+    "sample": {
+      "dataset": "cpih01",
+      "edition": "time-series",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "List a bounded page of UK ONS dataset version records",
+    "minimum_interval_ms": 1800
+  },
+  "ons.version": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets/{dataset}/editions/{edition}/versions/{version}",
+    "fields": {
+      "dataset": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "edition": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "version": {
+        "type": "string",
+        "pattern": "[1-9][0-9]{0,5}",
+        "max": 6
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "id",
+      "edition",
+      "version",
+      "release_date",
+      "state",
+      "dimensions",
+      "links.metadata.href"
+    ],
+    "sample": {
+      "dataset": "cpih01",
+      "edition": "time-series",
+      "version": "6"
+    },
+    "accept": "application/json",
+    "description": "Read a pinned UK ONS published dataset version, release date, and dimensions",
+    "minimum_interval_ms": 1800
+  },
+  "ons.dimensions": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets/{dataset}/editions/{edition}/versions/{version}/dimensions",
+    "fields": {
+      "dataset": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "edition": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "version": {
+        "type": "string",
+        "pattern": "[1-9][0-9]{0,5}",
+        "max": 6
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "limit": "$limit"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "id",
+      "name",
+      "label",
+      "description",
+      "links.options.href"
+    ],
+    "sample": {
+      "dataset": "cpih01",
+      "edition": "time-series",
+      "version": "6",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "UK ONS dataset version dimensions, bounded first page",
+    "minimum_interval_ms": 1800
+  },
+  "ons.metadata": {
+    "origin": "https://api.beta.ons.gov.uk",
+    "path": "/v1/datasets/{dataset}/editions/{edition}/versions/{version}/metadata",
+    "fields": {
+      "dataset": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "edition": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,79}",
+        "max": 80
+      },
+      "version": {
+        "type": "string",
+        "pattern": "[1-9][0-9]{0,5}",
+        "max": 6
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "title",
+      "description",
+      "release_date",
+      "version",
+      "edition",
+      "id",
+      "keywords"
+    ],
+    "sample": {
+      "dataset": "cpih01",
+      "edition": "time-series",
+      "version": "6"
+    },
+    "accept": "application/json",
+    "description": "Read UK ONS metadata for a specific dataset edition and version",
+    "minimum_interval_ms": 1800
+  },
+  "bls.series": {
+    "origin": "https://api.bls.gov",
+    "path": "/publicAPI/v1/timeseries/data/{series}",
+    "fields": {
+      "series": {
+        "type": "string",
+        "pattern": "[A-Z0-9]{3,48}",
+        "max": 48
+      }
+    },
+    "query": {},
+    "pointer": "/Results/series/0/data",
+    "kind": "list",
+    "pick": [
+      "year",
+      "period",
+      "periodName",
+      "value",
+      "footnotes",
+      "latest"
+    ],
+    "sample": {
+      "series": "CUUR0000SA0"
+    },
+    "accept": "application/json",
+    "description": "Read recent published BLS single-series observations, max 20 returned; preserve units as source series and period labels, not a current market quote",
+    "minimum_interval_ms": 2500
+  },
+  "maven.search": {
+    "origin": "https://search.maven.org",
+    "path": "/solrsearch/select",
+    "fields": {
+      "query": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_.-]{1,80}",
+        "max": 81
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "q": "$query",
+      "rows": "$limit",
+      "wt": "json"
+    },
+    "pointer": "/response/docs",
+    "kind": "list",
+    "pick": [
+      "id",
+      "g",
+      "a",
+      "latestVersion",
+      "p",
+      "timestamp",
+      "versionCount"
+    ],
+    "sample": {
+      "query": "guice",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Search Maven Central public artifact metadata; no downloads or execution",
+    "minimum_interval_ms": 1800
+  },
+  "goproxy.latest": {
+    "origin": "https://proxy.golang.org",
+    "path": "/{module}/@latest",
+    "fields": {
+      "module": {
+        "type": "string",
+        "pattern": "[a-z0-9][a-z0-9._-]*(?:/[a-z0-9][a-z0-9._-]*){1,5}",
+        "max": 160
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "Version",
+      "Time",
+      "Origin.Hash",
+      "Origin.Ref"
+    ],
+    "sample": {
+      "module": "golang.org/x/text"
+    },
+    "accept": "application/json",
+    "description": "Read Go public module proxy latest metadata only; lowercase public modules, no source download",
+    "minimum_interval_ms": 1800
+  },
+  "goproxy.version": {
+    "origin": "https://proxy.golang.org",
+    "path": "/{module}/@v/{version}.info",
+    "fields": {
+      "module": {
+        "type": "string",
+        "pattern": "[a-z0-9][a-z0-9._-]*(?:/[a-z0-9][a-z0-9._-]*){1,5}",
+        "max": 160
+      },
+      "version": {
+        "type": "string",
+        "pattern": "v[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-z0-9.-]+)?",
+        "max": 50
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "Version",
+      "Time",
+      "Origin.Hash",
+      "Origin.Ref"
+    ],
+    "sample": {
+      "module": "golang.org/x/text",
+      "version": "v0.3.2"
+    },
+    "accept": "application/json",
+    "description": "Read specific Go public module proxy release metadata; no source download",
+    "minimum_interval_ms": 1800
+  },
+  "ukparliament.bills": {
+    "origin": "https://bills-api.parliament.uk",
+    "path": "/api/v1/Bills",
+    "fields": {
+      "query": {
+        "type": "string",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9 .-]{0,79}",
+        "max": 80
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "SearchTerm": "$query",
+      "Take": "$limit"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "billId",
+      "shortTitle",
+      "currentHouse",
+      "originatingHouse",
+      "lastUpdate",
+      "currentStage.description",
+      "isAct"
+    ],
+    "sample": {
+      "query": "energy",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Search bounded UK Parliament public Bill metadata; not a legal determination",
+    "minimum_interval_ms": 2700
+  },
+  "ukparliament.bill": {
+    "origin": "https://bills-api.parliament.uk",
+    "path": "/api/v1/Bills/{bill_id}",
+    "fields": {
+      "bill_id": {
+        "type": "string",
+        "pattern": "[1-9][0-9]{0,7}",
+        "max": 8
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "billId",
+      "shortTitle",
+      "longTitle",
+      "currentHouse",
+      "originatingHouse",
+      "lastUpdate",
+      "currentStage.description",
+      "isAct"
+    ],
+    "sample": {
+      "bill_id": "3975"
+    },
+    "accept": "application/json",
+    "description": "Read UK Parliament Bill identity, parliamentary stage, and last update",
+    "minimum_interval_ms": 2700
+  },
+  "ukparliament.bill_stages": {
+    "origin": "https://bills-api.parliament.uk",
+    "path": "/api/v1/Bills/{bill_id}/Stages",
+    "fields": {
+      "bill_id": {
+        "type": "string",
+        "pattern": "[1-9][0-9]{0,7}",
+        "max": 8
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "Take": "$limit"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "id",
+      "billStageId",
+      "stageId",
+      "description",
+      "house",
+      "stageSittings"
+    ],
+    "sample": {
+      "bill_id": "3975",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Read bounded parliamentary stage records for a public UK Bill",
+    "minimum_interval_ms": 2700
+  },
+  "ukparliament.bill_types": {
+    "origin": "https://bills-api.parliament.uk",
+    "path": "/api/v1/BillTypes",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "Take": "$limit"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "id",
+      "name",
+      "category",
+      "description"
+    ],
+    "sample": {
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Read parliamentary Bill type reference records",
+    "minimum_interval_ms": 2700
+  },
+  "ukparliament.stage_types": {
+    "origin": "https://bills-api.parliament.uk",
+    "path": "/api/v1/Stages",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "Take": "$limit"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "id",
+      "name",
+      "description",
+      "house",
+      "stageType"
+    ],
+    "sample": {
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Read parliamentary stage type reference records",
+    "minimum_interval_ms": 2700
+  },
+  "usgswater.monitoring_location": {
+    "origin": "https://api.waterdata.usgs.gov",
+    "path": "/ogcapi/v1/collections/monitoring-locations/items/{site}",
+    "fields": {
+      "site": {
+        "type": "string",
+        "pattern": "USGS-[0-9]{8,15}",
+        "max": 20
+      }
+    },
+    "query": {
+      "f": "json"
+    },
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "id",
+      "properties.monitoring_location_name",
+      "properties.agency_code",
+      "properties.monitoring_location_number",
+      "properties.state_code",
+      "properties.county_code",
+      "geometry.coordinates"
+    ],
+    "sample": {
+      "site": "USGS-01376520"
+    },
+    "accept": "application/json",
+    "description": "Read USGS public water monitoring location metadata by exact station ID",
+    "minimum_interval_ms": 5000
+  },
+  "usgswater.daily_value": {
+    "origin": "https://api.waterdata.usgs.gov",
+    "path": "/ogcapi/v1/collections/daily/items",
+    "fields": {
+      "site": {
+        "type": "string",
+        "pattern": "USGS-[0-9]{8,15}",
+        "max": 20
+      },
+      "date": {
+        "type": "string",
+        "pattern": "20[0-9]{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])",
+        "max": 10
+      },
+      "parameter": {
+        "type": "string",
+        "pattern": "[0-9]{5}",
+        "max": 5
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "f": "json",
+      "monitoring_location_id": "$site",
+      "datetime": "$date",
+      "parameter_code": "$parameter",
+      "limit": "$limit"
+    },
+    "pointer": "/features",
+    "kind": "list",
+    "pick": [
+      "id",
+      "properties.monitoring_location_id",
+      "properties.parameter_code",
+      "properties.statistic_id",
+      "properties.time",
+      "properties.value",
+      "properties.unit_of_measure",
+      "properties.approvals_status",
+      "properties.qualifier"
+    ],
+    "sample": {
+      "site": "USGS-01376520",
+      "date": "2023-09-25",
+      "parameter": "00095",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Read bounded USGS public daily observations on one date and station, with source units, statistic, and approval status if supplied; missing approval metadata is not confirmation",
+    "minimum_interval_ms": 5000
+  },
+  "eurostat.population": {
+    "origin": "https://ec.europa.eu",
+    "path": "/eurostat/api/dissemination/statistics/1.0/data/demo_pjan",
+    "fields": {
+      "geo": {
+        "type": "string",
+        "pattern": "[A-Z]{2}",
+        "max": 2
+      },
+      "year": {
+        "type": "string",
+        "pattern": "20[0-9]{2}",
+        "max": 4
+      }
+    },
+    "query": {
+      "lang": "en",
+      "geo": "$geo",
+      "time": "$year",
+      "age": "TOTAL",
+      "sex": "T",
+      "unit": "NR"
+    },
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "version",
+      "class",
+      "label",
+      "source",
+      "updated",
+      "id",
+      "size",
+      "dimension",
+      "value",
+      "status"
+    ],
+    "sample": {
+      "geo": "DE",
+      "year": "2024"
+    },
+    "accept": "application/json",
+    "description": "Read official Eurostat total annual population for a specified country and year as a bounded JSON-stat cube; retain dimension order, units and flags",
+    "minimum_interval_ms": 3000
+  },
+  "noaa_swpc.solar_xray_6h": {
+    "origin": "https://services.swpc.noaa.gov",
+    "path": "/json/goes/primary/xrays-6-hour.json",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 20
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "time_tag",
+      "satellite",
+      "flux",
+      "energy",
+      "observed_flux",
+      "electron_correction"
+    ],
+    "sample": {
+      "limit": 8
+    },
+    "accept": "application/json",
+    "description": "NOAA GOES primary six-hour X-ray observations, returned source order; time_tag is observation time, not current assertion.",
+    "minimum_interval_ms": 2500
+  },
+  "usno.moon_phases": {
+    "origin": "https://aa.usno.navy.mil",
+    "path": "/api/moon/phases/date",
+    "fields": {
+      "date": {
+        "type": "string",
+        "max": 10,
+        "pattern": "(?:1[7-9][0-9]{2}|20[0-9]{2}|2100)-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 4
+      }
+    },
+    "query": {
+      "date": "$date",
+      "nump": "$limit"
+    },
+    "pointer": "/phasedata",
+    "kind": "list",
+    "pick": [
+      "phase",
+      "year",
+      "month",
+      "day",
+      "time"
+    ],
+    "sample": {
+      "date": "2026-12-28",
+      "limit": 4
+    },
+    "accept": "application/json",
+    "description": "US Naval Observatory calculated primary lunar phase events in Universal Time from specified date; prediction, not an observation.",
+    "minimum_interval_ms": 2500
+  },
+  "aviationweather.airport_metadata": {
+    "origin": "https://aviationweather.gov",
+    "path": "/api/data/airport",
+    "fields": {
+      "icao": {
+        "type": "string",
+        "max": 4,
+        "pattern": "[A-Z]{4}"
+      }
+    },
+    "query": {
+      "ids": "$icao",
+      "format": "json"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "icaoId",
+      "iataId",
+      "name",
+      "city",
+      "state",
+      "country",
+      "lat",
+      "lon",
+      "elev",
+      "type"
+    ],
+    "sample": {
+      "icao": "KORD"
+    },
+    "accept": "application/json",
+    "description": "NOAA Aviation Weather Center public airport metadata only; no aircraft positions, tracking, or navigation guidance.",
+    "minimum_interval_ms": 60000
+  },
+  "quickgo.term_search": {
+    "origin": "https://www.ebi.ac.uk",
+    "path": "/QuickGO/services/ontology/go/search",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 80,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9 -]{0,79}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "query": "$query",
+      "limit": "$limit",
+      "page": "1"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "id",
+      "name",
+      "aspect",
+      "isObsolete"
+    ],
+    "sample": {
+      "query": "photosynthesis",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "EMBL-EBI ontology metadata search, no sequence or experimental protocol.",
+    "minimum_interval_ms": 2500
+  },
+  "unsd_sdg.series_observations": {
+    "origin": "https://unstats.un.org",
+    "path": "/SDGAPI/v1/sdg/Series/Data",
+    "fields": {
+      "series": {
+        "type": "string",
+        "max": 40,
+        "pattern": "[A-Z0-9_]{1,40}"
+      },
+      "area": {
+        "type": "integer",
+        "min": 1,
+        "max": 999
+      },
+      "year": {
+        "type": "integer",
+        "min": 1990,
+        "max": 2100
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "seriesCode": "$series",
+      "areaCode": "$area",
+      "timePeriodStart": "$year",
+      "timePeriodEnd": "$year",
+      "page": "1",
+      "pageSize": "$limit"
+    },
+    "pointer": "/data",
+    "kind": "list",
+    "pick": [
+      "series",
+      "seriesDescription",
+      "geoAreaCode",
+      "geoAreaName",
+      "timePeriodStart",
+      "value",
+      "valueType",
+      "source",
+      "dimensions",
+      "attributes",
+      "footnotes"
+    ],
+    "sample": {
+      "series": "EG_ACS_ELEC",
+      "area": 840,
+      "year": 2022,
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "UN SDG bounded observation slice for one series, region and year; reported values and dimensions, not current claims.",
+    "minimum_interval_ms": 2500
+  },
+  "unsd_sdg.goals": {
+    "origin": "https://unstats.un.org",
+    "path": "/SDGAPI/v1/sdg/Goal/List",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 17
+      }
+    },
+    "query": {
+      "includechildren": "false"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "code",
+      "title",
+      "description",
+      "uri"
+    ],
+    "sample": {
+      "limit": 17
+    },
+    "accept": "application/json",
+    "description": "United Nations Sustainable Development Goals metadata; does not establish achievement.",
+    "minimum_interval_ms": 2500
+  },
+  "quickgo.term": {
+    "origin": "https://www.ebi.ac.uk",
+    "path": "/QuickGO/services/ontology/go/terms/{id}",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 10,
+        "pattern": "GO:[0-9]{7}"
+      }
+    },
+    "query": {},
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "id",
+      "name",
+      "aspect",
+      "isObsolete"
+    ],
+    "sample": {
+      "id": "GO:0005575"
+    },
+    "accept": "application/json",
+    "description": "EMBL-EBI Gene Ontology term identity and category metadata, no sequence or experimental protocol.",
+    "minimum_interval_ms": 2500
+  },
+  "unsd_sdg.indicator_geographies": {
+    "origin": "https://unstats.un.org",
+    "path": "/SDGAPI/v1/sdg/Indicator/{indicator}/GeoAreas",
+    "fields": {
+      "indicator": {
+        "type": "string",
+        "max": 12,
+        "pattern": "(?:[1-9]|1[0-7])\\.(?:[1-9]|1[0-9]|[a-z])\\.[1-9][0-9]?"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 10
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "geoAreaCode",
+      "geoAreaName"
+    ],
+    "sample": {
+      "indicator": "7.1.1",
+      "limit": 10
+    },
+    "accept": "application/json",
+    "description": "UN M49 geographies with observations for one SDG indicator; returned source-order sample, not complete coverage.",
+    "minimum_interval_ms": 2500
+  },
+  "ncei.daily_climate": {
+    "origin": "https://www.ncei.noaa.gov",
+    "path": "/access/services/data/v1",
+    "fields": {
+      "station": {
+        "type": "string",
+        "max": 11,
+        "pattern": "[A-Z]{3}[0-9]{8}"
+      },
+      "date": {
+        "type": "string",
+        "max": 10,
+        "pattern": "(?:19[0-9]{2}|20[0-9]{2})-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])"
+      }
+    },
+    "query": {
+      "dataset": "daily-summaries",
+      "stations": "$station",
+      "startDate": "$date",
+      "endDate": "$date",
+      "dataTypes": "TMAX,TMIN,PRCP,SNOW",
+      "format": "json",
+      "includeStationName": "true",
+      "units": "metric"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "STATION",
+      "DATE",
+      "NAME",
+      "TMAX",
+      "TMIN",
+      "PRCP",
+      "SNOW"
+    ],
+    "sample": {
+      "station": "USW00094846",
+      "date": "2024-01-01"
+    },
+    "accept": "application/json",
+    "description": "NOAA NCEI daily station climate summary for one explicit date; metric values as provided.",
+    "minimum_interval_ms": 3000
+  },
+  "ncei.hourly_weather": {
+    "origin": "https://www.ncei.noaa.gov",
+    "path": "/access/services/data/v1",
+    "fields": {
+      "station": {
+        "type": "string",
+        "max": 11,
+        "pattern": "[0-9]{11}"
+      },
+      "date": {
+        "type": "string",
+        "max": 10,
+        "pattern": "(?:19[0-9]{2}|20[0-9]{2})-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 12
+      }
+    },
+    "query": {
+      "dataset": "global-hourly",
+      "stations": "$station",
+      "startDate": "$date",
+      "endDate": "$date",
+      "dataTypes": "TMP,DEW,SLP,WND",
+      "format": "json",
+      "includeStationName": "true"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "STATION",
+      "DATE",
+      "NAME",
+      "TMP",
+      "DEW",
+      "SLP",
+      "WND"
+    ],
+    "sample": {
+      "station": "72530094846",
+      "date": "2024-01-01",
+      "limit": 12
+    },
+    "accept": "application/json",
+    "description": "NOAA NCEI single-date global hourly weather record subset in original source order; compound quality-coded values as provided.",
+    "minimum_interval_ms": 3000
+  },
+  "ncei.daily_synoptic": {
+    "origin": "https://www.ncei.noaa.gov",
+    "path": "/access/services/data/v1",
+    "fields": {
+      "station": {
+        "type": "string",
+        "max": 11,
+        "pattern": "[0-9]{11}"
+      },
+      "date": {
+        "type": "string",
+        "max": 10,
+        "pattern": "(?:19[0-9]{2}|20[0-9]{2})-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])"
+      }
+    },
+    "query": {
+      "dataset": "global-summary-of-the-day",
+      "stations": "$station",
+      "startDate": "$date",
+      "endDate": "$date",
+      "dataTypes": "TEMP,DEWP,SLP,WDSP,PRCP",
+      "format": "json",
+      "includeStationName": "true"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "STATION",
+      "DATE",
+      "NAME",
+      "TEMP",
+      "DEWP",
+      "SLP",
+      "WDSP",
+      "PRCP"
+    ],
+    "sample": {
+      "station": "72530094846",
+      "date": "2024-01-01"
+    },
+    "accept": "application/json",
+    "description": "NOAA global daily synoptic summary for one station/date; source values, not live or forecast.",
+    "minimum_interval_ms": 3000
+  },
+  "ea_water.station": {
+    "origin": "https://environment.data.gov.uk",
+    "path": "/flood-monitoring/id/stations/{station}.json",
+    "fields": {
+      "station": {
+        "type": "string",
+        "max": 24,
+        "pattern": "[A-Za-z0-9-]{1,24}"
+      }
+    },
+    "query": {},
+    "pointer": "/items",
+    "kind": "object",
+    "pick": [
+      "stationReference",
+      "label",
+      "riverName",
+      "catchmentName",
+      "town",
+      "lat",
+      "long",
+      "dateOpened",
+      "status"
+    ],
+    "sample": {
+      "station": "1491TH"
+    },
+    "accept": "application/json",
+    "description": "UK Environment Agency hydrology station metadata; not a warning or navigation decision.",
+    "minimum_interval_ms": 3000
+  },
+  "ea_water.station_measures": {
+    "origin": "https://environment.data.gov.uk",
+    "path": "/flood-monitoring/id/stations/{station}/measures",
+    "fields": {
+      "station": {
+        "type": "string",
+        "max": 24,
+        "pattern": "[A-Za-z0-9-]{1,24}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 10
+      }
+    },
+    "query": {
+      "_limit": "$limit"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "notation",
+      "label",
+      "parameter",
+      "parameterName",
+      "qualifier",
+      "unitName",
+      "period",
+      "stationReference",
+      "latestReading.dateTime",
+      "latestReading.value"
+    ],
+    "sample": {
+      "station": "1491TH",
+      "limit": 10
+    },
+    "accept": "application/json",
+    "description": "Public UK EA station measurement definitions and source timestamp of last reported reading.",
+    "minimum_interval_ms": 3000
+  },
+  "ea_water.measure": {
+    "origin": "https://environment.data.gov.uk",
+    "path": "/flood-monitoring/id/measures/{measure}.json",
+    "fields": {
+      "measure": {
+        "type": "string",
+        "max": 100,
+        "pattern": "[A-Za-z0-9_-]{1,100}"
+      }
+    },
+    "query": {},
+    "pointer": "/items",
+    "kind": "object",
+    "pick": [
+      "notation",
+      "label",
+      "parameter",
+      "parameterName",
+      "qualifier",
+      "unitName",
+      "period",
+      "stationReference",
+      "latestReading.dateTime",
+      "latestReading.value"
+    ],
+    "sample": {
+      "measure": "1491TH-level-stage-i-15_min-mASD"
+    },
+    "accept": "application/json",
+    "description": "Public UK EA exact measure metadata, units and optional source-timestamped reading.",
+    "minimum_interval_ms": 3000
+  },
+  "ea_water.measure_readings": {
+    "origin": "https://environment.data.gov.uk",
+    "path": "/flood-monitoring/id/measures/{measure}/readings",
+    "fields": {
+      "measure": {
+        "type": "string",
+        "max": 100,
+        "pattern": "[A-Za-z0-9_-]{1,100}"
+      },
+      "date": {
+        "type": "string",
+        "max": 10,
+        "pattern": "(?:19[0-9]{2}|20[0-9]{2})-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 8
+      }
+    },
+    "query": {
+      "date": "$date",
+      "_limit": "$limit",
+      "_sorted": "true"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "dateTime",
+      "measure",
+      "value"
+    ],
+    "sample": {
+      "measure": "1491TH-level-stage-i-15_min-mASD",
+      "date": "2026-12-27",
+      "limit": 8
+    },
+    "accept": "application/json",
+    "description": "Public UK EA one-date hydrology readings, source timestamps; not emergency warning or forecast.",
+    "minimum_interval_ms": 3000
+  },
+  "npm.release_index": {
+    "origin": "https://registry.npmjs.org",
+    "path": "/{package}",
+    "fields": {
+      "package": {
+        "type": "string",
+        "max": 180,
+        "pattern": "(?:@[a-zA-Z0-9_.-]+/)?[a-zA-Z0-9][a-zA-Z0-9_.-]*"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "name",
+      "dist-tags",
+      "modified",
+      "versions"
+    ],
+    "sample": {
+      "package": "react"
+    },
+    "accept": "application/vnd.npm.install-v1+json",
+    "description": "Read bounded lexical list of all published npm version keys and tags from abbreviated package metadata; no tarball downloads, dependency details or install.",
+    "minimum_interval_ms": 1500
+  },
+  "worms.taxon_name_search": {
+    "origin": "https://www.marinespecies.org",
+    "path": "/rest/AphiaRecordsByName/{name}",
+    "fields": {
+      "name": {
+        "type": "string",
+        "max": 100,
+        "pattern": "[A-Za-z][A-Za-z .-]{0,99}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "like": "false",
+      "marine_only": "true",
+      "offset": "1"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "AphiaID",
+      "scientificname",
+      "rank",
+      "status",
+      "valid_AphiaID",
+      "valid_name",
+      "kingdom",
+      "phylum",
+      "class",
+      "order",
+      "family",
+      "genus",
+      "modified"
+    ],
+    "sample": {
+      "name": "Solea solea",
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "WoRMS exact scientific marine taxon name lookup; nomenclature metadata, no occurrence locations.",
+    "minimum_interval_ms": 3000
+  },
+  "worms.taxon": {
+    "origin": "https://www.marinespecies.org",
+    "path": "/rest/AphiaRecordByAphiaID/{id}",
+    "fields": {
+      "id": {
+        "type": "integer",
+        "min": 1,
+        "max": 1000000000
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "AphiaID",
+      "scientificname",
+      "rank",
+      "status",
+      "valid_AphiaID",
+      "valid_name",
+      "kingdom",
+      "phylum",
+      "class",
+      "order",
+      "family",
+      "genus",
+      "modified"
+    ],
+    "sample": {
+      "id": 127160
+    },
+    "accept": "application/json",
+    "description": "WoRMS taxonomic identity and classification fields by AphiaID.",
+    "minimum_interval_ms": 3000
+  },
+  "worms.synonyms": {
+    "origin": "https://www.marinespecies.org",
+    "path": "/rest/AphiaSynonymsByAphiaID/{id}",
+    "fields": {
+      "id": {
+        "type": "integer",
+        "min": 1,
+        "max": 1000000000
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 10
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "AphiaID",
+      "scientificname",
+      "rank",
+      "status",
+      "valid_AphiaID",
+      "valid_name",
+      "kingdom",
+      "phylum",
+      "class",
+      "order",
+      "family",
+      "genus",
+      "modified"
+    ],
+    "sample": {
+      "id": 127160,
+      "limit": 10
+    },
+    "accept": "application/json",
+    "description": "WoRMS published nomenclatural synonyms, first bounded source-order sample.",
+    "minimum_interval_ms": 3000
+  },
+  "worms.children": {
+    "origin": "https://www.marinespecies.org",
+    "path": "/rest/AphiaChildrenByAphiaID/{id}",
+    "fields": {
+      "id": {
+        "type": "integer",
+        "min": 1,
+        "max": 1000000000
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 10
+      }
+    },
+    "query": {
+      "marine_only": "true",
+      "offset": "1"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "AphiaID",
+      "scientificname",
+      "rank",
+      "status",
+      "valid_AphiaID",
+      "valid_name",
+      "kingdom",
+      "phylum",
+      "class",
+      "order",
+      "family",
+      "genus",
+      "modified"
+    ],
+    "sample": {
+      "id": 138228,
+      "limit": 10
+    },
+    "accept": "application/json",
+    "description": "WoRMS immediate marine taxonomic children, source-order sample and not complete tree.",
+    "minimum_interval_ms": 3000
+  },
+  "zenodo.dataset_search": {
+    "origin": "https://zenodo.org",
+    "path": "/api/records",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 80,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9 -]{0,79}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 5
+      }
+    },
+    "query": {
+      "q": "$query",
+      "type": "dataset",
+      "size": "$limit",
+      "page": "1"
+    },
+    "pointer": "/hits/hits",
+    "kind": "list",
+    "pick": [
+      "id",
+      "doi",
+      "conceptdoi",
+      "metadata.title",
+      "metadata.publication_date",
+      "metadata.resource_type.type",
+      "metadata.license.id",
+      "metadata.access_right",
+      "created",
+      "updated"
+    ],
+    "sample": {
+      "query": "global climate indicators",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "Zenodo publication metadata search, dataset filter; no file downloads, abstract bodies or personal contacts.",
+    "minimum_interval_ms": 3000
+  },
+  "zenodo.record": {
+    "origin": "https://zenodo.org",
+    "path": "/api/records/{id}",
+    "fields": {
+      "id": {
+        "type": "integer",
+        "min": 1,
+        "max": 1000000000
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "id",
+      "doi",
+      "conceptdoi",
+      "metadata.title",
+      "metadata.publication_date",
+      "metadata.resource_type.type",
+      "metadata.license.id",
+      "metadata.access_right",
+      "created",
+      "updated"
+    ],
+    "sample": {
+      "id": 15639576
+    },
+    "accept": "application/json",
+    "description": "Zenodo exact public repository record metadata with DOI, title, publication date and version context; metadata only.",
+    "minimum_interval_ms": 3000
+  },
+  "crossref.funder": {
+    "origin": "https://api.crossref.org",
+    "query": {},
+    "pointer": "/message",
+    "kind": "object",
+    "accept": "application/json",
+    "minimum_interval_ms": 1800,
+    "path": "/funders/{id}",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 12,
+        "pattern": "[1-9][0-9]{0,11}"
+      }
+    },
+    "pick": [
+      "id",
+      "name",
+      "location",
+      "alt-names",
+      "uri",
+      "replaces",
+      "replaced-by"
+    ],
+    "sample": {
+      "id": "100000001"
+    },
+    "description": "Read Open Funder Registry organization identity by DOI suffix; no grants or publication authorship claim."
+  },
+  "crossref.journal": {
+    "origin": "https://api.crossref.org",
+    "query": {},
+    "pointer": "/message",
+    "kind": "object",
+    "accept": "application/json",
+    "minimum_interval_ms": 1800,
+    "path": "/journals/{issn}",
+    "fields": {
+      "issn": {
+        "type": "string",
+        "max": 9,
+        "pattern": "[0-9]{4}-[0-9]{3}[0-9X]"
+      }
+    },
+    "pick": [
+      "title",
+      "publisher",
+      "ISSN",
+      "issn-type",
+      "coverage",
+      "counts"
+    ],
+    "sample": {
+      "issn": "0028-0836"
+    },
+    "description": "Read journal identity and registered metadata coverage from exact ISSN; no article fulltext."
+  },
+  "crossref.prefix": {
+    "origin": "https://api.crossref.org",
+    "query": {},
+    "pointer": "/message",
+    "kind": "object",
+    "accept": "application/json",
+    "minimum_interval_ms": 1800,
+    "path": "/prefixes/{prefix}",
+    "fields": {
+      "prefix": {
+        "type": "string",
+        "max": 12,
+        "pattern": "10\\.[0-9]{4,9}"
+      }
+    },
+    "pick": [
+      "prefix",
+      "name",
+      "member",
+      "prefix-name"
+    ],
+    "sample": {
+      "prefix": "10.1038"
+    },
+    "description": "Read current Crossref DOI prefix stewardship metadata; not ownership of each scholarly work."
+  },
+  "crossref.funder_works": {
+    "origin": "https://api.crossref.org",
+    "query": {
+      "rows": "$limit",
+      "select": "DOI,title,published,funder,type"
+    },
+    "pointer": "/message/items",
+    "kind": "list",
+    "accept": "application/json",
+    "minimum_interval_ms": 1800,
+    "path": "/funders/{id}/works",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 12,
+        "pattern": "[1-9][0-9]{0,11}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "pick": [
+      "DOI",
+      "title",
+      "published",
+      "funder",
+      "type"
+    ],
+    "sample": {
+      "id": "100000001",
+      "limit": 2
+    },
+    "description": "Read bounded scholarly metadata associated with exact Crossref funder DOI; selected fields only, no abstracts or fulltext."
+  },
+  "treasury.operating_cash_balances": {
+    "origin": "https://api.fiscaldata.treasury.gov",
+    "path": "/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {
+      "sort": "-record_date",
+      "page[size]": "$limit",
+      "fields": "record_date,account_type,close_today_bal,open_today_bal,open_month_bal"
+    },
+    "pointer": "/data",
+    "kind": "list",
+    "pick": [
+      "record_date",
+      "account_type",
+      "close_today_bal",
+      "open_today_bal",
+      "open_month_bal"
+    ],
+    "sample": {
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "US Treasury daily cash balance table, reported figures in millions; preserve raw account labels and nulls, not live cash.",
+    "minimum_interval_ms": 5000
+  },
+  "treasury.reporting_exchange_rates": {
+    "origin": "https://api.fiscaldata.treasury.gov",
+    "path": "/services/api/fiscal_service/v1/accounting/od/rates_of_exchange",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {
+      "sort": "-record_date,country_currency_desc",
+      "page[size]": "$limit",
+      "fields": "record_date,country,currency,country_currency_desc,exchange_rate"
+    },
+    "pointer": "/data",
+    "kind": "list",
+    "pick": [
+      "record_date",
+      "country",
+      "currency",
+      "country_currency_desc",
+      "exchange_rate"
+    ],
+    "sample": {
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "US Treasury published reporting exchange rates, not real-time or tradable FX quotes; preserve source date and raw rate strings.",
+    "minimum_interval_ms": 5000
+  },
+  "govuk.guidance_search": {
+    "origin": "https://www.gov.uk",
+    "path": "/api/search.json",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 120,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9 .,'&()/-]{0,119}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {
+      "q": "$query",
+      "count": "$limit",
+      "fields": "title,link,public_timestamp,format"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "title",
+      "link",
+      "public_timestamp",
+      "format"
+    ],
+    "sample": {
+      "query": "renew passport",
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "Search published GOV.UK guidance titles and source paths; official metadata only, not legal advice.",
+    "minimum_interval_ms": 5000
+  },
+  "govuk.content_metadata": {
+    "origin": "https://www.gov.uk",
+    "path": "/api/content/{slug}",
+    "fields": {
+      "slug": {
+        "type": "string",
+        "max": 100,
+        "pattern": "[a-z0-9]+(?:-[a-z0-9]+)*"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "title",
+      "base_path",
+      "public_updated_at",
+      "document_type",
+      "locale",
+      "publishing_app"
+    ],
+    "sample": {
+      "slug": "vat-rates"
+    },
+    "accept": "application/json",
+    "description": "Read GOV.UK canonical top-level page metadata and update timestamp; not page body or policy interpretation.",
+    "minimum_interval_ms": 5000
+  },
+  "govuk.bank_holidays": {
+    "origin": "https://www.gov.uk",
+    "path": "/bank-holidays.json",
+    "fields": {},
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "england-and-wales.events",
+      "scotland.events",
+      "northern-ireland.events"
+    ],
+    "sample": {},
+    "accept": "application/json",
+    "description": "Official published bank-holiday calendar dates for England and Wales, Scotland, and Northern Ireland; source schedule, not inferred business hours.",
+    "minimum_interval_ms": 5000
+  },
+  "nws.zone_metadata": {
+    "origin": "https://api.weather.gov",
+    "path": "/zones/forecast/{zone}",
+    "fields": {
+      "zone": {
+        "type": "string",
+        "max": 6,
+        "pattern": "[A-Z]{2}Z[0-9]{3}"
+      }
+    },
+    "query": {},
+    "pointer": "/properties",
+    "kind": "object",
+    "pick": [
+      "id",
+      "name",
+      "type",
+      "state",
+      "effectiveDate",
+      "expirationDate",
+      "forecastOffice",
+      "timeZone"
+    ],
+    "sample": {
+      "zone": "KSZ039"
+    },
+    "accept": "application/json",
+    "description": "NWS public forecast zone identity and effective metadata; no geometry or emergency alert interpretation.",
+    "minimum_interval_ms": 5000
+  },
+  "nws.zone_forecast": {
+    "origin": "https://api.weather.gov",
+    "path": "/zones/forecast/{zone}/forecast",
+    "fields": {
+      "zone": {
+        "type": "string",
+        "max": 6,
+        "pattern": "[A-Z]{2}Z[0-9]{3}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {},
+    "pointer": "/properties/periods",
+    "kind": "list",
+    "pick": [
+      "number",
+      "name",
+      "detailedForecast"
+    ],
+    "sample": {
+      "zone": "KSZ039",
+      "limit": 3
+    },
+    "accept": "application/json",
+    "description": "NWS published zone narrative forecast periods, bounded sample; not an emergency alert or proof of current conditions.",
+    "minimum_interval_ms": 5000
+  },
+  "ror.organization": {
+    "origin": "https://api.ror.org",
+    "accept": "application/json",
+    "minimum_interval_ms": 1800,
+    "pick": [
+      "id",
+      "names",
+      "status",
+      "types",
+      "external_ids",
+      "locations",
+      "relationships",
+      "admin"
+    ],
+    "path": "/v2/organizations/{id}",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 9,
+        "pattern": "0[0-9a-hj-km-np-tv-z]{6}[0-9]{2}"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "sample": {
+      "id": "03yrm5c26"
+    },
+    "description": "Read exact ROR research organization identity, names, affiliations relationships and registry revision metadata by checksummed ROR ID."
+  },
+  "ror.search": {
+    "origin": "https://api.ror.org",
+    "accept": "application/json",
+    "minimum_interval_ms": 1800,
+    "pick": [
+      "id",
+      "names",
+      "status",
+      "types",
+      "external_ids",
+      "locations",
+      "relationships",
+      "admin"
+    ],
+    "path": "/v2/organizations",
+    "fields": {
+      "query": {
+        "type": "string",
+        "max": 100,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9 .'-]{0,99}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "query": {
+      "query": "$query"
+    },
+    "pointer": "/items",
+    "kind": "list",
+    "sample": {
+      "query": "California Digital Library",
+      "limit": 2
+    },
+    "description": "Search active research organization metadata by bounded plain name terms; candidate identities, never automatic affiliation proof."
+  },
+  "openlibrary.work": {
+    "origin": "https://openlibrary.org",
+    "accept": "application/json",
+    "minimum_interval_ms": 2500,
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "path": "/works/{id}.json",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 18,
+        "pattern": "OL[1-9][0-9]{0,13}W"
+      }
+    },
+    "pick": [
+      "key",
+      "title",
+      "authors",
+      "first_publish_date",
+      "created",
+      "last_modified",
+      "revision",
+      "latest_revision"
+    ],
+    "sample": {
+      "id": "OL9255901W"
+    },
+    "description": "Read exact Open Library work catalog identity, author identifiers, publication and revision metadata; no book text, covers, or downloads."
+  },
+  "openlibrary.edition": {
+    "origin": "https://openlibrary.org",
+    "accept": "application/json",
+    "minimum_interval_ms": 2500,
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "path": "/books/{id}.json",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 18,
+        "pattern": "OL[1-9][0-9]{0,13}M"
+      }
+    },
+    "pick": [
+      "key",
+      "title",
+      "works",
+      "publish_date",
+      "publishers",
+      "isbn_10",
+      "isbn_13",
+      "lccn",
+      "oclc_numbers",
+      "languages",
+      "number_of_pages",
+      "created",
+      "last_modified",
+      "revision",
+      "latest_revision"
+    ],
+    "sample": {
+      "id": "OL20944824M"
+    },
+    "description": "Read exact Open Library edition catalog metadata, linked work identifiers, ISBN, publisher, publication and revision dates; no book text or downloads."
+  },
+  "nhtsa_vpic.make_types": {
+    "origin": "https://vpic.nhtsa.dot.gov",
+    "path": "/api/vehicles/GetVehicleTypesForMakeId/{make_id}",
+    "fields": {
+      "make_id": {
+        "type": "integer",
+        "min": 1,
+        "max": 100000
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json"
+    },
+    "pointer": "/Results",
+    "kind": "list",
+    "pick": [
+      "MakeId",
+      "MakeName",
+      "VehicleTypeId",
+      "VehicleTypeName"
+    ],
+    "sample": {
+      "make_id": 450,
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "NHTSA manufacturer-reported vehicle type catalogue for a make ID; no VIN or owner data.",
+    "minimum_interval_ms": 6000
+  },
+  "nhtsa_vpic.make_year_models": {
+    "origin": "https://vpic.nhtsa.dot.gov",
+    "path": "/api/vehicles/GetModelsForMakeIdYear/makeId/{make_id}/modelyear/{year}",
+    "fields": {
+      "make_id": {
+        "type": "integer",
+        "min": 1,
+        "max": 100000
+      },
+      "year": {
+        "type": "integer",
+        "min": 1996,
+        "max": 2030
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {
+      "format": "json"
+    },
+    "pointer": "/Results",
+    "kind": "list",
+    "pick": [
+      "Make_ID",
+      "Make_Name",
+      "Model_ID",
+      "Model_Name"
+    ],
+    "sample": {
+      "make_id": 474,
+      "year": 2015,
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "NHTSA vehicle model catalogue for an exact make ID and model year; bounded returned sample, no vehicle identity.",
+    "minimum_interval_ms": 6000
+  },
+  "nhtsa.recall_vehicle_metadata": {
+    "origin": "https://api.nhtsa.gov",
+    "path": "/recalls/recallsByVehicle",
+    "fields": {
+      "make": {
+        "type": "string",
+        "max": 40,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9 .-]{0,39}"
+      },
+      "model": {
+        "type": "string",
+        "max": 40,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9 .-]{0,39}"
+      },
+      "year": {
+        "type": "integer",
+        "min": 1980,
+        "max": 2030
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {
+      "make": "$make",
+      "model": "$model",
+      "modelYear": "$year"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "NHTSACampaignNumber",
+      "Manufacturer",
+      "ReportReceivedDate",
+      "Component",
+      "Make",
+      "Model",
+      "ModelYear"
+    ],
+    "sample": {
+      "make": "acura",
+      "model": "rdx",
+      "year": 2012,
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "NHTSA published vehicle make/model/year recall campaign metadata; bounded returned sample, not a VIN-specific open recall determination or safety certification.",
+    "minimum_interval_ms": 6000
+  },
+  "nhtsa.recall_campaign_metadata": {
+    "origin": "https://api.nhtsa.gov",
+    "path": "/recalls/campaignNumber",
+    "fields": {
+      "campaign": {
+        "type": "string",
+        "max": 9,
+        "pattern": "[0-9]{2}[A-Z][0-9]{6}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      }
+    },
+    "query": {
+      "campaignNumber": "$campaign"
+    },
+    "pointer": "/results",
+    "kind": "list",
+    "pick": [
+      "NHTSACampaignNumber",
+      "Manufacturer",
+      "ReportReceivedDate",
+      "Component",
+      "Make",
+      "Model",
+      "ModelYear"
+    ],
+    "sample": {
+      "campaign": "12V176000",
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "NHTSA exact public campaign metadata and affected make/model records; sample only, not current repair status or safety certification.",
+    "minimum_interval_ms": 6000
+  },
+  "bankcanada.series_metadata": {
+    "origin": "https://www.bankofcanada.ca",
+    "path": "/valet/series/{series}/json",
+    "fields": {
+      "series": {
+        "type": "string",
+        "max": 80,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_.-]{0,79}"
+      }
+    },
+    "query": {},
+    "pointer": "/seriesDetails",
+    "kind": "object",
+    "pick": [
+      "name",
+      "label",
+      "description"
+    ],
+    "sample": {
+      "series": "FXUSDCAD"
+    },
+    "accept": "application/json",
+    "description": "Bank of Canada Valet source series identifier, label and description; official public metadata.",
+    "minimum_interval_ms": 6000
+  },
+  "bankcanada.series_historical": {
+    "origin": "https://www.bankofcanada.ca",
+    "path": "/valet/observations/{series}/json",
+    "fields": {
+      "series": {
+        "type": "string",
+        "max": 80,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_.-]{0,79}"
+      },
+      "start": {
+        "type": "string",
+        "max": 10,
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+      },
+      "end": {
+        "type": "string",
+        "max": 10,
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 14,
+        "default": 14
+      }
+    },
+    "query": {
+      "start_date": "$start",
+      "end_date": "$end",
+      "order_dir": "asc"
+    },
+    "pointer": "/observations",
+    "kind": "list",
+    "pick": [
+      "date",
+      "series",
+      "source_value",
+      "label",
+      "description"
+    ],
+    "sample": {
+      "series": "FXEURCAD",
+      "start": "2024-01-02",
+      "end": "2024-01-05",
+      "limit": 14
+    },
+    "accept": "application/json",
+    "description": "Bank of Canada Valet one-series historical observations within a maximum 14-day inclusive range, exact source value strings and labels; not live tradable quotes.",
+    "minimum_interval_ms": 6000
+  },
+  "openlibrary.author": {
+    "origin": "https://openlibrary.org",
+    "accept": "application/json",
+    "minimum_interval_ms": 2500,
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "path": "/authors/{id}.json",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 18,
+        "pattern": "OL[1-9][0-9]{0,13}A"
+      }
+    },
+    "pick": [
+      "key",
+      "name",
+      "created",
+      "last_modified",
+      "revision",
+      "latest_revision"
+    ],
+    "sample": {
+      "id": "OL23919A"
+    },
+    "description": "Read exact Open Library author catalog identity and revision metadata for bibliographic disambiguation; no biography, photos, birth dates, or book content."
+  },
+  "statcan.changed_tables": {
+    "origin": "https://www150.statcan.gc.ca",
+    "path": "/t1/wds/rest/getChangedCubeList/{date}",
+    "fields": {
+      "date": {
+        "type": "string",
+        "max": 10,
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 10
+      }
+    },
+    "query": {},
+    "pointer": "/object",
+    "kind": "list",
+    "pick": [
+      "productId",
+      "releaseTime"
+    ],
+    "sample": {
+      "date": "2017-12-07",
+      "limit": 10
+    },
+    "accept": "application/json",
+    "description": "Statistics Canada daily changed public data tables (product ID and original release time); bounded sample, not full release coverage.",
+    "minimum_interval_ms": 6000
+  },
+  "statcan.table_csv_locator": {
+    "origin": "https://www150.statcan.gc.ca",
+    "path": "/t1/wds/rest/getFullTableDownloadCSV/{product_id}/{language}",
+    "fields": {
+      "product_id": {
+        "type": "integer",
+        "min": 10000000,
+        "max": 99999999
+      },
+      "language": {
+        "type": "string",
+        "max": 2,
+        "pattern": "en|fr",
+        "default": "en"
+      }
+    },
+    "query": {},
+    "pointer": "/object",
+    "kind": "object",
+    "pick": [
+      "productId",
+      "language",
+      "download_url"
+    ],
+    "sample": {
+      "product_id": 14100287,
+      "language": "en"
+    },
+    "accept": "application/json",
+    "description": "Statistics Canada official table archive locator for one exact product ID and language; returns metadata URL only, does not fetch archive.",
+    "minimum_interval_ms": 6000
+  },
+  "openlibrary.work_editions": {
+    "origin": "https://openlibrary.org",
+    "accept": "application/json",
+    "minimum_interval_ms": 2500,
+    "query": {
+      "limit": "$limit"
+    },
+    "pointer": "/entries",
+    "kind": "list",
+    "path": "/works/{id}/editions.json",
+    "fields": {
+      "id": {
+        "type": "string",
+        "max": 18,
+        "pattern": "OL[1-9][0-9]{0,13}W"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      }
+    },
+    "pick": [
+      "key",
+      "title",
+      "works",
+      "publish_date",
+      "publishers",
+      "isbn_10",
+      "isbn_13",
+      "languages",
+      "revision",
+      "last_modified"
+    ],
+    "sample": {
+      "id": "OL45804W",
+      "limit": 2
+    },
+    "description": "Read a bounded first page of Open Library edition catalog records linked to an exact work; compare publication and ISBN metadata without book text, covers or downloads."
+  },
+  "hackernews.feed_ids": {
+    "origin": "https://hacker-news.firebaseio.com",
+    "path": "/v0/{feed}.json",
+    "fields": {
+      "feed": {
+        "type": "string",
+        "max": 12,
+        "pattern": "topstories|newstories|beststories|askstories|showstories|jobstories"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 10
+      }
+    },
+    "query": {},
+    "pointer": "/items",
+    "kind": "list",
+    "pick": [
+      "id",
+      "feed",
+      "rank"
+    ],
+    "sample": {
+      "feed": "topstories",
+      "limit": 5
+    },
+    "accept": "application/json",
+    "description": "Official Hacker News bounded public feed ID ranking, no user accounts or comments; dynamic sample, not full coverage.",
+    "minimum_interval_ms": 6000
+  },
+  "hackernews.story_metadata": {
+    "origin": "https://hacker-news.firebaseio.com",
+    "path": "/v0/item/{id}.json",
+    "fields": {
+      "id": {
+        "type": "integer",
+        "min": 1,
+        "max": 1000000000
+      }
+    },
+    "query": {},
+    "pointer": "/item",
+    "kind": "object",
+    "pick": [
+      "id",
+      "type",
+      "title",
+      "time",
+      "score",
+      "descendants",
+      "discussion_url"
+    ],
+    "sample": {
+      "id": 8863
+    },
+    "accept": "application/json",
+    "description": "Official Hacker News public story or job metadata only: exact ID, title, source epoch, optional aggregate counts, canonical discussion URL. No user/comment details or external link fetching.",
+    "minimum_interval_ms": 6000
+  },
+  "gbif.dataset_metadata": {
+    "origin": "https://api.gbif.org",
+    "path": "/v1/dataset/{key}",
+    "fields": {
+      "key": {
+        "type": "string",
+        "max": 36,
+        "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "object",
+    "pick": [
+      "key",
+      "title",
+      "type",
+      "license",
+      "doi",
+      "publishingOrganizationKey",
+      "version",
+      "created",
+      "modified",
+      "deleted"
+    ],
+    "sample": {
+      "key": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e"
+    },
+    "accept": "application/json",
+    "minimum_interval_ms": 2500,
+    "description": "Read exact GBIF dataset registry identity, DOI, license and publishing organization/version metadata; no occurrence records, locations, contacts or data downloads."
+  }
+}

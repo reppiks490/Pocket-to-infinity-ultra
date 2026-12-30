@@ -1,0 +1,438 @@
+[
+  {
+    "id": "D21",
+    "domain": "engineering",
+    "prompt": "Will these paths cause trouble when my colleague opens the archive on Windows?",
+    "route": "dev.path_portability_audit",
+    "arguments": {
+      "paths": [
+        "docs/guide.md",
+        "DOCS/GUIDE.MD",
+        "NUL"
+      ]
+    },
+    "expect": {
+      "portable": false,
+      "invalid_indices": [
+        2
+      ],
+      "case_or_duplicate_groups": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "id": "D22",
+    "domain": "engineering",
+    "prompt": "Our public API signature changes include an optional callback. Tell me what is affected.",
+    "route": "dev.api_contract_diff",
+    "arguments": {
+      "before": [
+        [
+          "fetch",
+          "function",
+          "(id)"
+        ],
+        [
+          "stable",
+          "constant",
+          "1"
+        ]
+      ],
+      "after": [
+        [
+          "fetch",
+          "function",
+          "(id,cb?)"
+        ],
+        [
+          "stable",
+          "constant",
+          "1"
+        ]
+      ]
+    },
+    "expect": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        "fetch"
+      ],
+      "unchanged": [
+        "stable"
+      ],
+      "compatibility": "REVIEW_REQUIRED"
+    }
+  },
+  {
+    "id": "D23",
+    "domain": "data",
+    "prompt": "Do these two tables blow up into too many pairs when matched by customer ID?",
+    "route": "data.join_cardinality",
+    "arguments": {
+      "left": [
+        {
+          "customer": 1
+        },
+        {
+          "customer": 1
+        },
+        {
+          "customer": 2
+        }
+      ],
+      "right": [
+        {
+          "id": 1
+        },
+        {
+          "id": 1
+        },
+        {
+          "id": 3
+        }
+      ],
+      "left_keys": [
+        "customer"
+      ],
+      "right_keys": [
+        "id"
+      ],
+      "pair_budget": 5
+    },
+    "expect": {
+      "inner_pairs": 4,
+      "left_pairs": 5,
+      "right_pairs": 5,
+      "full_pairs": 6,
+      "left_unmatched": 1,
+      "right_unmatched": 1,
+      "full_within_budget": false
+    }
+  },
+  {
+    "id": "D24",
+    "domain": "planning",
+    "prompt": "What downtime gaps are left between my support shifts?",
+    "route": "data.interval_coverage",
+    "arguments": {
+      "rows": [
+        {
+          "team": "x",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "team": "x",
+          "start": 1,
+          "end": 4
+        },
+        {
+          "team": "x",
+          "start": 6,
+          "end": 7
+        }
+      ],
+      "group_keys": [
+        "team"
+      ],
+      "start": "start",
+      "end": "end"
+    },
+    "expect": {
+      "groups": [
+        {
+          "group": [
+            "x"
+          ],
+          "covered": [
+            [
+              0,
+              4
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "gaps": [
+            [
+              4,
+              6
+            ]
+          ],
+          "covered_duration": 5,
+          "gap_duration": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "D25",
+    "domain": "engineering",
+    "prompt": "Read this SHA-256 checksum listing for the release and tell me the normalized paths.",
+    "route": "dev.checksum_list_parse",
+    "arguments": {
+      "algorithm": "sha256",
+      "lines": [
+        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA *release/b.zip",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb  release/a.zip"
+      ]
+    },
+    "expect": {
+      "entries": [
+        {
+          "path": "release/a.zip",
+          "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "mode": "text"
+        },
+        {
+          "path": "release/b.zip",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "mode": "binary"
+        }
+      ],
+      "count": 2,
+      "bytes_verified": false
+    }
+  },
+  {
+    "id": "D26",
+    "domain": "engineering",
+    "prompt": "Identify duplicate package versions at different dependency tree locations.",
+    "route": "dev.lock_version_inventory",
+    "arguments": {
+      "entries": [
+        [
+          "root/a",
+          "a",
+          "1.0.0",
+          "h1"
+        ],
+        [
+          "root/b/a",
+          "a",
+          "1.0.0",
+          "h2"
+        ],
+        [
+          "root/c/a",
+          "a",
+          "2.0.0",
+          "h3"
+        ]
+      ]
+    },
+    "expect": {
+      "occurrences": 3,
+      "multiple_exact_versions": [
+        "a"
+      ],
+      "same_version_integrity_disagreements": [
+        {
+          "name": "a",
+          "version": "1.0.0",
+          "integrities": [
+            "h1",
+            "h2"
+          ]
+        }
+      ],
+      "bytes_verified": false
+    }
+  },
+  {
+    "id": "D27",
+    "domain": "research",
+    "prompt": "Do two source labels agree on the recorded hash by the cutoff?",
+    "route": "research.source_agreement",
+    "arguments": {
+      "cutoff": "2025-01-01T00:00:00Z",
+      "observations": [
+        {
+          "identifier": {
+            "kind": "doi",
+            "value": "10.1000/x"
+          },
+          "source": "a",
+          "observed_at": "2024-12-31T00:00:00Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "identifier": {
+            "kind": "doi",
+            "value": "10.1000/x"
+          },
+          "source": "b",
+          "observed_at": "2024-12-31T00:00:00Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": {
+      "works": [
+        {
+          "identifier": "doi:10.1000/x",
+          "status": "matching_multiple_source_labels"
+        }
+      ],
+      "after_cutoff_indices": [],
+      "evidence_scope": "caller_supplied_sources_digests_times_not_authenticated_or_independence_verified"
+    }
+  },
+  {
+    "id": "D28",
+    "domain": "writing",
+    "prompt": "How many single-letter edits are needed to fix the typo boks to books?",
+    "route": "text.edit_distance",
+    "arguments": {
+      "left": "boks",
+      "right": "books"
+    },
+    "expect": {
+      "distance": 1
+    }
+  },
+  {
+    "id": "D29",
+    "domain": "planning",
+    "prompt": "Find the minimum concurrent resources needed to host these events",
+    "route": "optimize.interval_partition",
+    "arguments": {
+      "intervals": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    "expect": {
+      "resource_count": 3
+    }
+  },
+  {
+    "id": "D30",
+    "domain": "research",
+    "prompt": "The bibliography needs a review of unresolved bibliography references using this identifier set.",
+    "route": "research.citation_coverage",
+    "arguments": {
+      "bibliography": [
+        {
+          "kind": "doi",
+          "value": "10.1000/a"
+        },
+        {
+          "kind": "pmid",
+          "value": "5"
+        }
+      ],
+      "known": [
+        {
+          "kind": "doi",
+          "value": "10.1000/a"
+        }
+      ]
+    },
+    "expect": {
+      "unique_total": 2,
+      "unique_resolved": 1
+    }
+  },
+  {
+    "id": "W21",
+    "domain": "data",
+    "prompt": "Turn supplied records into a shareable CSV, then read it back to verify quoting",
+    "steps": [
+      {
+        "id": "export",
+        "intent": "rows to csv",
+        "arguments": {
+          "rows": [
+            {
+              "name": "A, B",
+              "note": "say \"hello\""
+            }
+          ],
+          "columns": [
+            "name",
+            "note"
+          ]
+        }
+      },
+      {
+        "id": "import",
+        "intent": "read csv",
+        "arguments": {
+          "text": {
+            "$ref": "export",
+            "path": "/text"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "columns": [
+        "name",
+        "note"
+      ],
+      "rows": [
+        {
+          "name": "A, B",
+          "note": "say \"hello\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "W22",
+    "domain": "data",
+    "prompt": "Read customer support CSV then count each priority",
+    "steps": [
+      {
+        "id": "parse",
+        "intent": "read csv",
+        "arguments": {
+          "text": "priority\nlow\nhigh\nlow\n"
+        }
+      },
+      {
+        "id": "count",
+        "intent": "route:data.group_count",
+        "arguments": {
+          "rows": {
+            "$ref": "parse",
+            "path": "/rows"
+          },
+          "key": "priority"
+        }
+      }
+    ],
+    "expect": {
+      "groups": [
+        {
+          "value": "high",
+          "count": 1
+        },
+        {
+          "value": "low",
+          "count": 2
+        }
+      ]
+    }
+  }
+]

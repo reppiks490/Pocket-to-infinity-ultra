@@ -1,0 +1,103 @@
+{
+  "noaa_swpc.solar_xray_6h": {
+    "origin": "https://services.swpc.noaa.gov",
+    "path": "/json/goes/primary/xrays-6-hour.json",
+    "fields": {
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 20
+      }
+    },
+    "query": {},
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "time_tag",
+      "satellite",
+      "flux",
+      "energy",
+      "observed_flux",
+      "electron_correction"
+    ],
+    "sample": {
+      "limit": 8
+    },
+    "accept": "application/json",
+    "description": "NOAA GOES primary six-hour X-ray observations, returned source order; time_tag is observation time, not current assertion.",
+    "minimum_interval_ms": 2500
+  },
+  "usno.moon_phases": {
+    "origin": "https://aa.usno.navy.mil",
+    "path": "/api/moon/phases/date",
+    "fields": {
+      "date": {
+        "type": "string",
+        "max": 10,
+        "pattern": "(?:1[7-9][0-9]{2}|20[0-9]{2}|2100)-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])"
+      },
+      "limit": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 4
+      }
+    },
+    "query": {
+      "date": "$date",
+      "nump": "$limit"
+    },
+    "pointer": "/phasedata",
+    "kind": "list",
+    "pick": [
+      "phase",
+      "year",
+      "month",
+      "day",
+      "time"
+    ],
+    "sample": {
+      "date": "2026-12-28",
+      "limit": 4
+    },
+    "accept": "application/json",
+    "description": "US Naval Observatory calculated primary lunar phase events in Universal Time from specified date; prediction, not an observation.",
+    "minimum_interval_ms": 2500
+  },
+  "aviationweather.airport_metadata": {
+    "origin": "https://aviationweather.gov",
+    "path": "/api/data/airport",
+    "fields": {
+      "icao": {
+        "type": "string",
+        "max": 4,
+        "pattern": "[A-Z]{4}"
+      }
+    },
+    "query": {
+      "ids": "$icao",
+      "format": "json"
+    },
+    "pointer": "",
+    "kind": "list",
+    "pick": [
+      "icaoId",
+      "iataId",
+      "name",
+      "city",
+      "state",
+      "country",
+      "lat",
+      "lon",
+      "elev",
+      "type"
+    ],
+    "sample": {
+      "icao": "KORD"
+    },
+    "accept": "application/json",
+    "description": "NOAA Aviation Weather Center public airport metadata only; no aircraft positions, tracking, or navigation guidance.",
+    "minimum_interval_ms": 60000
+  }
+}

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import worker from '../dist/server/index.js';
+import {execFileSync} from 'node:child_process';
+const fixture=JSON.parse(execFileSync('python3',['-c','import json;from test_p06_reference_recovery import STEPS;from workflow import run_workflow;from pocket_executor import Executor;print(json.dumps({"steps":STEPS,"result":run_workflow(Executor(),STEPS,"execute")}))'],{cwd:new URL('../execution-bridge',import.meta.url),encoding:'utf8'}));
+globalThis.fetch=async()=>{throw Error('unexpected network')};
+const response=await worker.fetch(new Request('https://pocket.test/mcp',{method:'POST',headers:{'content-type':'application/json','oai-authenticated-user-email':'owner@example.test','oai-authenticated-user-id':'p06-test'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'pocket_execution',arguments:{operation:'workflow_execute',steps:fixture.steps}}})}),{POCKET_EXECUTION_ENABLED:'true',POCKET_EXECUTION_OWNER_EMAIL:'owner@example.test'},{});
+const result=JSON.parse((await response.json()).result.content[0].text);
+const project=r=>r.steps.map(({id,receipt:x})=>({id,status:x.status,attempted:x.attempted,reference:x.reference,blocked_by:x.blocked_by,result:x.result}));
+assert.equal(result.status,'WORKFLOW_PARTIAL');assert.deepEqual(project(result),project(fixture.result));assert.deepEqual(result.steps.find(x=>x.id==='wrong').receipt.reference,{source_step:'summary',path:'/unlisted'});assert.deepEqual(result.steps.find(x=>x.id==='blocked').receipt.blocked_by,['wrong']);assert.equal(result.steps.find(x=>x.id==='independent').receipt.result.mean,6);
+console.log('Worker + Python real local reference failure, failed dependency provenance, independent result, no provider dispatch PASS');
