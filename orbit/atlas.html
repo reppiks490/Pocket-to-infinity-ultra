@@ -80,6 +80,21 @@ aside{display:grid;gap:14px}
 #empty svg{margin:auto;width:95px}
 #output{margin-top:12px}
 #export{display:grid;gap:10px}
+#imageStudio{margin:0 0 18px;border-color:#41476b;background:linear-gradient(120deg,#161d36,#101629)}
+#imageStudio .actions{margin-top:12px}
+#imageStudio p{margin-top:5px;color:#c2c9df}
+#imageStudio small{display:block;margin-top:8px}
+#previewPanel{display:grid;gap:10px}
+#previewPanel textarea{min-height:100px}
+#resultFile{width:100%;margin-top:5px}
+#resultImages{display:grid;gap:12px}
+.image-result{border:1px solid var(--line);background:#090d19;border-radius:14px;padding:12px;display:grid;gap:8px}
+.image-result img{display:block;max-width:100%;max-height:260px;width:auto;height:auto;object-fit:contain;border-radius:8px;background:#11172a;image-rendering:pixelated}
+.image-result code{font-size:12px;color:#c7cde1}
+.image-import{display:grid;gap:8px;border:1px dashed #596380;border-radius:12px;padding:11px}
+.image-import input[type=file]{width:100%;padding:8px;font-size:14px}
+.image-import .thumbs{display:flex;gap:7px;flex-wrap:wrap}
+.image-import img{width:62px;height:62px;object-fit:contain;background:#090d19;border:1px solid var(--line);border-radius:8px;image-rendering:pixelated}
 #done{min-height:20px}
 [hidden]{display:none!important}
 #notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);border-radius:30px;background:var(--ink);color:#151832;padding:10px 18px;z-index:6;text-align:center;font-weight:600;width:max-content;max-width:94%}
@@ -106,6 +121,13 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0}
   <select id="engine" aria-label="Filter by engine"><option value="">All engines</option></select>
  </div>
  <div class="caption"><small id="count" role="status"></small><label class="checkbox"><input type="checkbox" id="ready" checked> Available in build</label></div>
+ <section id="imageStudio" class="box" aria-label="Local PNG workflows">
+  <div class="eyebrow">Local image studio</div>
+  <h2>Turn PNGs into checked artifacts</h2>
+  <p>Compose a contact sheet or resize, then count exact RGBA colors. Choose PNG files on this device and inspect the JSON before you save it.</p>
+  <div class="actions"><button id="quickContact" class="strong">Build contact sheet flow</button><button id="quickResize">Build resize audit flow</button></div>
+  <small>Images stay in this editor until you export. No upload or network call. Transforms return clean PNG bytes with SHA-256 hashes.</small>
+ </section>
  <div id="list" class="list"></div>
  <button id="page" hidden>Show more</button>
 </section>
@@ -132,6 +154,15 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0}
 
 python3 -IBS pocket.py pilot run - --approve HASH &lt; workflow.json</pre>
   </details>
+ </section>
+ <section id="previewPanel" class="box" aria-label="Verified PNG output preview">
+  <h2>Inspect a Pocket result</h2>
+  <p class="sub">Choose a Pocket result JSON file or paste its contents. This page checks each PNG’s supplied SHA-256 before showing a preview. A matching hash is an integrity check, not a signature.</p>
+  <label for="resultFile">Result JSON file</label><input id="resultFile" type="file" accept=".json,application/json">
+  <label for="resultJson">Or paste result JSON</label><textarea id="resultJson" spellcheck="false" autocomplete="off" placeholder="Paste the JSON returned by pocket.py pilot run…"></textarea>
+  <div class="actions"><button id="verifyResults" class="strong">Verify &amp; preview PNGs</button><button id="saveResultJson" disabled>Save result JSON</button></div>
+  <p id="resultStatus" role="status" class="sub">No result loaded. Your JSON stays on this device.</p>
+  <div id="resultImages"></div>
  </section>
 </aside>
 </main>
@@ -187,6 +218,8 @@ $('browse').onclick=()=>tab('atlas');$('compose').onclick=()=>tab('flow');
 const engines=[...new Set(catalog.map(c=>c.engine))].sort();
 $('totals').textContent=catalog.length+' routes  ·  '+engines.length+' engines';
 for(const e of engines)$('engine').add(new Option(e,e));
+const imageReady=['image.png_contact_sheet','image.png_resize_nearest','image.png_palette_histogram'].every(n=>catalog.some(c=>c.route===n&&c.available));
+$('quickContact').disabled=$('quickResize').disabled=!imageReady;
 function describe(c){
  const el=make('details');el.append(make('summary','Inputs & outputs'));
  const fields=make('div',undefined,'fields');
@@ -235,8 +268,75 @@ function addStep(c){
  announce('Added '+step.id+' · '+c.route);
  if(!matchMedia('(max-width:850px)').matches)$('steps').lastElementChild.scrollIntoView({block:'nearest'});
 }
+function imageWorkflow(kind){
+ if(steps.length&&!confirm('Replace the current workflow with this PNG quickstart?'))return;
+ const choose=name=>{
+  const entry=catalog.find(c=>c.route===name);
+  if(!entry||!entry.available)throw Error(name+' is unavailable in this build.');
+  return entry;
+ };
+ const first=kind==='contact'
+  ? {entry:choose('image.png_contact_sheet'),args:{columns:2,cell_width:96,cell_height:96,gap:8,background_rgba:[8,11,22,255]}}
+  : {entry:choose('image.png_resize_nearest'),args:{width:128,height:128}};
+ const second={entry:choose('image.png_palette_histogram'),args:{png_base64:{$from:'s1',path:['png_base64']},limit:16}};
+ steps=[{id:'s1',entry:first.entry,text:stringify(first.args)},
+        {id:'s2',entry:second.entry,text:stringify(second.args)}];
+ $('allResults').checked=true;draw();tab('flow');announce('Choose PNG file(s) in step 1 to finish the quickstart.');
+}
+$('quickContact').onclick=()=>imageWorkflow('contact');
+$('quickResize').onclick=()=>imageWorkflow('resize');
+function localPng(file){
+ return new Promise(async(resolve,reject)=>{
+  try{
+   if(!file||file.size<33||file.size>74000)throw Error('Each PNG must be between 33 bytes and 74 KB.');
+   const bytes=new Uint8Array(await file.arrayBuffer());
+   const sig=[137,80,78,71,13,10,26,10];
+   if(sig.some((v,i)=>bytes[i]!==v)||String.fromCharCode(...bytes.slice(12,16))!=='IHDR')throw Error('Choose a valid PNG file.');
+   const width=(bytes[16]*16777216)+(bytes[17]<<16)+(bytes[18]<<8)+bytes[19];
+   const height=(bytes[20]*16777216)+(bytes[21]<<16)+(bytes[22]<<8)+bytes[23];
+   if(!width||!height||width>512||height>512)throw Error('PNG dimensions must be 1–512 pixels on each side.');
+   let binary='';
+   for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+   const base64=btoa(binary);
+   if(base64.length>100000)throw Error('PNG exceeds the tool input limit.');
+   const uri='data:image/png;base64,'+base64,decoded=new Image();
+   await new Promise((ok,no)=>{decoded.onload=ok;decoded.onerror=()=>no(Error('Browser could not decode this PNG.'));decoded.src=uri});
+   if(decoded.naturalWidth!==width||decoded.naturalHeight!==height)throw Error('Decoded PNG dimensions differ from its header.');
+   resolve({base64,width,height,bytes:bytes.length,uri});
+  }catch(e){reject(e)}
+ });
+}
+function imageInputs(s,editor){
+ const fields=Object.keys(s.entry.inputs||{}).filter(k=>['png_base64','base_png_base64','overlay_png_base64','images'].includes(k));
+ if(!fields.length)return null;
+ const box=make('section',undefined,'image-import');box.append(make('b','Choose local PNG input'));
+ box.append(make('small','Selected file bytes are embedded in the workflow JSON. Review the JSON before saving or sharing it. No filename or network request is added.'));
+ for(const key of fields){
+  const label=make('label',key==='images'?'PNG files · choose 2–6':'PNG file · max 74 KB');
+  const picker=make('input');picker.type='file';picker.accept='image/png,.png';picker.multiple=key==='images';picker.dataset.pngField=key;
+  const limits=make('small',key==='images'?'PNG only · ≤74 KB each · workflow data ≤235 KB':'PNG only · 1–512 px · source file ≤74 KB');
+  const thumbs=make('div',undefined,'thumbs');picker.onchange=async()=>{
+   const files=[...(picker.files||[])];
+   try{
+    if(key==='images'&&(files.length<2||files.length>6))throw Error('Choose between 2 and 6 PNG files.');
+    if(key!=='images'&&files.length!==1)throw Error('Choose one PNG file.');
+    const pictures=await Promise.all(files.map(localPng));
+    const args=parseArgs(editor.value);args[key]=key==='images'?pictures.map(p=>p.base64):pictures[0].base64;
+    if(new TextEncoder().encode(stringify(args)).length>235000)throw Error('Combined PNG workflow input exceeds its 235 KB safety cap. Choose smaller PNG files.');
+    editor.value=s.text=stringify(args);thumbs.replaceChildren(...pictures.map(p=>{
+     const im=make('img');im.src=p.uri;im.alt='Local PNG preview '+p.width+' by '+p.height;return im;
+    }));refresh();announce('Added '+pictures.length+' PNG file'+(pictures.length===1?'':'s')+' to step arguments.');
+   }catch(err){picker.value='';refresh();announce(err.message)}
+  };
+  label.append(picker);box.append(label,limits,thumbs);
+ }
+ return box;
+}
 function parseArgs(text){
- if(text.length>500000)throw Error('Input too large.');
+ return parseJsonObject(text,500000,'Arguments');
+}
+function parseJsonObject(text,max,label){
+ if(text.length>max)throw Error(label+' too large.');
  // JSON.parse alone silently loses duplicate object keys. Track names at
  // each depth, including keys written with JSON escapes, before editing.
  const stack=[];
@@ -254,9 +354,81 @@ function parseArgs(text){
   if(typeof v==='number'&&(!Number.isFinite(v)||(Number.isInteger(v)&&!Number.isSafeInteger(v))))throw Error('Use finite numbers and safe integers.');
   return v;
  });
- if(!object(args))throw Error('Arguments must be a JSON object.');
+ if(!object(args))throw Error(label+' must be a JSON object.');
  return args;
 }
+function outputPng(encoded,expected){
+ if(typeof encoded!=='string'||!encoded.length||encoded.length>100000||typeof expected!=='string'||!/[0-9a-f]{64}/i.test(expected)||expected.length!==64)throw Error('PNG payload or SHA-256 field is invalid.');
+ if(!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(encoded))throw Error('PNG base64 is malformed.');
+ const binary=atob(encoded);if(btoa(binary)!==encoded)throw Error('PNG base64 is not canonical.');
+ const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+ const sig=[137,80,78,71,13,10,26,10];
+ if(bytes.length<45||sig.some((v,i)=>bytes[i]!==v)||String.fromCharCode(...bytes.slice(12,16))!=='IHDR')throw Error('PNG signature is invalid.');
+ const width=bytes[16]*16777216+(bytes[17]<<16)+(bytes[18]<<8)+bytes[19];
+ const height=bytes[20]*16777216+(bytes[21]<<16)+(bytes[22]<<8)+bytes[23];
+ if(!width||!height||width>512||height>512||bytes[24]!==8||bytes[25]!==6)throw Error('PNG must be bounded 8-bit RGBA.');
+ let offset=8,end=false;
+ while(offset+12<=bytes.length){
+  const size=bytes[offset]*16777216+(bytes[offset+1]<<16)+(bytes[offset+2]<<8)+bytes[offset+3];
+  const type=String.fromCharCode(...bytes.slice(offset+4,offset+8));
+  if(size>bytes.length||offset+12+size>bytes.length)throw Error('PNG chunk bounds are invalid.');
+  offset+=12+size;
+  if(type==='IEND'){if(size||offset!==bytes.length)throw Error('PNG has trailing bytes.');end=true;break;}
+ }
+ if(!end)throw Error('PNG end chunk is missing.');
+ if(!globalThis.crypto?.subtle)throw Error('This browser cannot verify SHA-256 in its current local security context.');
+ return globalThis.crypto.subtle.digest('SHA-256',bytes).then(hash=>{
+  const actual=[...new Uint8Array(hash)].map(v=>v.toString(16).padStart(2,'0')).join('');
+  if(actual!==expected.toLowerCase())throw Error('PNG SHA-256 does not match the result JSON.');
+  return {bytes,width,height};
+ });
+}
+async function verifyResultJson(){
+ const text=$('resultJson').value;$('resultImages').replaceChildren();$('saveResultJson').disabled=true;
+ $('resultStatus').textContent='Checking local result JSON…';$('resultStatus').className='sub';
+ try{
+  const data=parseJsonObject(text,4200000,'Result JSON'),found=[],failures=[];let seen=0;
+  function visit(value,path=[],depth=0){
+   if(++seen>20000||depth>32)throw Error('Result JSON exceeds the preview scan limits.');
+   if(Array.isArray(value)){for(let i=0;i<value.length;i++)visit(value[i],path.concat(i),depth+1);return}
+   if(!object(value))return;
+   if(Object.hasOwn(value,'png_base64')){
+    const label=path.length?path.join('.'):'result';
+    try{found.push({path:label,encoded:value.png_base64,hash:value.png_sha256,fields:value})}
+    catch(err){failures.push(label+' · '+err.message)}
+    return;
+   }
+   for(const [key,child] of pairs(value))visit(child,path.concat(key),depth+1);
+  }
+  visit(data);
+  if(found.length>12)throw Error('Result contains more than 12 PNG candidates.');
+  for(const item of found){
+   try{
+    const verified=await outputPng(item.encoded,item.hash);
+    const card=make('article',undefined,'image-result'),img=make('img');img.alt='Verified PNG preview '+item.path;
+    await new Promise((resolve,reject)=>{img.onload=()=>img.naturalWidth===verified.width&&img.naturalHeight===verified.height?resolve():reject(Error('Browser decoded unexpected PNG dimensions.'));img.onerror=()=>reject(Error('Browser could not decode the PNG.'));img.src='data:image/png;base64,'+item.encoded});
+    card.append(img,make('b',item.path),make('small',verified.width+' × '+verified.height+' px · '+verified.bytes.toLocaleString()+' bytes'));
+    card.append(make('code','SHA-256 verified against supplied JSON · '+item.hash));
+    const save=button('Download verified PNG',()=>{
+     const a=make('a');a.href=img.src;a.download='pocket-'+(found.indexOf(item)+1)+'.png';document.body.append(a);a.click();a.remove();
+    });card.append(save);$('resultImages').append(card);
+   }catch(err){failures.push(item.path+' · '+err.message)}
+  }
+  if(!found.length)failures.push('No object with png_base64 and png_sha256 was found.');
+  if(failures.length){$('resultStatus').textContent=failures.join(' | ');$('resultStatus').className='warn';}
+  else{$('resultStatus').textContent='Verified '+found.length+' PNG artifact'+(found.length===1?'':'s')+'. Hash matches supplied result JSON; no source signature is implied.';$('resultStatus').className='ok';$('saveResultJson').disabled=false;}
+ }catch(err){$('resultStatus').textContent=err.message;$('resultStatus').className='warn';}
+}
+$('verifyResults').onclick=verifyResultJson;
+$('resultFile').onchange=async()=>{
+ const file=$('resultFile').files?.[0];if(!file)return;
+ try{if(file.size>4200000)throw Error('Result JSON must be 4.2 MB or smaller.');$('resultJson').value=await file.text();$('resultStatus').textContent='Loaded locally. Select Verify & preview PNGs to check its image hashes.';$('resultStatus').className='sub';$('resultImages').replaceChildren();$('saveResultJson').disabled=true;}
+ catch(err){$('resultStatus').textContent=err.message;$('resultStatus').className='warn';}
+};
+$('saveResultJson').onclick=()=>{
+ const value=$('resultJson').value;if(!value||value.length>4200000)return;
+ const url=URL.createObjectURL(new Blob([value+'\n'],{type:'application/json'})),a=make('a');a.href=url;a.download='pocket-result.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
 function typeOf(v){return v===null?'null':Array.isArray(v)?'array':Number.isInteger(v)?'integer':typeof v}
 function compatible(src,dest){
  const from=[src].flat(),to=[dest].flat();
@@ -369,6 +541,7 @@ function draw(){
   const editor=make('textarea');editor.spellcheck=false;editor.autocomplete='off';editor.rows=6;
   editor.value=s.text;editor.oninput=()=>{s.text=editor.value;refresh()};
   const label=make('label','Arguments · JSON');label.append(editor);article.append(label);
+  const imageBox=imageInputs(s,editor);if(imageBox)article.append(imageBox);
   if(pairs(c.example).length)article.append(button('Fill with example',()=>{
    if(editor.value!==stringify(Object.fromEntries((c.required||[]).map(k=>[k,null])))&&!confirm('Replace current arguments with the example?'))return;
    editor.value=s.text=stringify(c.example);refresh();

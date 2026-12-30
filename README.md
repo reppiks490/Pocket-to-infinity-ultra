@@ -18,6 +18,15 @@ python3 -IBS pocket.py pilot run - --approve REVIEWED_SHA256 < examples/orbit-ev
 
 For stdio, use `python3 -IBS /absolute/path/to/pocket.py pilot serve`. See [T-012](reports/ORBIT.md) for dependencies, verifications, deduplicated IDs, limits and wiring. Use [the snapshot checker](reports/ORBIT-PARTS.md) to audit local chunks without executing anything.
 
+## Local image studio
+
+The current Atlas also composes bounded PNG transforms. Generate a fresh page, tap **Build contact sheet flow** or **Build resize audit flow**, then choose local PNG files in step 1. Atlas embeds those bytes into the JSON you review and save. It does not upload images or run tools in the browser. Pocket executes the approved local flow; a result JSON can be imported back into Atlas to verify each PNG's supplied SHA-256 and download the artifact. Pillow is optional and the six image routes are marked unavailable when the isolated worker runtime cannot import it. See [the T-013 handoff](reports/ORBIT-IMAGE.md) and [image worker bounds](portable_image/README.md).
+
+```sh
+python3 -IBS pocket.py pilot atlas > Pocket-Atlas.html
+python3 -IBS pocket.py pilot plan - < examples/orbit-image.json
+```
+
 ## Try a clean checkout
 
 Python 3.11 or newer is sufficient for the nine built-in research operations and one composed workflow. No keys, database, installation, network or model subscription is required.

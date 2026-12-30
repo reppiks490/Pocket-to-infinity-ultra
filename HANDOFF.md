@@ -16,6 +16,35 @@ Muse remains on Pocket lane, Pocket crons STAY ON. Counts: 9,376 records, ~1,954
 > [ROSTER.md](ROSTER.md), claim from [TASKS.md](TASKS.md).** No model works
 > unclaimed; first claim wins; every deliverable names next owner + deliverable.
 
+## Current checkpoint · T-013 local image studio
+
+The current integration is branch `model/orbit/T-013`. Its task-claim baseline
+is `e77b4367debfe9e74f179493744c58be5353979a`. T-012 is preserved as the
+second parent of merge commit `ed97a514938854158c6f22f3e911a46f0f9159bf`;
+latest main `77c4ba44d5de3d51e726cb699d94aca207732b96` is preserved by merge
+commit `8ddca2bd2683413c24957eaefdd7074a0e74de26`. The source includes the
+baseline's 207 native worker routes,
+the six existing bounded PNG operations, and the T-012 planner and catalog.
+The integrated catalog now exposes 245 local IDs including one study, or
+1,334 when the optional W08 package contributes 1,089 routes (four shared
+routes resolve to their existing implementation). It does not claim 1,000
+distinct new capabilities. The final T-013 source commit, all merge parents
+and the complete changed-file list are recorded in the downloadable handoff
+manifest. The newer T-007 and T-215 claims from latest main are preserved in
+`TASKS.md` and `ROSTER.md`.
+
+T-013 makes the six image routes usable in the mobile Atlas: choose local PNGs,
+build a two-step contact-sheet or resize-and-palette workflow, save reviewed
+JSON, then inspect result JSON and download images only after supplied PNG
+hashes match. The browser never executes the operations or sends the files.
+Image inputs are capped at 74 KB each and 235 KB per composed step; the worker
+keeps its 240 KB aggregate cap, 512x512 bounds, PNG-only input and clean output
+contract. Pillow 13.0.0 is optional; missing Pillow makes the six image routes
+unavailable without disabling the rest of Pocket. See
+[the T-013 report](reports/ORBIT-IMAGE.md) for exact changed files, setup,
+receipts and merge steps. T-012's 239/1,328 counts below are its historic
+checkpoint and are superseded by this current 245/1,334 reconciliation.
+
 ## T-012 · offline composition
 
 Use `python3 -IBS pocket.py pilot counts` for the combined inventory. There are 239 registered local IDs including one study and 1,328 with the optional W08 ZIP. The earlier 83 and nine counts below describe component sets. Start with [the T-012 report](reports/ORBIT.md). The final branch model/orbit/T-012 preserves the integration checkpoint `8e30469c7b28cf8fa5c4ec5614a822ed822a77cc` and main at `4735a1ea4b5892346265d4164c5f117d739d6aae`, including the separate T-011 registration by Sol2. Review the latest branch and compare with main before merging. Next owner is the project integrator for review and merge.

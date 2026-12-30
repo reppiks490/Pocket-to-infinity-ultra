@@ -3,6 +3,9 @@ from collections import Counter
 import hashlib
 from copy import deepcopy
 from pathlib import Path
+from importlib.util import find_spec
+import subprocess
+import sys
 
 import offline_cli
 from ultra.common import bounded_file, digest, encode, parse, require, Refusal
@@ -12,10 +15,11 @@ from . import decision, evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
-    "orbit/native_examples.json": "865151bf028c6692789f3e1cd2fcccd7088e878e14909ced9d120e5187d3f264",
+    "orbit/native_examples.json": "d5d69ef066232d5bd59b1692dcb5270f2d0b12eb0649ae4a9782ff3a7ac4db41",
     "orbit/node_examples.json": "21e16d49226157517864931f1f48f51fb4fbc06a3c2436206c89683aaf4f15f3",
-    "portable_unified/source_pins.json": "1bb3d33e88573903175ce865ba29b650be9ccf346770b303f543d22eddfad26d",
-    "portable_unified/unified.py": "bee84fb70dfaf82e751da8e8a6f731171f3976acbff55fa47673a1b5fd9049d6",
+    "orbit/atlas.html": "5566b0fdb109de8196fa5f32fee86e93de9e411ed952293ad87db5fb4f6de690",
+    "portable_unified/source_pins.json": "bd44942b394d34b77970104641112174aa8c85ae7c494bc46886b49c41830268",
+    "portable_unified/unified.py": "59d3b4b1b170b1dd6bb3c1cc74c3bbdb58650273cf44ddb6c25844be2f403505",
     "orbit/extra.json": "4475c90bc53bf56704d731f0a55235b9b6904f3999150cee2f72319f2a1ad277",
 }
 MANIFEST = "398d859f34c3d641f440f8490ae3564389af724ab1c9244bf41efc72ce7a32c2"
@@ -29,6 +33,22 @@ def valid(t, v):
     if t in ("any",None):
         return True
     return t in TYPES and isinstance(v, TYPES[t]) and not (type(v) is bool and t != "boolean")
+
+
+def image_runtime_available():
+    """Probe the exact isolated Python mode used by the native worker."""
+    try:
+        if find_spec("PIL") is not None:
+            return True
+    except (ImportError, ValueError):
+        pass
+    try:
+        checked=subprocess.run([sys.executable,"-I","-B","-c","import PIL"],
+            stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
+            timeout=5,check=False)
+        return checked.returncode==0
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def stamp():
@@ -88,16 +108,18 @@ class Catalog:
         require(manifest["digest"]==MANIFEST,"offline component version")
         extra = parse(bounded_file(ROOT/"orbit/extra.json",100000))
         node = bool(offline_cli.node_runtime())
+        image = image_runtime_available()
         titles = {r["id"]:r["title"] for r in manifest["tools"]}
         require(set(titles)-self.names.keys()==extra.keys(), "catalog mismatch")
         for r in native:
             name = r["name"]
             group = self.names[name]
             needs_node = unified.GROUPS[group][0].endswith(".mjs")
+            needs_image = group == "image"
             if name in titles:
                 self.overlap.append(name)
             self.add(name, titles.get(name,r["description"]), "offline" if name in titles else group,
-                     r["inputSchema"], available=(node or not needs_node))
+                     r["inputSchema"], available=(node or not needs_node) and (image or not needs_image))
         for key, types in {
             "table.parse_delimited":{"table":"object","row_count":"integer","types":"array"},
             "table.group_summary":{"groups":"array","measure":"string","group_by":"array"},
@@ -109,6 +131,24 @@ class Catalog:
             "ultra.validation.point":{"errors":"array","mae":"number","bias":"number","rmse":"number","wape":"any"}
         }.items():
             self.entries[key]["outputs"]=types
+        image_outputs = {
+            "width":"integer", "height":"integer", "mode":"string", "png_base64":"string",
+            "png_sha256":"string", "rgba_sha256":"string", "bytes":"integer",
+            "input_sha256":"array", "engine":"string", "scope":"string",
+        }
+        for name in ("image.png_crop", "image.png_resize_nearest", "image.png_pad",
+                     "image.png_alpha_composite"):
+            self.entries[name]["outputs"] = dict(image_outputs)
+        self.entries["image.png_resize_nearest"]["outputs"]["resampling"] = "string"
+        self.entries["image.png_alpha_composite"]["outputs"]["operation"] = "string"
+        self.entries["image.png_contact_sheet"]["outputs"] = {
+            **image_outputs, "placements":"array", "rows":"integer", "columns":"integer"
+        }
+        self.entries["image.png_palette_histogram"]["outputs"] = {
+            "width":"integer", "height":"integer", "pixels":"integer",
+            "distinct_colors":"integer", "colors":"array", "other_pixels":"integer",
+            "input_sha256":"string", "scope":"string"
+        }
         for name, schema in extra.items():
             self.add(name,titles[name],"offline",schema,available=node)
         for name, d in self.runtime.catalog.items():

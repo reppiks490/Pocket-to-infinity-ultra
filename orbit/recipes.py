@@ -86,6 +86,25 @@ def measurement():
     ],dict(conversion=ref("convert"),html=ref("report","html"),readback=ref("check"))
 
 
+def png_contact_review():
+    return [
+        step("sheet","image.png_contact_sheet",dict(images=arg("images"),columns=arg("columns"),
+             cell_width=arg("cell_width"),cell_height=arg("cell_height"),gap=arg("gap"),
+             background_rgba=arg("background_rgba"))),
+        step("palette","image.png_palette_histogram",dict(png_base64=ref("sheet","png_base64"),
+             limit=arg("palette_limit")))
+    ],dict(contact_sheet=ref("sheet"),palette=ref("palette"))
+
+
+def png_resize_review():
+    return [
+        step("resize","image.png_resize_nearest",dict(png_base64=arg("png_base64"),
+             width=arg("width"),height=arg("height"))),
+        step("palette","image.png_palette_histogram",dict(png_base64=ref("resize","png_base64"),
+             limit=arg("palette_limit")))
+    ],dict(resized=ref("resize"),palette=ref("palette"))
+
+
 RECIPES={
     "evidence_report":("Find and audit exact quotations in supplied documents, then produce a readable HTML report.",
         dict(query="string",documents="array",characters="integer"),quotes),
@@ -96,7 +115,12 @@ RECIPES={
     "csv_summary":("Group a CSV by named columns, sum a numeric measure and check the row count.",
         dict(csv="string",types="array",group_by="array",measure="string"),rollup),
     "unit_report":("Convert exact units and verify a formatted HTML table by reading it back.",
-        dict(value="string",from_unit="string",to_unit="string",places="integer"),measurement)
+        dict(value="string",from_unit="string",to_unit="string",places="integer"),measurement),
+    "png_contact_review":("Arrange 2–6 supplied PNG tiles in a bounded grid, then count exact RGBA colors in the generated contact sheet.",
+        dict(images="array",columns="integer",cell_width="integer",cell_height="integer",gap="integer",
+             background_rgba="array",palette_limit="integer"),png_contact_review),
+    "png_resize_review":("Resize one supplied PNG with nearest-neighbor sampling, then count exact RGBA colors in the output.",
+        dict(png_base64="string",width="integer",height="integer",palette_limit="integer"),png_resize_review)
 }
 
 
@@ -120,5 +144,16 @@ def prepare(name,inputs):
         bound["directions"]=["min"]*len(rows[0])
     if name=="evidence_report":
         require(1<=inputs["characters"]<=4000,"character budget")
+    if name=="png_contact_review":
+        require(2<=len(inputs["images"])<=6,"choose 2–6 PNG images")
+        require(all(type(v) is int and 1<=v<=512 for v in
+                    (inputs["columns"],inputs["cell_width"],inputs["cell_height"])) and
+                type(inputs["gap"]) is int and 0<=inputs["gap"]<=32 and
+                1<=inputs["palette_limit"]<=128,"contact sheet limits")
+        require(type(inputs["background_rgba"]) is list and len(inputs["background_rgba"])==4 and
+                all(type(v) is int and 0<=v<=255 for v in inputs["background_rgba"]),"RGBA background")
+    if name=="png_resize_review":
+        require(1<=inputs["width"]<=512 and 1<=inputs["height"]<=512 and
+                1<=inputs["palette_limit"]<=128,"resize limits")
     steps,output=build()
     return {"inputs":bound,"steps":steps,"return":output}

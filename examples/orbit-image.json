@@ -1,0 +1,73 @@
+{
+  "inputs": {
+    "images": [
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4oGH0HwAFoAJK0bX5yQAAAABJRU5ErkJggg==",
+      "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4nGMQifrw/8MJuf8AFQ0FM1hM8SwAAAAASUVORK5CYII=",
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGOQ21fRAAAEJwHVWo+rvAAAAABJRU5ErkJggg=="
+    ],
+    "columns": 2,
+    "cell_width": 2,
+    "cell_height": 2,
+    "gap": 2,
+    "background_rgba": [
+      12,
+      15,
+      26,
+      255
+    ],
+    "palette_limit": 8
+  },
+  "steps": [
+    {
+      "id": "sheet",
+      "route": "image.png_contact_sheet",
+      "args": {
+        "images": {
+          "$input": "images"
+        },
+        "columns": {
+          "$input": "columns"
+        },
+        "cell_width": {
+          "$input": "cell_width"
+        },
+        "cell_height": {
+          "$input": "cell_height"
+        },
+        "gap": {
+          "$input": "gap"
+        },
+        "background_rgba": {
+          "$input": "background_rgba"
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "palette",
+      "route": "image.png_palette_histogram",
+      "args": {
+        "png_base64": {
+          "$from": "sheet",
+          "path": [
+            "png_base64"
+          ]
+        },
+        "limit": {
+          "$input": "palette_limit"
+        }
+      },
+      "checks": []
+    }
+  ],
+  "return": {
+    "contact_sheet": {
+      "$from": "sheet",
+      "path": []
+    },
+    "palette": {
+      "$from": "palette",
+      "path": []
+    }
+  }
+}

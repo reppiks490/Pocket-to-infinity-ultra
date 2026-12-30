@@ -93,3 +93,18 @@ Queue items 3 and 5 now include [isolated invocation](INVOKE-GUARDS.md), a share
 ## T-012 · local cross-pack execution
 
 [Offline composition](ORBIT.md) provides a reviewed multi-step runner, mobile workflow editor, source verification, decision analysis and a read-only [501-part snapshot checker](ORBIT-PARTS.md). The earlier U2 approval request was resolved on the Muse machine. The updated queue reconciles the [later outcome](REPORT-ACTIVATION-WAVE-U2.md) and the [second frontier wave](../ultra/phase3-frontier-wave2.md). Keep new activations separately gated. The historical U2 flags confer no execution rights here.
+
+## T-013 · mobile local image studio
+
+[The image handoff](ORBIT-IMAGE.md) integrates the existing six bounded PNG
+operations into Atlas. Two quickstarts compose transformations with exact RGBA
+histograms. Local file selection embeds PNG bytes in reviewable JSON; outputs
+are SHA-256 checked before browser preview/download. The image provider is
+optional and unavailable routes fail closed. The T-013 branch starts at main
+`e77b4367debfe9e74f179493744c58be5353979a` and includes T-012 commit
+`350f038e27d3e6a33b7d221fae6595b59861d617` through merge commit
+`ed97a514938854158c6f22f3e911a46f0f9159bf`. It preserves latest main
+`77c4ba44d5de3d51e726cb699d94aca207732b96` in merge commit
+`8ddca2bd2683413c24957eaefdd7074a0e74de26`, including the separate T-007 and
+T-215 claims. Only synthetic PNG fixtures were used; no services, accounts or
+third-party installations were accessed or modified.
