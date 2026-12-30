@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob: 'self'; connect-src 'self'; frame-src 'self' blob:; img-src data: blob: 'self'; media-src data: blob:; style-src 'unsafe-inline'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#080b16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pocket">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>Pocket to Infinity · Home</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<div id="shell">
+  <a class="skip" href="#content">Skip to workspace</a>
+  <header class="bar">
+    <div class="wrap">
+      <button class="brand" data-page="home" aria-label="Pocket to Infinity home">
+        <svg viewBox="0 0 68 46" width="56" height="40" fill="none" aria-hidden="true">
+          <defs><linearGradient id="infinity" x1="0" y1="1" x2=".94" y2=".08"><stop stop-color="#74eeef"/><stop offset=".52" stop-color="#8eaeff"/><stop offset="1" stop-color="#eecbff"/></linearGradient></defs>
+          <path d="M34 23C40 15 44 9 52 9c7 0 12 6 12 14s-5 14-12 14c-8 0-12-7-18-14S24 9 16 9C9 9 4 15 4 23s5 14 12 14c8 0 12-6 18-14Z" stroke="url(#infinity)" stroke-width="6.5"/>
+          <path fill="#dddcff" d="M43 0q.8 5.2 5 6-4.3.8-5 6-.8-5.2-5-6 4.2-.8 5-6"/>
+        </svg>
+        <span>Pocket <em>to Infinity</em></span>
+      </button>
+      <nav aria-label="Main">
+        <button data-page="home" aria-current="page"><i data-icon="home"></i>Home</button>
+        <button data-page="tools"><i data-icon="tools"></i>Tools</button>
+        <button data-page="studio"><i data-icon="studio"></i>Studio</button>
+        <button data-page="files"><i data-icon="down"></i>Downloads</button>
+      </nav>
+      <button class="mode" id="install" title="Offline options and app information" aria-label="Offline options and app information">
+        <span class="light"></span><span>On device</span><i data-icon="info"></i>
+      </button>
+    </div>
+  </header>
+  <main class="wrap" id="content" tabindex="-1">
+    <section id="home" data-section>
+      <div class="hero">
+        <div class="cosmos" aria-hidden="true"><canvas id="spiral" width="1200" height="660"></canvas></div>
+        <div class="intro">
+          <h1>What will you <em>make?</em></h1>
+          <p id="tagline">Search tools, run a calculation or build a file.</p>
+          <form id="ask">
+            <div class="command">
+              <i data-icon="star"></i>
+              <input type="text" autocomplete="off" spellcheck="false" id="intent" placeholder="Ask Pocket or type a tool name" maxlength="2048" aria-label="Ask Pocket or type a tool name">
+              <button class="go" aria-label="Submit request" type="submit"><i data-icon="up"></i></button>
+            </div>
+            <div id="suggestions" hidden></div>
+          </form>
+          <div class="chips" aria-label="Example tasks">
+            <button data-example="sun"><i data-icon="sun"></i>Sunset in Tokyo</button>
+            <button data-example="data"><i data-icon="chart"></i>Find the mean</button>
+            <button data-example="pdf"><i data-icon="file"></i>Make a PDF</button>
+          </div>
+        </div>
+      </div>
+      <div class="heading"><h2>Explore Pocket</h2><button class="link" data-page="tools">All tools <i data-icon="arrow"></i></button></div>
+      <div class="apps">
+        <button class="tile" data-open="galaxy"><span class="picture"><canvas id="galaxy-art"></canvas></span><i data-icon="external"></i><b>Galaxy</b><small>Browse the catalog</small></button>
+        <button class="tile" data-open="atlas"><span class="picture"><canvas id="atlas-art"></canvas></span><i data-icon="external"></i><b>Star Atlas</b><small>Missions &amp; guides</small></button>
+        <button class="tile" data-open="field"><span class="picture"><canvas id="field-art"></canvas><img id="earth-art" alt=""></span><i data-icon="external"></i><b>Field Atlas</b><small>Earth, sky &amp; time</small></button>
+        <button class="tile" data-open="workbench"><span class="picture"><canvas id="bench-art"></canvas></span><i data-icon="external"></i><b>Workbench</b><small>Run by name</small></button>
+      </div>
+      <div class="heading projects"><h2>Start a project</h2><button class="link" data-page="studio">File Studio <i data-icon="arrow"></i></button></div>
+      <div id="projects" class="project-grid"></div>
+      <section id="recent" hidden><div class="heading"><h2>Recent tools</h2><button id="clear-recent" class="link">Clear</button></div><div class="chips" id="recents"></div></section>
+    </section>
+    <section id="tools" data-section hidden>
+      <div class="section-title"><span class="eyebrow">Tool library</span><h1>Find a tool</h1><p id="catalog-count"></p></div>
+      <label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="Name, topic or task" aria-label="Filter tools" maxlength="256" autocomplete="off"></label>
+      <div class="filters" id="kinds" aria-label="Run location"></div>
+      <div class="heading list-head"><p class="caption" id="hits" role="status"></p><label><span class="sr">Topic</span><select id="groups" aria-label="Topic"></select></label></div>
+      <div id="tool-items" class="list"></div>
+      <button id="more-tools" class="outline wide">Show more</button>
+    </section>
+    <section id="studio" data-section hidden>
+      <div class="section-title"><span class="eyebrow">File Studio</span><h1>Build a collection</h1>
+      <p>Make documents, reports, calendars and graphics in a single ZIP. Your files stay here.</p></div>
+      <div class="workspace">
+        <div>
+          <div class="drop" id="drop"><i data-icon="addfile"></i><h3>Add up to six files</h3><p>CSV, Markdown, SRT, ICS, GPX, PNG, XLSX or ODS</p>
+            <input type="file" id="picker" multiple accept=".csv,.md,.markdown,.srt,.ics,.gpx,.png,.xlsx,.ods" hidden>
+            <div class="actions"><button class="accent" id="browse">Choose files</button><button id="add-text" class="outline">Paste text</button></div>
+          </div>
+          <div class="actions start-row"><button id="demo" class="link"><i data-icon="play"></i>Try four sample files</button><button id="clear-studio" class="link" hidden>Clear files</button></div>
+          <div id="jobs"></div>
+        </div>
+        <aside class="sheet" id="review">
+          <div class="heading"><h2>Review &amp; create</h2><i data-icon="box"></i></div>
+          <p id="budget"></p><progress max="61440" value="0" id="meter" aria-label="Local input size"></progress>
+          <div class="actions"><button id="plan-jobs" class="accent wide" disabled>Review files</button><button id="stop-jobs" class="outline" hidden>Stop</button></div>
+          <p id="studio-note" role="status"></p><div id="job-plan"></div>
+          <button id="create-jobs" class="accent wide" hidden>Create collection</button>
+          <div id="saved"></div>
+        </aside>
+      </div>
+    </section>
+    <section id="files" data-section hidden>
+      <div class="section-title"><span class="eyebrow">Downloads</span><h1>Take Pocket with you</h1><p>Save a complete app, a Python tool or a source archive. Every download is checked on this device.</p></div>
+      <div id="featured-files" class="project-grid"></div>
+      <div class="heading"><h2>Library</h2><button data-open="library" class="link">Source notes <i data-icon="arrow"></i></button></div>
+      <label class="search"><i data-icon="search"></i><input type="search" id="file-query" autocomplete="off" maxlength="150" placeholder="Filter by name" aria-label="Filter downloads"></label>
+      <div id="file-types" class="filters" aria-label="Download category"></div><p class="caption" role="status" id="file-status"></p>
+      <div class="list" id="file-items"></div>
+      <button id="more-files" class="outline wide">Show more</button>
+    </section>
+  </main>
+  <footer class="wrap"><span>Pocket to Infinity</span><button id="about">Sources &amp; limits</button></footer>
+</div>
+<div id="portal" hidden>
+  <div id="deckbar">
+    <button id="leave" class="link"><i data-icon="back"></i> Home</button>
+    <strong id="app-name"></strong>
+    <button class="circle" id="export-app" aria-label="Save this app"><i data-icon="down"></i></button>
+  </div>
+</div>
+<div id="session" hidden></div>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panel-top"><span class="eyebrow" id="panel-kind"></span><button class="circle" data-close aria-label="Close"><i data-icon="close"></i></button></div>
+  <div class="panel-body"><h2 id="panel-title"></h2><div id="panel-main"></div></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<noscript>Open the complete Pocket file in a browser with JavaScript, WebAssembly and Web Crypto enabled.</noscript>
+<script id="catalog" type="application/json">__CONFIG__</script>
+__ASSETS__
+<script>__CODE__</script>
+</body></html>
