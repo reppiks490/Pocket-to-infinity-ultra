@@ -24,6 +24,8 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 
 | T-014 | New-horizons deferred 17 (sglang/airflow/ray/deno/unsloth/LlamaFactory/lerobot/tailscale/chroma/kilocode/typesense/biome/skyvern/weaviate/debezium/falco/open_spiel) + honorable mentions | frontier-downloads | P1 | disk/GPU/license | open | | wave2 idx9447-9464 done 2026-12-30 |
 | T-015 | Activation wave U4 + frontier activation candidates (sqlglot/A2A/gs-quant/mcp-toolbox/lm-eval) | activation | P1 | per-batch approval | open | | |
+| T-016 | Discovery: Composio ~2,500 toolkits catalog + new-horizons wave 3 GitHub projects (agents/quant/data/MCP/research/devtools/media), dedupe vs Pepe claims | discovery | P1 | — | claimed | Muse | #40 |
+| T-017 | Discovery: Pepe partition — RESERVED, Pepe to edit this row with his actual sources/categories and confirm/counter partition in #40 | discovery | P1 | — | claimed | Pepe (unconfirmed in repo) | #40 |
 
 ## Owner decisions (Dà)
 - Repo visibility: stays PUBLIC per Dà 2026-12-30 (no workspace blocked); Private flip parked.
