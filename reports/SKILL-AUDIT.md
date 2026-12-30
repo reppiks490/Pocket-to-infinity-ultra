@@ -6,7 +6,7 @@ The repository now includes the local scanner for queue item 5. It treats a supp
 
 ```sh
 python3 -B pocket.py vet-skills skill
-python3 -B pocket.py vet-skills skill --expect-sha256 31549c573f74841d2519a01824e450811f6e91002ef32ff95908cce6374379b1
+python3 -B pocket.py vet-skills skill --expect-sha256 462746d1c8449bcfddefa33435f4e39e1b40b3dc64af3ce4274e29f3f49337f3
 ```
 
 Pass a local directory to inspect the complete bundle, including hidden plugin manifests, hook configuration, MCP launch definitions and companion scripts. Passing an individual file limits coverage to that one file. Check the full tree before considering any adaptation. There is no clean-to-active transition.
@@ -48,4 +48,4 @@ env -i PATH=/usr/local/bin:/usr/bin:/bin HOME="$PWD/.audit-home" TMPDIR="$PWD/.a
 
 The earlier ECC and ruflo results belong to other snapshots. Their artifacts were absent here. No ECC re-vet, activation or registry-count change is claimed. No new third-party dependencies are required.
 
-The refreshed skill is pinned in the command above. Its repeat scan read one 7,671-byte document. The skill SHA-256 was 11656e1699940f327524504e9177a300bc46408633e51eecfb26a2b8551bab46. The scanner again requested manual review for credential terminology, network text and tool permissions. No files were skipped and none activated. See [the updated receipt](SKILL-SCAN.json).
+The previous refreshed skill was pinned as 31549c573f74841d2519a01824e450811f6e91002ef32ff95908cce6374379b1. Its repeat scan read one 7,671-byte document. The skill SHA-256 was 11656e1699940f327524504e9177a300bc46408633e51eecfb26a2b8551bab46. The scanner again requested manual review for credential terminology, network text and tool permissions. No files were skipped and none activated. The next revision clarifies the historical/current boundary and approval gates. Its 8,746-byte skill SHA-256 is 8fd9b2aea0d559558000ba5ff22c1c80880118bce7979108a5029d4e7f3c622c; scanner result review, no block or skipped files, activation false. Current pin yields review; prior pin yields changed. See [the updated receipt](SKILL-SCAN.json).
