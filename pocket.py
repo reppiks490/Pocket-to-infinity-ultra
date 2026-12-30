@@ -130,21 +130,31 @@ def registry_search(a):
         raise Refusal("INPUT_INVALID", "Search query must be text without NUL.")
     # Search terms are literal text, not SQL LIKE patterns.
     q = "%" + a.query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
-    # Rank and limit base records before joining their relations. Aggregate
-    # only selected IDs; ambiguous children cannot multiply results or supply
-    # an arbitrary status. The final sort preserves the selected ranking.
+    # Rank distinct valid IDs, then inspect every matching identity for
+    # those IDs. Conflicts may explain a hit but cannot supply a chosen
+    # identity or multiply results.
     sql = """WITH selected AS (
-                 SELECT r.idx,r.kind,r.name,r.description,r.origin,r.url,r.status,
-                        CASE WHEN r.name COLLATE BINARY=? THEN 0
+                 SELECT r.idx,min(CASE WHEN r.name COLLATE BINARY=? THEN 0
                              WHEN r.kind COLLATE BINARY='local' THEN 1
-                             WHEN r.kind COLLATE BINARY='remote' THEN 2 ELSE 3 END AS rank
+                             WHEN r.kind COLLATE BINARY='remote' THEN 2 ELSE 3 END) AS rank
                  FROM records r
-                 WHERE (r.name LIKE ? ESCAPE char(92) OR r.description LIKE ? ESCAPE char(92) OR r.origin LIKE ? ESCAPE char(92))"""
+                 WHERE typeof(r.idx)='integer' AND r.idx>=0
+                 AND (r.name LIKE ? ESCAPE char(92) OR r.description LIKE ? ESCAPE char(92) OR r.origin LIKE ? ESCAPE char(92))"""
     args = [a.query, q, q, q]
     if a.kind:
         sql += " AND r.kind COLLATE BINARY=?"
         args.append(a.kind)
-    sql += """ ORDER BY rank,r.idx LIMIT ?
+    sql += """ GROUP BY r.idx ORDER BY rank,r.idx LIMIT ?
+             ), r AS (
+                 SELECT idx,count(*) n,
+                        CASE WHEN count(*)=1 THEN max(kind) END AS kind,
+                        CASE WHEN count(*)=1 THEN max(name) END AS name,
+                        CASE WHEN count(*)=1 THEN max(description) END AS description,
+                        CASE WHEN count(*)=1 THEN max(origin) END AS origin,
+                        CASE WHEN count(*)=1 THEN max(url) END AS url,
+                        CASE WHEN count(*)=1 THEN max(status) END AS status
+                 FROM records WHERE typeof(idx)='integer' AND idx>=0
+                   AND idx IN (SELECT idx FROM selected) GROUP BY idx
              ), f AS (
                  SELECT idx,count(*) n,
                         CASE WHEN count(*)=1 THEN max(class) END AS ref_class,
@@ -160,11 +170,15 @@ def registry_search(a):
                    AND idx IN (SELECT idx FROM selected WHERE typeof(idx)='integer' AND idx>=0) GROUP BY idx
              )
              SELECT r.idx,r.kind,r.name,r.description,r.origin,r.url,r.status,
-                    f.ref_class,f.installed_status,i.invoke_status,i.installed_path,i.blocker,
-                    coalesce(f.n,0) AS ref_match_count,coalesce(i.n,0) AS invoke_match_count
-             FROM selected r LEFT JOIN f ON f.idx=r.idx AND typeof(r.idx)='integer' AND r.idx>=0
-             LEFT JOIN i ON i.idx=r.idx AND typeof(r.idx)='integer' AND r.idx>=0
-             ORDER BY r.rank,r.idx"""
+                    CASE WHEN r.n=1 THEN f.ref_class END AS ref_class,
+                    CASE WHEN r.n=1 THEN f.installed_status END AS installed_status,
+                    CASE WHEN r.n=1 THEN i.invoke_status END AS invoke_status,
+                    CASE WHEN r.n=1 THEN i.installed_path END AS installed_path,
+                    CASE WHEN r.n=1 THEN i.blocker END AS blocker,
+                    r.n AS record_match_count,coalesce(f.n,0) AS ref_match_count,coalesce(i.n,0) AS invoke_match_count
+             FROM selected s JOIN r ON r.idx=s.idx
+             LEFT JOIN f ON f.idx=r.idx LEFT JOIN i ON i.idx=r.idx
+             ORDER BY s.rank,r.idx"""
     return rows(sql, [*args, a.limit])
 
 

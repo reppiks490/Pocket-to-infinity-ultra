@@ -85,3 +85,26 @@ class LiteralSearch(unittest.TestCase):
         self.assertEqual(rows[0]["idx"],5)
         self.assertEqual(rows[0]["ref_match_count"],0)
         self.assertIsNone(rows[0]["ref_class"])
+
+    def test_duplicate_base_ids_disclosed_without_consuming_limit(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.executescript("INSERT INTO records VALUES(5,'remote','exact','conflict','fixture','','ready');"
+                            "INSERT INTO invoke_registry VALUES(5,'active','other','');")
+        with patch.object(pocket,"DB",self.db):
+            rows=pocket.registry_search(types.SimpleNamespace(query="exact",kind=None,limit=3))
+        self.assertEqual([r["idx"] for r in rows],[5,6,7])
+        self.assertEqual(rows[0]["record_match_count"],2)
+        for key in ("name","kind","description","invoke_status"):
+            self.assertIsNone(rows[0][key])
+        self.assertEqual(rows[1]["record_match_count"],1)
+        self.assertEqual(rows[1]["name"],"exact")
+
+    def test_nonmatching_duplicate_identity_still_marked_ambiguous(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.executescript("INSERT INTO records VALUES(5,'remote','elsewhere','conflict','fixture','','ready');"
+                            "INSERT INTO records VALUES(NULL,'local','exact','invalid','fixture','','ready');")
+        with patch.object(pocket,"DB",self.db):
+            rows=pocket.registry_search(types.SimpleNamespace(query="exact",kind=None,limit=3))
+        self.assertEqual([r["idx"] for r in rows],[5,6,7])
+        self.assertEqual(rows[0]["record_match_count"],2)
+        self.assertIsNone(rows[0]["name"])
