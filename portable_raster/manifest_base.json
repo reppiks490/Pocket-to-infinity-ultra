@@ -1,0 +1,94 @@
+[
+  {
+    "name": "pocket_native_heatmap",
+    "description": "Render Pocket-generated bounded data heatmap as editable SVG and PNG via installed Inkscape. No arbitrary markup, file paths, or remote assets.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        }
+      },
+      "required": [
+        "title",
+        "rows",
+        "columns",
+        "values"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "pocket_native_png_audit",
+    "description": "Inspect decoded PNG RGBA counts, extrema and hashes using installed Pillow; no paths or metadata contents.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "png_base64": {
+          "type": "string",
+          "maxLength": 100000
+        }
+      },
+      "required": [
+        "png_base64"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "pocket_native_png_compare",
+    "description": "Compare two same-size bounded PNGs by exact decoded RGBA values using installed Pillow; no perceptual or identity claim.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "left_png_base64": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "right_png_base64": {
+          "type": "string",
+          "maxLength": 100000
+        }
+      },
+      "required": [
+        "left_png_base64",
+        "right_png_base64"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
