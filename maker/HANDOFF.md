@@ -18,7 +18,8 @@ The important development checkpoints are as follows.
 | `b7943185684a1b03fc2e98f86bd6245ee45632e2` | Engineering reference and initial Home Screen candidate |
 | `ea9d3793137fbefb6a4ab8e66227aa35ff9961cc` | 382-operation regression, project replay, benchmark and cache repair |
 | `276a2e28b4a5f5c0dbd3831e64f99c95e3215004` | Symbol library, three sign and panel tools, visual editor and local saves |
-| `6aa3e9673c4907921816a4734cbfbcd580bbeeaa` | Main through 0298e7b merged, all 501 original files recoverable |
+| `6aa3e9673c4907921816a4734cbfbcd580bbeeaa` | Main through 0298e7b merged |
+| `dda6cbcb7374c66f3fc95b7787df13e64125957e` | Job sheets, final runtime, verified offline base recovery and regression evidence |
 
 ## Coverage
 
@@ -32,10 +33,11 @@ From an untouched extraction, run these commands with Python 3.12. The last comm
 
 ```sh
 python3 -I -B maker/verify_delivery.py
+python3 -I -B maker/tests/delivery.py
 python3 -I -B maker/verify_delivery.py --extract-base ../original-0298e7b
 ```
 
-[evidence/base.json](evidence/base.json) contains each original path, SHA-256 and mode. It includes the original bytes of all nine changed base files as compressed data. The other 492 are present unchanged in the ZIP. Recovery verifies each byte stream and reproduces the Git tree identifier before writing anything. It never checks out over the working source. Git history, local caches and secrets are outside the snapshot.
+[evidence/base.json](evidence/base.json) contains each original path, SHA-256 and mode. It includes the original bytes of all nine changed base files as compressed data. The other 492 are present unchanged in the ZIP. Recovery verifies each byte stream and reproduces the Git tree identifier before writing anything. It never checks out over the working source. Git history, local caches and secrets are outside the snapshot. The [previous archive receipt](evidence/download.json) records the runtime checkpoint downloaded from GitHub before the final handoff revision.
 
 ## Repeat the tests
 

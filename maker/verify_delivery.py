@@ -3,6 +3,7 @@ import argparse
 import base64
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import zlib
 
@@ -139,8 +140,8 @@ if __name__=='__main__':
     args=parser.parse_args()
     baseline=verify()
     if args.extract_base:
-        dest=args.extract_base.absolute()
-        require(not dest.is_relative_to(ROOT) and not dest.resolve().is_relative_to(ROOT),'Choose a sibling of the checkout')
+        dest=Path(os.path.abspath(args.extract_base))
+        require(dest.resolve()==dest and not dest.is_relative_to(ROOT),'Choose a new directory outside the checkout with no symlinks')
         dest.mkdir(mode=0o700,exist_ok=False)
         for name,(mode,data) in baseline.items():
             target=dest/name

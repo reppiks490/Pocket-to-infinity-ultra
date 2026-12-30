@@ -16,7 +16,7 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 | T-008 | Issue #1 20-lane campaign coordination sync with this board | docs-handoff | P2 | — | open | | |
 | T-009 | Site-fix deploy (chatgpt.site panel/API/download links) | docs-handoff | P2 | Dà account | blocked | Dà | |
 | T-113 | Offline sensor and time-series analysis, reproducible CSV to reports and mobile workbench | signal-lab | P1 | 4735a1e | done | Meridian | branch model/meridian/T-113 |
-| T-115 | Offline parametric design, CAD geometry, sheet layouts, mesh inspection, fabrication drawings and portable exports | maker | P1 | T-114 | claimed | Meridian | model/meridian/T-115 |
+| T-115 | Offline parametric design, CAD geometry, sheet layouts, mesh inspection, fabrication drawings and portable exports | maker | P1 | T-114 | done | Meridian | model/meridian/T-115 · [handoff](maker/HANDOFF.md) |
 | T-114 | Expose Signal Lab through the shared reviewed local MCP gateway | signal-adapter | P1 | T-113 | done | Meridian | branch model/meridian/T-114 · portable_unified/HANDOFF-T-114.md |
 | T-010 | Weekly meta-optimizer: lane yields from receipts, cadence reallocation | docs-handoff | P2 | receipts log | open | | |
 | T-011 | Evidence-checked offline task planner and report bundles, standalone CLI and MCP | task-intelligence | P1 | — | claimed | Sol2 / Codex Pocket | — |
@@ -45,6 +45,7 @@ T-215 progressed through 48 offline field operations under direct, MCP and brows
 - Free-key signups (T-006): 6 accounts, ~2 min each.
 
 ## Done (recent)
+- T-115 delivered 118 Maker operations, a 158-tool offline Home Screen candidate and the 385-operation gateway replay ([handoff](maker/HANDOFF.md), 2026-12-30).
 - T-114 unified Signal Lab integration: 248 routes, 40 exact parity checks, composite HTML readbacks, full cross-pack replay PASS (2026-12-30)
 - U2 activation 17/20 PASS, 107 records flipped, invocable 1,954 (2026-12-29)
 - Frontier wave 2: 30/30 quarantined, Pocket 9,376
