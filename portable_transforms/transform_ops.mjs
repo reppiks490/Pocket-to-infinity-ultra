@@ -232,9 +232,14 @@ function fsum(values) {
     hi = x + y;
     const yr = y - (hi - x);
     if (yr !== 0) {
-      const lo = yr * 2;
-      const corrected = hi + lo;
-      if (lo - (corrected - hi) === 0) hi = corrected;
+      // Only adjust a halfway result if a still-unadded smaller
+      // nonzero partial lies on the same side of that halfway point.
+      if (j > 0 && ((yr < 0 && partials[j - 1] < 0) ||
+                    (yr > 0 && partials[j - 1] > 0))) {
+        const lo = yr * 2;
+        const corrected = hi + lo;
+        if (lo === corrected - hi) hi = corrected;
+      }
       break;
     }
   }

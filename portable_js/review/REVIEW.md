@@ -1,0 +1,5 @@
+# Independent review of PR #42
+Source head d93cf3a15cac3dd3b4130efd0f6899281aed3425, all ten changed files and two original Python operation files verified against Git blob hashes.
+Existing suites: table 21 successful / 32 refusals / 17 additional edges; diagram 20 / 29 / 13; adapter 10 / 5.
+Independent deterministic ordinary synthetic data: 1,560 Python vs JS results. Initial total 1,469 exact matches, 91 rounding differences (51 cumulative sum and 40 rolling means). Adjusting final halfway rounding only when a same-sign smaller partial remains removes these differences: 1,560/1,560 exact output matches. Existing suites remain unchanged and pass. Reproduce: python portable_js/review/compare.py, node portable_transforms/verify_transform_ops.mjs, node portable_diagram/verify_diagram_ops.mjs, node portable_js/verify_worker.mjs.
+No production deployment or changes to PR42 owner's branch. For Galaxy: preserve existing explicit route allowlist and authentication; bundle only reviewed pure calculation modules, not the standalone /tools HTTP router. The standalone adapter is not a production integration.
