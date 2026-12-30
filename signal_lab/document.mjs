@@ -25,10 +25,23 @@ export function reportDocument({result,receipt}){
     'Mean removed, periodic Hann window, '+f(psd.binWidth)+' Hz per bin. Interpolated frequencies are estimates. Density is measured at the peak bin in squared input units per Hz.'],bullets:[],
    ...(peaks.length?{table:{caption:'Up to six spectral peaks',headers:['Hz','Density','Bin'],
     rows:peaks.map(p=>[f(p.frequency),f(p.density),String(p.bin)])}}:{})},
-  {heading:'Reproducibility',paragraphs:['Retain the original CSV, import settings and report JSON for replay. A digest is a content check, not proof of origin.'],
+  {heading:'Reproducibility',paragraphs:['Retain the original CSV, import settings and report JSON for replay. A digest checks content. It cannot establish origin.'],
    bullets:['Analysis version '+receipt.version,'Input SHA-256 '+receipt.inputHash,'Result SHA-256 '+receipt.outputHash,
     'Operations in order · '+steps.map(s=>s.id).join(' → ')]}
  ]
+ if(result.pair){
+  const {referenceColumn,delay,maxLag,replaced,coherence}=result.pair
+  const bin=peaks.length?Math.round(peaks[0].frequency/coherence.binWidth):-1
+  const bullets=['The reference had '+replaced.length+' repaired readings.']
+  if(coherence.valid[bin]){
+   bullets.push('At the nearest valid analysis bin of '+f(coherence.frequencies[bin])+' Hz, magnitude-squared coherence was '+
+    f(coherence.coherence[bin])+', gain was '+f(coherence.gain[bin])+' and phase was '+f(coherence.phase[bin])+' radians.')
+  }
+  sections.splice(-1,0,{heading:'Comparison with column '+(referenceColumn+1),bullets,
+   paragraphs:[delay?'The best correlation was '+f(delay.correlation)+' at a lag of '+delay.lag+' samples ('+f(delay.seconds)+
+    ' seconds). Positive lag means the signal trails the reference.':'Lag is undefined for a constant channel.',
+    'The search covered ±'+maxLag+' samples. Repeating patterns can have multiple plausible lags. Coherence alone cannot establish cause.']})
+ }
  return {title:'Pocket to Infinity · Signal report',
   subtitle:levels.samples+' samples at '+f(clock.sampleRate)+' Hz over '+f(clock.span)+' seconds',sections}
 }

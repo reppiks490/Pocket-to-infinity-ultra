@@ -69,7 +69,7 @@ const closed=(properties,optional=[])=>({type:'object',properties,required:Objec
 const boolean={type:'boolean'},number={type:'number'}
 const receiptSchema=closed({id:{type:'string',maxLength:64},inputHash:{type:'string',minLength:64,maxLength:64},
  outputHash:{type:'string',minLength:64,maxLength:64},version:{type:'string',enum:['signal-lab/1']}})
-const trail={type:'array',items:receiptSchema,minItems:1,maxItems:12}
+const trail={type:'array',items:receiptSchema,minItems:1,maxItems:13}
 export function plan(id,args){
  const tool=describe(id)
  validate(tool.input,args)
@@ -87,13 +87,14 @@ export async function dispatch(id,args){
 }
 
 // Keep the clock provenance with the signal. Never put unapproved interpolations on a spectrum.
-async function analyze({source,repair=false,maxGap}){
+async function analyze({source,repair=false,maxGap,referenceColumn}){
  const steps=[]
  const use=async(id,args)=>{
   const {result,receipt}=await dispatch(id,args)
   steps.push(receipt)
   return result
  }
+ requireValue(referenceColumn!==source.channel,'Choose a different column as the reference.')
  const {values:raw,times:original,columns,...clock}=await use('sensor.read',source)
  requireValue(raw.length>=16,'Use at least 16 samples for a chart. Smaller tables work in sensor.read.')
  const {sampleRate}=clock
@@ -112,16 +113,37 @@ async function analyze({source,repair=false,maxGap}){
  const {peaks}=await use('spectrum.peaks',{...input,count:6,relativeFloor:1e-5})
  const frameSize=Math.min(256,2**Math.max(3,Math.floor(Math.log2(values.length/4))))
  const map=await use('spectrum.spectrogram',{...input,frameSize,hopSize:frameSize/4})
- return {times,before,values,indices,clock,interpolated:!clock.uniform,levels,psd,peaks,map,steps}
+ const report={times,before,values,indices,clock,interpolated:!clock.uniform,levels,psd,peaks,map,steps}
+ if(referenceColumn!==undefined){
+  const secondary=await use('sensor.read',{...source,channel:referenceColumn})
+  let reference=secondary.values
+  if(!clock.uniform){
+   const grid=await use('signal.resample',{values:reference,times:secondary.times,sampleRate,maxGap})
+   requireValue(grid.times.length===times.length&&grid.times.every((v,i)=>v===times[i]),'Reference alignment failed.')
+   reference=grid.values
+  }
+  const ref=repair?await use('signal.hampel',{values:reference,radius:4,threshold:5}):{values:reference,indices:[]}
+  const pairInput={...input,reference:ref.values}
+  const coherence=await use('spectrum.coherence',{...pairInput,frameSize,hopSize:frameSize/2})
+  const maxLag=Math.min(256,Math.floor(values.length/4))
+  report.pair={referenceColumn,reference:ref.values,replaced:ref.indices,coherence,maxLag}
+  if(levels.peakToPeak>0&&ref.values.some(v=>v!==ref.values[0]))
+   report.pair.delay=await use('signal.delay',{...pairInput,maxLag})
+ }
+ return report
 }
 const {values,times,columns,...timing}=fields('sensor.read')
 register({
  id:'lab.report',title:'Analyze a recording',
- description:'Workflow for one CSV channel. Check timing, optionally interpolate irregular data onto the mean-rate grid when maxGap (seconds) is supplied, optionally repair spikes, then measure levels, dominant frequencies and a spectrogram. Use at least 16 samples. Map times are relative to the start.',
- input:closed({source:describe('sensor.read').input,repair:boolean,maxGap:{...number,minimum:1e-12,maximum:2e12}},['repair','maxGap']),
+ description:'Analyze a CSV channel with an optional second, zero-based referenceColumn for lag and coherence. Check timing, optionally interpolate irregular data onto the mean-rate grid when maxGap (seconds) is supplied, optionally repair spikes, then measure levels, dominant frequencies and a spectrogram. Use at least 16 samples. Map times are relative to the start.',
+ input:closed({source:describe('sensor.read').input,repair:boolean,referenceColumn:describe('sensor.read').input.properties.channel,
+  maxGap:{...number,minimum:1e-12,maximum:2e12}},['repair','maxGap','referenceColumn']),
  output:closed({times,before:values,values,indices:fields('signal.hampel').indices,clock:closed(timing),interpolated:boolean,
   levels:describe('sensor.levels').output,psd:describe('spectrum.psd').output,peaks:fields('spectrum.peaks').peaks,
-  map:describe('spectrum.spectrogram').output,steps:trail}),
+  map:describe('spectrum.spectrogram').output,steps:trail,
+  pair:closed({referenceColumn:describe('sensor.read').input.properties.channel,reference:values,replaced:fields('signal.hampel').indices,
+   coherence:describe('spectrum.coherence').output,maxLag:{type:'integer',minimum:1,maximum:256},delay:describe('signal.delay').output},['delay'])
+ },['pair']),
  example:{source:{csv:'1\n0\n-1\n0\n'.repeat(8),channel:0,separator:'comma',header:false,sampleRate:32}},run:analyze
 })
 export const catalog=deepFreeze([...entries.keys()].map(describe))

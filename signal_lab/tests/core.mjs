@@ -77,7 +77,6 @@ for(const steps of [
 assert.equal((await workflow([step('sensor.read',irregular),
  step('signal.resample',{values:ref(0),times:ref(0,'times'),sampleRate:fs,maxGap:.01}),psd])).result.binWidth,.25)
 if(process.argv.includes('--proof'))console.log(JSON.stringify({examples:proofs,synthetic:{samples:n,sampleRate:fs,injectedHz:[32,81],spike:150,repaired:r.indices,peaks:r.peaks,receipt}},null,2))
-else console.log('Core passed • '+proofs.length+' schemas, receipts, repeatability, type + clock checks, 8,192-row report, interpolation and chain failures')
 const a=step('sensor.read',describe('lab.report').example.source)
 const b=step('sensor.read',{...a.args,sampleRate:16})
 for(const pair of [{values:ref(0),reference:ref(1)},{reference:ref(1),values:ref(0)}]){
@@ -95,3 +94,14 @@ await assert.rejects(workflow([step('signal.integrate',{times:dirty,values:times
  step('spectrum.psd',{values:ref(0),sampleRate:fs})]),/Regularize/)
 await assert.rejects(workflow([step('signal.fir',describe('signal.fir').example),
  step('spectrum.psd',{values:ref(0),sampleRate:1000})]),/rate differs/)
+const paired={source:{csv:times.map((t,i)=>[t,i,i*2].join(',')).join('\n'),timeColumn:0,channel:1,header:false,separator:'comma'},referenceColumn:2}
+const pair=(await dispatch('lab.report',paired)).result.pair
+assert.equal(pair.delay.lag,0)
+assert.ok(Math.abs(pair.coherence.gain[1]-.5)<1e-9)
+assert.ok(Math.abs(pair.coherence.coherence[1]-1)<1e-12)
+const irregularPair=await dispatch('lab.report',{...paired,source:{...paired.source,csv:dirty.map((t,i)=>[t,i,i*2].join(',')).join('\n')},maxGap:.01,repair:true})
+assert.equal(irregularPair.result.steps.length,13)
+await assert.rejects(dispatch('lab.report',{...paired,referenceColumn:1}),/different/)
+const flatPair=await dispatch('lab.report',{...paired,source:{...paired.source,csv:times.map((t,i)=>[t,i,0].join(',')).join('\n')}})
+assert.equal(flatPair.result.pair.delay,undefined)
+if(!process.argv.includes('--proof'))console.log('Core passed • '+proofs.length+' schemas, receipts, repeatability, type + clock checks, 8,192-row report, interpolation and chain failures')

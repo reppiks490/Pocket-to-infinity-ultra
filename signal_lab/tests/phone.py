@@ -80,11 +80,16 @@ def main():
         q('#sample').tap()
         q('[data-demo="1"]').tap()
         expect(q('#title')).to_have_text("Frequency sweep")
+        q('#sample').tap()
+        q('[data-demo="3"]').tap()
+        expect(q('#delay')).to_contain_text('trails by 5 samples')
+        paired = download(page, '#save', '#saveCSV', '.csv', folder)
+        assert b'reference,reference_repaired' in paired
         q('#import').tap()
         q('#table').fill('time,reading\n1,abc\n2,1')
         q('#analyze').tap()
         expect(q('#error')).to_contain_text('Invalid or missing number')
-        expect(q('#title')).to_have_text("Frequency sweep")
+        expect(q('#title')).to_have_text("Paired sensors")
         table = 'time;reading;unused\n'+'\n'.join(
             f"{i/128 + (.001 if i==9 else 0)};{math.sin(math.pi*i/4)};=IGNORE()" for i in range(128))
         q('#file').set_input_files({'name': 'sensor.csv', 'mimeType': 'text/csv', 'buffer': table.encode()})

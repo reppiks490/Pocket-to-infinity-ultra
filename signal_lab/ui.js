@@ -6,7 +6,7 @@ const format=(x,d=4)=>Number(x.toPrecision(d)).toString()
 const fmt=(x,d)=>Math.abs(x)<1e-14?'0':format(x,d)
 const canvas=$('chart'),ctx=canvas.getContext('2d')
 const workURL=URL.createObjectURL(new Blob([WORKER_SOURCE],{type:'text/javascript'}))
-const names=['Vibration sample','Frequency sweep','Two-tone beats']
+const names=['Vibration sample','Frequency sweep','Two-tone beats','Paired sensors']
 let packet,record,tools=[],worker,deadline,toolPacket,plotted,view='trace',cursor=null,busy=false
 function setBusy(on){
  busy=on
@@ -46,6 +46,11 @@ $('cancel').onclick=()=>{
  stop();set('status','Cancelled. The previous recording is unchanged.');set('feedback','');set('error','')
 }
 function demo(index){
+ if(index===3){
+  const wave=i=>Math.sin(.12*i+.0006*i*i)+.35*Math.cos(.031*i)
+  const csv=Array.from({length:512},(_,i)=>[.75*wave(i-5),wave(i)].join(',')).join('\n')
+  return analyze({source:{csv,channel:0,sampleRate:256,header:false,separator:'comma'},referenceColumn:1},names[index])
+ }
  const n=index===0?256:1024
  const samples=Array.from({length:n},(_,i)=>{
   const t=i/256,s=h=>Math.sin(2*Math.PI*t*h)
@@ -71,6 +76,17 @@ function analyze(args,name,field='status'){
   set('clock',(interpolated?'Interpolated · original jitter '+format(clock.maxRelativeJitter*100,3)+'%':'Uniform timing')+
    '  ·  '+format(reply.result.psd.binWidth,3)+' Hz per bin')
   set('repairInfo',args.repair?indices.length+' readings replaced · radius 4, threshold 5':'Filter isolated outliers')
+  const pair=reply.result.pair
+  $('pair').hidden=!pair
+  if(pair){
+   const {referenceColumn,delay,maxLag,coherence}=pair
+   set('pairTitle','Reference · column '+(referenceColumn+1)+' in mint')
+   set('delay',delay?'Signal '+(delay.lag>0?'trails by ':delay.lag<0?'leads by ':'offset ')+
+    Math.abs(delay.lag)+' samples · r = '+format(delay.correlation):'Lag unavailable for a flat channel.')
+   const bin=peaks.length?Math.round(peaks[0].frequency/coherence.binWidth):-1
+   const note=coherence.valid[bin]?'Coherence '+format(coherence.coherence[bin])+' at '+format(coherence.frequencies[bin])+' Hz. ':''
+   set('coherence',note+'Searched ±'+maxLag+' samples. Repeated patterns may give ambiguous delays.')
+  }
   set('status','');set('error','');resetOutput()
   if(tools.length)updateBinding()
   draw()
@@ -92,6 +108,7 @@ function draw(){
  ctx.fillStyle='#171921';ctx.fillRect(0,0,W,H)
  const left=W<320?40:49,top=16,right=W-15,bottom=H-32,width=right-left,height=bottom-top
  let min=trace?Math.min(...ys):heat?0:-80,max=trace?Math.max(...ys):heat?ys.at(-1):0
+ if(trace&&result.pair){min=Math.min(min,...result.pair.reference);max=Math.max(max,...result.pair.reference)}
  if(trace){const pad=(max-min)*.12||Math.abs(max)*.1||1;min-=pad;max+=pad}
  const x=i=>left+width*(heat?(i+.5)/xs.length:(xs[i]-xs[0])/(xs.at(-1)-xs[0]))
  const y=v=>bottom-height*(heat?(v/map.binWidth+.5)/ys.length:(v-min)/(max-min))
@@ -131,6 +148,11 @@ function draw(){
  }
  if(!heat){
   if(min<0&&max>0)line(left,y(0),right,y(0),'#56556c')
+  if(trace&&result.pair){
+   ctx.beginPath()
+   result.pair.reference.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)))
+   ctx.strokeStyle='#86e8cc';ctx.lineWidth=1.25;ctx.stroke()
+  }
   const gradient=ctx.createLinearGradient(0,top,0,bottom)
   gradient.addColorStop(0,trace?'#b19bff55':'#83f0cf66');gradient.addColorStop(1,'#8882ff00')
   ctx.beginPath()
@@ -213,6 +235,7 @@ $('analyze').onclick=()=>{
  if(hz)source.sampleRate=$('rate').valueAsNumber
  else source.timeColumn=$('time').valueAsNumber-1
  const args={source}
+ if($('reference').value!=='')args.referenceColumn=$('reference').valueAsNumber-1
  if(!hz&&$('gap').value!=='')args.maxGap=$('gap').valueAsNumber
  analyze(args,'Recording · column '+(source.channel+1),'error')
 }
@@ -226,8 +249,10 @@ function download(filename,content,type){
 $('save').onclick=()=>$('exports').showModal()
 $('saveCSV').onclick=()=>{
  const {times,before,values,indices}=packet.result,marked=new Set(indices)
- const rows=times.map((v,i)=>[v,before[i],values[i],Number(marked.has(i))].join(','))
- download('trace.csv','time_s,before_repair,value,repaired\r\n'+rows.join('\r\n')+'\r\n','text/csv')
+ const pair=packet.result.pair,refMarked=new Set(pair?.replaced)
+ const rows=times.map((v,i)=>[v,before[i],values[i],Number(marked.has(i)),
+  ...(pair?[pair.reference[i],Number(refMarked.has(i))]:[])].join(','))
+ download('trace.csv','time_s,before_repair,value,repaired'+(pair?',reference,reference_repaired':'')+'\r\n'+rows.join('\r\n')+'\r\n','text/csv')
  $('exports').close()
 }
 $('saveJSON').onclick=()=>{
@@ -328,7 +353,7 @@ $('savePage').onclick=()=>{
  try{
   cursor=null
   for(const [name,label] of [
-   ['trace','Amplitude by time in seconds. Coral markers indicate repaired samples.'],
+   ['trace','Amplitude by time in seconds. Coral markers indicate repaired samples.'+(packet.result.pair?' Mint shows the reference.':'')],
    ['spectrum','Relative density in dB by frequency in Hz.'],
    ['map','Frequency in Hz by elapsed seconds. Bright cells have higher power.']
   ]){

@@ -105,6 +105,9 @@ dialog::backdrop{background:#05050acf}
  </div>
 </div>
 <div id="clock"></div>
+<div id="pair" class="panel stack" style="padding:15px;margin-bottom:12px" hidden>
+ <h3 id="pairTitle"></h3><p id="delay"></p><p class="sub" id="coherence"></p>
+</div>
 <div class="actions">
  <button id="sample">Try a sample</button>
  <button id="toolbox" aria-controls="tools" aria-expanded="false">All tools</button>
@@ -145,9 +148,10 @@ dialog::backdrop{background:#05050acf}
    <label>Timing<select id="timing"><option value="clock">Time column</option><option value="hz">Sample rate</option></select></label>
    <label id="timeLabel">Seconds column<input id="time" type="number" min="1" max="32" value="1" inputmode="numeric"></label>
    <label id="rateLabel" hidden>Rate in Hz<input id="rate" type="number" value="100" inputmode="decimal"></label>
+   <label>Reference column<input id="reference" type="number" min="1" max="32" placeholder="Optional" inputmode="numeric"></label>
    <label id="gapLabel">Max gap (s)<input id="gap" type="number" placeholder="No filling" inputmode="decimal"></label>
   </div>
-  <p class="sub">Count columns from 1. Use 16–8,192 readings. Set a maximum gap only to allow linear interpolation of irregular readings onto an evenly spaced grid.</p>
+  <p class="sub">Count columns from 1. Choose a second synchronized channel in the same units to compare both traces. Use 16–8,192 readings. Set a maximum gap only to allow linear interpolation of irregular readings onto an evenly spaced grid.</p>
   <p role="alert" id="error"></p>
   <button id="analyze" class="primary">Analyze recording</button>
  </div>
@@ -159,6 +163,7 @@ dialog::backdrop{background:#05050acf}
   <button data-demo="0">Vibration · 12 Hz with two spikes</button>
   <button data-demo="1">Sweep · 8 to 96 Hz</button>
   <button data-demo="2">Beats · 24 and 26 Hz</button>
+  <button data-demo="3">Two sensors · 5 samples apart</button>
  </div>
 </dialog>
 <dialog id="exports" aria-labelledby="exportTitle">
