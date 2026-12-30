@@ -148,11 +148,18 @@ def inventory():
         for rec in refs:
             metadata_ok = all(rec.get(k) is None or isinstance(rec[k], str)
                               for k in ("invoke_status", "installed_path", "entrypoint", "blocker"))
-            if not metadata_ok:
-                invalid_metadata += 1
             kind = (activation.category(rec) if rec.get("invoke_status") is None
                     or isinstance(rec["invoke_status"], str) else
                     "policy_blocked" if activation.blocked(rec) else "other_or_unknown")
+            # Only active smoke declarations require structured entrypoints.
+            # Preserve legacy metadata-only text and absent optional entrypoints.
+            if metadata_ok and kind == "declared_active" and rec.get("entrypoint"):
+                try:
+                    metadata_ok = isinstance(json.loads(rec["entrypoint"]), (dict, list))
+                except (ValueError, RecursionError):
+                    metadata_ok = False
+            if not metadata_ok:
+                invalid_metadata += 1
             classes[kind] += 1
             if metadata_ok and matched is not None and type(rec["idx"]) is int and rec["idx"] in matched and kind == "declared_active":
                 act = activation.inspect(rec, ACTIVATED)
