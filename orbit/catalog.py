@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PINS = {
     "orbit/native_examples.json": "fc0ea733b82e950bc80c899af149fdfc38d4d17e7ccb6d6d17f2ffe3ba077cb2",
     "orbit/node_examples.json": "21e16d49226157517864931f1f48f51fb4fbc06a3c2436206c89683aaf4f15f3",
-    "orbit/atlas.html": "5566b0fdb109de8196fa5f32fee86e93de9e411ed952293ad87db5fb4f6de690",
+    "orbit/atlas.html": "e667c23f2ccfb1ce644f62b0bdcfcbe5b648bb857390bd0cccce1ca5b91b1cc4",
     "portable_unified/source_pins.json": "5a49db6d4b08cdad839e801cb5d96586d69c7e7e61d051a5034d704f5ffe4942",
     "portable_unified/unified.py": "6dd7b7c2e022da0d98b4d45fd5c17eaa25d658a46bba7105de8ed92f5d994992",
     "orbit/extra.json": "4475c90bc53bf56704d731f0a55235b9b6904f3999150cee2f72319f2a1ad277",

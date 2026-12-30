@@ -25,6 +25,9 @@ main `77c4ba44d5de3d51e726cb699d94aca207732b96` is preserved by merge
 `8ddca2bd2683413c24957eaefdd7074a0e74de26`; newer main
 `60d09f5ad59f1548ddcb401873dfd6b202424eb4` and its six typed table
 transformations are preserved by merge `f5fddc21b4cabf247b24de689221faef9ac5c5d7`.
+The later main expansion `12a33ddc1a96006a7be014119be87cb2808cc6d8` is
+preserved by merge `d9293aee20e083cbd6214a42b4d679548d7aa02a`, including its
+frontier-wave-4 and new-horizons-wave-2 evidence and updated task queue.
 The source started with 207 native worker routes and now has 213, including
 the six table transformations from that main commit. It includes the six
 existing bounded PNG operations and the T-012 planner and catalog.
@@ -36,23 +39,39 @@ and the complete changed-file list are recorded in the downloadable handoff
 manifest. The newer T-007 and T-215 claims from latest main are preserved in
 `TASKS.md` and `ROSTER.md`.
 
-T-013 makes the six existing image routes usable in the mobile Atlas: choose local PNGs,
-build a two-step contact-sheet or resize-and-palette workflow, save reviewed
-JSON, then inspect result JSON and download images only after supplied PNG
+T-013 makes the six existing image routes usable in the mobile Atlas: choose
+local PNGs, build a two-step contact-sheet or resize-and-palette workflow,
+save reviewed JSON, then inspect result JSON and download images only after supplied PNG
 hashes match. The browser never executes the operations or sends the files.
 Image inputs are capped at 74 KB each and 235 KB per composed step; the worker
 keeps its 240 KB aggregate cap, 512x512 bounds, PNG-only input and clean output
 contract. Pillow 13.0.0 is optional; missing Pillow makes the six image routes
 unavailable without disabling the rest of Pocket. The merged table tools are
 also registered with typed outputs and a six-step filter/sort/derive/group/
-quality workflow. See
+quality workflow. Atlas now imports bounded local CSV files on-device, lets
+the user choose data types and operation fields, and builds the six-step table
+workflow while omitting the source filename. The browser only drafts JSON;
+Pocket runs it after plan review. See
 [the T-013 report](reports/ORBIT-IMAGE.md) for exact changed files, setup,
 receipts and merge steps. T-012's 239/1,328 counts below are its historic
 checkpoint and are superseded by this current 251/1,340 reconciliation.
 
+The CSV editor's behavior and mobile viewport replay are documented in
+[the table studio report](reports/ORBIT-TABLE-STUDIO.md). The current source
+HEAD, tree, source hash, parent commits and changed-file inventories are
+recorded in `BASELINE.json` and the ZIP's `COMMITS.txt`.
+
 ## T-012 · offline composition
 
-Use `python3 -IBS pocket.py pilot counts` for the combined inventory. There are 239 registered local IDs including one study and 1,328 with the optional W08 ZIP. The earlier 83 and nine counts below describe component sets. Start with [the T-012 report](reports/ORBIT.md). The final branch model/orbit/T-012 preserves the integration checkpoint `8e30469c7b28cf8fa5c4ec5614a822ed822a77cc` and main at `4735a1ea4b5892346265d4164c5f117d739d6aae`, including the separate T-011 registration by Sol2. Review the latest branch and compare with main before merging. Next owner is the project integrator for review and merge.
+At the T-012 checkpoint, `pilot counts` reported 239 registered local IDs
+including one study and 1,328 with the optional W08 ZIP. Those counts are
+historical; the current T-013 counts are 251 and 1,340 above. The earlier 83
+and nine counts below describe component sets. Start with [the T-012
+report](reports/ORBIT.md). The final branch model/orbit/T-012 preserves the
+integration checkpoint `8e30469c7b28cf8fa5c4ec5614a822ed822a77cc` and main at
+`4735a1ea4b5892346265d4164c5f117d739d6aae`, including the separate T-011
+registration by Sol2. Review the latest branch and compare with main before
+merging. Next owner is the project integrator for review and merge.
 
 The latest dated outcome takes precedence over the historical U2 approval request. The [executed report](reports/REPORT-ACTIVATION-WAVE-U2.md) records 17 passes and 107 changed registry records on the owner machine. The [frontier follow-up](ultra/phase3-frontier-wave2.md) covers the remaining 30 downloads. Neither report establishes a local installation. This branch never changes the registry. Keep the archive and unreviewed code quarantined and preserve the active T-001 transfer claim in Issue #5. Use [the T-012 guide](reports/ORBIT.md) before running pipelines.
 

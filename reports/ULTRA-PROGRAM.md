@@ -113,4 +113,8 @@ T-215 claims. It also includes main commit
 `60d09f5ad59f1548ddcb401873dfd6b202424eb4` through merge commit
 `f5fddc21b4cabf247b24de689221faef9ac5c5d7`. Only synthetic PNG and table
 fixtures were used; no services, accounts or third-party installations were
-accessed or modified.
+accessed or modified. The later frontier/horizons main expansion
+`12a33ddc1a96006a7be014119be87cb2808cc6d8` is preserved by
+`d9293aee20e083cbd6214a42b4d679548d7aa02a`. The Atlas now turns local bounded
+CSVs into reviewed six-step table workflows; see
+[`ORBIT-TABLE-STUDIO.md`](ORBIT-TABLE-STUDIO.md).

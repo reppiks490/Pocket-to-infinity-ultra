@@ -1,4 +1,4 @@
-# T-013 · Mobile local image studio
+# T-013 · Mobile Atlas image and CSV studios
 
 ## Starting point and scope
 
@@ -14,6 +14,9 @@ PNG operations reachable and composable in Pocket's mobile Atlas; it does not
 claim six new image operations. The newer main commit separately adds six
 typed table operations, now registered and composable in Pocket; see
 [`ORBIT-TRANSFORMS.md`](ORBIT-TRANSFORMS.md).
+The later main expansion `12a33ddc1a96006a7be014119be87cb2808cc6d8` is
+preserved by merge `d9293aee20e083cbd6214a42b4d679548d7aa02a`; it includes
+the latest frontier and new-horizons plans.
 
 The delivered changes add:
 
@@ -28,14 +31,19 @@ The delivered changes add:
   keys, checks PNG framing/dimensions and the supplied SHA-256, decodes the
   image, then enables a PNG download. The hash is an integrity check against
   the JSON, not a producer signature.
+- Bounded local CSV import in the mobile Atlas. Users choose types and fields,
+  then build the same six typed table operations over the embedded data;
+  filenames stay out and the browser only drafts JSON. Details and mobile
+  execution evidence are in [`ORBIT-TABLE-STUDIO.md`](ORBIT-TABLE-STUDIO.md).
 - Graceful dependency handling: Pillow is optional and fixed image routes are
   listed as unavailable when the child runtime cannot import it. Pocket does
   not install dependencies. Detection probes the same isolated child Python
   (`-I -B`) the native worker launches, including when the catalog itself runs
   with `-S`; a dedicated regression prevents false "provider missing" results.
 
-Only synthetic PNG swatches are checked in. No phone photos, provider calls,
-accounts, live services, credentials, trades or remote compute were used.
+Only synthetic PNG swatches and CSV rows are checked in. No phone photos,
+provider calls, accounts, live services, credentials, trades or remote compute
+were used.
 
 ## Run it
 
@@ -104,9 +112,11 @@ are separately pinned in the catalog.
   1,089 admitted W08 examples and a local execution; zero external calls.
 - [Mobile Atlas browser check](receipts/atlas-image.json): existing Chromium,
   390×844 CSS pixels at 3× device scale, both quickstarts, four selected PNGs,
-  two real Pocket runs, verified PNG download, hash-tamper refusal, zero remote
-  requests and zero script errors. This is a headless viewport check, not a
-  physical handset.
+  two real Pocket image runs, verified PNG download, hash-tamper refusal, a
+  six-step CSV workflow executed through Pocket, explicit numeric conversions,
+  missing/zero-denominator checks, malformed CSV and bad-number refusals,
+  exact 40/41-column boundary checks, zero remote requests and zero script
+  errors. This is a headless viewport check, not a physical handset.
 - [Unified source-pack check](receipts/unified-213.json): all 213 worker
   operations and group summaries passed. The preceding 207-operation receipt
   remains available as `unified-207-historical.json`.
@@ -119,7 +129,8 @@ improvement claim is made for general prompts.
 ## T-013-owned changed files
 
 `README.md`, `HANDOFF.md`, `TASKS.md`, `reports/ULTRA-PROGRAM.md`,
-`reports/ORBIT-IMAGE.md`, `reports/ORBIT-TRANSFORMS.md`, `orbit/atlas.html`,
+`reports/ORBIT-IMAGE.md`, `reports/ORBIT-TRANSFORMS.md`,
+`reports/ORBIT-TABLE-STUDIO.md`, `orbit/atlas.html`,
 `orbit/catalog.py`, `orbit/native_examples.json`, `orbit/recipes.py`,
 `examples/orbit-image.json`, `examples/orbit-transform.json`,
 `examples/orbit-inputs.json`,
@@ -136,13 +147,13 @@ keys, environment files, and installed environments.
 ## Merge instructions
 
 The branch is `model/orbit/T-013`. The source includes the latest known main
-commit `60d09f5ad59f1548ddcb401873dfd6b202424eb4`, the T-012 merge above, and
+commit `12a33ddc1a96006a7be014119be87cb2808cc6d8`, the T-012 merge above, and
 preserves the T-007 completion and T-215 claim. When main advances, merge its
 new changes while retaining these commits; do not overlay T-012 a second time.
 Run:
 
 ```sh
-git diff --name-status 60d09f5ad59f1548ddcb401873dfd6b202424eb4 model/orbit/T-013
+git diff --name-status 12a33ddc1a96006a7be014119be87cb2808cc6d8 model/orbit/T-013
 python3 -IBS pocket.py pilot counts
 python3 -IBS -m unittest discover -s tests -v
 ```

@@ -29,6 +29,8 @@ python3 -IBS pocket.py pilot recipes
 python3 -IBS pocket.py pilot plan - < examples/orbit-transform.json
 ```
 
+The mobile Atlas can also turn a bounded local CSV into the same six-step review flow. It starts each column as text, leaves numeric/Boolean conversion to the user, keeps filenames out of the workflow, and does not upload or run calculations in the browser. See [the CSV studio](reports/ORBIT-TABLE-STUDIO.md).
+
 ```sh
 python3 -IBS pocket.py pilot atlas > Pocket-Atlas.html
 python3 -IBS pocket.py pilot plan - < examples/orbit-image.json

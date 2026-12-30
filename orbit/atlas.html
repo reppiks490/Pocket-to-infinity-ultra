@@ -84,6 +84,18 @@ aside{display:grid;gap:14px}
 #imageStudio .actions{margin-top:12px}
 #imageStudio p{margin-top:5px;color:#c2c9df}
 #imageStudio small{display:block;margin-top:8px}
+#tableStudio{margin:0 0 18px;border-color:#41476b;background:linear-gradient(120deg,#161d36,#101629)}
+#tableStudio p{margin-top:5px;color:#c2c9df}
+#tableStudio input[type=file]{width:100%;margin-top:8px}
+#tableStatus{min-height:20px;margin:8px 0}
+#tableTypes,#tableOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+#tableTypes label,#tableOptions label{display:grid;gap:4px;min-width:0}
+#tableTypes select,#tableOptions select{width:100%;min-width:0}
+#tablePreview{max-height:170px;overflow:auto;margin-top:10px}
+#tablePreview table{border-collapse:collapse;font:12px/1.4 var(--mono);min-width:100%}
+#tablePreview th,#tablePreview td{border:1px solid var(--line);padding:5px 7px;text-align:left;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+#tablePreview th{position:sticky;top:0;background:#171d33;color:var(--cyan)}
+#buildTableFlow{margin-top:12px}
 #previewPanel{display:grid;gap:10px}
 #previewPanel textarea{min-height:100px}
 #resultFile{width:100%;margin-top:5px}
@@ -127,6 +139,28 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0}
   <p>Compose a contact sheet or resize, then count exact RGBA colors. Choose PNG files on this device and inspect the JSON before you save it.</p>
   <div class="actions"><button id="quickContact" class="strong">Build contact sheet flow</button><button id="quickResize">Build resize audit flow</button></div>
   <small>Images stay in this editor until you export. No upload or network call. Transforms return clean PNG bytes with SHA-256 hashes.</small>
+ </section>
+ <section id="tableStudio" class="box" aria-label="Local CSV analysis workflow">
+  <div class="eyebrow">Local data studio</div>
+  <h2>Turn a CSV into a checked analysis flow</h2>
+  <p>Choose a CSV on this device, assign each column a type, and build a filter, sort, numeric derive, grouped summaries and key-quality check. The browser prepares reviewed JSON; Pocket performs the calculations.</p>
+  <label for="tableFile">CSV file · up to 120 KB, 1,000 rows and 40 columns</label><input id="tableFile" type="file" accept=".csv,text/csv">
+  <p id="tableStatus" role="status" class="sub">No CSV loaded. The filename and file bytes stay out of network requests.</p>
+  <div id="tableControls" hidden>
+   <div id="tableTypes" aria-label="CSV column types"></div>
+   <div id="tablePreview"></div>
+   <div id="tableOptions">
+    <label>Filter rows where this field is present<select id="csvFilter"></select></label>
+    <label>Stable sort by<select id="csvSort"></select></label>
+    <label>Numeric left field<select id="csvLeft"></select></label>
+    <label>Numeric right field<select id="csvRight"></select></label>
+    <label>Arithmetic<select id="csvOperation"><option value="divide">Divide</option><option value="subtract">Subtract</option><option value="add">Add</option><option value="multiply">Multiply</option></select></label>
+    <label>Group summaries by<select id="csvGroup"></select></label>
+    <label>Check duplicate keys in<select id="csvKey"></select></label>
+   </div>
+   <button id="buildTableFlow" class="strong" disabled>Build six-step Pocket workflow</button>
+  </div>
+  <small>Blank cells become explicit nulls. Columns start as text; change numeric or Boolean fields deliberately. Review the plan before execution. No upload, install or account access.</small>
  </section>
  <div id="list" class="list"></div>
  <button id="page" hidden>Show more</button>
@@ -285,6 +319,125 @@ function imageWorkflow(kind){
 }
 $('quickContact').onclick=()=>imageWorkflow('contact');
 $('quickResize').onclick=()=>imageWorkflow('resize');
+let csvDataset=null,csvColumnTypes=[];
+function parseCsv(text){
+ if(typeof text!=='string'||!text.length)throw Error('CSV is empty.');
+ const rows=[];let row=[],cell='',quoted=false,afterQuote=false;
+ const pushCell=()=>{if(row.length>=40)throw Error('CSV exceeds 40 columns.');row.push(cell);cell='';afterQuote=false};
+ const pushRow=()=>{pushCell();if(!(row.length===1&&row[0]===''))rows.push(row);row=[]};
+ for(let i=0;i<text.length;i++){
+  const ch=text[i];
+  if(quoted){
+   if(ch==='"'){if(text[i+1]==='"'){cell+='"';i++}else{quoted=false;afterQuote=true}}
+   else cell+=ch;
+  }else if(afterQuote){
+   if(ch===',')pushCell();
+   else if(ch==='\r'||ch==='\n'){pushRow();if(ch==='\r'&&text[i+1]==='\n')i++}
+   else throw Error('CSV has characters after a closing quote.');
+  }else if(ch==='"'){
+   if(cell!=='')throw Error('CSV quote must start at the beginning of a cell.');quoted=true;
+  }else if(ch===',')pushCell();
+  else if(ch==='\r'||ch==='\n'){pushRow();if(ch==='\r'&&text[i+1]==='\n')i++}
+  else cell+=ch;
+  if(cell.length>400)throw Error('A CSV cell exceeds 400 characters.');
+ }
+ if(quoted)throw Error('CSV has an unclosed quoted cell.');
+ if(cell!==''||row.length||afterQuote)pushRow();
+ if(!rows.length)throw Error('CSV needs a header row.');
+ const headers=rows.shift().map(x=>x.trim());
+ if(!headers.length||headers.length>40||headers.some(x=>!x||x.length>400||['__proto__','constructor','prototype'].includes(x))||new Set(headers).size!==headers.length)throw Error('CSV headers must be nonblank and unique.');
+ if(rows.length>1000)throw Error('CSV exceeds 1,000 rows.');
+ if(rows.some(r=>r.length!==headers.length))throw Error('CSV rows must have the same number of columns as the header.');
+ return {headers,rows};
+}
+function tableTypeSelects(){return [...$('tableTypes').querySelectorAll('[data-table-type]')]}
+function numericHeaders(){return csvDataset?csvDataset.headers.filter((_,i)=>csvColumnTypes[i]==='number'):[]}
+function refillSelect(id,items,placeholder,preferred){
+ const el=$(id),old=el.value;el.replaceChildren(new Option(placeholder,''));
+ for(const [value,label] of items)el.add(new Option(label,value));
+ const valid=items.some(([value])=>value===old);
+ el.value=valid?old:(items.some(([value])=>value===preferred)?preferred:items[0]?.[0]||'');
+}
+function csvChoices(){
+ if(!csvDataset)return;
+ const headers=csvDataset.headers,numeric=numericHeaders();
+ const all=headers.map(h=>[h,h]);
+ refillSelect('csvFilter',all,'Choose a column',headers[0]);
+ refillSelect('csvSort',headers.map((h,i)=>[h,h+' · '+csvColumnTypes[i]]),'Choose a column',headers[0]);
+ const nums=numeric.map(h=>[h,h]);
+ refillSelect('csvLeft',nums,'Choose a numeric column',numeric[0]);
+ refillSelect('csvRight',nums,'Choose a numeric column',numeric[1]||numeric[0]);
+ refillSelect('csvGroup',[['__none__','No groups'],...all],'Choose grouping','__none__');
+ refillSelect('csvKey',all,'Choose a key',headers[0]);
+ $('buildTableFlow').disabled=numeric.length===0;
+}
+function showCsv(){
+ const types=$('tableTypes');types.replaceChildren();
+ csvDataset.headers.forEach((header,index)=>{
+  const label=make('label','Column type · '+header),select=make('select');select.dataset.tableType=String(index);
+  for(const [value,text] of [['text','Text'],['number','Number'],['bool','Boolean']])select.add(new Option(text,value));
+  select.value=csvColumnTypes[index];select.onchange=()=>{csvColumnTypes[index]=select.value;csvChoices()};label.append(select);types.append(label);
+ });
+ const table=make('table'),thead=make('thead'),head=make('tr');
+ for(const h of csvDataset.headers)head.append(make('th',h));thead.append(head);table.append(thead);
+ const body=make('tbody');
+ for(const values of csvDataset.rows.slice(0,5)){const tr=make('tr');for(const value of values)tr.append(make('td',value));body.append(tr)}
+ table.append(body);$('tablePreview').replaceChildren(table);
+ $('tableControls').hidden=false;csvChoices();
+}
+function typedCsvTable(){
+ const {headers,rows}=csvDataset;
+ const typed=rows.map((r,rowIndex)=>r.map((value,columnIndex)=>{
+  if(value==='')return null;
+  const type=csvColumnTypes[columnIndex];
+  if(type==='text')return value;
+  if(type==='bool'){
+   if(value.toLowerCase()==='true')return true;
+   if(value.toLowerCase()==='false')return false;
+   throw Error('Row '+(rowIndex+2)+' · '+headers[columnIndex]+' must be true or false, or blank.');
+  }
+  if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(value))throw Error('Row '+(rowIndex+2)+' · '+headers[columnIndex]+' must be a finite number, or blank.');
+  const n=Number(value);
+  if(!Number.isFinite(n)||Math.abs(n)>1e12||(Number.isInteger(n)&&!Number.isSafeInteger(n)))throw Error('Row '+(rowIndex+2)+' · '+headers[columnIndex]+' is outside the safe numeric limit.');
+  return n;
+ }));
+ return {headers,rows:typed};
+}
+function tableWorkflow(){
+ if(!csvDataset)return;
+ const routes=['table.filter_conditions','table.sort_stable','table.derive_numeric','table.group_running_sum','table.group_rolling_summary','table.key_quality'];
+ const entries=routes.map(route=>catalog.find(c=>c.route===route&&c.available));
+ if(entries.some(x=>!x))throw Error('The complete local table worker set is unavailable.');
+ if(steps.length&&!confirm('Replace the current workflow with this CSV analysis flow?'))return;
+ const table=typedCsvTable(),filter=$('csvFilter').value,sort=$('csvSort').value,left=$('csvLeft').value,right=$('csvRight').value;
+ if(!filter||!sort||!left||!right)throw Error('Choose filter, sort, and numeric columns.');
+ const used=new Set(table.headers),unique=base=>{let value=base,n=1;while(used.has(value))value=base+'_'+n++;used.add(value);return value};
+ const derived=unique('pocket_derived'),running=unique('pocket_running_total'),rolling=unique('pocket_rolling_mean');
+ const group=$('csvGroup').value==='__none__'?[]:[$('csvGroup').value],key=$('csvKey').value;
+ const sortType=csvColumnTypes[table.headers.indexOf(sort)];
+ const args=[
+  {table,conditions:[{field:filter,op:'not_null'}],combine:'all'},
+  {table:{$from:'s1',path:['table']},keys:[{field:sort,type:sortType,direction:'asc',nulls:'last'}]},
+  {table:{$from:'s2',path:['table']},left,right,op:$('csvOperation').value,output:derived,zero_division:'null'},
+  {table:{$from:'s3',path:['table']},group_by:group,measure:derived,output:running,missing:'skip'},
+  {table:{$from:'s3',path:['table']},group_by:group,measure:derived,output:rolling,missing:'skip',window:3,min_periods:1,statistic:'mean'},
+  {table,key_columns:[key],required_columns:table.headers}
+ ];
+ steps=entries.map((entry,i)=>({id:'s'+(i+1),entry,text:stringify(args[i])}));
+ $('allResults').checked=true;draw();tab('flow');announce('CSV converted locally into six typed Pocket steps. Review the JSON and plan.');
+}
+$('tableFile').onchange=async()=>{
+ const file=$('tableFile').files?.[0];if(!file)return;
+ csvDataset=null;csvColumnTypes=[];$('tableControls').hidden=true;$('buildTableFlow').disabled=true;
+ try{
+  if(file.size>120000)throw Error('CSV file exceeds 120 KB.');
+  let raw=await file.text();if(raw.charCodeAt(0)===0xfeff)raw=raw.slice(1);
+  csvDataset=parseCsv(raw);csvColumnTypes=csvDataset.headers.map(()=> 'text');showCsv();
+  $('tableStatus').textContent='Loaded '+csvDataset.rows.length+' rows × '+csvDataset.headers.length+' columns. Select the data types before building.';
+  $('tableStatus').className='ok';
+ }catch(err){csvDataset=null;$('tableControls').hidden=true;$('tableStatus').textContent=err.message;$('tableStatus').className='warn';$('tableFile').value=''}
+};
+$('buildTableFlow').onclick=()=>{try{tableWorkflow()}catch(err){$('tableStatus').textContent=err.message;$('tableStatus').className='warn'}};
 function localPng(file){
  return new Promise(async(resolve,reject)=>{
   try{
