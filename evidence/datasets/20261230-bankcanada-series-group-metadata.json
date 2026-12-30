@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-30T07:24:00Z",
+  "scope": "Official historical/statistical series descriptors only, no market quotes or trade recommendations.",
+  "base": "b24539feed5a0a7251b744ed1a7c6a8662adc8f1",
+  "calls": [
+    {
+      "route": "bankcanada.series_metadata",
+      "source": "https://www.bankofcanada.ca/valet/series/FXUSDCAD/json",
+      "input_sha256": "1d05c3b7d0e614efb7de96b61dab08f2d7d86d014fe8c071ff480b02a1739afb",
+      "result_sha256": "e2a5536719d1d1fc498220e887e70f528e951364872cf6fbe1c7288bc2442412"
+    },
+    {
+      "route": "bankcanada.fx_daily_group_metadata",
+      "source": "https://www.bankofcanada.ca/valet/groups/FX_RATES_DAILY/json",
+      "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result_sha256": "4bd48c2de28efe31bf680d54dbf2ac712f013d5280a4258925e0bfe84215af9d"
+    }
+  ],
+  "matches": {
+    "exact_series": {
+      "id": "FXUSDCAD",
+      "label": "USD/CAD"
+    },
+    "description": "Daily average exchange rate of the US dollar in Canadian dollars.",
+    "source_group": "FX_RATES_DAILY",
+    "frequency": "Business daily",
+    "units": "Canadian dollars per foreign currency unit",
+    "distinct_series": 27,
+    "source_scope": "INDICATIVE_STATISTICAL_DAILY_AVERAGES_NOT_EXECUTABLE_QUOTES"
+  },
+  "source_attribution": "Bank of Canada",
+  "source_terms": "https://www.bankofcanada.ca/terms/",
+  "negative": {
+    "status": "REFUSED",
+    "attempted": false,
+    "detail": "Missing or unapproved input fields"
+  },
+  "historical_control": {
+    "status": "REFUSED",
+    "attempted": false,
+    "reason": "Missing or unapproved input fields; no observations requested."
+  }
+}
