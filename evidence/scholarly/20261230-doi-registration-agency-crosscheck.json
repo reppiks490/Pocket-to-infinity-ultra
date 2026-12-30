@@ -1,0 +1,75 @@
+{
+  "date_utc": "2026-12-30",
+  "scope": "Exact DOI registration agency lookup. Distinct from publication publisher, access rights or actual article ownership.",
+  "prior_metadata_refs": [
+    "ffb3f005b6f0133812bdbb060ede2d58937c3769",
+    "e55c86e11a2eeffb3076aec0559978bfae4a2cd7"
+  ],
+  "receipts": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "crossref.agency",
+      "attempted": true,
+      "input_sha256": "c4eb10e1616a738d014e3177e716ef265f0e1a1811a69a0ab4093e7da50d0363",
+      "result_sha256": "5add721b91596aa5f49571d61e56bf42cb089de6dd9376bda6863337aacffdac",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 382,
+      "request_id": "5589e6f3-ebf9-40a0-8e18-458b80469a34",
+      "result": {
+        "source_url": "https://api.crossref.org/works/10.14454%2F3w3z-sa82/agency",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "DOI": "10.14454/3w3z-sa82",
+          "agency": {
+            "id": "datacite",
+            "label": "DataCite"
+          }
+        },
+        "returned_count": 1
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "crossref.agency",
+      "attempted": true,
+      "input_sha256": "33f4b70eb408e836ec556eaca180e5118596b138808da1b0fe221b5c743bfb91",
+      "result_sha256": "37a7c669ff63ed877680184c100e9059120ded9c461d9b6b155a1c7f98a873eb",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 51,
+      "request_id": "b65debe8-3b4c-4381-984a-f50a6af3b3cd",
+      "result": {
+        "source_url": "https://api.crossref.org/works/10.1038%2Fnature12373/agency",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "DOI": "10.1038/nature12373",
+          "agency": {
+            "id": "crossref",
+            "label": "Crossref"
+          }
+        },
+        "returned_count": 1
+      }
+    }
+  ],
+  "negative": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "REFUSED",
+    "route": "crossref.agency",
+    "attempted": false,
+    "detail": "Invalid public query identifier"
+  },
+  "checks": {
+    "datacite_exact": true,
+    "crossref_exact": true,
+    "distinct_agencies": true,
+    "malformed_refused": true
+  }
+}
