@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-12-30T23:22:00Z",
+  "baseline": "3b0f7444344d7afb2483d341b60ccd6e434c5c94",
+  "scope": "World Bank indicator definition only; no observations or person-level data.",
+  "positive": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "EXECUTED",
+    "route": "worldbank.indicator",
+    "attempted": true,
+    "input_sha256": "4b0dadea22ed35e1c17a03d977f39c86c76186d64cc097d7950031acadbcbf93",
+    "result_sha256": "e8b7ea2a4a035acb5742cca281bee6bf81184234f6f80e3d2669d41d922cb628",
+    "evidence_grade": "observed_public_rest",
+    "duration_ms": 109,
+    "request_id": "4c2dd931-4611-439c-a791-c3ea141d5ea7",
+    "result": {
+      "source_url": "https://api.worldbank.org/v2/indicator/SE.PRM.CMPT.ZS?format=json",
+      "source_provider": "api.worldbank.org",
+      "records": [
+        {
+          "id": "SE.PRM.CMPT.ZS",
+          "name": "Primary completion rate, total (% of relevant age group)",
+          "unit": "",
+          "source": {
+            "id": "2",
+            "value": "World Development Indicators"
+          },
+          "sourceNote": "Primary completion rate, or gross intake ratio to the last grade of primary education, is the number of new entrants (enrollments minus repeaters) in the last grade of primary education, regardless of age, divided by the population at the entrance age for the last grade of primary education. Data limitations preclude adjusting for students who drop out during the final year of primary education.",
+          "sourceOrganization": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), type: Bulk file (csv), date accessed: 2026-11-19, date published: 2026-11",
+          "topics": [
+            {
+              "id": "2",
+              "value": "Aid Effectiveness "
+            },
+            {
+              "id": "19",
+              "value": "Climate Change"
+            },
+            {
+              "id": "4",
+              "value": "Education "
+            }
+          ]
+        }
+      ],
+      "returned_count": 1
+    }
+  },
+  "negative": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "REFUSED",
+    "route": "worldbank.indicator",
+    "attempted": false,
+    "detail": "Invalid text"
+  },
+  "interpretation": "Primary completion is gross intake into the last primary grade, not measured graduation; provider unit field is blank, title indicates percentage. UNESCO provenance as returned; no data values requested."
+}
