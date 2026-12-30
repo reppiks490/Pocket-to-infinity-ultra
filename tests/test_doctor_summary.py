@@ -138,4 +138,14 @@ class DoctorSummary(unittest.TestCase):
         self.assertIn("Catalog: unknown",out)
         self.assertIn("Registry identity: unknown",out)
         self.assertIn("Matched smoke paths: unknown",out)
+    def test_search_prioritizes_offline_namespace_case_insensitively(self):
+        import types,tempfile
+        with tempfile.TemporaryDirectory() as d:
+            db=pathlib.Path(d)/"catalog.sqlite";db.touch()
+            a=types.SimpleNamespace(cmd="search",query="ULTRA.FIXTURE",kind=None,limit=1)
+            local={"name":"ultra.fixture","origin":"ultra_offline"}
+            legacy={"name":"ULTRA.FIXTURE","origin":"fixture"}
+            with patch.object(pocket,"DB",db),patch.object(pocket,"parse",return_value=a),patch.object(pocket,"registry_search",return_value=[legacy]),patch.object(pocket,"local_rows",return_value=[local]),contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(pocket.main(),0)
+            self.assertEqual(json.loads(out.getvalue()),[local])
 if __name__=="__main__":unittest.main()

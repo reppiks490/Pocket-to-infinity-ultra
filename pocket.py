@@ -303,7 +303,7 @@ def main():
     if a.cmd == "search":
         legacy = registry_search(a) if DB.is_file() else []
         found = local_rows(a.query, a.kind)
-        if legacy and not a.query.startswith("ultra."):
+        if legacy and not a.query.casefold().startswith("ultra."):
             return output((legacy + found)[:a.limit])
         return output((found + legacy)[:a.limit])
     if a.cmd == "routes":
