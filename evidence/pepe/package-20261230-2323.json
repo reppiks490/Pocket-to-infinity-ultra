@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-30T23:23:00Z",
+  "baseline": "3b0f7444344d7afb2483d341b60ccd6e434c5c94",
+  "scope": "Metadata and license only, no install or code execution",
+  "positive": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "EXECUTED",
+    "route": "pypi.version",
+    "attempted": true,
+    "input_sha256": "7b6fbab5ede228ac7b3467a2256b099f06aa8b5f426bd9759fa90d2d18361a51",
+    "result_sha256": "1c5d320262961f83475ed980723ffe0cf319ea9d5b694c13f117878a8d2926bb",
+    "evidence_grade": "observed_public_rest",
+    "duration_ms": 72,
+    "request_id": "91ad8b10-56b6-4ff9-9f2e-7eb85413a122",
+    "result": {
+      "source_url": "https://pypi.org/pypi/XlsxWriter/3.2.0/json",
+      "source_provider": "pypi.org",
+      "records": {
+        "name": "xlsxwriter",
+        "version": "3.2.0",
+        "summary": "A Python module for creating Excel XLSX files.",
+        "requires_python": ">=3.6",
+        "requires_dist": null,
+        "project_urls": {
+          "Homepage": "https://github.com/jmcnamara/XlsxWriter"
+        },
+        "license_expression": null,
+        "license": "BSD-2-Clause"
+      },
+      "returned_count": 1
+    }
+  },
+  "negative": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "REFUSED",
+    "route": "pypi.version",
+    "attempted": false,
+    "detail": "Invalid text"
+  },
+  "upstream": {
+    "repository": "jmcnamara/XlsxWriter",
+    "tag": "RELEASE_3.2.0",
+    "commit": "f5f7ecdb62c1b26bfb5d92f438557c54a635188c",
+    "license": "BSD-2-Clause",
+    "license_blob": "89ff013864ac826179c15a0a7a876e60e352f6d2",
+    "license_match": true
+  },
+  "interpretation": "Possible licensed spreadsheet writer for later review; Pocket already provides spreadsheet operations, no unique route claimed. Requires Python >=3.6 in this exact release; license notices must be retained."
+}
