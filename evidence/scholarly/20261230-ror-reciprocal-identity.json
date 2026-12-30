@@ -1,0 +1,123 @@
+{
+  "checked_at": "2026-12-30T06:23:00Z",
+  "scope": "Public ROR bibliographic organization identity cross-check; relationship not proof of individual affiliation. No new capability count.",
+  "base": "d8a632ba3cd31b2db9ec737caeb3fea1ee6e2bd5",
+  "calls": [
+    {
+      "route": "ror.organization",
+      "input_sha256": "564529ef7778b16cab14ea382694750953aba14b88e68f3763e842109720ae30",
+      "result_sha256": "215577ca3543714f78042b62cad60fa61fe3974b2b492d70c3103e67687c95fa",
+      "source": "https://api.ror.org/v2/organizations/052gg0110",
+      "id": "https://ror.org/052gg0110",
+      "names": [
+        {
+          "lang": "en",
+          "types": [
+            "alias"
+          ],
+          "value": "Oxford University"
+        },
+        {
+          "lang": "cy",
+          "types": [
+            "label"
+          ],
+          "value": "Prifysgol Rhydychen"
+        },
+        {
+          "lang": "en",
+          "types": [
+            "ror_display",
+            "label"
+          ],
+          "value": "University of Oxford"
+        }
+      ],
+      "status": "active",
+      "types": [
+        "education",
+        "funder"
+      ],
+      "admin": {
+        "created": {
+          "date": "2018-11-14",
+          "schema_version": "1.0"
+        },
+        "last_modified": {
+          "date": "2026-11-19",
+          "schema_version": "2.1"
+        }
+      }
+    },
+    {
+      "route": "ror.organization",
+      "input_sha256": "b43d5839173f0db397c0ee85c3cf8d17e68998423500287e5219176a8adb326d",
+      "result_sha256": "a44c03b7d14a094b596935a5b2cb925dd3ca202a699355837b4ab65dfb875a46",
+      "source": "https://api.ror.org/v2/organizations/0336mm561",
+      "id": "https://ror.org/0336mm561",
+      "names": [
+        {
+          "lang": "en",
+          "types": [
+            "acronym"
+          ],
+          "value": "OUP"
+        },
+        {
+          "lang": "en",
+          "types": [
+            "label"
+          ],
+          "value": "Oxford University Press"
+        },
+        {
+          "lang": null,
+          "types": [
+            "ror_display",
+            "label"
+          ],
+          "value": "Oxford University Press (United Kingdom)"
+        }
+      ],
+      "status": "active",
+      "types": [
+        "company",
+        "funder"
+      ],
+      "admin": {
+        "created": {
+          "date": "2018-11-14",
+          "schema_version": "1.0"
+        },
+        "last_modified": {
+          "date": "2026-09-22",
+          "schema_version": "2.1"
+        }
+      }
+    }
+  ],
+  "reciprocal_relationships": [
+    {
+      "label": "Oxford University Press (United Kingdom)",
+      "type": "child",
+      "id": "https://ror.org/0336mm561"
+    },
+    {
+      "label": "University of Oxford",
+      "type": "parent",
+      "id": "https://ror.org/052gg0110"
+    }
+  ],
+  "negative_control": {
+    "id": "052gg0111",
+    "status": "REFUSED",
+    "attempted": false,
+    "detail": "Invalid ROR checksum"
+  },
+  "crossref": {
+    "route": "crossref.funder",
+    "status": "PROVIDER_FAILED",
+    "attempted": true,
+    "detail": "Public data transport failed; no retry"
+  }
+}
