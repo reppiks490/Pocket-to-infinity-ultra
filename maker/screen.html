@@ -53,6 +53,10 @@ footer{margin:32px auto;padding:20px 0;border-top:1px solid var(--line)}
 #localName{flex:1 0 120px;font-size:16px}.snapshot{margin-top:7px;border-top:1px solid var(--line);padding-top:7px}
 .snapshot button:first-child{display:block;flex:1;text-align:left;overflow-wrap:anywhere}
 .snapshot small{display:block;font-size:11px;font-weight:400;margin:5px 0 0}#saved,#localNotice{font-size:14px;margin-block:10px;color:#b8c7df}
+#sheet{margin-top:20px}#sheet .scroll{overflow:auto;max-height:290px;margin-bottom:12px;border:1px solid var(--line);border-radius:10px}
+#sheet table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+#sheet td,#sheet th{white-space:nowrap;text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+#sheet th{position:sticky;top:0;background:#242c42;color:var(--mint)}
 </style>
 </head>
 <body>
@@ -72,6 +76,7 @@ footer{margin:32px auto;padding:20px 0;border-top:1px solid var(--line)}
 <div id="unsaved" hidden><span>Preview shows the last successful build. Build your edits or run the JSON steps to save them.</span> <button id="discard">Discard edits</button></div>
 <div id="exports" class="row"></div>
 <div id="actions" class="row"></div>
+<div id="sheet" hidden></div>
 </section>
 <aside>
 <details id="shelf"><summary>Saved on this device</summary>

@@ -30,3 +30,8 @@ Checkpoint 5 adds local project saves and 266 MIT-licensed symbols in
 three new drawing operations. All 118 browser examples executed. Editor
 checks cover reload, failed storage, damaged saves, malformed fields and an
 actual panel ZIP export. Meridian owns validation and job sheet delivery.
+Checkpoint 6 includes the reviewed 0298e7b comparison base, 385-operation
+replay, independent symbol geometry comparisons and editable job sheets.
+The touch suite opened 20 downloads and verified each cell against its CLI
+result. The package verifier reconstructs the original Git tree offline.
+Next owner is Meridian for archive readback, then Dà for integration review.

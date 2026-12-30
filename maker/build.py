@@ -26,7 +26,7 @@ def bundle():
             body='const '+expose+'=(()=>{\n'+body+'\nreturn '+expose+'})();'
         parts.append(body)
     worker="'use strict';\n"+'\n'.join(parts)+'\n'+read('worker.js')
-    ui=read('ui.js')+'\n'+read('shelf.js')
+    ui=read('ui.js')+'\n'+read('shelf.js')+'\n'+read('sheets.js')
     if '</script' in ui.lower():raise ValueError('Invalid closing tag')
     samples={p.stem:json.loads(p.read_bytes()) for p in sorted((ROOT/'examples').glob('*.json'))}
     encoded=json.dumps(samples,ensure_ascii=True,separators=(',',':')).replace('<',r'\u003c')

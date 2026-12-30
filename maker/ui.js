@@ -12,6 +12,7 @@ let dirty=false,editIndex=0
 function markDirty(value=true){
  dirty=value
  $('exports').hidden=dirty
+ $('sheet').hidden=dirty||!$('sheet').childElementCount
  $('keep').disabled=dirty
  $('unsaved').hidden=!dirty
  if(dirty)document.documentElement.dataset.dirty='true'
@@ -61,7 +62,7 @@ function boot(){
   $('history').replaceChildren(...(plan.steps.length===1?[]:plan.steps.map((s,i)=>button((i+1)+' · '+lookup(s.id).title,()=>build({steps:plan.steps.slice(0,i+1)})))))
   $('undo').disabled=!undos.length
   view=r.model?'model':'flat';resetView()
-  links();metrics();actions()
+  links();metrics();actions();createSheet()
   say((r.restored?'Project verified and reopened. ':'')+r.made.skipped.map(a=>a.reason).join(' '))
  }
  worker.onerror=()=>{finish();say('Worker stopped. Reopen Maker in a browser that supports local web workers.')}

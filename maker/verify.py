@@ -43,6 +43,7 @@ if args.full:
     suite('glyphGeometry',*py,'tests/glyph_reference.py')
     suite('touch',*py,'tests/touch.py')
     suite('editor',*py,'tests/editor.py')
+    suite('sheets',*py,'tests/sheets.py')
     suite('home',*py,'tests/home.py',*(['--isolated'] if args.isolated else []))
     assert report['checks']['touch']['exampleCalls']==len(json.loads((ROOT/'manifest.json').read_bytes()))
     assert report['checks']['home']['homeTools']==len(json.loads((ROOT/'home-entry.json').read_bytes())['tools'])
