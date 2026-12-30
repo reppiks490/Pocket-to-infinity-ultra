@@ -54,13 +54,23 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
     deadline = time.monotonic() + timeout
     stdout = bytearray()
     total = sent = 0
+    # Obtain the pipe selector before launching a child; setup failure must
+    # not leave an unbounded subprocess context waiting for exit.
+    try:
+        sel = selectors.DefaultSelector()
+    except OSError:
+        raise Refusal("BRIDGE_UNAVAILABLE", "Pocket bridge pipe selector unavailable.", 4) from None
     try:
         process = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.PIPE,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    start_new_session=True)
     except OSError:
+        sel.close()
         raise Refusal("BRIDGE_UNAVAILABLE", "Pocket bridge process could not start.", 4) from None
-    with process as p, selectors.DefaultSelector() as sel:
+    except BaseException:
+        sel.close()
+        raise
+    with sel, process as p:
         try:
             for stream, event, name in ((p.stdout, selectors.EVENT_READ, "stdout"),
                                          (p.stderr, selectors.EVENT_READ, "stderr"),

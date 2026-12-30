@@ -65,6 +65,13 @@ class BridgeBound(unittest.TestCase):
         time.sleep(.4)
         self.assertFalse(marker.exists())
 
+    def test_selector_setup_failure_never_starts_child(self):
+        from unittest.mock import patch
+        with patch.object(pocket.selectors,"DefaultSelector",side_effect=OSError("fixture")),patch.object(pocket.subprocess,"Popen") as spawn:
+            with self.assertRaises(pocket.Refusal) as err:self.run_fixture("print('fixture')")
+            self.assertEqual(err.exception.code,"BRIDGE_UNAVAILABLE")
+            spawn.assert_not_called()
+
     def fake_reply(self,stdout):
         from unittest.mock import patch
         app=pathlib.Path(self.root)/"app";app.mkdir(exist_ok=True)
