@@ -1,0 +1,46 @@
+{
+  "route": "worldbank.lending_types",
+  "arguments": {},
+  "status": "EXECUTED",
+  "attempted": true,
+  "input_sha256": "a03c8657a575356de5937110fc9038dafa42d659089628586aa8f8d73924cd16",
+  "result_sha256": "e459c429110387b13c602b628734c697db204e19335ac6b01a73e17735d4d853",
+  "provider": {
+    "source_url": "https://api.worldbank.org/v2/lendingtype?format=json&per_page=5",
+    "source_provider": "api.worldbank.org",
+    "records": [
+      {
+        "id": "IBD",
+        "iso2code": "XF",
+        "value": "IBRD"
+      },
+      {
+        "id": "IDB",
+        "iso2code": "XH",
+        "value": "Blend"
+      },
+      {
+        "id": "IDX",
+        "iso2code": "XI",
+        "value": "IDA"
+      },
+      {
+        "id": "LNX",
+        "iso2code": "XX",
+        "value": "Not classified"
+      }
+    ],
+    "returned_count": 4
+  },
+  "independent_docs": [
+    "https://datahelpdesk.worldbank.org/knowledgebase/articles/378834-how-does-the-world-bank-classify-countries",
+    "https://datahelpdesk.worldbank.org/knowledgebase/articles/898614-aggregate-api-queries"
+  ],
+  "checks": {
+    "four_distinct_ids": true,
+    "three_operational_groups_present": true,
+    "unclassified_preserved": true
+  },
+  "interpretation": "Lending categories are separate from region and income classifications; preserve provider codes and explicit unclassified bucket. Catalog metadata only, no country-specific eligibility inference or financial guidance.",
+  "hold": "USGS exact event plan refused supplied schema without provider call; no event-detail claim."
+}
