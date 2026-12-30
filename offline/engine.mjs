@@ -4,6 +4,10 @@ class SchemaMismatch extends Error {}
 export function check(v,s={},path='input',depth=0) {
  const fail=msg=>{throw new SchemaMismatch(path+' '+msg)}
  if(depth>40)fail('too deeply nested')
+ const minProps=s.minProperties??0,maxProps=s.maxProperties??Infinity
+ if((s.minProperties!==undefined&&(!Number.isSafeInteger(s.minProperties)||s.minProperties<0))||
+    (s.maxProperties!==undefined&&(!Number.isSafeInteger(s.maxProperties)||s.maxProperties<0))||
+    minProps>maxProps)throw Error(path+' invalid property bounds')
  // Restricted exact-one alternative semantics for reviewed schemas only.
  // Invalid schemas are faults, not a silently nonmatching alternative.
  if(s.oneOf!==undefined){
@@ -32,6 +36,8 @@ export function check(v,s={},path='input',depth=0) {
  }
  if(type==='object'){
    if(Object.getPrototypeOf(v)!==Object.prototype&&Object.getPrototypeOf(v)!==null)fail('must be a plain JSON object')
+   const count=Object.keys(v).length
+   if(count<minProps||count>maxProps)fail('has invalid property count')
    for(const k of s.required||[])if(!Object.hasOwn(v,k))fail('is missing '+k)
    for(const [k,x] of Object.entries(v)){
      if(badKey(k))fail('contains a reserved property')
