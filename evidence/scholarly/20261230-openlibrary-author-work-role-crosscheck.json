@@ -1,0 +1,163 @@
+{
+  "date_utc": "2026-12-30",
+  "scope": "Public catalog metadata, exact author and work identity, first page only. Catalog role is not independent verification of authorship.",
+  "receipts": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "openlibrary.author",
+      "attempted": true,
+      "input_sha256": "1b4cb7d762da092badd7351b51502cd38bc62f2356d19add0658f26faed52b25",
+      "result_sha256": "e038518ac92e4aa307afc8843705803ed9eae2699a8efb6475287996c81e6232",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 393,
+      "request_id": "48f66f55-6eef-4a1b-913c-9c9777a6b0d9",
+      "result": {
+        "source_url": "https://openlibrary.org/authors/OL34184A.json",
+        "source_provider": "openlibrary.org",
+        "records": {
+          "key": "/authors/OL34184A",
+          "name": "Roald Dahl",
+          "created": {
+            "type": "/type/datetime",
+            "value": "2008-04-01T03:28:50.625462"
+          },
+          "last_modified": {
+            "type": "/type/datetime",
+            "value": "2026-08-30T09:50:02.404068"
+          },
+          "revision": 62,
+          "latest_revision": 62
+        },
+        "returned_count": 1
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "openlibrary.author_works",
+      "attempted": true,
+      "input_sha256": "9ebc16222c13d804c5c52a40e39f73a3a77d25846f37093c8004861237c87751",
+      "result_sha256": "a8df5588948b2f8960cc7c5de7923180e6ace2b334a34ffa1227603b61773e00",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 597,
+      "request_id": "62e68270-fe2d-40cd-9234-5c2964cc0484",
+      "result": {
+        "source_url": "https://openlibrary.org/authors/OL34184A/works.json?limit=3",
+        "source_provider": "openlibrary.org",
+        "records": [
+          {
+            "key": "/works/OL47475006W",
+            "title": "Petit manuel des gros mots de Roald Dahl",
+            "author_catalog_key": "/authors/OL34184A",
+            "scope": "CATALOG_RELATIONSHIP_NOT_VERIFIED_AUTHORSHIP"
+          },
+          {
+            "key": "/works/OL47450113W",
+            "title": "Jali ja suklaatehdas",
+            "author_catalog_key": "/authors/OL34184A",
+            "scope": "CATALOG_RELATIONSHIP_NOT_VERIFIED_AUTHORSHIP"
+          },
+          {
+            "key": "/works/OL47422750W",
+            "title": "Himo",
+            "author_catalog_key": "/authors/OL34184A",
+            "scope": "CATALOG_RELATIONSHIP_NOT_VERIFIED_AUTHORSHIP"
+          }
+        ],
+        "returned_count": 3
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "openlibrary.work",
+      "attempted": true,
+      "input_sha256": "0983d35c83905880bef93deb9f238635968f007815694f812f34d3f7d15e00dd",
+      "result_sha256": "de9fb123801ecb52d349c84e0d092cb3d60a967ecebb2b354251693c60c8380c",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 94,
+      "request_id": "32f506c8-bce7-4e44-bc7d-29e34788e6fa",
+      "result": {
+        "source_url": "https://openlibrary.org/works/OL47475006W.json",
+        "source_provider": "openlibrary.org",
+        "records": {
+          "key": "/works/OL47475006W",
+          "title": "Petit manuel des gros mots de Roald Dahl",
+          "authors": [
+            {
+              "type": {
+                "key": "/type/author_role"
+              },
+              "author": {
+                "key": "/authors/OL34184A"
+              },
+              "role": "Author"
+            },
+            {
+              "type": {
+                "key": "/type/author_role"
+              },
+              "author": {
+                "key": "/authors/OL17205142A"
+              },
+              "role": "Editor"
+            },
+            {
+              "type": {
+                "key": "/type/author_role"
+              },
+              "author": {
+                "key": "/authors/OL9195885A"
+              },
+              "role": "Translator"
+            },
+            {
+              "type": {
+                "key": "/type/author_role"
+              },
+              "author": {
+                "key": "/authors/OL236943A"
+              },
+              "role": "Illustrator"
+            }
+          ],
+          "created": {
+            "type": "/type/datetime",
+            "value": "2026-12-27T22:39:20.687446"
+          },
+          "last_modified": {
+            "type": "/type/datetime",
+            "value": "2026-12-27T22:39:20.687446"
+          },
+          "revision": 1,
+          "latest_revision": 1
+        },
+        "returned_count": 1
+      }
+    }
+  ],
+  "negative": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "REFUSED",
+    "route": "openlibrary.author",
+    "attempted": false,
+    "detail": "Invalid public query identifier"
+  },
+  "checks": {
+    "author_key_exact": true,
+    "bounded_page": true,
+    "linked_work_exact": true,
+    "explicit_catalog_role": true,
+    "relationships_not_independent_verified_authorship": true,
+    "wrong_id_refused": true
+  }
+}
