@@ -1,0 +1,201 @@
+{
+  "date_utc": "2026-12-30",
+  "pr": 27,
+  "base": "eb113f39ade999bbd57ba37d489a8f9b8e1feaf5",
+  "feature": "89a074c0c9f355f4a0f558d7b3563b77c3aafdf9",
+  "merge": "f69852965fad99dcdfe720eaf48883c0ae90115c",
+  "main_comparison": "identical",
+  "files": [
+    {
+      "path": "portable_tasks/EXAMPLE_ARTIFACTS.json",
+      "merge_blob": "ac7e4580b45b45cd1732c6d397938d4fd1b5ff8e",
+      "feature_blob": "ac7e4580b45b45cd1732c6d397938d4fd1b5ff8e",
+      "exact": true
+    },
+    {
+      "path": "portable_tasks/EXAMPLE_RECEIPT.json",
+      "merge_blob": "4858a8d0a73575aee29fa852935a2ae38770fa81",
+      "feature_blob": "4858a8d0a73575aee29fa852935a2ae38770fa81",
+      "exact": true
+    },
+    {
+      "path": "portable_tasks/MATERIALIZER_VERIFICATION.json",
+      "merge_blob": "75f5cf781ba3a9d6cc32e50385f754fee5606770",
+      "feature_blob": "75f5cf781ba3a9d6cc32e50385f754fee5606770",
+      "exact": true
+    },
+    {
+      "path": "portable_tasks/README.md",
+      "merge_blob": "20b45458eadf1169e6beb93182fb8407b88b43ed",
+      "feature_blob": "20b45458eadf1169e6beb93182fb8407b88b43ed",
+      "exact": true
+    },
+    {
+      "path": "portable_tasks/SHA256SUMS",
+      "merge_blob": "10f054c653912913faf0f48d027d307750ced671",
+      "feature_blob": "10f054c653912913faf0f48d027d307750ced671",
+      "exact": true
+    },
+    {
+      "path": "portable_tasks/SOURCE_PROVENANCE.json",
+      "merge_blob": "0a1ab76c13c5334c706201aa0e48560b65b1e989",
+      "feature_blob": "0a1ab76c13c5334c706201aa0e48560b65b1e989",
+      "exact": true
+    },
+    {
+      "path": "portable_tasks/compare_receipts.py",
+      "merge_blob": "30d963ec5a7b22c58e2b67f9af7057658a4802e6",
+      "feature_blob": "30d963ec5a7b22c58e2b67f9af7057658a4802e6",
+      "exact": true
+    },
+    {
+      "path": "portable_tasks/materialize_examples.py",
+      "merge_blob": "16735b8ff0ff80c9ddd469ab1b6542efdb3db928",
+      "feature_blob": "16735b8ff0ff80c9ddd469ab1b6542efdb3db928",
+      "exact": true
+    },
+    {
+      "path": "portable_tasks/verify_example_materializer.py",
+      "merge_blob": "4338c6757f2bb0f0b21981d8b1bb0fa47eb97393",
+      "feature_blob": "4338c6757f2bb0f0b21981d8b1bb0fa47eb97393",
+      "exact": true
+    },
+    {
+      "path": "portable_tasks/verify_tasks.py",
+      "merge_blob": "356064f713a7e6459f0248b8ad18a015570d6fec",
+      "feature_blob": "356064f713a7e6459f0248b8ad18a015570d6fec",
+      "exact": true
+    }
+  ],
+  "only_additive_task_files": true,
+  "receipt": {
+    "entrypoints": 166,
+    "distinct_task_routes": 20,
+    "successful_calls": 23,
+    "missing_dependency_recovery_calls": 1,
+    "refusals": 7,
+    "tasks": {
+      "inventory": {
+        "orders": [
+          1,
+          6
+        ],
+        "costs": [
+          6,
+          23
+        ],
+        "total": 29,
+        "delivered": 6,
+        "mae": 0.5,
+        "wape": 0.166666666667,
+        "xlsx_rows": [
+          [
+            "Vendor A",
+            1,
+            1
+          ],
+          [
+            "Vendor B",
+            6,
+            5
+          ]
+        ]
+      },
+      "research": {
+        "effect": 2,
+        "variance": 3.000000000008,
+        "se": 1.154700538379,
+        "crossings": 2,
+        "report": "Pooled: 2.00; variance: 3.00; SE: 1.1547."
+      },
+      "artwork": {
+        "length": 10,
+        "samples": [
+          {
+            "x": 200,
+            "y": 200
+          },
+          {
+            "x": 350,
+            "y": 400
+          },
+          {
+            "x": 500,
+            "y": 600
+          },
+          {
+            "x": 650,
+            "y": 400
+          },
+          {
+            "x": 800,
+            "y": 200
+          }
+        ],
+        "png_dimensions": [
+          480,
+          320
+        ],
+        "different_pixels": 5242
+      }
+    },
+    "artifacts": {
+      "inventory-input.jsonl": {
+        "bytes": 148,
+        "sha256": "54237cd860ad46c8f3717a71c94ea51a28d7e553d5e2a23c38eb02c4f1588c69"
+      },
+      "inventory.xlsx": {
+        "bytes": 6729,
+        "sha256": "736bc20c8056796e12acccb79df0f60f844ec9a638ae431a9720be7b2f73b21e"
+      },
+      "inventory.csv": {
+        "bytes": 85,
+        "sha256": "aaf2d349efdb9a88b4c8a4b9209c535271040a807a8da7c66071cc7e7a62c05e"
+      },
+      "inventory-report.pdf": {
+        "bytes": 1826,
+        "sha256": "64fbd1e18253888e82241d8f050815032932823ef919dd820d55a4ec02502987"
+      },
+      "research-forest.svg": {
+        "bytes": 4257,
+        "sha256": "99f171edea8d186337b5a537d7b6e8772539f2dab62fca4d4c1bc00536e359b5"
+      },
+      "research-report.docx": {
+        "bytes": 36750,
+        "sha256": "d5c9ec0861706910762c766f6591807590f24abd5c1b68f4b3c8187bc0b5396e"
+      },
+      "research-report.odt": {
+        "bytes": 802,
+        "sha256": "acd338d89f0b857ac629c8acc0431d2fd3076d26f8c856952849f33e9cab9180"
+      },
+      "mountain.svg": {
+        "bytes": 492,
+        "sha256": "f54af5dca29c718579b3ce47357523157fea9cbc47b063fbc0dff0e533a90b63"
+      },
+      "mountain.png": {
+        "bytes": 7783,
+        "sha256": "c7ae1dc77cf9c93fb2dded3a55e36a4856c810b3ea52d205bb6a684b98b55a9a"
+      },
+      "mountain-alt.svg": {
+        "bytes": 492,
+        "sha256": "524e71955ab23345a3ba52f8c4829d1f1f194d10896e5389c0e7170e74d6b5e0"
+      },
+      "mountain-alt.png": {
+        "bytes": 7696,
+        "sha256": "ead71874f53d0048e6869f0484a35d989aa3fa19e39f4f62c14f063146ae50ce"
+      }
+    }
+  },
+  "materializer": {
+    "materialized_artifacts": 11,
+    "refusals": 3,
+    "scope": "Exact committed synthetic examples only; no tool runtime"
+  },
+  "scope": "Exact connector readback of every merged changed file and committed task receipt; not an additional runtime test.",
+  "archive_transfer_status": {
+    "issue": 5,
+    "state": "open",
+    "updated_at": "2026-12-30T04:24:18Z",
+    "comments": 6
+  }
+}
