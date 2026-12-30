@@ -231,4 +231,30 @@ class DoctorSummary(unittest.TestCase):
         _,out=self.run_doctor(["--summary"],x)
         self.assertIn("Record IDs: unknown",out)
 
+    def test_exact_get_requires_ordinary_record_table(self):
+        import sqlite3,tempfile,types
+        from contextlib import closing
+        with tempfile.TemporaryDirectory() as d:
+            db=pathlib.Path(d)/"catalog.sqlite"
+            with closing(sqlite3.connect(db)) as c,c:
+                c.executescript("CREATE TABLE backing(idx,kind,name); INSERT INTO backing VALUES(1,'local','fixture'); CREATE VIEW records AS SELECT * FROM backing;")
+            a=types.SimpleNamespace(cmd="get",name="fixture")
+            with patch.object(pocket,"DB",db),patch.object(pocket,"parse",return_value=a),contextlib.redirect_stdout(io.StringIO()) as out:
+                with self.assertRaises(pocket.Refusal) as err:pocket.main()
+                self.assertEqual(err.exception.code,"CATALOG_QUERY_FAILED")
+                self.assertEqual(out.getvalue(),"")
+
+    def test_doctor_numeric_lookup_limit_is_explicit_and_consistent(self):
+        x={"offline":{"registered":83,"node_on_path":True},"catalog_available":True,"catalog_status":"ready","bridge_present":False,
+           "total":2,"executable":2,"references":0,"registry":{"record_identity_status":"checked",
+           "record_valid_id_rows":2,"record_distinct_valid_ids":2,"record_invalid_id_rows":0,
+           "record_duplicate_surplus_rows":0,"record_invalid_identity_rows":0,
+           "record_ids_above_numeric_lookup":1,"numeric_lookup_max_ascii_digits":18}}
+        _,out=self.run_doctor(["--summary"],x)
+        self.assertIn("Numeric lookup (18 digits): 1 distinct record IDs above limit",out)
+        for bad in (3,True,None):
+            x["registry"]["record_ids_above_numeric_lookup"]=bad
+            _,out=self.run_doctor(["--summary"],x)
+            self.assertIn("Numeric lookup: unknown",out)
+
 if __name__=="__main__":unittest.main()

@@ -23,7 +23,7 @@ APP = ROOT / "app"
 ACTIVATED = ROOT / "activated"
 
 
-def rows(sql, args=()):
+def rows(sql, args=(), *, required_tables=()):
     if not DB.is_file() or DB.resolve() != DB:
         raise Refusal("CATALOG_UNAVAILABLE", "Restore the verified body for registry records. Offline ULTRA tools remain available.", 4)
     with_db = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True, timeout=5)
@@ -31,6 +31,11 @@ def rows(sql, args=()):
     try:
         with_db.execute("PRAGMA trusted_schema=OFF")
         with_db.execute("PRAGMA query_only=ON")
+        if required_tables:
+            with_db.execute("BEGIN")
+            kinds = dict(with_db.execute("SELECT name,type FROM pragma_table_list WHERE schema='main'"))
+            if any(kinds.get(table) != "table" for table in required_tables):
+                raise sqlite3.DatabaseError("Required ordinary table missing")
         return [dict(r) for r in with_db.execute(sql, args)]
     finally:
         with_db.close()
@@ -298,6 +303,12 @@ def main():
             else:
                 print("Record IDs: unknown")
                 print("Malformed record identities: unknown")
+            above = registry.get("record_ids_above_numeric_lookup")
+            digits = registry.get("numeric_lookup_max_ascii_digits")
+            if base_checked and type(digits) is int and digits == 18 and type(above) is int and 0 <= above <= distinct_ids:
+                print(f"Numeric lookup ({digits} digits): {above} distinct record IDs above limit")
+            else:
+                print("Numeric lookup: unknown")
             row_count, matched, missing = (registry.get(k) for k in
                 ("rows", "identity_matched_rows", "identity_unmatched_or_ambiguous_rows"))
             identity_checked = (catalog in ("ready", "present") and registry.get("identity_status") == "checked"
@@ -346,7 +357,7 @@ def main():
         else:
             sql, key = "SELECT * FROM records WHERE name COLLATE BINARY=? ORDER BY idx", a.name
         try:
-            payload = json.dumps(rows(sql, (key,)), ensure_ascii=True, allow_nan=False)
+            payload = json.dumps(rows(sql, (key,), required_tables=("records",)), ensure_ascii=True, allow_nan=False)
         except (sqlite3.Error, OSError, TypeError, ValueError):
             raise Refusal("CATALOG_QUERY_FAILED", "Catalog record could not be represented as JSON.", 4) from None
         print(payload)
