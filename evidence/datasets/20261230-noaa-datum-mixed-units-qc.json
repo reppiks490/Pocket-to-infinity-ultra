@@ -1,0 +1,146 @@
+{
+  "observed_at": "2026-12-30T04:52:00Z",
+  "purpose": "Prevent interval hours from being interpreted as water heights and preliminary observations from being treated as verified.",
+  "reference_docs": [
+    "https://tidesandcurrents.noaa.gov/datums.html",
+    "https://api.tidesandcurrents.noaa.gov/api/dev/responseHelp.html"
+  ],
+  "receipts": [
+    {
+      "route": "noaa_coops.datums",
+      "input_sha256": "67250f624cc5425448d4b295aae624f1b7ac8077fb14189a34395a65b3c57b2f",
+      "result_sha256": "c28230fffb324bf67ee02c40ee8f51139b8ab4f7764cf4590d12494a7cb6b049",
+      "request_id": "b8809995-3a08-44e3-a241-d31329cb9cf5",
+      "source_url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric",
+      "records": {
+        "accepted": "Apr 17 2003",
+        "epoch": "1983-2001",
+        "units": "meters",
+        "datums": [
+          {
+            "name": "STND",
+            "description": "Station Datum",
+            "value": 0
+          },
+          {
+            "name": "MHHW",
+            "description": "Mean Higher-High Water",
+            "value": 3.602
+          },
+          {
+            "name": "MHW",
+            "description": "Mean High Water",
+            "value": 3.416
+          },
+          {
+            "name": "DTL",
+            "description": "Mean Diurnal Tide Level",
+            "value": 2.712
+          },
+          {
+            "name": "MTL",
+            "description": "Mean Tide Level",
+            "value": 2.792
+          },
+          {
+            "name": "MSL",
+            "description": "Mean Sea Level",
+            "value": 2.773
+          },
+          {
+            "name": "MLW",
+            "description": "Mean Low Water",
+            "value": 2.168
+          },
+          {
+            "name": "MLLW",
+            "description": "Mean Lower-Low Water",
+            "value": 1.822
+          },
+          {
+            "name": "GT",
+            "description": "Great Diurnal Range",
+            "value": 1.78
+          },
+          {
+            "name": "MN",
+            "description": "Mean Range of Tide",
+            "value": 1.248
+          },
+          {
+            "name": "DHQ",
+            "description": "Mean Diurnal High Water Inequality",
+            "value": 0.186
+          },
+          {
+            "name": "DLQ",
+            "description": "Mean Diurnal Low Water Inequality",
+            "value": 0.346
+          },
+          {
+            "name": "HWI",
+            "description": "Greenwich High Water Interval (in hours)",
+            "value": 7.535
+          },
+          {
+            "name": "LWI",
+            "description": "Greenwich Low Water Interval (in hours)",
+            "value": 0.848
+          },
+          {
+            "name": "NAVD88",
+            "description": "North American Vertical Datum of 1988",
+            "value": 1.804
+          }
+        ],
+        "OrthometricDatum": "NAVD88"
+      }
+    },
+    {
+      "route": "noaa_coops.latest_water_level",
+      "input_sha256": "67250f624cc5425448d4b295aae624f1b7ac8077fb14189a34395a65b3c57b2f",
+      "result_sha256": "ee5a1e17d9fe2955ba2200bf5e9f39f674da6ecd5a2c0caf16852f325e1bc9a7",
+      "request_id": "4054c3f0-4bed-4c54-a77c-c2a3c1c141ac",
+      "source_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest&datum=MLLW&station=9414290&product=water_level&application=PocketPublicRead&time_zone=gmt&units=metric&format=json",
+      "records": [
+        {
+          "t": "2026-12-30 04:42",
+          "v": "0.874",
+          "s": "0.119",
+          "f": "0,0,0,0",
+          "q": "p"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "provider_station": true,
+    "diurnal_range": true,
+    "mean_range": true,
+    "metric_datum": true,
+    "qc_preliminary": true,
+    "four_flags": true,
+    "invalid_station_refused": true,
+    "mixed_units_detected": true
+  },
+  "derived": {
+    "HWI_hours": 7.535,
+    "LWI_hours": 0.848,
+    "station_datum_meters": 0,
+    "MLLW_meters_above_station_datum": 1.822,
+    "latest_meters_above_MLLW": 0.874,
+    "latest_meters_above_station_datum": 2.696,
+    "quality": "preliminary—not verified",
+    "observation_utc": "2026-12-30 04:42"
+  },
+  "negative": {
+    "route": "noaa_coops.latest_water_level",
+    "station": "invalid",
+    "result": "INVALID_ARGUMENT"
+  },
+  "limitations": [
+    "The top-level datum units refer to elevations, not HWI/LWI. Consumers must distinguish row units.",
+    "Source quality flags retained; no institutional verification claimed.",
+    "No new route or live deployment."
+  ]
+}
