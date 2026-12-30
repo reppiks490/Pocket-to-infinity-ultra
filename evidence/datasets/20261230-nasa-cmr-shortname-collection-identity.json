@@ -1,0 +1,81 @@
+{
+  "date_utc": "2026-12-30",
+  "scope": "NASA CMR public collection metadata, exact collection identity and historical coverage labels only. Not current observations, geographic image data, granule access, downloads or guarantees of coverage.",
+  "receipts": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "nasa_cmr.collection_by_short_name",
+      "attempted": true,
+      "input_sha256": "7526afc9aa4eac9efa04ae4eb777dbea7e94752487c52a2a1ad6d49ae0276d01",
+      "result_sha256": "58ad02aa5a8c6fee492a9bcd9776d9b08821418a7db98f4d4b245ba6012311ca",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 220,
+      "request_id": "75eb0eb1-0a2e-48c2-b7ee-c6cb61801798",
+      "result": {
+        "source_url": "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=MOD11A1&page_size=2",
+        "source_provider": "cmr.earthdata.nasa.gov",
+        "records": [
+          {
+            "id": "C1748058432-LPCLOUD",
+            "short_name": "MOD11A1",
+            "version_id": "061",
+            "title": "MODIS/Terra Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid V061",
+            "data_center": "LPCLOUD",
+            "time_start": "2000-02-24T00:00:00.000Z",
+            "time_end": "2026-12-01T23:59:59.000Z"
+          }
+        ],
+        "returned_count": 1
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "nasa_cmr.collection_metadata",
+      "attempted": true,
+      "input_sha256": "25eaed14c122f14cb3e531763fe707053b25526b799103abdea8488374e114b9",
+      "result_sha256": "4d321af7f9a445748d4a19c65e4d355a79ee433551ef16d1e8c3c0705ff4e378",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 84,
+      "request_id": "d616a6b3-fc6f-485f-94b2-4b2668e7ae20",
+      "result": {
+        "source_url": "https://cmr.earthdata.nasa.gov/search/collections.json?concept_id=C1748058432-LPCLOUD&page_size=1",
+        "source_provider": "cmr.earthdata.nasa.gov",
+        "records": [
+          {
+            "id": "C1748058432-LPCLOUD",
+            "short_name": "MOD11A1",
+            "version_id": "061",
+            "title": "MODIS/Terra Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid V061",
+            "data_center": "LPCLOUD",
+            "time_start": "2000-02-24T00:00:00.000Z",
+            "time_end": "2026-12-01T23:59:59.000Z"
+          }
+        ],
+        "returned_count": 1
+      }
+    }
+  ],
+  "negative": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "REFUSED",
+    "route": "nasa_cmr.collection_metadata",
+    "attempted": false,
+    "detail": "Invalid public query identifier"
+  },
+  "checks": {
+    "exact_collection_identity": true,
+    "exact_short_name": true,
+    "versions_preserve_leading_zero": true,
+    "all_projected_fields_match": true,
+    "temporal_metadata_order": true,
+    "granule_identifier_refused": true
+  }
+}
