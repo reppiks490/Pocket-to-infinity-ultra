@@ -164,7 +164,16 @@ export async function workflow(steps){
    args[k]=r[field]
   }
   plan(id,args)
-  const incoming=links.filter(l=>l.field==='values').map(l=>clocks[l.from]).filter(Boolean)
+  const clockByKey=Object.fromEntries(links.filter(l=>l.field==='values'||l.field==='before').map(l=>[l.k,clocks[l.from]]))
+  const incoming=Object.values(clockByKey).filter(Boolean)
+  if(['sensor.triaxial','signal.calibrate','spectrum.coherence'].includes(id)){
+   for(const other of incoming.slice(1)){
+    const first=incoming[0]
+    requireValue(Math.abs(first.sampleRate/other.sampleRate-1)<=1e-6 &&
+      (!first.times||!other.times||first.times.length===other.times.length&&first.times.every((v,i)=>v===other.times[i])),
+      'Synchronize linked recordings before comparison.')
+   }
+  }
   for(const clock of incoming){
    if(id!=='signal.resample'&&own(args,'sampleRate')){
     requireValue(clock.uniform,'Regularize the recording before using a uniform sample rate.')
@@ -178,10 +187,11 @@ export async function workflow(steps){
   const {result,receipt}=prior??await dispatch(id,args)
   bytes+=new TextEncoder().encode(JSON.stringify(result)).length
   requireValue(bytes<=8_000_000,'Workflow exceeds 8 MB. Split the steps.')
-  let clock=incoming[0]
+  let clock=id==='signal.warp'?clockByKey.reference:clockByKey.values??incoming[0]
   if(id==='sensor.read')clock=result
   if(id==='lab.report')clock={uniform:true,sampleRate:result.clock.sampleRate,times:result.times}
   if(id==='signal.resample')clock={uniform:true,sampleRate:args.sampleRate,times:result.times}
+  if(id==='signal.integrate')clock={...entries.get('sensor.clock').run({times:args.times}),times:args.times}
   if(id==='signal.decimate')clock={uniform:true,sampleRate:result.sampleRate,times:clock?.times?.filter((_,i)=>i%args.factor===0)}
   clocks.push(clock)
   results.push(result)

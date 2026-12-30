@@ -74,6 +74,7 @@ function parse({csv,separator,header,channel,timeColumn,sampleRate}){
  const t=rows.map((_,i)=>timeColumn===undefined?i/sampleRate:read(timeColumn,i))
  need(y.every(v=>Math.abs(v)<=1e9)&&t.every(v=>Math.abs(v)<=1e12),'Measurement or time outside supported range.')
  const clock=timing(t)
+ if(sampleRate!==undefined)clock.sampleRate=sampleRate
  need(clock.sampleRate>=1e-6&&clock.sampleRate<=1e8,'Sample rate outside supported range.')
  return {values:y,times:t,columns:names||rows[0].map((_,i)=>'Column '+(i+1)),...clock}
 }
@@ -122,7 +123,8 @@ function power({values:x,times:t,maxGap}){
  let delivered=0,returned=0,covered=0,excluded=0
  for(let i=1;i<t.length;i++){
   const dt=t[i]-t[i-1],a=x[i-1],b=x[i]
-  if(dt>maxGap){excluded+=dt;continue}
+  const tolerance=Math.min(1e-4*maxGap,2*Number.EPSILON*Math.max(Math.abs(t[i]),Math.abs(t[i-1]),maxGap))
+  if(dt>maxGap+tolerance){excluded+=dt;continue}
   covered+=dt
   if(a>=0&&b>=0)delivered+=(a+b)*dt/2
   else if(a<=0&&b<=0)returned-=(a+b)*dt/2
@@ -138,7 +140,7 @@ function power({values:x,times:t,maxGap}){
 function axes({x,y,z}){
  need(x.length===y.length&&y.length===z.length,'Align all three axes first.')
  const v=x.map((a,i)=>Math.hypot(a,y[i],z[i])),peak=Math.max(...v)
- const means=[x,y,z].map(c=>sum(c)/c.length)
+ const means=[x,y,z].map(c=>c[0]+sum(c.map(v=>v-c[0]))/c.length)
  return {values:v,peak,peakIndex:v.indexOf(peak),vectorRms:Math.sqrt(sum(v.map(a=>a*a))/v.length),
   dynamicRms:Math.sqrt(sum([x,y,z].map((a,j)=>sum(a.map(b=>(b-means[j])**2))))/v.length),axisMeans:means}
 }

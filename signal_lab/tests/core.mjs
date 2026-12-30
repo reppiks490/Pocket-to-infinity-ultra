@@ -78,3 +78,18 @@ assert.equal((await workflow([step('sensor.read',irregular),
  step('signal.resample',{values:ref(0),times:ref(0,'times'),sampleRate:fs,maxGap:.01}),psd])).result.binWidth,.25)
 if(process.argv.includes('--proof'))console.log(JSON.stringify({examples:proofs,synthetic:{samples:n,sampleRate:fs,injectedHz:[32,81],spike:150,repaired:r.indices,peaks:r.peaks,receipt}},null,2))
 else console.log('Core passed • '+proofs.length+' schemas, receipts, repeatability, type + clock checks, 8,192-row report, interpolation and chain failures')
+const a=step('sensor.read',describe('lab.report').example.source)
+const b=step('sensor.read',{...a.args,sampleRate:16})
+for(const pair of [{values:ref(0),reference:ref(1)},{reference:ref(1),values:ref(0)}]){
+ const warped=[a,b,step('signal.warp',{...pair,radius:1})]
+ await assert.rejects(workflow([...warped,step('spectrum.psd',{values:ref(2),sampleRate:32})]),/rate differs/)
+ await workflow([...warped,step('spectrum.psd',{values:ref(2),sampleRate:16})])
+}
+await assert.rejects(workflow([a,b,step('sensor.triaxial',{x:ref(0),y:ref(1),z:ref(0)})]),/Synchronize/)
+await assert.rejects(workflow([read,step('sensor.read',source(times.map(t=>t+10))),
+ step('spectrum.coherence',{values:ref(0),reference:ref(1),sampleRate:fs})]),/Synchronize/)
+const regular=await dispatch('signal.resample',{times:Array.from({length:101},(_,i)=>i/10),values:Array(101).fill(5),sampleRate:10,maxGap:.1})
+assert.equal(regular.result.values.length,101)
+await assert.rejects(dispatch('signal.resample',{values:[2,3],times:[9e11,9e11+.003],sampleRate:6000,maxGap:.01}),/precision/)
+await assert.rejects(workflow([step('signal.integrate',{times:dirty,values:times}),
+ step('spectrum.psd',{values:ref(0),sampleRate:fs})]),/Regularize/)

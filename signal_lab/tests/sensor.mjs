@@ -62,3 +62,8 @@ assert.deepEqual(rails.runs,[{rail:'high',start:0,endExclusive:2},{rail:'low',st
 const shift=fn.cusum({values:[2,2,-2,-2],baseline:0,scale:1,limit:3,allowance:.5})
 assert.deepEqual(shift.crossings,[{index:1,direction:'up',score:3},{index:3,direction:'down',score:-3}])
 console.log('Sensor checks passed • tables, clocks, levels, stability, load cycles, energy, axes, saturation, changes')
+const meter=fn.energy({values:Array(101).fill(3600),times:Array.from({length:101},(_,i)=>i/10),maxGap:.1})
+near(meter.netWh,10)
+const fixed=Array(8192).fill(1e9-.07)
+assert.equal(fn.triaxial({x:fixed,y:fixed,z:fixed}).dynamicRms,0)
+assert.equal(fn.read({csv:'1\n2\n3\n4',header:false,separator:'comma',channel:0,sampleRate:1e8}).sampleRate,1e8)

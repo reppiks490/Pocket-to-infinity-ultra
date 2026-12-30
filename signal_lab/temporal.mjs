@@ -302,6 +302,7 @@ export const temporal = [
       for (let j = 0; j < n; j++) {
         const t = Math.min(end, start + j / fs)
         check(!j || t > times[j - 1], 'timestamp precision too low for requested grid')
+        check(!j || Math.abs((t - times[j - 1]) * fs - 1) <= .001, 'grid precision too low, subtract start time')
         times.push(t)
         while (ts[k] < t) k++
         const w = (t - ts[k - 1]) / (ts[k] - ts[k - 1])
