@@ -24,6 +24,7 @@ def encode_response(value):
     # The adapter already owns the read; bound our additional serialization
     # work and require ordinary JSON values, never coerced object keys.
     budget = 8000
+    minimum_chars = 0
     pending = [(value, 0)]
     while pending:
         item, depth = pending.pop()
@@ -32,7 +33,11 @@ def encode_response(value):
         budget -= 1
         if budget < 0:
             raise PayloadLimit()
+        # JSON cannot encode these values in fewer characters than this
+        # conservative lower bound (escaping/indentation only adds length).
+        minimum_chars += 1
         if type(item) is str:
+            minimum_chars += len(item) + 1
             if len(item) > 8000:
                 raise PayloadLimit()
         elif type(item) is dict:
@@ -42,6 +47,9 @@ def encode_response(value):
                 if type(key) is not str:
                     raise ValueError("nontext response key")
                 if len(key) > 8000:
+                    raise PayloadLimit()
+                minimum_chars += len(key) + 3
+                if minimum_chars > 8000:
                     raise PayloadLimit()
                 pending.append((child, depth + 1))
         elif type(item) is list:
@@ -55,6 +63,8 @@ def encode_response(value):
                 raise PayloadLimit()
         elif type(item) not in (float, bool, type(None)):
             raise ValueError("non-JSON response value")
+        if minimum_chars > 8000:
+            raise PayloadLimit()
     parts=[]; length=0
     for part in json.JSONEncoder(indent=1, ensure_ascii=True, allow_nan=False).iterencode(value):
         length += len(part)

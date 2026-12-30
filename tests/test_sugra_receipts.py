@@ -177,4 +177,14 @@ class ConnectorReceipts(unittest.TestCase):
                 m.encode_response({"number":10**9000})
             encoder.assert_not_called()
         self.assertIn("123",m.encode_response({"number":123}))
+    def test_minimum_combined_text_budget_before_encoder(self):
+        with patch.object(m.json,"JSONEncoder") as encoder:
+            for value in (["a"*4000,"b"*4000],{"a"*4000:"b"*4000}):
+                with self.assertRaises(m.PayloadLimit):m.encode_response(value)
+            encoder.assert_not_called()
+        value={"text":"a"*7970}
+        encoded=m.encode_response(value)
+        self.assertLessEqual(len(encoded),8000)
+        self.assertEqual(json.loads(encoded),value)
+
 if __name__=="__main__": unittest.main()
