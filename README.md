@@ -1,6 +1,6 @@
 # Pocket to Infinity — ULTRA
 
-Private vault + brain for Pocket to Infinity: a portable capability layer
+Source repository + brain for Pocket to Infinity: a portable capability layer
 any AI model can pick up and invoke per task. **AI models: read
 [HANDOFF.md](HANDOFF.md) first — start there.**
 

@@ -60,3 +60,35 @@ Extra args (`-- --some-arg x`, plain) pass through; by-name lookup works;
   entrypoint type (service/binary/JS) needs a new runner branch + vet.
 - Slow smokes: openbb ~40s, vectorbt ~20s — keep default timeout ≥300s
   for full sweeps.
+
+## Hardening addendum (2026-12-30)
+
+Base source commit: `4817512a95f8b2997182c30ae8e22b25722d3fc2`.
+
+The checked-in source now puts `invoke --run` behind a fail-closed Linux
+Bubblewrap boundary. It requires `bwrap`, disables networking and Linux
+capabilities, creates a PID/IPC/UTS namespace, exposes OS runtime files
+read-only, exposes only the selected `activated/<item>` directory read-only,
+and gives the smoke a private writable HOME and TMPDIR inside that item.
+The child receives a fixed environment allowlist; host keys, tokens, proxies,
+the host HOME, and arbitrary caller arguments are excluded. CPU time, open
+file count, core dumps, and captured output are bounded. JSON receipts contain
+the smoke script SHA-256 and output digests, not raw output; they state
+`trading_authorized:false` and `external_actions:false`.
+
+Registry paths now support absolute archive paths and project-relative paths.
+The interpreter must resolve to a Python executable; smoke symlinks and path
+escapes are rejected; HOME must remain inside the activation item. A source
+checkout without the archive body now returns an actionable restore message.
+
+Verification on this checkout: `python3 -m py_compile pocket.py
+tests/test_pocket_invoke.py` and `python3 -m unittest discover -s tests -v`
+passed (8 tests). The tests used only small synthetic scripts authored in the
+test suite. They verified both registry shapes, traversal and symlink refusal,
+parent-key scrubbing, host-file isolation, lack of non-loopback interfaces,
+timeout cleanup, output bounds, argument refusal, and the missing-registry message. No
+downloaded Pocket package was installed, imported, built, or executed here.
+The archive body and registry are not present in this Git checkout, so the
+historical 110 activated records were not rerun under the stronger sandbox.
+Bubblewrap is now a runtime prerequisite for `--run`; without it, invocation
+fails closed with exit 3.

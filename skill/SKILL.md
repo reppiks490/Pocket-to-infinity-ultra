@@ -51,14 +51,21 @@ needs EDGAR_IDENTITY; OpenBB ALWAYS scrubbed env (harvests *_API_KEY), gov/publi
 Large installs: set TMPDIR off /tmp.
 
 ## invoke exec (ULTRA Phase 4, verified 2026-12-29)
-`pocket.py invoke <idx|name> [--run] [--timeout SECONDS] [-- entrypoint-args...]`
+`pocket.py invoke <idx|name> [--run] [--timeout SECONDS]`
 - No `--run`: registry record + `exec.runnable` + normalized entrypoint.
-- `--run`: executes the activated venv smoke entrypoint for BOTH registry shapes
-  (wave1 `activated_venv`, U1+ `python_venv`) — all 110 activated records / 30 venvs
-  verified exit 0. Scrubbed env only (PATH/HOME/LANG/TMPDIR/XDG_CACHE_HOME/
-  PYTHONNOUSERSITE/PYTHONDONTWRITEBYTECODE; no keys/proxies inherited), HOME+TMPDIR
-  under activated/<name>/ on home disk, stdin closed, process-group kill on timeout
-  (default 300s). Paths must lexically sit under activated/.
+- `--run`: executes only the fixed activated-venv smoke entrypoint for BOTH
+  registry shapes (wave1 `activated_venv`, U1+ `python_venv`); caller arguments
+  are refused. The current runner requires bubblewrap, disables networking and
+  Linux capabilities, exposes the selected activation tree read-only, and
+  mounts only its private HOME/TMPDIR as writable. It passes a fixed allowlist
+  environment with no keys, tokens, proxies, or host HOME; limits CPU time,
+  open files, and captured output; and kills the process group on timeout.
+  The JSON result records the smoke SHA-256, outcome, sandbox mode, and output
+  digests without returning potentially sensitive stdout/stderr. Paths and
+  symlink targets are checked under activated/. If bubblewrap is unavailable,
+  the run is refused. The historical 110-record / 30-venv pass was recorded
+  before this stronger sandbox and must be repeated after the archive body is
+  restored to claim the new runner against those packages.
 - Refusals (exit 3, `run_refusal` with exact registry blocker): quarantined/blocked
   (mlfinlab 7879 proprietary-license hard block, evilginx2 7887 phishing never),
   muse-native/public-API items (route via Muse/public API, not venv exec), and
