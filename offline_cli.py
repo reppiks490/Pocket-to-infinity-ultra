@@ -73,7 +73,7 @@ def node_runtime():
     return str(binary)
 
 
-def local(name, args=None):
+def request_local(name, args=None):
     manifest()
     node = node_runtime()
     if not node:
@@ -94,8 +94,13 @@ def local(name, args=None):
         raise Refusal("DEADLINE_EXCEEDED", "Local runtime stopped.", 124) from None
     except (ValueError, OSError):
         raise Refusal("RUNTIME_UNAVAILABLE", "Check Node.js 22+ and the offline source manifest.", 4) from None
+    return output, result.returncode if result.returncode in (0, 3) else 4
+
+
+def local(name, args=None):
+    output, code = request_local(name, args)
     print(json.dumps(output, ensure_ascii=True, allow_nan=False))
-    return result.returncode if result.returncode in (0, 3) else 4
+    return code
 
 
 def configure(sub):

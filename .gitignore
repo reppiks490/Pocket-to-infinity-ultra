@@ -1,22 +1,29 @@
-# Local body, verification scratch and external runtime state
-/index/
+__pycache__/
+*.py[cod]
+
+# Keep local state, downloads and credentials outside source control.
 /activated/
-/references/
 /app/
+/index/
+/references/
+/ultra/tmp/
+.env
+.env.*
+*.env
+*.gpg
+*.pem
+*.key
+*.sqlite*
+*.tar.zst*
+*.part[0-9]*
+
+# Local body, verification scratch and external runtime state
 /downloads/
 /parts/
 /.pocket-*/
 /.audit-*/
-/ultra/tmp/
-*.sqlite*
-*.part[0-9]*
 *.tar.zst
 *.tar.gz
 **/__pycache__/
-*.py[cod]
-.env
-.env.*
 secrets/*.env
 secrets/*.gpg
-*.key
-*.pem

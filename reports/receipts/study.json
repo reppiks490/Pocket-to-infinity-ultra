@@ -1,0 +1,82 @@
+{
+  "route": "study.forecast_review",
+  "mode": "execute",
+  "trading_authorized": false,
+  "production_write_authorized": false,
+  "paid_call_authorized": false,
+  "input_sha256": "3182c2e7e819dcfaf2b9066f1034ad08a1df2bd5fe1e265407ed09242339edb2",
+  "contract_sha256": "7c9f2a21d0247e3cc6d9414087f0178b80221397b3c5b48eae0989ff822d92bc",
+  "steps": [
+    "research.delayed_pool",
+    "research.revision_impact",
+    "research.block_gain",
+    "research.reality_check"
+  ],
+  "attempted": true,
+  "status": "EXECUTED",
+  "result": {
+    "weights_at_end": [
+      0.6224593312018546,
+      0.37754066879814546
+    ],
+    "mae_first": 0.6096925835997682,
+    "revision": {
+      "first_gain": 1.2653074164002318,
+      "final_gain": 1.0790777507993046,
+      "winner_reversed": false,
+      "changed_sign_at": [
+        3,
+        5
+      ],
+      "mean_revision": 0.625,
+      "mean_absolute_revision": 0.875
+    },
+    "uncertainty": {
+      "mae_gain": 1.0790777507993046,
+      "percentile_95": [
+        0.06377033439907276,
+        1.9221925835997682
+      ],
+      "draws": 500,
+      "block": 2
+    },
+    "selection": {
+      "gains": [
+        0.375,
+        1.375,
+        1.0790777507993046
+      ],
+      "best_indices": [
+        1
+      ],
+      "max_positive_gain": 1.375,
+      "adjusted_p": 0.001996007984031936,
+      "draws": 500,
+      "block": 2
+    },
+    "steps": [
+      {
+        "route": "research.delayed_pool",
+        "result_sha256": "f1d19526e7cc148cea7ccee1f4ade99c4a366f99192b20c54c4c6d2b4e2a57e0",
+        "input_sha256": "3cca0f55c1a2f3e768c4553cd552ac938aedc1777e2e451de2bace1cdef6eddd"
+      },
+      {
+        "route": "research.revision_impact",
+        "result_sha256": "eecd3511f781171fc7d359aa45fbbd786c811d44e96a4fe61958b64b81303a95",
+        "input_sha256": "f984b60bff5c724c2467b1b3c57edc4f7a71f49fb73cde88d0339ac6d628675d"
+      },
+      {
+        "route": "research.block_gain",
+        "result_sha256": "ba726b80dd52d244b7b8761bda0a9bc736f63db92af5dbb284a2d02656df732c",
+        "input_sha256": "01edde2160f8ed937542b3a7fb84fed6595e7285ddce6d513a1ba2a3589b2784"
+      },
+      {
+        "route": "research.reality_check",
+        "result_sha256": "4443f9277ca27d11b0f0d6d8d62ee2b1329a13b8a0ea64dc3a15b3405e19c8c5",
+        "input_sha256": "075a43c36ac9c0488fd33cade08408f674adfc39e3ab890b2a54164bda0afccb"
+      }
+    ]
+  },
+  "result_sha256": "28ac8f7e4d264c53867cc0bc4742419405378f7982c7aba349be11756cf850c5",
+  "plan_sha256": "7e0a70bb0d1e903d2fef995a16070e782397006d5914737e1920f8353d54cfe3"
+}

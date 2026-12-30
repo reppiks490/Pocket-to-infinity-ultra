@@ -15,12 +15,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class Pocket(unittest.TestCase):
     def setUp(self):
-        temp = tempfile.TemporaryDirectory(dir=os.getenv("TMPDIR") or Path.home())
+        temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name) / "Pocket copy"
         self.root.mkdir()
         for name in ("pocket.py", "activation.py", "offline_cli.py", "skill_audit.py", "readiness.py"):
             shutil.copyfile(ROOT / name, self.root / name)
+        (self.root / "ultra").mkdir()
+        for source in ROOT.joinpath("ultra").glob("*.py"):
+            shutil.copyfile(source, self.root / "ultra" / source.name)
+        for name in ("REPORT-PHASE1-U1.md", "phase2-gateway-unlocks.md", "phase3-frontier-top50.md", "phase3-frontier-wave2.md", "wave-u2-laneA.json", "wave-u2-laneB.json", "wave-u2-laneC.json"):
+            shutil.copyfile(ROOT / "ultra" / name, self.root / "ultra" / name)
         (self.root / "reports").mkdir()
         report = "REPORT-ACTIVATION-WAVE-U2.md"
         shutil.copyfile(ROOT / "reports" / report, self.root / "reports" / report)
@@ -49,7 +54,7 @@ class Pocket(unittest.TestCase):
         INSERT INTO records VALUES(100,'local','bound.local','hello','offline',NULL,'ready');
         INSERT INTO records VALUES(101,'remote','bound.remote','hello','public',NULL,'ready');
         """)
-        act = self.root / "activated/example"
+        act = self.root / "activated/duckdb"
         (act / "venv/bin").mkdir(parents=True)
         (act / "venv/pyvenv.cfg").write_text("home = "+str(Path(sys.executable).resolve().parent)+"\n")
         (act / "venv/bin/python").symlink_to(sys.executable)
@@ -62,7 +67,11 @@ assert os.path.dirname(os.environ['TMPDIR']) == os.getcwd()
 assert sys.stdin.read() == ''
 print('fixture-success')
 """)
-        self.ep = {"type": "python_venv", "python": "activated/example/venv/bin/python", "smoke": "activated/example/smoke.py"}
+        (act / "requirements.lock.txt").write_text("# synthetic\n")
+        wave1 = act.with_name("vectorbt")
+        shutil.copytree(act, wave1, symlinks=True)
+        self.ep = {"type": "python_venv", "wave": "ULTRA-U1", "package": "duckdb",
+                   "lockfile": "activated/duckdb/requirements.lock.txt", "python": "activated/duckdb/venv/bin/python", "smoke": "activated/duckdb/smoke.py"}
         def row(idx, status="invocable_now", name=None, ep=None):
             entry = self.ep if ep is None else ep
             name = name or "item"+str(idx)
@@ -72,8 +81,9 @@ print('fixture-success')
             c.commit()
         self.row = row
         row(1)
-        row(2, "invocable_now_activated_venv", ep=[{"type": "activated_venv", "smoke": str(self.script),
-                                                  "venv_python": str(act / "venv/bin/python")}])
+        row(2, "invocable_now_activated_venv", ep=[{"type": "activated_venv", "name": "vectorbt",
+                                                  "smoke": str(wave1 / "smoke.py"),
+                                                  "venv_python": str(wave1 / "venv/bin/python")}])
         row(3, "invocable_now_muse_native_or_connected")
         row(4, "public_api_no_key")
         row(5, "downloaded_quarantined_pending_vet_activation")
@@ -88,6 +98,8 @@ print('fixture-success')
         self.assertEqual(empty["sample_counts"], {"unknown": 20})
         self.assertEqual(empty["candidates"], 20)
         self.assertEqual(empty["dispatches"], 0)
+        self.assertTrue(empty["snapshot"]["ok"])
+        self.assertEqual(empty["snapshot"]["u2"]["pending_explicit_approval"], 0)
         self.body()
         self.row(9344, "downloaded_quarantined_pending_vet_activation")
         before = self.db.read_bytes()
@@ -100,12 +112,17 @@ print('fixture-success')
 
     def test_search_counts_get_without_body(self):
         d = self.cli("doctor")
-        self.assertIsNone(d["total"])
+        self.assertIsNone(d["registry"]["rows"])
+        self.assertEqual(d["registry"]["status"], "ABSENT")
         self.assertEqual(d["offline"]["registered"], 83)
-        self.assertEqual(len(self.cli("routes-list", "--invocable", "--limit", "200")), 83)
+        eligible = self.cli("routes-list", "--invocable", "--limit", "200")
+        self.assertEqual(len(eligible), 93)
+        self.assertEqual(len({r["name"] for r in eligible if r["name"].startswith("ultra.")}), 83)
+        self.assertEqual(len({r["name"] for r in eligible if r["name"].startswith("research.")}), 9)
+        self.assertIn("study.forecast_review", {r["name"] for r in eligible})
         self.assertEqual(self.cli("search", "ultra.validation.point")[0]["name"], "ultra.validation.point")
         self.assertEqual(self.cli("get", "1234", code=4)["error_code"], "CATALOG_UNAVAILABLE")
-        self.assertEqual(self.cli("routes-list", "--limit", "-1", code=3)["error_code"], "INVALID_LIMIT")
+        self.assertEqual(self.cli("routes-list", "--limit", "-1", code=2)["status"], "REFUSED")
         self.assertFalse((self.root / "index").exists())
 
     def test_intent_exec_and_bad_inputs(self):
@@ -118,8 +135,9 @@ print('fixture-success')
         r = self.cli("invoke", name, "--run", "--args", "-", stdin=args.encode())
         self.assertEqual(r["result"]["mae"], 1)
         self.assertTrue(r["offline"] and r["validated_output"])
-        for value in ('{"a":5,"a":6}', '{"actual":[1e309]}', '{', '{"actual":[1],"predicted":[]}', '[]'):
-            self.assertEqual(self.cli("execute", name, value, code=3)["status"], "REFUSED")
+        for value in ('{"a":5,"a":6}', '{"actual":[1e309]}', '{', '[]'):
+            self.assertEqual(self.cli("execute", name, value, code=2)["status"], "REFUSED")
+        self.assertEqual(self.cli("execute", name, '{"actual":[1],"predicted":[]}', code=3)["status"], "REFUSED")
         self.cli("execute", "ultra.unregistered", "{}", code=3)
 
     def test_component_refusal_and_legacy_independence(self):
@@ -134,10 +152,14 @@ print('fixture-success')
         before = self.db.read_bytes()
         info = self.cli("counts")
         self.assertEqual((info["total"], info["executable"], info["references"]), (12, 2, 10))
-        self.assertEqual(info["registry"]["distinct_valid_smoke_paths"], 1)
-        self.assertEqual(info["registry"]["classes"]["quarantined"], 1)
-        self.assertEqual(info["registry"]["classes"]["policy_blocked"], 2)
-        self.assertEqual([r["idx"] for r in self.cli("routes-list", "--invocable")], [1, 2, 3, 4])
+        registry = self.cli("doctor")["registry"]
+        self.assertEqual(registry["eligible_smoke_packages"], 2)
+        self.assertEqual(registry["by_state"]["quarantined"], 1)
+        self.assertEqual(registry["by_state"]["hard_block"], 2)
+        self.assertEqual(registry["by_state"]["host_required"], 1)
+        self.assertEqual(registry["by_state"]["public_read_required"], 1)
+        eligible = self.cli("routes-list", "--invocable")
+        self.assertEqual([r["idx"] for r in eligible if r.get("idx") is not None], [1, 2])
         self.assertEqual(self.cli("get", "item2")[0]["idx"], 2)
         self.assertEqual(self.cli("search", "item1")[0]["idx"], 1)
         self.assertEqual(before, self.db.read_bytes())
@@ -146,24 +168,30 @@ print('fixture-success')
         self.body()
         for i in [3, 4, 5, 6, 7, 8, 7879, 7887]:
             response = self.cli("invoke", str(i), "--run", code=3)
-            self.assertEqual(response["run_refusal"]["blocker"], "test condition")
+            self.assertTrue(response["run_refusal"]["refused"])
+            self.assertNotIn("test condition", json.dumps(response))
+            self.assertNotIn("run", response)
         self.cli("invoke", "unregistered", "--run", code=3)
         self.row(9, name="item1")
         self.cli("invoke", "item1", "--run", code=2)
-        self.cli("invoke", "1", "--run", "--timeout", "nan", code=3)
-        self.cli("invoke", "2", "--run", "--", "--arbitrary", code=3)
+        self.cli("invoke", "1", "--run", "--timeout", "nan", code=2)
+        for flag in ("--arbitrary", "--help", "--version", "--quiet"):
+            self.cli("invoke", "2", "--run", "--", flag, code=2)
         self.assertFalse((self.script.parent / "home").exists())
 
     def test_path_refusals(self):
         self.body()
         for i, patch in enumerate([{"home": str(self.root.parent)}, {"python": "/bin/true"},
-                {"python": "activated/else/venv/bin/python"}, {"smoke": "activated/example/../example/smoke.py"},
-                {"smoke": 5}, {"lockfile": "activated/example/missing"}], 15):
+                {"python": "activated/else/venv/bin/python"}, {"smoke": "activated/duckdb/../duckdb/smoke.py"},
+                {"smoke": 5}, {"lockfile": "activated/duckdb/missing"}], 15):
             self.row(i, ep={**self.ep, **patch})
             self.cli("invoke", str(i), "--run", code=4)
         home = self.script.parent / "home"
         home.symlink_to(self.root.parent)
-        self.cli("invoke", "1", "--run", code=4)
+        # HOME is never mounted from the activation tree, even when present.
+        self.script.write_text("from pathlib import Path\nassert Path.home() == Path('/work/home')\n"
+                               f"assert not Path({str(self.root)!r}).exists()\n")
+        self.assertTrue(self.cli("invoke", "1", "--run")["run"]["network_isolated"])
         home.unlink()
         original = self.script.with_suffix(".txt")
         self.script.rename(original)
@@ -174,12 +202,16 @@ print('fixture-success')
         self.body()
         for idx in ("1", "item2"):
             r = self.cli("invoke", idx, "--run")["run"]
-            self.assertEqual(r["output_sha256"]["stdout"], hashlib.sha256(b"fixture-success\n").hexdigest())
-            self.assertTrue(r["network_namespace"])
+            self.assertEqual(r["stdout_sha256"], hashlib.sha256(b"fixture-success\n").hexdigest())
+            self.assertTrue(r["network_isolated"])
         self.script.write_text("import time\ntime.sleep(12)\n")
-        self.assertTrue(self.cli("invoke", "1", "--run", "--timeout", ".05", code=124)["run"]["timed_out"])
+        self.assertTrue(self.cli("invoke", "1", "--run", "--timeout", "0.05", code=124)["run"]["timed_out"])
         self.script.write_text("print('x'*1200000)\n")
-        self.assertEqual(self.cli("invoke", "1", "--run", code=4)["run"]["stop_reason"], "output_limit")
+        stopped = self.cli("invoke", "1", "--run", code=125)["run"]
+        self.assertEqual(stopped["termination"], "OUTPUT_LIMIT")
+        self.assertTrue(stopped["stdout_truncated"])
+        self.assertEqual(stopped["stdout_bytes"], 65536)
+        self.assertNotIn("stdout", stopped)
 
     def test_original_bridge(self):
         self.body()
@@ -188,14 +220,32 @@ print('fixture-success')
         bridge = app / "MCPLaunch.py"
         bridge.write_text("""import sys,json,os
 assert 'HTTP_PROXY' not in os.environ and 'POCKET_PARENT_ONLY' not in os.environ
-arg=json.loads(sys.stdin.readlines()[2])['params']['arguments']
-print(json.dumps({'jsonrpc':'2.0','id':2,'result':{'structuredContent':arg}}))
+import hashlib
+init, notice, msg = [json.loads(line) for line in sys.stdin.readlines()]
+assert init['method']=='initialize' and notice['method']=='notifications/initialized'
+print(json.dumps({'jsonrpc':'2.0','id':1,'result':{'protocolVersion':init['params']['protocolVersion']}}))
+assert msg['method']=='tools/call' and msg['params']['name']=='pocket_execute'
+arg=msg['params']['arguments']
+assert arg['route'] in ('bound.local','bound.remote')
+if arg['route']=='bound.remote':
+    assert arg['mode']=='plan'
+run=arg['mode']=='execute'
+out=dict(arg, attempted=run, paid_call_authorized=False, trading_authorized=False,
+         production_write_authorized=False, status='EXECUTED' if run else 'READY_TO_TEST')
+if run:
+    out['result']=arg['arguments']
+    out['result_sha256']=hashlib.sha256(json.dumps(out['result'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
+content=[{'type':'text','text':json.dumps(out)}]
+print(json.dumps({'jsonrpc':'2.0','id':2,'result':{'content':content}}))
 """)
         self.assertEqual(self.cli("invoke", "100", "--run", "--args", '{"n":1}')["arguments"]["n"], 1)
         self.assertEqual(self.cli("invoke", "bound.remote")["mode"], "plan")
         self.assertEqual(self.cli("execute", "bound.local", "{}")["mode"], "execute")
+        bridge.write_text(bridge.read_text().replace(".hexdigest()", ".hexdigest()[::-1]"))
+        refused = self.cli("execute", "bound.local", "{}", code=3)
+        self.assertEqual(refused["status"], "REFUSED")
         bridge.write_text("print('not JSON')\n")
-        self.cli("routes", "hello", code=4)
+        self.cli("routes", "hello", code=3)
 
     def test_stdio_python_entry(self):
         msg = {"jsonrpc":"2.0", "method":"tools/list", "id":1}

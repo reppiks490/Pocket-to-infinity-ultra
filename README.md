@@ -1,29 +1,44 @@
-# Pocket to Infinity — ULTRA
+# Pocket to Infinity ULTRA
 
-**Start with [HANDOFF.md](HANDOFF.md).** Pocket combines a local tool registry, typed computations and an offline MCP server. The large artifact library and the catalog database are separate from this Git checkout. Their availability depends on the owner's current release snapshot.
+A portable research toolkit, local MCP server and read-only client for the Pocket registry. Read [HANDOFF.md](HANDOFF.md) before running an activation or importing data.
 
-## Use a fresh clone
+## Try a clean checkout
 
-The checkout includes **83 first-party offline tools**. Use a trusted Python 3.11+ and Node.js 22+ on PATH. No pip, npm, account, model or database setup is needed for the offline set.
+Python 3.11 or newer is sufficient for the nine built-in research operations and one composed workflow. No keys, database, installation, network or model subscription is required.
 
 ```sh
-python3 -I -B pocket.py doctor
-python3 -I -B pocket.py suggest "compare forecast accuracy using RMSE"
-python3 -I -B pocket.py get ultra.validation.point
-python3 -I -B pocket.py invoke ultra.validation.point --run --args '{"actual":[10,12],"predicted":[9,13]}'
-python3 -I -B pocket.py workflow - < examples/compare.json
-python3 -I -B pocket.py workflow - --run < examples/compare.json
+python3 -IB pocket.py counts
+python3 -IB pocket.py routes "delayed feedback"
+python3 -IB pocket.py get study.forecast_review
+python3 -IB pocket.py execute research.event_overlap '{"start":[0,1,4],"end":[2,3,5]}'
+python3 -IB pocket.py execute study.forecast_review - --plan < examples/forecast-review.json
+python3 -IB pocket.py execute study.forecast_review - < examples/forecast-review.json
 ```
 
-The example point forecast has mean absolute error 1, root mean squared error 1 and zero mean error. For host integration, launch `python3 -I -B /absolute/path/to/pocket.py mcp` over stdio. It exposes only the local computation gateways.
+The example compares competing forecasts against first releases and revised data. Read the [methods and limitations](reports/LOCAL-RESEARCH.md) before using its results. Configure a local MCP client to run an absolute Python path with arguments `-I`, `-B`, the absolute path to `pocket.py`, and `serve`. Use `pocket_discover` then `pocket_research`. This interface has no activation, trading, credential, file or provider tool.
 
-## Operate and verify
+## Combined offline tools
 
-- [Runtime guide, route counts, tests and limitations](reports/ULTRA-OFFLINE.md)
-- [Per-route execution evidence](reports/OFFLINE-SWEEP.json)
-- [Program queue](reports/ULTRA-PROGRAM.md) and [Wave U2 approval status](reports/REPORT-ACTIVATION-WAVE-U2.md)
-- [Quarantined archive restoration](reports/RESTORE-SAFETY.md) and [static skill inspection](reports/SKILL-AUDIT.md)
+Place a trusted Node.js 22+ on PATH for the [83 offline calculations](reports/ULTRA-OFFLINE.md). No npm packages are needed. The common `serve` server discovers both sets. The specialized `mcp` server supports the offline batch and workflow tools.
 
-Use `bash tests/verify.sh` on Linux with user/network namespaces, zstd and gzip. To inspect a restored registry sample without loading its code, run `python3 -I -B pocket.py queue --body /path/to/verified-copy`.
+```sh
+python3 -IB pocket.py doctor
+python3 -IB pocket.py suggest "compare forecast accuracy using RMSE"
+python3 -IB pocket.py get ultra.validation.point
+python3 -IB pocket.py invoke ultra.validation.point --run --args '{"actual":[10,12],"predicted":[9,13]}'
+python3 -IB pocket.py workflow - < examples/compare.json
+python3 -IB pocket.py workflow - --run < examples/compare.json
+```
 
-Keep keys in a credential vault. Never commit a local body, secrets, personal data or environment files. Do not use smoke checks to place orders or run live trading. Muse owns the daily lane.
+Expect MAE and RMSE of 1 and mean error of 0 for this point forecast. Run `bash tests/verify.sh` for the full Linux checks, then `python3 -IBS tests/check_combined.py` for MCP discovery, planning, execution and replay. Compare with [the combined results](reports/receipts/combined.json). To check a verified copy of the registry, use `python3 -IB pocket.py queue --body DIR`. The [static audit](reports/SKILL-AUDIT.md) and [inventory comparison](reports/SKILL-REVIEW.md) never authorize activation.
+
+## Optional components
+
+- [Queue](reports/QUEUE.md) reconciles the project reports without contacting providers or approving downloads.
+- [Skill review](reports/SKILL-REVIEW.md) compares untrusted local bundles without following instructions or running hooks.
+- [Archive verification](reports/RESTORE.md) checks locally supplied parts before restoring to an unused directory. The bulk archive and Muse registry are separate from this source checkout. No release assets were visible during integration.
+- [Invocation](reports/INVOKE-GUARDS.md) requires a reviewed local registry and activated package. The Linux runner requires Bubblewrap and libseccomp. U2 remains quarantined.
+- [W08 portable bridge](reports/LOCAL-RESEARCH.md) accepts a single known package fingerprint. Local calculations are executable. Public reads are plan-only through this bridge.
+- [Verification report](reports/ULTRA-INTEGRATION.md) covers reproducible tests, measurements, known limits and the branch reconciliation.
+
+Run `python3 -I -B -S -m unittest discover -s tests -v` for the local suite. The full Linux checks require a namespace-capable host with Bubblewrap, libseccomp and zstd. No test needs a real account.

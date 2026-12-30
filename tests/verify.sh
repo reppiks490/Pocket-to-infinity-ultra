@@ -6,9 +6,11 @@ cd "$(dirname "$0")/.."
 scratch="$(mktemp -d "$HOME/pocket-qa.XXXXXXXX")"
 trap 'rmdir "$scratch" 2>/dev/null || true' EXIT
 node_dir="$(dirname "$(command -v node)")"
-env -i HOME="$scratch" TMPDIR="$scratch" PATH="$node_dir:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 \
-  unshare --user --map-root-user --net bash -euo pipefail <<'ISOLATED'
-python3 -I -B -m unittest discover -s tests -v
+# The smoke tests themselves open Bubblewrap network namespaces. Running this
+# suite inside a second UID namespace would hide the root ownership of bwrap.
+clean=(env -i HOME="$scratch" TMPDIR="$scratch" PATH="$node_dir:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8)
+"${clean[@]}" python3 -I -B -S -m unittest discover -s tests -v
+"${clean[@]}" unshare --user --map-root-user --net bash -euo pipefail <<'ISOLATED'
 node offline/forge/test.mjs
 node offline/host.mjs manifest | cmp - offline/manifest.json
 node tests/sweep.mjs | python3 -I -B -c '

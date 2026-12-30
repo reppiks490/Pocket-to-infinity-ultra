@@ -6,7 +6,7 @@ The repository now includes the local scanner for queue item 5. It treats a supp
 
 ```sh
 python3 -B pocket.py vet-skills skill
-python3 -B pocket.py vet-skills skill --expect-sha256 31549c573f74841d2519a01824e450811f6e91002ef32ff95908cce6374379b1
+python3 -B pocket.py vet-skills skill --expect-sha256 f4528f49b0ec7ac18a45d70172c9f1e93b2fff68e168e827cd591a87a62058e0
 ```
 
 Pass a local directory to inspect the complete bundle, including hidden plugin manifests, hook configuration, MCP launch definitions and companion scripts. Passing an individual file limits coverage to that one file. Check the full tree before considering any adaptation. There is no clean-to-active transition.
@@ -48,4 +48,8 @@ env -i PATH=/usr/local/bin:/usr/bin:/bin HOME="$PWD/.audit-home" TMPDIR="$PWD/.a
 
 The earlier ECC and ruflo results belong to other snapshots. Their artifacts were absent here. No ECC re-vet, activation or registry-count change is claimed. No new third-party dependencies are required.
 
-The refreshed skill is pinned in the command above. Its repeat scan read one 7,671-byte document. The skill SHA-256 was 11656e1699940f327524504e9177a300bc46408633e51eecfb26a2b8551bab46. The scanner again requested manual review for credential terminology, network text and tool permissions. No files were skipped and none activated. See [the updated receipt](SKILL-SCAN.json).
+The earlier skill is recorded in SKILL-SCAN.json at revision d308856. Its repeat scan read one 7,671-byte document. The skill SHA-256 was 11656e1699940f327524504e9177a300bc46408633e51eecfb26a2b8551bab46. The scanner again requested manual review for credential terminology, network text and tool permissions. No files were skipped and none activated. See [the updated receipt](SKILL-SCAN.json).
+
+## Integrated checkout
+
+The command above pins the [integrated skill audit](receipts/skill-audit.json). One 3,693-byte skill was read and marked for review. The [line-level inventory](receipts/skill.json) records two contextual credential references. Both tools left activation disabled. See [inventory comparison](SKILL-REVIEW.md) when a bundle changes.

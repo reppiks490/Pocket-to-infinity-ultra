@@ -1,252 +1,282 @@
-"""Offline end-to-end tests using only generated release parts."""
-import gzip
+"""Local, generated tar streams only. No code from an archive is executed."""
+from __future__ import annotations
+
+from contextlib import redirect_stderr, redirect_stdout
 import hashlib
 import io
 import json
 import os
 from pathlib import Path
-import sqlite3
 import subprocess
 import sys
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import restore
 
 
-def digest(data):
+def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def tar_bytes(members):
-    data = io.BytesIO()
-    with tarfile.open(fileobj=data, mode="w", format=tarfile.PAX_FORMAT) as archive:
-        for path, value in members:
-            info = tarfile.TarInfo(path)
-            info.mode = 0o6777
-            if isinstance(value, tuple):
-                info.type, info.linkname = value
-                archive.addfile(info)
+def pack(records, fmt=tarfile.PAX_FORMAT):
+    b = io.BytesIO()
+    with tarfile.open(fileobj=b, mode="w", format=fmt) as tar:
+        for name, data, kind in records:
+            member = tarfile.TarInfo(name)
+            member.mode = 0o7777
+            member.type = kind
+            if kind == tarfile.REGTYPE:
+                member.size = len(data)
+                tar.addfile(member, io.BytesIO(data))
             else:
-                info.size = len(value)
-                archive.addfile(info, io.BytesIO(value))
-    return data.getvalue()
+                member.linkname = data
+                tar.addfile(member)
+    return b.getvalue()
 
 
-class RestoreTest(unittest.TestCase):
+FILE, DIR, LINK = tarfile.REGTYPE, tarfile.DIRTYPE, tarfile.SYMTYPE
+DATA = [("./", "", DIR), ("./assets/one", b"one", FILE), ("assets/", "", DIR),
+        ("bin/two", b"two", FILE), ("bin/alias", "../assets/one", LINK),
+        ("app/a.py", b"raise AssertionError('never run me')\n", FILE)]
+
+
+@unittest.skipUnless(sys.platform.startswith("linux") and Path(restore.ZSTD).is_file(),
+                     "Linux with host zstd required")
+class RestoreTests(unittest.TestCase):
     def setUp(self):
-        work = tempfile.TemporaryDirectory()
-        self.addCleanup(work.cleanup)
-        self.root = Path(work.name)
-        self.parts = self.root / "parts"
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name).resolve()
+        self.parts = self.base / "parts"
         self.parts.mkdir()
-        self.dest = self.root / "body"
+        self.dest = self.base / "restored"
         self.sums = self.parts / "SHA256SUMS"
+        self.install(pack(DATA))
 
-    def package(self, data, name="pocket.tar.gz", stem="part-", count=3):
-        self.lines = [digest(data) + "  " + name]
-        for i in reversed(range(count)):
-            cell = data[i * len(data) // count:(i + 1) * len(data) // count]
-            asset = f"{stem}{i}"
-            (self.parts / asset).write_bytes(cell)
-            self.lines.append(digest(cell) + " *" + asset)
-        self.write_lines(self.lines)
+    def install(self, raw, prefix="part-", bad_zstd=False):
+        compressed = (raw if bad_zstd else subprocess.run(
+            [restore.ZSTD, "-q", "-c"], input=raw, capture_output=True, check=True,
+            env=restore.ENV, cwd="/", timeout=10).stdout)
+        lines = [sha(compressed)+"  pocket.tar.zst"]
+        width = len(compressed)//3
+        for i, body in enumerate([compressed[:width], compressed[width:2*width], compressed[2*width:]]):
+            name = prefix+str(i).zfill(3)
+            (self.parts / name).write_bytes(body)
+            lines.append(sha(body)+" *"+name)
+        self.sums.write_text("\n".join(reversed(lines))+"\n")
+        self.lines = lines
+        self.expected = sha(compressed)
 
-    def write_lines(self, lines):
-        self.sums.write_text("\n".join(lines) + "\n")
+    def restore(self):
+        return restore.restore(self.parts, self.dest)
 
-    def pack(self, *members):
-        self.package(gzip.compress(tar_bytes(members)))
-
-    def run_cli(self, *extra, fail=False, dry=False):
-        proc = subprocess.run(
-            [sys.executable, "-I", "-B", str(ROOT / "restore.py"),
-             "--parts-dir", str(self.parts),
-             *(["--verify-only"] if dry else ["--dest", str(self.dest)]), *extra],
-            cwd=self.root, stdin=subprocess.DEVNULL, capture_output=True, timeout=15,
-            env={"PATH": "/usr/bin:/bin", "HOME": str(self.root), "TMPDIR": str(self.root)})
-        self.assertEqual(proc.returncode, int(fail), proc.stderr[:200])
-        self.assertEqual(list(self.root.glob(".pocket-stage-*")), [])
-        if fail:
-            self.assertEqual(proc.stdout, b"")
-            error = json.loads(proc.stderr)
-            self.assertEqual(error["status"], "REFUSED")
-            return error["reason"]
-        result = json.loads(proc.stdout)
-        self.assertFalse(result["executed"] or result["activated"])
-        return result
-
-    def rejected(self, *args):
-        why = self.run_cli(*args, fail=True)
+    def check_private(self):
         self.assertFalse(os.path.lexists(self.dest))
-        return why
+        for parent in (self.base, self.parts):
+            self.assertEqual(list(parent.glob(".pocket-restore-*")), [])
 
-    @unittest.skipUnless(Path("/usr/bin/zstd").is_file(), "requires the installed system zstd")
-    def test_real_zstd_end_to_end_and_vanilla_venv_links(self):
-        long_name = "references/" + "q" * 180
-        py = "activated/sample/venv/bin/"
-        payload = b"input" * 400000
-        data = tar_bytes([
-            ("./", (tarfile.DIRTYPE, "")),
-            (py + "python", (tarfile.SYMTYPE, "python3")),
-            (py + "python3", (tarfile.SYMTYPE, "/usr/bin/python3")),
-            ("references/link", (tarfile.SYMTYPE, "../references/data")),
-            ("references/data", payload),
-            ("references/same", (tarfile.LNKTYPE, "references/data")),
-            (long_name, b"long"),
-            ("never.py", b"raise SystemExit(56)"),
-        ])
-        compressed = subprocess.check_output(["/usr/bin/zstd", "-cq"], input=data,
-                                             env={"PATH": "/usr/bin:/bin"})
-        self.package(compressed, "archive.tar.zst", "archive.tar.zst.part-", 12)
-        report = self.run_cli("--manifest-sha256", digest(self.sums.read_bytes()))
-        self.assertEqual(report["status"], "RESTORED_QUARANTINED")
-        self.assertEqual(report["members"], 8)
-        self.assertEqual(report["parts"], 12)
-        self.assertEqual(report["links"], 4)
-        self.assertEqual(report["archive_bytes"], len(compressed))
-        self.assertEqual((self.dest / "references/link").read_bytes(), payload)
-        self.assertTrue((self.dest / "references/same").samefile(self.dest / "references/data"))
-        self.assertEqual(os.readlink(self.dest / py / "python"), "python3")
-        self.assertEqual((self.dest / long_name).read_bytes(), b"long")
-        self.assertEqual((self.dest / "never.py").stat().st_mode & 0o7777, 0o700)
-        self.assertFalse((self.parts / "archive.tar.zst").exists())
+    def refused(self):
+        with self.assertRaises((restore.Refused, tarfile.TarError, UnicodeError, OSError)):
+            self.restore()
+        self.check_private()
 
-    def test_dry_run_only_hashes_preserves_previous_archive(self):
-        data = b"integrity only, not an archive"
-        self.package(data)
-        old = self.parts / "pocket.tar.gz"
-        old.write_bytes(b"keep")
-        self.assertEqual(self.run_cli(dry=True)["status"], "VERIFIED_DIGESTS")
-        self.assertFalse(self.dest.exists())
-        self.rejected()
-        self.assertEqual(old.read_bytes(), b"keep")
+    def test_verify_only_and_private_restore(self):
+        before = sorted(p.name for p in self.parts.iterdir())
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = restore.main(["--parts-dir", str(self.parts), "--verify-only"])
+        self.assertEqual(code, 0)
+        verified = json.loads(buf.getvalue())
+        self.assertEqual(verified["status"], "VERIFIED")
+        self.assertEqual(verified["sha256"], self.expected)
+        self.assertEqual(verified["parts"], 3)
+        self.assertEqual(verified["files"], 3)
+        self.assertEqual(verified["symlinks"], 1)
+        self.assertFalse(verified["executed"])
+        self.check_private()
+        result = self.restore()
+        self.assertEqual(result["status"], "RESTORED_QUARANTINED")
+        self.assertEqual((self.dest / "bin/alias").read_bytes(), b"one")
+        self.assertEqual((self.dest / "bin/two").read_bytes(), b"two")
+        self.assertEqual((self.dest / "app/a.py").stat().st_mode & 0o7777, 0o600)
+        self.assertEqual((self.dest / "bin").stat().st_mode & 0o7777, 0o700)
+        self.assertEqual(before, sorted(p.name for p in self.parts.iterdir()))
 
-    def test_corrupt_or_missing_part_named(self):
-        self.pack(("data", b"x"))
-        part = self.parts / "part-2"
-        part.write_bytes(b"wrong")
-        self.assertIn(part.name, self.rejected())
-        part.unlink()
-        self.assertIn(part.name, self.rejected())
-        part.symlink_to(self.sums)
-        self.assertIn(part.name, self.rejected())
+    def test_prefixed_numeric_stream_and_long_pax_name(self):
+        name = "large/" + "x"*120
+        data = bytes(range(256))*5000
+        self.install(pack([(name, data, FILE)]), "pocket.tar.zst.part")
+        with patch.object(restore, "CHUNK", 1024):
+            self.assertEqual(self.restore()["payload_bytes"], len(data))
+        self.assertEqual((self.dest / name).read_bytes(), data)
 
-    def test_both_digests_required_before_decompression(self):
-        self.package(b"invalid archive")
-        self.assertIn("manifest", self.rejected("--manifest-sha256", "0" * 64))
-        self.write_lines([digest(b"no") + "  pocket.tar.gz", *self.lines[1:]])
-        self.assertIn("whole-archive", self.rejected())
-        self.write_lines(self.lines[1:])
-        self.assertIn("exactly one", self.rejected())
+    def test_long_gnu_name(self):
+        name = "y"*130
+        self.install(pack([(name, b"value", FILE)], tarfile.GNU_FORMAT))
+        self.restore()
+        self.assertEqual((self.dest / name).read_bytes(), b"value")
 
-    def test_malformed_or_ambiguous_manifest(self):
-        self.pack(("data", b"x"))
-        head, two, one, zero = self.lines
-        for lines in ([head], [*self.lines, zero], [*self.lines, head.replace("pocket", "a")],
-                      [head, zero, two], [head, one, two, zero.replace("part-", "x.part-")],
-                      [*self.lines, zero.replace("part-0", "part-00")],
-                      [head, zero.replace("part-0", "../part-0")],
-                      [head, zero.replace("part-0", "/part-0")], [head, "h *part-0"]):
-            with self.subTest(rows=len(lines)):
-                self.write_lines(lines)
-                self.rejected()
-        self.rejected("--sums", "../SHA256SUMS")
+    def test_bad_whole_or_part_blocks_before_decoder(self):
+        with patch.object(restore, "decode", side_effect=AssertionError):
+            self.sums.write_text(self.sums.read_text().replace(self.expected,"f"*64))
+            with self.assertRaisesRegex(restore.Refused, "whole-archive hash mismatch"):
+                self.restore()
+            (self.parts / "part-001").write_bytes(b"bad")
+            with self.assertRaisesRegex(restore.Refused, "hash mismatch for part part-001"):
+                self.restore()
+        self.check_private()
 
-    def test_refuse_overlay_or_symlink_destination(self):
-        self.pack(("a", b"new"))
+    def test_malformed_manifest_fails_closed(self):
+        whole, first, second, third = self.lines
+        cases = [[first], [whole], self.lines+[whole], self.lines+[first],
+                 self.lines+[sha(b"x")+"  other.tar.zst"], [whole, first, third],
+                 [whole, "bad  part-001"], [whole, first.replace("part-000","../part-000")],
+                 [whole, first.replace("part-000","/part-000")],
+                 self.lines+[sha(b"x")+"  part-0000"]]
+        for index, entries in enumerate(cases):
+            with self.subTest(index=index):
+                self.sums.write_text("\n".join(entries))
+                self.refused()
+
+    def test_path_traversal_and_special_members(self):
+        cases = [[("../escape", b"x", FILE)], [("/absolute", b"x", FILE)],
+                 [("C:/drive", b"x", FILE)], [("a\\b", b"x", FILE)],
+                 [("a", "b", tarfile.LNKTYPE)], [("fifo", "", tarfile.FIFOTYPE)],
+                 [("d", "", tarfile.CHRTYPE)], [("a", b"x", FILE), ("./a", b"y", FILE)],
+                 [("d/a", b"x", FILE), ("d", b"y", FILE)],
+                 [("d", b"x", FILE), ("d/a", b"y", FILE)],
+                 [("x"*140+"/../../escape", b"y", FILE)]]
+        for i, entries in enumerate(cases):
+            with self.subTest(index=i):
+                self.install(pack([("first", b"before", FILE), *entries]))
+                self.refused()
+        self.assertFalse((self.base / "escape").exists())
+
+    def test_links_and_link_ancestors(self):
+        for entries in [[("a", "../outside", LINK)], [("a", "/outside", LINK)],
+                        [("a", "missing", LINK)], [("a", "b", LINK), ("b", "a", LINK)],
+                        [("a", "first", LINK), ("a/x", b"y", FILE)],
+                        [("a", "b", LINK), ("b", "", DIR)]]:
+            self.install(pack([("first", b"x", FILE), *entries]))
+            self.refused()
+
+    def test_corrupt_or_ambiguous_stream(self):
+        raw = pack(DATA)
+        for damaged in (raw[:1024], raw + b"extra", raw + raw, b"x"*512 + raw[512:],
+                        bytes(10240), raw[:-1]):
+            self.install(damaged)
+            self.refused()
+        self.install(b"not a compressed archive", bad_zstd=True)
+        self.refused()
+
+    def test_budgets(self):
+        for name in ("MAX_FILE", "MAX_PART", "MAX_MANIFEST", "MAX_PARTS", "MAX_COMPRESSED",
+                     "MAX_EXPANDED", "MAX_NAMES", "MAX_ENTRIES"):
+            with self.subTest(name=name), patch.object(restore, name, 1):
+                self.refused()
+
+    def test_input_links(self):
+        alias = self.base / "alias"
+        alias.symlink_to(self.parts, target_is_directory=True)
+        with self.assertRaises(OSError):
+            restore.restore(alias, self.dest)
+        item = self.parts / "part-002"
+        target = item.rename(self.parts / "saved")
+        item.symlink_to(target)
+        self.refused()
+
+    def test_existing_and_racing_destination(self):
         self.dest.mkdir()
-        old = self.dest / "a"
-        old.write_bytes(b"keep")
-        self.run_cli(fail=True)
-        self.assertEqual(old.read_bytes(), b"keep")
-        self.dest = self.root / "target"
-        self.dest.symlink_to(old.parent)
-        self.run_cli(fail=True)
-        self.assertEqual(old.read_bytes(), b"keep")
+        with self.assertRaisesRegex(restore.Refused, "destination exists"):
+            self.restore()
+        self.dest.rmdir()
+        publish = restore.publish
 
-    def test_unsafe_members_never_published(self):
-        sym = tarfile.SYMTYPE
-        for members in [
-            [("../escape", b"x")], [("/abs", b"x")], [("p\\q", b"x")],
-            [("same", b"x"), ("./same", b"replace")],
-            [("a", (sym, "../escape"))],
-            [("a", (sym, "b/../escape"))],
-            [("a", (sym, "/usr/bin/python3"))],
-            [("activated/a/venv/bin/python", (sym, "/usr/bin/other"))],
-            [("a", (sym, "b")), ("a/input", b"overwrite")],
-            [("a", (tarfile.LNKTYPE, "../escape"))],
-            [("pipe", (tarfile.FIFOTYPE, ""))],
-            [("dev", (tarfile.CHRTYPE, ""))],
-        ]:
-            with self.subTest(first=members[0][0]):
-                self.pack(("normal", b"ok"), *members)
-                self.rejected()
-                self.assertFalse((self.root / "escape").exists())
+        def race(src, dst):
+            self.dest.mkdir()
+            (self.dest / "existing").write_text("untouched")
+            publish(src, dst)
 
-    def test_bounds_and_untrusted_headers(self):
-        self.pack(("a", b"012345"), ("b", b"1234"))
-        self.assertIn("storage", self.rejected("--max-bytes", "9"))
-        self.assertIn("members", self.rejected("--max-members", "1"))
-        huge = tarfile.TarInfo("oversized")
-        huge.type = tarfile.XHDTYPE
-        huge.size = 2**30
-        self.package(gzip.compress(huge.tobuf() + bytes(1024)))
-        self.assertIn("metadata", self.rejected())
+        with patch.object(restore, "publish", side_effect=race):
+            with self.assertRaises(restore.Refused):
+                self.restore()
+        self.assertEqual((self.dest / "existing").read_text(), "untouched")
+        self.assertFalse((self.dest / "bin").exists())
 
-    def test_footer_and_decoder_failure_leave_no_output(self):
-        tar = tar_bytes([("x", b"text")])
-        for data in [gzip.compress(tar[:1024]), gzip.compress(tar[:1536]),
-                     gzip.compress(tar + b"junk"), gzip.compress(tar)[:-5],
-                     gzip.compress(tar[:1024] + bytes([1]) * 512 + bytes(1024))]:
-            self.package(data)
-            self.rejected()
+    def test_interrupted_staging(self):
+        with patch.object(restore, "publish", side_effect=KeyboardInterrupt), redirect_stderr(io.StringIO()):
+            code = restore.main(["--parts-dir", str(self.parts), "--dest", str(self.dest)])
+        self.assertEqual(code, 130)
+        self.check_private()
 
-    def test_split_alpha_names(self):
-        self.pack(("data", b"x"))
-        for number, suffix in enumerate(("aa", "ab", "ac")):
-            old = f"part-{number}"
-            new = "pocket.tar.gz.part" + suffix
-            (self.parts / old).rename(self.parts / new)
-            self.lines = [line.replace(old, new) for line in self.lines]
-        self.write_lines(self.lines)
-        self.assertEqual(self.run_cli(dry=True)["parts"], 3)
-        self.write_lines(self.lines[:-1])
-        self.rejected()
+    def test_optional_out_of_band_pin(self):
+        with patch.object(restore, "assemble", side_effect=AssertionError):
+            with self.assertRaisesRegex(restore.Refused, "independent pin"):
+                restore.restore(self.parts, self.dest, expected_sha256="0"*64)
+        verified = restore.restore(self.parts, expected_sha256=self.expected.upper(), verify_only=True)
+        self.assertEqual(verified["sha256"], self.expected)
+        self.check_private()
 
-    def test_optional_individual_file_verification(self):
-        self.pack(("folder/data", b"x"), ("link", (tarfile.SYMTYPE, "folder/data")))
-        files = self.parts / "files.sha256"
-        entry = digest(b"x") + "  folder/data\n"
-        for line in ("", entry.replace("folder/data", "../data"),
-                     entry.replace("folder/data", "link"),
-                     entry + entry, entry.replace(digest(b"x"), digest(b"y"))):
-            files.write_text(line)
-            self.rejected("--files-sums", files.name)
-        files.write_text(entry)
-        report = self.run_cli("--files-sums", files.name)
-        self.assertEqual(report["listed_files"], 1)
-        self.assertEqual(report["file_manifest_sha256"], digest(entry.encode()))
+    def test_child_failure_after_valid_output_and_scrubbed_environment(self):
+        real_child = subprocess.Popen
 
-    def test_registry_counts_and_id_integrity(self):
-        path = self.root / "db"
-        db = sqlite3.connect(path)
-        db.execute("CREATE TABLE records (idx,kind)")
-        db.executemany("INSERT INTO records VALUES (?,?)", [(1, "local"), (2, "remote"), (2, "skill")])
-        db.commit()
-        self.pack(("index/catalog.sqlite", path.read_bytes()))
-        self.assertIn("duplicate", self.rejected("--expect-records", "3"))
-        db.execute("UPDATE records SET idx=3 WHERE kind='skill'")
-        db.commit()
-        db.close()
-        self.pack(("index/catalog.sqlite", path.read_bytes()), ("index/catalog.sqlite-wal", b"dirty"))
-        self.assertIn("checkpointed", self.rejected("--expect-records", "3"))
-        self.pack(("index/catalog.sqlite", path.read_bytes()))
-        self.assertIn("local", self.rejected("--expect-local", "2"))
-        result = self.run_cli("--expect-records", "3", "--expect-local", "1", "--expect-remote", "1")
-        self.assertEqual(result["registry"], {"total": 3, "local": 1, "remote": 1})
-        self.assertEqual((self.dest / "index/catalog.sqlite").read_bytes(), path.read_bytes())
+        class Failed:
+            def __init__(self, *args, **kwargs):
+                self.process = real_child(*args, **kwargs)
+                self.stdout = self.process.stdout
+                self.poll = self.process.poll
+                self.kill = self.process.kill
+
+            def wait(self, timeout):
+                self.process.wait(timeout=timeout)
+                return 1
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return self.process.__exit__(*args)
+
+        with patch.object(restore.subprocess, "Popen", side_effect=Failed) as child:
+            self.refused()
+        self.assertEqual(child.call_args.kwargs["env"], restore.ENV)
+        self.assertEqual(child.call_args.args[0][0], "/usr/bin/zstd")
+
+    def test_empty_destination_race_and_symlink_parent(self):
+        alias = self.base / "link"
+        alias.symlink_to(self.base, target_is_directory=True)
+        with self.assertRaises(OSError):
+            restore.restore(self.parts, alias / "restored")
+        self.check_private()
+        original = restore.publish
+
+        def race(stage, dest):
+            self.dest.mkdir()
+            original(stage, dest)
+
+        with patch.object(restore, "publish", side_effect=race):
+            with self.assertRaises(restore.Refused):
+                self.restore()
+        self.assertEqual(list(self.dest.iterdir()), [])
+
+    def test_broken_inputs_are_never_decoded(self):
+        with patch.object(restore, "decode", side_effect=AssertionError):
+            self.install(b"not-zstd-at-all", bad_zstd=True)
+            self.refused()
+            (self.parts / "part-000").unlink()
+            os.mkfifo(self.parts / "part-000")
+            self.refused()
+
+    def test_cli_requires_dest_and_no_parent_sums(self):
+        with redirect_stderr(io.StringIO()):
+            self.assertEqual(restore.main(["--parts-dir", str(self.parts)]), 1)
+            self.assertEqual(restore.main(["--parts-dir", str(self.parts), "--verify-only",
+                                           "--sums", "../unsafe"]), 1)
+        self.check_private()
 
 
 if __name__ == "__main__":
