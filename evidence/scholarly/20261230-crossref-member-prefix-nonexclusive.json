@@ -1,0 +1,116 @@
+{
+  "date_utc": "2026-12-30",
+  "scope": "Public Crossref member and prefix metadata. A member prefix list is not exclusive current stewardship; exact prefix lookup names a different member for the sampled prefix. Do not infer transfer date or work ownership.",
+  "receipts": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "crossref.member",
+      "attempted": true,
+      "input_sha256": "c395b4ca19ee7c10add00aaa4d7f666f49d8c00452830c98eea7b30d515b4f4c",
+      "result_sha256": "d88e1b8fed16143bcfad7754f07b55e4f342cdd39f2a7c2f70a47a343025f526",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 2074,
+      "request_id": "48bbf7d3-ea72-4818-9b7d-40d888ab33fb",
+      "result": {
+        "source_url": "https://api.crossref.org/members/320",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "id": 320,
+          "primary-name": "Association for Computing Machinery (ACM)",
+          "prefix": [
+            {
+              "name": "VLDB Endowment",
+              "value": "10.14778"
+            },
+            {
+              "name": "Association for Computing Machinery",
+              "value": "10.1145"
+            }
+          ],
+          "counts": {
+            "current-dois": 145656,
+            "backfile-dois": 646805,
+            "total-dois": 792461
+          }
+        },
+        "returned_count": 1
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "crossref.prefix",
+      "attempted": true,
+      "input_sha256": "499286490c6234ef83d59ad124848703b21ae8e37ecdc613b9b034bcbb2b50bb",
+      "result_sha256": "876fe0f9168f3834688ec0ca32501f76df4b9d7037101eec69b44bfb42fd67f4",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 2401,
+      "request_id": "1739ac28-360d-4a0e-91e5-726141ade92b",
+      "result": {
+        "source_url": "https://api.crossref.org/prefixes/10.14778",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "prefix": "https://id.crossref.org/prefix/10.14778",
+          "name": "VLDB Endowment",
+          "member": "https://id.crossref.org/member/5777"
+        },
+        "returned_count": 1
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "crossref.member",
+      "attempted": true,
+      "input_sha256": "f711c31bc6966add25b12815ec379e53345700d30e29a557b6613d83dcdb2a69",
+      "result_sha256": "8dab6b22cf164e4f939a42080ad8a220dabc5383a2db4d8c0a27d9b2b41a4764",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 578,
+      "request_id": "89fcbdbf-15c5-4336-84aa-5e08a59c8b02",
+      "result": {
+        "source_url": "https://api.crossref.org/members/5777",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "id": 5777,
+          "primary-name": "VLDB Endowment",
+          "prefix": [
+            {
+              "name": "VLDB Endowment",
+              "value": "10.14778"
+            }
+          ],
+          "counts": {
+            "current-dois": 0,
+            "backfile-dois": 129,
+            "total-dois": 129
+          }
+        },
+        "returned_count": 1
+      }
+    }
+  ],
+  "negative": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "REFUSED",
+    "route": "crossref.member",
+    "attempted": false,
+    "detail": "Invalid text"
+  },
+  "checks": {
+    "acm_exact": true,
+    "alternate_prefix_in_acm_list": true,
+    "exact_prefix_member_is_distinct": true,
+    "reciprocal_vldb_match": true,
+    "counts_crossfoot": true,
+    "numeric_input_refused": true
+  }
+}
