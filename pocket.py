@@ -54,9 +54,13 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
     deadline = time.monotonic() + timeout
     stdout = bytearray()
     total = sent = 0
-    with subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.PIPE,
-                          stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                          start_new_session=True) as p, selectors.DefaultSelector() as sel:
+    try:
+        process = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.PIPE,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                   start_new_session=True)
+    except OSError:
+        raise Refusal("BRIDGE_UNAVAILABLE", "Pocket bridge process could not start.", 4) from None
+    with process as p, selectors.DefaultSelector() as sel:
         try:
             for stream, event, name in ((p.stdout, selectors.EVENT_READ, "stdout"),
                                          (p.stderr, selectors.EVENT_READ, "stderr"),

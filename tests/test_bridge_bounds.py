@@ -48,6 +48,23 @@ class BridgeBound(unittest.TestCase):
         time.sleep(.5)
         self.assertFalse(marker.exists())
 
+    def test_launch_failure_is_a_typed_refusal(self):
+        with self.assertRaises(pocket.Refusal) as err:
+            pocket.bounded_bridge([str(pathlib.Path(self.root)/"missing-fixture")],self.root,self.env,b"")
+        self.assertEqual(err.exception.code,"BRIDGE_UNAVAILABLE")
+        self.assertNotIn(self.root,str(err.exception))
+
+    def test_clean_parent_exit_cleans_descendant_without_inherited_pipes(self):
+        marker=pathlib.Path(self.root)/"late-success-marker"
+        child="import time,pathlib; time.sleep(.3); pathlib.Path('late-success-marker').write_text('late')"
+        script=("import subprocess,sys; subprocess.Popen([sys.executable,'-I','-B','-c',"+repr(child)+"],"
+                "stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);print('ok')")
+        r=self.run_fixture(script)
+        self.assertEqual(r.returncode,0)
+        self.assertEqual(r.stdout,b"ok\n")
+        time.sleep(.4)
+        self.assertFalse(marker.exists())
+
     def fake_reply(self,stdout):
         from unittest.mock import patch
         app=pathlib.Path(self.root)/"app";app.mkdir(exist_ok=True)
