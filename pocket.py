@@ -29,6 +29,11 @@ def catalog_identity_valid(value):
                and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value))
 
 
+def route_label_valid(value):
+    return int(value is None or (isinstance(value, str)
+               and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value)))
+
+
 def rows(sql, args=()):
     if not DB.is_file() or DB.resolve() != DB:
         raise Refusal("CATALOG_UNAVAILABLE", "Restore the verified body for registry records. Offline ULTRA tools remain available.", 4)
@@ -43,6 +48,7 @@ def rows(sql, args=()):
                 "idx": idx, "name": name, "installed_path": installed_path, "entrypoint": entrypoint
             })), deterministic=True)
         with_db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
+        with_db.create_function("pocket_route_label_valid", 1, route_label_valid, deterministic=True)
         return [dict(r) for r in with_db.execute(sql, args)]
     finally:
         with_db.close()
@@ -155,6 +161,8 @@ def registry_search(a):
 def route_metadata_valid(row):
     if any(row.get(k) is not None and not isinstance(row[k], str)
            for k in ("invoke_status", "installed_path", "entrypoint", "blocker")):
+        return False
+    if not all(route_label_valid(row.get(k)) for k in ("invoke_status", "installed_path")):
         return False
     # Do not execute before discovering that the corresponding receipt cannot
     # represent the catalog row as finite JSON.
@@ -408,6 +416,7 @@ def main():
                 AND pocket_identity_valid(i.kind)=1 AND pocket_identity_valid(i.name)=1
                 AND typeof(i.installed_path) IN ('null','text') AND typeof(i.entrypoint) IN ('null','text')
                 AND typeof(i.blocker) IN ('null','text')
+                AND pocket_route_label_valid(i.installed_path)=1 AND pocket_route_label_valid(i.invoke_status)=1
                 AND pocket_policy_blocked(i.idx,i.name,i.installed_path,i.entrypoint)=0
                 AND i.invoke_status COLLATE BINARY IN (""" + ",".join("?" for _ in states) + ")"
             args.extend(states)

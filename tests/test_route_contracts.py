@@ -367,3 +367,24 @@ class RouteContracts(unittest.TestCase):
             with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
             self.assertEqual(err.exception.code,"INPUT_INVALID")
             rows.assert_not_called();inspect.assert_not_called();smoke.assert_not_called()
+
+    def test_control_in_route_path_refuses_before_inspection_or_bound_bridge(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("UPDATE invoke_registry SET installed_path='prefix'||char(0)||'suffix' WHERE idx=3")
+            c.execute("INSERT INTO invoke_registry VALUES(1,'remote','bound.fixture','public_api_no_key','path'||char(10),'','')")
+        a=self.args([]);a.id="3";a.run=True
+        with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect") as inspect,patch.object(activation,"smoke") as smoke,patch.object(pocket,"mcp_call") as bridge:
+            with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
+            self.assertEqual(err.exception.code,"IDENTITY_CONFLICT")
+            with self.assertRaises(pocket.Refusal) as err:pocket.bound("bound.fixture",None,False)
+            self.assertEqual(err.exception.code,"IDENTITY_CONFLICT")
+            inspect.assert_not_called();smoke.assert_not_called();bridge.assert_not_called()
+
+    def test_invocable_discovery_skips_invalid_path_before_limit(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("UPDATE invoke_registry SET installed_path='prefix'||char(0)||'suffix' WHERE idx=3")
+            c.execute("UPDATE invoke_registry SET blocker='multi'||char(10)||'line' WHERE idx=4")
+        a=types.SimpleNamespace(cmd="routes-list",kind="remote",invocable=True,limit=1)
+        with patch.object(activation,"DENIED",{"fixture-denied","deny-marker"}),patch.object(pocket,"DB",self.db),patch.object(pocket,"parse",return_value=a),contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(pocket.main(),0)
+        self.assertEqual([r["idx"] for r in json.loads(out.getvalue())],[4])
