@@ -1,0 +1,127 @@
+{
+  "checked_at": "2026-12-30T07:53:00Z",
+  "scope": "Official public metadata only; equal dimension labels do not imply equal datasets or values.",
+  "base": "cb83b762b8bb6e0b224ff5f1b89e3252ee0ba999",
+  "calls": [
+    {
+      "route": "worldbank.source_concepts",
+      "source": "https://api.worldbank.org/v2/sources/2/concepts/metadata?format=json",
+      "input_sha256": "71aeeec69cce5a49a56064624657a628fd6e7aeb9baf69956a22ce13e437ccdc",
+      "result_sha256": "16ce46a0f53bc95a74ce00f5ce018757c30897764521642fbcebcf76ce744022",
+      "records": [
+        {
+          "id": "2",
+          "name": "World Development Indicators",
+          "concept": [
+            {
+              "id": "Country",
+              "value": "Country"
+            },
+            {
+              "id": "Country-Series",
+              "value": "Country-Series"
+            },
+            {
+              "id": "Country-Time",
+              "value": "Country-Time"
+            },
+            {
+              "id": "FootNote",
+              "value": "FootNote"
+            },
+            {
+              "id": "Series",
+              "value": "Series"
+            },
+            {
+              "id": "Series-Time",
+              "value": "Series-Time"
+            },
+            {
+              "id": "Time",
+              "value": "Time"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "worldbank.source_concepts",
+      "source": "https://api.worldbank.org/v2/sources/3/concepts/metadata?format=json",
+      "input_sha256": "357f93aee58aebfe36b94002d6911670fef3f91522eeb294c5bde4921b275dba",
+      "result_sha256": "e2dc7c6429b0d39a026e27cc85bd007d4af5e6c5c0f613869b44212972f8d438",
+      "records": [
+        {
+          "id": "3",
+          "name": "Worldwide Governance Indicators",
+          "concept": [
+            {
+              "id": "Country",
+              "value": "Country"
+            },
+            {
+              "id": "Country-Series",
+              "value": "Country-Series"
+            },
+            {
+              "id": "Country-Time",
+              "value": "Country-Time"
+            },
+            {
+              "id": "FootNote",
+              "value": "FootNote"
+            },
+            {
+              "id": "Series",
+              "value": "Series"
+            },
+            {
+              "id": "Series-Time",
+              "value": "Series-Time"
+            },
+            {
+              "id": "Time",
+              "value": "Time"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "distinct_source_ids": true,
+    "distinct_source_names": true,
+    "equal_concept_structure": true,
+    "concepts": 7
+  },
+  "negative": {
+    "numeric_source_id": 2,
+    "status": "REFUSED",
+    "attempted": false,
+    "detail": "Invalid text"
+  },
+  "related_observation": {
+    "nasa_monthly_parameter": {
+      "status": "EXECUTED",
+      "source": "https://power.larc.nasa.gov/api/system/manager/parameters?community=AG&temporal=MONTHLY&parameter=T2M",
+      "records": {
+        "code": "T2M",
+        "community": "AG",
+        "temporal": "MONTHLY",
+        "name": "Temperature at 2 Meters",
+        "units": "C",
+        "type": "METEOROLOGY",
+        "calculated": false,
+        "source_attribution": "NASA Langley Research Center POWER Project",
+        "referencing_guide": "https://power.larc.nasa.gov/docs/referencing/"
+      },
+      "result_sha256": "123f585c3ddb34ed822b83e94d29485a682373d7c289a934a9d34147b717bc87"
+    },
+    "climatology": {
+      "status": "PROVIDER_FAILED",
+      "attempted": false,
+      "detail": "Public endpoint busy or cooling down",
+      "action": "No retry."
+    }
+  }
+}
