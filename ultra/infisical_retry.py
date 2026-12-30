@@ -57,7 +57,16 @@ def main():
         head_remote = lr.stdout.split()[0] if lr.stdout.split() else None
         log("remote HEAD", head_remote)
         t0 = time.time(); clone_err = None
+        if os.environ.get("INFISICAL_TARBALL_FIRST"):
+            # clone quota-failed 2026-12-30 (fatal: write error: Disk quota
+            # exceeded at 643MiB/65%); codeload tarball is the script's own
+            # fallback, taken first on retry. Still quarantined/static only.
+            clone_err = "tarball_first: prior clone disk-quota failed"
+            clone_secs = 0
+            partial = 0
+            log(f"clone skipped secs=0 err={clone_err}")
         try:
+            if clone_err: raise RuntimeError("skip clone")
             with open(LOG, "a") as lf:
                 p = subprocess.run(
                     ["git", "-c", "pack.threads=4", "clone", "--progress",
@@ -67,6 +76,8 @@ def main():
             clone_secs = round(time.time() - t0, 1)
             if p.returncode != 0:
                 clone_err = f"clone exit {p.returncode} after {clone_secs}s"
+        except RuntimeError:
+            pass
         except subprocess.TimeoutExpired:
             clone_secs = round(time.time() - t0, 1)
             clone_err = f"clone timeout {CLONE_TIMEOUT}s"

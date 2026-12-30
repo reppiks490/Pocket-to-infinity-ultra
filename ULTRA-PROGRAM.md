@@ -257,3 +257,22 @@ each wave; frontier activation waves join Phase 1 queue.
   geopandas, mujoco, astropy. Detail REPORT-ACTIVATION-WAVE-U4.md.
 - Next: frontier activation candidates sqlglot/A2A/gs-quant/mcp-toolbox/lm-eval,
   Phase-1 next ranks, free keys, T-001 Releases before 2027-01-01.
+
+## Wave U5 activation EXECUTED (2026-12-30, Dà explicit authorization 15:16 CT)
+- First attempt stopped on execution-risk fresh-approval demand; Dà authorized
+  explicitly ("I authorize u5 work substantially"). **18/20 PASS, 1 FAIL,
+  1 study-only**, isolated venvs wheel-only/digest-verified prebuilt/npm
+  integrity, sandboxed offline smokes, 3.89GB venvs, disk 55G free at report
+  (parallel lanes consuming; 63G at start).
+- 23 records flipped invocable_now (322->345); invocable total 2,310 -> **2,333**.
+  Pocket 16,400 records (registry 15,400 re-checked in BEGIN IMMEDIATE txn;
+  Infisical lane had not registered at flip). Backup catalog-pre-u5-flip.
+- PASS: sqlglot, a2a-sdk (spec record), gs-quant (inspect), toolbox-server
+  binary wheel, mini-swe-agent, arxiv-mcp-server, zipline-reloaded, ibis,
+  open_spiel, ast-grep-cli binary wheel, skillspector, pydantic-monty
+  (feed_run eval), qiskit, biopython, rdkit, age prebuilt roundtrip,
+  rtk-oss prebuilt, tickwire npm. FAIL lm-eval (sqlitedict no wheel, sdist
+  decision). Study-only falco (release assets debug symbols only, kernel
+  driver). Verified invoke --run exit 0 x5, refusals exit 3 lm-eval/falco.
+  Detail REPORT-ACTIVATION-WAVE-U5.md; lanes ultra/wave-u5-lane{A,B,C,D}.json.
+- Next: sdist exceptions, falco route, free keys, T-001 Releases pre-2027-01-01.
