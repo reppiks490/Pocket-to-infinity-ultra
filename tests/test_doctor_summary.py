@@ -158,4 +158,14 @@ class DoctorSummary(unittest.TestCase):
             x["registry"]["metadata_invalid_rows"]=n
             _,out=self.run_doctor(["--summary"],x)
             self.assertIn("Malformed invocation metadata: unknown",out)
+    def test_smoke_path_count_cannot_exceed_metadata_valid_rows(self):
+        x={"offline":{"registered":83,"node_on_path":True},"catalog_available":True,"catalog_status":"ready","bridge_present":False,
+           "registry":{"rows":4,"identity_status":"checked","identity_matched_rows":4,"identity_unmatched_or_ambiguous_rows":0,"distinct_valid_smoke_paths":2,"metadata_invalid_rows":3}}
+        _,out=self.run_doctor(["--summary"],x)
+        self.assertIn("Malformed invocation metadata: 3 rows",out)
+        self.assertIn("Matched smoke paths: unknown",out)
+        self.assertNotIn("Matched smoke paths: 2",out)
+        x["registry"]["distinct_valid_smoke_paths"]=1
+        _,out=self.run_doctor(["--summary"],x)
+        self.assertIn("Matched smoke paths: 1 (inspection only)",out)
 if __name__=="__main__":unittest.main()

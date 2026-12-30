@@ -282,13 +282,15 @@ def main():
             else:
                 print("Registry identity: unknown")
             malformed = registry.get("metadata_invalid_rows")
-            if (catalog in ("ready", "present") and type(row_count) is int
-                    and type(malformed) is int and 0 <= malformed <= row_count):
+            metadata_checked = (catalog in ("ready", "present") and type(row_count) is int
+                                and type(malformed) is int and 0 <= malformed <= row_count)
+            if metadata_checked:
                 print(f"Malformed invocation metadata: {malformed} rows")
             else:
                 print("Malformed invocation metadata: unknown")
             paths = registry.get("distinct_valid_smoke_paths")
-            if identity_checked and type(paths) is int and 0 <= paths <= matched:
+            if (identity_checked and type(paths) is int and 0 <= paths <= matched
+                    and (not metadata_checked or paths <= row_count - malformed)):
                 print(f"Matched smoke paths: {paths} (inspection only)")
             else:
                 print("Matched smoke paths: unknown")
