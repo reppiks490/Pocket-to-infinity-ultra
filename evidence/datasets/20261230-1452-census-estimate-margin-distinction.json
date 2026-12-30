@@ -1,0 +1,51 @@
+{
+  "purpose": "Census public toolkit coverage evidence: preserve aggregate estimate vs margin metadata, do not conflate with measurements.",
+  "executions": [
+    {
+      "route": "census.acs1_variable_metadata",
+      "status": "EXECUTED",
+      "attempted": true,
+      "input_sha256": "c196cac6c5d3307dcf17048740eb49484eec4c29eb6ea8dcb85794a3f5a0acae",
+      "result_sha256": "13934acd0e9477856ae36cbea9348cbc06d0f44972255884e33638e3e45239f4",
+      "result": {
+        "operation": "variable",
+        "url": "https://api.census.gov/data/2023/acs/acs1/variables/B01003_001E.json",
+        "record": {
+          "name": "B01003_001E",
+          "label": "Estimate!!Total",
+          "concept": "Total Population",
+          "predicateType": "int",
+          "group": "B01003"
+        },
+        "retrieved_at": "2026-12-30T14:53:26.118Z",
+        "projection_sha256": "e77934829de839de8cdd51cbde65d3076ad75923d6c06c8dea132fb244c3b13c"
+      }
+    },
+    {
+      "route": "census.acs1_variable_metadata",
+      "status": "EXECUTED",
+      "attempted": true,
+      "input_sha256": "ffc42603c95fd6534bedfecc950200fb188e3d149ae845cb406c9e0eddfc146e",
+      "result_sha256": "697da46b5108ee2bbff5240e037c26565d23701aa39df3925f95d4a146c74e92",
+      "result": {
+        "operation": "variable",
+        "url": "https://api.census.gov/data/2023/acs/acs1/variables/B01003_001M.json",
+        "record": {
+          "name": "B01003_001M",
+          "label": "Margin of Error!!Total",
+          "concept": "Total Population",
+          "predicateType": "int",
+          "group": "B01003"
+        },
+        "retrieved_at": "2026-12-30T14:53:30.056Z",
+        "projection_sha256": "f8120697eeecea8379d450d39e371791ffb450fa5aac4098e6e64e60bae234f7"
+      }
+    }
+  ],
+  "checks": {
+    "exact_variables": true,
+    "same_group": true,
+    "distinct_semantics": true
+  },
+  "scope": "Public aggregate variable metadata only, no actual population values or native toolkit claim. No Composio connection used; existing Pocket route qualifies these two bounded provider reads."
+}
