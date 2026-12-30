@@ -76,7 +76,7 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
                         except BlockingIOError:
                             continue
                         except BrokenPipeError:
-                            sent = len(data)
+                            raise Refusal("BRIDGE_INPUT_INCOMPLETE", "Bridge closed its input before request delivery completed.", 4) from None
                         if sent >= len(data):
                             sel.unregister(stream)
                             stream.close()

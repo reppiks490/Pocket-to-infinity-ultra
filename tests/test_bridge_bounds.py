@@ -33,8 +33,11 @@ class BridgeBound(unittest.TestCase):
         self.assertEqual(r.returncode,7)
         self.assertEqual(r.stderr,b"")
     def test_child_closes_stdin(self):
-        r=self.run_fixture("import os,sys;os.close(0);sys.stdout.write('ok')",b"x"*200000)
-        self.assertEqual(r.stdout,b"ok")
+        # A valid-looking reply cannot certify a request that was never fully
+        # delivered even to the child pipe.
+        with self.assertRaises(pocket.Refusal) as err:
+            self.run_fixture("import os,sys;os.close(0);sys.stdout.write('ok')",b"x"*200000)
+        self.assertEqual(err.exception.code,"BRIDGE_INPUT_INCOMPLETE")
     def test_descendant_holding_pipes_stops_on_timeout(self):
         marker=pathlib.Path(self.root)/"late-marker"
         child="import time,pathlib; time.sleep(.4); pathlib.Path('late-marker').write_text('late')"
