@@ -64,6 +64,16 @@ checked calculations. Review the limitations in the CPU report. Arbitrary
 prose extraction, unseen-task accuracy and live operation remain unproven.
 Use [Orbit delivery notes](lanes/offline-composition.md) for the published
 archives. Pepe owns review and integration of these branch checkpoints.
+
+The [plain-question reader](reports/ORBIT-QUESTIONS.md) follows the guide
+checkpoint `6d7f7a36edd5a31d694b844c6789104753c15431`. Main
+`df0cbfa937ad68bff6ef60055a85460887b1c666` was joined at
+`32b54ffa3b1d5b08c7b778bc37a2697b799aa31b`. Plain text can now produce
+one proposal spanning up to eight questions, used from CLI or MCP.
+On 60 previously seen and 120 additional synthetic questions, all 180
+answers matched the reference values without supplying arguments or
+result paths to the reader. Unsupported phrasing requires clarification.
+The task control adds zero route IDs. Broad language coverage is unproven.
 Physical handset testing and broader task comparisons remain open.
 Do not treat the inventory as a proof of general task accuracy.
 

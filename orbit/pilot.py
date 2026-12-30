@@ -7,6 +7,7 @@ from ultra import runtime
 from .catalog import Catalog, ROOT
 from .flow import Runner
 from .guide import Guide, suggest
+from .questions import prepare_questions
 from .search import search
 from .recipes import RECIPES, recipes, prepare
 from . import labs
@@ -30,6 +31,11 @@ def configure(sub):
     guide.add_argument("--focus",help="Exact operation or recipe.* ID")
     guide.add_argument("--budget",type=int,default=4096)
     guide.add_argument("--emit-flow",action="store_true",help="Export the flow including the supplied data")
+    ask=commands.add_parser("question",help="Plan one to eight plain questions without executing. No arguments shows examples.")
+    ask.add_argument("questions",nargs="*",help="Use - for one question from stdin")
+    ask.add_argument("--include-inputs",action="store_true",help="Echo the parsed inputs in the private review")
+    ask.add_argument("--emit-flow",action="store_true",help="Export the literal workflow for pilot plan and run")
+    ask.add_argument("--budget",type=int,default=8192)
     commands.add_parser("describe").add_argument("route")
     commands.add_parser("parts").add_argument("--parts-dir",type=Path)
     for name in ("plan","run"):
@@ -50,6 +56,9 @@ B={"type":"boolean"}
 BYTES={"type":"integer","minimum":1024,"maximum":65536,
        "description":"UTF-8 JSON payload ceiling in bytes, default 4096."}
 TOOLS=[
+    descriptor("pocket_question","Parse one to eight bounded English questions and propose a single local plan. No arguments lists examples. Use include_inputs to see literal bindings. Inspect assumptions, then pocket_apply only on approval. Output paths appear under questions.",
+               [],questions=dict(type="array",minItems=1,maxItems=8,items=dict(type="string",minLength=1,maxLength=4096)),
+               include_inputs=B,budget=dict(BYTES,description="UTF-8 JSON payload ceiling in bytes, default 8192.")),
     descriptor("pocket_guide","Describe a task and optionally give literal input fields. Get local candidates, missing fields or a plan for review. No execution. Proposals expire in 10 minutes or on eviction.",
                ["task"],task=dict(type="string",minLength=1,maxLength=512),
                inputs=dict(type="object",maxProperties=128),focus=S,budget=BYTES),
@@ -95,6 +104,8 @@ class Service:
 
     def tool(self,name,args):
         require(type(args) is dict,"object required")
+        if name=="pocket_question":
+            return self.guide.questions(args)
         if name=="pocket_guide":
             return self.guide.plan(args)
         if name=="pocket_apply":
@@ -178,6 +189,22 @@ def command(a,portable=None):
         return catalog.describe(a.route),0
     if a.operation=="find":
         return service.find(a.query,a.limit),0
+    if a.operation=="question":
+        if a.questions==["-"]:
+            raw=sys.stdin.buffer.read(16385)
+            require(len(raw)<=16384,"Question exceeds 16 KiB.")
+            try:
+                a.questions=[raw.decode("utf8").removesuffix("\n").removesuffix("\r")]
+            except UnicodeDecodeError:
+                require(False,"Use a UTF-8 question.")
+        args=dict(questions=a.questions,include_inputs=a.include_inputs,budget=a.budget) if a.questions else {}
+        report,flow=prepare_questions(service.runner,args)
+        if flow is None:
+            return report,0 if report["status"]=="EXAMPLES" else 2
+        if a.emit_flow:
+            return flow,0
+        report["next"]="Use --emit-flow for private export, then pilot plan and pilot run after review."
+        return report,0
     if a.operation=="guide":
         args=dict(task=a.task,budget=a.budget)
         if a.inputs is not None:

@@ -29,7 +29,7 @@ class Pilot:
             require(data["protocolVersion"]=="2025-06-18")
             self.rpc("notifications/initialized",{},True)
             found={x["name"] for x in self.rpc("tools/list",{})["tools"]}
-            require({"pocket_guide","pocket_apply","pocket_result","pocket_forget"}<=found)
+            require({"pocket_guide","pocket_apply","pocket_result","pocket_forget","pocket_question"}<=found)
             return self
         except BaseException:
             self.close()
@@ -109,13 +109,38 @@ class Pilot:
         """A digest binds input, target field, plan and task across CLI invocations."""
         plan=self.review(request)
         require(plan["status"]=="PLANNED" and approved==plan["review_sha256"],"Review this exact task first.")
+        return self.selected(plan,request["path"],request_id)
+
+    def review_text(self,question):
+        require(type(question) is str and 1<=len(question)<=4096,"Use one short question.")
+        plan=self.call("pocket_question",dict(questions=[question],include_inputs=True,budget=65536))
+        require(plan.get("executed")==0)
+        if plan["status"]=="PLANNED":
+            item=plan["questions"][0]
+            require(plan["permission"]=="local_compute" and len(plan["questions"])==1 and
+                    digest(question)==item["question_sha256"] and digest(plan["inputs"])==plan["input_sha256"]
+                    and item["path"]==["answers",0,"value"],"Unexpected question binding.")
+            plan["focus"]=item["route"]
+            plan["path"]=item["path"]
+            plan["review_sha256"]=digest(["pocket.plain.1",question,plan["plan_sha256"],item])
+        return plan
+
+    def compute_text(self,question,approved,request_id):
+        plan=self.review_text(question)
+        require(plan["status"]=="PLANNED" and plan["review_sha256"]==approved,"Review this exact task first.")
+        selected=self.selected(plan,plan["path"],request_id)
+        item=plan["questions"][0]
+        return dict(selected,question_sha256=item["question_sha256"],unit=item["unit"],
+                    assumptions=item["assumptions"],field=item["field"])
+
+    def selected(self,plan,path,request_id):
         base=self.call("pocket_apply",dict(plan_sha256=plan["plan_sha256"],request_id=request_id,
                        execute_authorized=True,budget=2048))
         require(base["status"]=="EXECUTED" and base["plan_sha256"]==plan["plan_sha256"] and
                 base["request_id"]==request_id,"Calculation failed.")
         selected=self.call("pocket_result",dict(request_id=request_id,result_sha256=base["result_sha256"],
-                           path=request["path"],budget=2048))
-        require(selected["status"]=="READ" and selected["path"]==request["path"] and
+                           path=path,budget=2048))
+        require(selected["status"]=="READ" and selected["path"]==path and
                 selected["request_id"]==request_id and selected["result_sha256"]==base["result_sha256"] and
                 len(encode(selected["value"]))==selected["node_bytes"] and
                 digest(selected["value"])==selected["node_sha256"],"Select one smaller, verified result field.")

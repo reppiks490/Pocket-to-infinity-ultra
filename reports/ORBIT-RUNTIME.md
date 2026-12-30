@@ -28,6 +28,8 @@ node --disable-proto=throw --disallow-code-generation-from-strings tests/lab_sci
 python3 -IBS tests/check_precision.py
 python3 -IBS tests/test_labs.py
 python3 -IBS tests/test_guide.py
+python3 -IBS tests/test_questions.py
+python3 -IBS tests/check_plain.py --run-reviewed-fixtures
 python3 -IBS tests/test_cpu_host.py
 python3 -IBS tests/check_guided_mcp.py
 python3 -IBS scripts/orbit_benchmark_report.py --check

@@ -12,6 +12,7 @@ from ultra.common import Refusal, digest, encode, parse, require
 from .brief import budget, concise, fit_response, readback
 from .catalog import validate
 from .recipes import RECIPES, prepare
+from .questions import prepare_questions
 from .search import search
 
 # These terms describe task outcomes. The value of a user's input, pasted
@@ -257,6 +258,13 @@ class Guide:
     def plan(self,args):
         self.expire()
         response,flow=suggest(self.catalog,self.entries,self.runner,args)
+        return self.save(response,flow)
+
+    def questions(self,args):
+        self.expire()
+        return self.save(*prepare_questions(self.runner,args))
+
+    def save(self,response,flow):
         if flow is not None:
             key=response["plan_sha256"]
             self.proposals.pop(key,None)

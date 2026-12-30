@@ -26,6 +26,16 @@ a reviewable plan and return one verified field from a larger result.
 Use the same JSON file on both calls. Replace the placeholder with the
 `review_sha256` from the first call only after inspecting the proposal.
 
+For [supported plain questions](reports/ORBIT-QUESTIONS.md) the client can
+extract arguments and choose the output field from the question alone.
+
+```sh
+python3 -IBS pocket.py pilot question
+printf '%s\n' 'What is the median of [7, 5, 8, 19]?' | python3 -IBS scripts/cpu_assist.py --text
+```
+
+For a structured request, use the JSON example.
+
 ```sh
 python3 -IBS scripts/cpu_assist.py < examples/orbit-checked-choice.json
 python3 -IBS scripts/cpu_assist.py --approve REVIEWED_DIGEST < examples/orbit-checked-choice.json

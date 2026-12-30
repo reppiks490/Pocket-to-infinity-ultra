@@ -113,6 +113,11 @@ def verify(file,expected,run=False):
             review=json.loads(call("tests/check_guided_mcp.py"))
             check(all(review["controls"].values()) and all(r["lossless_recovery"] for r in review["cases"]))
             result["guided_mcp_cases"]=len(review["cases"])
+        if (src/"tests/test_questions.py").is_file():
+            call("tests/test_questions.py")
+            plain=json.loads(call("tests/check_plain.py","--run-reviewed-fixtures"))
+            check(all(plain[k]["accuracy"]==1 for k in ("known","additional")))
+            result["plain_questions"]=sum(plain[k]["cases"] for k in ("known","additional"))
         if (root/"Optional/model").exists():
             checked=json.loads(call("scripts/fetch_cpu_data.py",str(root/"Optional/model")))
             check(checked["revision"]==meta["model_revision"])
