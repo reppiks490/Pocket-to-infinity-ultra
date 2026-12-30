@@ -254,6 +254,21 @@ class RestoreTest(unittest.TestCase):
         self.assertTrue((self.dest/"alias").is_symlink())
         self.assertFalse(report["activated"] or report["executed"])
 
+    def test_complete_file_manifest_checks_every_hardlink_path_without_rehashing_inode(self):
+        self.pack(("file",b"same"),("alias",(tarfile.LNKTYPE,"file")))
+        f=self.parts/"files.sha256"
+        entry=digest(b"same")+"  file\n"
+        f.write_text(entry+digest(b"wrong")+"  alias\n")
+        self.assertIn("hash mismatch",self.rejected("--files-sums",f.name,"--require-complete-files"))
+        f.write_text(entry+digest(b"same")+"  alias\n")
+        report=self.run_cli("--files-sums",f.name,"--require-complete-files",
+                            "--files-manifest-sha256",digest(f.read_bytes()),"--max-bytes","4")
+        self.assertEqual(report["regular_file_paths"],2)
+        self.assertEqual(report["hashed_regular_inodes"],1)
+        self.assertEqual(report["hashed_file_bytes"],4)
+        self.assertTrue(report["file_manifest_pinned"])
+        self.assertEqual((self.dest/"file").stat().st_ino,(self.dest/"alias").stat().st_ino)
+
     def test_registry_counts_and_id_integrity(self):
         path = self.root / "db"
         db = sqlite3.connect(path)

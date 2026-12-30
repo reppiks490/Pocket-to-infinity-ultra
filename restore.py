@@ -266,16 +266,19 @@ def unpack(stream, root, links, max_bytes, max_members):
             "symlink_readbacks": symlink_readbacks, "hardlink_readbacks": hardlink_readbacks}
 
 
-def check_files(directory, name, root, limit, pin=None, require_complete=False):
+def check_files(directory, name, root, limit, pin=None, require_complete=False, max_bytes=128 << 30):
     """Check a separate, trusted list of individual files relative to the body."""
     require(ASSET.fullmatch(name), "use a file manifest inside --parts-dir")
     require(pin is None or DIGEST.fullmatch(pin), "invalid file manifest SHA-256 pin")
-    checks = lines = 0
+    checks = lines = hashed_inodes = hashed_bytes = 0
     digest = hashlib.sha256()
     # Keep duplicate detection off the Python heap even for large manifests.
     with regular(directory / name) as source, closing(
             sqlite3.connect(root.parent / "checked.sqlite")) as db:
         db.execute("CREATE TABLE seen(path TEXT PRIMARY KEY) WITHOUT ROWID")
+        db.execute("CREATE TABLE measured(identity TEXT PRIMARY KEY, digest TEXT NOT NULL) WITHOUT ROWID")
+        def identity(st):
+            return json.dumps((st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns))
         while raw := source.readline(4352):
             lines += 1
             require(lines <= limit + 1024, "file manifest exceeds line budget")
@@ -294,16 +297,34 @@ def check_files(directory, name, root, limit, pin=None, require_complete=False):
                 raise Refusal(f"duplicate file check {checks}") from None
             item = root / path
             require(item.resolve(strict=True) == item, f"link in file check {checks}")
-            measured = hashlib.sha256()
             with regular(item) as f:
-                while block := f.read(CHUNK):
-                    measured.update(block)
-            require(measured.hexdigest() == expected, f"hash mismatch file check {checks}")
+                info = os.fstat(f.fileno())
+                key = identity(info)
+                cached = db.execute("SELECT digest FROM measured WHERE identity=?", (key,)).fetchone()
+                if cached is None:
+                    measured = hashlib.sha256()
+                    remaining = info.st_size
+                    require(remaining <= max_bytes - hashed_bytes, "file readback byte budget exceeded")
+                    while block := f.read(min(CHUNK, remaining + 1)):
+                        remaining -= len(block)
+                        require(remaining >= 0, "file grew during readback")
+                        measured.update(block)
+                    require(remaining == 0, "file shrank during readback")
+                    actual = measured.hexdigest()
+                    db.execute("INSERT INTO measured VALUES (?,?)", (key, actual))
+                    hashed_inodes += 1
+                    hashed_bytes += info.st_size
+                else:
+                    actual = cached[0]
+                require(identity(os.fstat(f.fileno())) == key and identity(item.lstat()) == key,
+                        "file changed during readback")
+            require(actual == expected, f"hash mismatch file check {checks}")
         require(checks, "empty file manifest")
         measured = digest.hexdigest()
         require(pin is None or pin.lower() == measured, "file manifest SHA-256 mismatch")
         result = {"listed_files": checks, "file_manifest_sha256": measured,
-                  "complete_regular_files": False}
+                  "file_manifest_pinned": pin is not None, "hashed_regular_inodes": hashed_inodes,
+                  "hashed_file_bytes": hashed_bytes, "complete_regular_files": False}
         if require_complete:
             # Count ordinary file paths, including hardlink paths, without
             # following or certifying symlinks or directory metadata.
@@ -372,7 +393,8 @@ def restore(a):
     require(a.max_archive_bytes > 0 and a.max_bytes > 0 and a.max_members > 0, "restore budgets must be positive")
     directory = a.parts_dir.resolve(strict=True)
     digest, name, expected, pieces = manifest(directory, a.sums, a.manifest_sha256)
-    report = {"manifest_sha256": digest, "archive_sha256": expected, "parts": len(pieces),
+    report = {"manifest_sha256": digest, "manifest_pinned": a.manifest_sha256 is not None,
+              "archive_sha256": expected, "parts": len(pieces),
               "activated": False, "executed": False}
     if a.verify_only:
         report["archive_bytes"] = verify(directory, pieces, expected, None, a.max_archive_bytes)
@@ -389,7 +411,7 @@ def restore(a):
             with decoded(archive, name) as stream, tempfile.TemporaryFile("w+t", dir=work) as links:
                 report.update(unpack(stream, root, links, a.max_bytes, a.max_members))
         if a.files_sums:
-            report.update(check_files(directory, a.files_sums, root, a.max_members, a.files_manifest_sha256, a.require_complete_files))
+            report.update(check_files(directory, a.files_sums, root, a.max_members, a.files_manifest_sha256, a.require_complete_files, a.max_bytes))
         counts = {"total": a.expect_records, "local": a.expect_local, "remote": a.expect_remote}
         if any(v is not None for v in counts.values()):
             report["registry"] = check_registry(root, counts)
