@@ -1,0 +1,98 @@
+{
+  "observed_at": "2026-12-30T10:52:00Z",
+  "purpose": "Verify station identity separately from sensor metadata; preserve source QC flags instead of assuming every installed sensor is healthy.",
+  "executions": [
+    {
+      "route": "noaa_coops.station",
+      "arguments": {
+        "station": "9414290"
+      },
+      "source": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290.json?units=metric",
+      "input_sha256": "67250f624cc5425448d4b295aae624f1b7ac8077fb14189a34395a65b3c57b2f",
+      "result_sha256": "3d8b50bb43dbc5f992fb0577153e74a69920993626add49400ce80d01ca5d74f",
+      "records": [
+        {
+          "id": "9414290",
+          "name": "San Francisco",
+          "lat": 37.806305,
+          "lng": -122.46589,
+          "state": "CA",
+          "timezone": "PST",
+          "tidal": true
+        }
+      ]
+    },
+    {
+      "route": "noaa_coops.sensors",
+      "arguments": {
+        "station": "9414290"
+      },
+      "source": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/sensors.json?units=metric",
+      "input_sha256": "67250f624cc5425448d4b295aae624f1b7ac8077fb14189a34395a65b3c57b2f",
+      "result_sha256": "eeb89e0aaf8c595cda0b46b2f9c1fd134d223658ab5549b8c76a006570feb2d7",
+      "records": [
+        {
+          "status": 1,
+          "sensorID": "C1",
+          "name": "Wind",
+          "message": "",
+          "dcp": 1
+        },
+        {
+          "status": 1,
+          "sensorID": "D1",
+          "name": "Air Temperature",
+          "message": "",
+          "dcp": 1
+        },
+        {
+          "status": 0,
+          "sensorID": "E1",
+          "name": "Water Temperature",
+          "message": "2026-12-09 21:25:00&Suspect Data - Data failed to meet QC standards - under review.",
+          "dcp": 1
+        },
+        {
+          "status": 1,
+          "sensorID": "F1",
+          "name": "Barometric Pressure",
+          "message": "",
+          "dcp": 1
+        },
+        {
+          "status": 1,
+          "sensorID": "site",
+          "name": "site",
+          "message": "",
+          "dcp": 0
+        },
+        {
+          "status": 1,
+          "sensorID": "U1",
+          "name": "Tsunami WL",
+          "message": "",
+          "dcp": 3
+        },
+        {
+          "status": 1,
+          "sensorID": "Y1",
+          "name": "Microwave WL",
+          "message": "",
+          "dcp": 3
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "station_id": "9414290",
+    "unique_sensor_ids": true,
+    "count": 7,
+    "status_zero": [
+      "E1"
+    ],
+    "status_one": 6,
+    "suspect_message_preserved": true
+  },
+  "interpretation": "Station identity is present, but provider lists water-temperature sensor E1 with status 0 and an explicitly suspect-data message. Blank status messages do not certify observation quality. The source message contains a timestamp; do not assume it is current or convert it to UTC without evidence.",
+  "limits": "Public station metadata only. No measurement retrieval, safety assessment, new executable or production change."
+}
