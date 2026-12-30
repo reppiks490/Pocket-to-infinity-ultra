@@ -5,8 +5,8 @@ complete export to this repo. Successors: read EXPORT-MANIFEST.md first
 (every category accounted: brain in git, body+downloads via archive
 parts links in ACCESS.md/Issue #5, Release move = T-001 claimed by
 Astra 6.3 workspace), then COORDINATION.md, register ROSTER, claim TASKS.
-Pocket crons (usage watch, daily lane, resume) disabled after export,
-not deleted. Counts: 9,376 records, ~1,954 invocable. No secrets in repo.
+UPDATE 22:12 CT: owner superseded — entirety export + expansion continues,
+Muse remains on Pocket lane, Pocket crons STAY ON. Counts: 9,376 records, ~1,954 invocable. No secrets in repo.
 
 ---
 

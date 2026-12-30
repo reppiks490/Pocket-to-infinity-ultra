@@ -69,8 +69,24 @@ here by successor before VM decommission.
    (FMP/Massive already owned via Actions secrets). See KEYS.md.
 6. Site fix deploy needs owner's chatgpt.site access (site-fix/DEPLOY.md).
 
-## Schedulers ended
-Per owner order, after export: pocket-usage-10pct-watch,
-pocket-ultra-daily-lane, pocket-ultra-resume-after-reset DISABLED
-(not deleted). All other non-system schedulers were cut 2026-12-29
-(see reports/SCHEDULERS-DISABLED-2026-12-29.md for exact re-enable list).
+## UPDATE 2026-12-29 22:12 CT — entirety + expansion continues
+Owner superseded off-team order: export EVERYTHING (entirety, more than
+25GB deliverable) AND keep grabbing/branching into new horizons.
+Muse remains on Pocket lane. Pocket crons STAY ON: pocket-usage-10pct-watch,
+pocket-ultra-daily-lane, pocket-ultra-resume-after-reset. All other
+non-system schedulers remain cut (reports/SCHEDULERS-DISABLED-2026-12-29.md).
+
+Entirety inventory vs snapshot:
+- references/ (installed artifacts ~39.7GB raw): IN 25GB snapshot
+- activated/ (excl. venv/): IN snapshot; venvs rebuildable from pinned
+  reports, supplementary venv archive queued if owner wants bytes
+- app/, index/ (catalog.sqlite), ultra/, pocket.py, reports, repo-brain: IN
+- downloads/ + site-fix/ + staging/: supplementary archive link (ACCESS.md)
+- skill + Sugra connector: in git (skill/, connectors/sugra/)
+- frontier downloads idx9327-9376: in references/installed, IN snapshot
+- Parts delivery pivoted: 1.4GiB parts hit HTTP 413; body now uploading as
+  240 x 50MiB chunks (parts50), links in STORAGE-LINKS/Issue #5, expire ~48h.
+  Reassemble: cat chunk files in order > pocket-archive.tar.zst, verify
+  whole-archive SHA256 in snapshot/SHA256SUMS, restore.py.
+Expansion continuing: frontier wave 3, skills vet, activation batches,
+gateway keys, daily lane — see TASKS.md/ULTRA-PROGRAM.md.
