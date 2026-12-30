@@ -32,6 +32,14 @@ To compare a new export, select the OBSERVER table on coord@399 with COORD_TYPE=
 
 For the ten crossing checks in tests/sky.test.mjs the same service was used with SITE_COORD=-74.006,40.7128,0 for New York. Sample the Sun and Moon every five minutes from 2026-06-21 04:00 UTC through 2026-06-22 04:00 UTC. Linearly interpolate the crossing times from the two samples bracketing each threshold. The ten derived UTC times in the test are rounded to seconds.
 
+## Seasonal events and direct solar radiation
+
+The seasonal time estimates apply Jean Meeus, *Astronomical Algorithms*, chapter 27, table 27.B and the periodic correction in 27.C. The implementation uses the same fixed TT minus UTC assumption as the position engine. For an independent check, tests/seasons.json contains numerical samples from [JPL Horizons](https://ssd.jpl.nasa.gov/api/horizons.api), retrieved 2026-12-30 UTC. Each row gives the first UTC time, two apparent geocentric ecliptic longitudes three hours apart and the target longitude. March uses an unwrapped 360° crossing. The test interpolates between the values. To reproduce, select COMMAND=10, CENTER=500@399, EPHEM_TYPE=OBSERVER, QUANTITIES=31, STEP_SIZE=3h, ANG_FORMAT=DEG and CSV_FORMAT=YES for the days surrounding the four events in 2000, 2026 and 2049.
+
+The solar surface calculation uses the conventional mean total solar irradiance of 1,361 W/m² at 1 au, scaled by inverse squared distance. It integrates the positive incidence on the chosen surface while the solar center is above the geometric horizon. The model omits the atmosphere, scattered light, local obstructions, orientation changes and conversion losses. It cannot predict usable panel generation. Each bucket covers one elapsed hour or the last fraction of an hour on the selected local day.
+
+The paper dial uses hour lines for a polar style on a horizontal plane. Print at 100% and check the scale. Align the noon line to the local true pole. The civil clock can run ahead or behind apparent solar time. The conversion uses your device’s time zone data. A model for low or very high latitudes would require a different paper pattern, so this template covers 12° to 78° absolute latitude.
+
 ## Calculation scope
 
 The sky engine implements geometric rotations, a truncated lunar series and precession formulas using the conventional elements described in Jean Meeus, *Astronomical Algorithms*, chapters 21, 25 and 47. Planet positions solve Kepler's equation from JPL Table 1 and apply one light-time iteration. Earth is approximated by the Earth-Moon barycenter. The sidereal rotation uses UTC as UT1 and assumes a fixed 69.184 seconds between TT and UTC for the orbital calculation. Star coordinates include precession and omit proper motion. There is no local weather, horizon mask, obstruction, light pollution or atmospheric model.

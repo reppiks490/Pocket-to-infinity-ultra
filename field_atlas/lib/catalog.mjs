@@ -7,6 +7,8 @@ import {phase,nextPhases,formatPosition,sidereal,subsolar,horizontal,separation}
 import {solarDay,lightWindows,lunarDay,shadow,series,night,observing,compareNights,targetTrack} from './events.mjs';
 import {worldSvg,skySvg} from './visual.mjs';
 import {artifact,calendarPlan,reportHtml,dailyCSV} from './outputs.mjs';
+import {seasons,solarTime,dialReading,solarPlane,alignSun} from './solar.mjs';
+import {sundial,dialSvg} from './dial.mjs';
 
 // Keep the top-level result contract explicit. Nested result records may gain
 // additional measurements in compatible revisions. Every value is tree-checked.
@@ -153,6 +155,30 @@ export function routes(world,sky,earth) {
     {...on,days:S.int(1,366)}, {},{place:ptOut,rows:rows(366),file:fileOut},
     {...day,days:14},async x=>{const s=series(site(x.place),x.date,x.days);
       return {...s,file:await artifact('field-almanac.csv','text/csv',dailyCSV(s))};});
+
+  add('seasons','Light','Calculate the two solstices and two equinoxes of a year in UTC and a selected place’s local time.',
+    {...place,year:S.int(2000,2049)}, {},{year:integer,zone:str,events:rows(4)},
+    {place:'Sydney, AU',year:2026},x=>seasons(site(x.place),x.year));
+  add('solar_time','Light','Calculate apparent solar time, the equation of time, the clock correction and upper meridian transits.',
+    now,{},{solarTime:str,clockCorrectionMinutes:real,equationMinutes:real,meridian:rows(3)},
+    {place:'London, GB',at:'2026-02-11T12:00Z'},x=>solarTime(site(x.place),parseInstant(x.at)));
+  add('dial_reading','Light','Recover possible civil times for a sundial reading on a local date, accounting for clock changes.',
+    {...on,reading:S.text(5,'Apparent solar time HH:MM')},{},{reading:str,matches:rows(3)},
+    {...day,reading:'12:00'},x=>dialReading(site(x.place),x.date,x.reading));
+  add('sundial','Light','Make a printable horizontal sundial and matching cut-out triangular style for 12° to 78° absolute latitude.',
+    place,{},{styleAngleDeg:real,lines:rows(33),file:fileOut},{place:'Sydney, AU'},
+    async x=>{const dial=sundial(world.resolve(x.place));
+      return {...dial,file:await artifact('field-sundial.svg','image/svg+xml',dialSvg(dial))};});
+  add('sun_alignment','Light','Find dates when the Sun crosses a set altitude close to a compass bearing or in the direction of a landmark.',
+    on,{bearing:S.num(0,360),toward:location,days:S.int(1,366),altitude:S.num(-10,85),
+      event:S.pick('rising','setting','both'),tolerance:S.num(.01,180),limit},
+    {bearingDeg:real,evaluatedCrossings:integer,matched:integer,closest:nullable(rec),events:rows(50)},
+    {place:'New York',date:'2026-05-01',bearing:299,event:'setting',days:100,tolerance:.5},
+    x=>alignSun(site(x.place),x.toward===undefined?null:world.resolve(x.toward),x));
+  add('solar_plane','Light','Integrate extraterrestrial direct radiation on a tilted surface across the local day. Omits air, weather and losses.',
+    {...on,tilt:S.num(0,90,'Inclination above horizontal.'),azimuth:S.num(0,360,'Facing angle clockwise from true north.')},
+    {areaM2:S.num(.01,1000000)},{planeKWhM2:real,horizontalKWhM2:real,incidentKWh:real,periods:rows(50)},
+    {place:'Seattle',date:'2026-01-21',tilt:52,azimuth:180,areaM2:3},x=>solarPlane(site(x.place),x.date,x));
 
   add('moon_day','Sky','Find topocentric moonrise, moonset, maximum elevation and the phase at the middle of a local day.',
     on, {},{standard:rec,phaseAtMidday:rec,peak:rec},day,x=>lunarDay(site(x.place),x.date));
