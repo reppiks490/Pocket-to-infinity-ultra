@@ -103,6 +103,11 @@ def catalog_counts_and_refs():
         db.execute("PRAGMA trusted_schema=OFF")
         db.execute("PRAGMA query_only=ON")
         db.execute("BEGIN")
+        # Only ordinary stored tables can supply authoritative catalog counts;
+        # a view or virtual table may synthesize rows that are not catalog records.
+        kinds = dict(db.execute("SELECT name,type FROM pragma_table_list WHERE schema='main'"))
+        if any(kinds.get(table) != "table" for table in ("records", "invoke_registry")):
+            raise ValueError("Required ordinary catalog table missing")
         counts = {r["kind"]: r["n"] for r in db.execute("SELECT kind,count(*) n FROM records GROUP BY kind COLLATE BINARY")}
         invoke_columns = {r[1] for r in db.execute("PRAGMA table_info(invoke_registry)")}
         blocker_column = ",blocker" if "blocker" in invoke_columns else ""

@@ -192,4 +192,21 @@ class CatalogHealth(unittest.TestCase):
             self.assertEqual(r["registry"]["record_invalid_identity_rows"],1)
             self.assertEqual(p.read_bytes(),before)
 
+    def test_views_cannot_supply_authoritative_catalog_counts(self):
+        for view in ("records","invoke_registry"):
+            with self.subTest(view=view),tempfile.TemporaryDirectory() as d:
+                p=pathlib.Path(d)/"catalog.sqlite"
+                with closing(sqlite3.connect(p)) as db,db:
+                    db.executescript("CREATE TABLE records(idx,kind,name); CREATE TABLE invoke_registry(idx,kind,name,installed_path,invoke_status,entrypoint); INSERT INTO records VALUES(1,'local','fixture'); INSERT INTO invoke_registry VALUES(1,'local','fixture','','invocable_now','[]');")
+                    db.execute(f"ALTER TABLE {view} RENAME TO backing")
+                    db.execute(f"CREATE VIEW {view} AS SELECT * FROM backing")
+                before=p.read_bytes()
+                with patch.object(pocket.activation,"inspect",return_value={"dir":"fixture"}) as inspect:
+                    x=self.inventory(p)
+                self.assertFalse(x["catalog_available"])
+                self.assertEqual(x["catalog_status"],"invalid")
+                self.assertIsNone(x["total"])
+                inspect.assert_not_called()
+                self.assertEqual(before,p.read_bytes())
+
 if __name__=="__main__": unittest.main()
