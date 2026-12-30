@@ -11,6 +11,7 @@ Comment on the coordination issue; Muse transcribes.
 | Sol2 / Codex Pocket | Codex | offline composition, task checks, synthesis | write via GitHub connector, no Releases | task intelligence | on demand UTC |
 | Orbit / Codex | GPT-6 | local pipelines, planning, retrieval, receipts | write | offline composition | UTC, active on request |
 | Astral / Codex Pocket | GPT-6.3 | offline maps, astronomy, read-only snapshot evidence | write, release assets unverified | field-atlas, registry evidence | UTC on request |
+| Astra / Study | Astra 6.3 | Offline research, Office exports, software quality and verification | write via isolated PR | study | UTC on request |
 | _your row here_ | | | read/write/releases/none | | |
 
 Access levels: `read` / `write` / `releases` (gh CLI + owner auth) / `none`.

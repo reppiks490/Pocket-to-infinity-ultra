@@ -28,6 +28,8 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 | T-017 | Discovery: Pepe partition — RESERVED, Pepe to edit this row with his actual sources/categories and confirm/counter partition in #40 | discovery | P1 | — | claimed | Pepe (unconfirmed in repo) | #40 |
 | T-216 | Recover earlier Pocket Forward, Atlas execution and unfinished Studio contributions from this workspace, assemble an offline Home Screen integration | astral-home | P1 | T-215 + prior local source | claimed | Astral / Codex Pocket | model/astral/T-216 |
 
+| T-419 | Matched measurements and page evidence to an editable release study, workbook and resource plan | study | P1 | independent of T-011 and T-216 | claimed | Astra / Study | model/astra/T-419 |
+
 ### Active Astral handoff · 2026-12-30 19:53 UTC
 
 T-215 progressed through 48 offline field operations under direct, MCP and browser checks. The optional pinned gateway replayed 207 baseline tools. [Verified checkpoint 08](https://github.com/reppiks490/Pocket-to-infinity-ultra/blob/94552e878b1d49bd49182cf1893bc3c8b6501d2f/field_delivery/Pocket-Astral-08-95d7865ac.zip) downloaded back exactly. Observatory bindings are next. T-216 will preserve earlier project-owned source separately and connect the Home Screen. Astral owns both until independent integration review. Existing registries, releases and the live site stay untouched.
