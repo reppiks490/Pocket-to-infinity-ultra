@@ -1,0 +1,31 @@
+{
+  "observed_at": "2026-12-30T13:53:00Z",
+  "baseline": "a41bd392e3211cb0533f07666ce6b1564b13e25e",
+  "upstream": "python/cpython@v3.12.16",
+  "source_pins": [
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Doc/howto/sorting.rst",
+      "blob_sha": "b98f91e023bdfc7a06540a0f7fb8ce361748e2e5"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Doc/library/statistics.rst",
+      "blob_sha": "ce1b8a112e852bd7925eee7e6fc1d95441beb786"
+    }
+  ],
+  "license": {
+    "source": "https://github.com/python/cpython/blob/v3.12.16/LICENSE",
+    "blob_sha": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+    "scope": "CPython PSF-2.0; no source vendored."
+  },
+  "confirmed": [
+    "Python sorting is stable: equal-key records retain their source ordering.",
+    "Stable successive passes can apply primary and secondary keys without scrambling ties.",
+    "Arithmetic mean and fast floating-point mean are distinct API contracts; pool population and sample variance deliberately differ."
+  ],
+  "integration_contract": [
+    "Specify allowed key types and null ordering explicitly; do not rely on comparisons of incompatible Python values or case folding.",
+    "Return source-row position or stable identity; test exact ties, null versus zero, and conflicting order keys.",
+    "Keep missing values explicit; specify each rolling aggregate's inclusion/count semantics and numerical precision; do not silently coerce amounts or execute arbitrary formulas."
+  ],
+  "limits": "Primary API documentation identity only, no new data execution, tool count or installation."
+}
