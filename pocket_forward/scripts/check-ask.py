@@ -306,7 +306,7 @@ with tempfile.TemporaryDirectory(prefix="Ask Pocket ") as tmp:
     with Launch.make_server() as desktop, ThreadingHTTPServer(('127.0.0.1',0),Handler) as files, sync_playwright() as p:
         for server in [desktop,files]:
             Thread(target=server.serve_forever,daemon=True).start()
-        browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'))
+        browser=p.chromium.launch(chromium_sandbox=True,executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'))
         try:
             report['chromium']=browser.version
             test_ui(browser,desktop.origin,False)

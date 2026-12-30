@@ -3,7 +3,7 @@ import pathlib,os
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parents[1];PAGE=ROOT/'star-atlas/dist/Pocket-Atlas.html'
 with sync_playwright() as pw:
- browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),headless=True)
+ browser=pw.chromium.launch(chromium_sandbox=True,executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),headless=True)
  for phone in (False,True):
   page=browser.new_page(viewport={'width':390 if phone else 1366,'height':844 if phone else 820},has_touch=phone,is_mobile=phone,reduced_motion='reduce',device_scale_factor=1)
   page.set_default_timeout(8000);network=[];errors=[]

@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory() as tmp:
     with Launch.make_server() as server,sync_playwright() as p:
         th=threading.Thread(target=server.serve_forever,daemon=True)
         th.start()
-        browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'))
+        browser=p.chromium.launch(chromium_sandbox=True,executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'))
         errors=[]
         def open_page(mobile,offline):
             page=browser.new_page(viewport={'width':390 if mobile else 1400,'height':844 if mobile else 930},

@@ -4,6 +4,7 @@ from copy import deepcopy
 from datetime import date, timedelta
 import hashlib
 import importlib.util
+import os
 import io
 from pathlib import Path
 import random
@@ -166,13 +167,13 @@ class Timeline(unittest.TestCase):
             self.assertIsNone(xml.find(".//{*}f"))
             self.assertIn("=A2","".join(xml.itertext()))
 
-    @unittest.skipUnless(importlib.util.find_spec("playwright") and Path("/usr/bin/chromium").exists(),
+    @unittest.skipUnless(importlib.util.find_spec("playwright") and Path(os.environ.get("CHROMIUM_PATH","/usr/bin/chromium")).is_file(),
                          "Optional Chromium and Playwright")
     def test_offline_board(self):
         from playwright.sync_api import sync_playwright
         page=content(run("board",scheduled=tl._SCHEDULED)).decode()
         with sync_playwright() as pw:
-            browser=pw.chromium.launch(executable_path="/usr/bin/chromium")
+            browser=pw.chromium.launch(chromium_sandbox=True,executable_path=os.environ.get("CHROMIUM_PATH","/usr/bin/chromium"))
             try:
                 p=browser.new_page(viewport={"width":320,"height":750},offline=True)
                 requests,errors=[],[]

@@ -10,7 +10,7 @@ with tempfile.TemporaryDirectory(dir=base) as tmp:
     with Launch.make_server() as server, sync_playwright() as pw:
         threading.Thread(target=server.serve_forever,daemon=True).start()
         origin='http://'+server.authority+'/'
-        browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),headless=True)
+        browser=pw.chromium.launch(chromium_sandbox=True,executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),headless=True)
         errors=[]
         for mobile in (False,True):
             page=browser.new_page(viewport={'width':390 if mobile else 1366,'height':844 if mobile else 820},has_touch=mobile,is_mobile=mobile,reduced_motion='reduce')

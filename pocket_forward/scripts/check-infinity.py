@@ -136,7 +136,7 @@ with tempfile.TemporaryDirectory(prefix="Pocket-Ground-") as d,ThreadingHTTPServ
     compare=runpy.run_path(str(root/'scripts/check-pocket.py'))["compare"]
     Thread(target=server.serve_forever,daemon=True).start()
     origin='http://127.0.0.1:'+str(server.server_port)+'/'
-    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'))
+    browser=p.chromium.launch(chromium_sandbox=True,executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'))
     result['chromium']=browser.version
     try:
         page=browser.new_page(viewport=dict(width=1320,height=864),reduced_motion='reduce')

@@ -113,7 +113,7 @@ class Insights(unittest.TestCase):
         source = m._EXAMPLE + '"</script><img src=x>",10,50,150\n'
         html = base64.b64decode(m.csv_report(source)["file"]["base64"]).decode()
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH", "/usr/bin/chromium"))
+            browser = pw.chromium.launch(chromium_sandbox=True,executable_path=os.environ.get("CHROMIUM_PATH", "/usr/bin/chromium"))
             try:
                 errors, requests = [], []
                 page = browser.new_page(viewport={"width": 320, "height": 640}, is_mobile=True, has_touch=True)

@@ -136,7 +136,7 @@ class CashbookTests(unittest.TestCase):
     def test_phone_filters_without_network(self):
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH","/usr/bin/chromium"))
+            browser = pw.chromium.launch(chromium_sandbox=True,executable_path=os.environ.get("CHROMIUM_PATH","/usr/bin/chromium"))
             try:
                 errors, requests = [], []
                 page = browser.new_page(viewport={"width":320,"height":640}, is_mobile=True, has_touch=True)

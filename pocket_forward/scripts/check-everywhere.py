@@ -52,7 +52,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server, sync_playwright() a
     thread=Thread(target=server.serve_forever,daemon=True)
     thread.start()
     origin='http://127.0.0.1:'+str(server.server_port)+'/'
-    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'))
+    browser=p.chromium.launch(chromium_sandbox=True,executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'))
     result['chromium']=browser.version
     try:
         def open_library(mobile):

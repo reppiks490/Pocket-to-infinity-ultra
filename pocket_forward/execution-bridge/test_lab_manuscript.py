@@ -146,7 +146,7 @@ class Manuscripts(unittest.TestCase):
         sections=m.read(m._EXAMPLE+"\n## Coda\n</script><img src=x>\n")["sections"]
         html=raw(m.reader(sections)).decode()
         with sync_playwright() as pw:
-            browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH","/usr/bin/chromium"))
+            browser=pw.chromium.launch(chromium_sandbox=True,executable_path=os.environ.get("CHROMIUM_PATH","/usr/bin/chromium"))
             try:
                 p=browser.new_page(viewport={"width":320,"height":620},is_mobile=True,has_touch=True)
                 p.set_default_timeout(4500)

@@ -28,7 +28,7 @@ await new Promise(resolveListen => server.listen(0, "127.0.0.1", resolveListen))
 const address = server.address();
 const configuredChromium = process.env.POCKET_CHROMIUM_PATH;
 const systemChromium = ["/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome"].find(existsSync);
-const browser = await chromium.launch({headless:true, ...(configuredChromium || systemChromium ? {executablePath:configuredChromium || systemChromium} : {})});
+const browser = await chromium.launch({headless:true, chromiumSandbox:true, ...(configuredChromium || systemChromium ? {executablePath:configuredChromium || systemChromium} : {})});
 try {
   const context = await browser.newContext({acceptDownloads:true});
   const page = await context.newPage();
