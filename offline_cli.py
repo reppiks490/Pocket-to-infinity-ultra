@@ -55,8 +55,20 @@ def manifest():
                 raise ValueError()
             if hashlib.sha256(p.read_bytes()).hexdigest() != digest:
                 raise ValueError()
-        ids = [t["id"] for t in data["tools"]]
-        if len(ids) != len(set(ids)) or not all(k.startswith("ultra.") for k in ids):
+        tools = data["tools"]
+        if not isinstance(tools, list) or not tools:
+            raise ValueError()
+        for t in tools:
+            if (not isinstance(t, dict) or set(t) != {"id", "title", "pack"}
+                    or not isinstance(t["id"], str) or not re.fullmatch(r"ultra\.[a-z0-9_.-]+", t["id"])
+                    or not isinstance(t["title"], str) or not t["title"].strip()
+                    or not isinstance(t["pack"], str) or f"forge/packs/{t['pack']}.mjs" not in files):
+                raise ValueError()
+        ids = [t["id"] for t in tools]
+        if len(ids) != len(set(ids)):
+            raise ValueError()
+        inventory_digest = hashlib.sha256(json.dumps(tools, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+        if inventory_digest != data["inventory_digest"]:
             raise ValueError()
         return data
     except (OSError, RuntimeError, KeyError, ValueError, TypeError, AttributeError):

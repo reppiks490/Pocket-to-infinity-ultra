@@ -32,7 +32,8 @@ for(const [pack,register] of Object.entries(modules)){
 }
 const byId=new Map(tools.map(t=>[t.id,t]))
 if(tools.length!==byId.size||tools.some(t=>t.permission!=='local_compute'||!t.output))throw Error('Invalid component inventory')
-export const catalog={digest,files,tools:tools.map(({id,title,pack})=>({id,title,pack}))}
+const inventory=tools.map(({id,title,pack})=>({id,title,pack}))
+export const catalog={digest,files,tools:inventory,inventory_digest:await hash(inventory)}
 
 if(!isMainThread){
  const {request,expected}=workerData
