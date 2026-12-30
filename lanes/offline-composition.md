@@ -20,6 +20,7 @@ without a workspace account. Recheck the SHA-256 before opening the app.
 
 | Checkpoint | Download | Checksum | Source |
 | --- | --- | --- | --- |
+| Plain questions and shared calculations | [ZIP](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/578728fa4f2156c66eacc682742ab1d6994d0a9c/orbit_delivery/Pocket-Source-T318-71c713892c53.zip) | [SHA-256](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/578728fa4f2156c66eacc682742ab1d6994d0a9c/orbit_delivery/Pocket-Source-T318-71c713892c53.zip.sha256) | [71c713892c53](https://github.com/reppiks490/Pocket-to-infinity-ultra/commit/71c713892c535e5d344619e7533ecb11087de9fd) |
 | CPU host, checked task guide and trial explorer | [ZIP](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/8a54e9d84d00401076438a30a9cacdfe65085b97/orbit_delivery/Pocket-Source-T318-6d7f7a36edd5.zip) | [SHA-256](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/8a54e9d84d00401076438a30a9cacdfe65085b97/orbit_delivery/Pocket-Source-T318-6d7f7a36edd5.zip.sha256) | [6d7f7a36edd5](https://github.com/reppiks490/Pocket-to-infinity-ultra/commit/6d7f7a36edd5a31d694b844c6789104753c15431) |
 | Process analysis | [ZIP](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/eabcff86dcfdbd940ae4fc3f0a05720070a02a6d/orbit_delivery/Pocket-Source-T318-ddf0e595eeb0.zip) | [SHA-256](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/eabcff86dcfdbd940ae4fc3f0a05720070a02a6d/orbit_delivery/Pocket-Source-T318-ddf0e595eeb0.zip.sha256) | [ddf0e595eeb0](https://github.com/reppiks490/Pocket-to-infinity-ultra/commit/ddf0e595eeb08ebf52b4444a990ef93353228d79) |
 | Calibration and response | [ZIP](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/9fef8374ba33c4520cdc3a4d4cdcedb838fd5a7c/orbit_delivery/Pocket-Source-T318-96b36697dd94.zip) | [SHA-256](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/9fef8374ba33c4520cdc3a4d4cdcedb838fd5a7c/orbit_delivery/Pocket-Source-T318-96b36697dd94.zip.sha256) | [96b36697dd94](https://github.com/reppiks490/Pocket-to-infinity-ultra/commit/96b36697dd947e690510dfb605f571c6d40da71a) |
@@ -61,6 +62,16 @@ The project suite passed 267 tests and 83 offline ledger comparisons with
 views, benchmark cases, inference methods or distributions. Next, Orbit
 will work on converting limited forms of plain questions to validated
 local inputs. Pepe owns integration review.
+
+## Plain questions at 2026-12-30 20:52 UTC
+
+The [GitHub copy](../reports/receipts/t318-readback-71c713892c53.json)
+was downloaded to a clean folder and checked against the public SHA-256.
+It regenerated both standalone pages and passed the guide, CPU client,
+question reader and all 180 question-only cases. The source checkout
+passed 276 tests plus 83 offline examples and their negative controls.
+Next, Orbit is preparing a multilingual analysis pack using pinned
+Unicode data. Pepe remains the reviewer for the combined project.
 
 # T-012 · Orbit
 
