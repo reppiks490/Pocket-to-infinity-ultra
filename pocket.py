@@ -100,7 +100,20 @@ def catalog_counts_and_refs():
         db.execute("BEGIN")
         counts = {r["kind"]: r["n"] for r in db.execute("SELECT kind,count(*) n FROM records GROUP BY kind COLLATE BINARY")}
         refs = [dict(r) for r in db.execute("SELECT idx,name,installed_path,invoke_status,entrypoint FROM invoke_registry")]
-        return counts, refs
+        identity_columns = {"idx", "kind", "name"}
+        matched = None
+        if all(identity_columns <= {r[1] for r in db.execute(f"PRAGMA table_info({table})")}
+               for table in ("records", "invoke_registry")):
+            matched = db.execute("""WITH r AS (
+                SELECT idx,min(kind) kind,min(name) name FROM records
+                WHERE typeof(idx)='integer' AND idx>=0 GROUP BY idx HAVING count(*)=1
+              ), i AS (
+                SELECT idx,min(kind) kind,min(name) name FROM invoke_registry
+                WHERE typeof(idx)='integer' AND idx>=0 GROUP BY idx HAVING count(*)=1
+              )
+              SELECT count(*) FROM i JOIN r ON i.idx=r.idx
+              AND i.kind COLLATE BINARY=r.kind AND i.name COLLATE BINARY=r.name""").fetchone()[0]
+        return counts, refs, matched
     finally:
         db.close()
 
@@ -115,7 +128,7 @@ def inventory():
     if not DB.exists() and not DB.is_symlink():
         return result
     try:
-        counts, refs = catalog_counts_and_refs()
+        counts, refs, matched = catalog_counts_and_refs()
         if any(not isinstance(k, str) or not k.strip() or k in result
                or any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in k) for k in counts):
             raise ValueError("Invalid catalog kind")
@@ -134,6 +147,9 @@ def inventory():
     result["executable"] = counts.get("local", 0) + counts.get("remote", 0)
     result["references"] = result["total"] - result["executable"]
     result["registry"] = {"rows": len(refs), "classes": dict(classes),
+                          "identity_status": "checked" if matched is not None else "unavailable",
+                          "identity_matched_rows": matched,
+                          "identity_unmatched_or_ambiguous_rows": len(refs)-matched if matched is not None else None,
                           "distinct_valid_smoke_paths": len(valid), "dispatched": 0}
     result["catalog_available"] = True
     result["catalog_status"] = "ready"

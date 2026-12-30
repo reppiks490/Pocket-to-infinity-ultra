@@ -29,6 +29,7 @@ class CatalogHealth(unittest.TestCase):
             before=p.read_bytes();x=self.inventory(p)
             self.assertTrue(x["catalog_available"]);self.assertEqual(x["catalog_status"],"ready")
             self.assertEqual((x["total"],x["executable"],x["references"]),(2,1,1));self.assertEqual(x["offline"]["registered"],1)
+            self.assertEqual(x["registry"]["identity_status"],"unavailable");self.assertIsNone(x["registry"]["identity_matched_rows"])
             self.assertEqual(p.read_bytes(),before)
     def test_blank_or_control_kind_does_not_publish_partial_counts(self):
         for kind in ("", " ", "\t", "\u00a0", "local\x00alias"):
@@ -81,4 +82,16 @@ class CatalogHealth(unittest.TestCase):
             self.assertEqual(x["total"],1)
             self.assertEqual(x["registry"]["rows"],1)
             self.assertEqual(self.inventory(p)["total"],2)
+    def test_identity_match_counts_distinct_from_declared_status(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"catalog.sqlite"
+            with closing(sqlite3.connect(p)) as db,db:
+                db.executescript("CREATE TABLE records(idx INTEGER,kind TEXT,name TEXT); CREATE TABLE invoke_registry(idx INTEGER,kind TEXT,name TEXT,installed_path TEXT,invoke_status TEXT,entrypoint TEXT); INSERT INTO records VALUES(1,'local','one'),(2,'remote','other'),(3,'remote','three'),(3,'skill','conflict'); INSERT INTO invoke_registry VALUES(1,'local','one','','metadata_only',''),(2,'remote','two','','metadata_only',''),(3,'remote','three','','metadata_only',''),(4,'remote','four','','metadata_only','');")
+            before=p.read_bytes()
+            report=self.inventory(p)
+            self.assertEqual(report["registry"]["classes"],{"metadata_only":4})
+            self.assertEqual(report["registry"]["identity_status"],"checked")
+            self.assertEqual(report["registry"]["identity_matched_rows"],1)
+            self.assertEqual(report["registry"]["identity_unmatched_or_ambiguous_rows"],3)
+            self.assertEqual(p.read_bytes(),before)
 if __name__=="__main__": unittest.main()
