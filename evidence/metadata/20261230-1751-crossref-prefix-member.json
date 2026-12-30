@@ -1,0 +1,79 @@
+{
+  "scope": "Bounded existing public metadata routes and exact Crossref member relationship; no new executable count",
+  "date": "2026-12-30T17:51Z",
+  "official_docs": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+  "prefix_results": [
+    {
+      "input_sha256": "a63e03b8445380f3e4ae767b5ce75ea34fb124d30db7de86c32a5db655cb3cc7",
+      "result_sha256": "e244f65ed42e3c33fd56e84c1722e9a69ccb6958425af1121057afa7034f45f6",
+      "source": "https://api.crossref.org/prefixes/10.1109",
+      "records": {
+        "prefix": "https://id.crossref.org/prefix/10.1109",
+        "name": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "member": "https://id.crossref.org/member/263"
+      }
+    },
+    {
+      "input_sha256": "b0e88a8bcd6c454a77dafbd6bd360670a60e0961811e951b5e58c59943f7c6b1",
+      "result_sha256": "cb563ffa64953424b1387eba94b4c3514f10467fcd7ea6b3530410e5a2bea677",
+      "source": "https://api.crossref.org/prefixes/10.23919",
+      "records": {
+        "prefix": "https://id.crossref.org/prefix/10.23919",
+        "name": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "member": "https://id.crossref.org/member/263"
+      }
+    }
+  ],
+  "member": {
+    "input_sha256": "0dff1d80d97c82ad42120f1db94fbbf85913dee90017958f3c85c99e91936caf",
+    "result_sha256": "ec9c8652c98e7698ecb8e8f451185c67fedda432b6a09791064e42b5d625c205",
+    "source": "https://api.crossref.org/members/263",
+    "records": {
+      "id": 263,
+      "primary-name": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "prefix": [
+        {
+          "name": "Institute of Electrical and Electronics Engineers",
+          "value": "10.1109"
+        },
+        {
+          "name": "Electrical Engineering Press Co. Ltd.",
+          "value": "10.30941"
+        },
+        {
+          "name": "Journal of Systems Engineering and Electronics",
+          "value": "10.21629"
+        },
+        {
+          "name": "Institute of Electrical and Electronics Engineers (IEEE) StandardDocs",
+          "value": "10.47962"
+        },
+        {
+          "name": "Institute of Electrical and Electronics Engineers",
+          "value": "10.23919"
+        },
+        {
+          "name": "Institute of Electrical and Electronics Engineers - Bell Labs",
+          "value": "10.15325"
+        },
+        {
+          "name": "Institute of Electrical and Electronics Engineers (IEEE) preprint",
+          "value": "10.36227"
+        }
+      ],
+      "counts": {
+        "current-dois": 1282761,
+        "backfile-dois": 5073900,
+        "total-dois": 6356661
+      }
+    }
+  },
+  "controls": {
+    "same_member": true,
+    "identity": true,
+    "member_has_both_prefixes": true,
+    "count_consistent": true,
+    "nonstring_member_id_refused_without_attempt": true
+  },
+  "limitations": "Member totals cover multiple prefixes; must not sum the same member across prefix lookups. Stewardship is not ownership, publication-level proof, complete literature, or full text. Candidate bounded /prefixes/{prefix}/works identity projection documented but not connected or executed."
+}
