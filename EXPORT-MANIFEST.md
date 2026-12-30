@@ -5,7 +5,7 @@ GitHub, end tasks. This manifest accounts for every category: pushed to git,
 or explicitly listed with location/blocker. Nothing skipped silently.
 
 ## Counts / state
-- Pocket catalog: 9,376 records; invocable ~1,954 (1,000 bound routes +
+- Pocket catalog: 9,421 records after frontier wave 3 (was 9,376 at snapshot); invocable ~1,954 (1,000 bound routes +
   211 invocable_now + 7 activated_venv + 676 muse-native/connected +
   60 public-API). Wave U2: 17/20 PASS, 107 records flipped.
 - Archive snapshot: snapshot-20261230T021838Z, ~25GB compressed,
@@ -90,3 +90,30 @@ Entirety inventory vs snapshot:
   whole-archive SHA256 in snapshot/SHA256SUMS, restore.py.
 Expansion continuing: frontier wave 3, skills vet, activation batches,
 gateway keys, daily lane — see TASKS.md/ULTRA-PROGRAM.md.
+
+Entirety sizes (du 2026-12-29): references 53G, activated 18G (venvs excl. from snapshot, rebuildable), snapshots 49G, ultra 93M, index 12M, app/downloads/staging 7.7M each, site-fix 4M, repo-brain 1.8M, skill 8K, Sugra connector 20K.
+Parts50 progress at manifest update: chunks part0000-part0167 links in ACCESS.md/STORAGE-LINKS.md, remainder uploading pending approval taps; supplementary archive link included.
+
+
+## Refresh 2026-12-30 15:04 CT (Dà: commit all work)
+
+Counts at refresh: {
+ "tool": 7371,
+ "skill": 3334,
+ "mcp": 1877,
+ "local": 707,
+ "plugin_lead": 654,
+ "frontier": 613,
+ "plugin": 400,
+ "remote": 293,
+ "repository": 153,
+ "ecosystem": 132,
+ "adapter": 89,
+ "model": 86,
+ "workflow": 7,
+ "recipe": 1,
+ "total": 15717,
+ "executable": 1000,
+ "references": 14717
+}
+Invocable 2,310 (post-U4; U5 in flight). Archive body: 501/501 chunks linked in ACCESS.md, expire ~2027-01-01 UTC, T-001 Releases move pending. Excluded from git: catalog.sqlite + references/activated/frontier bytes (archive parts), discovery-mcp-awesome-manifest.json 54MB (local ultra/, in next archive), venvs (rebuildable), secrets (none, KEYS.md inventory only).

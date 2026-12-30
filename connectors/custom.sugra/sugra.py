@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Sugra API helper. Credential via dynamic_credentials surrogate only.
+Usage:
+  sugra.py health                      # unauthenticated system endpoint
+  sugra.py get /api/v1/fred/series/GDP?limit=3   # authenticated read
+Free tier: 50 requests/day. Be economical."""
+import json, sys, urllib.request, urllib.error
+sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
+from dynamic_credentials import add_surrogate_to_request, read_json_response
+
+BASE = "https://sugra.ai"
+HOSTS = ["sugra.ai", "mcp.sugra.ai"]
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        raise RuntimeError("redirect refused, verify the endpoint")
+
+def fetch(path, auth):
+    if not path.startswith("/"):
+        raise SystemExit("path must start with /")
+    req = urllib.request.Request(BASE + path, headers={"Accept": "application/json"})
+    if auth:
+        add_surrogate_to_request(req, "custom.sugra", allowed_hosts=HOSTS)
+    try:
+        with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
+            print(json.dumps(read_json_response(r), indent=1)[:8000])
+    except urllib.error.HTTPError as e:
+        print(json.dumps({"http_status": e.code, "body": e.read().decode("utf-8", "replace")[:2000]}))
+        sys.exit(1)
+
+if __name__ == "__main__":
+    if len(sys.argv) >= 2 and sys.argv[1] == "health":
+        fetch("/health", auth=False)
+    elif len(sys.argv) == 3 and sys.argv[1] == "get":
+        fetch(sys.argv[2], auth=True)
+    else:
+        raise SystemExit(__doc__)
