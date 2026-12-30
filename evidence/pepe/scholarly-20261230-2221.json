@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-12-30T22:21:00Z",
+  "base": "5583efdc7926b9dca915ae5c1087bdc74c97aba5",
+  "route": "crossref.type_metadata",
+  "observations": [
+    {
+      "arguments": {
+        "type": "book-chapter"
+      },
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "crossref.type_metadata",
+      "attempted": true,
+      "input_sha256": "64b1c130d4b37c79b2d4973c3302504beaa32bc184afbc91801b70827dccd102",
+      "result_sha256": "9372536ccb675a1e0434405b30201d9fcb85d516d979a79adcefbd9fe20e383a",
+      "evidence_grade": "observed_public_rest",
+      "duration_ms": 154,
+      "request_id": "4b83ed81-5305-4bce-bcfd-e5bd56c070e8",
+      "result": {
+        "source_url": "https://api.crossref.org/v1/types/book-chapter",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "id": "book-chapter",
+          "label": "Book Chapter"
+        },
+        "returned_count": 1
+      }
+    },
+    {
+      "arguments": {
+        "type": "book-section"
+      },
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "PROVIDER_FAILED",
+      "route": "crossref.type_metadata",
+      "attempted": false,
+      "detail": "Public endpoint busy or cooling down"
+    },
+    {
+      "arguments": {
+        "type": 123
+      },
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "REFUSED",
+      "route": "crossref.type_metadata",
+      "attempted": false,
+      "detail": "Invalid text"
+    }
+  ],
+  "checks": {
+    "book_chapter_exact": true,
+    "book_section_unconfirmed": true,
+    "invalid_refused_before_dispatch": true
+  },
+  "scope": "Public work-type metadata only. Second sample not attempted due provider cooling down; no retries, no new route, no deployment."
+}
