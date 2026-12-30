@@ -1,0 +1,723 @@
+{
+  "dev.change_tests": {
+    "changed": [
+      "prices.ts",
+      "styles.ts"
+    ],
+    "edges": [
+      [
+        "cart.ts",
+        "prices.ts"
+      ],
+      [
+        "cart.test.ts",
+        "cart.ts"
+      ],
+      [
+        "api.test.ts",
+        "api.ts"
+      ]
+    ],
+    "nodes": [
+      "cart.ts",
+      "prices.ts",
+      "cart.test.ts",
+      "api.ts",
+      "api.test.ts",
+      "styles.ts"
+    ],
+    "tests": [
+      "api.test.ts",
+      "cart.test.ts"
+    ]
+  },
+  "dev.import_map": {
+    "files": [
+      {
+        "path": "src/cart.ts",
+        "text": "import {tax} from './prices.js';\nexport const total = n => n + tax(n);"
+      },
+      {
+        "path": "src/prices.ts",
+        "text": "export const tax = n => n * 0.1;"
+      },
+      {
+        "path": "src/cart.test.ts",
+        "text": "import {test} from 'node:test';\nimport {total} from './cart';\ntest('sum', () => total(100) === 110);"
+      },
+      {
+        "path": "README.py",
+        "text": "# Unrelated reference"
+      }
+    ]
+  },
+  "dev.module_boundaries": {
+    "edges": [
+      [
+        "app.js",
+        "ui.js"
+      ],
+      [
+        "ui.js",
+        "store.js"
+      ],
+      [
+        "store.js",
+        "rules.js"
+      ],
+      [
+        "rules.js",
+        "store.js"
+      ],
+      [
+        "rules.js",
+        "shared.js"
+      ]
+    ],
+    "nodes": [
+      "app.js",
+      "shared.js",
+      "store.js",
+      "rules.js",
+      "ui.js"
+    ]
+  },
+  "docs.concordance": {
+    "documents": [
+      {
+        "name": "Minutes",
+        "text": "Approve phase one today.\nReview phase one in June."
+      },
+      {
+        "name": "Notes",
+        "text": "Begin phase two next quarter."
+      }
+    ],
+    "query": "phase one"
+  },
+  "docs.coverage": {
+    "documents": [
+      {
+        "name": "Schedule",
+        "text": "Launch date is July 16."
+      },
+      {
+        "name": "Handover",
+        "text": "Ari owns testing.\nLaunch follows sign-off."
+      }
+    ],
+    "questions": [
+      "When is the launch?",
+      "Who owns testing?",
+      "What is the budget?"
+    ]
+  },
+  "docs.digest": {
+    "documents": [
+      {
+        "name": "Survey",
+        "text": "Green roof drainage improved after cleaning.\nThe roof has 24 panels."
+      },
+      {
+        "name": "Survey copy",
+        "text": "Green roof drainage improved after cleaning."
+      },
+      {
+        "name": "Maintenance",
+        "text": "Replace roof drainage filters in April."
+      }
+    ],
+    "limit": 2,
+    "query": "green roof drainage"
+  },
+  "docs.duplicates": {
+    "documents": [
+      {
+        "name": "Memo",
+        "text": "The evening shift checks all the pressure gauges before leaving."
+      },
+      {
+        "name": "Copy",
+        "text": "The evening shift checks all the pressure gauges before leaving today."
+      },
+      {
+        "name": "Addendum",
+        "text": "Issue a spare key for the loading bay."
+      }
+    ],
+    "threshold": 0.75
+  },
+  "docs.measurements": {
+    "documents": [
+      {
+        "name": "Plans",
+        "text": "Version 2\nDistance: 1.25 km"
+      },
+      {
+        "name": "Survey",
+        "text": "Distance: 1250 m"
+      },
+      {
+        "name": "Invoice",
+        "text": "Distance: 1400 m"
+      }
+    ],
+    "field": "Distance"
+  },
+  "docs.search": {
+    "documents": [
+      {
+        "name": "Design review",
+        "text": "Use a steel enclosure.\nBattery cooling requires a separate fan."
+      },
+      {
+        "name": "Service log",
+        "text": "Battery voltage remained steady."
+      }
+    ],
+    "limit": 3,
+    "query": "battery cooling"
+  },
+  "docs.verify_quotes": {
+    "documents": [
+      {
+        "name": "Manual",
+        "text": "Restart the terminal.\nAllow five minutes for startup."
+      }
+    ],
+    "quotes": [
+      {
+        "line": 2,
+        "quote": "Allow five minutes for startup.",
+        "source": "Manual"
+      },
+      {
+        "line": 1,
+        "quote": "Allow five minutes for startup.",
+        "source": "Manual"
+      }
+    ]
+  },
+  "ledger.aging": {
+    "as_of": "2024-06-30",
+    "rows": [
+      {
+        "amount": "250",
+        "date": "2024-06-30",
+        "id": "A1",
+        "reference": "On time"
+      },
+      {
+        "amount": "39.50",
+        "date": "2024-06-01",
+        "id": "A2",
+        "reference": "Old bill"
+      },
+      {
+        "amount": "(8.50)",
+        "date": "2024-04-01",
+        "id": "A3",
+        "reference": "Credit 1"
+      },
+      {
+        "amount": "410.50",
+        "date": "2024-03-31",
+        "id": "A4",
+        "reference": "Billing 7"
+      }
+    ]
+  },
+  "ledger.match": {
+    "days": 1,
+    "left": [
+      {
+        "amount": "1,200.10",
+        "date": "2024-02-29",
+        "id": "L1",
+        "reference": "Acme  884"
+      },
+      {
+        "amount": "(13.50)",
+        "date": "2024-03-02",
+        "id": "L2",
+        "reference": "Fee 8"
+      },
+      {
+        "amount": "67.00",
+        "date": "2024-03-04",
+        "id": "L3",
+        "reference": "Fuel 7"
+      }
+    ],
+    "right": [
+      {
+        "amount": "1200.1",
+        "date": "2024-03-01",
+        "id": "R1",
+        "reference": "ACME 884"
+      },
+      {
+        "amount": "-13.5",
+        "date": "2024-03-02",
+        "id": "R2",
+        "reference": "FEE 8"
+      },
+      {
+        "amount": "67",
+        "date": "2024-03-04",
+        "id": "R3",
+        "reference": "FUEL 7"
+      },
+      {
+        "amount": "67",
+        "date": "2024-03-05",
+        "id": "R4",
+        "reference": "FUEL 7"
+      }
+    ]
+  },
+  "ledger.normalize": {
+    "rows": [
+      {
+        "amount": "1,200.1",
+        "date": "2024-02-29",
+        "id": "R1",
+        "reference": "  Acme   884"
+      },
+      {
+        "amount": "1200.10",
+        "date": "2024-02-29",
+        "id": "R2",
+        "reference": "ACME 884"
+      },
+      {
+        "amount": "(13.50)",
+        "date": "2024-03-01",
+        "id": "R3",
+        "reference": "Fee 8"
+      }
+    ]
+  },
+  "ledger.prove": {
+    "days": 1,
+    "left": [
+      {
+        "amount": "1,200.10",
+        "date": "2024-02-29",
+        "id": "L1",
+        "reference": "Acme  884"
+      },
+      {
+        "amount": "(13.50)",
+        "date": "2024-03-02",
+        "id": "L2",
+        "reference": "Fee 8"
+      },
+      {
+        "amount": "67.00",
+        "date": "2024-03-04",
+        "id": "L3",
+        "reference": "Fuel 7"
+      }
+    ],
+    "left_control": "1253.60",
+    "pairs": [
+      {
+        "day_gap": 1,
+        "left": "L1",
+        "right": "R1"
+      },
+      {
+        "day_gap": 0,
+        "left": "L2",
+        "right": "R2"
+      }
+    ],
+    "right": [
+      {
+        "amount": "1200.1",
+        "date": "2024-03-01",
+        "id": "R1",
+        "reference": "ACME 884"
+      },
+      {
+        "amount": "-13.5",
+        "date": "2024-03-02",
+        "id": "R2",
+        "reference": "FEE 8"
+      },
+      {
+        "amount": "67",
+        "date": "2024-03-04",
+        "id": "R3",
+        "reference": "FUEL 7"
+      },
+      {
+        "amount": "67",
+        "date": "2024-03-05",
+        "id": "R4",
+        "reference": "FUEL 7"
+      }
+    ],
+    "right_control": "1320.60"
+  },
+  "series.backtest": {
+    "holdout": 5,
+    "period": 3,
+    "values": [
+      10,
+      20,
+      30,
+      10,
+      20,
+      30,
+      10,
+      20,
+      30,
+      10,
+      20,
+      30,
+      10,
+      20,
+      30,
+      10,
+      20,
+      30
+    ]
+  },
+  "series.project": {
+    "horizon": 3,
+    "method": "seasonal",
+    "period": 3,
+    "values": [
+      10,
+      20,
+      30,
+      10,
+      20,
+      30,
+      10,
+      20,
+      30,
+      10,
+      20,
+      30,
+      10,
+      20,
+      30,
+      10,
+      20,
+      30
+    ]
+  },
+  "table.check_totals": {
+    "csv": "Team,Hours\nNorth,2\nSouth,4\nNorth,3",
+    "group": "Team",
+    "groups": [
+      {
+        "count": 2,
+        "group": "North",
+        "total": "5"
+      },
+      {
+        "count": 1,
+        "group": "South",
+        "total": "4"
+      }
+    ],
+    "value": "Hours"
+  },
+  "table.totals": {
+    "csv": "Team,Hours\nNorth,2\nSouth,4\nNorth,3",
+    "group": "Team",
+    "value": "Hours"
+  },
+  "viz.bar_chart": {
+    "labels": [
+      "North",
+      "South"
+    ],
+    "values": [
+      3,
+      9
+    ]
+  },
+  "viz.box_plot": {
+    "groups": [
+      {
+        "label": "A",
+        "values": [
+          1,
+          2,
+          2,
+          3,
+          4,
+          5,
+          100
+        ]
+      }
+    ]
+  },
+  "viz.candlestick": {
+    "close": "c",
+    "high": "h",
+    "low": "l",
+    "open": "o",
+    "rows": [
+      {
+        "c": 7,
+        "day": "Mon",
+        "h": 8.4,
+        "l": 5,
+        "o": 6
+      },
+      {
+        "c": 6.3,
+        "day": "Tue",
+        "h": 8,
+        "l": 5.5,
+        "o": 7
+      },
+      {
+        "c": 6.3,
+        "day": "Wed",
+        "h": 7,
+        "l": 6,
+        "o": 6.3
+      },
+      {
+        "c": 7.1,
+        "day": "Thu",
+        "h": 7.5,
+        "l": 6,
+        "o": 6.3
+      },
+      {
+        "c": 8.5,
+        "day": "Fri",
+        "h": 9.2,
+        "l": 7,
+        "o": 7.1
+      }
+    ],
+    "title": "Daily wholesale price range",
+    "unit": "USD / kg",
+    "x": "day"
+  },
+  "viz.donut": {
+    "label": "phase",
+    "rows": [
+      {
+        "hours": 18,
+        "phase": "Design"
+      },
+      {
+        "hours": 45,
+        "phase": "Build"
+      },
+      {
+        "hours": 9,
+        "phase": "Review"
+      },
+      {
+        "hours": 12,
+        "phase": "Build"
+      },
+      {
+        "hours": 16,
+        "phase": "Testing"
+      }
+    ],
+    "title": "Hours by project phase",
+    "value": "hours"
+  },
+  "viz.heatmap": {
+    "matrix": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6
+      ]
+    ],
+    "x_labels": [
+      "A",
+      "B",
+      "C"
+    ],
+    "y_labels": [
+      "Morning",
+      "Evening"
+    ]
+  },
+  "viz.histogram": {
+    "bins": 4,
+    "values": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "viz.line_chart": {
+    "series": [
+      {
+        "label": "Actual",
+        "points": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            8
+          ]
+        ]
+      }
+    ]
+  },
+  "viz.sankey": {
+    "rows": [
+      {
+        "destination": "Metal",
+        "mass": 38,
+        "origin": "Received"
+      },
+      {
+        "destination": "Glass",
+        "mass": 24,
+        "origin": "Received"
+      },
+      {
+        "destination": "Recovered",
+        "mass": 34,
+        "origin": "Metal"
+      },
+      {
+        "destination": "Waste",
+        "mass": 4,
+        "origin": "Metal"
+      },
+      {
+        "destination": "Recovered",
+        "mass": 22,
+        "origin": "Glass"
+      },
+      {
+        "destination": "Waste",
+        "mass": 2,
+        "origin": "Glass"
+      }
+    ],
+    "source": "origin",
+    "target": "destination",
+    "title": "Material recovery",
+    "unit": "kg",
+    "value": "mass"
+  },
+  "viz.scatter_plot": {
+    "points": [
+      [
+        -2,
+        1
+      ],
+      [
+        3,
+        10
+      ]
+    ]
+  },
+  "viz.stacked_area": {
+    "rows": [
+      {
+        "Hydro": 17,
+        "Solar": 12,
+        "Wind": 23,
+        "period": "Q1"
+      },
+      {
+        "Hydro": 13,
+        "Solar": 26,
+        "Wind": 19,
+        "period": "Q2"
+      },
+      {
+        "Hydro": 10,
+        "Solar": 33,
+        "Wind": 15,
+        "period": "Q3"
+      },
+      {
+        "Hydro": 20,
+        "Solar": 17,
+        "Wind": 25,
+        "period": "Q4"
+      }
+    ],
+    "series": [
+      "Solar",
+      "Wind",
+      "Hydro"
+    ],
+    "title": "Quarterly generation by source",
+    "unit": "MWh",
+    "x": "period"
+  },
+  "viz.violin": {
+    "group": "version",
+    "rows": [
+      {
+        "latency": 36,
+        "version": "Original"
+      },
+      {
+        "latency": 40,
+        "version": "Original"
+      },
+      {
+        "latency": 47,
+        "version": "Original"
+      },
+      {
+        "latency": 50,
+        "version": "Original"
+      },
+      {
+        "latency": 62,
+        "version": "Original"
+      },
+      {
+        "latency": 18,
+        "version": "Updated"
+      },
+      {
+        "latency": 19,
+        "version": "Updated"
+      },
+      {
+        "latency": 25,
+        "version": "Updated"
+      },
+      {
+        "latency": 26,
+        "version": "Updated"
+      },
+      {
+        "latency": 31,
+        "version": "Updated"
+      }
+    ],
+    "title": "Response time by deployment",
+    "unit": "ms",
+    "value": "latency"
+  }
+}
