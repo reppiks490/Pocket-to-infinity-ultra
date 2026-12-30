@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-12-30T20:22Z",
+  "scope": "Public indicator metadata; no geographic observations",
+  "observations": [
+    {
+      "arguments": {
+        "indicator": "AG.LND.FRST.K2"
+      },
+      "status": "EXECUTED",
+      "route": "worldbank.indicator",
+      "attempted": true,
+      "input_sha256": "9461ddc91ba06df244e5795e4bae455a13308d248ee9968d98b0ac2e606c4124",
+      "result_sha256": "e102faf74f739a90b2dbd04480ab64faa37af04eb2ae95ea8f4b63be6eeb2ed3",
+      "evidence_grade": "observed_public_rest",
+      "source_url": "https://api.worldbank.org/v2/indicator/AG.LND.FRST.K2?format=json",
+      "metadata": [
+        {
+          "id": "AG.LND.FRST.K2",
+          "name": "Forest area (sq. km)",
+          "unit": "",
+          "source": "World Development Indicators",
+          "organization": "FAO FAOSTAT"
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indicator": "AG.LND.FRST.ZS"
+      },
+      "status": "EXECUTED",
+      "route": "worldbank.indicator",
+      "attempted": true,
+      "input_sha256": "4385deb8cff4011e0634d999c6b5630cf5ebe0ee0ae612a853638172a6b71d69",
+      "result_sha256": "43417b09184effe4d67e5d317ea767e96560565c886e674cefa7beb433308f82",
+      "evidence_grade": "observed_public_rest",
+      "source_url": "https://api.worldbank.org/v2/indicator/AG.LND.FRST.ZS?format=json",
+      "metadata": [
+        {
+          "id": "AG.LND.FRST.ZS",
+          "name": "Forest area (% of land area)",
+          "unit": "",
+          "source": "World Development Indicators",
+          "organization": "FAO FAOSTAT"
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indicator": 12
+      },
+      "status": "REFUSED",
+      "route": "worldbank.indicator",
+      "attempted": false,
+      "detail": "Invalid text"
+    }
+  ],
+  "finding": "Both indicators have empty explicit unit fields; names distinguish square kilometers from percent of total land area. Preserve blank unit, do not conflate measures or infer observations. Malformed numeric identifier refused before call. No new route."
+}
