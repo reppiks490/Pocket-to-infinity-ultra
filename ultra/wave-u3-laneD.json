@@ -1,0 +1,80 @@
+[
+ {
+  "artifact": "SYSTRAN/faster-whisper",
+  "dir": "faster-whisper",
+  "package": "faster-whisper==1.2.1",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir faster-whisper==1.2.1",
+  "qualification": "import-only: WhisperModel/VadOptions inspect, no weights download, no transcription",
+  "pinned": [
+   "faster-whisper==1.2.1"
+  ],
+  "venv_gb": 0.42,
+  "smoke_output": "PASS faster-whisper 1.2.1 WhisperModel params ['self', 'model_size_or_path', 'device', 'device_index', 'compute_type', 'cpu_threads', 'num_workers', 'download_root'] VadOptions VadOptions(threshold=0.5, neg_threshold=None, min_speech_duration_ms=0, max_speech_duration_s=inf, min_silence_duration_ms=2000, speech_pad_ms=400) BatchedInferencePipeline BatchedInferencePipeline import-only no-weights",
+  "smoke_sandboxed": true,
+  "seconds": 3.6
+ },
+ {
+  "artifact": "treeverse/dvc",
+  "dir": "dvc",
+  "package": "dvc==3.68.0",
+  "status": "fail",
+  "stage": "pip_install_wheel_only",
+  "route": "pip install --only-binary=:all: --no-cache-dir dvc==3.68.0",
+  "qualification": "local git+dvc init/add/status on synthetic file in tmp, no remote (fallback import-only if git missing in sandbox)",
+  "error": "ERROR: Cannot install dvc because these package versions have conflicting dependencies.\nERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts\n\nDIAGNOSIS (pip install --dry-run --only-binary=:all: dvc==3.68.0): ResolutionImpossible - every hydra-core>=1.1 candidate (dvc dependency) depends on antlr4-python3-runtime==4.9.* (1.3.x) or ==4.8 (1.1.x/1.2.0), which has no wheel, so wheel-only install is impossible; no sdist allowed per protocol.",
+  "seconds": 105.2,
+  "venv_gb": 0.03,
+  "pinned": [],
+  "smoke_output": ""
+ },
+ {
+  "artifact": "zizmorcore/zizmor",
+  "dir": "zizmor",
+  "package": "zizmor==1.34.0",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir zizmor==1.34.0",
+  "qualification": "offline auditor run on synthetic workflow with unpinned action + template injection",
+  "pinned": [
+   "zizmor==1.34.0"
+  ],
+  "venv_gb": 0.07,
+  "smoke_output": ": this finding has an auto-fix\n  = help: audit documentation \u2192 https://docs.zizmor.sh/audits/#artipacked\n\nwarning[excessive-permissions]: overly broad permissions\n --> /tmp/zizmor-smoke-dilgzf2r/.github/workflows/ci.yml:4:3\n  |\n4 | /   build:\n5 | |     runs-on: ubuntu-latest\n6 | |     steps:\n7 | |       - uses: actions/checkout@v4\n8 | |       - run: echo \"${{ github.event.issue.title }}\"\n  | |                                                    ^\n  | |                                                    |\n  | |____________________________________________________this job\n  |                                                      default permissions used due to no permissions: block\n  |\n  = note: audit confidence \u2192 Medium\n  = help: audit documentation \u2192 https://docs.zizmor.sh/audits/#excessive-permissions\n\nerror[template-injection]: code injection via template expansion\n --> /tmp/zizmor-smoke-dilgzf2r/.github/workflows/ci.yml:8:24\n  |\n8 |       - run: echo \"${{ github.event.issue.title }}\"\n  |         ---            ^^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code\n  |         |\n  |         this run block\n  |\n  = note: audit confidence \u2192 High\n  = note: this finding has an auto-fix\n  = help: audit documentation \u2192 https://docs.zizmor.sh/audits/#template-injection\n\nerror[unpinned-uses]: unpinned repository reference\n --> /tmp/zizmor-smoke-dilgzf2r/.github/workflows/ci.yml:7:15\n  |\n7 |       - uses: actions/checkout@v4\n  |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)\n  |\n  = note: audit confidence \u2192 High\n  = help: audit documentation \u2192 https://docs.zizmor.sh/audits/#unpinned-uses\n\n7 findings (3 suppressed, 2 unsafe fixes): 0 informational, 0 low, 2 medium, 2 high\n INFO zizmor: \ud83c\udf08 zizmor v1.34.0\n INFO audit: zizmor: \ud83c\udf08 completed /tmp/zizmor-smoke-dilgzf2r/.github/workflows/ci.yml\nPASS zizmor 1.34.0 offline audit rc 14 finding hits ['unpinned', 'template-injection', 'actions/checkout', 'excessive-permissions', 'finding']",
+  "smoke_sandboxed": true,
+  "seconds": 1.8
+ },
+ {
+  "artifact": "jupyterlab",
+  "dir": "jupyterlab",
+  "package": "jupyterlab==4.7.0",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir jupyterlab==4.7.0",
+  "qualification": "jupyter lab --version + labextension list in tmp config, no server started/exposed",
+  "pinned": [
+   "jupyterlab==4.7.0"
+  ],
+  "venv_gb": 0.21,
+  "smoke_output": "$ /home/hatch/workspace/pocket-to-infinity/activated/jupyterlab/venv/bin/jupyter lab --version rc 0\n4.7.0\n$ /home/hatch/workspace/pocket-to-infinity/activated/jupyterlab/venv/bin/jupyter labextension list rc 0\nJupyterLab v4.7.0\n/home/hatch/workspace/pocket-to-infinity/activated/jupyterlab/venv/share/jupyter/labextensions\n        jupyterlab_pygments v0.3.0 \u001b[32menabled\u001b[0m \u001b[32mOK\u001b[0m (python, jupyterlab_pygments)\nPASS jupyterlab 4.7.0 lab --version + labextension list ok, no server",
+  "smoke_sandboxed": true,
+  "seconds": 13.7
+ },
+ {
+  "artifact": "agentscope-ai/agentscope",
+  "dir": "agentscope",
+  "package": "agentscope==2.0.13",
+  "status": "pass",
+  "stage": "done",
+  "route": "pip install --only-binary=:all: --no-cache-dir agentscope==2.0.13",
+  "qualification": "Agent constructed with in-process dummy ChatModelBase and reply() exercised offline, no LLM keys/network",
+  "pinned": [
+   "agentscope==2.0.13"
+  ],
+  "venv_gb": 0.27,
+  "smoke_output": "PASS agentscope 2.0.13 Agent dummy-model reply: synthetic offline reply",
+  "smoke_sandboxed": true,
+  "seconds": 7.5
+ }
+]
