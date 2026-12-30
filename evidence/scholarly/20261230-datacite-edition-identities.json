@@ -1,0 +1,96 @@
+{
+  "observed_at": "2026-12-30T05:51:00Z",
+  "purpose": "Reconcile exact DataCite documentation editions against publisher edition pages instead of replacing historical DOI with newer edition.",
+  "publisher_edition_sources": [
+    {
+      "version": "4.1",
+      "doi": "10.5438/0014",
+      "published_year": 2017,
+      "url": "https://schema.datacite.org/meta/kernel-4.1/index.html"
+    },
+    {
+      "version": "4.4",
+      "doi": "10.14454/3w3z-sa82",
+      "published_year": 2021,
+      "url": "https://schema.datacite.org/meta/kernel-4.4/"
+    }
+  ],
+  "receipts": [
+    {
+      "route": "datacite.doi",
+      "input_sha256": "164dc93776981b0e30d59129052da7cc6346c9bbf33a92e905df354e5145c0f0",
+      "result_sha256": "392b0d600dbfd508661ad763026c7df769eb0ce4d7ee36fceecd43663b074cfc",
+      "request_id": "90a1ecb9-75bb-4ffb-a394-e1c3546c1d2c",
+      "source_url": "https://api.datacite.org/dois/10.5438%2F0014",
+      "records": {
+        "doi": "10.5438/0014",
+        "titles": [
+          {
+            "lang": null,
+            "title": "DataCite Metadata Schema Documentation for the Publication and Citation of Research Data v4.1",
+            "titleType": null
+          }
+        ],
+        "publicationYear": 2017,
+        "publisher": "DataCite",
+        "types": {
+          "ris": "RPRT",
+          "bibtex": "article",
+          "citeproc": "article-journal",
+          "schemaOrg": "ScholarlyArticle",
+          "resourceType": "Documentation",
+          "resourceTypeGeneral": "Text"
+        },
+        "url": "https://schema.datacite.org/meta/kernel-4.1/index.html",
+        "state": "findable"
+      }
+    },
+    {
+      "route": "datacite.doi",
+      "input_sha256": "c4eb10e1616a738d014e3177e716ef265f0e1a1811a69a0ab4093e7da50d0363",
+      "result_sha256": "859ad7b18f46f59c25d54af1569298350d9e89a26088747c281d3d0f2a370aba",
+      "request_id": "6a0179b3-912f-4b3a-a5e1-e29d3124caa1",
+      "source_url": "https://api.datacite.org/dois/10.14454%2F3w3z-sa82",
+      "records": {
+        "doi": "10.14454/3w3z-sa82",
+        "titles": [
+          {
+            "lang": null,
+            "title": "DataCite Metadata Schema Documentation for the Publication and Citation of Research Data and Other Research Outputs v4.4",
+            "titleType": null
+          }
+        ],
+        "publicationYear": 2021,
+        "publisher": "DataCite",
+        "types": {
+          "ris": "RPRT",
+          "bibtex": "article",
+          "citeproc": "article-journal",
+          "schemaOrg": "ScholarlyArticle",
+          "resourceType": "Documentation",
+          "resourceTypeGeneral": "Text"
+        },
+        "url": "https://schema.datacite.org/meta/kernel-4.4/",
+        "state": "findable"
+      }
+    }
+  ],
+  "checks": {
+    "exact_41": true,
+    "exact_44": true,
+    "distinct_editions": true,
+    "findable": true,
+    "documentation_kind": true,
+    "malformed_refused": true
+  },
+  "negative": {
+    "route": "datacite.doi",
+    "doi": "not-a-doi",
+    "observed": "INVALID_ARGUMENT"
+  },
+  "limits": [
+    "DOI 10.5438/0015 refused on execution and is not qualified; no retry.",
+    "Metadata only, no full documentation or schema downloaded.",
+    "No new route implemented."
+  ]
+}
