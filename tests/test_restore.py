@@ -407,5 +407,26 @@ class RestoreTest(unittest.TestCase):
         self.assertEqual((self.dest / "index/catalog.sqlite").read_bytes(), path.read_bytes())
 
 
+    def test_earlier_readback_mutation_is_refused_before_coverage_receipt(self):
+        from unittest.mock import patch
+        sys.path.insert(0,str(ROOT))
+        import restore
+        stage=self.root/"stage";stage.mkdir()
+        (stage/"a").write_bytes(b"first")
+        (stage/"b").write_bytes(b"second")
+        manifest=self.parts/"files.sha256"
+        manifest.write_text(digest(b"first")+"  a\n"+digest(b"second")+"  b\n")
+        real=restore.regular
+        def changing(path):
+            if path==stage/"b":
+                (stage/"a").write_bytes(b"other")
+            return real(path)
+        with patch.object(restore,"regular",side_effect=changing):
+            with self.assertRaises(restore.Refusal) as err:
+                restore.check_files(self.parts,manifest.name,stage,10,require_complete=True)
+            self.assertIn("changed",str(err.exception))
+        self.assertEqual((stage/"a").read_bytes(),b"other")
+
+
 if __name__ == "__main__":
     unittest.main()

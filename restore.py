@@ -275,10 +275,11 @@ def check_files(directory, name, root, limit, pin=None, require_complete=False, 
     # Keep duplicate detection off the Python heap even for large manifests.
     with regular(directory / name) as source, closing(
             sqlite3.connect(root.parent / "checked.sqlite")) as db:
-        db.execute("CREATE TABLE seen(path TEXT PRIMARY KEY) WITHOUT ROWID")
+        db.execute("CREATE TABLE seen(path TEXT PRIMARY KEY, identity TEXT) WITHOUT ROWID")
         db.execute("CREATE TABLE measured(identity TEXT PRIMARY KEY, digest TEXT NOT NULL) WITHOUT ROWID")
         def identity(st):
             return json.dumps((st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns))
+        manifest_identity = identity(os.fstat(source.fileno()))
         while raw := source.readline(4352):
             lines += 1
             require(lines <= limit + 1024, "file manifest exceeds line budget")
@@ -292,7 +293,7 @@ def check_files(directory, name, root, limit, pin=None, require_complete=False, 
             member, expected = sums_line(line)
             path = relative(member)
             try:
-                db.execute("INSERT INTO seen VALUES (?)", (str(path),))
+                db.execute("INSERT INTO seen(path) VALUES (?)", (str(path),))
             except sqlite3.IntegrityError:
                 raise Refusal(f"duplicate file check {checks}") from None
             item = root / path
@@ -319,6 +320,10 @@ def check_files(directory, name, root, limit, pin=None, require_complete=False, 
                 require(identity(os.fstat(f.fileno())) == key and identity(item.lstat()) == key,
                         "file changed during readback")
             require(actual == expected, f"hash mismatch file check {checks}")
+            db.execute("UPDATE seen SET identity=? WHERE path=?", (key, str(path)))
+        require(identity(os.fstat(source.fileno())) == manifest_identity
+                and identity((directory / name).lstat()) == manifest_identity,
+                "file manifest changed during readback")
         require(checks, "empty file manifest")
         measured = digest.hexdigest()
         require(pin is None or pin.lower() == measured, "file manifest SHA-256 mismatch")
@@ -345,6 +350,13 @@ def check_files(directory, name, root, limit, pin=None, require_complete=False, 
                             "unlisted regular file")
             require(total == checks, "file manifest coverage mismatch")
             result.update(regular_file_paths=total, complete_regular_files=True)
+        # Revalidate each previously measured path after all reads. Hardlink
+        # hash caching is safe only while the measured inode identity remains
+        # unchanged; this is a point-in-time check in the private staging area.
+        for member, key in db.execute("SELECT path,identity FROM seen"):
+            item = root / member
+            require(item.resolve(strict=True) == item and identity(item.lstat()) == key,
+                    "file changed after readback")
     return result
 
 
