@@ -87,12 +87,23 @@ def audit(filename):
                 "SELECT count(DISTINCT i.idx) FROM invoke_registry i JOIN records r ON r.idx=i.idx "
                 "WHERE typeof(i.idx)='integer' AND i.idx>=0 AND typeof(r.idx)='integer' "
                 "AND (CAST(i.kind AS BLOB) IS NOT CAST(r.kind AS BLOB) OR CAST(i.name AS BLOB) IS NOT CAST(r.name AS BLOB))").fetchone()[0]
+            # Name ambiguity is informational: numeric IDs still resolve distinctly.
+            # BLOB grouping preserves exact identity even under catalog NOCASE collations.
+            name_resolution = {}
+            for table, label, scope in (
+                ("invoke_registry", "invoke", ""),
+                ("records", "bound", " AND kind COLLATE BINARY IN ('local','remote')"),
+            ):
+                name_resolution["ambiguous_" + label + "_names"] = db.execute(
+                    f"SELECT count(*) FROM (SELECT CAST(name AS BLOB) FROM {table} "
+                    f"WHERE {VALID} AND valid_identity(name){scope} "
+                    f"GROUP BY CAST(name AS BLOB) HAVING count(DISTINCT idx)>1)").fetchone()[0]
         require(snapshot(path) == before, "snapshot changed during audit")
         issues = counts["records"]["rows"] == 0 or any(row.get(k,0) for row in counts.values()
                      for k in ("invalid_id_rows","duplicate_ids","invalid_identity_rows"))
         issues |= any(v for k,v in relations.items() if not k.endswith("_matched_ids"))
         return {"schema_version": 1, "status": "REVIEW" if issues else "CONSISTENT",
-                "tables": counts, "relations": relations, "execution_verified": False,
+                "tables": counts, "relations": relations, "name_resolution": name_resolution, "execution_verified": False,
                 "scope": "structural_snapshot_only"}
     except AuditRefusal:
         raise

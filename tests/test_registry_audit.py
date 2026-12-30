@@ -94,3 +94,18 @@ class RegistryAudit(unittest.TestCase):
         self.assertEqual(r["status"], "REVIEW")
         self.assertEqual(r["tables"]["records"]["invalid_identity_rows"], 1)
         self.assertEqual(r["tables"]["invoke_registry"]["invalid_identity_rows"], 1)
+
+    def test_exact_name_ambiguity_counts_without_disclosing_names(self):
+        self.write("ALTER TABLE records RENAME TO previous_records;"
+                   "CREATE TABLE records(idx,kind,name COLLATE NOCASE);"
+                   "INSERT INTO records SELECT * FROM previous_records;"
+                   "ALTER TABLE invoke_registry RENAME TO previous_invoke;"
+                   "CREATE TABLE invoke_registry(idx,kind,name COLLATE NOCASE);"
+                   "INSERT INTO invoke_registry SELECT * FROM previous_invoke;"
+                   "INSERT INTO records VALUES(3,'remote','one'),(4,'local','ONE');"
+                   "INSERT INTO invoke_registry VALUES(3,'remote','one'),(4,'local','ONE');")
+        report = audit.audit(self.db)
+        self.assertEqual(report["name_resolution"]["ambiguous_invoke_names"], 1)
+        self.assertEqual(report["name_resolution"]["ambiguous_bound_names"], 1)
+        self.assertEqual(report["status"], "CONSISTENT")
+        self.assertNotIn("one", report["name_resolution"])
