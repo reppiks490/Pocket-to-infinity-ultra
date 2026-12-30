@@ -81,3 +81,33 @@ class InventoryBinding(unittest.TestCase):
             self.data["files"][name] = hashlib.sha256(content).hexdigest()
         self.data["digest"] = hashlib.sha256(json.dumps(self.data["files"],sort_keys=True,separators=(",",":")).encode()).hexdigest()
         self.rejected()
+
+class OfflineReceiptEnvelope(unittest.TestCase):
+    def local_reply(self,body,code=0,mode="execute"):
+        import io, contextlib, subprocess
+        with patch.object(core,"manifest",return_value={}),patch.object(core,"node_runtime",return_value="/fixture/node"),patch.object(core.subprocess,"run",return_value=subprocess.CompletedProcess([],code,body,b"synthetic")),contextlib.redirect_stdout(io.StringIO()) as out:
+            result=core.local("offline.call",{"id":"ultra.validation.point","mode":mode,"args":{}})
+        return result,json.loads(out.getvalue())
+
+    def valid(self):
+        return {"status":"EXECUTED","route":"ultra.validation.point","mode":"execute","offline":True,
+                "attempt_count":1,"retry_count":0,"input_sha256":"a"*64,"result_sha256":"b"*64,
+                "bundle_sha256":"c"*64,"validated_output":True,"result":{"ok":True}}
+
+    def test_success_matches_route_mode_and_exit(self):
+        self.assertEqual(self.local_reply(json.dumps(self.valid()).encode()),(0,self.valid()))
+        for field,val in (("route","ultra.other"),("mode","plan"),("validated_output",False),
+                          ("result_sha256","invalid"),("offline",False),("attempt_count",0)):
+            with self.subTest(field=field):
+                body=self.valid();body[field]=val
+                with self.assertRaises(core.Refusal) as err:self.local_reply(json.dumps(body).encode())
+                self.assertEqual(err.exception.code,"INVALID_RESPONSE")
+
+    def test_exit_status_contradiction_and_duplicate_refused(self):
+        for body,code in ((json.dumps(self.valid()).encode(),3),(b'{"status":"REFUSED"}',0),
+                          (b'{"status":"REFUSED","status":"EXECUTED"}',0)):
+            with self.subTest(code=code):
+                with self.assertRaises(core.Refusal) as err:self.local_reply(body,code)
+                self.assertEqual(err.exception.code,"INVALID_RESPONSE")
+        self.assertEqual(self.local_reply(b'{"status":"REFUSED","error_code":"INPUT_INVALID"}',3),
+                         (3,{"status":"REFUSED","error_code":"INPUT_INVALID"}))
