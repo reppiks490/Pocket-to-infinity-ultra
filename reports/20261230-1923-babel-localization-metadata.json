@@ -1,0 +1,93 @@
+{
+  "checked_at": "2026-12-30T19:23:00Z",
+  "base": "b930ff7dd23d72e4b2a17b3748186106d1f908e6",
+  "metadata": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "EXECUTED",
+    "route": "pypi.version",
+    "attempted": true,
+    "input_sha256": "1477d26b0eb073ef8d07ec1f4979b027aff601a43dcc559c26151970472a92d7",
+    "result_sha256": "31a34aedb5a14c3f24cfb351d2506140b1c04fa7851309e33364dc47efca73ba",
+    "evidence_grade": "observed_public_rest",
+    "duration_ms": 181,
+    "request_id": "600cd08b-4972-4bb6-b373-bf2f4ee80056",
+    "result": {
+      "source_url": "https://pypi.org/pypi/Babel/2.16.0/json",
+      "source_provider": "pypi.org",
+      "records": {
+        "name": "babel",
+        "version": "2.16.0",
+        "summary": "Internationalization utilities",
+        "requires_python": ">=3.8",
+        "requires_dist": [
+          "pytz>=2015.7; python_version < \"3.9\"",
+          "pytest>=6.0; extra == \"dev\"",
+          "pytest-cov; extra == \"dev\"",
+          "freezegun~=1.0; extra == \"dev\""
+        ],
+        "project_urls": {
+          "Homepage": "https://babel.pocoo.org/",
+          "Source": "https://github.com/python-babel/babel"
+        },
+        "license_expression": null,
+        "license": "BSD-3-Clause"
+      },
+      "returned_count": 1
+    }
+  },
+  "upstream_tag": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "EXECUTED",
+    "route": "github.commit",
+    "attempted": true,
+    "input_sha256": "34a5489c184f8c81538c401f1f2533fc476dd7635d81a97c376196c3b4e7aeaf",
+    "result_sha256": "d9e6a6b8f4393526de0dc4b5ef767cbcda71d4205f962425066d8ca27ebfec5b",
+    "evidence_grade": "observed_public_read",
+    "duration_ms": 251,
+    "request_id": "187b9098-8c82-4640-a446-4998fcfc132f",
+    "result": {
+      "sha": "cf7d22369cf40a8218cff1d3dc823eefa174aee0",
+      "html_url": "https://github.com/python-babel/babel/commit/cf7d22369cf40a8218cff1d3dc823eefa174aee0",
+      "message": "Prepare for 2.16.0 release (#1116)"
+    }
+  },
+  "license_file": {
+    "path": "LICENSE",
+    "blob": "83b6e513d40f78480c86ed03d6a2e6823774d589",
+    "license": "BSD-3-Clause",
+    "verified_source": true
+  },
+  "additional_license": "CLDR locale data has separate Unicode terms; verify exact notices before bundling.",
+  "docs": "https://babel.pocoo.org/en/stable/intro.html",
+  "live_exact_locale_named_routes": [],
+  "existing_portable_overlap": [
+    "calendar.timezone_convert",
+    "calendar.period",
+    "calendar.zone_times",
+    "text.literal_case_format"
+  ],
+  "compatibility": {
+    "runtime": "JS Intl only, not Babel",
+    "checks": [
+      {
+        "locale": "en-US",
+        "input": 1234.5,
+        "expected": "1,234.50",
+        "actual": "1,234.50",
+        "pass": true
+      },
+      {
+        "locale": "de-DE",
+        "input": 1234.5,
+        "expected": "1.234,50",
+        "actual": "1.234,50",
+        "pass": true
+      }
+    ]
+  },
+  "finding": "Potential narrow local number-formatting capability using preinstalled Intl, not a provider connection. Locale support and exact output must be tested per host; no installation, downloaded package, or route claim."
+}
