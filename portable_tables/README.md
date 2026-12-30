@@ -1,5 +1,25 @@
-# Candidate bounded offline table operations
+# Six bounded offline table operations
 
-Six first-party data-only functions: explicit typed CSV/TSV parsing, grouped numeric summaries, pivot with missing-cell distinction, exact typed left join with unique right product keys, table profiling, and wide-to-long unpivot. For nonpersonal inventory and general table data only; no fuzzy/person matching, external calls, formula evaluation, or arbitrary program execution. Input cells, rows, columns, numbers and output expansion are bounded. Null, zero, blank string, false and literal product-code strings are distinct wherever relevant.
+First-party data-only methods for nonpersonal inventory and general tabular data:
+explicit typed CSV/TSV parsing, grouped numeric summaries, pivot with missing-cell
+distinction, exact typed left join with unique right product keys, table profile,
+and wide-to-long unpivot. No fuzzy or person matching, external calls, formula
+evaluation, or arbitrary program dispatch. Text IDs preserve leading zeroes;
+null, zero, empty text and false remain distinct. Floating-point summaries
+are bounded numeric estimates; nonzero textual underflow is refused.
 
-The algorithm code was actually exercised with 15 positive and 26 refusal controls in an isolated JavaScript runtime. Native Node and unified MCP acceptance are **pending** because the selected execution environment failed to start. No new routes have been registered or counted. From a compatible checkout, run `node --disable-proto=throw --max-old-space-size=256 portable_tables/verify_table_ops.mjs` and compare the exact tests against ALGORITHM_VERIFICATION.json. A reviewed fixed CLI wrapper, source pins, exact GitHub replay, and complete gateway regression remain required before local MCP registration. This draft does not alter any existing runtime.
+The fixed native CLI validates UTF-8, duplicate decoded JSON keys and bounded
+input before executing only these six explicit methods. The unified local MCP
+also verifies exact package source pins. Numeric cells and output expansions have
+explicit limits.
+
+```sh
+node --disable-proto=throw --max-old-space-size=256 portable_tables/verify_table_ops.mjs --cli
+node --disable-proto=throw --max-old-space-size=256 portable_tables/verify_table_ops.mjs --unified
+python -I -B portable_tables/verify_table_transport.py
+```
+
+The transport fixture chains typed synthetic CSV through exact product joins,
+group, pivot, profile and reshape into an actual workbook and validates its
+cells via independent openpyxl and the existing MCP workbook reader. No real
+records, spending or host permission changes.
