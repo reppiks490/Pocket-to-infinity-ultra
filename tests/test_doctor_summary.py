@@ -63,4 +63,25 @@ class DoctorSummary(unittest.TestCase):
             self.assertEqual(first,run("suggest","calculus","--limit","2"))
             self.assertEqual(before,state())
             self.assertFalse((root/"index").exists())
+    def test_absent_or_caller_local_node_never_runs(self):
+        import os,subprocess,tempfile
+        root=pathlib.Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as d:
+            other=pathlib.Path(d)
+            marker=other/"unexpected-node-execution"
+            fake=other/"node"
+            fake.write_text("#!/bin/sh\nprintf unexpected > \"$HOME/unexpected-node-execution\"\n")
+            fake.chmod(0o700)
+            for path in ("",str(other)):
+                with self.subTest(path=path):
+                    env={"PATH":path,"HOME":d,"TMPDIR":d,"LANG":"C.UTF-8"}
+                    def run(*args):
+                        return subprocess.run([sys.executable,"-I","-B",str(root/"pocket.py"),*args],cwd=other,env=env,capture_output=True,timeout=10)
+                    doc=run("doctor","--summary")
+                    self.assertEqual(doc.returncode,0,doc.stderr)
+                    self.assertIn(b"Node unavailable",doc.stdout)
+                    call=run("suggest","calculus")
+                    self.assertEqual(call.returncode,4,call.stderr)
+                    self.assertEqual(json.loads(call.stdout)["error_code"],"RUNTIME_UNAVAILABLE")
+                    self.assertFalse(marker.exists())
 if __name__=="__main__":unittest.main()
