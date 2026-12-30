@@ -681,5 +681,44 @@
       "unit": "ms",
       "value": "latency"
     }
+  },
+  "validator": {
+    "goal": "Build a Python record validator",
+    "inputs": {
+      "schema": {
+        "sku": {
+          "type": "text",
+          "min": 2,
+          "max": 12
+        },
+        "count": {
+          "type": "int",
+          "min": 1
+        },
+        "shipped": {
+          "type": "bool",
+          "required": false
+        },
+        "tier": {
+          "type": "text",
+          "choices": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "records": [
+        {
+          "sku": "AA",
+          "count": 2,
+          "tier": "A"
+        },
+        {
+          "sku": "Z",
+          "count": true,
+          "tier": "C"
+        }
+      ]
+    }
   }
 }

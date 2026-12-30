@@ -33,7 +33,13 @@ def evidence(step, args, receipt, outputs):
     result = receipt["result"]
     checked(type(result) is dict and digest(result) == receipt["result_sha256"])
     name = step.name
-    if name == "chart":
+    if name == "validator_audit":
+        checked(result["valid"] is True and not result["issues"])
+        checked(result["source_sha256"] == hashlib.sha256(args["source"].encode("utf8")).hexdigest())
+        checked(result["expected"] == args["expected"] == [c["valid"] for c in result["checks"]])
+        checked(result["accepted"] == sum(args["expected"]))
+        checked(result["rejected"] == len(args["expected"])-result["accepted"])
+    elif name == "chart":
         from .bundle import validate_chart
         checked(result["kind"] == step.route[4:] and validate_chart(result))
     elif name == "audit":
@@ -124,6 +130,11 @@ def describe_solution(outputs, issues):
         lines.extend(f'{r["left"]} and {r["right"]}: {r["similarity"]:.1%} token overlap.' for r in x["pairs"])
         if x["ignored_sources"]:
             issues.append("Too short to compare: "+", ".join(x["ignored_sources"]))
+    if "validator_audit" in outputs:
+        x = outputs["validator_audit"]
+        lines.append(f'Built validator.py with {x["self_tests"]} self-tests. The independent sample check accepted {x["accepted"]} and rejected {x["rejected"]}.')
+        lines.append("Run python3 -I -B validator.py --self-test before using it. Supply a JSON array on standard input.")
+        tables["checks"] = [["row","valid","errors"]]+[[c["row"],str(c["valid"]),", ".join(c["errors"])] for c in x["checks"]]
     if "imports" in outputs:
         x = outputs["imports"]
         lines.append(f'Static inspection of {len(x["nodes"])} files found {len(x["edges"])} local dependencies. No code or tests ran.')
@@ -204,6 +215,8 @@ def run_task(request, *, run=False, files=None):
     skills = list(dict.fromkeys(s.route.split(".")[0] for s in steps))
     result.update(steps=[s.describe() for s in steps], workflow_sha256=fingerprint,
                   skills=[dict(id=SKILLS[k][0],method=SKILLS[k][1]) for k in skills])
+    if any(s.name=="validator" for s in steps):
+        result["skills"] = [dict(id="record-validator",method="Build from a fixed Python template and independently verify every sample.")]
     if not run:
         result.update(status="TASK_PLANNED",summary="Review the steps, then authorize local execution with the same inputs.")
         return result
@@ -241,7 +254,8 @@ def run_task(request, *, run=False, files=None):
         result["summary"] = summary if len(summary)<=2500 else summary[:2460]+"\nSee the complete report."
         if lines:
             from .bundle import build_files
-            artifacts = build_files(request["goal"], [status]+issues+lines, tables, charts)
+            artifacts = build_files(request["goal"], [status]+issues+lines, tables, charts,
+                                    validator=outputs["validator"]["source"] if "validator_audit" in outputs else None)
             result["artifacts"] = {k:dict(bytes=len(v),sha256=hashlib.sha256(v).hexdigest()) for k,v in artifacts.items()}
             if files is not None:
                 files.update(artifacts)

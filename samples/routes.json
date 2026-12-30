@@ -719,5 +719,82 @@
     "title": "Response time by deployment",
     "unit": "ms",
     "value": "latency"
+  },
+  "dev.build_validator": {
+    "schema": {
+      "sku": {
+        "type": "text",
+        "min": 2,
+        "max": 12
+      },
+      "count": {
+        "type": "int",
+        "min": 1
+      },
+      "shipped": {
+        "type": "bool",
+        "required": false
+      },
+      "tier": {
+        "type": "text",
+        "choices": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    "records": [
+      {
+        "sku": "AA",
+        "count": 2,
+        "tier": "A"
+      },
+      {
+        "sku": "Z",
+        "count": true,
+        "tier": "C"
+      }
+    ]
+  },
+  "dev.check_validator": {
+    "schema": {
+      "sku": {
+        "type": "text",
+        "min": 2,
+        "max": 12
+      },
+      "count": {
+        "type": "int",
+        "min": 1
+      },
+      "shipped": {
+        "type": "bool",
+        "required": false
+      },
+      "tier": {
+        "type": "text",
+        "choices": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    "records": [
+      {
+        "sku": "AA",
+        "count": 2,
+        "tier": "A"
+      },
+      {
+        "sku": "Z",
+        "count": true,
+        "tier": "C"
+      }
+    ],
+    "source": "\"\"\"Pocket record validator. Standard library only.\n\nRun with --self-test, or supply a JSON array of objects on standard input.\nExit 0 means all valid, 1 means some invalid, 2 means input or usage error.\nUse validate(record) directly to get a list of error codes.\n\"\"\"\nimport json\nimport math\nimport sys\n\n\nSCHEMA = json.loads('{\"count\":{\"min\":1,\"type\":\"int\"},\"shipped\":{\"required\":false,\"type\":\"bool\"},\"sku\":{\"max\":12,\"min\":2,\"type\":\"text\"},\"tier\":{\"choices\":[\"A\",\"B\"],\"type\":\"text\"}}')\n\n\ndef validate(record):\n    if type(record) is not dict:\n        return [\"OBJECT\"]\n    errors = [\"UNKNOWN\"] if record.keys() - SCHEMA.keys() else []\n    for name, rule in SCHEMA.items():\n        if name not in record:\n            if rule.get(\"required\", True):\n                errors.append(name + \":REQUIRED\")\n            continue\n        value = record[name]\n        kind = rule[\"type\"]\n        if kind == \"number\":\n            typed = type(value) is int or (type(value) is float and math.isfinite(value))\n        else:\n            typed = type(value) is {\"bool\": bool, \"int\": int, \"text\": str}[kind]\n        if not typed:\n            errors.append(name + \":TYPE\")\n            continue\n        size = len(value) if kind == \"text\" else value\n        if (\"min\" in rule and size < rule[\"min\"]) or (\"max\" in rule and size > rule[\"max\"]):\n            errors.append(name + \":RANGE\")\n        elif \"choices\" in rule and value not in rule[\"choices\"]:\n            errors.append(name + \":CHOICE\")\n    return errors\n\n\ndef example(rule):\n    if \"choices\" in rule:\n        return rule[\"choices\"][0]\n    if rule[\"type\"] == \"bool\":\n        return False\n    if rule[\"type\"] == \"text\":\n        return \"x\" * rule.get(\"min\", 0)\n    return rule.get(\"min\", min(0, rule.get(\"max\", 0)))\n\n\ndef self_test():\n    row = {name: example(rule) for name, rule in SCHEMA.items()}\n    cases = [(row, []), ({**row, \"__extra\": 1}, [\"UNKNOWN\"]), ([], [\"OBJECT\"])]\n    for name, rule in SCHEMA.items():\n        missing = row.copy()\n        del missing[name]\n        cases.append((missing, [name + \":REQUIRED\"] if rule.get(\"required\", True) else []))\n        # Reject implicit coercions, especially true as 1.\n        wrong = {\"int\": True, \"number\": False, \"bool\": 1, \"text\": 0}[rule[\"type\"]]\n        cases.append(({**row, name: wrong}, [name + \":TYPE\"]))\n        for bound, delta in ((\"min\", -1), (\"max\", 1)):\n            if bound in rule:\n                n = rule[bound] + delta\n                if rule[\"type\"] == \"text\" and n < 0:\n                    continue\n                value = \"x\" * n if rule[\"type\"] == \"text\" else n\n                cases.append(({**row, name: value}, [name + \":RANGE\"]))\n    for index, (record, expected) in enumerate(cases, 1):\n        if validate(record) != expected:\n            raise AssertionError(\"Self-test failed at case \" + str(index))\n    return len(cases)\n\n\ndef unique(pairs):\n    data = dict(pairs)\n    if len(data) != len(pairs):\n        raise ValueError(\"Duplicate field.\")\n    return data\n\n\ndef reject_constant(_):\n    raise ValueError(\"Non-finite literal.\")\n\n\ndef main():\n    if sys.argv[1:] == [\"--self-test\"]:\n        print(json.dumps({\"passed\": self_test()}))\n        return 0\n    if len(sys.argv) != 1:\n        return 2\n    try:\n        raw = sys.stdin.buffer.read(1048577)\n        if len(raw) > 1048576:\n            raise ValueError()\n        rows = json.loads(raw.decode(\"utf8\"), object_pairs_hook=unique, parse_constant=reject_constant)\n        if type(rows) is not list or not 1 <= len(rows) <= 1000:\n            raise ValueError()\n    except (ValueError, RecursionError, OverflowError):\n        print(json.dumps({\"error\": \"Expected 1 to 1000 records in a UTF-8 JSON array, at most 1 MiB.\"}))\n        return 2\n    checks = []\n    for i, row in enumerate(rows, 1):\n        errors = validate(row)\n        checks.append({\"row\": i, \"valid\": not errors, \"errors\": errors})\n    accepted = sum(c[\"valid\"] for c in checks)\n    print(json.dumps({\"accepted\": accepted, \"rejected\": len(rows) - accepted, \"checks\": checks}))\n    return int(accepted != len(rows))\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n",
+    "expected": [
+      true,
+      false
+    ]
   }
 }

@@ -169,7 +169,15 @@ def compile_task(request):
                 "Specify import mapping, build order or change impact. Files are analyzed as text.")
         require(not re.search(r"\b(?:fix|implement|rewrite|generate|compile|build (?:a|my|this|the))\b",goal),
                 "This workflow analyzes source and selects tests. Supply a static analysis goal.")
-    if "library" in a or "table" in a:
+    if "schema" in a or "records" in a:
+        require(not charts and re.search(r"\b(?:validator|validation|validate|check records)\b",goal)
+                and not re.search(r"\b(?:javascript|java|typescript|ruby|csharp|rust|kotlin|scala)\b",goal),
+                "Specify a Python record validator with a schema and sample records.")
+        fields(a,["schema","records"])
+        add("validator","dev.build_validator",a)
+        add("validator_audit","dev.check_validator",dict(**a,source=Ref("validator","source",str),
+                                                          expected=Ref("validator","expected",list)))
+    elif "library" in a or "table" in a:
         fields(a,["library","table"])
         require(type(a["library"]) is dict and type(a["table"]) is dict,"Supply the library and table as objects.")
         documents(a["library"],add,goal)

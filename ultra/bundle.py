@@ -159,7 +159,12 @@ def _render(source, attachments):
     for name, raw in sorted(attachments.items()):
         _check(type(name) is str and type(raw) is bytes)
         label = name.rsplit(".", 1)[0].replace("_", " ").replace("-", " ").capitalize()
-        if name.endswith(".svg"):
+        if name == "validator.py":
+            from .local.validator_build import verified_source
+            _check(verified_source(raw.decode("ascii")))
+            md.append("The Python validator is included as validator.py.")
+            html.append("<h2>Python source</h2><details><summary>View validator.py</summary><pre>"+escape(raw.decode("ascii"))+"</pre></details>")
+        elif name.endswith(".svg"):
             _name(name, "svg")
             data = base64.b64encode(_svg(raw)).decode("ascii")
             md.append(f"![{label}]({name})")
@@ -187,7 +192,7 @@ def _render(source, attachments):
     return files
 
 
-def build_files(title, lines, tables, charts):
+def build_files(title, lines, tables, charts, *, validator=None):
     """Create an inert report, portable data files and machine-readable facts in memory."""
     _check(type(tables) is dict and type(charts) is dict and len(tables) + len(charts) <= MAX_MEMBERS - 5)
     attachments = {}
@@ -198,6 +203,8 @@ def build_files(title, lines, tables, charts):
     for key, chart in charts.items():
         attachments[_name(key, "svg")] = validate_chart(chart)
     _check(len({name.lower() for name in attachments}) == len(tables) + len(charts))
+    if validator is not None:
+        attachments["validator.py"] = validator.encode("ascii")
     return _render({"title": title, "lines": lines}, attachments)
 
 
@@ -250,6 +257,10 @@ def _check_receipt(receipt, files, lines):
             _check(status == "TASK_PARTIAL" and "input_sha256" not in record and "result_sha256" not in record)
         previous[name] = state
     _check("EXECUTED" in previous.values())
+    has_builder = any(r["route"]=="dev.check_validator" and r["status"]=="EXECUTED" for r in records)
+    _check(("validator.py" in files) == has_builder)
+    if has_builder:
+        _check([r["route"] for r in records]==["dev.build_validator","dev.check_validator"])
 
 
 def pack(files, receipt):
@@ -289,7 +300,7 @@ def verify(blob):
             for e in entries:
                 _check(e.orig_filename == e.filename and not e.flag_bits and not e.extra and
                        e.compress_type == zipfile.ZIP_STORED and e.compress_size == e.file_size)
-                if e.filename not in REPORTS | {"receipt.json", "manifest.json"}:
+                if e.filename not in REPORTS | {"receipt.json", "manifest.json", "validator.py"}:
                     _name(e.filename, "(?:csv|svg)")
                 if e.filename.endswith(".json"):
                     _check(e.file_size <= 512000)
