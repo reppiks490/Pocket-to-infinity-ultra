@@ -89,3 +89,7 @@ Items 1, 2 and 4 remain pending approval, owner connections and sufficient free 
 ## Combined runtime checkpoint
 
 Queue items 3 and 5 now include [isolated invocation](INVOKE-GUARDS.md), a shared MCP server, [forecast research](LOCAL-RESEARCH.md) and a [skill inventory comparison](SKILL-REVIEW.md). Use [the integrated restore instructions](RESTORE.md) and [verification report](ULTRA-INTEGRATION.md). No change to activation authority. U2, provider enrollment, bulk downloads and inspection of the absent third-party bundles remain pending.
+
+## T-012 · local cross-pack execution
+
+[Offline composition](ORBIT.md) provides a reviewed multi-step runner, mobile workflow editor, source verification, decision analysis and a read-only [501-part snapshot checker](ORBIT-PARTS.md). The earlier U2 approval request was resolved on the Muse machine. The updated queue reconciles the [later outcome](REPORT-ACTIVATION-WAVE-U2.md) and the [second frontier wave](../ultra/phase3-frontier-wave2.md). Keep new activations separately gated. The historical U2 flags confer no execution rights here.

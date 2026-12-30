@@ -164,6 +164,7 @@ TOOLS = [
 
 def serve(runtime, source=None, sink=None):
     source, sink = source or sys.stdin.buffer, sink or sys.stdout.buffer
+    tools=getattr(runtime,"tools",TOOLS)
     initialized = ready = False
     while True:
         raw = source.readline(524289)
@@ -202,16 +203,16 @@ def serve(runtime, source=None, sink=None):
                 code, message = -32002, "Initialize first"
                 raise Refusal()
             elif method=="tools/list":
-                payload = dict(tools=TOOLS)
+                payload = dict(tools=tools)
             elif method=="tools/call":
-                require(p.get("name") in ("pocket_discover","pocket_research"))
+                require(p.get("name") in [t["name"] for t in tools])
                 try:
                     out = runtime.tool(p["name"],p.get("arguments",{}))
                 except Refusal as exc:
                     out = dict(status="REFUSED", reason=str(exc))
                 except (ValueError,TypeError,OSError,OverflowError,RuntimeError):
                     out = dict(status="REFUSED", reason="invalid input or unavailable runtime")
-                payload = dict(isError=out.get("status") in ("REFUSED","UNBOUND","PROVIDER_FAILED"),
+                payload = dict(isError=out.get("status") in ("REFUSED","UNBOUND","PROVIDER_FAILED","STEP_REFUSED","INTERRUPTED","TIMEOUT"),
                                content=[dict(type="text",text=encode(out).decode())])
             else:
                 code,message = -32601,"Method not found"

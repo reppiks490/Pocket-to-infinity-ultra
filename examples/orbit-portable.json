@@ -1,0 +1,22 @@
+{
+  "inputs": {"orders": "week,units\n1,5\n2,0\n3,3\n4,4"},
+  "steps": [
+    {"id": "read", "route": "table.parse_delimited", "args": {
+      "text": {"$input":"orders"}, "delimiter": ",", "types": ["integer","integer"], "null_tokens": []
+    }, "checks":[{"path":["table","headers"],"equals":["week","units"]}]},
+    {"id": "batches", "route":"demand.fresh_batches","args":{
+      "units":{"$from":"read","path":["table","rows"],"each":[1]},
+      "setup":9,"holding":2,"shelf_life":2
+    }, "checks":[{"path":["periods"],"near":{"$from":"read","path":["row_count"]},"tolerance":0},
+                  {"path":["cost"],"equals":26}]},
+    {"id":"errors","route":"ultra.validation.point","args":{
+      "actual":{"$from":"read","path":["table","rows"],"each":[1]},
+      "predicted":{"$from":"batches","path":["receipts"]}
+    }, "checks":[{"path":["bias"],"equals":0}]}
+  ],
+  "return": {
+    "delivery_schedule":{"$from":"batches","path":["receipts"]},
+    "total_cost":{"$from":"batches","path":["cost"]},
+    "demand_minus_deliveries":{"$from":"errors","path":["errors"]}
+  }
+}

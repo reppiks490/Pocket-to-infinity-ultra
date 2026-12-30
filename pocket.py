@@ -40,6 +40,9 @@ def options():
     p.add_argument("--node", type=Path, help="Explicit absolute path to trusted Node 24+ for spreadsheet routes")
     sub = p.add_subparsers(dest="cmd",required=True)
     sub.add_parser("queue").add_argument("--body", type=Path, default=ROOT)
+    if (ROOT/"orbit"/"pilot.py").is_file():
+        from orbit.pilot import configure
+        configure(sub)
     core.configure(sub)
     skill_audit.configure_parser(sub)
     for name in ("counts","refs","serve"):
@@ -108,6 +111,9 @@ def dispatch(a):
     app = ROOT/"app"
     installed = (app/"MCPLaunch.py").is_file() and not app.is_symlink()
     rt = runtime.Runtime(Portable(a.portable,a.node) if a.portable else None)
+    if a.cmd=="pilot":
+        from orbit.pilot import command
+        return command(a,rt.app)
     if a.cmd=="serve":
         from ultra.combined import Combined
         runtime.serve(Combined(rt.app))

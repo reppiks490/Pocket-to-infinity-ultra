@@ -2,6 +2,22 @@
 
 A portable research toolkit, local MCP server and read-only client for the Pocket registry. Read [HANDOFF.md](HANDOFF.md) before running an activation or importing data.
 
+## Start with the integrated catalog
+
+Run from a trusted checkout with Python 3.11+ and Node 22+ on PATH. The decision and evidence packs require only Python. Interactive Atlas works locally in a browser. Its saved JSON runs through the CLI or an authorized MCP host. Review the generated plan before execution.
+
+```sh
+python3 -IBS pocket.py pilot counts
+python3 -IBS pocket.py pilot find "select independent evidence under a character budget"
+python3 -IBS pocket.py pilot describe decision.regret
+python3 -IBS pocket.py pilot recipes
+python3 -IBS pocket.py pilot atlas > Pocket-Atlas.html
+python3 -IBS pocket.py pilot plan - < examples/orbit-evidence.json
+python3 -IBS pocket.py pilot run - --approve REVIEWED_SHA256 < examples/orbit-evidence.json
+```
+
+For stdio, use `python3 -IBS /absolute/path/to/pocket.py pilot serve`. See [T-012](reports/ORBIT.md) for dependencies, verifications, deduplicated IDs, limits and wiring. Use [the snapshot checker](reports/ORBIT-PARTS.md) to audit local chunks without executing anything.
+
 ## Try a clean checkout
 
 Python 3.11 or newer is sufficient for the nine built-in research operations and one composed workflow. No keys, database, installation, network or model subscription is required.
@@ -37,7 +53,7 @@ Expect MAE and RMSE of 1 and mean error of 0 for this point forecast. Run `bash 
 - [Queue](reports/QUEUE.md) reconciles the project reports without contacting providers or approving downloads.
 - [Skill review](reports/SKILL-REVIEW.md) compares untrusted local bundles without following instructions or running hooks.
 - [Archive verification](reports/RESTORE.md) checks locally supplied parts before restoring to an unused directory. The bulk archive and Muse registry are separate from this source checkout. No release assets were visible during integration.
-- [Invocation](reports/INVOKE-GUARDS.md) requires a reviewed local registry and activated package. The Linux runner requires Bubblewrap and libseccomp. U2 remains quarantined.
+- [Invocation](reports/INVOKE-GUARDS.md) requires a reviewed local registry and activated package. The Linux runner requires Bubblewrap and libseccomp. U2 passes are historical receipts only on this host.
 - [W08 portable bridge](reports/LOCAL-RESEARCH.md) accepts a single known package fingerprint. Local calculations are executable. Public reads are plan-only through this bridge.
 - [Verification report](reports/ULTRA-INTEGRATION.md) covers reproducible tests, measurements, known limits and the branch reconciliation.
 

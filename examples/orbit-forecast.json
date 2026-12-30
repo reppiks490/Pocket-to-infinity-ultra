@@ -1,0 +1,201 @@
+{
+  "inputs": {
+    "csv": "actual,baseline,model_a,model_b\n2,1,1,3\n4,2,3,6\n6,4,5,6\n4,6,4,5\n3,4,4,3\n2,3,3,4\n4,2,5,3\n8,4,6,7",
+    "delay": 1,
+    "window": 4,
+    "penalty": 0.5
+  },
+  "steps": [
+    {
+      "id": "data",
+      "route": "table.parse_delimited",
+      "args": {
+        "text": {
+          "$input": "csv"
+        },
+        "delimiter": ",",
+        "types": [
+          "number",
+          "number",
+          "number",
+          "number"
+        ],
+        "null_tokens": []
+      },
+      "checks": [
+        {
+          "path": [
+            "table",
+            "headers"
+          ],
+          "equals": [
+            "actual",
+            "baseline",
+            "model_a",
+            "model_b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "route": "table.profile",
+      "args": {
+        "table": {
+          "$from": "data",
+          "path": [
+            "table"
+          ]
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "baseline",
+      "route": "ultra.validation.point",
+      "args": {
+        "actual": {
+          "$from": "data",
+          "path": [
+            "table",
+            "rows"
+          ],
+          "each": [
+            0
+          ]
+        },
+        "predicted": {
+          "$from": "data",
+          "path": [
+            "table",
+            "rows"
+          ],
+          "each": [
+            1
+          ]
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "blend",
+      "route": "research.window_stack",
+      "args": {
+        "actual": {
+          "$from": "data",
+          "path": [
+            "table",
+            "rows"
+          ],
+          "each": [
+            0
+          ]
+        },
+        "baseline": {
+          "$from": "data",
+          "path": [
+            "table",
+            "rows"
+          ],
+          "each": [
+            1
+          ]
+        },
+        "predictions": [
+          {
+            "$from": "data",
+            "path": [
+              "table",
+              "rows"
+            ],
+            "each": [
+              2
+            ]
+          },
+          {
+            "$from": "data",
+            "path": [
+              "table",
+              "rows"
+            ],
+            "each": [
+              3
+            ]
+          }
+        ],
+        "delay": {
+          "$input": "delay"
+        },
+        "window": {
+          "$input": "window"
+        },
+        "penalty": {
+          "$input": "penalty"
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "score",
+      "route": "ultra.validation.point",
+      "args": {
+        "actual": {
+          "$from": "data",
+          "path": [
+            "table",
+            "rows"
+          ],
+          "each": [
+            0
+          ]
+        },
+        "predicted": {
+          "$from": "blend",
+          "path": [
+            "pooled"
+          ]
+        }
+      },
+      "checks": [
+        {
+          "path": [
+            "mae"
+          ],
+          "near": {
+            "$from": "blend",
+            "path": [
+              "mae"
+            ]
+          },
+          "tolerance": 1e-08
+        }
+      ]
+    }
+  ],
+  "return": {
+    "profile": {
+      "$from": "profile",
+      "path": []
+    },
+    "baseline": {
+      "$from": "baseline",
+      "path": []
+    },
+    "rolling": {
+      "$from": "score",
+      "path": []
+    },
+    "forecasts": {
+      "$from": "blend",
+      "path": [
+        "pooled"
+      ]
+    },
+    "training": {
+      "$from": "blend",
+      "path": [
+        "training_ranges"
+      ]
+    }
+  }
+}

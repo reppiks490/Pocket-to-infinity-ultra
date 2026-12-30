@@ -1,5 +1,7 @@
 # ULTRA integration · 2026-12-30
 
+This historical report covers the earlier 7991978 integration. For the current release, new example inventory, U2 outcomes and test receipts see [T-012](ORBIT.md).
+
 ## Starting revisions and integration
 
 The initial GitHub checkout was `4817512a95f8b2997182c30ae8e22b25722d3fc2`. This integration includes the concurrent handoff revision `4e67ec94450582a5bab0185fc563567b12493dec` and the independent invocation work `d48523edcb1fc7851300fb00ca4256bdbf420ad6`. It also preserves the concurrent SQLite URI regression checks from `c7c2c3f1faef2175c22bbf5efe6648a4f93b4ff6`. The Python rows helper and CLI use the same read-only URI handling. All upstream branches retain their original history. The integration branch is `codex/ultra-research-runtime`.

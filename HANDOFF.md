@@ -16,9 +16,11 @@ Muse remains on Pocket lane, Pocket crons STAY ON. Counts: 9,376 records, ~1,954
 > [ROSTER.md](ROSTER.md), claim from [TASKS.md](TASKS.md).** No model works
 > unclaimed; first claim wins; every deliverable names next owner + deliverable.
 
-## T-011 · offline composition
+## T-012 · offline composition
 
-The latest dated outcome takes precedence over the historical U2 approval request. The [executed report](reports/REPORT-ACTIVATION-WAVE-U2.md) records 17 passes and 107 changed registry records on the owner machine. The [frontier follow-up](ultra/phase3-frontier-wave2.md) covers the remaining 30 downloads. Neither report establishes a local installation. This branch never changes the registry. Keep the archive and unreviewed code quarantined and preserve the active T-001 transfer claim in Issue #5. Use [the T-011 guide](reports/ORBIT.md) before running pipelines.
+Use `python3 -IBS pocket.py pilot counts` for the combined inventory. There are 239 registered local IDs including one study and 1,328 with the optional W08 ZIP. The earlier 83 and nine counts below describe component sets. Start with [the T-012 report](reports/ORBIT.md). The final branch model/orbit/T-012 preserves the integration checkpoint `8e30469c7b28cf8fa5c4ec5614a822ed822a77cc` and main at `4735a1ea4b5892346265d4164c5f117d739d6aae`, including the separate T-011 registration by Sol2. Review the latest branch and compare with main before merging. Next owner is the project integrator for review and merge.
+
+The latest dated outcome takes precedence over the historical U2 approval request. The [executed report](reports/REPORT-ACTIVATION-WAVE-U2.md) records 17 passes and 107 changed registry records on the owner machine. The [frontier follow-up](ultra/phase3-frontier-wave2.md) covers the remaining 30 downloads. Neither report establishes a local installation. This branch never changes the registry. Keep the archive and unreviewed code quarantined and preserve the active T-001 transfer claim in Issue #5. Use [the T-012 guide](reports/ORBIT.md) before running pipelines.
 
 ## AI: START HERE
 
@@ -232,45 +234,92 @@ built locally; GitHub MCP connector has NO release-create/asset-upload
 tool (only list/get releases), so Release upload needs Dà/other model
 with gh CLI or web UI, or a connector with release write access.
 
-## Integrated path ledger relative to d308856
+## Integrated path ledger relative to 4735a1e
 
-Run `git rev-parse HEAD` in a checkout or use the exact commit in the GitHub download link. The separate handoff includes a revision record for offline use. A means added and M means modified. All of main's offline calculation packs are retained unchanged.
+The top-level ZIP handoff records the exact integration commit, its parent SHAs, tree, filenames and checksums. With a checkout run `git rev-parse HEAD`. The original owner export still resides on GitHub. The portable handoff omits ACCESS.md and snapshot/STORAGE-LINKS.md to keep temporary bearer links out of shared artifacts. A means added and M means modified.
 
 - M  `.gitignore`
 - M  `HANDOFF.md`
 - M  `README.md`
+- M  `TASKS.md`
 - M  `activation.py`
 - A  `examples/forecast-review.json`
+- A  `examples/orbit-decision.json`
+- A  `examples/orbit-evidence.json`
+- A  `examples/orbit-forecast.json`
+- A  `examples/orbit-inputs.json`
+- A  `examples/orbit-portable.json`
+- A  `lanes/offline-composition.md`
 - M  `offline_cli.py`
+- A  `orbit/__init__.py`
+- A  `orbit/atlas.html`
+- A  `orbit/catalog.py`
+- A  `orbit/decision.py`
+- A  `orbit/evidence.py`
+- A  `orbit/extra.json`
+- A  `orbit/flow.py`
+- A  `orbit/native_examples.json`
+- A  `orbit/node_examples.json`
+- A  `orbit/parts.py`
+- A  `orbit/pilot.py`
+- A  `orbit/recipes.py`
+- A  `orbit/search.py`
 - M  `pocket.py`
+- M  `readiness.py`
 - A  `reports/INVOKE-GUARDS.md`
 - A  `reports/LOCAL-RESEARCH.md`
+- A  `reports/ORBIT-DECISION.md`
+- A  `reports/ORBIT-EVIDENCE.md`
+- A  `reports/ORBIT-PARTS.md`
+- A  `reports/ORBIT-SEARCH.md`
+- A  `reports/ORBIT.md`
 - A  `reports/QUEUE.md`
 - A  `reports/RESTORE.md`
 - M  `reports/SKILL-AUDIT.md`
 - A  `reports/SKILL-REVIEW.md`
 - A  `reports/ULTRA-INTEGRATION.md`
 - M  `reports/ULTRA-PROGRAM.md`
+- A  `reports/receipts/atlas.log`
 - A  `reports/receipts/combined.json`
 - A  `reports/receipts/doctor.json`
+- A  `reports/receipts/evidence-96.json`
 - A  `reports/receipts/forecast-81599.json`
+- A  `reports/receipts/native-201.json`
+- A  `reports/receipts/native-tasks.json`
+- A  `reports/receipts/orbit-mcp.json`
+- A  `reports/receipts/orbit-native.json`
+- A  `reports/receipts/orbit-portable.json`
+- A  `reports/receipts/orbit-search.json`
 - A  `reports/receipts/qa-312.log`
 - A  `reports/receipts/qa-313.log`
 - A  `reports/receipts/queue-summary.json`
 - A  `reports/receipts/rolling-94118.json`
+- A  `reports/receipts/search-1328.json`
+- A  `reports/receipts/search-239.json`
 - A  `reports/receipts/skill-audit.json`
 - A  `reports/receipts/skill.json`
+- A  `reports/receipts/snapshot-280.json`
 - A  `reports/receipts/study.json`
 - A  `reports/receipts/w08.json`
 - M  `restore.py`
 - M  `skill/SKILL.md`
+- A  `tests/benchmark_orbit_search.py`
 - A  `tests/check_combined.py`
+- A  `tests/check_orbit.py`
+- A  `tests/check_orbit_native.py`
+- A  `tests/check_orbit_portable.py`
 - A  `tests/check_portable.py`
 - A  `tests/research_benchmark.py`
 - A  `tests/rolling_benchmark.py`
 - M  `tests/test_cli.py`
 - A  `tests/test_combined.py`
 - A  `tests/test_invoke.py`
+- A  `tests/test_orbit.py`
+- A  `tests/test_orbit_decision.py`
+- A  `tests/test_orbit_evidence.py`
+- A  `tests/test_orbit_integrity.py`
+- A  `tests/test_orbit_parts.py`
+- A  `tests/test_orbit_search.py`
 - A  `tests/test_pocket_invoke.py`
 - A  `tests/test_queue.py`
 - A  `tests/test_registry_uri.py`

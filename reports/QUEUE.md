@@ -2,11 +2,11 @@
 
 Run `python3 -B pocket.py queue` at the repository root. Run the independent
 checks with `python3 -I -B -S tests/test_queue.py -v`. Both use the Python
-standard library. The `snapshot` field reads four project reports and checks free space on the filesystem containing the project root. The outer report also checks the local body if available. Select a verified copy with `queue --body DIR`. The following fields and scope refer to `snapshot`.
+standard library. The `snapshot` field reads eight project reports and checks free space on the filesystem containing the project root. The outer report also checks the local body if available. Select a verified copy with `queue --body DIR`. The following fields and scope refer to `snapshot`.
 
 ## Reading the output
 
-`ok` indicates that all four reports matched the pinned bytes and the
+`ok` indicates that all eight reports matched the pinned bytes and the
 cross-checks passed. No output authorizes a download, installation, registry
 change, provider call, key capture, order or live trade. All inventory figures
 refer to the reports dated 2026-12-29. There is no probe of a live catalog,
@@ -23,20 +23,8 @@ quarantined files, connected accounts, current free tiers or installed packages.
   require owner-managed setup through approved credential handling, current
   entitlement checks and provider verification. Zero are verified by this
   command. The earlier 13 reported keyless tools are separate. Stop on HTTP 429.
-* **Phase 3.** The 50 rows retain report rank order. A second table in the
-  same report identifies the 20 quarantined downloads and their historical
-  revision prefixes and static flag counts. Flags indicate review workload.
-  Of the other 30, four have permissive labels requiring verification,
-  25 have no established license and one is copyleft. No license grant has
-  been independently checked here.
-* **U2.** All 20 require fresh explicit batch approval. The five frontier
-  entries already appear among the 20 reported downloads. The other 15
-  are Phase 1 package candidates representing 106 reported records.
-  Several index lists are truncated, so only their first index is given.
-  The unclassified autogen license needs review. Keep flagged code in
-  quarantine pending review, use isolated offline checks with synthetic
-  inputs and scrubbed environments after approval, and require a separate
-  owner decision for unclear weight licenses or weights above 10 GB.
+* **Phase 3** retains the original 50 rank positions and reconciles all 30 follow-up downloads by rank, ordinal and repository. The initial 20 downloads include three reported U2 passes. Of the 50 total, 47 have no reported activation pass. Licenses are reported labels only. The second-wave corrections include BSL-1.1 and a repository without a license. Both remain study-only.
+* **U2** reads all three lane receipts. It requires their 18 outcomes plus two nonexecuted holds to match the original 20 candidates. Seventeen passes account for 107 reported record flips. One package failed the wheel-only requirement. TimesFM weights await the owner and barter-rs remains study-only. The memory tool passed only import and configuration. No local execution or authorization follows from these reports. Keep unreviewed software in quarantine.
 
 ## Local guard and evidence updates
 
@@ -45,7 +33,7 @@ stop for review. Free space is the only live measurement. A single reading
 cannot determine cumulative growth, which stays null. Review before adding
 50 GB cumulatively regardless of free space.
 
-`sources_sha256` maps the four project paths to exact hashes. Missing,
+`sources_sha256` maps the eight project paths to exact hashes. Missing,
 changed (including line endings), linked, oversized, malformed or
 contradictory sources suppress all candidate output. To review a new
 snapshot, inspect the changes independently, reconcile the two frontier

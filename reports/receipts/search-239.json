@@ -1,0 +1,1070 @@
+{
+  "rows": 239,
+  "inventory_sha256": "c9df4cca34058daa648c265479a70ebc071537f82638ba6321bcc6541baaed6b",
+  "cases_sha256": "da17137bfe463f1a431326ca133a5a27aefd92613bbd4dd47783bbdcd777e4d5",
+  "queries": 48,
+  "provider_calls": 0,
+  "api_cost_usd": 0,
+  "cases": [
+    {
+      "query": "Can you read a spreadsheet's first sheet?",
+      "expected": [
+        "doc.xlsx_read"
+      ],
+      "keyword": [
+        "doc.ods_read",
+        "doc.xlsx_read",
+        "doc.pptx_read"
+      ],
+      "orbit": [
+        "doc.xlsx_read",
+        "doc.ods_read",
+        "print.sheet_yield"
+      ]
+    },
+    {
+      "query": "Make a spreadsheet chart that stays editable",
+      "expected": [
+        "pocket_native_workbook_chart"
+      ],
+      "keyword": [
+        "pocket_native_chart",
+        "pocket_native_workbook_chart",
+        "doc.delimited_file"
+      ],
+      "orbit": [
+        "pocket_native_workbook_chart",
+        "doc.pptx_create",
+        "pocket_native_workbook"
+      ]
+    },
+    {
+      "query": "Present the board update in PowerPoint",
+      "expected": [
+        "doc.pptx_create"
+      ],
+      "keyword": [
+        "decision.staffing",
+        "doc.pptx_read",
+        "doc.xlsx_read"
+      ],
+      "orbit": [
+        "doc.pptx_create",
+        "doc.pptx_read",
+        "study.bingo"
+      ]
+    },
+    {
+      "query": "Convert my rows into a comma separated file",
+      "expected": [
+        "doc.delimited_file"
+      ],
+      "keyword": [
+        "doc.delimited_file",
+        "doc.xlsx_read",
+        "exchange.geojson_read"
+      ],
+      "orbit": [
+        "doc.delimited_file",
+        "table.parse_delimited",
+        "pocket_native_heatmap"
+      ]
+    },
+    {
+      "query": "Build a printable set of revision cards",
+      "expected": [
+        "study.flashcards"
+      ],
+      "keyword": [
+        "doc.xlsx_read",
+        "study.word_search",
+        "study.flashcards"
+      ],
+      "orbit": [
+        "doc.slide_deck",
+        "study.flashcards",
+        "study.word_search"
+      ]
+    },
+    {
+      "query": "How do I create a fill in the blank exercise?",
+      "expected": [
+        "study.cloze"
+      ],
+      "keyword": [
+        "study.cloze",
+        "decision.staffing",
+        "doc.xlsx_read"
+      ],
+      "orbit": [
+        "study.cloze",
+        "study.matching",
+        "exchange.translation_check"
+      ]
+    },
+    {
+      "query": "Build a calendar invite for the workshop",
+      "expected": [
+        "doc.ics_events"
+      ],
+      "keyword": [
+        "pocket_native_plot_calendar",
+        "doc.xlsx_read",
+        "study.grade_target"
+      ],
+      "orbit": [
+        "doc.ics_events",
+        "doc.ics_tasks",
+        "calendar.recurrence_preview"
+      ]
+    },
+    {
+      "query": "Check subtitle reading speed",
+      "expected": [
+        "caption.audit"
+      ],
+      "keyword": [
+        "config.schema_check",
+        "exchange.translation_check",
+        "measure.tolerance_check"
+      ],
+      "orbit": [
+        "caption.audit",
+        "doc.pptx_create",
+        "html.report_create"
+      ]
+    },
+    {
+      "query": "Fix the offset of my SRT captions",
+      "expected": [
+        "caption.retime"
+      ],
+      "keyword": [
+        "calendar.business_offset",
+        "caption.retime",
+        "decision.sensitivity"
+      ],
+      "orbit": [
+        "caption.retime",
+        "caption.srt_create",
+        "caption.srt_read"
+      ]
+    },
+    {
+      "query": "Where is there spare time between my meetings?",
+      "expected": [
+        "calendar.free_windows"
+      ],
+      "keyword": [
+        "ultra.logistics.no_wait",
+        "calendar.business_offset",
+        "calendar.timezone_convert"
+      ],
+      "orbit": [
+        "calendar.free_windows",
+        "calendar.timezone_convert",
+        "research.purged_folds"
+      ]
+    },
+    {
+      "query": "Convert a timestamp to another time zone",
+      "expected": [
+        "calendar.timezone_convert"
+      ],
+      "keyword": [
+        "decision.staffing",
+        "calendar.timezone_convert",
+        "measure.convert"
+      ],
+      "orbit": [
+        "calendar.timezone_convert",
+        "ultra.logistics.backups",
+        "doc.ics_events"
+      ]
+    },
+    {
+      "query": "What date is 8 working days later?",
+      "expected": [
+        "calendar.business_offset"
+      ],
+      "keyword": [
+        "calendar.business_offset",
+        "calendar.business_days",
+        "pocket_native_plot_calendar"
+      ],
+      "orbit": [
+        "calendar.business_offset",
+        "calendar.business_days",
+        "calendar.recurrence_preview"
+      ]
+    },
+    {
+      "query": "List workdays excluding holidays",
+      "expected": [
+        "calendar.business_days"
+      ],
+      "keyword": [
+        "calendar.business_days",
+        "calendar.business_offset",
+        "html.text_blocks"
+      ],
+      "orbit": [
+        "calendar.business_offset",
+        "calendar.business_days"
+      ]
+    },
+    {
+      "query": "Identify the critical path in our project",
+      "expected": [
+        "project.critical_path"
+      ],
+      "keyword": [
+        "project.critical_path",
+        "decision.staffing",
+        "doc.xlsx_read"
+      ],
+      "orbit": [
+        "project.critical_path",
+        "decision.voting",
+        "decision.projects"
+      ]
+    },
+    {
+      "query": "Extract headings from the HTML",
+      "expected": [
+        "html.outline"
+      ],
+      "keyword": [
+        "html.extract_tables",
+        "html.outline",
+        "doc.docx_read"
+      ],
+      "orbit": [
+        "html.extract_tables",
+        "html.outline",
+        "html.text_blocks"
+      ]
+    },
+    {
+      "query": "Give me the contents of an HTML table",
+      "expected": [
+        "html.extract_tables"
+      ],
+      "keyword": [
+        "doc.web_table",
+        "html.extract_tables",
+        "html.report_create"
+      ],
+      "orbit": [
+        "html.extract_tables",
+        "html.report_create",
+        "doc.markdown_table_parse"
+      ]
+    },
+    {
+      "query": "Produce a Word document with a repeating header row",
+      "expected": [
+        "pocket_native_docx_table"
+      ],
+      "keyword": [
+        "pocket_native_docx_table",
+        "study.word_search",
+        "doc.rtf_create"
+      ],
+      "orbit": [
+        "pocket_native_docx_table",
+        "doc.ods_create",
+        "study.word_search"
+      ]
+    },
+    {
+      "query": "Graph a forest plot of the studies",
+      "expected": [
+        "pocket_native_plot_forest"
+      ],
+      "keyword": [
+        "pocket_native_plot_forest",
+        "pocket_native_plot_slope",
+        "ultra.synthesis.funnel"
+      ],
+      "orbit": [
+        "pocket_native_plot_forest",
+        "pocket_native_plot_slope",
+        "print.graph_paper"
+      ]
+    },
+    {
+      "query": "Compare versions of my essay line by line",
+      "expected": [
+        "text.diff_lines"
+      ],
+      "keyword": [
+        "pocket_native_png_compare",
+        "decision.information",
+        "decision.sensitivity"
+      ],
+      "orbit": [
+        "text.diff_lines",
+        "caption.segment",
+        "caption.audit"
+      ]
+    },
+    {
+      "query": "Check if these quotations really exist in the source",
+      "expected": [
+        "text.verify_quotes"
+      ],
+      "keyword": [
+        "research.reality_check",
+        "decision.staffing",
+        "doc.xlsx_read"
+      ],
+      "orbit": [
+        "text.verify_quotes",
+        "evidence.audit",
+        "doc.pptx_create"
+      ]
+    },
+    {
+      "query": "Summarize each group's average and count",
+      "expected": [
+        "table.group_summary"
+      ],
+      "keyword": [
+        "measure.summarize",
+        "decision.consensus",
+        "table.group_summary"
+      ],
+      "orbit": [
+        "table.group_summary",
+        "print.columns",
+        "html.extract_tables"
+      ]
+    },
+    {
+      "query": "Reshape wide to long",
+      "expected": [
+        "table.unpivot"
+      ],
+      "keyword": [
+        "table.unpivot",
+        "measure.summarize",
+        "measure.convert"
+      ],
+      "orbit": [
+        "table.unpivot"
+      ]
+    },
+    {
+      "query": "Join product keys to their matching inventory rows",
+      "expected": [
+        "table.join_exact"
+      ],
+      "keyword": [
+        "table.join_exact",
+        "ultra.reconcile.dependency_keys",
+        "doc.delimited_file"
+      ],
+      "orbit": [
+        "table.join_exact",
+        "study.matching",
+        "decision.matching"
+      ]
+    },
+    {
+      "query": "Decode a CSV into typed records",
+      "expected": [
+        "table.parse_delimited"
+      ],
+      "keyword": [
+        "doc.delimited_file",
+        "exchange.jsonl_read",
+        "caption.segment"
+      ],
+      "orbit": [
+        "table.parse_delimited",
+        "config.toml_decode",
+        "doc.ods_read"
+      ]
+    },
+    {
+      "query": "Check JSON against this schema",
+      "expected": [
+        "config.schema_check"
+      ],
+      "keyword": [
+        "config.schema_check",
+        "measure.tolerance_check",
+        "evidence.audit"
+      ],
+      "orbit": [
+        "config.schema_check",
+        "exchange.csl_json",
+        "measure.tolerance_check"
+      ]
+    },
+    {
+      "query": "List the Python imports and classes without running the code",
+      "expected": [
+        "code.python_outline"
+      ],
+      "keyword": [
+        "code.python_outline",
+        "calendar.business_days",
+        "decision.sensitivity"
+      ],
+      "orbit": [
+        "code.python_outline",
+        "ultra.stroke.dst",
+        "doc.markdown_table_render"
+      ]
+    },
+    {
+      "query": "Find an integral of a smooth curve between bounds",
+      "expected": [
+        "ultra.calculus.quadrature"
+      ],
+      "keyword": [
+        "ultra.stroke.dst",
+        "ultra.calculus.arc",
+        "ultra.calculus.centroid"
+      ],
+      "orbit": [
+        "ultra.stroke.smooth",
+        "ultra.calculus.area",
+        "calendar.free_windows"
+      ]
+    },
+    {
+      "query": "Recover Taylor coefficients from my function",
+      "expected": [
+        "ultra.calculus.jet"
+      ],
+      "keyword": [
+        "ultra.synthesis.from_intervals",
+        "ultra.calculus.jet",
+        "ultra.calculus.motion"
+      ],
+      "orbit": [
+        "ultra.calculus.jet",
+        "ultra.calculus.centroid",
+        "html.extract_tables"
+      ]
+    },
+    {
+      "query": "Evaluate RMSE and MAE of my forecasts",
+      "expected": [
+        "ultra.validation.point"
+      ],
+      "keyword": [
+        "ultra.validation.quantiles",
+        "decision.information",
+        "decision.sensitivity"
+      ],
+      "orbit": [
+        "ultra.validation.point",
+        "study.forecast_review",
+        "ultra.validation.quantiles"
+      ]
+    },
+    {
+      "query": "Do these probability predictions look calibrated?",
+      "expected": [
+        "ultra.validation.reliability"
+      ],
+      "keyword": [
+        "research.delayed_pool",
+        "research.reality_check",
+        "research.window_stack"
+      ],
+      "orbit": [
+        "ultra.validation.reliability",
+        "ultra.validation.conformal",
+        "research.delayed_pool"
+      ]
+    },
+    {
+      "query": "Evaluate forecast coverage for an interval",
+      "expected": [
+        "ultra.validation.interval"
+      ],
+      "keyword": [
+        "ultra.validation.interval",
+        "ultra.validation.quantiles",
+        "study.forecast_review"
+      ],
+      "orbit": [
+        "ultra.validation.interval",
+        "ultra.validation.conformal",
+        "ultra.validation.quantiles"
+      ]
+    },
+    {
+      "query": "Find pinball loss across my prediction quantiles",
+      "expected": [
+        "ultra.validation.quantiles"
+      ],
+      "keyword": [
+        "ultra.validation.quantiles",
+        "decision.regret",
+        "ultra.validation.paired"
+      ],
+      "orbit": [
+        "ultra.validation.quantiles",
+        "research.delayed_pool",
+        "ultra.validation.paired"
+      ]
+    },
+    {
+      "query": "Pool study correlations using Fisher z",
+      "expected": [
+        "ultra.synthesis.correlations"
+      ],
+      "keyword": [
+        "ultra.synthesis.correlations",
+        "study.grade_target",
+        "study.maze"
+      ],
+      "orbit": [
+        "ultra.synthesis.correlations",
+        "ultra.synthesis.correlated",
+        "ultra.synthesis.mantel_haenszel"
+      ]
+    },
+    {
+      "query": "Check results for reporting bias with Egger",
+      "expected": [
+        "ultra.synthesis.egger"
+      ],
+      "keyword": [
+        "study.forecast_review",
+        "ultra.synthesis.selection",
+        "ultra.synthesis.egger"
+      ],
+      "orbit": [
+        "ultra.synthesis.selection",
+        "ultra.synthesis.egger",
+        "study.forecast_review"
+      ]
+    },
+    {
+      "query": "Compare the distribution drift between tables",
+      "expected": [
+        "ultra.reconcile.drift"
+      ],
+      "keyword": [
+        "ultra.reconcile.drift",
+        "research.revision_impact",
+        "ultra.validation.reliability"
+      ],
+      "orbit": [
+        "ultra.reconcile.drift",
+        "measure.convert",
+        "caption.retime"
+      ]
+    },
+    {
+      "query": "Create an SVG color scheme",
+      "expected": [
+        "pocket_native_palette"
+      ],
+      "keyword": [
+        "doc.ods_create",
+        "doc.opml_create",
+        "html.report_create"
+      ],
+      "orbit": [
+        "pocket_native_palette",
+        "pocket_native_drawing",
+        "ultra.stroke.radial"
+      ]
+    },
+    {
+      "query": "Verify overlapping subttiles",
+      "expected": [
+        "caption.audit"
+      ],
+      "keyword": [
+        "text.verify_quotes",
+        "caption.audit",
+        "ultra.validation.purge"
+      ],
+      "orbit": [
+        "caption.audit",
+        "ultra.validation.purge",
+        "doc.pptx_create"
+      ]
+    },
+    {
+      "query": "How can I profile a tablle for nulls?",
+      "expected": [
+        "table.profile"
+      ],
+      "keyword": [
+        "table.profile",
+        "ultra.logistics.clearance",
+        "ultra.synthesis.q_profile"
+      ],
+      "orbit": [
+        "table.profile",
+        "table.parse_delimited",
+        "table.group_summary"
+      ]
+    },
+    {
+      "query": "What does the pyhton module declare?",
+      "expected": [
+        "code.python_outline"
+      ],
+      "keyword": [
+        "calendar.business_offset",
+        "code.python_outline",
+        "decision.sensitivity"
+      ],
+      "orbit": [
+        "code.python_outline"
+      ]
+    },
+    {
+      "query": "Make a word serach worksheet",
+      "expected": [
+        "study.word_search"
+      ],
+      "keyword": [
+        "study.word_search",
+        "pocket_native_docx_table",
+        "study.matching"
+      ],
+      "orbit": [
+        "study.word_search",
+        "pocket_native_docx",
+        "pocket_native_docx_table"
+      ]
+    },
+    {
+      "query": "Plot a watefrall chart",
+      "expected": [
+        "pocket_native_plot_waterfall"
+      ],
+      "keyword": [
+        "pocket_native_chart",
+        "pocket_native_plot_forest",
+        "pocket_native_plot_calendar"
+      ],
+      "orbit": [
+        "pocket_native_plot_waterfall",
+        "pocket_native_chart",
+        "pocket_native_workbook_chart"
+      ]
+    },
+    {
+      "query": "Look for calorie counts in a live food database",
+      "expected": [],
+      "keyword": [
+        "doc.xlsx_read",
+        "decision.information",
+        "config.patch_preview"
+      ],
+      "orbit": []
+    },
+    {
+      "query": "Book me a bus ticket",
+      "expected": [],
+      "keyword": [
+        "doc.epub_create",
+        "doc.vcard_create",
+        "ultra.validation.paired"
+      ],
+      "orbit": []
+    },
+    {
+      "query": "Call the nearest dentist",
+      "expected": [],
+      "keyword": [
+        "calendar.business_offset",
+        "decision.sensitivity",
+        "decision.staffing"
+      ],
+      "orbit": []
+    },
+    {
+      "query": "Please do it",
+      "expected": [],
+      "keyword": [
+        "code.python_outline"
+      ],
+      "orbit": []
+    },
+    {
+      "query": "Write a post to my socials",
+      "expected": [],
+      "keyword": [
+        "measure.independent_sum",
+        "pocket_native_plot_slope",
+        "decision.staffing"
+      ],
+      "orbit": []
+    },
+    {
+      "query": "xzkqvqj tlblrb",
+      "expected": [],
+      "keyword": [],
+      "orbit": []
+    },
+    {
+      "query": "Renew my subscription",
+      "expected": [],
+      "keyword": [],
+      "orbit": []
+    }
+  ],
+  "keyword": {
+    "answerable": 41,
+    "top1": 17,
+    "top3": 29,
+    "top3_misses": 12,
+    "unsupported": 7,
+    "abstained_correctly": 2,
+    "median_ms": 2.7918,
+    "total_ms": 227.6478
+  },
+  "orbit": {
+    "answerable": 41,
+    "top1": 36,
+    "top3": 40,
+    "top3_misses": 1,
+    "unsupported": 7,
+    "abstained_correctly": 7,
+    "median_ms": 15.3503,
+    "total_ms": 971.3964
+  },
+  "audit": {
+    "rows": 239,
+    "inventory_sha256": "c9df4cca34058daa648c265479a70ebc071537f82638ba6321bcc6541baaed6b",
+    "cases_sha256": "8d4464c38690971b7261db212b7c4180dc11cc8305c8efbc1ba3f39d12bce858",
+    "queries": 20,
+    "provider_calls": 0,
+    "api_cost_usd": 0,
+    "cases": [
+      {
+        "query": "I need to recover typed rows from an Excel attachment",
+        "expected": [
+          "doc.xlsx_read"
+        ],
+        "keyword": [
+          "doc.delimited_file",
+          "doc.xlsx_read",
+          "ultra.synthesis.node_split"
+        ],
+        "orbit": [
+          "doc.xlsx_read",
+          "pocket_native_workbook",
+          "doc.ods_create"
+        ]
+      },
+      {
+        "query": "Wrap these slides in a printable HTML presentation",
+        "expected": [
+          "doc.slide_deck"
+        ],
+        "keyword": [
+          "doc.slide_deck",
+          "doc.pptx_read",
+          "html.document_metadata"
+        ],
+        "orbit": [
+          "doc.slide_deck",
+          "doc.pptx_create",
+          "doc.pptx_read"
+        ]
+      },
+      {
+        "query": "How do I make a subscription-free PDF from a report?",
+        "expected": [
+          "pocket_native_pdf"
+        ],
+        "keyword": [
+          "pocket_native_pdf",
+          "ultra.stroke.pressure",
+          "html.report_create"
+        ],
+        "orbit": [
+          "pocket_native_pdf",
+          "calendar.free_windows",
+          "study.bingo"
+        ]
+      },
+      {
+        "query": "Show hourly overlap on the team's calendars without calling anyone",
+        "expected": [
+          "calendar.free_windows"
+        ],
+        "keyword": [
+          "decision.timeline",
+          "ultra.synthesis.correlations",
+          "research.event_overlap"
+        ],
+        "orbit": [
+          "research.event_overlap",
+          "calendar.business_days",
+          "calendar.business_offset"
+        ]
+      },
+      {
+        "query": "Make a KML file from my planned route",
+        "expected": [
+          "exchange.kml_route"
+        ],
+        "keyword": [
+          "exchange.kml_route",
+          "doc.delimited_file",
+          "doc.xlsx_read"
+        ],
+        "orbit": [
+          "exchange.kml_route",
+          "ultra.logistics.transship",
+          "ultra.logistics.fleet"
+        ]
+      },
+      {
+        "query": "I need to read a newline delimited JSON log",
+        "expected": [
+          "exchange.jsonl_read"
+        ],
+        "keyword": [
+          "doc.xlsx_read",
+          "exchange.jsonl_read",
+          "doc.delimited_file"
+        ],
+        "orbit": [
+          "table.parse_delimited",
+          "doc.xlsx_read",
+          "exchange.geojson_read"
+        ]
+      },
+      {
+        "query": "Check if my rows contain empty strings",
+        "expected": [
+          "table.profile"
+        ],
+        "keyword": [
+          "exchange.translation_check",
+          "doc.delimited_file",
+          "doc.ods_create"
+        ],
+        "orbit": [
+          "table.profile",
+          "exchange.translation_check",
+          "doc.delimited_file"
+        ]
+      },
+      {
+        "query": "Look for differences between PNGs",
+        "expected": [
+          "pocket_native_png_compare"
+        ],
+        "keyword": [
+          "measure.convert",
+          "calendar.timezone_convert",
+          "doc.xlsx_read"
+        ],
+        "orbit": [
+          "pocket_native_png_compare",
+          "measure.convert",
+          "pocket_native_png_audit"
+        ]
+      },
+      {
+        "query": "Are the statistics for my classifier using a well calibrated Brier score?",
+        "expected": [
+          "ultra.validation.reliability"
+        ],
+        "keyword": [
+          "study.grade_target",
+          "doc.xlsx_read",
+          "pocket_native_schedule"
+        ],
+        "orbit": [
+          "ultra.validation.reliability",
+          "exchange.wkt_read",
+          "ultra.validation.conformal"
+        ]
+      },
+      {
+        "query": "How do I find Krippendorff alpha for my coders?",
+        "expected": [
+          "ultra.reconcile.agreement"
+        ],
+        "keyword": [
+          "ultra.synthesis.selection",
+          "ultra.validation.intermittent",
+          "caption.audit"
+        ],
+        "orbit": [
+          "ultra.validation.intermittent"
+        ]
+      },
+      {
+        "query": "Calculate the length of a parametric arc",
+        "expected": [
+          "ultra.calculus.arc"
+        ],
+        "keyword": [
+          "ultra.calculus.arc",
+          "decision.staffing",
+          "decision.timeline"
+        ],
+        "orbit": [
+          "ultra.calculus.arc",
+          "ultra.stroke.sample",
+          "ultra.logistics.transship"
+        ]
+      },
+      {
+        "query": "What can I use to pool a network of study estimates?",
+        "expected": [
+          "ultra.synthesis.network"
+        ],
+        "keyword": [
+          "study.review",
+          "decision.staffing",
+          "decision.timeline"
+        ],
+        "orbit": [
+          "ultra.synthesis.network",
+          "ultra.synthesis.correlations",
+          "ultra.synthesis.mantel_haenszel"
+        ]
+      },
+      {
+        "query": "Plan minimum inventory before expiry",
+        "expected": [
+          "ultra.logistics.perishables"
+        ],
+        "keyword": [
+          "calendar.free_windows",
+          "ultra.reconcile.drift",
+          "caption.retime"
+        ],
+        "orbit": [
+          "ultra.reconcile.drift",
+          "caption.retime",
+          "print.labels"
+        ]
+      },
+      {
+        "query": "Check an ICS weekly recurring date pattern",
+        "expected": [
+          "calendar.recurrence_preview"
+        ],
+        "keyword": [
+          "doc.ics_events",
+          "config.schema_check",
+          "doc.ics_tasks"
+        ],
+        "orbit": [
+          "calendar.recurrence_preview",
+          "doc.ics_events",
+          "doc.ics_tasks"
+        ]
+      },
+      {
+        "query": "Save the lesson plan as editable docx",
+        "expected": [
+          "pocket_native_docx"
+        ],
+        "keyword": [
+          "pocket_native_docx",
+          "pocket_native_docx_table",
+          "pocket_native_heatmap"
+        ],
+        "orbit": [
+          "pocket_native_docx",
+          "pocket_native_docx_table",
+          "doc.docx_read"
+        ]
+      },
+      {
+        "query": "I need to correct clock drift in subtitles",
+        "expected": [
+          "caption.retime"
+        ],
+        "keyword": [
+          "caption.retime",
+          "measure.independent_sum",
+          "decision.staffing"
+        ],
+        "orbit": [
+          "caption.retime",
+          "ultra.reconcile.drift",
+          "doc.pptx_create"
+        ]
+      },
+      {
+        "query": "Read my Twitter feed",
+        "expected": [],
+        "keyword": [
+          "caption.srt_read",
+          "doc.ods_read",
+          "doc.pptx_read"
+        ],
+        "orbit": []
+      },
+      {
+        "query": "Schedule a vaccination for my cat",
+        "expected": [],
+        "keyword": [
+          "pocket_native_schedule",
+          "doc.xlsx_read",
+          "exchange.ris_create"
+        ],
+        "orbit": [
+          "pocket_native_schedule",
+          "doc.ics_events"
+        ]
+      },
+      {
+        "query": "Tune the TV to my favorite channel",
+        "expected": [],
+        "keyword": [
+          "decision.staffing",
+          "study.review",
+          "ultra.validation.intermittent"
+        ],
+        "orbit": []
+      },
+      {
+        "query": "Water the plants",
+        "expected": [],
+        "keyword": [
+          "calendar.business_offset",
+          "decision.sensitivity",
+          "decision.staffing"
+        ],
+        "orbit": []
+      }
+    ],
+    "keyword": {
+      "answerable": 16,
+      "top1": 6,
+      "top3": 8,
+      "top3_misses": 8,
+      "unsupported": 4,
+      "abstained_correctly": 0,
+      "median_ms": 6.3832,
+      "total_ms": 186.265
+    },
+    "orbit": {
+      "answerable": 16,
+      "top1": 12,
+      "top3": 12,
+      "top3_misses": 4,
+      "unsupported": 4,
+      "abstained_correctly": 3,
+      "median_ms": 22.2249,
+      "total_ms": 528.5398
+    }
+  },
+  "algorithm_sha256": "c68713d74c064a6976fe9f653796c41e0cf50b574deb627bcb94cfa92d18ba7f",
+  "benchmark_sha256": "016ab4bccaf124febbd1ce584464db9c42fbd6aa5920d4f71858c4b8f2666e90"
+}

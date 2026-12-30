@@ -6,7 +6,7 @@ The repository now includes the local scanner for queue item 5. It treats a supp
 
 ```sh
 python3 -B pocket.py vet-skills skill
-python3 -B pocket.py vet-skills skill --expect-sha256 f4528f49b0ec7ac18a45d70172c9f1e93b2fff68e168e827cd591a87a62058e0
+python3 -B pocket.py vet-skills skill --expect-sha256 bd2932e5f7494595b789b33d265c420d519782b4ae00292ca4848c2c7960c9c4
 ```
 
 Pass a local directory to inspect the complete bundle, including hidden plugin manifests, hook configuration, MCP launch definitions and companion scripts. Passing an individual file limits coverage to that one file. Check the full tree before considering any adaptation. There is no clean-to-active transition.
@@ -52,4 +52,4 @@ The earlier skill is recorded in SKILL-SCAN.json at revision d308856. Its repeat
 
 ## Integrated checkout
 
-The command above pins the [integrated skill audit](receipts/skill-audit.json). One 3,693-byte skill was read and marked for review. The [line-level inventory](receipts/skill.json) records two contextual credential references. Both tools left activation disabled. See [inventory comparison](SKILL-REVIEW.md) when a bundle changes.
+The command above pins the [integrated skill audit](receipts/skill-audit.json). One 4,207-byte skill was read and marked for review. The [line-level inventory](receipts/skill.json) records two contextual credential references. Both tools left activation disabled. See [inventory comparison](SKILL-REVIEW.md) when a bundle changes.

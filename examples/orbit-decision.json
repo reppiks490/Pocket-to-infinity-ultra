@@ -1,0 +1,65 @@
+{
+  "inputs": {
+    "payoffs": [[10, 0], [4, 7], [1, 9], [2, 3]],
+    "counts": [[8, 2], [1, 9]]
+  },
+  "steps": [
+    {
+      "id": "risk",
+      "route": "decision.regret",
+      "args": {"payoffs": {"$input": "payoffs"}},
+      "checks": [{"path": ["optimal", 0], "equals": 1}, {"path": ["value"], "equals": 6}]
+    },
+    {
+      "id": "rank",
+      "route": "decision.frontier",
+      "args": {
+        "values": {"$from": "risk", "path": ["regrets"]},
+        "directions": ["min", "min"]
+      },
+      "checks": [{"path": ["witness", 3], "equals": 1}]
+    },
+    {
+      "id": "signal",
+      "route": "decision.information",
+      "args": {"payoffs": {"$input": "payoffs"}, "counts": {"$input": "counts"}},
+      "checks": [
+        {"path": ["conditional", 0, 0], "equals": 0},
+        {"path": ["conditional", 1, 0], "equals": 2},
+        {"path": ["signal_gain"], "equals": 2.65}
+      ]
+    },
+    {
+      "id": "stability",
+      "route": "decision.sensitivity",
+      "args": {"values": {"$input": "payoffs"}, "weights": [1, 1], "criterion": 0},
+      "checks": [{"path": ["leaders", 0], "equals": 1}]
+    },
+    {
+      "id": "chart",
+      "route": "pocket_native_plot_parallel",
+      "args": {
+        "title": "Workshop utility lost by weather scenario",
+        "columns": ["Dry", "Rain"],
+        "rows": [
+          {"label": "Garden", "values": {"$from": "risk", "path": ["regrets", 0]}},
+          {"label": "Courtyard", "values": {"$from": "risk", "path": ["regrets", 1]}},
+          {"label": "Hall", "values": {"$from": "risk", "path": ["regrets", 2]}},
+          {"label": "Annex", "values": {"$from": "risk", "path": ["regrets", 3]}}
+        ]
+      },
+      "checks": [{"path": ["file", "mime"], "equals": "image/svg+xml"}]
+    }
+  ],
+  "return": {
+    "minimum_worst_regret": {"$from": "risk", "path": ["value"]},
+    "robust_options": {"$from": "risk", "path": ["optimal"]},
+    "frontier": {"$from": "rank", "path": ["frontier"]},
+    "signal_choices": {"$from": "signal", "path": ["conditional"]},
+    "signal_gain": {"$from": "signal", "path": ["signal_gain"]},
+    "perfect_gain": {"$from": "signal", "path": ["perfect_gain"]},
+    "dry_weight_intervals": {"$from": "stability", "path": ["intervals"]},
+    "chart": {"$from": "chart", "path": ["file"]},
+    "chart_sha256": {"$from": "chart", "path": ["sha256"]}
+  }
+}
