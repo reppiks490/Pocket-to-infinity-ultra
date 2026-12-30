@@ -132,3 +132,19 @@ class LiteralSearch(unittest.TestCase):
         self.assertEqual(r["record_identity_valid"],0)
         self.assertIsNone(r["name"])
         self.assertIsNone(r["invoke_status"])
+
+    def test_nontext_metadata_is_null_not_unserializable_bytes(self):
+        import json
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("UPDATE records SET description=x'00FF',url=x'ABCDEF' WHERE idx=5")
+            c.execute("INSERT INTO invoke_registry VALUES(5,'local','exact','active',x'00FF','')")
+            c.execute("INSERT INTO ref_install VALUES(5,x'00FF','ready')")
+        with patch.object(pocket,"DB",self.db):
+            row=pocket.registry_search(types.SimpleNamespace(query="exact",kind=None,limit=1))[0]
+        self.assertEqual(row["name"],"exact")
+        self.assertEqual(row["record_identity_valid"],1)
+        self.assertEqual(row["invoke_status"],"active")
+        for key in ("description","url","installed_path","ref_class"):
+            self.assertIsNone(row[key])
+        self.assertEqual(set(row["nontext_metadata_fields"]),{"description","url","installed_path","ref_class"})
+        json.dumps(row,allow_nan=False)

@@ -189,7 +189,19 @@ def registry_search(a):
              FROM selected s JOIN r ON r.idx=s.idx
              LEFT JOIN f ON f.idx=r.idx LEFT JOIN i ON i.idx=r.idx
              ORDER BY s.rank,r.idx"""
-    return rows(sql, [*args, a.limit])
+    result = rows(sql, [*args, a.limit])
+    # SQLite storage classes are not guaranteed by a declared TEXT affinity.
+    # Preserve the result ID while masking malformed metadata instead of
+    # emitting binary values or breaking the JSON discovery response.
+    for row in result:
+        invalid = []
+        for key in ("description", "origin", "url", "status", "ref_class",
+                    "installed_status", "invoke_status", "installed_path", "blocker"):
+            if row[key] is not None and not isinstance(row[key], str):
+                row[key] = None
+                invalid.append(key)
+        row["nontext_metadata_fields"] = invalid
+    return result
 
 
 def run_ref(a):
