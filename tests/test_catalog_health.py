@@ -68,6 +68,7 @@ class CatalogHealth(unittest.TestCase):
                 @row_factory.setter
                 def row_factory(self,value):self.db.row_factory=value
                 def close(self):self.db.close()
+                def create_function(self,*args,**kwargs):return self.db.create_function(*args,**kwargs)
                 def execute(self,sql,*args):
                     result=self.db.execute(sql,*args)
                     if sql.startswith("SELECT kind,count(*)") and not changed:
@@ -114,5 +115,16 @@ class CatalogHealth(unittest.TestCase):
             self.assertEqual(report["registry"]["identity_status"],"unavailable")
             self.assertEqual(report["registry"]["classes"],{"declared_active":1})
             self.assertIsNone(report["registry"]["distinct_valid_smoke_paths"])
+            inspect.assert_not_called()
+    def test_malformed_matching_identity_is_not_counted_or_inspected(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"catalog.sqlite"
+            with closing(sqlite3.connect(p)) as db,db:
+                db.executescript("CREATE TABLE records(idx INTEGER,kind TEXT,name TEXT); CREATE TABLE invoke_registry(idx INTEGER,kind TEXT,name TEXT,installed_path TEXT,invoke_status TEXT,entrypoint TEXT); INSERT INTO records VALUES(1,'tool','bad'||char(0)||'suffix'); INSERT INTO invoke_registry VALUES(1,'tool','bad'||char(0)||'suffix','','invocable_now','');")
+            with patch.object(pocket.activation,"inspect",return_value={"dir":"fixture"}) as inspect:
+                report=self.inventory(p)
+            self.assertEqual(report["registry"]["identity_matched_rows"],0)
+            self.assertEqual(report["registry"]["identity_unmatched_or_ambiguous_rows"],1)
+            self.assertEqual(report["registry"]["distinct_valid_smoke_paths"],0)
             inspect.assert_not_called()
 if __name__=="__main__": unittest.main()

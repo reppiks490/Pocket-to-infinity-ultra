@@ -23,6 +23,11 @@ APP = ROOT / "app"
 ACTIVATED = ROOT / "activated"
 
 
+def catalog_identity_valid(value):
+    return int(isinstance(value, str) and bool(value.strip())
+               and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value))
+
+
 def rows(sql, args=()):
     if not DB.is_file() or DB.resolve() != DB:
         raise Refusal("CATALOG_UNAVAILABLE", "Restore the verified body for registry records. Offline ULTRA tools remain available.", 4)
@@ -102,6 +107,7 @@ def catalog_counts_and_refs():
         refs = [dict(r) for r in db.execute("SELECT idx,name,installed_path,invoke_status,entrypoint FROM invoke_registry")]
         identity_columns = {"idx", "kind", "name"}
         matched = None
+        db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
         if all(identity_columns <= {r[1] for r in db.execute(f"PRAGMA table_info({table})")}
                for table in ("records", "invoke_registry")):
             matched = {row[0] for row in db.execute("""WITH r AS (
@@ -112,8 +118,8 @@ def catalog_counts_and_refs():
                 WHERE typeof(idx)='integer' AND idx>=0 GROUP BY idx HAVING count(*)=1
               )
               SELECT i.idx FROM i JOIN r ON i.idx=r.idx
-              AND typeof(i.kind)='text' AND typeof(i.name)='text'
-              AND typeof(r.kind)='text' AND typeof(r.name)='text'
+              AND pocket_identity_valid(i.kind)=1 AND pocket_identity_valid(i.name)=1
+              AND pocket_identity_valid(r.kind)=1 AND pocket_identity_valid(r.name)=1
               AND i.kind COLLATE BINARY=r.kind AND i.name COLLATE BINARY=r.name""")}
         return counts, refs, matched
     finally:
