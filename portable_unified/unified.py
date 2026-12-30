@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One local interface for 166 reviewed static Pocket operations; no provider calls."""
+"""One local interface for 172 reviewed static Pocket operations; no provider calls."""
 import argparse,hashlib,json,os,pathlib,shutil,subprocess,sys,tempfile
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -12,6 +12,7 @@ GROUPS={
     'pcm':('portable_pcm/native_pcm.py',2,200064,65536),
     'research_art':('portable_research_art/native_research_art.mjs',28,400000,4000000),
     'operations':('portable_operations/native_operations.mjs',23,400000,4000000),
+    'tables':('portable_tables/native_table.mjs',6,400000,4000000),
     'math':('portable_math/native_math.mjs',25,400000,4000000),
 }
 MAX_LINE=516096
@@ -28,10 +29,10 @@ def decode(raw):
     return json.loads(raw,object_pairs_hook=unique,parse_constant=invalid)
 def load():
     pins=decode((HERE/'source_pins.json').read_bytes())
-    if type(pins) is not dict or len(pins)!=108:raise ValueError('source pin count')
+    if type(pins) is not dict or len(pins)!=119:raise ValueError('source pin count')
     for rel,digest in pins.items():
         path=pathlib.PurePosixPath(rel)
-        if len(path.parts)<2 or path.parts[0] not in {'portable_native','portable_charts','portable_design','portable_raster','portable_pcm','portable_math','portable_research_art','portable_operations','portable_unified','offline'} or '..' in path.parts or path.is_absolute():raise ValueError('source pin path')
+        if len(path.parts)<2 or path.parts[0] not in {'portable_native','portable_charts','portable_design','portable_raster','portable_pcm','portable_math','portable_research_art','portable_operations','portable_tables','portable_unified','offline'} or '..' in path.parts or path.is_absolute():raise ValueError('source pin path')
         target=ROOT/path
         if not target.resolve().is_relative_to(ROOT) or target.is_symlink() or hashlib.sha256(target.read_bytes()).hexdigest()!=digest:raise ValueError('source pin mismatch')
     groups=decode((HERE/'manifest.json').read_bytes())
@@ -54,7 +55,7 @@ def invoke(names,name,args):
     if path.endswith('.mjs'):
         node=shutil.which('node')
         if not node:raise RuntimeError('Node runtime unavailable')
-        cmd=[node]+(['--disable-proto=throw','--max-old-space-size=256'] if names[name] in {'math','research_art','operations'} else [])+[str(entry),'call',name]
+        cmd=[node]+(['--disable-proto=throw','--max-old-space-size=256'] if names[name] in {'math','research_art','operations','tables'} else [])+[str(entry),'call',name]
     else:cmd=[sys.executable,'-I','-B',str(entry),'call',name]
     with tempfile.TemporaryDirectory(prefix='pocket-local-') as work:
         env={'PATH':os.defpath if not os.environ.get('PATH') else os.environ['PATH'],'HOME':work,'LANG':'C.UTF-8','LC_ALL':'C.UTF-8','TMPDIR':work}

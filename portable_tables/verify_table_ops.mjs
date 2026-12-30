@@ -1,0 +1,75 @@
+import { makeOperations } from './table_ops.mjs';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+function verifyOperations(make) {
+  const api=make(), checks=[];let pass=0,refused=0;
+  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const ok=(n,a,b)=>{if(!equal(a,b))throw Error("Mismatch "+n+": "+JSON.stringify(a));checks.push(n);pass++;};
+  const reject=(n,a,label)=>{let failed=false;try{api.call(n,a)}catch{failed=true;}if(!failed)throw Error("Expected refusal "+label);checks.push(label);refused++;};
+  const t={headers:["sku","region","qty","flag"],rows:[["001","North",2,true],["002","North",null,false],["003","South",0,true],["004","South",5,false]]};
+  const csv="sku,region,qty,flag\r\n001,North,2,true\r\n002,North,NULL,false\r\n003,South,0,true\r\n004,South,5,false\r\n";
+  const pa={text:csv,delimiter:",",types:["text","text","integer","boolean"],null_tokens:["NULL"]};
+  const p=api.call("table.parse_delimited",pa);ok("CSV typed values",p,{table:t,row_count:4,types:pa.types});
+  ok("quoted comma and CRLF",api.call("table.parse_delimited",{text:'\uFEFFname,comment\r\nA,"x,y\r\nz"\r\nB,"a""b"\r\n',delimiter:",",types:["text","text"],null_tokens:[]}).table,{headers:["name","comment"],rows:[["A","x,y\r\nz"],["B",'a"b']]});
+  ok("empty text preserved",api.call("table.parse_delimited",{text:"id;text\n01;\n",delimiter:";",types:["text","text"],null_tokens:["NULL"]}).table,{headers:["id","text"],rows:[["01",""]]});
+  ok("header only",api.call("table.parse_delimited",{text:"a\tb",delimiter:"\t",types:["text","number"],null_tokens:[]}).table,{headers:["a","b"],rows:[]});
+  ok("numeric exponent",api.call("table.parse_delimited",{text:"x\n1.25e2",delimiter:",",types:["number"],null_tokens:[]}).table.rows,[[125]]);
+  const agg=api.call("table.group_summary",{table:p.table,group_by:["region"],measure:"qty"});
+  ok("group sum null and zero",agg.groups,[{key:["North"],rows:2,count:1,missing:1,sum:2,mean:2,min:2,max:2},{key:["South"],rows:2,count:2,missing:0,sum:5,mean:2.5,min:0,max:5}]);
+  ok("empty grand total",api.call("table.group_summary",{table:{headers:["n"],rows:[]},group_by:[],measure:"n"}).groups,[{key:[],rows:0,count:0,missing:0,sum:null,mean:null,min:null,max:null}]);
+  const pivot=api.call("table.pivot_summary",{table:t,row_by:"region",column_by:"flag",measure:"qty"});
+  ok("pivot zero versus all null",pivot,{row_by:"region",column_by:"flag",measure:"qty",columns:[true,false],rows:[{key:"North",values:[2,null],counts:[1,0],observed_rows:[1,1]},{key:"South",values:[0,5],counts:[1,1],observed_rows:[1,1]}]});
+  ok("pivot absent cell",api.call("table.pivot_summary",{table:{headers:["g","k","v"],rows:[["A","x",0],["B","y",null]]},row_by:"g",column_by:"k",measure:"v"}).rows,[{key:"A",values:[0,null],counts:[1,0],observed_rows:[1,0]},{key:"B",values:[null,null],counts:[0,0],observed_rows:[0,1]}]);
+  const j=api.call("table.join_exact",{left:t,right:{headers:["sku","label"],rows:[["001","gear"],["003","spring"]]},left_keys:["sku"],right_keys:["sku"]});
+  ok("exact product code join",j,{table:{headers:["sku","region","qty","flag","right_label"],rows:[["001","North",2,true,"gear"],["002","North",null,false,null],["003","South",0,true,"spring"],["004","South",5,false,null]]},matched:2,unmatched:2});
+  ok("typed key distinction",api.call("table.join_exact",{left:{headers:["k"],rows:[[1],["1"]]},right:{headers:["k","v"],rows:[[1,"number"],["1","text"]]},left_keys:["k"],right_keys:["k"]}).table.rows,[[1,"number"],["1","text"]]);
+  ok("composite keys no collision",api.call("table.join_exact",{left:{headers:["a","b"],rows:[["x,y","z"],["x","y,z"]]},right:{headers:["a","b","v"],rows:[["x","y,z","B"],["x,y","z","A"]]},left_keys:["a","b"],right_keys:["a","b"]}).table.rows,[["x,y","z","A"],["x","y,z","B"]]);
+  const pr=api.call("table.profile",{table:t});
+  ok("numeric profile",pr.columns[2],{name:"qty",nulls:1,empty_strings:0,distinct_nonnull:3,types:{string:0,number:3,boolean:0},numeric:{count:3,missing:1,sum:7,mean:7/3,min:0,max:5}});
+  ok("mixed profile",api.call("table.profile",{table:{headers:["a"],rows:[[0],[false],[""],[null]]}}).columns[0],{name:"a",nulls:1,empty_strings:1,distinct_nonnull:3,types:{string:1,number:1,boolean:1},numeric:null});
+  ok("unpivot preserves zero/null",api.call("table.unpivot",{table:{headers:["sku","Jan","Feb"],rows:[["001",0,null],["002",3,4]]},retain:["sku"],measure_columns:["Jan","Feb"]}).table,{headers:["sku","variable","value"],rows:[["001","Jan",0],["001","Feb",null],["002","Jan",3],["002","Feb",4]]});
+  reject("table.parse_delimited",{...pa,text:'a,b\n"x,b'},"unterminated quote");
+  reject("table.parse_delimited",{...pa,text:"sku,region,qty,flag\n001,North,2"},"ragged row");
+  reject("table.parse_delimited",{...pa,text:"sku,region,qty,flag\n001,North,Infinity,true"},"nonfinite numeric text");
+  reject("table.parse_delimited",{...pa,text:"sku,region,qty,flag\n001,North,01,true"},"leading-zero numeric coercion");
+  reject("table.parse_delimited",{...pa,text:"sku,region,qty,flag\n001,North,1,True"},"invalid boolean");
+  reject("table.parse_delimited",{...pa,text:"sku,region,qty,flag\n001,North,1000000000001,true"},"numeric bound");
+  reject("table.parse_delimited",{text:"x\n1e-999",delimiter:",",types:["number"],null_tokens:[]},"nonzero numeric underflow");
+  reject("table.parse_delimited",{...pa,text:"sku,sku,qty,flag\n001,North,1,true"},"duplicate header");
+  reject("table.parse_delimited",{...pa,text:'sku,region,qty,flag\n"001"x,North,1,true'},"unexpected text after quote");
+  reject("table.parse_delimited",{...pa,text:"x".repeat(100001)},"input bound");
+  reject("table.group_summary",{table:t,group_by:["region"],measure:"sku"},"non-numeric measure");
+  reject("table.group_summary",{table:t,group_by:["bad"],measure:"qty"},"unknown group column");
+  reject("table.pivot_summary",{table:t,row_by:"region",column_by:"region",measure:"qty"},"duplicate pivot columns");
+  reject("table.join_exact",{left:t,right:{headers:["sku","label"],rows:[["001","gear"],["001","duplicate"]]},left_keys:["sku"],right_keys:["sku"]},"duplicate right keys");
+  reject("table.join_exact",{left:{headers:["k"],rows:[[null]]},right:{headers:["k","v"],rows:[[1,"x"]]},left_keys:["k"],right_keys:["k"]},"null join key");
+  reject("table.join_exact",{left:{headers:["k","right_v"],rows:[[1,2]]},right:{headers:["k","v"],rows:[[1,3]]},left_keys:["k"],right_keys:["k"]},"output header collision");
+  reject("table.profile",{table:{headers:["x"],rows:[[{nested:1}]]}},"nested cell");
+  reject("table.profile",{table:{headers:["x"],rows:Array.from({length:1001},()=>[0])}},"row cap");
+  reject("table.unpivot",{table:t,retain:["sku","qty"],measure_columns:["qty"]},"overlap retain and measure");
+  reject("table.unpivot",{table:{headers:["a","b"],rows:Array.from({length:501},()=>[1,2])},retain:[],measure_columns:["a","b"]},"unpivot output cap");
+  for(const n of api.names)reject(n,{extra:true},"unknown fields "+n);
+  reject("arbitrary.command",{},"unregistered route");
+  return {routes:api.names.length,positive_controls:pass,refusal_controls:refused,checks,scope:"Fixed bounded table operations and independent synthetic controls"};
+}
+const flag=process.argv[2];
+if(process.argv.length>3||![undefined,'--cli','--unified'].includes(flag))throw Error('Invalid fixture mode');
+const here=new URL('./',import.meta.url);
+const expected=JSON.parse(readFileSync(new URL('manifest_candidate.json',here),'utf8'));
+const base=flag==='--unified'?
+ ['python3','-I','-B',fileURLToPath(new URL('../portable_unified/unified.py',here))]:
+ [process.execPath,'--disable-proto=throw','--max-old-space-size=256',fileURLToPath(new URL('native_table.mjs',here))];
+const runner=()=>{
+ const names=expected.map(r=>r.name);
+ const listing=spawnSync(base[0],[...base.slice(1),'list'],{encoding:'utf8',timeout:45000,maxBuffer:2000000});
+ if(listing.status!==0)throw Error('List failed');
+ const actual=JSON.parse(listing.stdout).filter(x=>names.includes(x.name));
+ if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('Descriptor mismatch');
+ return {names,call(name,args){
+  const r=spawnSync(base[0],[...base.slice(1),'call',name],{input:JSON.stringify(args),encoding:'utf8',timeout:45000,maxBuffer:3000000});
+  if(r.status!==0)throw Error('Native operation refused');
+  return JSON.parse(r.stdout);
+ }};
+};
+console.log(JSON.stringify(verifyOperations(flag?runner:makeOperations),null,2));

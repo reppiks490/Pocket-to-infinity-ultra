@@ -12,8 +12,12 @@ def check(a,b,path='value'):
         if type(a) not in (int,float) or not math.isclose(a,b,rel_tol=1e-8,abs_tol=1e-9):raise AssertionError(path)
     elif a!=b:raise AssertionError(path)
 def validate(actual,reference):
-    # Exact counts and task results on the reference-compatible rendering host.
-    for k in ('entrypoints','distinct_task_routes','successful_calls','missing_dependency_recovery_calls','refusals','tasks','refusal_controls'):
+    # Original committed example has 166 tools; fresh sessions may have newer
+    # additive tools. Match the current exact manifest and require the original floor.
+    current=sum(len(v) for v in json.loads((HERE.parent/'portable_unified/manifest.json').read_text()).values())
+    if actual['entrypoints']!=current or actual['entrypoints']<reference['entrypoints']:raise AssertionError('entrypoint inventory')
+    # Exact task results and original task counts on reference-compatible host.
+    for k in ('distinct_task_routes','successful_calls','missing_dependency_recovery_calls','refusals','tasks','refusal_controls'):
         check(actual[k],reference[k],k)
     check([x['name'] for x in actual['calls']],[x['name'] for x in reference['calls']],'call order')
     check(sorted(actual['artifacts']),sorted(reference['artifacts']),'artifact names')

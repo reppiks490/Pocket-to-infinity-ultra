@@ -2,7 +2,7 @@
 
 This demonstrates **20 distinct existing routes** on one initialized local MCP
 connection. It is a fixed, reproducible example client, not a general autonomous
-workflow runner. It does not add routes to the 166 existing local tools, measure
+workflow runner. It does not add routes to the verified local tool inventory, measure
 an AI model's reasoning, or activate a connector in an unsupported host.
 
 1. **Inventory:** JSONL file creation and readback -> exact minimum-cost stock
@@ -38,6 +38,7 @@ reference-compatible rendering host:
 python -I -B portable_tasks/verify_tasks.py | python -I -B portable_tasks/compare_receipts.py
 ```
 
+The frozen example receipt records 166 tools; fresh runs verify the current manifest and preserve all original task controls.
 Office/PDF file metadata may vary between runs; semantic validation is repeated
 on each artifact, rather than pretending byte-identical regeneration. Raster
 counts also depend on renderer versions.

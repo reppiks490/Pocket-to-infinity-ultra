@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory(prefix='pocket-unified-qa-') as work:
     with subprocess.Popen(CMD+['mcp'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,encoding='utf8') as p:
         try:
             got=request(p,direct('tools/list',{}))['result']['tools'];expected=[x for group in GROUPS.values() for x in group]
-            assert len({x["name"] for x in got})==166
+            assert len({x["name"] for x in got})==172
             assert got==expected
             for i,(name,args) in enumerate([('unknown',{}),('../native_design.py',{}),('pocket_native_chart',[]),('pocket_native_chart',{'command':'echo invalid'})],2):
                 assert 'error' in request(p,direct('tools/call',{'name':name,'arguments':args},i))
@@ -80,6 +80,13 @@ with tempfile.TemporaryDirectory(prefix='pocket-unified-qa-') as work:
     b=json.loads(subprocess.check_output([sys.executable,'-I','-B',str(operations),'--unified'],cwd=work,text=True,timeout=120))
     assert a==b
     result['operations']=b
+    tableqa=ROOT/'portable_tables/verify_table_ops.mjs'
+    a=json.loads(subprocess.check_output(['node','--disable-proto=throw','--max-old-space-size=256',str(tableqa),'--cli'],cwd=work,text=True,timeout=120))
+    b=json.loads(subprocess.check_output(['node','--disable-proto=throw','--max-old-space-size=256',str(tableqa),'--unified'],cwd=work,text=True,timeout=120))
+    assert a==b
+    result['tables']=b
+    t=json.loads(subprocess.check_output([sys.executable,'-I','-B',str(ROOT/'portable_tables/verify_table_transport.py')],cwd=work,text=True,timeout=120))
+    result['table_transport']=t
     r=subprocess.run(CMD+['mcp'],input=b' '*516097+b'\n',stdout=subprocess.PIPE,check=True,timeout=10)
     assert json.loads(r.stdout)['error']['code']==-32600
-    print(json.dumps({'entrypoints':166,'suites':result,'gateway_boundary_controls':8,'scope':'Fresh local repository source, no remote host activation, no installs'},indent=2))
+    print(json.dumps({'entrypoints':172,'suites':result,'gateway_boundary_controls':8,'scope':'Fresh local repository source, no remote host activation, no installs'},indent=2))
