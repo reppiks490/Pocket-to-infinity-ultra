@@ -1,3 +1,4 @@
+from contextlib import closing
 import importlib.util, pathlib, sqlite3, tempfile, unittest
 p=pathlib.Path(__file__).resolve().parents[1] / "pocket.py"
 spec=importlib.util.spec_from_file_location("pocket_under_test",p)
@@ -9,7 +10,7 @@ class RegistryURI(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root=pathlib.Path(self.tmp.name)
     def seed(self, path, value):
-        with sqlite3.connect(path) as c:
+        with closing(sqlite3.connect(path)) as c, c:
             c.execute("CREATE TABLE registry(value TEXT)")
             c.execute("INSERT INTO registry VALUES (?)",(value,))
     def test_normal_read_and_read_only(self):

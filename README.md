@@ -1,14 +1,29 @@
-# Pocket to Infinity — ULTRA
+# Pocket to Infinity ULTRA
 
-Private vault + brain for Pocket to Infinity: a portable capability layer
-any AI model can pick up and invoke per task. **AI models: read
-[HANDOFF.md](HANDOFF.md) first — start there.**
+A portable research toolkit, local MCP server and read-only client for the Pocket registry. Read [HANDOFF.md](HANDOFF.md) before running an activation or importing data.
 
-- Brain (this repo): HANDOFF, `pocket.py`, reports, ultra docs, skill,
-  connector, restore script, manifests.
-- Body: full artifact archive as split parts in Releases. Invocation is
-  always local; GitHub is backup/distribution only.
-- Restore: `python3 restore.py` (hash-verified, fails closed).
+## Try a clean checkout
 
-Owner: Dà. Daily lane: Muse. No secrets in this repo — credentials are
-vault-only and reconnected by the owner.
+Python 3.10 or newer is sufficient for the nine built-in research operations and one composed workflow. No keys, database, installation, network or model subscription is required.
+
+```sh
+python3 -IB pocket.py counts
+python3 -IB pocket.py routes "delayed feedback"
+python3 -IB pocket.py get study.forecast_review
+python3 -IB pocket.py execute research.event_overlap '{"start":[0,1,4],"end":[2,3,5]}'
+python3 -IB pocket.py execute study.forecast_review - --plan < examples/forecast-review.json
+python3 -IB pocket.py execute study.forecast_review - < examples/forecast-review.json
+```
+
+The example compares competing forecasts against first releases and revised data. Read the [methods and limitations](reports/LOCAL-RESEARCH.md) before using its results. Configure a local MCP client to run an absolute Python path with arguments `-I`, `-B`, the absolute path to `pocket.py`, and `serve`. Use `pocket_discover` then `pocket_research`. This interface has no activation, trading, credential, file or provider tool.
+
+## Optional components
+
+- [Queue](reports/QUEUE.md) reconciles the project reports without contacting providers or approving downloads.
+- [Skill review](reports/SKILL-REVIEW.md) compares untrusted local bundles without following instructions or running hooks.
+- [Archive verification](reports/RESTORE.md) checks locally supplied parts before restoring to an unused directory. The bulk archive and Muse registry are separate from this source checkout. No release assets were visible during integration.
+- [Invocation](reports/INVOKE-GUARDS.md) requires a reviewed local registry and activated package. The Linux runner requires Bubblewrap and libseccomp. U2 remains quarantined.
+- [W08 portable bridge](reports/LOCAL-RESEARCH.md) accepts a single known package fingerprint. Local calculations are executable. Public reads are plan-only through this bridge.
+- [Verification report](reports/ULTRA-INTEGRATION.md) covers reproducible tests, measurements, known limits and the branch reconciliation.
+
+Run `python3 -I -B -S -m unittest discover -s tests -v` for the local suite. The full Linux checks require a namespace-capable host with Bubblewrap, libseccomp and zstd. No test needs a real account.
