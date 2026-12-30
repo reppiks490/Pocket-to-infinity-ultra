@@ -6,21 +6,35 @@ Usage:
 Free tier: 50 requests/day. Be economical."""
 import json, sys, urllib.request, urllib.error
 sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
-from dynamic_credentials import add_surrogate_to_request, read_json_response
+try:
+    from dynamic_credentials import add_surrogate_to_request, read_json_response
+except ImportError:
+    add_surrogate_to_request = read_json_response = None
 
 BASE = "https://sugra.ai"
 HOSTS = ["sugra.ai", "mcp.sugra.ai"]
 
+class RedirectRefused(RuntimeError):
+    pass
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
-        raise RuntimeError("redirect refused, verify the endpoint")
+        raise RedirectRefused("redirect refused")
 
 def fetch(path, auth):
     if not path.startswith("/"):
         raise SystemExit("path must start with /")
     req = urllib.request.Request(BASE + path, headers={"Accept": "application/json"})
+    if read_json_response is None or (auth and add_surrogate_to_request is None):
+        print(json.dumps({"error_code": "ADAPTER_UNAVAILABLE"}))
+        sys.exit(1)
     if auth:
-        add_surrogate_to_request(req, "custom.sugra", allowed_hosts=HOSTS)
+        try:
+            add_surrogate_to_request(req, "custom.sugra", allowed_hosts=HOSTS)
+        except (Exception, SystemExit):
+            # Broker diagnostics are not safe to echo; never fall back to anonymous transport.
+            print(json.dumps({"error_code": "CREDENTIAL_UNAVAILABLE"}))
+            sys.exit(1)
     try:
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
             payload = json.dumps(read_json_response(r), indent=1, ensure_ascii=True, allow_nan=False)
@@ -32,7 +46,13 @@ def fetch(path, auth):
         print(json.dumps({"http_status": e.code, "error_code": "RATE_LIMITED" if e.code == 429 else "HTTP_ERROR"}))
         e.close()
         sys.exit(1)
-    except (ValueError, TypeError):
+    except RedirectRefused:
+        print(json.dumps({"error_code": "REDIRECT_REFUSED"}))
+        sys.exit(1)
+    except (urllib.error.URLError, OSError):
+        print(json.dumps({"error_code": "TRANSPORT_UNAVAILABLE"}))
+        sys.exit(1)
+    except (ValueError, TypeError, RuntimeError):
         print(json.dumps({"error_code": "INVALID_RESPONSE"}))
         sys.exit(1)
 

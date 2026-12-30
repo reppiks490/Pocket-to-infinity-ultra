@@ -24,4 +24,29 @@ class ConnectorReceipts(unittest.TestCase):
         code,value=self.fake(error=err)
         self.assertEqual(code,1);self.assertEqual(value["http_status"],429)
         self.assertNotIn("body",value)
+    def test_broker_refuses_without_transport(self):
+        opener=MagicMock()
+        with patch.object(m,"add_surrogate_to_request",side_effect=RuntimeError("synthetic private marker")),patch.object(m.urllib.request,"build_opener",return_value=opener),contextlib.redirect_stdout(io.StringIO()) as out:
+            with self.assertRaises(SystemExit) as err:
+                m.fetch("/fixture",auth=True)
+        self.assertEqual(err.exception.code,1)
+        self.assertEqual(json.loads(out.getvalue()),{"error_code":"CREDENTIAL_UNAVAILABLE"})
+        opener.open.assert_not_called()
+    def test_missing_adapter_refuses_before_transport(self):
+        with patch.object(m,"read_json_response",None),patch.object(m.urllib.request,"build_opener") as opener,contextlib.redirect_stdout(io.StringIO()) as out:
+            with self.assertRaises(SystemExit) as err:
+                m.fetch("/fixture",auth=False)
+        self.assertEqual(err.exception.code,1)
+        self.assertEqual(json.loads(out.getvalue()),{"error_code":"ADAPTER_UNAVAILABLE"})
+        opener.assert_not_called()
+    def test_network_error_without_raw_detail(self):
+        code,value=self.fake(error=urllib.error.URLError("synthetic private marker"))
+        self.assertEqual((code,value),(1,{"error_code":"TRANSPORT_UNAVAILABLE"}))
+    def test_timeout_without_raw_detail(self):
+        code,value=self.fake(error=TimeoutError("synthetic private marker"))
+        self.assertEqual((code,value),(1,{"error_code":"TRANSPORT_UNAVAILABLE"}))
+    def test_redirect_remains_refused(self):
+        with self.assertRaises(m.RedirectRefused):
+            m.NoRedirect().redirect_request()
+        self.assertEqual(self.fake(error=m.RedirectRefused("synthetic marker")),(1,{"error_code":"REDIRECT_REFUSED"}))
 if __name__=="__main__": unittest.main()
