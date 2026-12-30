@@ -1,0 +1,44 @@
+{
+  "scope": "Observed hosted public-data operations, not a new executable registration or native installation",
+  "observedAt": "2026-12-30T04:22:00Z",
+  "publicSiteVersion": 43,
+  "provider": "NOAA CO-OPS",
+  "inputs": {
+    "station": "9414290"
+  },
+  "receipts": [
+    {
+      "route": "noaa_coops.station",
+      "status": "EXECUTED",
+      "requestId": "ea103d95-2eba-40d9-bad0-5fa6d572e14e",
+      "inputSha256": "67250f624cc5425448d4b295aae624f1b7ac8077fb14189a34395a65b3c57b2f",
+      "resultSha256": "3d8b50bb43dbc5f992fb0577153e74a69920993626add49400ce80d01ca5d74f",
+      "source": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290.json?units=metric",
+      "returnedCount": 1
+    },
+    {
+      "route": "noaa_coops.harcon",
+      "status": "EXECUTED",
+      "requestId": "935b4e81-4d09-4226-b050-983d885e7631",
+      "inputSha256": "67250f624cc5425448d4b295aae624f1b7ac8077fb14189a34395a65b3c57b2f",
+      "resultSha256": "3e3e4e132bfcb11077d28afe6a07c05d20e00f04f6a126ac4f08fff1e222275f",
+      "source": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/harcon.json?units=metric",
+      "returnedCount": 20
+    }
+  ],
+  "independentChecks": {
+    "stationMatches": true,
+    "tidal": true,
+    "uniqueM2": true,
+    "semidiurnalPeriodHours": 12.420601306150434,
+    "periodControl": true,
+    "invalidRefused": true
+  },
+  "values": {
+    "stationName": "San Francisco",
+    "M2": "M2",
+    "speedDegreesPerHour": 28.984104,
+    "amplitudeReported": 0.576
+  },
+  "limitations": "Metric requested; preserve provider choice and do not infer datum or forecast. This verifies sampled hosted routes, not a newly registered tool."
+}
