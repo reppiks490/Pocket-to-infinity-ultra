@@ -170,8 +170,8 @@ def run_ref(a):
         raise Refusal("INVALID_ID", "Registry entry has an invalid ID.")
     rec = found[0]
     ambiguous = len(found) > 1
-    active = activation.category(rec) == "declared_active"
-    act = activation.inspect(rec, ACTIVATED) if active and not ambiguous else None
+    active = not ambiguous and isinstance(rec.get("invoke_status"), str) and activation.category(rec) == "declared_active"
+    act = activation.inspect(rec, ACTIVATED) if active else None
     runnable = bool(not ambiguous and act and not act.get("broken"))
     out = {"record": rec, "invoke_command": f"pocket.py invoke {rec['idx']} --run",
            "exec": {"runnable": runnable, "entrypoint": act, "scope": "health_check_only"}}
@@ -217,13 +217,18 @@ def bound(route, arguments, run, kind=None):
             raise Refusal("POLICY_BLOCKED", "Route is subject to an explicit denial.")
         registry = rows("SELECT * FROM invoke_registry WHERE idx=? OR name COLLATE BINARY=?",
                         (match[0]["idx"], route))
-        if any(activation.category(row) in ("policy_blocked", "quarantined") for row in registry):
+        if any(activation.blocked(row) or (isinstance(row.get("invoke_status"), str)
+                and activation.category(row) == "quarantined") for row in registry):
             raise Refusal("POLICY_BLOCKED", "Catalog route has a blocked or quarantined invocation record.")
         if len(registry) > 1 or any(
                 type(row["idx"]) is not int
                 or (row["idx"], row["kind"], row["name"]) != (match[0]["idx"], match[0]["kind"], route)
                 for row in registry):
             raise Refusal("IDENTITY_CONFLICT", "Catalog route and invocation identity do not uniquely agree.")
+        if any(not isinstance(row.get("invoke_status"), str)
+               or row["invoke_status"] not in (activation.ACTIVE | activation.HOST)
+               for row in registry):
+            raise Refusal("ROUTE_NOT_ADMITTED", "Catalog invocation status is not an admitted route declaration.")
         kind = match[0]["kind"]
     # Retain the original execute interface for verified standalone app installations.
     if kind is None and not (APP / "MCPLaunch.py").is_file():

@@ -167,3 +167,14 @@ class RouteContracts(unittest.TestCase):
             with self.assertRaises(pocket.Refusal) as err: pocket.bound("bound.fixture",None,False)
             self.assertEqual(err.exception.code,"IDENTITY_CONFLICT")
             bridge.assert_not_called()
+
+    def test_nonadmitted_registry_status_never_dispatches(self):
+        for status in ("metadata_only","blocked_on_connect","QUARANTINED","unrecognized",None,12):
+            with self.subTest(status=status),closing(sqlite3.connect(self.db)) as c,c:
+                c.execute("DELETE FROM invoke_registry WHERE idx=1")
+                c.execute("INSERT INTO invoke_registry VALUES(1,'remote','bound.fixture',?,'','','')",(status,))
+                c.commit()
+                with patch.object(pocket,"DB",self.db),patch.object(pocket,"mcp_call",return_value={"status":"PLANNED"}) as bridge:
+                    with self.assertRaises(pocket.Refusal) as err: pocket.bound("bound.fixture",None,False)
+                    self.assertEqual(err.exception.code,"ROUTE_NOT_ADMITTED")
+                    bridge.assert_not_called()
