@@ -74,4 +74,15 @@ class ConnectorReceipts(unittest.TestCase):
                 self.assertEqual(json.loads(out.getvalue()),{"error_code":"INVALID_PATH"})
                 broker.assert_not_called()
                 transport.assert_not_called()
+    def test_adapter_decode_failures_are_redacted_and_closed(self):
+        for error in (KeyError("synthetic marker"),SystemExit("synthetic marker"),ValueError("synthetic marker")):
+            with self.subTest(error=type(error).__name__):
+                opener=MagicMock()
+                with patch.object(m.urllib.request,"build_opener",return_value=opener),patch.object(m,"read_json_response",side_effect=error),contextlib.redirect_stdout(io.StringIO()) as out:
+                    with self.assertRaises(SystemExit) as err: m.fetch("/fixture",auth=False)
+                    self.assertEqual(err.exception.code,1)
+                    self.assertEqual(json.loads(out.getvalue()),{"error_code":"INVALID_RESPONSE"})
+                    opener.open.return_value.__exit__.assert_called_once()
+    def test_nonfinite_adapter_response_refused(self):
+        self.assertEqual(self.fake({"value":float("inf")}), (1,{"error_code":"INVALID_RESPONSE"}))
 if __name__=="__main__": unittest.main()

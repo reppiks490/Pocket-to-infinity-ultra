@@ -41,7 +41,14 @@ def fetch(path, auth):
             sys.exit(1)
     try:
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
-            payload = json.dumps(read_json_response(r), indent=1, ensure_ascii=True, allow_nan=False)
+            try:
+                payload = json.dumps(read_json_response(r), indent=1, ensure_ascii=True, allow_nan=False)
+            except (urllib.error.URLError, OSError):
+                raise
+            except (Exception, SystemExit):
+                # A host adapter may fail with diagnostic data or exit itself.
+                print(json.dumps({"error_code": "INVALID_RESPONSE"}))
+                sys.exit(1)
             if len(payload) > 8000:
                 print(json.dumps({"error_code": "OUTPUT_LIMIT", "detail": "Request a smaller result."}))
                 sys.exit(1)
