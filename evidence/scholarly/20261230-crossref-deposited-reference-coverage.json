@@ -1,0 +1,71 @@
+{
+  "observed_at": "2026-12-30T04:51:00Z",
+  "source_pin": "37667d3f131c3b0dc137ad521f63d0718cf19c2c",
+  "purpose": "Qualify deposited bibliographic reference identity and coverage reporting, not a complete citation graph.",
+  "positive": [
+    {
+      "route": "crossref.work",
+      "input_sha256": "158c3317a5c16e2c2f9662a4316bd80383a61c1ea95a48acf60e06dbb8f55448",
+      "result_sha256": "27ea115cd9b36611c07c467ce22fa4cc133cc54aa32d5fb384a03091244b888c",
+      "request_id": "d3a80169-3ad0-4457-943a-30158ecf878f",
+      "source_url": "https://api.crossref.org/works/10.1038%2F171737a0",
+      "doi": "10.1038/171737a0",
+      "published": {
+        "date-parts": [
+          [
+            1953,
+            4,
+            25
+          ]
+        ]
+      },
+      "type": "journal-article"
+    },
+    {
+      "route": "crossref.deposited_reference_dois",
+      "input_sha256": "158c3317a5c16e2c2f9662a4316bd80383a61c1ea95a48acf60e06dbb8f55448",
+      "result_sha256": "8481ec6331a8155cc73068435adac117f3c1c918df8be8eba4af415c21bee2bb",
+      "request_id": "9d237793-43f3-4748-8b5b-52de89f7897f",
+      "source_url": "https://api.crossref.org/works/10.1038%2F171737a0",
+      "records": {
+        "doi": "10.1038/171737a0",
+        "declared_reference_count": 6,
+        "deposited_rows": 6,
+        "missing_doi_rows": 1,
+        "invalid_doi_rows": 0,
+        "duplicate_doi_rows": 0,
+        "unique_doi_count": 5,
+        "doi_ids": [
+          "10.1038/171346a0",
+          "10.3891/acta.chem.scand.06-0634",
+          "10.1016/0006-3002(52)90184-4",
+          "10.1085/jgp.36.2.201",
+          "10.1016/0006-3002(53)90232-7"
+        ],
+        "truncated": false,
+        "scope": "DEPOSITED_REFERENCE_IDENTIFIERS_NOT_COMPLETE_CITATION_GRAPH"
+      }
+    }
+  ],
+  "negative": {
+    "route": "crossref.deposited_reference_dois",
+    "plan_input": {
+      "doi": "not-a-doi"
+    },
+    "observed": "INVALID_ARGUMENT"
+  },
+  "checks": {
+    "exact_identity": true,
+    "same_source": true,
+    "complete_count": true,
+    "unique_ids": true,
+    "not_truncated": true,
+    "not_complete_graph": true,
+    "invalid_input_refused": true
+  },
+  "limitations": [
+    "Both observations use the same upstream service; cross-route reconciliation is not independent provider corroboration.",
+    "Agency call was refused INVALID_ARGUMENT and is not qualified.",
+    "No full text retrieved, no claims about missing reference identity, no newly implemented routes."
+  ]
+}
