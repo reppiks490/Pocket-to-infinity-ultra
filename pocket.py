@@ -147,11 +147,15 @@ def mcp_call(tool, arguments):
         p = bounded_bridge([sys.executable, "-I", "-B", str(path)], APP, env, data)
     replies = []
     for line in p.stdout.splitlines():
+        if not line.strip():
+            continue
         try:
             msg = strict_bridge_json(line)
-        except ValueError:
-            continue
-        if isinstance(msg, dict) and msg.get("id") == 2 and msg.get("jsonrpc") == "2.0":
+        except (ValueError, TypeError, RecursionError):
+            raise Refusal("INVALID_RESPONSE", "Bridge stdout contained an invalid JSON-RPC frame.", 4) from None
+        if not isinstance(msg, dict) or msg.get("jsonrpc") != "2.0":
+            raise Refusal("INVALID_RESPONSE", "Bridge stdout contained an invalid JSON-RPC frame.", 4)
+        if msg.get("id") == 2:
             replies.append(msg)
     if p.returncode or len(replies) != 1 or "error" in replies[0]:
         raise Refusal("BRIDGE_FAILED", "No unique successful bridge reply.", 4)

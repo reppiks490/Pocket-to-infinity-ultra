@@ -94,3 +94,11 @@ class BridgeBound(unittest.TestCase):
     def test_single_legacy_content_still_supported(self):
         reply=b'{"jsonrpc":"2.0","id":2,"result":{"isError":false,"content":[{"text":"{\\"ok\\":true}"}]}}'
         self.assertEqual(self.fake_reply(reply),{"ok":True})
+
+    def test_mixed_malformed_stdout_cannot_certify_valid_reply(self):
+        valid=b'{"jsonrpc":"2.0","id":2,"result":{"structuredContent":{"ok":true}}}'
+        for malformed in (b'not json',b'{"log":"not a protocol frame"}',b'[]'):
+            with self.subTest(frame=malformed):
+                with self.assertRaises(pocket.Refusal) as err:self.fake_reply(malformed+b"\n"+valid)
+                self.assertEqual(err.exception.code,"INVALID_RESPONSE")
+        self.assertEqual(self.fake_reply(b"\n"+valid+b"\n"),{"ok":True})
