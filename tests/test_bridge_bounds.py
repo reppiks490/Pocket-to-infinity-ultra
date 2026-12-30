@@ -72,6 +72,15 @@ class BridgeBound(unittest.TestCase):
             self.assertEqual(err.exception.code,"BRIDGE_UNAVAILABLE")
             spawn.assert_not_called()
 
+    def test_invalid_direct_bridge_bounds_or_payload_refuse_before_spawn(self):
+        from unittest.mock import patch
+        for data,timeout,limit in [(b"",True,1024),(b"","1",1024),(b"",1,True),(b"",1,1.5),("text",1,1024)]:
+            with self.subTest(data_type=type(data),timeout=timeout,limit=limit),patch.object(pocket.subprocess,"Popen") as spawn,patch.object(pocket.os,"killpg"):
+                with self.assertRaises(pocket.Refusal) as err:
+                    self.run_fixture("print('fixture')",data=data,limit=limit,timeout=timeout)
+                self.assertEqual(err.exception.code,"INPUT_INVALID")
+                spawn.assert_not_called()
+
     def fake_reply(self,stdout):
         from unittest.mock import patch
         app=pathlib.Path(self.root)/"app";app.mkdir(exist_ok=True)
