@@ -56,7 +56,7 @@ function makeOperations() {
         if(t==="text")return v;
         if(t==="boolean"){need(v==="true"||v==="false","Use true or false exactly");return v==="true";}
         need((t==="integer"?/^-?(?:0|[1-9]\d*)$/:/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/).test(v),"Invalid numeric cell");
-        const n=Number(v);need(number(n)&&(t!=="integer"||Number.isSafeInteger(n)),"Numeric cell out of bounds");return Object.is(n,-0)?0:n;
+        const n=Number(v);need(number(n)&&(t!=="integer"||Number.isSafeInteger(n))&&(n!==0||!/[1-9]/.test(v.split(/[eE]/)[0])),"Numeric cell out of bounds or underflow");return Object.is(n,-0)?0:n;
       });
     });
     const out={headers,rows:typed};table(out);return {table:out,row_count:typed.length,types:a.types};
