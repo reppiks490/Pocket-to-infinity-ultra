@@ -78,8 +78,7 @@
  const work=new Set(recipes.map(x=>x.route));
  const native=new Set(tools.map(x=>x.route));
  const engine=route=>js.has(route)?'JavaScript':work.has(route)||native.has(route)?'Python':'Unavailable';
- const run=(route,args)=>js.has(route)?fast.run(route,args):
-     work.has(route)?call('workflow',{steps:args?.steps,mode:'execute'}):call('execute',{route,arguments:args});
+ const run=(route,args)=>js.has(route)?fast.run(route,args):call('execute',{route,arguments:args});
  const attach=loader=>{if(!desktop)desktop=loader};
  const notices=()=>spec.notices;
  window.PocketNative=Object.freeze({start,active,stop,engine,run,call,tools,recipes,attach,notices});

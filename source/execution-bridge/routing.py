@@ -74,7 +74,9 @@ def norm(s):
 def terms(s):
     return {x for x in norm(s).split() if x not in STOP}
 def phrase(q,p):return bool(p) and (" "+norm(p)+" ") in (" "+norm(q)+" ")
-@lru_cache(maxsize=1024)
+# The working set includes every bound route, including bundled catalog operations.
+# A cache smaller than one full pass evicts every entry on each subsequent query.
+@lru_cache(maxsize=8192)
 def _route_terms(route,description,aliases):
     # Static reviewed route definitions only. Never cache user query or arguments.
     names=frozenset(terms(route));common=names|frozenset(terms(description))
@@ -194,6 +196,8 @@ def recommendation(executor,query,options=None):
         route=row["route"]; desc=row["description"]
         names,vocabulary,normalized_aliases=_route_terms(route,desc,tuple(ALIASES.get(route,())))
         common=ts & vocabulary
+        if not normalized_aliases and len(common)<2 and explicit!=route and route not in concept_hits:
+            continue
         phrases=[tokens for present,p,tokens in normalized_aliases if present and (" "+p+" ") in query_phrase]
         alias=max(map(len,phrases),default=0)
         concept=concept_hits.get(route)

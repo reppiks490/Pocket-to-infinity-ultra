@@ -96,6 +96,11 @@ body:has(dialog[open]){overflow:hidden}
 #assistant label{margin:14px 0 5px}
 #assistant #taskGoal{padding:12px}
 #taskSamples{width:100%}
+#taskCandidates button{text-align:left;width:100%;line-height:1.35;margin:4px 0;overflow-wrap:anywhere}
+#taskCandidates button b{color:var(--ice);font:14px/1.6 ui-monospace,monospace}
+#taskCandidates button small{margin:3px 0}
+#hits .reason{display:block;margin-top:7px;color:#c5b8fc;font-size:12px}
+#rankTools{margin-top:8px;width:100%;color:var(--ice)}
 #taskActions,#taskDownloads{margin:12px 0}
 #taskStatus{color:var(--hint);margin-top:12px;overflow-wrap:anywhere}
 #taskStatus[data-state=error]{color:#ffb8ad}
@@ -106,6 +111,18 @@ body:has(dialog[open]){overflow:hidden}
 #taskPreview table{width:100%;table-layout:fixed;border-collapse:collapse}
 #taskPreview td{vertical-align:top;padding:7px 4px;border-bottom:1px solid var(--line)}
 #taskPreview td:first-child{width:43%;color:var(--hint)}
+#taskPreview .gridPreview{table-layout:auto;border:1px solid var(--line);text-align:left;font:13px/1.5 ui-monospace,monospace}
+#taskPreview .gridPreview th{color:var(--ice);font-weight:500;position:sticky;top:0;background:#172546}
+#taskPreview .gridPreview th,#taskPreview .gridPreview td{padding:7px 12px;width:auto;min-width:90px;max-width:280px;color:inherit}
+#taskPreview .gridPreview td.num{font-variant-numeric:tabular-nums;text-align:right;color:#8ef8dc}
+#taskPreview .gridPreview tr:nth-child(2n){background:#151f37}
+#taskPackage{margin:10px 0;border:1px solid #354a6e;border-radius:12px;padding:14px;background:linear-gradient(120deg,#1d3150,#102238)}
+#taskPackage strong{color:#b5fff4;display:block;font-size:15px}
+#taskNext button{font-size:13px;padding:9px 12px}
+#assistant #taskSheet{margin-bottom:10px}
+#assistant #taskPreview .warning{color:#ffd899;font-size:13px;margin:6px 0 12px}
+#assistant .taskDoc{white-space:pre-wrap;font:15px/1.6 system-ui}
+#assistant #taskGet{max-width:100%}
 #taskSteps{list-style:none;padding:0;margin:8px 0 14px;counter-reset:step}
 #taskSteps li{padding:12px 10px 12px 48px;position:relative;counter-increment:step;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
 #taskSteps li:before{content:counter(step);position:absolute;left:0;top:12px;width:30px;line-height:30px;text-align:center;border-radius:50%;background:#354364;color:#cfddff}
@@ -141,7 +158,7 @@ body:has(dialog[open]){overflow:hidden}
 <h1>Workbench</h1><p id="sub">Loading your offline tools…</p><div class="row" id="picks"><button id="askOpen" hidden><span aria-hidden="true">✦</span>Ask Pocket</button></div></div>
 <div class="split">
 <aside><input id="search" type="search" aria-label="Find a local tool" placeholder="Search tools or paste a name" maxlength="160">
-<select id="category" aria-label="Tool group"><option value="">All local tools</option></select><div class="eyebrow" id="total" role="status"></div><div id="hits"></div></aside>
+<select id="category" aria-label="Tool group"><option value="">All local tools</option></select><button type="button" id="rankTools" hidden>Suggest tools for my search</button><div class="eyebrow" id="total" role="status"></div><div id="hits"></div></aside>
 <article><div class="eyebrow" id="type"></div><h2 id="title"></h2><p id="desc"></p><div id="fields"></div>
 <div id="easy" hidden></div><details id="json" open><summary>JSON inputs</summary><textarea aria-label="Inputs as JSON" spellcheck="false" id="input" rows="8"></textarea></details>
 <div class="row" id="actions"><button id="run" class="primary" disabled>Run</button><button id="stop" hidden>Stop</button><button id="reset">Load example</button><button id="source" hidden>View source</button><button id="bundle" hidden>Save standalone tool</button><button id="request">Save request</button></div>
@@ -158,17 +175,23 @@ body:has(dialog[open]){overflow:hidden}
    <input id="taskGoal" placeholder="Turn this CSV into an Excel workbook" maxlength="512" autocomplete="off">
    <label for="taskFormat">Input format</label>
    <select id="taskFormat"><option value="csv">CSV table</option><option value="note">Title and text</option><option value="numbers">Numbers</option><option value="text">Plain text</option><option value="python">Python source · read only</option><option value="outline">Slide outline</option><option value="json">JSON inputs</option></select>
+   <div id="taskPackage" hidden>
+    <strong id="taskPkgInfo"></strong>
+    <div id="taskSheetBox" hidden><label for="taskSheet">Sheet name</label><input id="taskSheet" maxlength="128" placeholder="First sheet" autocomplete="off"></div>
+    <small id="taskPkgHelp"></small>
+    <div id="taskNext" class="row"></div>
+   </div>
    <textarea id="taskInput" aria-describedby="taskHint" aria-label="Local data for this task" rows="7" autocomplete="off" spellcheck="false"></textarea>
    <small id="taskHint"></small>
-   <div class="row"><input type="file" id="taskPick" accept=".json,.txt,.md,.csv,.py,.tsv,text/*,application/json" hidden><button id="taskFile">Open file</button><button id="taskSave">Save request</button><button id="taskClear">Clear</button></div>
-   <div class="row" id="taskActions"><button id="taskPlan">Review steps</button><button class="primary" id="taskRun">Run locally</button><button id="taskStop" hidden>Stop</button></div>
+   <div class="row"><input type="file" id="taskPick" accept=".json,.txt,.md,.csv,.py,.png,.docx,.pptx,.xlsx,.odt,.ods,text/*,application/json" hidden><button id="taskFile">Open file</button><button id="taskSave">Save request</button><button id="taskClear">Clear</button></div>
+   <div class="row" id="taskActions"><button id="taskPlan">Review steps</button><button class="primary" id="taskRun">Run locally</button><button id="taskFind">Find tools</button><button id="taskStop" hidden>Stop</button></div>
   </section>
   <section id="taskReport">
    <div class="eyebrow" id="taskStage">Execution plan</div>
    <p id="taskStatus" role="status"></p>
    <ol id="taskSteps"></ol>
-   <div id="taskPreview"></div>
-   <div id="taskDownloads" class="row"><button class="primary" id="taskGet" hidden></button><button id="taskReceipt" hidden>Save receipt</button></div>
+   <div id="taskCandidates"></div><div id="taskPreview"></div>
+   <div id="taskDownloads" class="row"><button class="primary" id="taskGet" hidden></button><button id="taskContinue" hidden>Use this file</button><button id="taskReceipt" hidden>Save receipt</button></div>
    <details id="taskRaw" hidden><summary>Evidence and checks</summary><pre id="taskProof"></pre></details>
    <div id="taskFoot"><div id="taskPlanHash"></div><small>Checks verify the operation, inputs and returned data. Review the content before relying on it. No data is published.</small></div>
   </section>
@@ -372,7 +395,17 @@ body:has(dialog[open]){overflow:hidden}
    }
  }
 
- function enableTasks(tools){
+ const officeKinds=['docx','odt','pptx','xlsx','ods'],fileKinds=[...officeKinds,'png'],sheetKinds=['xlsx','ods'],officeMax=23*1024;
+ const officeLimit=k=>['docx','pptx','xlsx'].includes(k)?45*1024:k==='png'?22*1024:officeMax;
+ async function readPackage(file,kind,large=false){
+   if(file.name.split('.').pop().toLowerCase()!==kind||!fileKinds.includes(kind))throw Error('Choose a '+kind.toUpperCase()+' file.');
+   const cap=large?officeLimit(kind):officeMax;
+   if(file.size>cap)throw Error('Choose a file up to '+cap/1024+' KiB.'+(large?'':' Ask Pocket also accepts supported Office templates up to 45 KiB.'));
+   const bytes=new Uint8Array(await file.arrayBuffer());
+   if(kind==='png'?![137,80,78,71,13,10,26,10].every((n,i)=>bytes[i]===n):!(bytes[0]===80&&bytes[1]===75&&bytes[2]===3&&bytes[3]===4))throw Error(kind==='png'?'Choose a PNG image.':'Choose an unencrypted, supported Office file.');
+   return btoa(String.fromCharCode(...bytes))
+ }
+ function enableTasks(tools,openTool){
    if(browser&&!native)return;
    const open=$('askOpen'),dialog=$('assistant'),goal=$('taskGoal'),data=$('taskInput'),format=$('taskFormat'),report=$('taskReport');
    const recent=[],history=$('taskHistory'),planHistory=()=>{history.replaceChildren(new Option('Recent tasks',''));recent.forEach((r,i)=>history.add(new Option(r.goal.slice(0,48),String(i))));history.hidden=!recent.length};
@@ -399,26 +432,49 @@ body:has(dialog[open]){overflow:hidden}
      ['Save a standalone tool','Download standalone tool layout.nest','json','{}'],
      ['Save pinned source files','Get source ZIP for mapbox/lineclip','json','{}']
    ];
-   const hints={csv:'Include a header row. Quoted CSV fields are supported.',numbers:'Separate numbers with spaces, commas or line breaks.',text:'Paste plain text. Keep your input under 32 KiB.',note:'Put the title on the first line and the body below it.',python:'Imports are read from the code. The supplied program is never run.',outline:'Start with a title. Add one heading per slide and start each bullet with a dash and a space.',json:'Use a JSON object containing the fields for this request.'};
-   let version=0,previewURL=null,review=null,busy=false;
+   const hints={csv:'Include a header row. Quoted CSV fields are supported.',numbers:'Separate numbers with spaces, commas or line breaks.',text:'Paste plain text. Keep your input under 32 KiB.',note:'Put the title on the first line and the body below it.',python:'Imports are read from the code. The supplied program is never run.',outline:'Start with a title. Add one heading per slide and start each bullet with a dash and a space.',json:'Use a JSON object containing the fields for this request.',png:'Select a PNG up to 22 KiB. Pocket can read its colors or make an editable SVG.'};
+   let version=0,previewURL=null,review=null,busy=false,officePayload='';
+   const sheet=$('taskSheet'),fileCard=$('taskPackage');
+   for(const k of fileKinds){
+     const option=new Option(k==='png'?'PNG image':k.toUpperCase()+' document',k);
+     option.disabled=true;format.add(option)
+   }
+   function fileControls(){
+     const k=format.value,isFile=fileKinds.includes(k),tabular=sheetKinds.includes(k);
+     data.hidden=isFile;fileCard.hidden=!isFile;$('taskSheetBox').hidden=!tabular;
+     if(!isFile){officePayload='';sheet.value='';return}
+     const length=officePayload.length/4*3-(officePayload.endsWith('==')?2:officePayload.endsWith('=')?1:0);
+     $('taskPkgInfo').textContent=k.toUpperCase()+'  ·  '+length.toLocaleString()+' bytes on this device';
+     $('taskPkgHelp').textContent=k==='png'?'PNG pixels are read locally. Tracing creates an editable SVG; it does not use an image service.':tabular?'Reads stored values. Formulas stay inactive. Exports use one sheet with a header row.':'Reads body text. New documents omit formatting, media and speaker notes.';
+     const next=$('taskNext');next.replaceChildren();
+     const options=k==='png'?[['Read colors','Read colors from this PNG'],['Editable SVG','Trace this PNG to editable SVG']]:tabular?[['Read sheet','Read this file'],['CSV','Export as CSV'],['Excel','Export as Excel'],['ODS','Export as ODS'],['Markdown','Export as Markdown']]:
+        [['Read text','Read this document'],['Summarize','Summarize this document to 120 words'],['PDF','Make a PDF'],['Word','Create a Word document'],['ODT','Export as ODT']];
+     for(const [label,prompt] of options){
+       const b=create('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',goal.value===prompt);
+       b.onclick=()=>{goal.value=prompt;choose.value='';reset()};next.append(b)
+     }
+   }
    const note=(text,kind='')=>{$('taskStatus').textContent=text;$('taskStatus').dataset.state=kind};
    const lock=v=>{
      busy=v;
-     for(const key of ['taskPlan','taskRun','taskSamples','taskFile','taskHistory'])$(key).disabled=v;
+     for(const key of ['taskPlan','taskRun','taskSamples','taskFile','taskHistory','taskFind'])$(key).disabled=v;
      $('taskStop').hidden=!v||!native
    };
    function reset(){
      ++version;review=null;lock(false);
-     for(const key of ['taskGet','taskReceipt','taskRaw']){$(key).hidden=true;$(key).onclick=null}
+     for(const key of ['taskGet','taskContinue','taskReceipt','taskRaw']){$(key).hidden=true;$(key).onclick=null}
      $('taskRaw').open=false;$('taskProof').textContent=$('taskPlanHash').textContent='';
      if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null}
      $('taskStage').textContent='Execution plan';
-     $('taskSteps').replaceChildren();$('taskPreview').replaceChildren();
-     $('taskHint').textContent=hints[format.value]||'';
+     $('taskSteps').replaceChildren();$('taskPreview').replaceChildren();$('taskCandidates').replaceChildren();
+     fileControls();
+     $('taskHint').textContent=officePayload?'Save request includes the file. Clear removes recent requests from this page.':hints[format.value]+' Open file accepts ODS and ODT up to 23 KiB, plus supported DOCX, PPTX and XLSX templates up to 45 KiB.';
      note('Review the proposed steps or run the task now. Pocket will check the inputs first.')
    }
    function restore(input){
-     goal.value=input.goal;format.value=input.format;data.value=input.text;reset()
+     goal.value=input.goal;format.value=input.format;sheet.value=input.sheet||'';
+     officePayload=fileKinds.includes(input.format)?input.text:'';
+     data.value=officePayload?'':input.text;reset()
    }
    function sample(i){
      const t=samples[i];if(t)restore({goal:t[1],format:t[2],text:t[3]})
@@ -427,32 +483,44 @@ body:has(dialog[open]){overflow:hidden}
    samples.forEach((t,i)=>choose.add(new Option(t[0],String(i))));
    choose.onchange=()=>{if(choose.value!=='')sample(choose.value)};
    history.onchange=()=>{if(history.value!==''){choose.value='';restore(recent[Number(history.value)]);history.value=''}};
-   for(const control of [goal,data,format])control.oninput=()=>{choose.value='';reset()};
+   for(const control of [goal,data,format,sheet])control.oninput=()=>{choose.value='';reset()};
    function message(){
      const goalText=goal.value.trim();
      if(!goalText)throw Error('Describe the result you want.');
-     if(new TextEncoder().encode(data.value).length>32768)throw Error('Choose up to 32 KiB of input.');
-     return {goal:goalText,format:format.value,text:data.value}
+     const limit=fileKinds.includes(format.value)?4*Math.ceil(officeLimit(format.value)/3):32768;
+     if(new TextEncoder().encode(officePayload||data.value).length>limit)throw Error('Choose a file within the on-device size limit.');
+     return {goal:goalText,format:format.value,text:officePayload||data.value,...(officePayload&&sheet.value?{sheet:sheet.value}:{})}
    }
    $('taskClear').onclick=()=>{recent.length=0;planHistory();choose.value='';restore({goal:'',text:'',format:'text'});goal.focus()};
    $('taskSave').onclick=()=>{try{saveJSON({schema:'pocket.local-task/1',...message()},'Pocket-request')}catch(e){note(e.message,'error')}};
    $('taskFile').onclick=()=>$('taskPick').click();
    $('taskPick').onchange=async()=>{
-     const f=$('taskPick').files[0],ticket=version;if(!f)return;$('taskPick').value='';
+     const f=$('taskPick').files[0];if(!f)return;$('taskPick').value='';
+     reset();const ticket=version;
      try{
+       const fileType=f.name.split('.').pop().toLowerCase();
+       if(fileKinds.includes(fileType)){
+         const src=await readPackage(f,fileType,true);
+         if(ticket!==version)return;
+         const prompt=officePayload||!goal.value.trim()?(fileType==='png'?'Read colors from this PNG':'Read this file'):goal.value;
+         choose.value='';restore({goal:prompt,format:fileType,text:src});return
+       }
        if(f.size>65536)throw Error('Choose a text file of up to 32 KiB or an exported Pocket request.');
        const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
        if(ticket!==version)return;
-       let fileType=f.name.split('.').pop().toLowerCase();
        if(fileType==='json'){
          let doc;
          try{doc=JSON.parse(raw)}catch{}
          if(doc?.schema==='pocket.local-task/1'){
-           if(typeof doc.goal!=='string'||doc.goal.length>512||typeof doc.text!=='string'||!Object.hasOwn(hints,doc.format))throw Error('Check your Pocket request file.');
+           if(typeof doc.goal!=='string'||doc.goal.length>512||typeof doc.text!=='string'||(!Object.hasOwn(hints,doc.format)&&!fileKinds.includes(doc.format)))throw Error('Check your Pocket request file.');
+           if(officeKinds.includes(doc.format)&&(doc.text.length>4*Math.ceil(officeLimit(doc.format)/3)||!doc.text.startsWith('UEsDB')||!/^([A-Za-z0-9+/]+)={0,2}$/.test(doc.text)))throw Error('Expected an Office file in this request.');
+           if(doc.format==='png'&&(doc.text.length>4*Math.ceil(officeLimit('png')/3)||!doc.text.startsWith('iVBORw0KGgo')||!/^([A-Za-z0-9+/]+)={0,2}$/.test(doc.text)))throw Error('Expected a PNG image in this request.');
+           if('sheet' in doc&&(!sheetKinds.includes(doc.format)||typeof doc.sheet!=='string'||doc.sheet.length>128))throw Error('Invalid sheet name.');
            restore(doc);choose.value='';note('Loaded request. Review before running.');return
          }
        }
        if(f.size>32768)throw Error('This task supports up to 32 KiB of UTF-8 input.');
+       if(officePayload)format.value='text';
        if(['json','csv','py'].includes(fileType))format.value=fileType==='py'?'python':fileType;
        data.value=raw;choose.value='';reset()
      }catch(e){if(ticket===version)note(e.message,'error')}
@@ -470,7 +538,12 @@ body:has(dialog[open]){overflow:hidden}
        show('small',(ok?'Inputs and result verified':receipt?.status||s.kind==='local_compute'&&'On this device'||'Requires provider access')+depends,li);
        steps.append(li)
      }
-     $('taskPlanHash').textContent=res.workflow_sha256?'Plan SHA-256  '+res.workflow_sha256:''
+     $('taskPlanHash').textContent=res.workflow_sha256?'Plan SHA-256  '+res.workflow_sha256:'';
+     if(res.import_receipt){
+       const imp=res.import_receipt;
+       show('small','Source SHA-256  '+imp.source_sha256,$('taskPlanHash'));
+       show('small',imp.source_bytes+' bytes → '+imp.compact_bytes+' bytes for the reader. '+imp.removed_parts+' unused parts omitted.',$('taskPlanHash'))
+     }
    }
    async function present(res,ticket){
      const good=res.status==='TASK_EXECUTED',plan=res.status==='TASK_PLANNED';
@@ -481,6 +554,7 @@ body:has(dialog[open]){overflow:hidden}
      $('taskReceipt').onclick=()=>saveJSON(res,plan?'Pocket-plan':'Pocket-receipt');
      $('taskRaw').hidden=false;
      $('taskProof').textContent=JSON.stringify(res,(k,v)=>k==='base64'?'[file bytes included in receipt]':v,2);
+     for(const line of res.findings||[])show('div',line).className='warning';
      if(plan){note('Ready. Run locally will use this exact plan.','ok');return}
      if(!good){
        const blockers=[...new Set([...(res.contradictions||[]),...(res.recovery||[]),...(res.missing_inputs||[]).map(x=>'Supply '+x)])];
@@ -498,20 +572,48 @@ body:has(dialog[open]){overflow:hidden}
          previewURL=URL.createObjectURL(blob);const img=create('img');img.src=previewURL;img.alt='Preview of '+name;$('taskPreview').append(img)
        }
        get.textContent='Save '+name;get.onclick=()=>save(blob,name);
+       const ext=name.split('.').pop().toLowerCase();
+       if(officeKinds.includes(ext)&&bytes.length<=officeLimit(ext)){
+         const next=$('taskContinue');next.hidden=false;
+         next.onclick=()=>{choose.value='';restore({goal:'Read this file',format:ext,text:f.file.base64});goal.scrollIntoView({block:'nearest'})}
+       }
        note(f.bytes.toLocaleString()+' bytes · SHA-256 verified','ok')
      }else if(Object.hasOwn(art,'value')){
        const value=art.value,summary=value?.summary;
-       if(typeof summary==='string')show('p',summary);
+       const tabular=Array.isArray(value?.headers)&&Array.isArray(value.rows)&&value.rows.every(Array.isArray);
+       const document=officePayload&&!tabular&&(summary||value?.text);
+       if(tabular){
+         const cols=value.headers.slice(0,20),rows=value.rows.slice(0,40);
+         show('small',(value.sheet?value.sheet+' · ':'')+value.rows.length+' rows × '+value.headers.length+' columns'+(value.rows.length>40||value.headers.length>20?' · partial preview':''));
+         const table=create('table');table.className='gridPreview';
+         const head=table.createTHead().insertRow();
+         for(const col of cols)show('th',col??'·',head);
+         const body=table.createTBody();
+         for(const data of rows){
+           const row=body.insertRow();
+           for(const v of data.slice(0,cols.length)){
+             const cell=row.insertCell();cell.textContent=v===null?'·':String(v);
+             if(typeof v==='number')cell.className='num'
+           }
+         }
+         $('taskPreview').append(table)
+       }else if(document)show('p',document).className='taskDoc';
+       else if(typeof summary==='string')show('p',summary);
        const entries=Object.entries(value||{}).filter(([k,v])=>k!=='summary'&&['boolean','string','number'].includes(typeof v)&&String(v).length<150);
-       if(entries.length){
+       if(entries.length&&!tabular&&!document){
          const table=create('table');
          for(const [k,v] of entries.slice(0,10)){
            const row=table.insertRow();row.insertCell().textContent=pretty(k);row.insertCell().textContent=String(v)
          }
          $('taskPreview').append(table)
        }
-       if(!entries.length||Object.values(value||{}).some(x=>x&&typeof x==='object'))show('pre',json(value));
-       get.textContent='Save result';get.onclick=()=>saveJSON(value,'Pocket-result');note('Completed locally. Review the result and evidence.','ok')
+       if(!tabular&&!document&&(!entries.length||Object.values(value||{}).some(x=>x&&typeof x==='object')))show('pre',json(value));
+       if(document){
+         get.textContent='Save text';get.onclick=()=>save(new Blob([document],{type:'text/plain'}),'Pocket-text.txt')
+       }else{
+         get.textContent='Save result';get.onclick=()=>saveJSON(value,'Pocket-result')
+       }
+       note('Completed locally. Review the result and evidence.','ok')
      }else{
        const text=art.draft||json(art);show('p',text);
        get.textContent='Save text';get.onclick=()=>save(new Blob([text],{type:'text/plain'}),'Pocket-output.txt');note('Done. Review the results.','ok')
@@ -532,7 +634,7 @@ body:has(dialog[open]){overflow:hidden}
        if(!run||!review){await present(plan,ticket);return}
        timeline(plan);
        note('Running '+plan.steps.length+' local '+(plan.steps.length===1?'step':'steps')+'…','working');
-       const res=await post('task',{...req,mode:'execute',review:plan.workflow_sha256});
+       const res=await post('task',{...req,mode:'execute',review:plan.review_sha256||plan.workflow_sha256});
        if(version!==ticket)return;
        await present(res,ticket);
        if(version!==ticket)return;
@@ -544,6 +646,36 @@ body:has(dialog[open]){overflow:hidden}
      finally{if(ticket===version)lock(false)}
    }
    $('taskStop').onclick=()=>{if(native)native.stop();reset();note('Stopped. Inputs are available for another run.')};
+   $('taskFind').onclick=async()=>{
+     if(busy)return;
+     reset();const mine=version,query=goal.value.trim();
+     if(!query){note('Describe what you want to do.','error');return}
+     const fields=[];
+     if(format.value==='json'){
+       try{
+         const v=JSON.parse(data.value);
+         if(v&&typeof v==='object'&&!Array.isArray(v))fields.push(...Object.keys(v).filter(k=>/^[a-z_][a-z0-9_.-]{0,79}$/i.test(k)).slice(0,128))
+       }catch{}
+     }
+     lock(true);note('Matching tools on this device…','working');
+     try{
+       const r=await post('find',{query,fields,limit:6});if(mine!==version)return;
+       const choices=(r.suggestions||[]).filter(c=>tools.some(t=>t.route===c.route)||c.route.startsWith('workflow.'));
+       $('taskStage').textContent='Suggested tools';
+       note(choices.length?'Open a form to inspect the tool. Nothing has run.':'No close match. Try a tool name or describe one operation.');
+       for(const c of choices){
+         const b=create('button');b.dataset.suggestion=c.route;
+         show('b',c.route,b);show('small',c.description,b);
+         const detail=[...c.reasons];
+         if(c.missing.length)detail.push('Inputs needed · '+c.missing.join(', '));
+         show('small',detail.join(' · '),b);
+         b.onclick=()=>{dialog.close();openTool(c.route)};
+         $('taskCandidates').append(b)
+       }
+       if(innerWidth<801)report.scrollIntoView({block:'start'})
+     }catch(e){if(mine===version)note(e.message,'error')}
+     finally{if(mine===version)lock(false)}
+   };
    $('taskPlan').onclick=()=>act(false);$('taskRun').onclick=()=>act(true);
    data.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')act(true)};
    $('askClose').onclick=()=>dialog.close();
@@ -581,7 +713,7 @@ body:has(dialog[open]){overflow:hidden}
        $('stop').hidden=false;
        status(native.active()?'Running in this browser…':'Starting the bundled Python engine. The first run takes a moment…')
      }
-     const r=browser?await browser.run(route,a):wf?await post('workflow',{steps:a.steps,mode:'execute'}):await post('execute',{route,arguments:a});
+     const r=browser?await browser.run(route,a):wf?await post('workflow',{route,arguments:a,mode:'execute'}):await post('execute',{route,arguments:a});
      if(id!==ticket)return;
      if(!['EXECUTED','WORKFLOW_EXECUTED'].includes(r.status))throw Error(r.detail||r.steps?.find(s=>s.receipt.status!=='EXECUTED')?.receipt.detail||r.status);
      const value=wf?r.steps.at(-1).receipt.result:r.result;
@@ -607,6 +739,23 @@ body:has(dialog[open]){overflow:hidden}
    try{a=read()}catch{raw.open=true;return}
    const fields=[], id=current.route;
    const bind=(key,type,target=a,field=key)=>fields.push({key,type,target,field});
+   const format=officeKinds.find(k=>id==='doc.'+k+'_read');
+   if(format){
+     const picker=create('input'),label=create('label'),fileInfo=create('small');
+     label.textContent='Choose '+format.toUpperCase()+' · up to 23 KiB';
+     picker.type='file';picker.accept='.'+format;picker.id='officePick';label.htmlFor=picker.id;
+     fileInfo.textContent='The example is loaded. Choose a file to replace it.';
+     picker.onchange=async()=>{
+       const file=picker.files[0];if(!file)return;
+       invalidate();const mine=ticket;$('run').disabled=true;
+       try{
+         const text=await readPackage(file,format);
+         if(ticket!==mine)return;
+         a.data=text;el.value=json(a);fileInfo.textContent=file.size.toLocaleString()+' bytes ready to read.';invalidate()
+       }catch(err){if(ticket===mine){status(err.message,'error');fileInfo.textContent='Select a valid file or reset the example.'}}
+     };
+     panel.append(label,picker,fileInfo);panel.hidden=false;raw.open=false;return
+   }
    if(id==='workflow.csv_excel'&&a.steps?.[0]?.arguments?.text!=null){
      bind('CSV data','csv',a.steps[0].arguments,'text');
    }else if(id==='workflow.code_inventory'&&a.steps?.[0]?.arguments?.code!=null){
@@ -617,6 +766,17 @@ body:has(dialog[open]){overflow:hidden}
    }else if(id==='workflow.stock_policy'&&a.steps?.[0]?.arguments?.values&&a.steps?.[1]?.arguments){
      bind('Daily demand','numbers',a.steps[0].arguments,'values');
      for(const k of ['days','service'])bind(k,'number',a.steps[1].arguments);
+   }else if(current.workflow&&current.parameters&&Array.isArray(a.steps)){
+     for(const [key,sources] of Object.entries(current.parameters.bindings)){
+       const [name,field]=sources[0].split('.'),obj=a.steps.find(s=>s?.id===name)?.arguments;
+       if(!obj||!Object.hasOwn(obj,field)){raw.open=true;return}
+       const v=obj[field];
+       const kind=typeof v==='number'?'number':typeof v==='string'?(key==='text'&&a.steps[0].route==='data.csv_parse'?'csv':v.includes('\n')?'long':'string'):
+          Array.isArray(v)&&v.length&&v.every(n=>typeof n==='string'&&n&&!n.includes('\n'))?'lines':
+          Array.isArray(v)&&v.length&&v.every(n=>typeof n==='number')?'numbers':'object';
+       bind(key,kind,obj,field);
+       fields.at(-1).sources=sources.slice(1)
+     }
    }else if(!current.workflow){
      for(const [key,v] of Object.entries(a)){
        const type=typeof v;
@@ -624,10 +784,10 @@ body:has(dialog[open]){overflow:hidden}
        else if(type==='number')bind(key,'number');
        else if(Array.isArray(v)&&v.every(n=>typeof n==='number'))bind(key,'numbers');
        else if(Array.isArray(v)&&v.every(n=>typeof n==='string'&&n&&!n.includes('\n')))bind(key,'lines');
-       else {raw.open=true;return}
+       else bind(key,'object')
      }
    }
-   if(!fields.length||fields.length>8){raw.open=true;return}
+   if(!fields.length||fields.length>12){raw.open=true;return}
    panel.hidden=false;raw.open=false;
    const refresh=()=>{
      try{
@@ -635,18 +795,21 @@ body:has(dialog[open]){overflow:hidden}
          const text=f.control.value;
          const number=v=>{if(!v.trim()||!Number.isFinite(Number(v)))throw Error('Enter a finite number for '+pretty(f.key));return Number(v)};
          f.target[f.field]=f.type==='number'?number(text):f.type==='numbers'?text.trim().split(/[,\s]+/).map(number):
-             f.type==='lines'?text.split(/\r?\n/).filter(s=>s.length):text
+             f.type==='lines'?text.split(/\r?\n/).filter(s=>s.length):f.type==='object'?JSON.parse(text):text;
+         for(const source of f.sources||[]){
+           const [id,key]=source.split('.');a.steps.find(s=>s.id===id).arguments[key]=f.target[f.field]
+         }
        }
        el.value=json(a);invalidate();
      }catch(e){invalidate();$('run').disabled=true;status(e.message,'error')}
    };
    for(const [i,f] of fields.entries()){
-     const label=create('label'), v=f.target[f.field], multi=['long','csv','lines','numbers'].includes(f.type);
-     label.textContent=pretty(f.key)+(f.type==='numbers'?' · comma separated':f.type==='lines'&&!f.key.includes('line')?' · one per line':'');
+     const label=create('label'), v=f.target[f.field], multi=['long','csv','lines','numbers','object'].includes(f.type);
+     label.textContent=pretty(f.key)+(f.type==='object'?' · JSON':f.type==='numbers'?' · comma separated':f.type==='lines'&&!f.key.includes('line')?' · one per line':'');
      const c=create(multi?'textarea':'input');c.id='easy-'+i;label.htmlFor=c.id;f.control=c;
      if(f.type==='number')c.inputMode='decimal';
      if(f.type==='numbers')c.className='short';
-     c.value=Array.isArray(v)?v.join(f.type==='numbers'?', ':'\n'):v;
+     c.value=f.type==='object'?JSON.stringify(v):Array.isArray(v)?v.join(f.type==='numbers'?', ':'\n'):v;
      c.oninput=refresh;
      panel.append(label,c);
      if(['long','csv','lines'].includes(f.type)){
@@ -678,7 +841,7 @@ body:has(dialog[open]){overflow:hidden}
    current=x;invalidate();
    $('title').textContent=x.route;$('type').textContent=x.workflow?'Local workflow':native?'In this browser · '+native.engine(x.route):browser?'In this browser':x.runtime?'Pocket extension':'Bundled tool';
    $('desc').textContent=x.description;
-   $('fields').textContent=Object.entries(x.input_schema?.properties||{}).map(([key,val])=>key+' · '+val.type+(x.input_schema.required?.includes(key)?'':' (optional)')).join('    /    ');
+   $('fields').textContent=x.parameters?x.example_arguments.steps.map(s=>s.route).join('   →   '):Object.entries(x.input_schema?.properties||{}).map(([key,val])=>key+' · '+val.type+(x.input_schema.required?.includes(key)?'':' (optional)')).join('    /    ');
    $('input').value=drafts.get(x.route)??json(x.example_arguments);
    editor();
    $('source').hidden=!!browser&&!native||!x.runtime;
@@ -702,7 +865,7 @@ body:has(dialog[open]){overflow:hidden}
  };
  $('run').onclick=()=>execute();$('source').onclick=()=>execute(true);
  $('input').oninput=invalidate;$('reset').onclick=()=>{invalidate();$('input').value=json(current.example_arguments);editor()};
- $('request').onclick=()=>{try{const a=read();saveJSON(current.workflow?{steps:a.steps,mode:'plan'}:{route:current.route,arguments:a,mode:'plan'},current.route+'-request')}catch(e){status(e.message,'error')}};
+ $('request').onclick=()=>{try{const a=read();saveJSON({route:current.route,arguments:a,mode:'plan'},current.route+'-request')}catch(e){status(e.message,'error')}};
  $('input').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('run').disabled)execute()};
  try{
    if(browser){$('links').hidden=true;$('runtime').textContent='Browser · offline'}
@@ -711,18 +874,43 @@ body:has(dialog[open]){overflow:hidden}
    const recipes=browser?browser.recipes:await (await fetch('/recipes.json')).json();
    const rows=[...recipes,...tools];
    for(const k of [...new Set(rows.map(x=>x.route.split('.')[0]))].sort())$('category').add(new Option(pretty(k),k));
-   function filter(){
-     const q=$('search').value.trim().toLowerCase(), group=$('category').value;
-     const parts=q.split(/\s+/);
-     const result=rows.filter(x=>(!group||x.route.split('.')[0]===group)&&parts.every(p=>(x.route+' '+pretty(x.route)+' '+x.description).toLowerCase().includes(p)));
-     result.sort((a,b)=>Number(b.route.startsWith(q))-Number(a.route.startsWith(q))||a.route.localeCompare(b.route));
-     $('total').textContent=result.length?result.length+' matches':'No matching tools. Try a shorter search.';
+   let lookupTicket=0,lookupTimer;
+   const canSuggest=!browser||native,rank=$('rankTools');
+   function renderMatches(result,suggestions=null){
+     $('total').textContent=result.length?result.length+(suggestions?' suggestions · select to review':' matches'):'No matching tools. Try a shorter search.';
      $('hits').replaceChildren();$('hits').scrollTop=0;
      for(const x of result){
        const b=create('button'),label=create('b'),small=create('small');label.textContent=x.route;small.textContent=x.description;
        b.append(label,small);b.dataset.name=x.route;b.setAttribute('aria-pressed',x.route===current?.route);
+       if(suggestions){
+         const reason=create('span');reason.className='reason';
+         reason.textContent=suggestions.get(x.route).reasons.join(' · ');b.append(reason)
+       }
        b.onclick=()=>select(x,true);$('hits').append(b)
      }
+   }
+   async function suggested(){
+     const query=$('search').value.trim(),group=$('category').value;
+     if(!canSuggest||!query)return;
+     clearTimeout(lookupTimer);const id=++lookupTicket;
+     $('total').textContent='Finding related tools on this device…';
+     try{
+       const r=await post('find',{query,limit:group?50:12});
+       if(id!==lookupTicket)return;
+       const choices=new Map((r.suggestions||[]).map(c=>[c.route,c]));
+       const result=[...choices.keys()].map(k=>rows.find(x=>x.route===k)).filter(x=>x&&(!group||x.route.split('.')[0]===group));
+       renderMatches(result,choices)
+     }catch(e){if(id===lookupTicket)$('total').textContent='Suggestions unavailable. Use a shorter search or an exact name.'}
+   }
+   rank.onclick=suggested;
+   function filter(){
+     ++lookupTicket;clearTimeout(lookupTimer);
+     const q=$('search').value.trim().toLowerCase(), group=$('category').value;
+     const parts=q.split(/\s+/);
+     const result=rows.filter(x=>(!group||x.route.split('.')[0]===group)&&parts.every(p=>(x.route+' '+pretty(x.route)+' '+x.description).toLowerCase().includes(p)));
+     result.sort((a,b)=>Number(b.route.startsWith(q))-Number(a.route.startsWith(q))||a.route.localeCompare(b.route));
+     renderMatches(result);rank.hidden=!canSuggest||!q;
+     if(canSuggest&&!result.length&&q.length>=3)lookupTimer=setTimeout(suggested,350)
    }
    $('category').onchange=$('search').oninput=filter;
    $('search').onkeydown=e=>{if(e.key==='Enter')$('hits').firstElementChild?.click()};
@@ -733,8 +921,9 @@ body:has(dialog[open]){overflow:hidden}
      const b=create('button');b.textContent=label;b.onclick=()=>{$('search').value=$('category').value='';filter();select(x,true)};$('picks').append(b)
    }
    filter();select(rows.find(x=>x.route===picks[0][1])||rows[0]);
-   enableTasks(tools);
-   await enableShelf(rows,id=>{$('search').value=id;$('category').value='';filter();select(rows.find(r=>r.route===id),true)});
+   const openTool=id=>{$('search').value=id;$('category').value='';filter();select(rows.find(r=>r.route===id),true)};
+   enableTasks(tools,openTool);
+   await enableShelf(rows,openTool);
    if(hasKit){$('runtime').textContent=native?'Offline · Python + JS':'Offline edition';$('library').textContent='Downloads & source'}
    const initial=new URLSearchParams(location.search).get('tool');
    if(initial&&rows.some(x=>x.route===initial)){$('search').value=initial;filter();select(rows.find(x=>x.route===initial),true)}

@@ -85,7 +85,7 @@ class GalaxyHandler(BaseHTTPRequestHandler):
                 or len(tokens) != 1 or not tokens[0].isascii()
                 or not hmac.compare_digest(tokens[0], self.server.token)):
             return self.reject(403, "Reopen the galaxy from the launcher.")
-        if self.path not in ("/api/local-execute", "/api/local-workflow", "/api/local-task"):
+        if self.path not in ("/api/local-execute", "/api/local-workflow", "/api/local-task", "/api/local-find"):
             return self.reject(404, "Unknown path.")
         if (self.headers.get_content_type() != "application/json"
                 or len(self.headers.get_all("Content-Type", [])) != 1):
@@ -103,16 +103,22 @@ class GalaxyHandler(BaseHTTPRequestHandler):
                 raise ValueError
             from security_boundary import parse_frame
             message = parse_frame(body)
-            if self.path == "/api/local-task":
+            if self.path in ("/api/local-task","/api/local-find"):
+                from local_discovery import find
                 from local_delivery import run_local_task
                 if not self.server.slots.acquire(blocking=False):
                     return self.reject(429, "The local runner is busy.")
                 try:
-                    report=run_local_task(self.server.executor,message)
+                    report=(find(self.server.executor,message,self.server.recipes) if self.path=="/api/local-find"
+                            else run_local_task(self.server.executor,message))
                 finally:
                     self.server.slots.release()
                 return self.reply(200,report)
             if self.path == "/api/local-workflow":
+                if isinstance(message,dict) and set(message)=={"route","arguments","mode"}:
+                    from local_recipes import bind
+                    message={"steps":bind(self.server.executor,message["route"],message["arguments"],self.server.recipes),
+                             "mode":message["mode"]}
                 if (not isinstance(message, dict) or set(message)!={"steps","mode"}
                         or message["mode"] not in ("plan","execute")
                         or not isinstance(message["steps"], list) or not 1<=len(message["steps"])<=16
@@ -173,6 +179,7 @@ def make_server():
     server.index=json.dumps([{k:r[k] for k in ("route","description","example_arguments","input_schema","runtime","standalone") if k in r}
                              for r in entries if r["route"] in server.local],separators=(",",":")).encode()
     server.connections=[{"route":row["route"],"description":row["description"]} for row in entries if row["kind"]=="public_read"]
+    server.recipes=json.loads((ROOT/"recipes.json").read_bytes())
     server.executor = executor
     server.slots = threading.BoundedSemaphore(3)
     return server

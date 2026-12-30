@@ -175,6 +175,13 @@ SHAPES = {
     "dev.patch_verify": {"/matches": "boolean"},
     "data.csv_parse": {"/rows": "array", "/columns": "string_array"},
     "data.csv_render": {"/text": "string"},
+    "doc.xlsx_read": {"/headers": "array", "/rows": "array", "/cells": "object"},
+    "doc.ods_read": {"/headers": "array", "/rows": "array", "/cells": "object"},
+    "doc.docx_read": {"/text": "string", "/paragraphs": "string_array"},
+    "doc.odt_read": {"/text": "string", "/paragraphs": "string_array"},
+    "doc.pptx_read": {"/text": "string", "/slides": "array"},
+    "raster.png_read": {"/colors": "array"},
+    "raster.quantize": {"/palette": "string_array", "/pixels": "array"},
     "data.cast_columns": {"/rows": "array"},
     "data.columnarize": {"/columns/0/values": "array"},
     "text.replace": {"/text": "string", "/replaced": "integer"},
@@ -679,6 +686,21 @@ def check_results(plan, by_id, checks):
         findings = out["findings"] if discovery else issues
         if route in ("layout.cargo","layout.nest") and r.get("complete") is False and len(plan.steps)>1:
             issues.append(f"{ident} left {len(r['unplaced'])} inputs unplaced. Review the fit before making a drawing.")
+        if route in ("doc.xlsx_read","doc.ods_read"):
+            if len(r.get("sheets",[]))>1:
+                out["findings"].append("One sheet was selected. Other sheets are available using the sheet input.")
+            if r.get("formula_count"):
+                out["findings"].append("Formulas were not evaluated. Stored results can be outdated.")
+            if r.get("uncached_count"):
+                explanation="Some formulas lack stored values. Recalculate in a trusted spreadsheet application and save a fresh copy."
+                if len(plan.steps)>1:
+                    issues.append(explanation)
+                else:
+                    out["findings"].append(explanation)
+        if route=="doc.delimited_file" and r.get("protected"):
+            out["findings"].append(f"{r['protected']} text cells received an apostrophe to guard against spreadsheet interpretation.")
+        if route=="knowledge.compress" and not r.get("summary") and len(plan.steps)>1:
+            issues.append("No whole sentence fits the word budget. Increase it and review again.")
         if route=="knowledge.verify_citations" and r.get("all_exact") is False:
             issues.append("One or more passage citations do not match the supplied documents.")
         if r.get("valid") is False:

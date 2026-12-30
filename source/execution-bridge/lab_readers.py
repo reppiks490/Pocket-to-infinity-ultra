@@ -85,9 +85,12 @@ def _unpack_member(raw, info):
     return content, end
 
 
-def _unpack(data):
+def _unpack(data, *, encoded_limit=MAX_INPUT, expanded_limit=_MAX_EXPANDED, part_limits=None):
+    # Optional bounds are for a separate, local preprocessor. The registered
+    # readers and standalone tools always use the original limits.
+    part_limits = part_limits or {}
     try:
-        require(type(data) is str and 0 < len(data) <= MAX_INPUT, "Supply raw standard base64 in data")
+        require(type(data) is str and 0 < len(data) <= encoded_limit, "Supply raw standard base64 in data")
         raw = base64.b64decode(data, validate=True)
         require(len(raw) >= 22 and base64.b64encode(raw).decode("ascii") == data, "Use canonical base64 ZIP data")
         sig, disk, origin, n, count, length, directory, comment = struct.unpack_from("<4s4H2IH", raw, len(raw)-22)
@@ -110,14 +113,15 @@ def _unpack(data):
                 require(mode in (0, 0o040000 if directory_entry else 0o100000),
                         "Only regular ZIP entries are supported")
                 total += info.file_size
-                require(info.file_size <= _MAX_PART and total <= _MAX_EXPANDED and
+                require(info.file_size <= part_limits.get(name, _MAX_PART) and total <= expanded_limit and
                         info.file_size <= 120*max(info.compress_size, 1),
+                        "ZIP exceeds local package size or compression limits" if part_limits else
                         "ZIP exceeds the 256 KiB entry, 768 KiB total or 120:1 compression limit")
                 payload, offset = _unpack_member(raw, info)
                 if directory_entry:
                     require(not payload, "Unexpected data in ZIP directory")
                     continue
-                require(name == "mimetype" or name.endswith((".xml", ".rels", ".rdf")) or
+                require(name in part_limits or name == "mimetype" or name.endswith((".xml", ".rels", ".rdf")) or
                         name.lower().endswith((".jpeg", ".jpg", ".png", ".gif", ".emf", ".wmf", ".bmp")) or
                         name.startswith("ppt/embeddings/") and name.endswith(".xlsx"),
                         "Unsupported package part. Use a plain document without executable attachments.")
@@ -193,8 +197,8 @@ def _target(owner, path):
 
 
 class _Package:
-    def __init__(self, data):
-        self.parts = _unpack(data)
+    def __init__(self, data, **limits):
+        self.parts = _unpack(data, **limits)
         remaining = [24000]
         # Check even unused XML parts. Never follow nested archives or links.
         self.xml = {name: _xml(body, remaining) for name, body in self.parts.items()

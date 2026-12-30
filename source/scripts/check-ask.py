@@ -53,6 +53,11 @@ def checked(page):
     return json.loads(download(page,'taskReceipt'))
 
 
+def checked_after_run(page):
+    page.locator('#taskRun').click()
+    return checked(page)
+
+
 def test_ui(browser,base,native):
     p=browser.new_page(viewport={"width":390 if native else 1400,"height":844 if native else 940},
                        has_touch=native,is_mobile=native,reduced_motion='reduce')
@@ -110,6 +115,44 @@ def test_ui(browser,base,native):
     checked(p)
     with zipfile.ZipFile(io.BytesIO(download(p,"taskGet"))) as z:
         assert b"34" in z.read("xl/worksheets/sheet1.xml")
+
+    # A common editor-generated DOCX can be larger than Pocket's direct reader
+    # ceiling because of unused style templates. The local file adapter trims
+    # only validated, unneeded parts and preserves every document paragraph.
+    sys.path.insert(0,str(ROOT/"execution-bridge"))
+    from test_compact_office import _pack, _word_styles
+    source=_pack(_word_styles(2400))
+    assert 23*1024<len(source)<45*1024
+    source_pin=sha(source)
+    p.locator("#taskGoal").fill("Make a PDF")
+    p.locator("#taskPick").set_input_files(dict(name="field.docx",mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document",buffer=source))
+    expect(p.locator("#taskPackage")).to_be_visible()
+    expect(p.locator("#taskGoal")).to_have_value("Make a PDF")
+    p.locator("#taskRun").click()
+    response=checked(p)
+    assert response["status"]=="TASK_EXECUTED" and response["import_receipt"]["source_sha256"]==source_pin
+    assert response["import_receipt"]["source_bytes"]==len(source) and response["import_receipt"]["compact_bytes"]<=23*1024
+    assert [x["route"] for x in response["steps"]]==["doc.docx_read","doc.pdf_create"]
+    output=download(p,"taskGet")
+    assert output.startswith(b"%PDF") and sha(output)==response["artifact"]["file"]["sha256"]
+    report["runs"].append(dict(mode="browser-python" if native else "desktop",goal="Word to PDF · large style template",routes=[x["route"] for x in response["steps"]],source_bytes=len(source),output_bytes=len(output),sha256=sha(output)))
+
+    # PNG file selection composes the checked decoder, palette reduction and
+    # editable SVG writer entirely in the local runtime.
+    from lab_files_raster import _png
+    source=_png([[0,1,1],[1,0,1],[0,1,0]],["#103060","#EFC050"],1,-1)
+    p.locator("#taskGoal").fill("")
+    p.locator("#taskPick").set_input_files(dict(name="mark.png",mimeType="image/png",buffer=source))
+    expect(p.locator("#taskPackage")).to_be_visible()
+    expect(p.locator("#taskGoal")).to_have_value("Read colors from this PNG")
+    p.get_by_role("button",name="Editable SVG").click()
+    expect(p.locator("#taskGoal")).to_have_value("Trace this PNG to editable SVG")
+    response=checked_after_run(p)
+    assert [x["route"] for x in response["steps"]]==["raster.png_read","raster.quantize","art.trace_svg"]
+    output=download(p,"taskGet")
+    assert output.startswith(b"<svg") and sha(output)==response["artifact"]["file"]["sha256"]
+    report["runs"].append(dict(mode="browser-python" if native else "desktop",goal="PNG to editable SVG",routes=[x["route"] for x in response["steps"]],source_bytes=len(source),output_bytes=len(output),sha256=sha(output)))
+
     p.locator("#taskGoal").fill("Send this file by email")
     p.locator("#taskRun").click()
     p.locator("#taskStatus[data-state=error]").wait_for()

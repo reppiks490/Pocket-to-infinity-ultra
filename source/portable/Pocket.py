@@ -15,6 +15,7 @@ from pocket_executor import Executor, canonical, digest, ProviderError
 from security_boundary import parse_frame, MAX_FRAME_BYTES
 from workflow import run_workflow
 from local_delivery import run_local_task
+from local_office import OFFICE
 
 
 def offline(*a,**kw):
@@ -56,9 +57,9 @@ def main():
     args=parser.add_mutually_exclusive_group()
     args.add_argument('--example',action='store_true',help='Run the shipped example for this name.')
     args.add_argument('--args',help='Public JSON input. Use stdin for private data.')
-    args.add_argument('--input',type=Path,help='Input JSON file.')
-    parser.add_argument('--format',choices=('json','text','csv','note','python','outline','numbers','passages'),default='json',
-                        help='Decode local task input as JSON, UTF-8 CSV, numbers, title plus note, slide outline or plain text.')
+    args.add_argument('--input',type=Path,help='Local input file in the selected format.')
+    parser.add_argument('--format',choices=('json','text','csv','note','python','outline','numbers','passages','png',*OFFICE),default='json',
+                        help='Decode JSON, UTF-8 text, numbers, notes, outlines, PNG images (22 KiB) or Office data (23 KiB; supported OOXML templates up to 45 KiB).')
     parser.add_argument('--plan',action='store_true')
     parser.add_argument('--out',type=Path,help='Save verified file bytes or result JSON to a new path.')
     parser.add_argument('--receipt',type=Path,help='Save the complete response to a new path.')
@@ -72,14 +73,17 @@ def main():
     local={r['route']:r for r in index if r['kind']=='local_compute'}
     by_name={**local,**{r['route']:r for r in recipes}}
     if a.find is not None:
-        terms=a.find.casefold().split()
-        emit([dict(route=n,description=r['description']) for n,r in by_name.items()
-              if all(t in (n+' '+r['description']).casefold() for t in terms)])
+        from local_search import search
+        emit(search(list(by_name.values()),a.find,limit=50))
         return 0
     if a.goal is None and (a.describe or a.route) not in by_name:
         emit(dict(status='UNAVAILABLE_LOCALLY',attempted=False,action='Use --find or an authorized external host.'))
         return 1
     if a.describe:
+        if a.describe.startswith('workflow.'):
+            from local_recipes import describe
+            emit(describe(Executor(http=offline),a.describe,recipes))
+            return 0
         emit(by_name[a.describe])
         return 0
     if (a.out and os.path.lexists(a.out)) or (a.receipt and os.path.lexists(a.receipt)):
@@ -104,6 +108,8 @@ def main():
     mode='plan' if a.plan else 'execute'
     engine=Executor(http=offline)
     if a.goal:
+        if a.format in (*OFFICE,'png'):
+            raw=base64.b64encode(raw)
         supplied={"inputs":data} if a.format=='json' else {"format":a.format,"text":raw.decode("utf-8-sig")}
         response=run_local_task(engine,{"goal":a.goal,"mode":mode,**supplied})
         art=response['artifact']
@@ -116,11 +122,8 @@ def main():
         if response['status']=='EXECUTED' and response.get('result_sha256')!=digest(result):
             raise ValueError()
     else:
-        steps=data.get('steps')
-        if (set(data)!={'steps'} or not isinstance(steps,list) or not 1<=len(steps)<=16
-            or any(not isinstance(s,dict) or s.get('route') not in local for s in steps)
-            or [s['route'] for s in steps]!=[s['route'] for s in by_name[a.route]['example_arguments']['steps']]):
-            raise ValueError()
+        from local_recipes import bind
+        steps=bind(engine,a.route,data,recipes)
         response=run_workflow(engine,steps,mode)
         result=None
         if response['status']=='WORKFLOW_EXECUTED':

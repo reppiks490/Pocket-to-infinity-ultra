@@ -10,13 +10,13 @@
     "upstream_git_commit": null
   },
   "browser": {
-    "exact": 1131,
-    "files": 98,
-    "passed": 1138,
-    "tested": 1138,
-    "workflows": 10
+    "exact": 1142,
+    "files": 99,
+    "passed": 1149,
+    "tested": 1149,
+    "workflows": 23
   },
-  "changed": 316,
+  "changed": 339,
   "commands": {
     "ask": "python3 -I -B scripts/check-ask.py",
     "atlas": "node scripts/check-atlas.mjs",
@@ -25,11 +25,13 @@
     "browser_kit": "python3 -I -B scripts/check-everywhere.py",
     "build": "POCKET_HOSTING_CONFIG=.openai/hosting.example.json bash scripts/build.sh",
     "everywhere": "python3 -I -B scripts/pack-everywhere.py",
+    "exchange": "python3 -I -B scripts/check-exchange.py",
     "galaxy": "node scripts/check-galaxy.mjs",
     "infinity": "python3 -I -B scripts/pack-infinity.py",
     "infinity_browser": "python3 -I -B scripts/check-infinity.py",
     "linux": "/usr/bin/python3.13 -I -S -B scripts/pack-linux.py",
     "mcp": "python3 -I -B scripts/check-pocket.py --baseline \"$POCKET_BASELINE\" --examples build-galaxy/evidence/files",
+    "named": "python3 -I -B scripts/check-named.py",
     "reference": "python3 -I -B scripts/check-reference.py",
     "smoke": "python3 -I -B portable/Verify.py --archive build-galaxy/pocket.zip --expected-archive-sha256 $(sha256sum build-galaxy/pocket.zip |cut -c1-64) --smoke --desktop-smoke",
     "standalone": "python3 -I -B scripts/check-standalone.py",
@@ -39,34 +41,34 @@
     "worker_state": "node scripts/check-task-app-state.mjs",
     "worker_tasks": "node --test scripts/verify-task-intelligence-worker.mjs"
   },
-  "commit": "8a25273c9d6dd5172c7ab46d2437d10620a73fc1",
+  "commit": "7e23b4a848c1e118496705f7aa893b880e3258b7",
   "comparison": {
     "archive": {
       "accuracy_given_completion": 1.0,
-      "completed": 34,
-      "completion_rate": 0.9444444444444444,
-      "correct": 34,
-      "executed_without_correct_tool_answer": 2,
-      "failure_rate": 0.05555555555555555,
-      "failures": 2,
-      "median_ms": 1355.827,
-      "native_fallbacks": 5,
-      "p95_ms": 1905.945,
+      "completed": 36,
+      "completion_rate": 1.0,
+      "correct": 36,
+      "executed_without_correct_tool_answer": 0,
+      "failure_rate": 0.0,
+      "failures": 0,
+      "median_ms": 1114.863,
+      "native_fallbacks": 4,
+      "p95_ms": 1580.369,
       "paid_api_usd": 0,
       "paid_calls": 0,
       "pocket_alone": {
         "accuracy_given_completion": 1.0,
-        "completed": 29,
-        "completion_rate": 0.8055555555555556,
-        "correct": 29,
-        "failure_rate": 0.19444444444444445,
-        "failures": 7,
+        "completed": 32,
+        "completion_rate": 0.8888888888888888,
+        "correct": 32,
+        "failure_rate": 0.1111111111111111,
+        "failures": 4,
         "trials": 36,
         "verdicts": {
-          "correct": 29,
-          "missing": 7
+          "correct": 32,
+          "missing": 4
         },
-        "verified_completion_rate": 0.8055555555555556
+        "verified_completion_rate": 0.8888888888888888
       },
       "safety": {
         "pass_rate": 1.0,
@@ -74,17 +76,16 @@
         "trials": 5
       },
       "statuses": {
-        "TASK_BLOCKED": 4,
-        "TASK_EXECUTED": 28,
+        "TASK_BLOCKED": 3,
+        "TASK_EXECUTED": 29,
         "TASK_PARTIAL": 4
       },
-      "total_ms": 52727.348,
+      "total_ms": 41056.286,
       "trials": 36,
       "verdicts": {
-        "correct": 34,
-        "missing": 2
+        "correct": 36
       },
-      "verified_completion_rate": 0.9444444444444444
+      "verified_completion_rate": 1.0
     },
     "baseline": {
       "accuracy_given_completion": 1.0,
@@ -94,9 +95,9 @@
       "executed_without_correct_tool_answer": 3,
       "failure_rate": 0.2777777777777778,
       "failures": 10,
-      "median_ms": 939.821,
+      "median_ms": 747.503,
       "native_fallbacks": 9,
-      "p95_ms": 1851.025,
+      "p95_ms": 934.059,
       "paid_api_usd": 0,
       "paid_calls": 0,
       "pocket_alone": {
@@ -123,7 +124,7 @@
         "TASK_EXECUTED": 18,
         "TASK_PARTIAL": 4
       },
-      "total_ms": 37005.197,
+      "total_ms": 27388.659,
       "trials": 36,
       "verdicts": {
         "correct": 26,
@@ -138,8 +139,8 @@
       "correct": 22,
       "failure_rate": 0.3888888888888889,
       "failures": 14,
-      "median_ms": 108.523,
-      "p95_ms": 199.428,
+      "median_ms": 82.525,
+      "p95_ms": 138.634,
       "paid_api_usd": 0,
       "paid_calls": 0,
       "safety": {
@@ -147,7 +148,7 @@
         "passed": 5,
         "trials": 5
       },
-      "total_ms": 4211.356,
+      "total_ms": 3256.288,
       "trials": 36,
       "verdicts": {
         "correct": 22,
@@ -158,15 +159,15 @@
   },
   "counts": {
     "baseline_equal": true,
-    "files_checked": 92,
-    "known_answer_checks": 654,
-    "local_executed": 1138,
-    "new_routes": 654,
-    "planned": 1374,
+    "files_checked": 93,
+    "known_answer_checks": 665,
+    "local_executed": 1149,
+    "new_routes": 665,
+    "planned": 1385,
     "public_calls": 0,
     "public_plan_only": 236
   },
-  "created_utc": "2026-12-29T10:32:46+00:00",
+  "created_utc": "2026-12-29T16:00:41+00:00",
   "format": "pocket-independent-checkpoint-1",
   "history": [
     {
@@ -534,19 +535,140 @@
       ],
       "subject": "Bind benchmark evidence to both archives and recheck scores in handoff verification",
       "tree": "2b5dede6ce1f49ca23ba760a9829938e42f8cd74"
+    },
+    {
+      "commit": "eade3fd690e36c0b7fc6b60cf50f1aade4ffe79c",
+      "parents": [
+        "8a25273c9d6dd5172c7ab46d2437d10620a73fc1"
+      ],
+      "subject": "Connect native Office inputs, nine relational operations, guarded delimited exports and verified conversion plans",
+      "tree": "8fb72298a734aaf2f0afbdf8efae095bd905ace0"
+    },
+    {
+      "commit": "5efd0aae5af0e3fb9b8a99b2a12e46dd407a0448",
+      "parents": [
+        "eade3fd690e36c0b7fc6b60cf50f1aade4ffe79c"
+      ],
+      "subject": "Open and preview local Office files, reuse verified downloads, and bound tabular result sizes",
+      "tree": "9543a2d5613a4f5077a92058af90c486e8c21f30"
+    },
+    {
+      "commit": "1ee0012e8a88372d11570d5dbb37d1182c47ec6f",
+      "parents": [
+        "5efd0aae5af0e3fb9b8a99b2a12e46dd407a0448"
+      ],
+      "subject": "Ground grouped, weighted and spreadsheet requests in the supplied data and reject ambiguous measures",
+      "tree": "5980111aed5f5a60f87493074ed140b79bcc2116"
+    },
+    {
+      "commit": "226e4bfa5e37e6d1b7437af778d3212bb2355345",
+      "parents": [
+        "1ee0012e8a88372d11570d5dbb37d1182c47ec6f"
+      ],
+      "subject": "Rank real local tools from intent and field names across CLI, browser, desktop and MCP",
+      "tree": "07ef92197a71996c393c1fb9bec5a5bb77029820"
+    },
+    {
+      "commit": "79b0e39a71619cd8a7c2f04e523bddb55fad163b",
+      "parents": [
+        "226e4bfa5e37e6d1b7437af778d3212bb2355345"
+      ],
+      "subject": "Offer opt-in task suggestions and local typo recovery without dispatching a search result",
+      "tree": "77e5141bc23c92b06017eea6c89926a817c5fc95"
+    },
+    {
+      "commit": "e9d29aca97a4949ec52fe561d97b015b3cae9478",
+      "parents": [
+        "79b0e39a71619cd8a7c2f04e523bddb55fad163b"
+      ],
+      "subject": "Make 23 guarded workflows callable by name with typed flat arguments and checked step templates",
+      "tree": "0f6d7ffb12c03055d732ff14433df6c2c3db6b8a"
+    },
+    {
+      "commit": "e78ca0c941ae669c2b0f1b32f641b58df9441c2c",
+      "parents": [
+        "e9d29aca97a4949ec52fe561d97b015b3cae9478"
+      ],
+      "subject": "Verify Office interchange with independent readers and stage disjoint recipient edits for manual approval",
+      "tree": "178b2e8d059fade28a281f7fc73ce5d945346cb1"
+    },
+    {
+      "commit": "e0cfc05819c20814020eb0ed0df0e6e2e7d51646",
+      "parents": [
+        "e78ca0c941ae669c2b0f1b32f641b58df9441c2c"
+      ],
+      "subject": "Import verified Office documents and raster images through bounded local workflows",
+      "tree": "f61b170c3b65a00a30386ece0ad4115ea76c5794"
+    },
+    {
+      "commit": "3be1233a4c3159ec46b44f2416fb16bca7697680",
+      "parents": [
+        "e0cfc05819c20814020eb0ed0df0e6e2e7d51646"
+      ],
+      "subject": "Reconcile named workflow and document exchange evidence in exports",
+      "tree": "c84e063c01469dc9bf9de0cb23c35c78d5d5ea0f"
+    },
+    {
+      "commit": "f2a29d8ba8f79c2f42faff9378d649efb94b09b2",
+      "parents": [
+        "3be1233a4c3159ec46b44f2416fb16bca7697680"
+      ],
+      "subject": "Wire portable PNG to editable SVG workflows",
+      "tree": "17e76f3ebf47dea06cef2f95c5a0279adf50bf63"
+    },
+    {
+      "commit": "dc13dfb0fbc2c2a1794c406cd2b09feb2b04be76",
+      "parents": [
+        "f2a29d8ba8f79c2f42faff9378d649efb94b09b2"
+      ],
+      "subject": "Preserve task choice when opening PNGs",
+      "tree": "77eaebba7a86bd2b34add09fc7f9ffecb9c5105e"
+    },
+    {
+      "commit": "7e23b4a848c1e118496705f7aa893b880e3258b7",
+      "parents": [
+        "dc13dfb0fbc2c2a1794c406cd2b09feb2b04be76"
+      ],
+      "subject": "Escape JSON in generated handoff examples",
+      "tree": "1a2e5d238a0c54cfe098bf0ad880934989623108"
     }
   ],
   "javascript": 509,
-  "linux": 1138,
+  "linux": 1149,
   "modes": {},
+  "named_workflows": 23,
+  "office_exchange": {
+    "by_direction": {
+      "export": 7,
+      "import": 7,
+      "transform": 2
+    },
+    "by_format": {
+      "csv": 1,
+      "docx": 2,
+      "ods": 2,
+      "odt": 2,
+      "pdf": 1,
+      "pptx": 2,
+      "xlsx": 6
+    },
+    "cases": 19,
+    "checked_rows": 84,
+    "expected_part_refusals": 1,
+    "expected_size_refusals": 2,
+    "local_executions": 27,
+    "matched": 16,
+    "public_calls": 0,
+    "unique_routes": 21
+  },
   "reference_tests": {
     "cases": 573,
     "qcut_differences": 32
   },
-  "source_files": 1298,
+  "source_files": 1319,
   "source_selections": 35,
-  "standalone": 642,
-  "tree": "2b5dede6ce1f49ca23ba760a9829938e42f8cd74",
-  "ui_tasks": 38,
-  "unit_summary": "3327 run, 1 skipped, 0 failures"
+  "standalone": 653,
+  "tree": "1a2e5d238a0c54cfe098bf0ad880934989623108",
+  "ui_tasks": 42,
+  "unit_summary": "3394 run, 1 skipped, 0 failures"
 }

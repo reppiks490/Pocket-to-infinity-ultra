@@ -146,6 +146,16 @@ def verify():
         require(data['archive_sha256']==entries['builds/Pocket-Portable.zip'],'Wrong archive in '+name)
         rows=[r for r in data[checks] if r.get('status','EXECUTED')=='EXECUTED' and r.get('result_sha256')]
         require({r['route'] for r in rows}==local and len(rows)==len(local),'Incomplete receipts for '+name)
+    for key in ("named", "exchange"):
+        if "evidence/"+key+".json" in entries:
+            data=json.loads(project["evidence/"+key+".json"].read_bytes())
+            require(data["archive_sha256"]==entries["builds/Pocket-Portable.zip"],"Wrong portable build in "+key)
+            if key=="named":
+                require(data["summary"]["recipes"]>=23 and data["summary"]["steps"]==sum(len(x["steps"]) for x in data["recipes"]),"Named workflow evidence incomplete")
+                require(data["public_calls"]==0,"Unexpected public route call")
+            else:
+                require(data["summary"]["public_calls"]==0 and data["summary"]["cases"]>=16 and
+                        data["summary"]["matched"]+data["summary"]["expected_part_refusals"]+data["summary"]["expected_size_refusals"]==data["summary"]["cases"],"Office exchange evidence incomplete")
     if 'source/benchmarks/measure-pocket.py' in entries:
         report=json.loads(project["evidence/comparison.json"].read_bytes())
         require(validate_measurement(report,entries["source/benchmarks/measure-pocket.py"],

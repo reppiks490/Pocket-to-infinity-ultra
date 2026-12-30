@@ -47,7 +47,9 @@ JOBS={
     "workbench": "python3 -I -B scripts/check-workbench.py",
     "browser_kit": "python3 -I -B scripts/check-everywhere.py",
     "infinity_browser": "python3 -I -B scripts/check-infinity.py",
-    "ask": "python3 -I -B scripts/check-ask.py"
+    "ask": "python3 -I -B scripts/check-ask.py",
+    "named": "python3 -I -B scripts/check-named.py",
+    "exchange": "python3 -I -B scripts/check-exchange.py"
 }
 BUILDS={
     "build":"POCKET_HOSTING_CONFIG=.openai/hosting.example.json bash scripts/build.sh",
@@ -120,7 +122,7 @@ def perform(stage,baseline,which=None):
     def chain(keys):
         for k in keys:
             perform_one(k)
-    post=['ask','infinity_browser','browser_kit']
+    post=['named','exchange','ask','infinity_browser','browser_kit']
     if 'pipeline' in jobs:
         post.append('pipeline')
     tasks=[['unit'],['everywhere','infinity',*post],['linux','mcp','reference','galaxy','atlas','worker_tasks','worker_state',
@@ -220,7 +222,7 @@ def guide(meta,changes,reader,bench):
     history="\n".join("- `"+v["commit"]+"`  "+v["subject"] for v in meta["history"])
     names="\n".join("    "+s for s in meta["commands"].values())
     science=meta["reference_tests"]
-    extra="The native Office import tools read small DOCX, PPTX, XLSX, ODT and ODS packages. The 32 KiB request ceiling allows a compressed input of just under 24 KiB. Formulas are inert on import." if reader else "Office file readers are being validated separately. This checkpoint contains the document producers."
+    extra=("The browser, desktop and CLI accept Office inputs. Direct reader packages are limited to just under 24 KiB. A separate, strict local preprocessor admits DOCX, PPTX and XLSX files up to 45 KiB when it can validate and remove unused template parts while preserving readable text, slides, notes and cells. ODS and ODT retain the direct 24 KiB limit. Formulas are never evaluated. The original-file SHA-256 and reduced reader payload size are returned in the import receipt. The independent exchange suite checked the emitted files with separately installed libraries and synthetic input fixtures." if reader else "Office file readers are being validated separately. This checkpoint contains the document producers.")
     score="An independent assisted-task comparison is still in development."
     if bench:
         score="""## Reproducible task comparison
@@ -233,7 +235,7 @@ One local intent classifier with 18 native operations attempted 36 authored task
             r=meta["comparison"][key]
             alone=r.get("pocket_alone",{}).get("correct","–")
             score+=f"\n| {label} | {r['correct']}/{r['trials']} | {alone} | {r['failures']} | {r['median_ms']:.0f} ms | {r['safety']['passed']}/{r['safety']['trials']} |"
-        score+="\n\nThe run used zero paid or live provider calls. This authored comparison used no hosted language model. It is a development test with cold launches and competing verification work on the machine. See `evidence/comparison.json` and `source/benchmarks/MEASURE.md` for the individual results, accuracy, timing and limitations."
+        score+="\n\nThe run used zero paid or live provider calls. This authored comparison used no hosted language model. Its questions and known gaps informed this development, so the replay is not a blind holdout estimate. Cold timings were measured with other verification jobs running. See `evidence/comparison.json` and `source/benchmarks/MEASURE.md` for individual results and limits."
     return f"""# Pocket to Infinity · Independent merge handoff
 
 ## Identity
@@ -265,6 +267,7 @@ This is a local development checkpoint from the consolidated Pocket v0.22.0 arch
     python3 -I -B Pocket.py --describe terrain.contour_svg
     python3 -I -B Pocket.py terrain.contour_svg --example --out map.svg --receipt map.json
     python3 -I -B Pocket.py workflow.csv_excel --example --out example.xlsx
+    python3 -I -B Pocket.py workflow.csv_heatmap --args '{{"text":"Shop,Month,Units\\nA,May,14\\nB,May,9","types":{{"Units":"number"}},"index":["Shop"],"column":"Month","value":"Units"}}' --out heat.png
     python3 -I -B Pocket.py --goal "Turn this CSV into Excel" --format csv --input input.csv --out report.xlsx
     python3 -I -B Pocket.py rea.tool_bundle --args '{{"route":"layout.nest"}}' --out layout.nest.pyz
     python3 -I -S -B layout.nest.pyz --example
@@ -277,6 +280,7 @@ The full project under `source/` is authoritative. The original runnable package
 
 - Check a separate checkout with `python3 -I -B VERIFY.py --compare /path/to/other/source`.
 - To create a separate candidate folder, add `--stage /new/path/merge-review`. The path must be new and outside both trees. The command reads only the relevant source paths and never modifies the compared checkout. Review `report.json` and `ready/`. Manually reconcile all files listed under `review` with both versions and the corresponding original. Keep the other sessions' unrelated additions.
+- For disjoint text edits, the POSIX helper also offers a conservative draft. Run `python3 -I -B source/scripts/stage-merge.py --compare /path/to/other/source --stage /new/path/merge-review` from a complete extracted handoff. It verifies the whole release, requires recognizable source, scans changed tracked files, and writes clean files under `ready/`. Nonoverlapping, unambiguous text combinations go under `merged-review/` for inspection. Conflicts, binary files, missing tracked paths, links and uncertain repeated-line edits go in `manual`. No candidate is applied to the checkout.
 - `merge/CHANGES.json` contains the before, sanitized-before, prior-forward and after SHA-256 values. `merge/overlay.zip` is the complete post-change content of each listed file. Only apply the entire overlay directly to a fresh copy of the known starting version. There are no deletion entries.
 - The packaging check verified that merging against all {meta['baseline']['public_source_count']} nonprivate original source files produces the exact source map. It also replayed the overlay against the sanitized baseline and matched all {meta['source_files']} files. Keep this archive unchanged for verification. Work in a separate copy.
 - Resolve changes to `execution-bridge/lab_core.py`, the task planner, launcher, portable UI and build scripts together. Confirm that route names are unique. No deployment is included in these steps.
@@ -295,6 +299,8 @@ The full project under `source/` is authoritative. The original runnable package
 | Independently invoked Python zipapps | {stand} |
 | Local composed workflows | {browser['workflows']} |
 | Ask Pocket UI task runs | {meta['ui_tasks']} |
+| Named workflows, verified through MCP and the portable CLI | {meta['named_workflows']} |
+| Independent Office exchange cases | {meta['office_exchange']['cases']} total, {meta['office_exchange']['matched']} matched |
 | Public reads, planned only | {n['public_plan_only']}, zero live requests |
 | Total portable contracts | {n['planned']} |
 | Original hosted route inventory | 720 |
@@ -308,7 +314,7 @@ The independent reference checks covered {science['cases']} input cases. The ran
 
 - Pocket's Galaxy, Star Atlas, mission and Studio sources, creative assets, schemas and previous controls.
 - Typed local tools, bounded workflows, task and source discovery, data analysis, scientific computations, scheduling, software inspection, Earth and sky models, study aids, editable presentations, vector artwork, spreadsheet formulas and analytical reports.
-- An offline Workbench with Ask Pocket, local file input, receipts, one-file downloads, request restoration and interrupted browser worker recovery. {extra}
+- An offline Workbench with Ask Pocket, intent-ranked tool suggestions, named workflow forms, Office import previews, hash receipts, local file downloads, saved requests and interrupted browser worker recovery. {extra}
 - REA reference audits and {refs} individually pinned selected-source packages. See `source/portable/REA/upstream` for exact pins, original notices, source file identities and binding scope. These are selected files. A matching local algorithm does not mean an entire upstream application was bundled or executed. Reference-only entries stay uninstalled. Review licenses before redistribution.
 - Self-contained runtime resources, browser notices under `source/browser-runtime/`, Debian runtime notices, original software attribution, tests and examples. `DEPENDENCIES.json` records installed verification dependencies. The supplied local HTML has no network requirement for its engines. Material under its original licenses retains those terms.
 
@@ -316,7 +322,7 @@ The independent reference checks covered {science['cases']} input cases. The ran
 
 ## Remaining scope
 
-Credentials, private projects, connector exports, original hosting config, Git metadata, build caches and unrelated session archives are excluded. The full hosted worker retains the original 720 routes. External connectors still need authorization and a compatible host. Large Office archives, unrestricted code execution, unlimited provider access and automatic publication are outside this checkpoint.
+Credentials, private projects, connector exports, original hosting config, Git metadata, build caches and unrelated session archives are excluded. The full hosted worker retains the original 720 routes. External connectors still need authorization and a compatible host. Office packages over the documented input limits, unrestricted code execution, unlimited provider access and automatic publication are outside this checkpoint.
 
 ## Rebuild and repeat
 
@@ -425,7 +431,7 @@ def seal(stage,output,baseline,master):
               commands=runinfo,source_files=len(source),changed=len(changes),counts=n,browser=browser['summary'],
               standalone=stand['standalone_checked'],javascript=len(evidence('workbench')['offline']),
               source_selections=evidence('everywhere')['source_archives'],linux=evidence('linux')['local_executed'],
-              ui_tasks=len(evidence('ask')['runs']),reference_tests=dict(cases=reference['cases'],qcut_differences=reference['pandas_qcut_boundaries']['differing_labels']),
+              ui_tasks=len(evidence('ask')['runs']),named_workflows=evidence('named')['summary']['recipes'],office_exchange=evidence('exchange')['summary'],reference_tests=dict(cases=reference['cases'],qcut_differences=reference['pandas_qcut_boundaries']['differing_labels']),
               unit_summary=tests[1]+' run, '+(skipped[1] if skipped else '0')+' skipped, 0 failures')
     if "benchmark" in jobs:
         meta["comparison"]=HELPERS["validate_measurement"](evidence("comparison"),sha(source["benchmarks/measure-pocket.py"]),

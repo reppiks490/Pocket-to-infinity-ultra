@@ -45,10 +45,16 @@ def handle(data):
     mode=request.get("mode","execute")
     if mode not in ("execute","plan"):
         raise ValueError()
+    if op=="find":
+        from local_discovery import find
+        return find(engine,request,recipes)
     if op=="task":
         from local_delivery import run_local_task
         return run_local_task(engine, request)
     if op=="execute" and set(request) <= {"route","arguments","mode"}:
+        if isinstance(request.get("route"),str) and request["route"].startswith("workflow."):
+            from local_recipes import bind
+            return run_workflow(engine,bind(engine,request["route"],request.get("arguments"),recipes),mode)
         if request.get("route") not in local_names:
             return {"status":"UNAVAILABLE_LOCALLY","attempted":False,"detail":"This route has no local execution binding."}
         if not isinstance(request.get("arguments"),dict):

@@ -13,7 +13,7 @@ from task_contract import TASK_TOOL
 e=Executor()
 journal=None
 TOOLS=[
- {"name":"pocket_execution_routes","description":"List actually bound read-only/local-compute routes. Catalog records are not execution grants.","inputSchema":{"type":"object","properties":{"query":{"type":"string","maxLength":256},"describe_route":{"type":"string"},"intent":{"type":"string","maxLength":512},"routing_options":{"type":"object"},"offset":{"type":"integer","minimum":0,"maximum":50000},"limit":{"type":"integer","minimum":1,"maximum":100}},"additionalProperties":False}},
+ {"name":"pocket_execution_routes","description":"List bound routes, or supply local_search with optional input field names for ranked local suggestions. Suggestions never execute.","inputSchema":{"type":"object","properties":{"local_search":{"type":"string","minLength":1,"maxLength":512},"fields":{"type":"array","maxItems":128,"items":{"type":"string","maxLength":80}},"query":{"type":"string","maxLength":256},"describe_route":{"type":"string"},"intent":{"type":"string","maxLength":512},"routing_options":{"type":"object"},"offset":{"type":"integer","minimum":0,"maximum":50000},"limit":{"type":"integer","minimum":1,"maximum":100}},"additionalProperties":False}},
  {"name":"pocket_execute","description":"Plan or actually execute an approved read-only/local computation route. Defaults to plan; explicit mode=execute calls only a bound tool.","inputSchema":{"type":"object","properties":{"route":{"type":"string"},"arguments":{"type":"object"},"steps":{"type":"array","minItems":1,"maxItems":128,"items":{"type":"object","properties":{"id":{"type":"string"},"route":{"type":"string"},"arguments":{"type":"object"},"when":{"type":"object","properties":{"$ref":{"type":"string"},"path":{"type":"string"},"equals":{"anyOf":[{"type":"null"},{"type":"boolean"},{"type":"number"},{"type":"string"}]}},"required":["$ref","path","equals"],"additionalProperties":False}},"required":["id","route","arguments"],"additionalProperties":False}},"controls":{"type":"object","properties":{"max_new_steps":{"type":"integer","minimum":1,"maximum":128},"checkpoint":{"type":"object"},"cancel":{"type":"boolean"},"outputs":{"type":"array","minItems":1,"maxItems":16,"items":{"type":"object","properties":{"name":{"type":"string"},"step":{"type":"string"},"path":{"type":"string","maxLength":512}},"required":["name","step","path"],"additionalProperties":False}}},"additionalProperties":False},"mode":{"type":"string","enum":["plan","execute"]}},"required":[],"additionalProperties":False}}
  ,TASK_TOOL
 ]
@@ -31,7 +31,20 @@ def reply(r, *, task_flows=None):
         elif method=="tools/list":result={"tools":TOOLS}
         elif method=="tools/call":
             name=p.get("name");a=p.get("arguments",{})
-            if name=="pocket_execution_routes" and isinstance(a,dict) and set(a)=={"describe_route"}:out=e.describe(a["describe_route"])
+            if (name=="pocket_execute" and isinstance(a,dict) and set(a)<={"route","arguments","mode"}
+                    and isinstance(a.get("route"),str) and a["route"].startswith("workflow.") and "arguments" in a):
+                from local_recipes import bind
+                a={"steps":bind(e,a["route"],a["arguments"]),"mode":a.get("mode","plan")}
+            if name=="pocket_execution_routes" and isinstance(a,dict) and set(a)=={"describe_route"}:
+                if isinstance(a["describe_route"],str) and a["describe_route"].startswith("workflow."):
+                    from local_recipes import describe
+                    out=describe(e,a["describe_route"])
+                else:
+                    out=e.describe(a["describe_route"])
+            elif name=="pocket_execution_routes" and isinstance(a,dict) and "local_search" in a and set(a)<={"local_search","fields","limit"}:
+                from local_discovery import find
+                from local_recipes import recipes
+                out=find(e,{"query":a["local_search"],"fields":a.get("fields",[]),"limit":a.get("limit",8)},recipes())
             elif name=="pocket_execution_routes" and isinstance(a,dict) and "intent" in a and set(a)<={"intent","routing_options"}:
                 from routing import recommendation
                 out=recommendation(e,a["intent"],a.get("routing_options"))

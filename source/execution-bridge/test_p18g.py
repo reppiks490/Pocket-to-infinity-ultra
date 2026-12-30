@@ -11,9 +11,9 @@ class CacheControls(unittest.TestCase):
   for q,o,_,_ in MATRIX:recommendation(self.e,q,o)
   first=_route_terms.cache_info()
   for i in range(20):recommendation(self.e,"unique neutral fixture "+str(i),{})
-  second=_route_terms.cache_info();self.assertEqual(first.currsize,second.currsize);self.assertLessEqual(second.currsize,1024)
-  for i in range(1500):_route_terms("inert."+str(i),"fixture description",())
-  self.assertEqual(_route_terms.cache_info().currsize,1024)
+  second=_route_terms.cache_info();self.assertEqual(first.currsize,second.currsize);self.assertLessEqual(second.currsize,8192)
+  for i in range(9000):_route_terms("inert."+str(i),"fixture description",())
+  self.assertEqual(_route_terms.cache_info().currsize,8192)
  def test_dynamic_description_and_alias_change(self):
   def noop(a,h):return {}
   e=Executor(lambda *x:self.fail("network"),approved_bindings={'demo.route':Route('custom alphabetic description','fixture','local_compute',noop,lambda a:a)})

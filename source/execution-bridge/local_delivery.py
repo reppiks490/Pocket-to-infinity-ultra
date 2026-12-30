@@ -5,6 +5,7 @@ import math
 import re
 from pocket_executor import canonical, digest, MAX_INPUT
 from security_boundary import parse_frame
+from local_office import OFFICE, MAX_PACKAGE, package
 
 
 def _fail(hint):
@@ -25,6 +26,10 @@ def inputs_from_text(goal, text, kind):
     """Decode a selected local document using explicit formats. Never infer file paths."""
     if not isinstance(text,str) or len(text.encode())>MAX_INPUT or not isinstance(kind,str):
         raise ValueError()
+    if kind in OFFICE:
+        return {"office":package(kind,text)}
+    if kind=="png":
+        return {"data":text}
     if kind=="json":
         value=parse_frame(text.encode() or b"{}")
         if type(value) is not dict:
@@ -107,25 +112,59 @@ def run_local_task(executor, message):
     """No provider permission or caller-supplied approval fields pass this boundary."""
     from task_intelligence import run_task
     try:
-        if not isinstance(message,dict) or set(message)-{"goal","inputs","text","format","mode","review"}:
+        if not isinstance(message,dict) or set(message)-{"goal","inputs","text","format","mode","review","sheet"}:
             raise ValueError()
         mode=message.get("mode","plan")
         goal=message.get("goal")
         if not isinstance(goal,str) or mode not in ("execute","plan"):
             raise ValueError()
+        provenance=None
         if {"text","format"} & message.keys():
             if "inputs" in message or {"text","format"}-message.keys():
                 raise ValueError()
             try:
-                supplied=inputs_from_text(goal,message["text"],message["format"])
+                kind=message["format"]
+                body=message["text"]
+                if (kind in ("docx","xlsx","pptx") and type(body) is str
+                        and len(body)>MAX_PACKAGE*4//3):
+                    from compact_office import compact, MAX_SOURCE
+                    if len(body)>4*((MAX_SOURCE+2)//3):
+                        raise ValueError()
+                    raw=base64.b64decode(body,validate=True)
+                    if base64.b64encode(raw).decode()!=body:
+                        raise ValueError()
+                    if len(raw)>MAX_PACKAGE:
+                        provenance=compact(kind,raw)
+                        body=provenance.pop("data")
+                supplied=inputs_from_text(goal,body,kind)
             except (ValueError,TypeError,UnicodeError,RecursionError,OverflowError):
+                if message.get("format") in OFFICE:
+                    return _fail("Use a small, unencrypted Office file. Plain XLSX, DOCX and PPTX templates can be up to 45 KiB if their checked content fits 23 KiB. ODS and ODT must fit 23 KiB.")
                 return _fail("Check the selected input format, use UTF-8 and keep inputs below 32 KiB.")
         else:
             supplied=message.get("inputs",{})
+        if "sheet" in message:
+            if message.get("format") not in ("ods","xlsx") or type(message["sheet"]) is not str or len(message["sheet"])>128:
+                return _fail("Set a sheet name only for XLSX or ODS files.")
+            supplied["sheet"]=message["sheet"]
         request={"goal":goal,"inputs":supplied,"execute_authorized":mode=="execute",
                  "permissions":{"allow_public_reads":False}}
         if "review" in message:
-            request["reviewed_workflow_sha256"]=message["review"]
-        return run_task(executor,request,mode,local_delivery=True)
+            if provenance:
+                prior=run_task(executor,{**request,"execute_authorized":False},"plan",local_delivery=True)
+                pin=prior.get("workflow_sha256")
+                if (prior.get("status")!="TASK_PLANNED" or not pin or
+                        message["review"]!=digest({"plan":pin,"source":provenance["source_sha256"]})):
+                    return _fail("This file or workflow differs from the reviewed request. Review again.")
+                request["reviewed_workflow_sha256"]=pin
+            else:
+                request["reviewed_workflow_sha256"]=message["review"]
+        result=run_task(executor,request,mode,local_delivery=True)
+        if provenance:
+            result["import_receipt"]=provenance
+            if result.get("workflow_sha256"):
+                result["review_sha256"]=digest({"plan":result["workflow_sha256"],"source":provenance["source_sha256"]})
+            result["findings"]=provenance["notices"]+result.get("findings",[])
+        return result
     except (TypeError,ValueError,RecursionError,OverflowError):
         return _fail("Use a local task goal and a single input format.")

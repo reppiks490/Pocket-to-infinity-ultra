@@ -1,0 +1,394 @@
+{
+  "archive_sha256": "6ce5acd3d49c89a8343304a7a1810e4e05fd8d076f941b1629f9743b3d6ec4f8",
+  "format": "pocket-named-workflows-1",
+  "public_calls": 0,
+  "recipes": [
+    {
+      "plan_sha256": "2a2bbeb2f7234f4b8c520756406f71deb9e08db57bffa6ad0339d397129841c8",
+      "result_sha256": "93f6bd4bdc8410cfdb43897078bbfd0993010bb30b7816611249fc1c997e26e0",
+      "route": "workflow.csv_excel",
+      "steps": [
+        {
+          "route": "data.csv_parse",
+          "sha256": "d63edb6d60d9880a9aa124a2793fd3acb5adc08a80c1fe89c4d612bcaabea939"
+        },
+        {
+          "route": "doc.xlsx_create",
+          "sha256": "0751919b328923b5df61ed5e258732c428395e65cc30076e1dc88be4d8ad54df"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "2b97ad68d55221cce72036d46160f4cd291ca9e494f7675b267ba22679552634",
+      "result_sha256": "6a0bf1d24527da35e4a8faf65b85c25e922f1bc6840b41c753bd0f8430a333f1",
+      "route": "workflow.csv_report",
+      "steps": [
+        {
+          "route": "data.csv_parse",
+          "sha256": "052cdbd66fc8f2b6fce2e84879608638606ddca20bf5b2d4a339de2274b611ca"
+        },
+        {
+          "route": "data.cast_columns",
+          "sha256": "d0f35fe4c67cb2e9c8a898964e32c312370195c1a0b129265e4cdaa5e6ffa432"
+        },
+        {
+          "route": "data.aggregate",
+          "sha256": "589b0027442a824f94d068b1732e23b939a7ccd45888d359f0adf14d8acd00b7"
+        },
+        {
+          "route": "doc.web_table",
+          "sha256": "ba6a78b7f157cc8a83c06023682ebb30a82866604bbd046ecba8070fc92929e5"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "dc447677d82419b31581e83ee5d365c8a25d57db779bfedd88570b7dc70c1712",
+      "result_sha256": "fdc9d7563fac2902af8ba72b85ec80bcf4ab36a49e8628d6bcf66510b41dd845",
+      "route": "workflow.code_inventory",
+      "steps": [
+        {
+          "route": "source.python_imports",
+          "sha256": "efe33b0788d783d6184638d7734afe4894023507e872f45e712adbb760876356"
+        },
+        {
+          "route": "doc.xlsx_create",
+          "sha256": "b1c20db0d4071c40d5d7e50a687bcfb33f9b993534adecb9e8fd194a777184fe"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "5507c2e75542449462d0854023364d82b56dec57e205526c08b592ba933a043e",
+      "result_sha256": "3426cbc64c72b3a11710f1e7e91b54cc059630758808998d22b539f41e6fee18",
+      "route": "workflow.swatch_book",
+      "steps": [
+        {
+          "route": "palette.gradient",
+          "sha256": "3718e66c3dbf418e9dba977f07f5baf6edb3fb251ec1bd389808b305c042e8f0"
+        },
+        {
+          "route": "palette.ase",
+          "sha256": "bcc8cf1a2dcd88748dfcd76098973cff703e43e7926c2467e28d19a91eaba0e0"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "d13a4f6343c94f46616fd5c1eaf5b27f5450dad8b156be78486fa74a5c089400",
+      "result_sha256": "a492f29d61d704f1875cbb688d64ae5c2556ac213f169ae172dfd026b5ee9173",
+      "route": "workflow.notes_brief",
+      "steps": [
+        {
+          "route": "retrieve.summarize",
+          "sha256": "e0f21016b64799a399c310244886cd0de57a46f0c2e88a9758078291be84e451"
+        },
+        {
+          "route": "doc.docx_create",
+          "sha256": "21c5117d81dca01722f8f58339794bdfabbdac3c3148667b3b315f60fa6b6f28"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "46c6942aa9a5e5710588bfed7ae183bbc3064079f9833cae0b6eb20ec91d5fc3",
+      "result_sha256": "cb57c8cd5b826c3f538af54425eacd203074a656aab422e564b818d07a780357",
+      "route": "workflow.code_review",
+      "steps": [
+        {
+          "route": "rea.source",
+          "sha256": "52f1936d9af6f60490d6325f682715fadeea1a2d6018107afbb37c5669692048"
+        },
+        {
+          "route": "source.python_signatures",
+          "sha256": "431e5fd20fda9c9da89810d774d41c98dec615d75ea3fe96b7ee8f62e167c8f9"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "9e8dadceb7ef4e7f52e7bc867bb48007ff08b8143f356fa4e3e4c72ccb17ba92",
+      "result_sha256": "38f7f3dbfae7036ae5397b28ce87857695d5712d518f9f996b92a6ca7e2687d9",
+      "route": "workflow.stock_policy",
+      "steps": [
+        {
+          "route": "math.summary",
+          "sha256": "dcfa6e645e9270caf29d452b259c2bdb24a21b7f869155257c4b5f94a2a9d662"
+        },
+        {
+          "route": "stock.reorder_point",
+          "sha256": "8c643699aa583953d70f67f49f8441d4ce8554a52f3b4dbf4dfb4d0dc2eedca3"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "9de432d967f46c5f44ec308456deb94bb124a723596c84a358e430b7df6adbee",
+      "result_sha256": "ee6fba15a92dfe20e7c93a430e6a04090d900681414597164a2d0b2f74943976",
+      "route": "workflow.sheet_plan",
+      "steps": [
+        {
+          "route": "layout.nest",
+          "sha256": "3b606dab2187b77ad3e63af840fe0b86495aeff07cc352253b3c13d02de29e67"
+        },
+        {
+          "route": "layout.sheet_svg",
+          "sha256": "7dee0579ad3121aa8f7a03c40f112d4f5782ed086e45f619834e0dfb006d9349"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "94c22f22f5a3ad181d1c849eea4a4ff7a3caaf6a829dde3f05ca06fa675414dc",
+      "result_sha256": "ec27bb59aab8b880793cd3432443e93d6fc5dab8bd558ee5d594ec818a1cb4a3",
+      "route": "workflow.carton_plan",
+      "steps": [
+        {
+          "route": "layout.cargo",
+          "sha256": "5f7cc9120d0921419d1f43e5f78a12728224a29f6eb09ac4f65b74b8a0b1d959"
+        },
+        {
+          "route": "layout.cargo_svg",
+          "sha256": "39e855aa164d6e9c64dd26d7071ef4e7ad51b4388f49572c297e6142e051d688"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "9745149ab54816b8b86e911eac09bd72116b6524270cf49a0e5ceb1b91710390",
+      "result_sha256": "35be13af73ef9189e543f0d44752bff53af07b30a50919fe26509f47ee903012",
+      "route": "workflow.cluster_quality",
+      "steps": [
+        {
+          "route": "learn.kmeans",
+          "sha256": "0986acb1590ff2b499ebc13c37f9c76158c886f49280402e3db4d6db83b6ec5f"
+        },
+        {
+          "route": "learn.silhouette",
+          "sha256": "bc58502553c81aac3ba2494bc15f6b512b633750b9950ffd72ba9fcbfae5a160"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "de436d0c891bf1a378917bbbf95ecfff9fb5c4586e6c3c5f40e501ece44e41d0",
+      "result_sha256": "c583269edcba6581d79d553748fe89801a2ac87f6956194709829c94c33b4ef0",
+      "route": "workflow.csv_heatmap",
+      "steps": [
+        {
+          "route": "data.csv_parse",
+          "sha256": "6d3c32ccdbfd95db50cbcb74b0ffd4140de675e7e992e6e5060b739cc873abba"
+        },
+        {
+          "route": "table.normalize",
+          "sha256": "be9225689744937e4d39883e7d88a76809cbbefb56268892a2ec0e6f7f7daadc"
+        },
+        {
+          "route": "table.pivot",
+          "sha256": "9fd1bf3261c84cc2b2e0d12f13776e93deb2cc44f5ac3748054e276152ffc3a7"
+        },
+        {
+          "route": "plot.heatmap",
+          "sha256": "0300ec7a415f3bed42e95eddcab47f2795e88e0c254ebddc1aeb343c81353f3b"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "877dd2773dc715b6b5d1cb5c2b3228f0d93d5d8209c4d3b4960c2f88d9937c19",
+      "result_sha256": "4608fd329c757754adc10e571a82b1551b62c1811dd0dbcb547e29b9e021617e",
+      "route": "workflow.csv_crosstab",
+      "steps": [
+        {
+          "route": "data.csv_parse",
+          "sha256": "6d3c32ccdbfd95db50cbcb74b0ffd4140de675e7e992e6e5060b739cc873abba"
+        },
+        {
+          "route": "table.normalize",
+          "sha256": "be9225689744937e4d39883e7d88a76809cbbefb56268892a2ec0e6f7f7daadc"
+        },
+        {
+          "route": "table.pivot",
+          "sha256": "9fd1bf3261c84cc2b2e0d12f13776e93deb2cc44f5ac3748054e276152ffc3a7"
+        },
+        {
+          "route": "doc.xlsx_create",
+          "sha256": "332faa6839414079176b5d4583fff36659df6d935633ac2a4fd71a29aca12015"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "180ed6435fb27c1d706155cc45ad76569028bd44c8404b0c6e8e2d965b65d0aa",
+      "result_sha256": "5fe36aeb8aab63861241c4c0befb1fa2bc805caf5e49f93c4e6f72459a08848f",
+      "route": "workflow.monthly_report",
+      "steps": [
+        {
+          "route": "data.csv_parse",
+          "sha256": "3baf2e8219af979d05433f739b137fd4c7252d3ff8f5277c97581d512a25398c"
+        },
+        {
+          "route": "table.normalize",
+          "sha256": "d9e8ebf775c6e4452125a43679bb7e3decf3d7b43975fabcf5578142c0ce6c1c"
+        },
+        {
+          "route": "table.summarize",
+          "sha256": "97797eebc6917018c9a89e50e2c3076cd0e40e8b00641549c48b1f8c23b92256"
+        },
+        {
+          "route": "doc.ods_create",
+          "sha256": "19c888c57477df1281c157d7292c11717121dba9730bde08f8dea259746081b2"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "34261ff8a6738231b4787948cad6fcd4b7c140462c8414785fe19bcb7dc0985c",
+      "result_sha256": "3dc5f1a17b2b9097beb8a975d6011cff958382b5d7cd93fb9e85042f7b07dbe4",
+      "route": "workflow.audit_records",
+      "steps": [
+        {
+          "route": "table.quality",
+          "sha256": "bcb790c0a60d0f4596ae8af73adb8185d06fc2cd0a553812db9561b955329405"
+        },
+        {
+          "route": "doc.delimited_file",
+          "sha256": "530c82ddfb794670f298a1f8971a81ed7e582a9a2866ff513c60b5c68d8d3c0b"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "d9bf9eec5d3f96bdb870bb0a99d628bd7dc21753f67bbb5272b7ecc2bd5510dd",
+      "result_sha256": "1e483cd451ffe05fdd485e9dd13aedbcb3c7b1dd6f5b121b0b4870bcb560cfde",
+      "route": "workflow.variance_sheet",
+      "steps": [
+        {
+          "route": "table.reconcile",
+          "sha256": "bf0d58591ee6a6da4299a767e7655a21a9c4684a8c0e1fe25a952ab0b3f0df56"
+        },
+        {
+          "route": "doc.xlsx_create",
+          "sha256": "d53fcfbb137e6ae10e172f8736aa0b93a393ef218fec8f88bbbdbd5ede76431d"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "24e1bfb9111c4a52fbbb60ea1c397b5cfe1a30cb372bc2672efa579e5dc5ebb0",
+      "result_sha256": "3bfdc1226ec484a371458b8ac727e90e0d8d91a7adce2de428c0204a51d84c7d",
+      "route": "workflow.enrich_orders",
+      "steps": [
+        {
+          "route": "table.join",
+          "sha256": "7d76465583a804ddd824cdaa687d58a7691a204029a8555abf49906f081c6e51"
+        },
+        {
+          "route": "doc.markdown_table",
+          "sha256": "bb3aa853ded05ea072a0078477e445d36be8427196418ef3325f0191af26c7a9"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "0296d7011bdf3260a52a980b0ccf60ffcc56b67e9adb04489963e37de518b7de",
+      "result_sha256": "32c194432d6ec3d777974a514db19b1ffd38687d56fba175ba06887b705deb20",
+      "route": "workflow.pendulum_lab",
+      "steps": [
+        {
+          "route": "dynamics.pendulum_motion",
+          "sha256": "0147351fdb595721a5ef4c1c4633e726a9ba280783195182c3c3e84f04374eea"
+        },
+        {
+          "route": "dynamics.phase_svg",
+          "sha256": "e5461626a9789a41278c88a4e0597db613fd827a0e92088f2fcf8bca1a5c2d58"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "9cc178cec529b531d4c4f20a7d531fadc9692589ce45d8ea06b3c507ac657e2e",
+      "result_sha256": "fd4b578a0c51cd83b2ee9eb66a868d8f2986a1a74b3077b955d86b8968a65d3d",
+      "route": "workflow.solar_ledger",
+      "steps": [
+        {
+          "route": "dynamics.solar_collector",
+          "sha256": "2a2ab33beb17076a114b1d1ed260820811595dd2977af861b1e1f76ed562408b"
+        },
+        {
+          "route": "doc.xlsx_create",
+          "sha256": "0102568b7cc6d82ae7380e8463bd4ebadf43f4660851cce88a2539cfbfd22acc"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "8d11e938770e8c64f67b087b089097b3637762d81c73908821103de10b44d007",
+      "result_sha256": "91d3ee6d80596aae919a0c6ece29dc24afbd68504bc38c41cbd33ee6306fd0d4",
+      "route": "workflow.orbit_plot",
+      "steps": [
+        {
+          "route": "dynamics.binary_orbit",
+          "sha256": "0da40a4ef774acc2a05cbd85dfe27c5cd0a13c1bc4a777f1386c50f66c781b5f"
+        },
+        {
+          "route": "dynamics.phase_svg",
+          "sha256": "59de58e3aeb9dae904d4cb5775cf26c8a30f67fa59c804da376ee29e4c5b754d"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "37c586bb6c9d7f6286f1e12f59f2a62b3f4de9b50f2c9d76e36a125b655edfd2",
+      "result_sha256": "312d5638858fcbc3796155019f16cb5cf1f7479f299c07d8ecdb3d136202e196",
+      "route": "workflow.water_budget",
+      "steps": [
+        {
+          "route": "dynamics.reservoir",
+          "sha256": "94e65bdd6e6e348a4835840ce52b3dc412241e29001b71e6b1d999df0a7ae8c5"
+        },
+        {
+          "route": "doc.delimited_file",
+          "sha256": "0532d62b00bf8fccb26689de6a097c4756200811379fad259c1e9b320bcd8fa4"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "0ce452c2d5bf3d2767607a71adfcf68dc17fe977d920495b1aa9dc01e2343410",
+      "result_sha256": "121e7352b558481c44d8f496795d723df1a8c384b3741fd487151360e81d80ac",
+      "route": "workflow.evidence_digest",
+      "steps": [
+        {
+          "route": "knowledge.focused_digest",
+          "sha256": "4dfd00401d815e931980adfb539a1a8a9c9817310be4d3592ef5a66a74840d8b"
+        },
+        {
+          "route": "knowledge.verify_citations",
+          "sha256": "7bf91f6db5218733545bcd2ba52826ece8cc9dd534ca8f7a328335dcee067a73"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "565f0cb82a06ad847d7f143f62cd71943ca8d0a6346d8219978f1861b575e420",
+      "result_sha256": "3019337be75f23c2e1e6479834e0d4f52bb9deacae611d0fef3dba65530f3f9d",
+      "route": "workflow.pixel_vector",
+      "steps": [
+        {
+          "route": "raster.quantize",
+          "sha256": "e28144d6803d1211db61c893cbd8a0bed985816c4cacea274eba295d80f6cecd"
+        },
+        {
+          "route": "art.trace_svg",
+          "sha256": "580c09c2be22faa8e67d6267d085cb4bd261af53e275802658cb39a86173577d"
+        }
+      ]
+    },
+    {
+      "plan_sha256": "b0b92390651158127ca5e9e3a01a37399e9c50737096c10dfaf39aa64b0cfb6a",
+      "result_sha256": "91cc2b94e3196d0a1a6ec049804068ce6a4dfc3d1b5549c0b89353a60ad42a33",
+      "route": "workflow.stitch_sampler",
+      "steps": [
+        {
+          "route": "raster.quantize",
+          "sha256": "e28144d6803d1211db61c893cbd8a0bed985816c4cacea274eba295d80f6cecd"
+        },
+        {
+          "route": "art.cross_stitch",
+          "sha256": "2baa49204d4a855de1bd9849d6140e765e1f6e445d00f8f6966d361f4c571569"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "artifact_bytes": 596,
+    "artifact_sha256": "48f9a9da716fbabefdf045bf8c08ea0334ccc908ce3d0cfae483d5b89778fdd8",
+    "local_search": "PASS",
+    "mcp_calls": 71,
+    "portable_cli": "PASS",
+    "receipts": 54,
+    "recipes": 23,
+    "steps": 54
+  }
+}

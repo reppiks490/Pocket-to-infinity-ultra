@@ -6,14 +6,14 @@ This is a local development checkpoint from the consolidated Pocket v0.22.0 arch
 
 | Revision | Value |
 |---|---|
-| Current local Git commit | `8a25273c9d6dd5172c7ab46d2437d10620a73fc1` |
-| Git tree, reproducible from source/ | `2b5dede6ce1f49ca23ba760a9829938e42f8cd74` |
+| Current local Git commit | `7e23b4a848c1e118496705f7aa893b880e3258b7` |
+| Git tree, reproducible from source/ | `1a2e5d238a0c54cfe098bf0ad880934989623108` |
 | Source ZIP, 50,468,112 bytes, SHA-256 | `10c5495176b283df0315601e4d0dd10d20eaf055b2d300cfee09ca330ef25a13` |
 | Original source file manifest SHA-256 | `3535da7ed433e1267d86899c948e87cc2f9199e2239171f49a83f92cbe1e748e` |
 | Original portable ZIP SHA-256 | `6a6150640e2f6fd649e450e98b1b944b1ce1c52a4718d85829e12aa675ce360b` |
 | Local privacy-safe import | `a329e65703266c3d4915046a6275e4b3ec2aca3c` |
 | Previous forward handoff | `2eee3d072f6bf4965079fe00dfe7e2759d19b049` |
-| Checkpoint in UTC | 2026-12-29T10:32:46+00:00 |
+| Checkpoint in UTC | 2026-12-29T16:00:41+00:00 |
 
 ## Open Pocket
 
@@ -29,6 +29,7 @@ This is a local development checkpoint from the consolidated Pocket v0.22.0 arch
     python3 -I -B Pocket.py --describe terrain.contour_svg
     python3 -I -B Pocket.py terrain.contour_svg --example --out map.svg --receipt map.json
     python3 -I -B Pocket.py workflow.csv_excel --example --out example.xlsx
+    python3 -I -B Pocket.py workflow.csv_heatmap --args '{"text":"Shop,Month,Units\nA,May,14\nB,May,9","types":{"Units":"number"},"index":["Shop"],"column":"Month","value":"Units"}' --out heat.png
     python3 -I -B Pocket.py --goal "Turn this CSV into Excel" --format csv --input input.csv --out report.xlsx
     python3 -I -B Pocket.py rea.tool_bundle --args '{"route":"layout.nest"}' --out layout.nest.pyz
     python3 -I -S -B layout.nest.pyz --example
@@ -41,8 +42,9 @@ The full project under `source/` is authoritative. The original runnable package
 
 - Check a separate checkout with `python3 -I -B VERIFY.py --compare /path/to/other/source`.
 - To create a separate candidate folder, add `--stage /new/path/merge-review`. The path must be new and outside both trees. The command reads only the relevant source paths and never modifies the compared checkout. Review `report.json` and `ready/`. Manually reconcile all files listed under `review` with both versions and the corresponding original. Keep the other sessions' unrelated additions.
+- For disjoint text edits, the POSIX helper also offers a conservative draft. Run `python3 -I -B source/scripts/stage-merge.py --compare /path/to/other/source --stage /new/path/merge-review` from a complete extracted handoff. It verifies the whole release, requires recognizable source, scans changed tracked files, and writes clean files under `ready/`. Nonoverlapping, unambiguous text combinations go under `merged-review/` for inspection. Conflicts, binary files, missing tracked paths, links and uncertain repeated-line edits go in `manual`. No candidate is applied to the checkout.
 - `merge/CHANGES.json` contains the before, sanitized-before, prior-forward and after SHA-256 values. `merge/overlay.zip` is the complete post-change content of each listed file. Only apply the entire overlay directly to a fresh copy of the known starting version. There are no deletion entries.
-- The packaging check verified that merging against all 1006 nonprivate original source files produces the exact source map. It also replayed the overlay against the sanitized baseline and matched all 1298 files. Keep this archive unchanged for verification. Work in a separate copy.
+- The packaging check verified that merging against all 1006 nonprivate original source files produces the exact source map. It also replayed the overlay against the sanitized baseline and matched all 1319 files. Keep this archive unchanged for verification. Work in a separate copy.
 - Resolve changes to `execution-bridge/lab_core.py`, the task planner, launcher, portable UI and build scripts together. Confirm that route names are unique. No deployment is included in these steps.
 
 ## Reconciliation and evidence
@@ -50,19 +52,21 @@ The full project under `source/` is authoritative. The original runnable package
 | Scope | Verified result |
 |---|---|
 | Original portable contracts | All 720 preserved, including 484 local and 236 public reads |
-| New distinct registered local operations | 654 |
-| Portable local executions | 1138 |
-| Linux local executions, bundled Python | 1138 |
-| Offline Chromium with bundled Python | 1138 of 1138 |
-| Exact browser and desktop result digest matches | 1131 |
+| New distinct registered local operations | 665 |
+| Portable local executions | 1149 |
+| Linux local executions, bundled Python | 1149 |
+| Offline Chromium with bundled Python | 1149 of 1149 |
+| Exact browser and desktop result digest matches | 1142 |
 | Fast JavaScript subset | 509 |
-| Independently invoked Python zipapps | 642 |
-| Local composed workflows | 10 |
-| Ask Pocket UI task runs | 38 |
+| Independently invoked Python zipapps | 653 |
+| Local composed workflows | 23 |
+| Ask Pocket UI task runs | 42 |
+| Named workflows, verified through MCP and the portable CLI | 23 |
+| Independent Office exchange cases | 19 total, 16 matched |
 | Public reads, planned only | 236, zero live requests |
-| Total portable contracts | 1374 |
+| Total portable contracts | 1385 |
 | Original hosted route inventory | 720 |
-| Python regression suite | 3327 run, 1 skipped, 0 failures |
+| Python regression suite | 3394 run, 1 skipped, 0 failures |
 
 Each supported runtime and standalone form overlaps the same underlying operations. Workflows, duplicate calls, external plans, sources and examples are excluded from the unique local count. Invocation checks use examples and known-answer subsets. They do not prove correctness for every input. `evidence/portable.json` and `evidence/linux.json` contain per-route results. `evidence/infinity-browser.json` lists numerical differences, failures, network observations and restart checks. The browser comparison uses relative tolerance 1e-8 and absolute tolerance 1e-9. The normalized adaptive-solver error diagnostic has absolute tolerance 1e-7 and must remain within its acceptance limit. Generated file bytes were independently checked. Browser and desktop comparisons used Chromium at desktop and phone widths. No physical iPhone was tested.
 
@@ -72,7 +76,7 @@ The independent reference checks covered 573 input cases. The rank convention pr
 
 - Pocket's Galaxy, Star Atlas, mission and Studio sources, creative assets, schemas and previous controls.
 - Typed local tools, bounded workflows, task and source discovery, data analysis, scientific computations, scheduling, software inspection, Earth and sky models, study aids, editable presentations, vector artwork, spreadsheet formulas and analytical reports.
-- An offline Workbench with Ask Pocket, local file input, receipts, one-file downloads, request restoration and interrupted browser worker recovery. The native Office import tools read small DOCX, PPTX, XLSX, ODT and ODS packages. The 32 KiB request ceiling allows a compressed input of just under 24 KiB. Formulas are inert on import.
+- An offline Workbench with Ask Pocket, intent-ranked tool suggestions, named workflow forms, Office import previews, hash receipts, local file downloads, saved requests and interrupted browser worker recovery. The browser, desktop and CLI accept Office inputs. Direct reader packages are limited to just under 24 KiB. A separate, strict local preprocessor admits DOCX, PPTX and XLSX files up to 45 KiB when it can validate and remove unused template parts while preserving readable text, slides, notes and cells. ODS and ODT retain the direct 24 KiB limit. Formulas are never evaluated. The original-file SHA-256 and reduced reader payload size are returned in the import receipt. The independent exchange suite checked the emitted files with separately installed libraries and synthetic input fixtures.
 - REA reference audits and 35 individually pinned selected-source packages. See `source/portable/REA/upstream` for exact pins, original notices, source file identities and binding scope. These are selected files. A matching local algorithm does not mean an entire upstream application was bundled or executed. Reference-only entries stay uninstalled. Review licenses before redistribution.
 - Self-contained runtime resources, browser notices under `source/browser-runtime/`, Debian runtime notices, original software attribution, tests and examples. `DEPENDENCIES.json` records installed verification dependencies. The supplied local HTML has no network requirement for its engines. Material under its original licenses retains those terms.
 
@@ -82,15 +86,15 @@ One local intent classifier with 18 native operations attempted 36 authored task
 
 | Host | Verified answers | Pocket alone | Failures | Median cold time | Stops respected |
 |---|---|---|---|---|---|
-| Local host alone | 22/36 | – | 14 | 109 ms | 5/5 |
-| Host plus 720 | 26/36 | 17 | 10 | 940 ms | 4/5 |
-| Host plus this release | 34/36 | 29 | 2 | 1356 ms | 5/5 |
+| Local host alone | 22/36 | – | 14 | 83 ms | 5/5 |
+| Host plus 720 | 26/36 | 17 | 10 | 748 ms | 4/5 |
+| Host plus this release | 36/36 | 32 | 0 | 1115 ms | 5/5 |
 
-The run used zero paid or live provider calls. This authored comparison used no hosted language model. It is a development test with cold launches and competing verification work on the machine. See `evidence/comparison.json` and `source/benchmarks/MEASURE.md` for the individual results, accuracy, timing and limitations.
+The run used zero paid or live provider calls. This authored comparison used no hosted language model. Its questions and known gaps informed this development, so the replay is not a blind holdout estimate. Cold timings were measured with other verification jobs running. See `evidence/comparison.json` and `source/benchmarks/MEASURE.md` for individual results and limits.
 
 ## Remaining scope
 
-Credentials, private projects, connector exports, original hosting config, Git metadata, build caches and unrelated session archives are excluded. The full hosted worker retains the original 720 routes. External connectors still need authorization and a compatible host. Large Office archives, unrestricted code execution, unlimited provider access and automatic publication are outside this checkpoint.
+Credentials, private projects, connector exports, original hosting config, Git metadata, build caches and unrelated session archives are excluded. The full hosted worker retains the original 720 routes. External connectors still need authorization and a compatible host. Office packages over the documented input limits, unrestricted code execution, unlimited provider access and automatic publication are outside this checkpoint.
 
 ## Rebuild and repeat
 
@@ -115,6 +119,8 @@ Use an isolated copy of `source/` on Debian 13 amd64. Set POCKET_BASELINE to the
     python3 -I -B scripts/check-everywhere.py
     python3 -I -B scripts/check-infinity.py
     python3 -I -B scripts/check-ask.py
+    python3 -I -B scripts/check-named.py
+    python3 -I -B scripts/check-exchange.py
     python3 -I -B benchmarks/measure-pocket.py --baseline "$POCKET_BASELINE" --archive build-galaxy/pocket.zip --output build-galaxy/evidence/comparison.json
 
 Use separate development copies for verification and edits. Runtime result IDs, timestamps, elapsed times, screenshots and system library minutiae can change. The source identity and original checksums are the merge anchors. A local SHA-256 list detects byte changes and is not a signed publisher identity.
@@ -167,10 +173,22 @@ Use separate development copies for verification and edits. Runtime result IDs, 
 - `ce5df5520c8bf8035bfbc5047d1f46aa637764c2`  Build versioned source and runtime handoffs, run isolated verification and replay clean merges before exporting
 - `209a14b76503725159f1c970ee2d5855c5fa87c8`  Measure answer quality, safety, cold latency and failures for three reproducible offline hosts
 - `8a25273c9d6dd5172c7ab46d2437d10620a73fc1`  Bind benchmark evidence to both archives and recheck scores in handoff verification
+- `eade3fd690e36c0b7fc6b60cf50f1aade4ffe79c`  Connect native Office inputs, nine relational operations, guarded delimited exports and verified conversion plans
+- `5efd0aae5af0e3fb9b8a99b2a12e46dd407a0448`  Open and preview local Office files, reuse verified downloads, and bound tabular result sizes
+- `1ee0012e8a88372d11570d5dbb37d1182c47ec6f`  Ground grouped, weighted and spreadsheet requests in the supplied data and reject ambiguous measures
+- `226e4bfa5e37e6d1b7437af778d3212bb2355345`  Rank real local tools from intent and field names across CLI, browser, desktop and MCP
+- `79b0e39a71619cd8a7c2f04e523bddb55fad163b`  Offer opt-in task suggestions and local typo recovery without dispatching a search result
+- `e9d29aca97a4949ec52fe561d97b015b3cae9478`  Make 23 guarded workflows callable by name with typed flat arguments and checked step templates
+- `e78ca0c941ae669c2b0f1b32f641b58df9441c2c`  Verify Office interchange with independent readers and stage disjoint recipient edits for manual approval
+- `e0cfc05819c20814020eb0ed0df0e6e2e7d51646`  Import verified Office documents and raster images through bounded local workflows
+- `3be1233a4c3159ec46b44f2416fb16bca7697680`  Reconcile named workflow and document exchange evidence in exports
+- `f2a29d8ba8f79c2f42faff9378d649efb94b09b2`  Wire portable PNG to editable SVG workflows
+- `dc13dfb0fbc2c2a1794c406cd2b09feb2b04be76`  Preserve task choice when opening PNGs
+- `7e23b4a848c1e118496705f7aa893b880e3258b7`  Escape JSON in generated handoff examples
 
 ## Changed files
 
-The 316 paths below include 24 modifications and 292 additions compared with the master source after excluding its private host binding. The machine-readable list also records hashes for the changes made that protect local hosting data.
+The 339 paths below include 26 modifications and 313 additions compared with the master source after excluding its private host binding. The machine-readable list also records hashes for the changes made that protect local hosting data.
 
 - `.gitignore`
 - `.openai/hosting.example.json`
@@ -199,12 +217,14 @@ The 316 paths below include 24 modifications and 292 additions compared with the
 - `browser-runtime/notices/zlib-LICENSE.txt`
 - `browser-runtime/pyodide-0.29.3.tgz`
 - `browser-runtime/worker.js`
+- `execution-bridge/compact_office.py`
 - `execution-bridge/evidence_manifest.py`
 - `execution-bridge/lab_archive.py`
 - `execution-bridge/lab_artstudio.py`
 - `execution-bridge/lab_capsules.py`
 - `execution-bridge/lab_colorwork.py`
 - `execution-bridge/lab_core.py`
+- `execution-bridge/lab_delimited.py`
 - `execution-bridge/lab_dynamics.py`
 - `execution-bridge/lab_engineering.py`
 - `execution-bridge/lab_engineering_build.py`
@@ -228,6 +248,7 @@ The 316 paths below include 24 modifications and 292 additions compared with the
 - `execution-bridge/lab_mapping.py`
 - `execution-bridge/lab_operations.py`
 - `execution-bridge/lab_plans.py`
+- `execution-bridge/lab_png.py`
 - `execution-bridge/lab_presentation.py`
 - `execution-bridge/lab_rea.py`
 - `execution-bridge/lab_readers.py`
@@ -245,15 +266,23 @@ The 316 paths below include 24 modifications and 292 additions compared with the
 - `execution-bridge/lab_sheet.py`
 - `execution-bridge/lab_sky.py`
 - `execution-bridge/lab_solver.py`
+- `execution-bridge/lab_tables.py`
 - `execution-bridge/lab_terrain.py`
 - `execution-bridge/lab_transit.py`
 - `execution-bridge/lab_tree.py`
+- `execution-bridge/local_analytics.py`
 - `execution-bridge/local_delivery.py`
+- `execution-bridge/local_discovery.py`
+- `execution-bridge/local_office.py`
+- `execution-bridge/local_recipes.py`
+- `execution-bridge/local_search.py`
 - `execution-bridge/mcp_stdio.py`
 - `execution-bridge/pocket_executor.py`
+- `execution-bridge/routing.py`
 - `execution-bridge/task_app.html`
 - `execution-bridge/task_cli.py`
 - `execution-bridge/task_intelligence.py`
+- `execution-bridge/test_compact_office.py`
 - `execution-bridge/test_coverage_matrix.py`
 - `execution-bridge/test_lab_archive.py`
 - `execution-bridge/test_lab_artstudio.py`
@@ -266,17 +295,25 @@ The 316 paths below include 24 modifications and 292 additions compared with the
 - `execution-bridge/test_lab_knowledge.py`
 - `execution-bridge/test_lab_layout.py`
 - `execution-bridge/test_lab_mapping.py`
+- `execution-bridge/test_lab_png.py`
 - `execution-bridge/test_lab_presentation.py`
 - `execution-bridge/test_lab_readers.py`
 - `execution-bridge/test_lab_science.py`
 - `execution-bridge/test_lab_sheet.py`
 - `execution-bridge/test_lab_sky.py`
 - `execution-bridge/test_lab_solver.py`
+- `execution-bridge/test_lab_tables.py`
 - `execution-bridge/test_lab_terrain.py`
 - `execution-bridge/test_lab_transit.py`
 - `execution-bridge/test_lab_tree.py`
+- `execution-bridge/test_local_analytics.py`
 - `execution-bridge/test_local_delivery.py`
+- `execution-bridge/test_local_discovery.py`
+- `execution-bridge/test_local_office.py`
+- `execution-bridge/test_local_recipes.py`
+- `execution-bridge/test_local_search.py`
 - `execution-bridge/test_mcp_stdio_launch.py`
+- `execution-bridge/test_p18g.py`
 - `execution-bridge/test_universe.py`
 - `galaxy/app.js`
 - `galaxy/browser-files.js`
@@ -458,8 +495,10 @@ The 316 paths below include 24 modifications and 292 additions compared with the
 - `scripts/check-atlas-browser.py`
 - `scripts/check-atlas.mjs`
 - `scripts/check-everywhere.py`
+- `scripts/check-exchange.py`
 - `scripts/check-galaxy.mjs`
 - `scripts/check-infinity.py`
+- `scripts/check-named.py`
 - `scripts/check-pocket.py`
 - `scripts/check-reference.py`
 - `scripts/check-standalone.py`
@@ -474,6 +513,8 @@ The 316 paths below include 24 modifications and 292 additions compared with the
 - `scripts/pack-infinity.py`
 - `scripts/pack-linux.py`
 - `scripts/python-3.13.5-licenses.txt`
+- `scripts/stage-merge.py`
+- `scripts/test_stage_merge.py`
 - `scripts/validate-artifact.mjs`
 - `scripts/verify-handoff.py`
 - `verification/atlas-browser.log`
