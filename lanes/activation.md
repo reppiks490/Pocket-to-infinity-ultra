@@ -6,3 +6,6 @@ no-wheel, timesfm weights license, barter-rs study-only, mlfinlab
 proprietary, evilginx2 never. Protocol: quarantine -> static inspect ->
 pinned isolated venv -> offline synthetic smoke -> scrubbed env -> flip
 only on PASS. Receipts in reports/REPORT-ACTIVATION-*.md.
+
+## Update 2026-12-30
+U3 done 17/20 PASS, invocable 2,029. Next T-015 U4.
