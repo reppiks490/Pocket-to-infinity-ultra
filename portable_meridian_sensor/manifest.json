@@ -1,0 +1,129 @@
+[
+  {
+    "name": "sensor.clock",
+    "description": "Diagnose increasing supplied numerical sample timestamps, interval jitter and missing intervals; no live sensor access.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "times": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 1024,
+          "items": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0
+          }
+        }
+      },
+      "required": [
+        "times"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sensor.levels",
+    "description": "Summarize supplied numerical observations with percentiles, RMS and crest factor; no recording retrieval.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 1024,
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          }
+        }
+      },
+      "required": [
+        "values"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sensor.energy",
+    "description": "Integrate supplied toy power values over times with separate positive and negative area and gap exclusion.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 1024,
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          }
+        },
+        "times": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 1024,
+          "items": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0
+          }
+        },
+        "maxGap": {
+          "type": "number",
+          "minimum": 1e-06,
+          "maximum": 2000000000.0
+        }
+      },
+      "required": [
+        "values",
+        "times",
+        "maxGap"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sensor.clipping",
+    "description": "Find runs of supplied numeric observations at explicit low and high bounds.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 1024,
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          }
+        },
+        "low": {
+          "type": "number",
+          "minimum": -1000000.0,
+          "maximum": 1000000.0
+        },
+        "high": {
+          "type": "number",
+          "minimum": -1000000.0,
+          "maximum": 1000000.0
+        },
+        "minRun": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        }
+      },
+      "required": [
+        "values",
+        "low",
+        "high",
+        "minRun"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
