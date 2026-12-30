@@ -1,0 +1,136 @@
+{
+  "source": "cee49ec3c8f50781b9c6849ca183fe63f8c6b8e4",
+  "source_blob": "344e028e56742580bf65ddabe28f47f7ece5f6ef",
+  "scope": "Existing native IDs ported to web. Not new distinct ULTRA entries.",
+  "routes": [
+    {
+      "name": "caption.srt_create",
+      "description": "Create a bounded SubRip subtitle file from supplied plain text and millisecond cues.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cues": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "cues"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "caption.srt_read",
+      "description": "Read supplied numbered SubRip text to bounded millisecond ranges.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 40000
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "caption.webvtt",
+      "description": "Create a WebVTT track with escaped literal cue text and fixed alignment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cues": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 128
+          },
+          "align": {
+            "type": "string",
+            "enum": [
+              "start",
+              "end",
+              "center",
+              "left",
+              "right"
+            ]
+          }
+        },
+        "required": [
+          "cues",
+          "align"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "caption.retime",
+      "description": "Retime supplied SubRip captions using bounded scale and offset; no audio inference.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 40000
+          },
+          "offsetMs": {
+            "type": "integer",
+            "minimum": -360000000,
+            "maximum": 360000000
+          },
+          "scale": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "text",
+          "offsetMs",
+          "scale"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "caption.audit",
+      "description": "Audit supplied literal caption overlap, duration, line width and reading speed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cues": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 128
+          },
+          "maxCps": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1000
+          },
+          "maxWidth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "minMs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 360000000
+          }
+        },
+        "required": [
+          "cues",
+          "maxCps",
+          "maxWidth",
+          "minMs"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
