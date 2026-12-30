@@ -261,13 +261,15 @@ def check_files(directory, name, root, limit, pin=None, require_complete=False):
     """Check a separate, trusted list of individual files relative to the body."""
     require(ASSET.fullmatch(name), "use a file manifest inside --parts-dir")
     require(pin is None or DIGEST.fullmatch(pin), "invalid file manifest SHA-256 pin")
-    checks = 0
+    checks = lines = 0
     digest = hashlib.sha256()
     # Keep duplicate detection off the Python heap even for large manifests.
     with regular(directory / name) as source, closing(
             sqlite3.connect(root.parent / "checked.sqlite")) as db:
         db.execute("CREATE TABLE seen(path TEXT PRIMARY KEY) WITHOUT ROWID")
         while raw := source.readline(4352):
+            lines += 1
+            require(lines <= limit + 1024, "file manifest exceeds line budget")
             digest.update(raw)
             require(len(raw) < 4352, "oversized file manifest line")
             line = raw.decode("utf-8").rstrip("\r\n")

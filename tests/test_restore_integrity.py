@@ -78,6 +78,20 @@ class FileManifestPin(unittest.TestCase):
             result=restore.check_files(parts,"files.sha256",root,10,digest)
             self.assertEqual(result["file_manifest_sha256"],digest)
             self.assertEqual(result["listed_files"],1)
+    def test_file_manifest_comment_lines_share_bounded_budget(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            base=pathlib.Path(d);root=base/"body";root.mkdir();parts=base/"parts";parts.mkdir()
+            (root/"file").write_bytes(b"fixture")
+            entry=hashlib.sha256(b"fixture").hexdigest()+"  file\n"
+            path=parts/"files.sha256"
+            path.write_text("# comment\n"*1025+entry)
+            with self.assertRaises(restore.Refusal) as err: restore.check_files(parts,path.name,root,1)
+            self.assertIn("line budget",str(err.exception))
+            (base/"checked.sqlite").unlink(missing_ok=True)
+            path.write_text("# comment\n"*1024+entry)
+            self.assertEqual(restore.check_files(parts,path.name,root,1)["listed_files"],1)
+
     def test_cli_wrong_pin_never_publishes(self):
         import gzip, hashlib, subprocess, json
         from test_restore import tar_bytes
