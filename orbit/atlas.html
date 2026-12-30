@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pocket to Infinity • Atlas</title>
+<style>
+:root{color-scheme:dark;--ink:#f5f7ff;--muted:#adb8d0;--glass:#101629;--line:#2c3650;--cyan:#87f1df;--rose:#ffb5ac;--lilac:#c0aaff;--mono:ui-monospace,Consolas,monospace;--text:system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1340px;padding:0 clamp(14px,4vw,62px) 100px;color:var(--ink);font:15px/1.55 var(--text);background:radial-gradient(ellipse 72% 410px at 73% 0%,#281c4c88,transparent),#080b16;overflow-wrap:anywhere}
+h1,h2,h3,p,pre{margin:0}
+button,input,select,textarea{font:inherit;max-width:100%;color:inherit;background:#11172a;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:9px 13px}
+button,select,summary{cursor:pointer}
+button{font-weight:600}
+button:hover:not(:disabled),summary:hover{color:white;border-color:var(--cyan)}
+button:disabled{opacity:.55;cursor:default}
+button.strong{background:var(--cyan);color:#08151d;border-color:transparent}
+button.strong:hover:not(:disabled){color:#08151d;background:#c1fff0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+small,.sub,label{color:var(--muted);font-size:13px}
+b{font-weight:600}
+h2{font-size:21px;letter-spacing:-.03em}
+h3{font-size:16px}
+pre,code,textarea{font:13px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word}
+textarea,pre{background:#090d19;border:1px solid var(--line);padding:12px;border-radius:12px;width:100%}
+textarea{resize:vertical;min-height:116px;display:block;margin-top:6px;font-size:14px}
+pre{max-height:330px;overflow:auto;margin:10px 0}
+header,.line,.actions,.bar,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line);gap:4px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:660;letter-spacing:-.03em}
+.brand svg{width:38px}
+.tag,.eyebrow,.engine{font:11px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--cyan)}
+.tag{display:flex;align-items:center;gap:7px}
+.tag:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 9px #5dfce2}
+.hero{display:flex;position:relative;isolation:isolate;align-items:center;min-height:210px;padding:30px 0}
+h1{font:500 clamp(42px,6vw,76px)/1.06 var(--text);letter-spacing:-.065em;margin:8px 0 12px}
+.hero p{color:#c2c9df;max-width:470px;font-size:16px}
+#sky{position:absolute;z-index:-1;top:0;right:0;height:100%;width:68%;pointer-events:none}
+nav{position:sticky;top:0;z-index:5;background:#080b16ef;border-block:1px solid var(--line);backdrop-filter:blur(16px);padding:8px 0;margin-bottom:20px;gap:8px}
+nav button{background:none;border-color:transparent;color:var(--muted)}
+nav button[aria-pressed=true]{background:#20243e;color:#eee9ff;border-color:#474162}
+nav .sub{margin-left:auto}
+#counter{padding:2px 7px;background:#33344b;font:12px var(--mono);border-radius:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,39%);align-items:start;gap:24px}
+main>*{min-width:0}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 150px}
+#query{width:100%;background:#101628;font-size:16px;padding:13px 15px}
+#engine{width:100%}
+.caption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:11px 0}
+.checkbox{display:flex;align-items:center;gap:6px;min-height:36px}
+input[type=checkbox]{accent-color:var(--cyan);min-height:18px;width:18px;margin:0}
+.list{display:grid;gap:12px}
+.card,.box{border:1px solid var(--line);background:linear-gradient(110deg,#131a2d,#0f1425);border-radius:19px;padding:18px;min-width:0}
+.card{display:grid;gap:9px}
+.card .title{display:flex;align-items:center;gap:8px}
+.star{color:var(--lilac);font-size:19px}
+.card h3{font:600 15px/1.5 var(--mono)}
+.card p{color:#ccd3e5;font-size:14px}
+.engine{color:var(--lilac)}
+details{min-width:0}
+summary{padding:10px 0;font-size:14px;color:var(--cyan)}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:7px 0}
+.fields div{min-width:0;font:13px/1.6 var(--mono)}
+.fields small{display:block;margin-bottom:6px;font-family:var(--text)}
+.fields span{display:block}
+aside{display:grid;gap:14px}
+#steps{display:grid;gap:14px}
+#steps article{position:relative;border:1px solid #3a4161;background:#141a2e;border-radius:15px;padding:15px;display:grid;gap:10px}
+#steps small{font-family:var(--mono);color:var(--lilac)}
+#steps label{display:block}
+#steps select{display:block;width:100%;margin:4px 0 8px}
+#steps .plain{font-size:13px;padding:5px 10px}
+#page{margin:15px auto;width:100%}
+#status,.warn,.err{color:var(--rose);font-size:13px}
+#status{margin:8px 0}
+.ok,#status.ok{color:var(--cyan)}
+#empty{border:1px dashed #47506f;border-radius:15px;padding:28px 18px;text-align:center;display:grid;gap:8px}
+#empty svg{margin:auto;width:95px}
+#output{margin-top:12px}
+#export{display:grid;gap:10px}
+#done{min-height:20px}
+[hidden]{display:none!important}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);border-radius:30px;background:var(--ink);color:#151832;padding:10px 18px;z-index:6;text-align:center;font-weight:600;width:max-content;max-width:94%}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0}
+@media(min-width:851px){#tabs{display:none}aside{position:sticky;top:15px;max-height:calc(100vh - 34px);overflow:auto;padding-right:5px;scrollbar-width:thin}}
+@media(max-width:850px){main{display:block}body[data-tab=atlas] aside,body[data-tab=flow] #atlas{display:none}.hero{min-height:176px;padding:21px 0}.hero p{font-size:14px;max-width:73%}#sky{right:-12px;width:60%}.hero .eyebrow{font-size:10px}textarea,select{font-size:16px}}
+@media(max-width:520px){.bar{display:flex;gap:8px}#engine{width:100%;min-width:0}.box,.card{padding:15px}nav .sub{display:none}nav button{flex:1}#sky{opacity:.72;width:62%;height:82%}.tag{font-size:9px}.brand svg{width:32px}.brand{font-size:14px}.hero p{max-width:80%}}
+</style>
+</head>
+<body data-tab="atlas">
+<header><div class="brand"><svg viewBox="0 0 52 30" fill="none" aria-hidden="true"><path d="M26 15C17 2 14 3 10 4C-4 8 2 32 16 24C21 21 30 7 36 5C50-1 56 22 42 26C34 28 29 18 26 15Z" stroke="#93edde" stroke-width="3.4"/><circle cx="39" cy="5" r="4.7" fill="#c9b3ff"/></svg>Pocket to Infinity</div><div class="tag">Offline atlas</div></header>
+<section class="hero">
+ <canvas id="sky" aria-hidden="true"></canvas>
+ <div><div class="eyebrow" id="totals"></div><h1>Galaxy Atlas</h1><p>Find a tool, connect its output to the next step and save a workflow for Pocket.</p></div>
+</section>
+<nav id="tabs" aria-label="Workspace">
+ <button id="browse" aria-pressed="true">Explore</button><button id="compose" aria-pressed="false">Workflow <span id="counter">0</span></button>
+ <span class="sub">On this device only</span>
+</nav>
+<main>
+<section id="atlas">
+ <div class="bar">
+  <input id="query" type="search" aria-label="Search by route, purpose or field" autocomplete="off" placeholder="Search tools, tasks or fields…">
+  <select id="engine" aria-label="Filter by engine"><option value="">All engines</option></select>
+ </div>
+ <div class="caption"><small id="count" role="status"></small><label class="checkbox"><input type="checkbox" id="ready" checked> Available in build</label></div>
+ <div id="list" class="list"></div>
+ <button id="page" hidden>Show more</button>
+</section>
+<aside id="builder" aria-label="Workflow editor">
+ <section class="box">
+  <div class="line"><h2>Workflow</h2><span id="size" class="engine"></span></div>
+  <p class="sub">This page builds JSON locally. Pocket checks the plan before execution. Reloading clears your edits.</p>
+ </section>
+ <div id="empty">
+ <svg viewBox="0 0 100 58" fill="none" aria-hidden="true"><path d="M11 30H35Q50 30 50 16T65 2H88M50 30Q50 55 65 55H87" stroke="#687c9f" stroke-dasharray="3 3"/><circle cx="11" cy="30" r="8" fill="#7cecdc"/><circle cx="50" cy="30" r="5" fill="#cfbaff"/><circle cx="87" cy="6" r="5" fill="#cfbaff"/><circle cx="87" cy="52" r="5" fill="#cfbaff"/></svg>
+ <h3>Add the first step</h3><p class="sub">Inspect a contract or choose Add step. Examples are optional.</p>
+ </div>
+ <div id="steps"></div>
+ <section id="export" class="box" hidden>
+  <h2>Review &amp; export</h2>
+  <p class="sub">The workflow returns the final step by default. Copied and downloaded JSON includes everything you type.</p>
+  <label class="checkbox"><input type="checkbox" id="allResults"> Return all step results</label>
+  <p id="status" role="status"></p>
+  <div class="actions"><button id="save" class="strong">Save JSON</button><button id="copy">Copy JSON</button></div>
+  <details id="output"><summary>View JSON &amp; CLI commands</summary>
+   <pre id="json"></pre>
+   <small>Save as workflow.json. From the source folder, run the plan command first. Include the portable package flags for W08 routes. Review the plan and replace HASH with its digest.</small>
+   <pre>python3 -IBS pocket.py pilot plan - &lt; workflow.json
+
+python3 -IBS pocket.py pilot run - --approve HASH &lt; workflow.json</pre>
+  </details>
+ </section>
+</aside>
+</main>
+<footer class="sub">Availability reflects the build environment. Verify dependencies on the device running Pocket. This page has no execution, network or account access.</footer>
+<div role="status" id="notice" hidden></div>
+<script>
+"use strict";
+const catalog=__POCKET_ENTRIES__;
+
+const $=id=>document.getElementById(id);
+const make=(tag,text,cls='')=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;el.className=cls;return el};
+const button=(label,onClick,cls='')=>{const b=make('button',label,cls);b.type='button';b.onclick=onClick;return b};
+const pairs=obj=>Object.entries(obj||{});
+const stringify=o=>JSON.stringify(o,null,2);
+const object=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
+let steps=[],serial=0,shown=14,timer;
+function announce(msg){
+ $('notice').textContent=msg;$('notice').hidden=false;
+ clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,2400);
+}
+function galaxy(){
+ const canvas=$('sky'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!ctx||!w||!h)return;
+ const scale=Math.min(devicePixelRatio||1,2);
+ canvas.width=w*scale;canvas.height=h*scale;ctx.scale(scale,scale);
+ let seed=92;
+ function random(){seed=seed*16807%2147483647;return seed/2147483647}
+ function dot(x,y,size,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,size,0,2*Math.PI);ctx.fill()}
+ for(let i=0;i<200;i++)dot(random()*w,random()*h,random()*.93,'#cce2ff45');
+ const R=Math.min(w*.45,h*1.12);
+ ctx.translate(w*.61,h*.5);ctx.rotate(-.31);
+ for(let i=1;i<5;i++){
+  ctx.beginPath();ctx.ellipse(0,0,R*i*.24,R*i*.073,0,0,Math.PI*2);
+  ctx.strokeStyle='#adbdfe33';ctx.stroke();
+ }
+ for(let i=0;i<2200;i++){
+  const t=random(),a=t*6.2+(i%3)*Math.PI*2/3+random()*.65,r=t*R;
+  const color=i%5===0?'#8eeeeea8':i%3===0?'#a495ff9c':'#c1b0ff72';
+  dot(Math.cos(a)*r+(random()-.5)*19,Math.sin(a)*r*.32+(random()-.5)*18,random()*1.35,color)
+ }
+ const light=ctx.createRadialGradient(0,0,0,0,0,R*.48);light.addColorStop(0,'#ffffff');light.addColorStop(.1,'#e3d4ffca');light.addColorStop(.3,'#b995ff77');light.addColorStop(1,'#9f80ff00');
+ dot(0,0,R*.48,light);
+ dot(-R*.7,R*.049,4,'#99eada');dot(R*.4,-R*.08,3,'#f2deff');
+}
+galaxy();window.addEventListener('resize',galaxy);
+function tab(name){
+ document.body.dataset.tab=name;
+ $('browse').setAttribute('aria-pressed',String(name==='atlas'));
+ $('compose').setAttribute('aria-pressed',String(name==='flow'));
+ $('tabs').scrollIntoView({block:'start'});
+}
+$('browse').onclick=()=>tab('atlas');$('compose').onclick=()=>tab('flow');
+const engines=[...new Set(catalog.map(c=>c.engine))].sort();
+$('totals').textContent=catalog.length+' routes  ·  '+engines.length+' engines';
+for(const e of engines)$('engine').add(new Option(e,e));
+function describe(c){
+ const el=make('details');el.append(make('summary','Inputs & outputs'));
+ const fields=make('div',undefined,'fields');
+ for(const [label,data] of [['Inputs',c.inputs],['Outputs',c.outputs]]){
+  const section=make('div');section.append(make('small',label));
+  for(const [k,t] of pairs(data))section.append(make('span',k+((label==='Inputs'&&c.required?.includes(k))?'*':'')+' · '+t));
+  if(!pairs(data).length)section.append(make('small','Inspect in Pocket'));
+  fields.append(section);
+ }
+ el.append(fields);
+ if(c.required?.length)el.append(make('small','* Required'));
+ if(pairs(c.example).length)el.append(make('pre',stringify(c.example)));
+ return el;
+}
+function card(c){
+ const article=make('article',undefined,'card'),line=make('div',undefined,'line');
+ line.append(make('span',c.engine,'engine'));
+ const add=button(c.available?'＋ Add step':'Unavailable',()=>addStep(c),'strong');
+ add.disabled=!c.available;line.append(add);article.append(line);
+ const title=make('div',undefined,'title');title.append(make('span','✦','star'),make('h3',c.route));
+ article.append(title,make('p',c.description),describe(c));return article;
+}
+const words=s=>s.normalize('NFKC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const records=catalog.map(c=>({c,id:c.route.toLowerCase(),text:[c.route,c.description,...Object.keys(c.inputs||{}),...Object.keys(c.outputs||{})].join(' ').toLowerCase()}));
+function browse(){
+ const q=$('query').value.trim().toLowerCase(),terms=words(q).slice(0,16),engine=$('engine').value;
+ let matches=[];
+ for(const {c,id,text} of records){
+  if(($('ready').checked&&!c.available)||(engine&&engine!==c.engine))continue;
+  const score=(id===q?10000:0)+terms.reduce((s,k)=>s+(id.includes(k)?4:text.includes(k)?1:0),0);
+  if(!terms.length||score)matches.push({c,score});
+ }
+ matches.sort((a,b)=>b.score-a.score||Number(b.c.available)-Number(a.c.available)||a.c.route.localeCompare(b.c.route));
+ $('count').textContent=matches.length+' matching routes';
+ const list=$('list');list.replaceChildren(...matches.slice(0,shown).map(x=>card(x.c)));
+ if(!matches.length)list.append(make('p','Try another keyword or switch to all engines.','sub'));
+ $('page').hidden=matches.length<=shown;
+}
+for(const id of ['query','engine','ready'])$(id).oninput=()=>{shown=14;browse()};
+$('page').onclick=()=>{shown+=28;browse()};
+function addStep(c){
+ if(steps.length>=16)return announce('Limit reached. Remove a step first.');
+ const placeholder=Object.fromEntries((c.required||[]).map(k=>[k,null]));
+ const step={id:'s'+(++serial),entry:c,text:stringify(placeholder)};
+ steps.push(step);draw();
+ announce('Added '+step.id+' · '+c.route);
+ if(!matchMedia('(max-width:850px)').matches)$('steps').lastElementChild.scrollIntoView({block:'nearest'});
+}
+function parseArgs(text){
+ if(text.length>500000)throw Error('Input too large.');
+ // JSON.parse alone silently loses duplicate object keys. Track names at
+ // each depth, including keys written with JSON escapes, before editing.
+ const stack=[];
+ for(const m of text.matchAll(/"(?:\\.|[^"\\])*"\s*:?|[{}\[\]]/g)){
+  const token=m[0];
+  if(token==='{'||token==='['){if(stack.length>=32)throw Error('Nesting exceeds 32 levels.');stack.push(new Set());}
+  else if(token==='}'||token===']')stack.pop();
+  else if(token.endsWith(':')){
+   const name=JSON.parse(token.slice(0,-1)),keys=stack.at(-1);
+   if(!keys||keys.has(name))throw Error('Invalid or duplicate key.');
+   keys.add(name);
+  }
+ }
+ const args=JSON.parse(text,(k,v)=>{
+  if(typeof v==='number'&&(!Number.isFinite(v)||(Number.isInteger(v)&&!Number.isSafeInteger(v))))throw Error('Use finite numbers and safe integers.');
+  return v;
+ });
+ if(!object(args))throw Error('Arguments must be a JSON object.');
+ return args;
+}
+function typeOf(v){return v===null?'null':Array.isArray(v)?'array':Number.isInteger(v)?'integer':typeof v}
+function compatible(src,dest){
+ const from=[src].flat(),to=[dest].flat();
+ return from.some(t=>!t||t==='any'||!dest||to.includes('any')||to.includes(t)||(t==='integer'&&to.includes('number')));
+}
+function checkRef(v,prior,type,used){
+ if(!v||typeof v!=='object')return;
+ if(Object.hasOwn(v,'$from')){
+  used.add(v.$from);
+  const prev=prior.get(v.$from);
+  if(!prev)throw Error('Reference must point to an earlier step.');
+  if(Object.keys(v).length!==2||!Array.isArray(v.path)||v.path.length>12||v.path.some(k=>!((typeof k==='string'&&k.length>0&&k.length<=128)||(Number.isSafeInteger(k)&&k>=0&&k<100000))))throw Error('Check the reference path.');
+  const outs=prev.outputs||{},key=v.path[0];
+  if(v.path.length&&pairs(outs).length&&!Object.hasOwn(outs,key))throw Error('Unknown output field on '+v.$from+'.');
+  const src=v.path.length===0?'object':v.path.length===1&&Object.hasOwn(outs,key)?outs[key]:'any';
+  if(!compatible(src,type))throw Error('Output and input types differ.');
+  return;
+ }
+ if(Object.hasOwn(v,'$input'))throw Error('Use literal values or connect earlier outputs.');
+ if(Object.hasOwn(v,'$literal')){
+  if(Object.keys(v).length!==1)throw Error('Invalid literal wrapper.');
+  return;
+ }
+ for(const child of Object.values(v))checkRef(child,prior,null,used);
+}
+function flow(){
+ const prior=new Map(),rows=[],used=new Set();
+ for(const s of steps){
+  const c=s.entry;
+  try{
+   const args=parseArgs(s.text);
+   for(const key of c.required||[]){
+    if(!Object.hasOwn(args,key)||(args[key]===null&&!compatible('null',c.inputs?.[key])))throw Error('Enter '+key+' or wire it to a previous step.');
+   }
+   for(const [key,v] of pairs(args)){
+    const type=Object.hasOwn(c.inputs||{},key)?c.inputs[key]:null;
+    if(key.startsWith('$'))throw Error('Use a regular input name.');
+    checkRef(v,prior,type,used);
+    if(!(object(v)&&Object.hasOwn(v,'$from'))&&!compatible(typeOf(v),type))throw Error('Check the type of '+key+'.');
+   }
+   rows.push({id:s.id,route:c.route,args});prior.set(s.id,c);
+  }catch(err){throw Error(s.id+' · '+(err instanceof SyntaxError?'Check JSON syntax.':err.message))}
+ }
+ if(!steps.length)throw Error('Add a step to begin.');
+ const all=$('allResults').checked;
+ if(!all&&steps.slice(0,-1).some(s=>!used.has(s.id)))throw Error('Connect unused steps or select Return all step results.');
+ const selected=all?Object.fromEntries(steps.map(s=>[s.id,{$from:s.id,path:[]}])):{$from:steps.at(-1).id,path:[]};
+ const json=stringify({steps:rows,return:selected});
+ if(new TextEncoder().encode(json).length>500000)throw Error('Workflow is over 500 KB.');
+ return json;
+}
+$('allResults').onchange=refresh;
+function refresh(){
+ let value='';
+ try{value=flow();$('status').textContent='Ready for Pocket to validate.';$('status').className='ok';}
+ catch(err){$('status').textContent=err.message;$('status').className='';}
+ $('save').disabled=$('copy').disabled=!value;$('json').textContent=value;
+ return value;
+}
+function wire(step,index,editor){
+ const d=make('details');d.append(make('summary','Connect an earlier output'));
+ const from=make('select'),to=make('select'),raw=make('input'),manual=make('input');
+ const group=(name,control)=>{const l=make('label',name);l.append(control);d.append(l)};
+ to.add(new Option('Choose a field…',''));
+ for(const [k,type] of pairs(step.entry.inputs))to.add(new Option(k+' · '+type,k));
+ to.add(new Option('Other input…','__custom__'));
+ group('Input to replace',to);raw.placeholder='Input name';raw.autocomplete='off';raw.hidden=true;group('',raw);
+ group('Data source',from);manual.placeholder='Output field name';manual.autocomplete='off';manual.hidden=true;group('',manual);
+ const note=make('p','','err');note.setAttribute('role','status');
+ function choices(){
+  raw.hidden=to.value!=='__custom__';from.replaceChildren();
+  const type=step.entry.inputs?.[to.value];
+  for(const earlier of steps.slice(0,index)){
+   const add=(label,path)=>from.add(new Option(earlier.id+' · '+label,JSON.stringify({$from:earlier.id,path})));
+   if(compatible('object',type))add('All results',[]);
+   for(const [k,t] of pairs(earlier.entry.outputs)){
+    if(compatible(t,type))add(k+' · '+t,[k]);
+   }
+   if(!pairs(earlier.entry.outputs).length)add('Enter field name…',null);
+  }
+  if(!from.options.length)from.add(new Option('No compatible outputs',''));
+  from.onchange();
+ }
+ from.onchange=()=>{manual.hidden=!from.value||JSON.parse(from.value).path!==null;note.textContent=''};
+ to.onchange=choices;choices();
+ d.append(button('Connect field',()=>{
+  try{
+   const key=raw.hidden?to.value:raw.value.trim();
+   if(!key||!from.value)throw Error('Choose both fields.');
+   const args=parseArgs(step.text),link=JSON.parse(from.value);
+   if(link.path===null){
+    if(!manual.value.trim())throw Error('Enter the output field name.');
+    link.path=[manual.value.trim()];
+   }
+   Object.defineProperty(args,key,{value:link,enumerable:true,configurable:true});
+   editor.value=step.text=stringify(args);d.open=false;refresh();announce('Connected '+link.$from+' to '+step.id);
+  }catch(e){note.textContent=e instanceof SyntaxError?'Check the argument JSON first.':e.message}
+ }),note);return d;
+}
+function draw(){
+ $('counter').textContent=steps.length;$('size').textContent=steps.length+' / 16';
+ $('empty').hidden=!!steps.length;$('export').hidden=!steps.length;
+ const panel=$('steps');panel.replaceChildren();
+ for(const [i,s] of steps.entries()){
+  const c=s.entry,article=make('article'),top=make('div',undefined,'line');
+  top.append(make('small','Step '+(i+1)+' · '+s.id),button('Remove',()=>{
+   steps.splice(i,1);draw();announce('Removed '+s.id+' · Check downstream fields');
+  },'plain'));
+  article.append(top,make('h3',c.route),describe(c));
+  const editor=make('textarea');editor.spellcheck=false;editor.autocomplete='off';editor.rows=6;
+  editor.value=s.text;editor.oninput=()=>{s.text=editor.value;refresh()};
+  const label=make('label','Arguments · JSON');label.append(editor);article.append(label);
+  if(pairs(c.example).length)article.append(button('Fill with example',()=>{
+   if(editor.value!==stringify(Object.fromEntries((c.required||[]).map(k=>[k,null])))&&!confirm('Replace current arguments with the example?'))return;
+   editor.value=s.text=stringify(c.example);refresh();
+  }));
+  if(i>0)article.append(wire(s,i,editor));
+  panel.append(article);
+ }
+ refresh();
+}
+$('copy').onclick=async()=>{
+ const value=refresh();if(!value)return;
+ try{await navigator.clipboard.writeText(value);announce('Workflow copied')}
+ catch{
+  $('output').open=true;
+  const range=document.createRange();range.selectNodeContents($('json'));
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  $('json').scrollIntoView({block:'nearest'});announce('Select Copy on your device');
+ }
+};
+$('save').onclick=()=>{
+ const value=refresh();if(!value)return;
+ const anchor=make('a'),url=URL.createObjectURL(new Blob([value+'\n'],{type:'application/json'}));
+ anchor.href=url;anchor.download='workflow.json';document.body.append(anchor);
+ anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+browse();draw();
+</script>
+</body></html>

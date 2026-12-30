@@ -72,7 +72,7 @@ def audit(root):
             slug = item["artifact"].lower()
             path = str(row["installed_path"]).lower().rstrip("/")
             item["slug_matches"] = str(row["name"]).lower() == slug or path.endswith("/" + slug)
-    return {"wave": "U2", "source_sha256": source_hash, "approval": "separate_explicit_approval_required",
+    return {"wave": "U2", "source_sha256": source_hash, "approval": "historical_approval_only_no_local_grant",
             "catalog_available": available, "candidates": len(items), "registry_samples": len(matches),
             "sample_counts": dict(Counter(r["sample_status"] for r in items)),
             "dispatches": 0, "registry_changes": 0, "activated": 0, "items": items}

@@ -1,0 +1,2971 @@
+{
+ "calendar.business_days": {
+  "args": {
+   "end": "2026-01-05",
+   "holidays": [
+    "2026-01-02",
+    "2026-01-03"
+   ],
+   "start": "2026-01-01",
+   "weekend": [
+    5,
+    6
+   ]
+  },
+  "output_keys": {
+   "business_days": "integer",
+   "dates": "array",
+   "end": "string",
+   "holiday_nonweekend_days": "integer",
+   "inclusive_calendar_days": "integer",
+   "start": "string",
+   "weekend_days": "integer"
+  }
+ },
+ "calendar.business_offset": {
+  "args": {
+   "holidays": [
+    "2026-01-02",
+    "2026-01-03"
+   ],
+   "offset": 1,
+   "start": "2026-01-01",
+   "weekend": [
+    5,
+    6
+   ]
+  },
+  "output_keys": {
+   "calendar_days_traversed": "integer",
+   "date": "string",
+   "offset": "integer",
+   "result_is_business_day": "boolean",
+   "start": "string"
+  }
+ },
+ "calendar.free_windows": {
+  "args": {
+   "bounds": [
+    480,
+    600
+   ],
+   "busy": [
+    [
+     450,
+     490
+    ],
+    [
+     510,
+     530
+    ],
+    [
+     525,
+     540
+    ],
+    [
+     540,
+     550
+    ],
+    [
+     590,
+     610
+    ]
+   ],
+   "minimum_minutes": 15
+  },
+  "output_keys": {
+   "all_free": "array",
+   "busy_minutes": "integer",
+   "free_minutes": "integer",
+   "merged_busy": "array",
+   "qualifying_free": "array",
+   "scope": "string"
+  }
+ },
+ "calendar.recurrence_preview": {
+  "args": {
+   "frequency": "monthly",
+   "interval": 1,
+   "max_occurrences": 10,
+   "start": "2024-01-31",
+   "through": "2024-05-31"
+  },
+  "output_keys": {
+   "dates": "array",
+   "frequency": "string",
+   "interval": "integer",
+   "returned": "integer",
+   "scope": "string",
+   "skipped_missing_month_day": "integer",
+   "truncated": "boolean"
+  }
+ },
+ "calendar.timezone_convert": {
+  "args": {
+   "fold": 0,
+   "local": "2026-11-01T01:30:00",
+   "source_zone": "America/Chicago",
+   "target_zone": "Asia/Tokyo"
+  },
+  "output_keys": {
+   "ambiguous_source": "boolean",
+   "scope": "string",
+   "source": "string",
+   "source_fold": "integer",
+   "source_zone": "string",
+   "target": "string",
+   "target_fold": "integer",
+   "target_zone": "string",
+   "utc": "string"
+  }
+ },
+ "caption.audit": {
+  "args": {
+   "cues": [
+    [
+     0,
+     500,
+     "Short"
+    ],
+    [
+     350,
+     2100,
+     "Overlaps"
+    ]
+   ]
+  },
+  "output_keys": {
+   "brief": "array",
+   "fast": "array",
+   "flagged": "array",
+   "longLine": "array",
+   "overlap": "array"
+  }
+ },
+ "caption.retime": {
+  "args": {
+   "offsetMs": -100,
+   "scale": 2,
+   "text": "1\n00:00:00,250 --> 00:00:01,800\nWelcome.\n\n2\n00:00:02,100 --> 00:00:03,500\nLet us begin.\n"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "count": "integer",
+   "file": "object",
+   "firstStartMs": "integer",
+   "lastEndMs": "integer",
+   "sha256": "string"
+  }
+ },
+ "caption.segment": {
+  "args": {
+   "durationMs": 5000,
+   "lines": 1,
+   "text": "One two three four",
+   "width": 10
+  },
+  "output_keys": {
+   "count": "integer",
+   "cues": "array"
+  }
+ },
+ "caption.srt_create": {
+  "args": {
+   "cues": [
+    [
+     250,
+     1800,
+     "Welcome."
+    ],
+    [
+     2100,
+     3500,
+     "Let us begin."
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "count": "integer",
+   "file": "object",
+   "lastEndMs": "integer",
+   "sha256": "string"
+  }
+ },
+ "caption.srt_read": {
+  "args": {
+   "text": "1\n00:00:00,250 --> 00:00:01,800\nWelcome.\n\n2\n00:00:02,100 --> 00:00:03,500\nLet us begin.\n"
+  },
+  "output_keys": {
+   "count": "integer",
+   "cues": "array",
+   "durationMs": "integer"
+  }
+ },
+ "caption.transcript": {
+  "args": {
+   "cues": [
+    [
+     250,
+     1800,
+     "Welcome."
+    ],
+    [
+     2100,
+     3500,
+     "Let us begin."
+    ]
+   ],
+   "pauseMs": 800
+  },
+  "output_keys": {
+   "paragraphs": "array",
+   "startsMs": "array",
+   "text": "string"
+  }
+ },
+ "caption.webvtt": {
+  "args": {
+   "align": "start",
+   "cues": [
+    [
+     250,
+     1800,
+     "Welcome."
+    ],
+    [
+     2100,
+     3500,
+     "Let us begin."
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "count": "integer",
+   "file": "object",
+   "firstTime": "string",
+   "sha256": "string"
+  }
+ },
+ "code.python_outline": {
+  "args": {
+   "source": "import math as m\nfrom . import sample\nclass Plot:\n    async def draw(self, /, x, *args, k=1, **kw):\n        return x\n    class Inner:\n        pass\ndef label():\n    return \"α\"\nraise RuntimeError(\"must not execute\")\n"
+  },
+  "output_keys": {
+   "imports": "array",
+   "scope": "string",
+   "source_sha256": "string",
+   "symbols": "array"
+  }
+ },
+ "config.json_profile": {
+  "args": {
+   "data": {
+    "a": [
+     0,
+     1.5,
+     false,
+     null
+    ],
+    "b": "x",
+    "c": {}
+   }
+  },
+  "output_keys": {
+   "canonical_sha256": "string",
+   "max_depth": "integer",
+   "node_count": "integer",
+   "root_type": "string",
+   "top_level_fields": "array",
+   "type_counts": "object"
+  }
+ },
+ "config.patch_preview": {
+  "args": {
+   "data": {
+    "a/b": {
+     "~x": 0
+    },
+    "list": [
+     false,
+     2
+    ],
+    "remove": null
+   },
+   "edits": [
+    {
+     "expected": false,
+     "op": "test",
+     "path": "/list/0"
+    },
+    {
+     "expected": 0,
+     "op": "replace",
+     "path": "/a~1b/~0x",
+     "value": 3
+    },
+    {
+     "expected": 2,
+     "op": "replace",
+     "path": "/list/1",
+     "value": 1
+    },
+    {
+     "op": "add",
+     "path": "/new",
+     "value": "yes"
+    },
+    {
+     "expected": null,
+     "op": "remove",
+     "path": "/remove"
+    }
+   ]
+  },
+  "output_keys": {
+   "edits": "array",
+   "original_sha256": "string",
+   "preview": "object",
+   "preview_sha256": "string",
+   "scope": "string"
+  }
+ },
+ "config.schema_check": {
+  "args": {
+   "data": {
+    "count": 0,
+    "tags": [],
+    "x/y": 1
+   },
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "count": {
+      "type": "integer"
+     },
+     "tags": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "x/y": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "count",
+     "tags"
+    ],
+    "type": "object"
+   }
+  },
+  "output_keys": {
+   "data_sha256": "string",
+   "errors": "array",
+   "schema_sha256": "string",
+   "scope": "string",
+   "valid": "boolean"
+  }
+ },
+ "config.toml_decode": {
+  "args": {
+   "text": "[project]\nname=\"garden\"\nversion=\"1.2.0\"\nactive=true\ncreated=2026-01-02\nwhen=2026-01-02T03:04:05+02:00\nlocal=2026-01-02T03:04:05\ntime=03:04:05\nnums=[1, 1.5, 0]\n"
+  },
+  "output_keys": {
+   "data": "object",
+   "scope": "string",
+   "source_sha256": "string",
+   "temporal_encoding": "string"
+  }
+ },
+ "doc.delimited_file": {
+  "args": {
+   "headers": [
+    "Label",
+    "Delta"
+   ],
+   "rows": [
+    [
+     "=10+20",
+     3
+    ],
+    [
+     "West",
+     -1
+    ]
+   ]
+  },
+  "output_keys": {
+   "bom": "boolean",
+   "bytes": "integer",
+   "columns": "integer",
+   "delimiter": "string",
+   "file": "object",
+   "protected": "integer",
+   "rows": "integer",
+   "sha256": "string"
+  }
+ },
+ "doc.docx_read": {
+  "args": {
+   "data": "UEsDBBQAAAAIAAAAISg2V97cogAAABgBAAALAAAAX3JlbHMvLnJlbHONzzsOwjAMBuCrRN6pCwNCqGkXhNQVlQNEiZtGNA8l4XV7MjBQxMBo+/dnuekedmY3isl4x2Fd1cDISa+M0xzOw3G1g65tTjSLXBJpMiGxsuIShynnsEdMciIrUuUDuTIZfbQilzJqDEJehCbc1PUW46cBS5P1ikPs1RrY8Az0j+3H0Ug6eHm15PKPE1+JIouoKXO4+6hQvdtVYQHbBhcvti9QSwMEFAAAAAgAAAAhKJnZWhEFAQAAqgIAABEAAAB3b3JkL2RvY3VtZW50LnhtbNWSz0rEMBDGXyXkbtNNd6WUtossFI+C+gDZZLYN5B9JtlWf3rTdVRQPHrx4mUky3zfzC0y9f9EKjeCDtKbBmyzHCAy3Qpq+wc9P3U2J9209VcLyswYTUdKbUE0NHmJ0FSGBD6BZyKwDk2on6zWL6ep7MlkvnLccQkjttCI0z2+JZtLgueXRitc5uyU8+DkFx3jSoqlipwg+EZWJaKqUNNDgYpNj0tbkQ76G9Xwkc+RWWZ8MI1PJTIvDboeXQni7vm7LS5OLcfnTMjmNcB4C+BFw20lQAhkbIcziuFrW6X+I/QWYUtoVh+/AtPgV8KOMgO7+B+u97AcUpYDsB15y3Q3yuXftO1BLAwQUAAAACAAAACEozFSMEOAAAACcAQAAEwAAAFtDb250ZW50X1R5cGVzXS54bWx9kMtOwzAQRX/F8hbFE7pACCXpAsoSWJQPsOxJYuGXPG4pf8+kLV2gwtK+jzO63foQvNhjIZdiL29VKwVGk6yLUy/ft8/NvVwP3fYrIwm2RurlXGt+ACAzY9CkUsbIyphK0JWfZYKszYeeEFZtewcmxYqxNnXpkEP3hKPe+So2B/4+YQt6kuLxZFxYvdQ5e2d0ZR320f6iNGeC4uTRQ7PLdMMGCVcJi/I34Jx75R2KsyjedKkvOrALPlOxYJPZBU6q/2uu3JnG0Rm85Je2XJJBIh44eHVRgnbx5344zj18A1BLAQIUAxQAAAAIAAAAISg2V97cogAAABgBAAALAAAAAAAAAAAAAACAAQAAAABfcmVscy8ucmVsc1BLAQIUAxQAAAAIAAAAISiZ2VoRBQEAAKoCAAARAAAAAAAAAAAAAACAAcsAAAB3b3JkL2RvY3VtZW50LnhtbFBLAQIUAxQAAAAIAAAAISjMVIwQ4AAAAJwBAAATAAAAAAAAAAAAAACAAf8BAABbQ29udGVudF9UeXBlc10ueG1sUEsFBgAAAAADAAMAuQAAABADAAAAAA=="
+  },
+  "output_keys": {
+   "headings": "array",
+   "paragraph_count": "integer",
+   "paragraphs": "array",
+   "text": "string"
+  }
+ },
+ "doc.epub_create": {
+  "args": {
+   "chapters": [
+    [
+     "Dawn",
+     "Light filled the valley."
+    ],
+    [
+     "Noon",
+     "We reached the ridge."
+    ]
+   ],
+   "title": "A walk"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "chapters": "integer",
+   "file": "object",
+   "first": "string",
+   "sha256": "string"
+  }
+ },
+ "doc.ics_events": {
+  "args": {
+   "events": [
+    [
+     "Lab",
+     "2026-06-14T13:00:00Z",
+     "2026-06-14T14:15:00Z",
+     "Room B"
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "events": "integer",
+   "file": "object",
+   "sha256": "string",
+   "totalMinutes": "number"
+  }
+ },
+ "doc.ics_tasks": {
+  "args": {
+   "tasks": [
+    [
+     "Print copies",
+     "2026-06-14",
+     3,
+     false
+    ],
+    [
+     "Book room",
+     "2026-06-12",
+     1,
+     true
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "pending": "integer",
+   "sha256": "string",
+   "tasks": "integer"
+  }
+ },
+ "doc.markdown_table_parse": {
+  "args": {
+   "markdown": "| Name | Value |\n| :--- | ---: |\n| A \\| B | 2 |\n| C | |\n"
+  },
+  "output_keys": {
+   "alignments": "array",
+   "headers": "array",
+   "rows": "array"
+  }
+ },
+ "doc.markdown_table_render": {
+  "args": {
+   "alignments": [
+    "center",
+    "none"
+   ],
+   "headers": [
+    "Name|Code",
+    "Value"
+   ],
+   "rows": [
+    [
+     "A\\B",
+     "[x](y)"
+    ],
+    [
+     "<literal>",
+     ""
+    ]
+   ]
+  },
+  "output_keys": {
+   "columns": "integer",
+   "markdown": "string",
+   "row_count": "integer",
+   "sha256": "string"
+  }
+ },
+ "doc.ods_create": {
+  "args": {
+   "headers": [
+    "Site",
+    "Count"
+   ],
+   "rows": [
+    [
+     "A",
+     14
+    ],
+    [
+     "B",
+     8
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "columns": "integer",
+   "file": "object",
+   "numeric": "integer",
+   "rows": "integer",
+   "sha256": "string"
+  }
+ },
+ "doc.ods_read": {
+  "args": {
+   "data": "UEsDBBQAAAAAAAAAISiFbDmKLgAAAC4AAAAIAAAAbWltZXR5cGVhcHBsaWNhdGlvbi92bmQub2FzaXMub3BlbmRvY3VtZW50LnNwcmVhZHNoZWV0UEsDBBQAAAAIAAAAISi1rYD5tgAAAHABAAAVAAAATUVUQS1JTkYvbWFuaWZlc3QueG1sjZDRCsIwDEV/ZeR9q/okZdU3v0A/oLSZFtq0rNnY/t4qOCci+JaQ3Htu0h6n4KsR++wiKdg2G6iQTLSOrgou51O9h+OhDZpch5nlq6iKjPLSKhh6klFnlyXpgFmykTEh2WiGgMTyc18+QUu34u9gReucx7qo+/m92w3e10nzTYFYWQS0Ttc8J1SgU/LOaC6WYiTbPHM16zhNTj1qm2+IDOJ/oonED3m55gebcWLxGBdX8fW2wx1QSwMEFAAAAAgAAAAhKCV9/x0gAQAAUwQAAAsAAABjb250ZW50LnhtbMVU206EMBD9FdJ3hOXJNMAmaozv6gcUGLRJ6ZB2qsvfWy7LwkY36xqzL2Wmc+acnl5It7tGBR9grESdsc1NzALQJVZSv2Xs9eUxvGXbPMW6liXwCkvXgKawRE3+G/hmbflYzZgzmqOw0nItGrCcSo4t6H0XX6L5IDXFC/2ETaQEOzqXsseOhFMuCnX2egbw0D37LLDq5sS2BkRl3wEoT0fwMAZj3FNn7EGQYKuy3yPlGr1HuaYAM83Z0EALgqDKWMKidZvBzyMeUGreKKEchNS1XtKS8YfUi/bu2/xZEqTRlPjgiOIy0nt0mk6yRicXf7GbO9H92UytUBBbVfwVSw4im+Qa1p6kUv/jLT6IxL90tpzx2Xd3P1q9juiHf0L+BVBLAQIUAxQAAAAAAAAAISiFbDmKLgAAAC4AAAAIAAAAAAAAAAAAAACAAQAAAABtaW1ldHlwZVBLAQIUAxQAAAAIAAAAISi1rYD5tgAAAHABAAAVAAAAAAAAAAAAAACAAVQAAABNRVRBLUlORi9tYW5pZmVzdC54bWxQSwECFAMUAAAACAAAACEoJX3/HSABAABTBAAACwAAAAAAAAAAAAAAgAE9AQAAY29udGVudC54bWxQSwUGAAAAAAMAAwCyAAAAhgIAAAAA"
+  },
+  "output_keys": {
+   "cells": "object",
+   "columns": "integer",
+   "formula_count": "integer",
+   "headers": "array",
+   "row_count": "integer",
+   "rows": "array",
+   "sheet": "string",
+   "sheets": "array",
+   "uncached_count": "integer"
+  }
+ },
+ "doc.odt_create": {
+  "args": {
+   "sections": {
+    "Introduction": "First line.\nSecond line.",
+    "Results": "A finding."
+   }
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "paragraphs": "integer",
+   "sections": "integer",
+   "sha256": "string"
+  }
+ },
+ "doc.odt_read": {
+  "args": {
+   "data": "UEsDBBQAAAAAAAAAIShexjIMJwAAACcAAAAIAAAAbWltZXR5cGVhcHBsaWNhdGlvbi92bmQub2FzaXMub3BlbmRvY3VtZW50LnRleHRQSwMEFAAAAAgAAAAhKOTrEHuxAAAAaQEAABUAAABNRVRBLUlORi9tYW5pZmVzdC54bWyNkNEKwjAMRX9l5H2r+iRl3d78Av2A0mVaaNOyZuL+3m7gnIjgW0Jy77lJ3T68K+44JBtIwb7aQYFkQmfpquByPpVHaJvaa7I9JpavosgySmurYBxIBp1skqQ9JslGhojUBTN6JJaf+3IBrd2Gf4ANrbcOy6wepvduPzpXRs03BWJj4bGzuuQpogIdo7NGc7YUd+qqJVe1jVMxPhjE/ygTiGddPuMHdHYU8zi7iq9/NU9QSwMEFAAAAAgAAAAhKEZOkam/AAAAvAEAAAsAAABjb250ZW50LnhtbI1QSw6CMBC9StM9oK5MAyW68ALoAbCM2qTMEFoI3F4s1cDChNV0Xt+vTfOhNqyH1mrCjO/jHWeAiiqNz4zfrpfoyHOZ0uOhFYiKVFcDukgRummySYxWzLcZ71oUVFptBZY1WOGUoAbwqxJLtvBR4bzIP/Bg6mBwWy0/3Nkw7OXdbO7jyV79e+edqvG3fMxl6iNezA/qnNEIkYEezFSay6JrexjTZGYFdiML7YCd4oA3a/y8wJNVVrKqkfz5fPkGUEsBAhQDFAAAAAAAAAAhKF7GMgwnAAAAJwAAAAgAAAAAAAAAAAAAAIABAAAAAG1pbWV0eXBlUEsBAhQDFAAAAAgAAAAhKOTrEHuxAAAAaQEAABUAAAAAAAAAAAAAAIABTQAAAE1FVEEtSU5GL21hbmlmZXN0LnhtbFBLAQIUAxQAAAAIAAAAIShGTpGpvwAAALwBAAALAAAAAAAAAAAAAACAATEBAABjb250ZW50LnhtbFBLBQYAAAAAAwADALIAAAAZAgAAAAA="
+  },
+  "output_keys": {
+   "headings": "array",
+   "paragraph_count": "integer",
+   "paragraphs": "array",
+   "text": "string"
+  }
+ },
+ "doc.opml_create": {
+  "args": {
+   "topics": [
+    [
+     0,
+     "Project"
+    ],
+    [
+     1,
+     "Goals"
+    ],
+    [
+     2,
+     "Quality"
+    ],
+    [
+     0,
+     "Team"
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "levels": "integer",
+   "roots": "integer",
+   "sha256": "string",
+   "topics": "integer"
+  }
+ },
+ "doc.pptx_create": {
+  "args": {
+   "slides": [
+    {
+     "layout": "metrics",
+     "metrics": [
+      [
+       "2",
+       "Nursery sites"
+      ],
+      [
+       "8",
+       "Weeks in the water"
+      ],
+      [
+       "84%",
+       "Final survival at East Bay"
+      ]
+     ],
+     "section": "Field work",
+     "title": "The trial at a glance"
+    },
+    {
+     "headers": [
+      "Week",
+      "East Bay",
+      "West Bay"
+     ],
+     "layout": "line",
+     "notes": "The final difference was 14 percentage points.",
+     "rows": [
+      [
+       "Start",
+       100,
+       100
+      ],
+      [
+       "Week 2",
+       98,
+       95
+      ],
+      [
+       "Week 4",
+       93,
+       86
+      ],
+      [
+       "Week 8",
+       84,
+       70
+      ]
+     ],
+     "source": "Sample survival rates (%)",
+     "title": "East Bay retained more seedlings"
+    },
+    {
+     "events": [
+      [
+       "March",
+       "Collect spores"
+      ],
+      [
+       "April",
+       "Set nursery lines"
+      ],
+      [
+       "June",
+       "Count surviving plants"
+      ]
+     ],
+     "layout": "timeline",
+     "title": "Next field season"
+    }
+   ],
+   "subtitle": "Spring field trial · Illustrative results",
+   "title": "The kelp nursery"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "charts": "integer",
+   "file": "object",
+   "layouts": "array",
+   "notes": "integer",
+   "sha256": "string",
+   "slides": "integer",
+   "theme": "string"
+  }
+ },
+ "doc.pptx_read": {
+  "args": {
+   "data": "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"
+  },
+  "output_keys": {
+   "slide_count": "integer",
+   "slides": "array",
+   "text": "string"
+  }
+ },
+ "doc.rtf_create": {
+  "args": {
+   "body": [
+    "Thank you for the field notes."
+   ],
+   "recipient": "Alex",
+   "sender": "Jo"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "paragraphs": "integer",
+   "recipient": "string",
+   "sha256": "string"
+  }
+ },
+ "doc.slide_deck": {
+  "args": {
+   "slides": [
+    [
+     "Findings",
+     "Rapid growth",
+     "Low noise"
+    ],
+    [
+     "Next",
+     "Retest"
+    ]
+   ],
+   "title": "Research"
+  },
+  "output_keys": {
+   "bullets": "integer",
+   "bytes": "integer",
+   "file": "object",
+   "sha256": "string",
+   "slides": "integer"
+  }
+ },
+ "doc.vcard_create": {
+  "args": {
+   "contacts": [
+    [
+     "Kim",
+     "Lee",
+     "kim@example.org",
+     ""
+    ],
+    [
+     "Maya",
+     "Lin",
+     "",
+     "+1 555 0102"
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "contacts": "integer",
+   "file": "object",
+   "phones": "integer",
+   "sha256": "string"
+  }
+ },
+ "doc.vcard_index": {
+  "args": {
+   "text": "BEGIN:VCARD\nVERSION:3.0\nFN:Kai\nEMAIL:kai@example.org\nEND:VCARD"
+  },
+  "output_keys": {
+   "contacts": "integer",
+   "emails": "integer",
+   "rows": "array"
+  }
+ },
+ "doc.web_table": {
+  "args": {
+   "headers": [
+    "Site",
+    "Count"
+   ],
+   "rows": [
+    [
+     "A",
+     14
+    ],
+    [
+     "B",
+     8
+    ]
+   ],
+   "title": "Census"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "cells": "integer",
+   "file": "object",
+   "sha256": "string"
+  }
+ },
+ "doc.xlsx_read": {
+  "args": {
+   "data": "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"
+  },
+  "output_keys": {
+   "cells": "object",
+   "columns": "integer",
+   "formula_count": "integer",
+   "headers": "array",
+   "row_count": "integer",
+   "rows": "array",
+   "sheet": "string",
+   "sheets": "array",
+   "uncached_count": "integer"
+  }
+ },
+ "exchange.bibtex": {
+  "args": {
+   "articles": [
+    {
+     "authors": [
+      "Lin, Wei",
+      "Lee, Ji"
+     ],
+     "doi": "10.5555/example",
+     "journal": "Field Review",
+     "title": "Ocean notes",
+     "year": 2024
+    }
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "entries": "integer",
+   "file": "object",
+   "keys": "array",
+   "sha256": "string"
+  }
+ },
+ "exchange.csl_json": {
+  "args": {
+   "articles": [
+    {
+     "authors": [
+      "Lin, Wei",
+      "Lee, Ji"
+     ],
+     "doi": "10.5555/example",
+     "journal": "Field Review",
+     "title": "Ocean notes",
+     "year": 2024
+    }
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "entries": "integer",
+   "file": "object",
+   "sha256": "string",
+   "structuredNames": "integer"
+  }
+ },
+ "exchange.fixed_width": {
+  "args": {
+   "text": "Oak  12\nPine  7",
+   "widths": [
+    5,
+    2
+   ]
+  },
+  "output_keys": {
+   "columns": "integer",
+   "recordWidth": "integer",
+   "rows": "array"
+  }
+ },
+ "exchange.geojson": {
+  "args": {
+   "places": [
+    [
+     "Pier",
+     -122.4,
+     37.8
+    ],
+    [
+     "Gate",
+     -122.48,
+     37.82
+    ]
+   ]
+  },
+  "output_keys": {
+   "bbox": "array",
+   "bytes": "integer",
+   "features": "integer",
+   "file": "object",
+   "sha256": "string"
+  }
+ },
+ "exchange.geojson_read": {
+  "args": {
+   "collection": {
+    "features": [
+     {
+      "geometry": {
+       "coordinates": [
+        5,
+        6
+       ],
+       "type": "Point"
+      },
+      "properties": {
+       "name": "Park"
+      },
+      "type": "Feature"
+     }
+    ],
+    "type": "FeatureCollection"
+   }
+  },
+  "output_keys": {
+   "count": "integer",
+   "places": "array"
+  }
+ },
+ "exchange.gettext": {
+  "args": {
+   "language": "fr",
+   "pairs": [
+    [
+     "Light",
+     "Lumière"
+    ],
+    [
+     "Map",
+     "Carte"
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "language": "string",
+   "messages": "integer",
+   "sha256": "string"
+  }
+ },
+ "exchange.gpx_track": {
+  "args": {
+   "track": [
+    [
+     1,
+     35,
+     15
+    ],
+    [
+     1.01,
+     35.02,
+     36
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "elevations": "integer",
+   "file": "object",
+   "points": "integer",
+   "sha256": "string"
+  }
+ },
+ "exchange.graphml": {
+  "args": {
+   "edges": [
+    [
+     "A",
+     "B",
+     2
+    ],
+    [
+     "B",
+     "C",
+     4
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "edges": "integer",
+   "file": "object",
+   "nodes": "integer",
+   "sha256": "string",
+   "weight": "integer"
+  }
+ },
+ "exchange.jsonl_create": {
+  "args": {
+   "rows": [
+    {
+     "count": 7,
+     "site": "Oak"
+    },
+    {
+     "count": 12,
+     "site": "Pine"
+    }
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "fields": "array",
+   "file": "object",
+   "records": "integer",
+   "sha256": "string"
+  }
+ },
+ "exchange.jsonl_read": {
+  "args": {
+   "text": "{\"site\":\"Oak\",\"n\":7}\n{\"site\":\"Pine\"}"
+  },
+  "output_keys": {
+   "columns": "array",
+   "incompleteLines": "array",
+   "records": "integer",
+   "rows": "array"
+  }
+ },
+ "exchange.kml_route": {
+  "args": {
+   "close": true,
+   "places": [
+    [
+     "Pier",
+     -122.4,
+     37.8
+    ],
+    [
+     "Gate",
+     -122.48,
+     37.82
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "placemarks": "integer",
+   "segments": "integer",
+   "sha256": "string"
+  }
+ },
+ "exchange.matrix_market": {
+  "args": {
+   "matrix": [
+    [
+     0,
+     0,
+     3
+    ],
+    [
+     2,
+     0,
+     0
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "nonzero": "integer",
+   "sha256": "string",
+   "shape": "array"
+  }
+ },
+ "exchange.matrix_read": {
+  "args": {
+   "text": "%%MatrixMarket matrix coordinate real general\n2 2 2\n1 2 1.5\n1 2 2"
+  },
+  "output_keys": {
+   "matrix": "array",
+   "shape": "array",
+   "triplets": "integer"
+  }
+ },
+ "exchange.obj_mesh": {
+  "args": {
+   "triangles": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "vertices": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "faces": "integer",
+   "file": "object",
+   "sha256": "string",
+   "vertices": "integer"
+  }
+ },
+ "exchange.ply_cloud": {
+  "args": {
+   "points": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     3,
+     5,
+     7
+    ]
+   ],
+   "rgb": [
+    [
+     255,
+     0,
+     0
+    ],
+    [
+     0,
+     255,
+     0
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "colors": "integer",
+   "file": "object",
+   "points": "integer",
+   "sha256": "string"
+  }
+ },
+ "exchange.ris_create": {
+  "args": {
+   "articles": [
+    {
+     "authors": [
+      "Lin, Wei",
+      "Lee, Ji"
+     ],
+     "doi": "10.5555/example",
+     "journal": "Field Review",
+     "title": "Ocean notes",
+     "year": 2024
+    }
+   ]
+  },
+  "output_keys": {
+   "authors": "integer",
+   "bytes": "integer",
+   "entries": "integer",
+   "file": "object",
+   "sha256": "string"
+  }
+ },
+ "exchange.ris_read": {
+  "args": {
+   "text": "TY  - JOUR\nAU  - Lee\nAU  - Kim\nER  - "
+  },
+  "output_keys": {
+   "entries": "integer",
+   "records": "array"
+  }
+ },
+ "exchange.stl_mesh": {
+  "args": {
+   "triangles": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "vertices": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "facets": "integer",
+   "file": "object",
+   "sha256": "string"
+  }
+ },
+ "exchange.tmx": {
+  "args": {
+   "pairs": [
+    [
+     "Light",
+     "Lumière"
+    ],
+    [
+     "Map",
+     "Carte"
+    ]
+   ],
+   "source": "en",
+   "target": "fr"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "segments": "integer",
+   "sha256": "string",
+   "units": "integer"
+  }
+ },
+ "exchange.translation_check": {
+  "args": {
+   "original": {
+    "day": "Monday",
+    "title": "Hello {name}"
+   },
+   "translation": {
+    "title": "Salut {nom}"
+   }
+  },
+  "output_keys": {
+   "empty": "array",
+   "extra": "array",
+   "missing": "array",
+   "placeholderMismatch": "array"
+  }
+ },
+ "exchange.wkt_read": {
+  "args": {
+   "text": "LINESTRING(0 5, 3.5 7)"
+  },
+  "output_keys": {
+   "kind": "string",
+   "points": "array",
+   "vertices": "integer"
+  }
+ },
+ "exchange.xliff": {
+  "args": {
+   "pairs": [
+    [
+     "Light",
+     "Lumière"
+    ],
+    [
+     "Map",
+     "Carte"
+    ]
+   ],
+   "source": "en",
+   "target": "fr"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "sha256": "string",
+   "target": "string",
+   "units": "integer"
+  }
+ },
+ "html.document_metadata": {
+  "args": {
+   "html": "<!doctype html><html lang=\"en\"><head><title>Report</title></head><body><main><h1>Title</h1><h3>Detail</h3><img src=\"garden.png\" alt=\"Garden\"><img alt=\"\"><img><footer>End</footer></main></body></html>"
+  },
+  "output_keys": {
+   "explicit_landmark_counts": "object",
+   "h1_count": "integer",
+   "heading_gaps": "array",
+   "heading_levels": "array",
+   "html_lang_values": "array",
+   "images": "array",
+   "scope": "string",
+   "source_sha256": "string",
+   "title_values": "array"
+  }
+ },
+ "html.extract_tables": {
+  "args": {
+   "html": "<table><caption>Garden &amp; tools</caption><thead><tr><th scope=\"col\">Code</th><th>Value</th></tr></thead><tbody><tr><td>A <em>&lt;B&gt;</em></td><td>0</td></tr><tr><th scope=\"row\">C</th><td></td></tr></tbody></table>"
+  },
+  "output_keys": {
+   "scope": "string",
+   "source_sha256": "string",
+   "tables": "array"
+  }
+ },
+ "html.outline": {
+  "args": {
+   "html": "<h1>α &amp; beta</h1>\n<h3>One <em>detail</em></h3>\n<h2>Second</h2>\n<h2>Third</h2>"
+  },
+  "output_keys": {
+   "headings": "array",
+   "scope": "string",
+   "source_sha256": "string"
+  }
+ },
+ "html.report_create": {
+  "args": {
+   "sections": [
+    {
+     "bullets": [
+      "one",
+      "two"
+     ],
+     "heading": "One",
+     "paragraphs": [
+      "A < B & C"
+     ],
+     "table": {
+      "caption": "Cells",
+      "headers": [
+       "Name",
+       "Count"
+      ],
+      "rows": [
+       [
+        "A & B",
+        "0"
+       ],
+       [
+        "<sample>",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "bullets": [],
+     "heading": "Two",
+     "paragraphs": []
+    }
+   ],
+   "subtitle": "Literal \"notes\"",
+   "title": "A & B <sample>"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "html": "string",
+   "scope": "string",
+   "section_count": "integer",
+   "sha256": "string",
+   "table_body_row_count": "integer"
+  }
+ },
+ "html.text_blocks": {
+  "args": {
+   "html": "<p>α &amp; <strong> beta</strong><br>line</p>\n<ul><li>Container<ul><li>Leaf</li></ul></li><li>Next</li></ul>\n<pre>  a\n b\n</pre>\n<blockquote><p>Quoted</p></blockquote>"
+  },
+  "output_keys": {
+   "blocks": "array",
+   "scope": "string",
+   "source_sha256": "string"
+  }
+ },
+ "measure.convert": {
+  "args": {
+   "from_unit": "in",
+   "places": 2,
+   "to_unit": "mm",
+   "value": "1"
+  },
+  "output_keys": {
+   "converted": "object",
+   "dimension": "string",
+   "from_unit": "string",
+   "places": "integer",
+   "rounding": "string",
+   "to_unit": "string"
+  }
+ },
+ "measure.independent_sum": {
+  "args": {
+   "items": [
+    {
+     "standard_uncertainty": "0.3",
+     "unit": "cm",
+     "value": "10"
+    },
+    {
+     "standard_uncertainty": "4",
+     "unit": "mm",
+     "value": "50"
+    }
+   ],
+   "places": 3,
+   "to_unit": "mm"
+  },
+  "output_keys": {
+   "count": "integer",
+   "rounding": "string",
+   "scope": "string",
+   "standard_uncertainty_display": "string",
+   "standard_uncertainty_exact": "object",
+   "sum": "object",
+   "unit": "string",
+   "variance_exact": "object"
+  }
+ },
+ "measure.scale_drawing": {
+  "args": {
+   "actual_length": "2.5",
+   "actual_parts": 50,
+   "actual_unit": "m",
+   "drawing_parts": 1,
+   "drawing_unit": "cm",
+   "places": 2
+  },
+  "output_keys": {
+   "actual_length_in_drawing_unit": "object",
+   "drawing_length": "object",
+   "drawing_unit": "string",
+   "rounding": "string",
+   "scale": "object",
+   "scope": "string"
+  }
+ },
+ "measure.significant_round": {
+  "args": {
+   "digits": 3,
+   "value": "999.5"
+  },
+  "output_keys": {
+   "decimal_display": "string",
+   "digits": "integer",
+   "rounding": "string",
+   "scientific_display": "string",
+   "scope": "string",
+   "value": "string"
+  }
+ },
+ "measure.summarize": {
+  "args": {
+   "items": [
+    {
+     "unit": "m",
+     "value": "1"
+    },
+    {
+     "unit": "cm",
+     "value": "50"
+    },
+    {
+     "unit": "mm",
+     "value": "0"
+    },
+    {
+     "unit": "in",
+     "value": null
+    }
+   ],
+   "places": 2,
+   "to_unit": "cm"
+  },
+  "output_keys": {
+   "count": "integer",
+   "dimension": "string",
+   "max": "object",
+   "mean": "object",
+   "min": "object",
+   "missing": "integer",
+   "rounding": "string",
+   "scope": "string",
+   "sum": "object",
+   "unit": "string"
+  }
+ },
+ "measure.tolerance_check": {
+  "args": {
+   "items": [
+    {
+     "half_width": "3",
+     "unit": "mm",
+     "value": "100"
+    },
+    {
+     "half_width": "0.1",
+     "unit": "cm",
+     "value": "10"
+    },
+    {
+     "half_width": "0.2",
+     "unit": "cm",
+     "value": "9"
+    },
+    {
+     "half_width": "0",
+     "unit": "mm",
+     "value": "102"
+    }
+   ],
+   "lower": "98",
+   "places": 2,
+   "to_unit": "mm",
+   "upper": "102"
+  },
+  "output_keys": {
+   "counts": "object",
+   "items": "array",
+   "lower": "object",
+   "rounding": "string",
+   "scope": "string",
+   "unit": "string",
+   "upper": "object"
+  }
+ },
+ "pocket_native_chart": {
+  "args": {
+   "base_color": "#31d5ab",
+   "height": 450,
+   "kind": "bar",
+   "title": "Signed & literal <chart>",
+   "values": [
+    -3,
+    0,
+    6,
+    4,
+    -1
+   ],
+   "width": 800
+  },
+  "output_keys": {
+   "engine": "string",
+   "height": "integer",
+   "png_base64": "string",
+   "png_sha256": "string",
+   "scope": "string",
+   "svg_base64": "string",
+   "svg_sha256": "string",
+   "width": "integer"
+  }
+ },
+ "pocket_native_docx": {
+  "args": {
+   "sections": [
+    {
+     "heading": "Summary",
+     "paragraphs": [
+      "Observed sample",
+      "Second paragraph"
+     ]
+    }
+   ],
+   "title": "Field report & notes"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "data_base64": "string",
+   "engine": "string",
+   "mime": "string",
+   "sha256": "string"
+  }
+ },
+ "pocket_native_docx_table": {
+  "args": {
+   "headers": [
+    "Name",
+    "Count"
+   ],
+   "rows": [
+    [
+     "North",
+     "7"
+    ],
+    [
+     "South",
+     "3"
+    ]
+   ],
+   "title": "Tools"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "column_count": "integer",
+   "data_base64": "string",
+   "engine": "string",
+   "mime": "string",
+   "row_count": "integer",
+   "scope": "string",
+   "sha256": "string",
+   "title": "string"
+  }
+ },
+ "pocket_native_drawing": {
+  "args": {
+   "background_color": "#10172a",
+   "height": 400,
+   "strokes": [
+    {
+     "closed": true,
+     "color": "#ef8250",
+     "points": [
+      {
+       "x": 100,
+       "y": 200
+      },
+      {
+       "x": 700,
+       "y": 200
+      },
+      {
+       "x": 500,
+       "y": 700
+      }
+     ],
+     "weight": 12
+    },
+    {
+     "color": "#31d5ab",
+     "points": [
+      {
+       "x": 100,
+       "y": 850
+      },
+      {
+       "x": 750,
+       "y": 850
+      }
+     ],
+     "weight": 8
+    }
+   ],
+   "title": "Vector proof",
+   "width": 640
+  },
+  "output_keys": {
+   "engine": "string",
+   "height": "integer",
+   "png_base64": "string",
+   "png_sha256": "string",
+   "scope": "string",
+   "svg_base64": "string",
+   "svg_sha256": "string",
+   "width": "integer"
+  }
+ },
+ "pocket_native_heatmap": {
+  "args": {
+   "columns": [
+    "A",
+    "B"
+   ],
+   "rows": [
+    "North",
+    "South"
+   ],
+   "title": "Measured scores",
+   "values": [
+    [
+     0,
+     20
+    ],
+    [
+     79,
+     100
+    ]
+   ]
+  },
+  "output_keys": {
+   "cells": "integer",
+   "engine": "string",
+   "height": "integer",
+   "png_base64": "string",
+   "png_sha256": "string",
+   "scale": "array",
+   "svg_base64": "string",
+   "svg_sha256": "string",
+   "width": "integer"
+  }
+ },
+ "pocket_native_palette": {
+  "args": {
+   "colors": [
+    "#000000",
+    "#FFFFFF",
+    "#176B87"
+   ],
+   "title": "Colors & contrast"
+  },
+  "output_keys": {
+   "colors": "array",
+   "engine": "string",
+   "png": "string",
+   "png_sha256": "string",
+   "svg": "string",
+   "svg_sha256": "string"
+  }
+ },
+ "pocket_native_pcm_audit": {
+  "args": {
+   "wav_base64": "UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAACA/38BAA=="
+  },
+  "output_keys": {
+   "channel_metrics": "array",
+   "channels": "integer",
+   "engine": "string",
+   "file_sha256": "string",
+   "frames": "integer",
+   "pcm_sha256": "string",
+   "sample_rate": "integer",
+   "scope": "string"
+  }
+ },
+ "pocket_native_pcm_compare": {
+  "args": {
+   "left_wav_base64": "UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAACA/38BAA==",
+   "right_wav_base64": "UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAACA/38BAA=="
+  },
+  "output_keys": {
+   "channel_differences": "array",
+   "channels": "integer",
+   "different_samples": "integer",
+   "engine": "string",
+   "file_identical": "boolean",
+   "frames": "integer",
+   "pcm_identical": "boolean",
+   "sample_rate": "integer",
+   "scope": "string"
+  }
+ },
+ "pocket_native_pdf": {
+  "args": {
+   "sections": [
+    {
+     "heading": "Summary",
+     "paragraphs": [
+      "Observed sample",
+      "Second paragraph"
+     ]
+    }
+   ],
+   "title": "Field report & notes"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "data_base64": "string",
+   "engine": "string",
+   "mime": "string",
+   "sha256": "string"
+  }
+ },
+ "pocket_native_plot_calendar": {
+  "args": {
+   "days": [
+    {
+     "date": "2024-02-29",
+     "value": 0
+    }
+   ],
+   "title": "Leap year",
+   "year": 2024
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "daysInYear": "integer",
+   "file": "object",
+   "marks": "integer",
+   "sha256": "string",
+   "total": "integer"
+  }
+ },
+ "pocket_native_plot_forest": {
+  "args": {
+   "items": [
+    {
+     "estimate": -0.1,
+     "high": 0.3,
+     "label": "Study A",
+     "low": -0.2
+    },
+    {
+     "estimate": 0.5,
+     "high": 0.8,
+     "label": "Study B",
+     "low": 0.25
+    },
+    {
+     "estimate": 0.1,
+     "high": 0.23,
+     "label": "Study C",
+     "low": 0.03
+    }
+   ],
+   "reference": 0,
+   "title": "Effect estimates"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "crossing": "integer",
+   "file": "object",
+   "marks": "integer",
+   "sha256": "string"
+  }
+ },
+ "pocket_native_plot_parallel": {
+  "args": {
+   "columns": [
+    "Access",
+    "Shade",
+    "Quiet",
+    "Space",
+    "Transit"
+   ],
+   "rows": [
+    {
+     "label": "River",
+     "values": [
+      5,
+      4,
+      4,
+      3,
+      1
+     ]
+    },
+    {
+     "label": "Park",
+     "values": [
+      3,
+      5,
+      3,
+      5,
+      4
+     ]
+    },
+    {
+     "label": "Square",
+     "values": [
+      4,
+      1,
+      2,
+      3,
+      5
+     ]
+    }
+   ],
+   "title": "Site assessment"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "marks": "integer",
+   "maxima": "array",
+   "minima": "array",
+   "sha256": "string"
+  }
+ },
+ "pocket_native_plot_pareto": {
+  "args": {
+   "items": [
+    {
+     "label": "Equipment",
+     "value": 240
+    },
+    {
+     "label": "Travel",
+     "value": 200
+    },
+    {
+     "label": "Guides",
+     "value": 135
+    },
+    {
+     "label": "Printing",
+     "value": 45
+    },
+    {
+     "label": "Insurance",
+     "value": 30
+    },
+    {
+     "label": "Other",
+     "value": 25
+    }
+   ],
+   "title": "Field budget"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "marks": "integer",
+   "order": "array",
+   "sha256": "string",
+   "to80": "integer"
+  }
+ },
+ "pocket_native_plot_radar": {
+  "args": {
+   "columns": [
+    "Access",
+    "Shade",
+    "Quiet",
+    "Space",
+    "Transit"
+   ],
+   "maximum": 5,
+   "rows": [
+    {
+     "label": "River",
+     "values": [
+      5,
+      4,
+      4,
+      3,
+      1
+     ]
+    },
+    {
+     "label": "Park",
+     "values": [
+      3,
+      5,
+      3,
+      5,
+      4
+     ]
+    },
+    {
+     "label": "Square",
+     "values": [
+      4,
+      1,
+      2,
+      3,
+      5
+     ]
+    }
+   ],
+   "title": "Site assessment"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "marks": "integer",
+   "profiles": "array",
+   "sha256": "string"
+  }
+ },
+ "pocket_native_plot_regression": {
+  "args": {
+   "title": "Practice and progress",
+   "x": [
+    2,
+    4,
+    4,
+    5,
+    6,
+    7,
+    10
+   ],
+   "y": [
+    48,
+    56,
+    42,
+    61,
+    77,
+    70,
+    85
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "intercept": "number",
+   "marks": "integer",
+   "rSquared": "number",
+   "sha256": "string",
+   "slope": "number"
+  }
+ },
+ "pocket_native_plot_slope": {
+  "args": {
+   "from": "January",
+   "items": [
+    {
+     "after": 72,
+     "before": 45,
+     "label": "Birding"
+    },
+    {
+     "after": 42,
+     "before": 60,
+     "label": "Hiking"
+    },
+    {
+     "after": 59,
+     "before": 31,
+     "label": "Photography"
+    },
+    {
+     "after": 17,
+     "before": 24,
+     "label": "Gardening"
+    }
+   ],
+   "title": "Membership by club",
+   "to": "June"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "changes": "array",
+   "file": "object",
+   "marks": "integer",
+   "sha256": "string"
+  }
+ },
+ "pocket_native_plot_waterfall": {
+  "args": {
+   "items": [
+    {
+     "label": "Sales",
+     "value": 770
+    },
+    {
+     "label": "Rent",
+     "value": -310
+    },
+    {
+     "label": "Supplies",
+     "value": -120
+    },
+    {
+     "label": "Returns",
+     "value": -45
+    }
+   ],
+   "start": 400,
+   "title": "Monthly balance"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "marks": "integer",
+   "sha256": "string",
+   "total": "integer"
+  }
+ },
+ "pocket_native_png_audit": {
+  "args": {
+   "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAGklEQVR4nGPgEpFj0DCyaWBwC4j6n5JX8R8AH/IFi3PwFWYAAAAASUVORK5CYII="
+  },
+  "output_keys": {
+   "channel_max": "array",
+   "channel_min": "array",
+   "decoded_mode": "string",
+   "engine": "string",
+   "file_sha256": "string",
+   "fully_transparent": "integer",
+   "height": "integer",
+   "opaque": "integer",
+   "partially_transparent": "integer",
+   "pixels": "integer",
+   "rgba_sha256": "string",
+   "scope": "string",
+   "width": "integer"
+  }
+ },
+ "pocket_native_png_compare": {
+  "args": {
+   "left_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAGklEQVR4nGPgEpFj0DCyaWBwC4j6n5JX8R8AH/IFi3PwFWYAAAAASUVORK5CYII=",
+   "right_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAGklEQVR4nGMQEZFj0DCyaWRwC4j6n5JX8R8AIKYFlm3GfoMAAAAASUVORK5CYII="
+  },
+  "output_keys": {
+   "absolute_channel_error_sum": "integer",
+   "different_channels": "integer",
+   "different_pixels": "integer",
+   "engine": "string",
+   "file_identical": "boolean",
+   "height": "integer",
+   "max_channel_error": "integer",
+   "mean_channel_error": "number",
+   "pixel_identical": "boolean",
+   "pixels": "integer",
+   "scope": "string",
+   "width": "integer"
+  }
+ },
+ "pocket_native_schedule": {
+  "args": {
+   "days": 10,
+   "tasks": [
+    {
+     "duration": 3,
+     "label": "Read & review",
+     "start": 1
+    },
+    {
+     "duration": 1,
+     "label": "Finish",
+     "start": 10
+    }
+   ]
+  },
+  "output_keys": {
+   "engine": "string",
+   "mime": "string",
+   "sha256": "string",
+   "svg": "string"
+  }
+ },
+ "pocket_native_workbook": {
+  "args": {
+   "rows": [
+    [
+     "Label",
+     "Value"
+    ],
+    [
+     "=1+1",
+     4
+    ],
+    [
+     "hello",
+     true
+    ],
+    [
+     "empty",
+     null
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "data_base64": "string",
+   "engine": "string",
+   "mime": "string",
+   "sha256": "string"
+  }
+ },
+ "pocket_native_workbook_chart": {
+  "args": {
+   "categories": [
+    "=1+1",
+    "South"
+   ],
+   "series": [
+    {
+     "name": "Count",
+     "values": [
+      7,
+      3
+     ]
+    }
+   ],
+   "title": "Factory output"
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "categories": "integer",
+   "data_base64": "string",
+   "engine": "string",
+   "mime": "string",
+   "scope": "string",
+   "series": "integer",
+   "sha256": "string",
+   "title": "string"
+  }
+ },
+ "print.booklet": {
+  "args": {
+   "pages": 7
+  },
+  "output_keys": {
+   "back": "array",
+   "blanks": "integer",
+   "front": "array",
+   "sheets": "integer"
+  }
+ },
+ "print.columns": {
+  "args": {
+   "columns": 2,
+   "glyphMm": 2,
+   "gutter": 6,
+   "height": 297,
+   "leadingMm": 5,
+   "margin": 20,
+   "width": 210
+  },
+  "output_keys": {
+   "capacity": "integer",
+   "charactersPerLine": "integer",
+   "columnStarts": "array",
+   "columnWidth": "number",
+   "linesPerColumn": "integer"
+  }
+ },
+ "print.cornell": {
+  "args": {
+   "cueWidth": 56,
+   "ruling": 8
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "noteLines": "integer",
+   "sha256": "string",
+   "summaryLines": "integer"
+  }
+ },
+ "print.graph_paper": {
+  "args": {
+   "majorEvery": 5,
+   "spacing": 5
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "columns": "integer",
+   "file": "object",
+   "rows": "integer",
+   "sha256": "string",
+   "spacingMm": "integer"
+  }
+ },
+ "print.labels": {
+  "args": {
+   "columns": 3,
+   "labels": [
+    "Oak\nBox A",
+    "Pine\nBox B"
+   ],
+   "offset": 2,
+   "rows": 8
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "firstCell": "array",
+   "labels": "integer",
+   "lastCell": "array",
+   "sha256": "string"
+  }
+ },
+ "print.resolution": {
+  "args": {
+   "heightMm": 127,
+   "pixelHeight": 2000,
+   "pixelWidth": 3000,
+   "widthMm": 254
+  },
+  "output_keys": {
+   "cropPixels": "array",
+   "meetsTarget": "boolean",
+   "ppi": "number",
+   "requiredPixels": "array"
+  }
+ },
+ "print.sheet_yield": {
+  "args": {
+   "height": 297,
+   "itemHeight": 50,
+   "itemWidth": 90,
+   "margin": 5,
+   "width": 210
+  },
+  "output_keys": {
+   "columns": "integer",
+   "perSheet": "integer",
+   "rotated": "boolean",
+   "rows": "integer",
+   "trimmedAreaFraction": "number"
+  }
+ },
+ "print.spine": {
+  "args": {
+   "bleed": 3,
+   "microns": 100,
+   "pages": 200,
+   "trimHeight": 220,
+   "trimWidth": 150
+  },
+  "output_keys": {
+   "foldsMm": "array",
+   "sheets": "integer",
+   "spineMm": "number",
+   "spreadMm": "array"
+  }
+ },
+ "print.storyboard": {
+  "args": {
+   "ratio": 1.77777777778,
+   "shots": 6
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "columns": "integer",
+   "file": "object",
+   "frameMm": "array",
+   "frames": "integer",
+   "sha256": "string"
+  }
+ },
+ "print.type_scale": {
+  "args": {
+   "above": 2,
+   "base": 16,
+   "below": 1,
+   "ratio": 1.25
+  },
+  "output_keys": {
+   "lineHeightsPx": "array",
+   "rem": "array",
+   "sizesPx": "array"
+  }
+ },
+ "project.critical_path": {
+  "args": {
+   "tasks": [
+    {
+     "duration": 1,
+     "id": "D",
+     "predecessors": [
+      "B",
+      "C"
+     ]
+    },
+    {
+     "duration": 3,
+     "id": "B",
+     "predecessors": [
+      "A"
+     ]
+    },
+    {
+     "duration": 2,
+     "id": "A",
+     "predecessors": []
+    },
+    {
+     "duration": 1,
+     "id": "C",
+     "predecessors": [
+      "A"
+     ]
+    },
+    {
+     "duration": 2,
+     "id": "E",
+     "predecessors": []
+    }
+   ]
+  },
+  "output_keys": {
+   "critical_path": "array",
+   "critical_tasks": "array",
+   "project_duration": "integer",
+   "scope": "string",
+   "tasks": "array"
+  }
+ },
+ "study.arithmetic": {
+  "args": {
+   "count": 6,
+   "maximum": 1,
+   "operation": "multiply"
+  },
+  "output_keys": {
+   "answers": "array",
+   "bytes": "integer",
+   "file": "object",
+   "operation": "string",
+   "problems": "integer",
+   "sha256": "string"
+  }
+ },
+ "study.bingo": {
+  "args": {
+   "boards": 2,
+   "side": 3,
+   "terms": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ]
+  },
+  "output_keys": {
+   "boards": "integer",
+   "bytes": "integer",
+   "file": "object",
+   "sha256": "string",
+   "termsPerBoard": "integer"
+  }
+ },
+ "study.cloze": {
+  "args": {
+   "passage": "The [[Earth]] orbits the [[Sun]]."
+  },
+  "output_keys": {
+   "answers": "array",
+   "blanks": "integer",
+   "bytes": "integer",
+   "file": "object",
+   "sha256": "string"
+  }
+ },
+ "study.flashcards": {
+  "args": {
+   "cards": [
+    [
+     "Equilateral",
+     "Three equal sides"
+    ],
+    [
+     "Isosceles",
+     "At least two equal sides"
+    ],
+    [
+     "Scalene",
+     "No equal sides"
+    ]
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "cards": "integer",
+   "distinctPrompts": "integer",
+   "file": "object",
+   "sha256": "string"
+  }
+ },
+ "study.grade_target": {
+  "args": {
+   "current": 84,
+   "examWeight": 25,
+   "target": 88
+  },
+  "output_keys": {
+   "attainable": "boolean",
+   "bestGrade": "number",
+   "needed": "number",
+   "secured": "boolean"
+  }
+ },
+ "study.item_analysis": {
+  "args": {
+   "key": [
+    "A",
+    "B",
+    "C"
+   ],
+   "responses": [
+    [
+     "A",
+     "B",
+     "C"
+    ],
+    [
+     "A",
+     "B",
+     "D"
+    ],
+    [
+     "D",
+     "D",
+     "D"
+    ],
+    [
+     "A",
+     "D",
+     "D"
+    ]
+   ]
+  },
+  "output_keys": {
+   "discrimination": "array",
+   "fractionCorrect": "array",
+   "frequencies": "array",
+   "groupSize": "integer",
+   "scores": "array",
+   "tieRule": "string"
+  }
+ },
+ "study.matching": {
+  "args": {
+   "pairs": [
+    [
+     "Equilateral",
+     "Three equal sides"
+    ],
+    [
+     "Isosceles",
+     "At least two equal sides"
+    ],
+    [
+     "Scalene",
+     "No equal sides"
+    ]
+   ],
+   "seed": 1
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "items": "integer",
+   "key": "array",
+   "sha256": "string"
+  }
+ },
+ "study.maze": {
+  "args": {
+   "height": 6,
+   "seed": 3,
+   "width": 8
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "cells": "integer",
+   "file": "object",
+   "passages": "integer",
+   "sha256": "string",
+   "solutionXY": "array"
+  }
+ },
+ "study.review": {
+  "args": {
+   "ratings": [
+    5,
+    4,
+    5
+   ]
+  },
+  "output_keys": {
+   "ease": "number",
+   "intervals": "array",
+   "nextDays": "integer",
+   "streak": "integer"
+  }
+ },
+ "study.rubric": {
+  "args": {
+   "criteria": [
+    [
+     "Ideas",
+     8,
+     10,
+     3
+    ],
+    [
+     "Style",
+     3,
+     5,
+     1
+    ]
+   ]
+  },
+  "output_keys": {
+   "contributions": "array",
+   "percent": "number",
+   "weakest": "array"
+  }
+ },
+ "study.word_search": {
+  "args": {
+   "size": 9,
+   "words": [
+    "SAND",
+    "SEA",
+    "SUN"
+   ]
+  },
+  "output_keys": {
+   "bytes": "integer",
+   "file": "object",
+   "grid": "array",
+   "placed": "integer",
+   "sha256": "string",
+   "size": "integer",
+   "solution": "array"
+  }
+ },
+ "table.group_summary": {
+  "args": {
+   "group_by": [
+    "region"
+   ],
+   "measure": "qty",
+   "table": {
+    "headers": [
+     "sku",
+     "region",
+     "qty",
+     "flag"
+    ],
+    "rows": [
+     [
+      "001",
+      "North",
+      2,
+      true
+     ],
+     [
+      "002",
+      "North",
+      null,
+      false
+     ],
+     [
+      "003",
+      "South",
+      0,
+      true
+     ],
+     [
+      "004",
+      "South",
+      5,
+      false
+     ]
+    ]
+   }
+  },
+  "output_keys": {
+   "group_by": "array",
+   "groups": "array",
+   "measure": "string"
+  }
+ },
+ "table.join_exact": {
+  "args": {
+   "left": {
+    "headers": [
+     "sku",
+     "region",
+     "qty",
+     "flag"
+    ],
+    "rows": [
+     [
+      "001",
+      "North",
+      2,
+      true
+     ],
+     [
+      "002",
+      "North",
+      null,
+      false
+     ],
+     [
+      "003",
+      "South",
+      0,
+      true
+     ],
+     [
+      "004",
+      "South",
+      5,
+      false
+     ]
+    ]
+   },
+   "left_keys": [
+    "sku"
+   ],
+   "right": {
+    "headers": [
+     "sku",
+     "label"
+    ],
+    "rows": [
+     [
+      "001",
+      "gear"
+     ],
+     [
+      "003",
+      "spring"
+     ]
+    ]
+   },
+   "right_keys": [
+    "sku"
+   ]
+  },
+  "output_keys": {
+   "matched": "integer",
+   "table": "object",
+   "unmatched": "integer"
+  }
+ },
+ "table.parse_delimited": {
+  "args": {
+   "delimiter": ",",
+   "null_tokens": [
+    "NULL"
+   ],
+   "text": "sku,region,qty,flag\r\n001,North,2,true\r\n002,North,NULL,false\r\n003,South,0,true\r\n004,South,5,false\r\n",
+   "types": [
+    "text",
+    "text",
+    "integer",
+    "boolean"
+   ]
+  },
+  "output_keys": {
+   "row_count": "integer",
+   "table": "object",
+   "types": "array"
+  }
+ },
+ "table.pivot_summary": {
+  "args": {
+   "column_by": "flag",
+   "measure": "qty",
+   "row_by": "region",
+   "table": {
+    "headers": [
+     "sku",
+     "region",
+     "qty",
+     "flag"
+    ],
+    "rows": [
+     [
+      "001",
+      "North",
+      2,
+      true
+     ],
+     [
+      "002",
+      "North",
+      null,
+      false
+     ],
+     [
+      "003",
+      "South",
+      0,
+      true
+     ],
+     [
+      "004",
+      "South",
+      5,
+      false
+     ]
+    ]
+   }
+  },
+  "output_keys": {
+   "column_by": "string",
+   "columns": "array",
+   "measure": "string",
+   "row_by": "string",
+   "rows": "array"
+  }
+ },
+ "table.profile": {
+  "args": {
+   "table": {
+    "headers": [
+     "sku",
+     "region",
+     "qty",
+     "flag"
+    ],
+    "rows": [
+     [
+      "001",
+      "North",
+      2,
+      true
+     ],
+     [
+      "002",
+      "North",
+      null,
+      false
+     ],
+     [
+      "003",
+      "South",
+      0,
+      true
+     ],
+     [
+      "004",
+      "South",
+      5,
+      false
+     ]
+    ]
+   }
+  },
+  "output_keys": {
+   "columns": "array",
+   "rows": "integer"
+  }
+ },
+ "table.unpivot": {
+  "args": {
+   "measure_columns": [
+    "Jan",
+    "Feb"
+   ],
+   "retain": [
+    "sku"
+   ],
+   "table": {
+    "headers": [
+     "sku",
+     "Jan",
+     "Feb"
+    ],
+    "rows": [
+     [
+      "001",
+      0,
+      null
+     ],
+     [
+      "002",
+      3,
+      4
+     ]
+    ]
+   }
+  },
+  "output_keys": {
+   "table": "object"
+  }
+ },
+ "text.diff_lines": {
+  "args": {
+   "new": "A\nX\nC\nD\n",
+   "old": "A\nB\nC\n"
+  },
+  "output_keys": {
+   "changes": "array",
+   "counts": "object",
+   "line_index_base": "integer",
+   "new_line_count": "integer",
+   "new_sha256": "string",
+   "old_line_count": "integer",
+   "old_sha256": "string"
+  }
+ },
+ "text.paragraph_spans": {
+  "args": {
+   "text": "α first\r\ncontinued\r\n\r\n \t\r\nBeta\n\nlast"
+  },
+  "output_keys": {
+   "offset_unit": "string",
+   "paragraphs": "array",
+   "source_sha256": "string"
+  }
+ },
+ "text.rank_evidence": {
+  "args": {
+   "limit": 3,
+   "query": "ALPHA beta alpha",
+   "text": "alpha beta alpha\n\nbeta\n\nalpha x\n\nnoise"
+  },
+  "output_keys": {
+   "matches": "array",
+   "offset_unit": "string",
+   "query_terms": "array",
+   "scope": "string",
+   "source_sha256": "string",
+   "total_matching_paragraphs": "integer"
+  }
+ },
+ "text.segment_chunks": {
+  "args": {
+   "max_chars": 32,
+   "text": "🌱 Alpha word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word END"
+  },
+  "output_keys": {
+   "chunks": "array",
+   "offset_unit": "string",
+   "source_sha256": "string"
+  }
+ },
+ "text.verify_quotes": {
+  "args": {
+   "quotes": [
+    {
+     "id": "1",
+     "quote": "banana",
+     "start": null
+    },
+    {
+     "id": "2",
+     "quote": "ana",
+     "start": null
+    },
+    {
+     "id": "3",
+     "quote": "rose",
+     "start": 9
+    },
+    {
+     "id": "4",
+     "quote": "rose",
+     "start": 0
+    },
+    {
+     "id": "5",
+     "quote": "absent",
+     "start": null
+    }
+   ],
+   "text": "🌱 banana rose rose"
+  },
+  "output_keys": {
+   "offset_unit": "string",
+   "quotes": "array",
+   "source_sha256": "string"
+  }
+ }
+}

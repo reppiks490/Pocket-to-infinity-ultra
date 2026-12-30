@@ -1,0 +1,393 @@
+{
+  "entrypoints": 201,
+  "suites": {
+    "exchange": {
+      "entrypoints": 68,
+      "positive": 94,
+      "refusals": 142,
+      "scope": "Fresh local MCP process, synthetic inputs, no external dispatch"
+    },
+    "charts": {
+      "entrypoints": 8,
+      "actual_positive": 25,
+      "refusals": 59,
+      "rendered_png": 8
+    },
+    "design": {
+      "entrypoints": 7,
+      "actual_positive": 14,
+      "refusals": 31,
+      "independent_artifact_readbacks": 14
+    },
+    "raster": {
+      "entrypoints": 5,
+      "actual_positive": 9,
+      "refusals": 25,
+      "actual_png_renders": 6,
+      "exact_pixel_controls": 3
+    },
+    "pcm": {
+      "entrypoints": 2,
+      "actual_positive": 10,
+      "refusals": 18,
+      "exact_fixture_checks": 10,
+      "scope": "Canonical WAV signed-16 sample metrics, synthetic nonmusical values only"
+    },
+    "math": {
+      "entrypoints": 25,
+      "actual_positive": 27,
+      "refusals": 64,
+      "svg_artifacts": 3,
+      "scope": "Exact static existing calculus and forecast-evaluation tools, synthetic numerical controls only"
+    },
+    "research_art": {
+      "entrypoints": 28,
+      "positive_calls": 30,
+      "refusals": 70,
+      "artifacts": 8
+    },
+    "operations": {
+      "entrypoints": 23,
+      "positive_calls": 25,
+      "refusals": 73,
+      "artifacts": 0
+    },
+    "tables": {
+      "routes": 6,
+      "positive_controls": 15,
+      "refusal_controls": 27,
+      "checks": [
+        "CSV typed values",
+        "quoted comma and CRLF",
+        "empty text preserved",
+        "header only",
+        "numeric exponent",
+        "group sum null and zero",
+        "empty grand total",
+        "pivot zero versus all null",
+        "pivot absent cell",
+        "exact product code join",
+        "typed key distinction",
+        "composite keys no collision",
+        "numeric profile",
+        "mixed profile",
+        "unpivot preserves zero/null",
+        "unterminated quote",
+        "ragged row",
+        "nonfinite numeric text",
+        "leading-zero numeric coercion",
+        "invalid boolean",
+        "numeric bound",
+        "nonzero numeric underflow",
+        "duplicate header",
+        "unexpected text after quote",
+        "input bound",
+        "non-numeric measure",
+        "unknown group column",
+        "duplicate pivot columns",
+        "duplicate right keys",
+        "null join key",
+        "output header collision",
+        "nested cell",
+        "row cap",
+        "overlap retain and measure",
+        "unpivot output cap",
+        "unknown fields table.parse_delimited",
+        "unknown fields table.group_summary",
+        "unknown fields table.pivot_summary",
+        "unknown fields table.join_exact",
+        "unknown fields table.profile",
+        "unknown fields table.unpivot",
+        "unregistered route"
+      ],
+      "scope": "Fixed bounded table operations and independent synthetic controls"
+    },
+    "table_transport": {
+      "distinct_routes": 8,
+      "positive_calls": 8,
+      "direct_transport_refusals": 6,
+      "unified_refusals": 2,
+      "workbook_readbacks": 2,
+      "grouped_rows": [
+        [
+          "A",
+          2,
+          1
+        ],
+        [
+          "B",
+          0,
+          0
+        ],
+        [
+          null,
+          4,
+          0
+        ]
+      ],
+      "scope": "Synthetic exact-key inventory tables; bounded CSV to workbook via one local MCP."
+    },
+    "text": {
+      "entrypoints": 7,
+      "positive_calls": 20,
+      "refusals": 28,
+      "scope": "Exact synthetic source offsets, lexical matches, literal line diff and Markdown table round trips"
+    },
+    "text_transport": {
+      "distinct_routes": 8,
+      "positive_calls": 8,
+      "direct_transport_refusals": 6,
+      "unified_refusals": 2,
+      "docx_readbacks": 1,
+      "source_sha256": "9f0cb94db0effdd56cf2b0c211f050bc6587a753b84dbad2a174c07d55a5b9bd",
+      "verified_rows": [
+        [
+          "Evidence 1",
+          "Trial A: soil moisture increased by 4 points.",
+          "0:45"
+        ],
+        [
+          "Evidence 2",
+          "Trial B: soil moisture stayed unchanged.",
+          "49:89"
+        ]
+      ],
+      "scope": "Synthetic source text to exact evidence offsets, literal Markdown round trip and independently read DOCX table."
+    },
+    "config": {
+      "entrypoints": 5,
+      "positive_calls": 13,
+      "refusals": 29,
+      "scope": "Static AST outlines, typed TOML JSON, bounded data profile, structural schema, exact edit previews; no source execution or file writes"
+    },
+    "config_transport": {
+      "distinct_routes": 6,
+      "positive_calls": 7,
+      "direct_transport_refusals": 6,
+      "unified_refusals": 2,
+      "docx_readbacks": 1,
+      "verified_rows": [
+        [
+          "Class",
+          "Garden",
+          "Line 2"
+        ],
+        [
+          "Method",
+          "Garden.estimate",
+          "Lines 3-4"
+        ],
+        [
+          "Version",
+          "1.0.0",
+          "1.1.0"
+        ],
+        [
+          "Plots",
+          "2",
+          "3"
+        ],
+        [
+          "Schema",
+          "Valid",
+          "Valid"
+        ]
+      ],
+      "original_sha256": "e73adcd0a2440d0414c8eaf977fc608a2e1303e722967e80b936c1cd4c80b692",
+      "preview_sha256": "7207da06a55fc91ebe1ac70faee280a9af296e81b86e4bd4d0a5260bab70529e",
+      "scope": "Supplied synthetic Python and TOML static review, typed contract, exact preview edit, independent editable Word report readback."
+    },
+    "planning": {
+      "entrypoints": 6,
+      "positive_calls": 18,
+      "refusals": 33,
+      "scope": "Bounded synthetic project/calendar calculations, explicit DST folds and gaps, exact workdays, recurrences, intervals and critical path"
+    },
+    "planning_transport": {
+      "distinct_routes": 8,
+      "positive_calls": 8,
+      "direct_transport_refusals": 6,
+      "unified_refusals": 2,
+      "workbook_readbacks": 1,
+      "schedule_svg_readbacks": 1,
+      "verified_rows": [
+        [
+          "Task",
+          "Start date",
+          "Finish date inclusive",
+          "Days",
+          "Float",
+          "Critical"
+        ],
+        [
+          "Design",
+          "2026-01-01",
+          "2026-01-05",
+          2,
+          0,
+          true
+        ],
+        [
+          "Notes",
+          "2026-01-06",
+          "2026-01-06",
+          1,
+          2,
+          false
+        ],
+        [
+          "Prototype",
+          "2026-01-06",
+          "2026-01-08",
+          3,
+          0,
+          true
+        ],
+        [
+          "Review",
+          "2026-01-09",
+          "2026-01-09",
+          1,
+          0,
+          true
+        ]
+      ],
+      "summary": [
+        [
+          "Metric",
+          "Value"
+        ],
+        [
+          "Project workdays",
+          6
+        ],
+        [
+          "Exclusive finish",
+          "2026-01-12"
+        ],
+        [
+          "Second review London",
+          "2026-01-08T15:00:00+00:00"
+        ],
+        [
+          "Free minutes",
+          120
+        ]
+      ],
+      "scope": "Synthetic dependency plan to business calendar, meeting-time conversion and free windows; actual editable workbook and SVG schedule."
+    },
+    "html": {
+      "entrypoints": 5,
+      "positive_calls": 14,
+      "refusals": 27,
+      "scope": "Restricted static supplied HTML; explicit heading/block/table metadata and inert escaped composite reports"
+    },
+    "html_transport": {
+      "distinct_routes": 7,
+      "positive_calls": 9,
+      "direct_transport_refusals": 6,
+      "unified_refusals": 2,
+      "html_artifact_readbacks": 1,
+      "docx_readbacks": 1,
+      "verified_rows": [
+        [
+          "North",
+          "7",
+          "0"
+        ],
+        [
+          "South",
+          "0",
+          "0"
+        ]
+      ],
+      "source_sha256": "0f726f7e520b06651ce55d695d2fd09727253fd8d114441fd0410afb47f366b3",
+      "html_sha256": "7207239c5e6f9930080a69341d8a08b9c5e26ddf87b9125a1f29cbcc555f8ea2",
+      "scope": "Synthetic restricted markup to grouped data, inert semantic HTML and actual editable Word table; independent parser and exact cells."
+    },
+    "measure": {
+      "entrypoints": 6,
+      "positive_calls": 26,
+      "refusals": 31,
+      "scope": "Exact bounded decimal-string rational conversions, missing values, uncertainty, significant digits, tolerance and drawing scale, synthetic ordinary measurements"
+    },
+    "measure_transport": {
+      "distinct_routes": 8,
+      "positive_calls": 8,
+      "direct_transport_refusals": 6,
+      "unified_refusals": 2,
+      "workbook_readbacks": 2,
+      "verified_rows": [
+        [
+          "Metric",
+          "Value",
+          "Unit"
+        ],
+        [
+          "Converted length",
+          50.8,
+          "mm"
+        ],
+        [
+          "Observed total",
+          200.8,
+          "mm"
+        ],
+        [
+          "Missing",
+          1,
+          "record"
+        ],
+        [
+          "Pair total",
+          150,
+          "mm"
+        ],
+        [
+          "Pair standard uncertainty",
+          5,
+          "mm"
+        ],
+        [
+          "Drawing length",
+          30,
+          "mm"
+        ],
+        [
+          "Three significant digits",
+          "1.50E+2",
+          "mm"
+        ]
+      ],
+      "interval_rows": [
+        [
+          "Nominal",
+          "Lower",
+          "Upper",
+          "Status"
+        ],
+        [
+          "100.00",
+          "99.00",
+          "101.00",
+          "within"
+        ],
+        [
+          "100.00",
+          "97.00",
+          "103.00",
+          "overlaps_boundary"
+        ],
+        [
+          "90.00",
+          "88.00",
+          "92.00",
+          "outside"
+        ]
+      ],
+      "scope": "Synthetic ordinary paper-strip measurements, exact units/uncertainty/tolerance and scale to actual editable workbook and native chart; no compliance claim."
+    }
+  },
+  "gateway_boundary_controls": 8,
+  "scope": "Fresh local repository source, no remote host activation, no installs"
+}

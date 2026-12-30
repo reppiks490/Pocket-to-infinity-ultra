@@ -1,0 +1,2933 @@
+{
+ "ultra.calculus.arc": {
+  "args": {
+   "end": 6.283185307179586,
+   "start": 0,
+   "x": "(2+sin(5*t))*cos(t)",
+   "y": "(2+sin(5*t))*sin(t)"
+  },
+  "output_keys": {
+   "chord": "number",
+   "file": "object",
+   "length": "number"
+  }
+ },
+ "ultra.calculus.area": {
+  "args": {
+   "end": 6,
+   "first": "sin(x)",
+   "second": "0.2*x-0.5",
+   "start": 0
+  },
+  "output_keys": {
+   "area": "number",
+   "file": "object",
+   "signed": "number"
+  }
+ },
+ "ultra.calculus.centroid": {
+  "args": {
+   "end": 2,
+   "expression": "4-x^2",
+   "start": -2
+  },
+  "output_keys": {
+   "area": "number",
+   "x": "number",
+   "y": "number"
+  }
+ },
+ "ultra.calculus.descent": {
+  "args": {
+   "expression": "(x-2)^2+3*(y+1)^2+x*y/4",
+   "x": 1,
+   "y": -1
+  },
+  "output_keys": {
+   "gradientNorm": "number",
+   "iterations": "integer",
+   "kind": "string",
+   "value": "number",
+   "x": "number",
+   "y": "number"
+  }
+ },
+ "ultra.calculus.direction": {
+  "args": {
+   "direction": [
+    1,
+    -1
+   ],
+   "expression": "x^2+sin(x*y)",
+   "x": 1,
+   "y": 0.4
+  },
+  "output_keys": {
+   "first": "number",
+   "gradient": "array",
+   "mixed": "number",
+   "second": "number",
+   "value": "number",
+   "xx": "number",
+   "yy": "number"
+  }
+ },
+ "ultra.calculus.field": {
+  "args": {
+   "end": 12,
+   "expression": "sin(x)-y/2",
+   "high": 3,
+   "low": -3,
+   "seeds": [
+    -2.5,
+    -1,
+    1,
+    2.5
+   ],
+   "start": 0
+  },
+  "output_keys": {
+   "file": "object",
+   "final": "array"
+  }
+ },
+ "ultra.calculus.jet": {
+  "args": {
+   "expression": "sin(x)*exp(x)",
+   "order": 6,
+   "x": 0
+  },
+  "output_keys": {
+   "coefficients": "array",
+   "derivatives": "array"
+  }
+ },
+ "ultra.calculus.motion": {
+  "args": {
+   "t": 1,
+   "x": "2*cos(t)",
+   "y": "sin(t)"
+  },
+  "output_keys": {
+   "acceleration": "array",
+   "center": [
+    "array",
+    "null"
+   ],
+   "curvature": "number",
+   "position": "array",
+   "radius": [
+    "number",
+    "null"
+   ],
+   "speed": "number",
+   "velocity": "array"
+  }
+ },
+ "ultra.calculus.quadrature": {
+  "args": {
+   "end": 6,
+   "expression": "sin(x)*exp(-x/5)",
+   "start": 0
+  },
+  "output_keys": {
+   "error": "number",
+   "samples": "integer",
+   "value": "number"
+  }
+ },
+ "ultra.calculus.root": {
+  "args": {
+   "end": 2,
+   "expression": "exp(-x)-x",
+   "start": 0
+  },
+  "output_keys": {
+   "iterations": "integer",
+   "residual": "number",
+   "x": "number"
+  }
+ },
+ "ultra.calculus.solid": {
+  "args": {
+   "end": 4,
+   "inner": "1",
+   "outer": "2+x/4",
+   "start": 0
+  },
+  "output_keys": {
+   "lateralArea": "number",
+   "volume": "number"
+  }
+ },
+ "ultra.calculus.stationary": {
+  "args": {
+   "end": 2,
+   "expression": "x^3-3*x",
+   "start": 0
+  },
+  "output_keys": {
+   "curvature": "number",
+   "kind": "string",
+   "value": "number",
+   "x": "number"
+  }
+ },
+ "ultra.calculus.system": {
+  "args": {
+   "first": "x^2+y^2-1",
+   "second": "x-y",
+   "x": 0.8,
+   "y": 0.6
+  },
+  "output_keys": {
+   "error": "number",
+   "iterations": "integer",
+   "x": "number",
+   "y": "number"
+  }
+ },
+ "ultra.calculus.trajectory": {
+  "args": {
+   "end": 9,
+   "expression": "y*(1-y)",
+   "initial": 0.1,
+   "intervals": 30,
+   "start": 0
+  },
+  "output_keys": {
+   "accepted": "integer",
+   "evaluations": "integer",
+   "last": "number",
+   "points": "array",
+   "rejected": "integer"
+  }
+ },
+ "ultra.calculus.work": {
+  "args": {
+   "end": 3.141592653589793,
+   "horizontal": "-y",
+   "start": 0,
+   "vertical": "x",
+   "x": "cos(t)",
+   "y": "sin(t)"
+  },
+  "output_keys": {
+   "error": "number",
+   "samples": "integer",
+   "work": "number"
+  }
+ },
+ "ultra.logistics.assembly": {
+  "args": {
+   "cycle": 10,
+   "tasks": [
+    {
+     "after": [],
+     "duration": 4
+    },
+    {
+     "after": [],
+     "duration": 6
+    },
+    {
+     "after": [
+      0
+     ],
+     "duration": 3
+    },
+    {
+     "after": [
+      1,
+      2
+     ],
+     "duration": 4
+    }
+   ]
+  },
+  "output_keys": {
+   "assignments": "array",
+   "idle": "array",
+   "stations": "integer"
+  }
+ },
+ "ultra.logistics.backups": {
+  "args": {
+   "sites": [
+    {
+     "cost": 8,
+     "times": [
+      4,
+      9
+     ]
+    },
+    {
+     "cost": 3,
+     "times": [
+      6,
+      null
+     ]
+    },
+    {
+     "cost": 4,
+     "times": [
+      3,
+      7
+     ]
+    }
+   ],
+   "zones": [
+    {
+     "limit": 6,
+     "required": 2
+    },
+    {
+     "limit": 10,
+     "required": 1
+    }
+   ]
+  },
+  "output_keys": {
+   "cost": "integer",
+   "coverage": "array",
+   "open": "array"
+  }
+ },
+ "ultra.logistics.charge": {
+  "args": {
+   "capacity": 10,
+   "initial": 6,
+   "legs": [
+    3,
+    5,
+    6
+   ],
+   "reserve": 2,
+   "stops": [
+    {
+     "duration": 5,
+     "limit": 2,
+     "setup": 2
+    },
+    {
+     "duration": 1,
+     "limit": 9,
+     "setup": 3
+    },
+    {
+     "duration": 4,
+     "limit": 8,
+     "setup": 2
+    }
+   ]
+  },
+  "output_keys": {
+   "add": "array",
+   "levels": "array",
+   "time": "integer"
+  }
+ },
+ "ultra.logistics.clearance": {
+  "args": {
+   "exitRates": [
+    0,
+    0,
+    3
+   ],
+   "horizon": 4,
+   "initial": [
+    10,
+    0,
+    0
+   ],
+   "roads": [
+    {
+     "from": 0,
+     "rate": 3,
+     "time": 1,
+     "to": 1
+    },
+    {
+     "from": 1,
+     "rate": 2,
+     "time": 1,
+     "to": 2
+    },
+    {
+     "from": 0,
+     "rate": 2,
+     "time": 3,
+     "to": 2
+    }
+   ]
+  },
+  "output_keys": {
+   "cleared": "integer",
+   "departures": "array",
+   "exits": "array",
+   "remaining": "integer",
+   "totalExitTime": "integer"
+  }
+ },
+ "ultra.logistics.duties": {
+  "args": {
+   "transfer": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "trips": [
+    {
+     "end": 20,
+     "from": 0,
+     "start": 0,
+     "to": 1
+    },
+    {
+     "end": 45,
+     "from": 0,
+     "start": 28,
+     "to": 1
+    },
+    {
+     "end": 42,
+     "from": 1,
+     "start": 26,
+     "to": 0
+    }
+   ],
+   "turn": 5
+  },
+  "output_keys": {
+   "chains": "array",
+   "transferTime": "integer",
+   "vehicles": "integer"
+  }
+ },
+ "ultra.logistics.fleet": {
+  "args": {
+   "capacity": 7,
+   "demand": [
+    4,
+    3,
+    5,
+    2
+   ],
+   "fixed": 8,
+   "travel": [
+    [
+     0,
+     4,
+     3,
+     8,
+     7
+    ],
+    [
+     4,
+     0,
+     2,
+     7,
+     6
+    ],
+    [
+     3,
+     2,
+     0,
+     6,
+     5
+    ],
+    [
+     8,
+     7,
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     6,
+     5,
+     1,
+     0
+    ]
+   ],
+   "vehicles": 3
+  },
+  "output_keys": {
+   "loads": "array",
+   "routes": "array",
+   "total": "integer",
+   "travelCost": "integer"
+  }
+ },
+ "ultra.logistics.jobshop": {
+  "args": {
+   "jobs": [
+    [
+     {
+      "duration": 4,
+      "machine": 0
+     },
+     {
+      "duration": 3,
+      "machine": 1
+     }
+    ],
+    [
+     {
+      "duration": 2,
+      "machine": 1
+     },
+     {
+      "duration": 5,
+      "machine": 0
+     }
+    ],
+    [
+     {
+      "duration": 2,
+      "machine": 0
+     }
+    ]
+   ]
+  },
+  "output_keys": {
+   "completions": "array",
+   "makespan": "integer",
+   "starts": "array"
+  }
+ },
+ "ultra.logistics.newsvendor": {
+  "args": {
+   "capacity": 190,
+   "price": 15,
+   "salvage": 2,
+   "scenarios": [
+    {
+     "demand": 100,
+     "weight": 2
+    },
+    {
+     "demand": 150,
+     "weight": 5
+    },
+    {
+     "demand": 230,
+     "weight": 1
+    }
+   ],
+   "shortage": 3,
+   "unit": 7
+  },
+  "output_keys": {
+   "expectedLost": "number",
+   "expectedProfit": "number",
+   "expectedSurplus": "number",
+   "order": "integer",
+   "serviceProbability": "number"
+  }
+ },
+ "ultra.logistics.no_wait": {
+  "args": {
+   "durations": [
+    [
+     4,
+     3,
+     8
+    ],
+    [
+     5,
+     2,
+     3
+    ],
+    [
+     1,
+     5,
+     2
+    ],
+    [
+     6,
+     2,
+     2
+    ]
+   ]
+  },
+  "output_keys": {
+   "makespan": "integer",
+   "order": "array",
+   "starts": "array"
+  }
+ },
+ "ultra.logistics.orienteer": {
+  "args": {
+   "budget": 21,
+   "prizes": [
+    8,
+    5,
+    22,
+    12
+   ],
+   "service": [
+    2,
+    2,
+    6,
+    2
+   ],
+   "travel": [
+    [
+     0,
+     4,
+     3,
+     8,
+     7
+    ],
+    [
+     4,
+     0,
+     2,
+     7,
+     6
+    ],
+    [
+     3,
+     2,
+     0,
+     6,
+     5
+    ],
+    [
+     8,
+     7,
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     6,
+     5,
+     1,
+     0
+    ]
+   ]
+  },
+  "output_keys": {
+   "prize": "integer",
+   "route": "array",
+   "skipped": "array",
+   "time": "integer"
+  }
+ },
+ "ultra.logistics.perishables": {
+  "args": {
+   "demand": [
+    5,
+    4,
+    2
+   ],
+   "holding": 1,
+   "lots": [
+    {
+     "available": 0,
+     "expires": 1,
+     "price": 3,
+     "units": 6
+    },
+    {
+     "available": 0,
+     "expires": 2,
+     "price": 5,
+     "units": 8
+    },
+    {
+     "available": 1,
+     "expires": 2,
+     "price": 4,
+     "units": 4
+    }
+   ]
+  },
+  "output_keys": {
+   "allocation": "array",
+   "buy": "array",
+   "cost": "integer"
+  }
+ },
+ "ultra.logistics.pickup": {
+  "args": {
+   "capacity": 7,
+   "orders": [
+    4,
+    5
+   ],
+   "travel": [
+    [
+     0,
+     4,
+     3,
+     8,
+     7
+    ],
+    [
+     4,
+     0,
+     2,
+     7,
+     6
+    ],
+    [
+     3,
+     2,
+     0,
+     6,
+     5
+    ],
+    [
+     8,
+     7,
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     6,
+     5,
+     1,
+     0
+    ]
+   ]
+  },
+  "output_keys": {
+   "cost": "integer",
+   "loads": "array",
+   "route": "array"
+  }
+ },
+ "ultra.logistics.replenish": {
+  "args": {
+   "demand": 12,
+   "vendors": [
+    {
+     "bands": [
+      {
+       "maximum": 4,
+       "minimum": 1,
+       "price": 8
+      },
+      {
+       "maximum": 10,
+       "minimum": 5,
+       "price": 5
+      }
+     ],
+     "fee": 10
+    },
+    {
+     "bands": [
+      {
+       "maximum": 6,
+       "minimum": 3,
+       "price": 6
+      }
+     ],
+     "fee": 2
+    }
+   ]
+  },
+  "output_keys": {
+   "costs": "array",
+   "orders": "array",
+   "total": "integer"
+  }
+ },
+ "ultra.logistics.roster": {
+  "args": {
+   "rest": 8,
+   "shifts": [
+    {
+     "end": 14,
+     "start": 6
+    },
+    {
+     "end": 22,
+     "start": 14
+    },
+    {
+     "end": 38,
+     "start": 30
+    }
+   ],
+   "workers": [
+    {
+     "costs": [
+      12,
+      10,
+      10
+     ],
+     "limit": 2
+    },
+    {
+     "costs": [
+      null,
+      15,
+      18
+     ],
+     "limit": 2
+    }
+   ]
+  },
+  "output_keys": {
+   "assigned": "array",
+   "cost": "integer",
+   "counts": "array"
+  }
+ },
+ "ultra.logistics.transship": {
+  "args": {
+   "arcs": [
+    {
+     "capacity": 6,
+     "cost": 1,
+     "from": 0,
+     "lower": 0,
+     "to": 2
+    },
+    {
+     "capacity": 6,
+     "cost": 6,
+     "from": 0,
+     "lower": 1,
+     "to": 3
+    },
+    {
+     "capacity": 2,
+     "cost": 1,
+     "from": 1,
+     "lower": 0,
+     "to": 2
+    },
+    {
+     "capacity": 5,
+     "cost": 1,
+     "from": 2,
+     "lower": 0,
+     "to": 3
+    },
+    {
+     "capacity": 3,
+     "cost": 1,
+     "from": 2,
+     "lower": 0,
+     "to": 4
+    }
+   ],
+   "balance": [
+    6,
+    2,
+    0,
+    -5,
+    -3
+   ]
+  },
+  "output_keys": {
+   "cost": "integer",
+   "net": "array",
+   "shipped": "array"
+  }
+ },
+ "ultra.reconcile.adjudicate": {
+  "args": {
+   "known": [
+    true,
+    false,
+    null,
+    null
+   ],
+   "ratings": [
+    [
+     true,
+     true,
+     false
+    ],
+    [
+     false,
+     false,
+     true
+    ],
+    [
+     true,
+     null,
+     false
+    ],
+    [
+     true,
+     false,
+     true
+    ]
+   ]
+  },
+  "output_keys": {
+   "converged": "boolean",
+   "iterations": "integer",
+   "probabilities": "array",
+   "raters": "array",
+   "review": "array"
+  }
+ },
+ "ultra.reconcile.agreement": {
+  "args": {
+   "ratings": [
+    [
+     "yes",
+     null,
+     "yes"
+    ],
+    [
+     "no",
+     "yes",
+     "no"
+    ],
+    [
+     "no",
+     "no",
+     "no"
+    ],
+    [
+     null,
+     null,
+     "yes"
+    ]
+   ]
+  },
+  "output_keys": {
+   "alpha": "number",
+   "comparable": "integer",
+   "disputes": "array",
+   "expectedDisagreement": "number",
+   "observedDisagreement": "number"
+  }
+ },
+ "ultra.reconcile.batches": {
+  "args": {
+   "amounts": [
+    500,
+    125,
+    200,
+    300,
+    175
+   ],
+   "target": 675
+  },
+  "output_keys": {
+   "ambiguous": "boolean",
+   "shortfall": "integer",
+   "solutions": "string",
+   "subtotal": "integer",
+   "witness": "array"
+  }
+ },
+ "ultra.reconcile.clusters": {
+  "args": {
+   "rows": [
+    [
+     "North Works",
+     "5"
+    ],
+    [
+     "North Work",
+     "5"
+    ],
+    [
+     "South Works",
+     "7"
+    ],
+    [
+     "North Works ",
+     "5"
+    ]
+   ],
+   "threshold": 0.9,
+   "weights": [
+    3,
+    1
+   ]
+  },
+  "output_keys": {
+   "groups": "array",
+   "singletons": "array"
+  }
+ },
+ "ultra.reconcile.columns": {
+  "args": {
+   "left": [
+    [
+     "East",
+     "NY"
+    ],
+    [
+     "West",
+     "WA"
+    ]
+   ],
+   "leftHeaders": [
+    "Store name",
+    "Region"
+   ],
+   "right": [
+    [
+     "NY",
+     "East"
+    ],
+    [
+     "WA",
+     "West"
+    ]
+   ],
+   "rightHeaders": [
+    "Area",
+    "Store"
+   ],
+   "threshold": 0.5
+  },
+  "output_keys": {
+   "matches": "array",
+   "totalScore": "number",
+   "unmatchedLeft": "array",
+   "unmatchedRight": "array"
+  }
+ },
+ "ultra.reconcile.dependency_keys": {
+  "args": {
+   "rows": [
+    [
+     "North",
+     "A",
+     ""
+    ],
+    [
+     "North",
+     "B",
+     "x"
+    ],
+    [
+     "South",
+     "A",
+     "x"
+    ]
+   ]
+  },
+  "output_keys": {
+   "excluded": "array",
+   "keys": "array"
+  }
+ },
+ "ultra.reconcile.drift": {
+  "args": {
+   "after": [
+    [
+     "C",
+     "open"
+    ],
+    [
+     "A",
+     "done"
+    ],
+    [
+     "C",
+     "done"
+    ]
+   ],
+   "before": [
+    [
+     "A",
+     "open"
+    ],
+    [
+     "B",
+     "open"
+    ],
+    [
+     "A",
+     "done"
+    ]
+   ]
+  },
+  "output_keys": {
+   "columns": "array"
+  }
+ },
+ "ultra.reconcile.evidence": {
+  "args": {
+   "matches": [
+    [
+     true,
+     true
+    ],
+    [
+     true,
+     false
+    ],
+    [
+     true,
+     null
+    ]
+   ],
+   "nonmatches": [
+    [
+     false,
+     false
+    ],
+    [
+     false,
+     true
+    ],
+    [
+     false,
+     false
+    ]
+   ],
+   "pairs": [
+    [
+     true,
+     true
+    ],
+    [
+     false,
+     null
+    ]
+   ],
+   "prior": 0.08
+  },
+  "output_keys": {
+   "model": "array",
+   "scored": "array"
+  }
+ },
+ "ultra.reconcile.link": {
+  "args": {
+   "left": [
+    [
+     "Blue Mill",
+     "PC1"
+    ],
+    [
+     "Green Shop",
+     "PC2"
+    ]
+   ],
+   "right": [
+    [
+     "Green Shops",
+     "PC2"
+    ],
+    [
+     "Blue Mills",
+     "PC1"
+    ]
+   ],
+   "threshold": 0.75,
+   "weights": [
+    3,
+    1
+   ]
+  },
+  "output_keys": {
+   "matches": "array",
+   "totalScore": "number",
+   "unmatchedLeft": "array",
+   "unmatchedRight": "array"
+  }
+ },
+ "ultra.reconcile.masks": {
+  "args": {
+   "k": 2,
+   "rows": [
+    [
+     "A",
+     "red",
+     "001"
+    ],
+    [
+     "A",
+     "red",
+     "002"
+    ],
+    [
+     "B",
+     "blue",
+     "003"
+    ],
+    [
+     "B",
+     "blue",
+     "004"
+    ]
+   ],
+   "weights": [
+    4,
+    1,
+    2
+   ]
+  },
+  "output_keys": {
+   "groups": "integer",
+   "keep": "array",
+   "minimum": "integer",
+   "rows": "array",
+   "suppressed": "array",
+   "utility": "integer"
+  }
+ },
+ "ultra.reconcile.merge": {
+  "args": {
+   "base": [
+    [
+     "P1",
+     "red",
+     "6"
+    ],
+    [
+     "P2",
+     "blue",
+     "5"
+    ]
+   ],
+   "left": [
+    [
+     "P1",
+     "pink",
+     "6"
+    ]
+   ],
+   "right": [
+    [
+     "P1",
+     "red",
+     "8"
+    ],
+    [
+     "P2",
+     "blue",
+     "4"
+    ]
+   ]
+  },
+  "output_keys": {
+   "conflicts": "array",
+   "deleted": "array",
+   "merged": "array"
+  }
+ },
+ "ultra.reconcile.scorecard": {
+  "args": {
+   "predicted": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "3"
+   ],
+   "reference": [
+    "A",
+    "A",
+    "B",
+    "C",
+    "C"
+   ]
+  },
+  "output_keys": {
+   "adjustedRand": "number",
+   "bcubedF1": "number",
+   "bcubedPrecision": "number",
+   "bcubedRecall": "number",
+   "correctPairs": "integer",
+   "falseMerges": "integer",
+   "falseSplits": "integer",
+   "mergedLabels": "array",
+   "splitLabels": "array"
+  }
+ },
+ "ultra.reconcile.splits": {
+  "args": {
+   "folds": 3,
+   "rows": [
+    [
+     "A",
+     ""
+    ],
+    [
+     "A",
+     "east"
+    ],
+    [
+     "B",
+     "east"
+    ],
+    [
+     "C",
+     "south"
+    ],
+    [
+     "",
+     "west"
+    ],
+    [
+     "D",
+     "west"
+    ]
+   ]
+  },
+  "output_keys": {
+   "assignment": "array",
+   "components": "array",
+   "sizes": "array"
+  }
+ },
+ "ultra.reconcile.survivorship": {
+  "args": {
+   "rows": [
+    [
+     "Blue Mill",
+     "CA",
+     "Tier 1"
+    ],
+    [
+     "Blue Mill",
+     "",
+     "Tier 2"
+    ],
+    [
+     "Blue Mills",
+     "CA",
+     "Tier 2"
+    ]
+   ],
+   "trust": [
+    3,
+    2,
+    1
+   ]
+  },
+  "output_keys": {
+   "provenance": "array",
+   "support": "array",
+   "ties": "array",
+   "values": "array"
+  }
+ },
+ "ultra.reconcile.thresholds": {
+  "args": {
+   "falseNegativeCost": 1,
+   "falsePositiveCost": 4,
+   "samples": [
+    {
+     "matched": true,
+     "score": 0.91
+    },
+    {
+     "matched": false,
+     "score": 0.82
+    },
+    {
+     "matched": true,
+     "score": 0.76
+    },
+    {
+     "matched": false,
+     "score": 0.41
+    }
+   ]
+  },
+  "output_keys": {
+   "best": "object",
+   "curve": "array"
+  }
+ },
+ "ultra.stroke.dst": {
+  "args": {
+   "curve": "M10 8 Q120 -94 216 0 Q132 162 60 22",
+   "millimeters": 0.35,
+   "stitch": 2.4
+  },
+  "output_keys": {
+   "file": "object",
+   "height": "number",
+   "stitches": "integer",
+   "width": "number"
+  }
+ },
+ "ultra.stroke.hatch": {
+  "args": {
+   "angle": 35,
+   "boundary": [
+    [
+     0,
+     0
+    ],
+    [
+     300,
+     0
+    ],
+    [
+     300,
+     200
+    ],
+    [
+     190,
+     100
+    ],
+    [
+     80,
+     200
+    ],
+    [
+     0,
+     100
+    ]
+   ],
+   "spacing": 9
+  },
+  "output_keys": {
+   "distance": "number",
+   "file": "object",
+   "lines": "array"
+  }
+ },
+ "ultra.stroke.hpgl": {
+  "args": {
+   "millimeters": 0.25,
+   "paths": [
+    [
+     [
+      20,
+      176
+     ],
+     [
+      107,
+      191
+     ],
+     [
+      140,
+      93
+     ],
+     [
+      202,
+      38
+     ],
+     [
+      316,
+      174
+     ],
+     [
+      405,
+      86
+     ],
+     [
+      489,
+      107
+     ],
+     [
+      585,
+      219
+     ],
+     [
+      678,
+      145
+     ]
+    ],
+    [
+     [
+      20,
+      260
+     ],
+     [
+      678,
+      260
+     ]
+    ]
+   ]
+  },
+  "output_keys": {
+   "file": "object",
+   "height": "number",
+   "paths": "integer",
+   "penDown": "number",
+   "travel": "number",
+   "width": "number"
+  }
+ },
+ "ultra.stroke.inspect": {
+  "args": {
+   "curve": "M 20 270 C 170 10 320 40 460 190 Q 660 360 880 95"
+  },
+  "output_keys": {
+   "bounds": "array",
+   "closed": "boolean",
+   "length": "number",
+   "segments": "integer"
+  }
+ },
+ "ultra.stroke.pressure": {
+  "args": {
+   "color": "#af4824",
+   "diameter": 80,
+   "points": [
+    [
+     20,
+     176
+    ],
+    [
+     107,
+     191
+    ],
+    [
+     140,
+     93
+    ],
+    [
+     202,
+     38
+    ],
+    [
+     316,
+     174
+    ],
+    [
+     405,
+     86
+    ],
+    [
+     489,
+     107
+    ],
+    [
+     585,
+     219
+    ],
+    [
+     678,
+     145
+    ]
+   ],
+   "pressure": [
+    0.05,
+    0.5,
+    0.8,
+    0.4,
+    0.6,
+    0.82,
+    1,
+    0.45,
+    0.12
+   ]
+  },
+  "output_keys": {
+   "envelope": "array",
+   "file": "object"
+  }
+ },
+ "ultra.stroke.radial": {
+  "args": {
+   "color": "#164f4c",
+   "curve": "M10 8 Q120 -94 216 0 Q132 162 60 22",
+   "mirror": true,
+   "radius": 64,
+   "repeats": 13
+  },
+  "output_keys": {
+   "copies": "integer",
+   "file": "object"
+  }
+ },
+ "ultra.stroke.reverse": {
+  "args": {
+   "curve": "M10 8 Q120 -94 216 0 Q132 162 60 22"
+  },
+  "output_keys": {
+   "curve": "string"
+  }
+ },
+ "ultra.stroke.sample": {
+  "args": {
+   "curve": "M 20 270 C 170 10 320 40 460 190 Q 660 360 880 95",
+   "intervals": 8
+  },
+  "output_keys": {
+   "points": "array",
+   "step": "number"
+  }
+ },
+ "ultra.stroke.simplify": {
+  "args": {
+   "points": [
+    [
+     20,
+     176
+    ],
+    [
+     107,
+     191
+    ],
+    [
+     140,
+     93
+    ],
+    [
+     202,
+     38
+    ],
+    [
+     316,
+     174
+    ],
+    [
+     405,
+     86
+    ],
+    [
+     489,
+     107
+    ],
+    [
+     585,
+     219
+    ],
+    [
+     678,
+     145
+    ]
+   ],
+   "tolerance": 50
+  },
+  "output_keys": {
+   "error": "number",
+   "points": "array",
+   "removed": "integer"
+  }
+ },
+ "ultra.stroke.smooth": {
+  "args": {
+   "points": [
+    [
+     20,
+     176
+    ],
+    [
+     107,
+     191
+    ],
+    [
+     140,
+     93
+    ],
+    [
+     202,
+     38
+    ],
+    [
+     316,
+     174
+    ],
+    [
+     405,
+     86
+    ],
+    [
+     489,
+     107
+    ],
+    [
+     585,
+     219
+    ],
+    [
+     678,
+     145
+    ]
+   ],
+   "tension": 0.92
+  },
+  "output_keys": {
+   "curve": "string",
+   "file": "object",
+   "segments": "integer"
+  }
+ },
+ "ultra.stroke.split": {
+  "args": {
+   "curve": "M 20 270 C 170 10 320 40 460 190 Q 660 360 880 95",
+   "segment": 1,
+   "t": 0.3
+  },
+  "output_keys": {
+   "at": "array",
+   "left": "string",
+   "right": "string"
+  }
+ },
+ "ultra.stroke.weave": {
+  "args": {
+   "colors": [
+    "#206b62",
+    "#db582a"
+   ],
+   "curve": "M 20 270 C 170 10 320 40 460 190 Q 660 360 880 95",
+   "radius": 22,
+   "turns": 10,
+   "weight": 11
+  },
+  "output_keys": {
+   "crossings": "integer",
+   "file": "object"
+  }
+ },
+ "ultra.synthesis.correlated": {
+  "args": {
+   "correlation": [
+    [
+     1,
+     0.4,
+     0.1
+    ],
+    [
+     0.4,
+     1,
+     0.2
+    ],
+    [
+     0.1,
+     0.2,
+     1
+    ]
+   ],
+   "studies": [
+    {
+     "effect": 0.12,
+     "label": "Campus A",
+     "se": 0.06
+    },
+    {
+     "effect": 0.55,
+     "label": "Campus B",
+     "se": 0.151
+    },
+    {
+     "effect": 0.41,
+     "label": "Campus C",
+     "se": 0.086
+    }
+   ]
+  },
+  "output_keys": {
+   "ci95": "array",
+   "df": "integer",
+   "effect": "number",
+   "p": "number",
+   "q": "number",
+   "se": "number",
+   "weights": "array"
+  }
+ },
+ "ultra.synthesis.correlations": {
+  "args": {
+   "studies": [
+    {
+     "label": "A",
+     "n": 55,
+     "r": 0.2
+    },
+    {
+     "label": "B",
+     "n": 80,
+     "r": 0.42
+    }
+   ]
+  },
+  "output_keys": {
+   "ci95": "array",
+   "df": "integer",
+   "p": "number",
+   "q": "number",
+   "r": "number"
+  }
+ },
+ "ultra.synthesis.cumulative": {
+  "args": {
+   "studies": [
+    {
+     "effect": 0.12,
+     "label": "Campus A",
+     "se": 0.06
+    },
+    {
+     "effect": 0.55,
+     "label": "Campus B",
+     "se": 0.151
+    },
+    {
+     "effect": 0.41,
+     "label": "Campus C",
+     "se": 0.086
+    },
+    {
+     "effect": -0.04,
+     "label": "Campus D",
+     "se": 0.177
+    },
+    {
+     "effect": 0.21,
+     "label": "Campus E",
+     "se": 0.11199999999999999
+    },
+    {
+     "effect": 0.27,
+     "label": "Campus F",
+     "se": 0.20299999999999999
+    },
+    {
+     "effect": 0.45,
+     "label": "Campus G",
+     "se": 0.138
+    },
+    {
+     "effect": 0.32,
+     "label": "Campus H",
+     "se": 0.073
+    },
+    {
+     "effect": 0.2,
+     "label": "Campus I",
+     "se": 0.16399999999999998
+    },
+    {
+     "effect": 0.04,
+     "label": "Campus J",
+     "se": 0.099
+    },
+    {
+     "effect": 0.23,
+     "label": "Campus K",
+     "se": 0.19
+    },
+    {
+     "effect": 0.5,
+     "label": "Campus L",
+     "se": 0.125
+    }
+   ]
+  },
+  "output_keys": {
+   "steps": "array"
+  }
+ },
+ "ultra.synthesis.egger": {
+  "args": {
+   "studies": [
+    {
+     "effect": 0.12,
+     "label": "Campus A",
+     "se": 0.06
+    },
+    {
+     "effect": 0.55,
+     "label": "Campus B",
+     "se": 0.151
+    },
+    {
+     "effect": 0.41,
+     "label": "Campus C",
+     "se": 0.086
+    },
+    {
+     "effect": -0.04,
+     "label": "Campus D",
+     "se": 0.177
+    },
+    {
+     "effect": 0.21,
+     "label": "Campus E",
+     "se": 0.11199999999999999
+    },
+    {
+     "effect": 0.27,
+     "label": "Campus F",
+     "se": 0.20299999999999999
+    },
+    {
+     "effect": 0.45,
+     "label": "Campus G",
+     "se": 0.138
+    },
+    {
+     "effect": 0.32,
+     "label": "Campus H",
+     "se": 0.073
+    },
+    {
+     "effect": 0.2,
+     "label": "Campus I",
+     "se": 0.16399999999999998
+    },
+    {
+     "effect": 0.04,
+     "label": "Campus J",
+     "se": 0.099
+    },
+    {
+     "effect": 0.23,
+     "label": "Campus K",
+     "se": 0.19
+    },
+    {
+     "effect": 0.5,
+     "label": "Campus L",
+     "se": 0.125
+    }
+   ]
+  },
+  "output_keys": {
+   "ci95": "array",
+   "df": "integer",
+   "intercept": "number",
+   "interpretation": "string",
+   "p": "number",
+   "se": "number",
+   "slope": "number"
+  }
+ },
+ "ultra.synthesis.from_intervals": {
+  "args": {
+   "scale": "ratio",
+   "studies": [
+    {
+     "high": 1.22,
+     "label": "North",
+     "low": 0.83
+    },
+    {
+     "high": 1.9,
+     "label": "South",
+     "low": 1.1
+    }
+   ]
+  },
+  "output_keys": {
+   "scale": "string",
+   "studies": "array"
+  }
+ },
+ "ultra.synthesis.funnel": {
+  "args": {
+   "studies": [
+    {
+     "effect": 0.12,
+     "label": "Campus A",
+     "se": 0.06
+    },
+    {
+     "effect": 0.55,
+     "label": "Campus B",
+     "se": 0.151
+    },
+    {
+     "effect": 0.41,
+     "label": "Campus C",
+     "se": 0.086
+    },
+    {
+     "effect": -0.04,
+     "label": "Campus D",
+     "se": 0.177
+    },
+    {
+     "effect": 0.21,
+     "label": "Campus E",
+     "se": 0.11199999999999999
+    },
+    {
+     "effect": 0.27,
+     "label": "Campus F",
+     "se": 0.20299999999999999
+    },
+    {
+     "effect": 0.45,
+     "label": "Campus G",
+     "se": 0.138
+    },
+    {
+     "effect": 0.32,
+     "label": "Campus H",
+     "se": 0.073
+    },
+    {
+     "effect": 0.2,
+     "label": "Campus I",
+     "se": 0.16399999999999998
+    },
+    {
+     "effect": 0.04,
+     "label": "Campus J",
+     "se": 0.099
+    },
+    {
+     "effect": 0.23,
+     "label": "Campus K",
+     "se": 0.19
+    },
+    {
+     "effect": 0.5,
+     "label": "Campus L",
+     "se": 0.125
+    }
+   ]
+  },
+  "output_keys": {
+   "center": "number",
+   "file": "object",
+   "outside": "array"
+  }
+ },
+ "ultra.synthesis.mantel_haenszel": {
+  "args": {
+   "studies": [
+    {
+     "a": 14,
+     "b": 9,
+     "c": 8,
+     "d": 13,
+     "label": "Morning"
+    },
+    {
+     "a": 20,
+     "b": 4,
+     "c": 16,
+     "d": 8,
+     "label": "Evening"
+    }
+   ]
+  },
+  "output_keys": {
+   "ci95": "array",
+   "logSE": "number",
+   "oddsRatio": "number"
+  }
+ },
+ "ultra.synthesis.moderator": {
+  "args": {
+   "studies": [
+    {
+     "effect": 0.12,
+     "label": "Campus A",
+     "moderator": 1,
+     "se": 0.06
+    },
+    {
+     "effect": 0.55,
+     "label": "Campus B",
+     "moderator": 2,
+     "se": 0.151
+    },
+    {
+     "effect": 0.41,
+     "label": "Campus C",
+     "moderator": 3,
+     "se": 0.086
+    },
+    {
+     "effect": -0.04,
+     "label": "Campus D",
+     "moderator": 4,
+     "se": 0.177
+    },
+    {
+     "effect": 0.21,
+     "label": "Campus E",
+     "moderator": 5,
+     "se": 0.11199999999999999
+    },
+    {
+     "effect": 0.27,
+     "label": "Campus F",
+     "moderator": 6,
+     "se": 0.20299999999999999
+    },
+    {
+     "effect": 0.45,
+     "label": "Campus G",
+     "moderator": 7,
+     "se": 0.138
+    },
+    {
+     "effect": 0.32,
+     "label": "Campus H",
+     "moderator": 8,
+     "se": 0.073
+    },
+    {
+     "effect": 0.2,
+     "label": "Campus I",
+     "moderator": 9,
+     "se": 0.16399999999999998
+    },
+    {
+     "effect": 0.04,
+     "label": "Campus J",
+     "moderator": 10,
+     "se": 0.099
+    },
+    {
+     "effect": 0.23,
+     "label": "Campus K",
+     "moderator": 11,
+     "se": 0.19
+    },
+    {
+     "effect": 0.5,
+     "label": "Campus L",
+     "moderator": 12,
+     "se": 0.125
+    }
+   ],
+   "tau2": 0.01
+  },
+  "output_keys": {
+   "ci95": "array",
+   "df": "integer",
+   "intercept": "number",
+   "p": "number",
+   "q": "number",
+   "se": "number",
+   "slope": "number"
+  }
+ },
+ "ultra.synthesis.network": {
+  "args": {
+   "reference": "Paper",
+   "studies": [
+    {
+     "effect": 0.5,
+     "from": "Paper",
+     "label": "East",
+     "se": 0.12,
+     "to": "App"
+    },
+    {
+     "effect": 0.1,
+     "from": "App",
+     "label": "West",
+     "se": 0.15,
+     "to": "Tutor"
+    },
+    {
+     "effect": 0.43,
+     "from": "Paper",
+     "label": "North",
+     "se": 0.1,
+     "to": "Tutor"
+    },
+    {
+     "effect": -0.51,
+     "from": "Tutor",
+     "label": "South",
+     "se": 0.11,
+     "to": "Paper"
+    }
+   ]
+  },
+  "output_keys": {
+   "comparisons": "array",
+   "df": "integer",
+   "p": [
+    "number",
+    "null"
+   ],
+   "q": "number"
+  }
+ },
+ "ultra.synthesis.node_split": {
+  "args": {
+   "from": "Paper",
+   "studies": [
+    {
+     "effect": 0.5,
+     "from": "Paper",
+     "label": "East",
+     "se": 0.12,
+     "to": "App"
+    },
+    {
+     "effect": 0.1,
+     "from": "App",
+     "label": "West",
+     "se": 0.15,
+     "to": "Tutor"
+    },
+    {
+     "effect": 0.43,
+     "from": "Paper",
+     "label": "North",
+     "se": 0.1,
+     "to": "Tutor"
+    },
+    {
+     "effect": -0.51,
+     "from": "Tutor",
+     "label": "South",
+     "se": 0.11,
+     "to": "Paper"
+    }
+   ],
+   "to": "Tutor"
+  },
+  "output_keys": {
+   "ci95": "array",
+   "difference": "number",
+   "direct": "number",
+   "indirect": "number",
+   "p": "number",
+   "se": "number"
+  }
+ },
+ "ultra.synthesis.paule_mandel": {
+  "args": {
+   "studies": [
+    {
+     "effect": 0.12,
+     "label": "Campus A",
+     "se": 0.06
+    },
+    {
+     "effect": 0.55,
+     "label": "Campus B",
+     "se": 0.151
+    },
+    {
+     "effect": 0.41,
+     "label": "Campus C",
+     "se": 0.086
+    },
+    {
+     "effect": -0.04,
+     "label": "Campus D",
+     "se": 0.177
+    },
+    {
+     "effect": 0.21,
+     "label": "Campus E",
+     "se": 0.11199999999999999
+    },
+    {
+     "effect": 0.27,
+     "label": "Campus F",
+     "se": 0.20299999999999999
+    },
+    {
+     "effect": 0.45,
+     "label": "Campus G",
+     "se": 0.138
+    },
+    {
+     "effect": 0.32,
+     "label": "Campus H",
+     "se": 0.073
+    },
+    {
+     "effect": 0.2,
+     "label": "Campus I",
+     "se": 0.16399999999999998
+    },
+    {
+     "effect": 0.04,
+     "label": "Campus J",
+     "se": 0.099
+    },
+    {
+     "effect": 0.23,
+     "label": "Campus K",
+     "se": 0.19
+    },
+    {
+     "effect": 0.5,
+     "label": "Campus L",
+     "se": 0.125
+    }
+   ]
+  },
+  "output_keys": {
+   "ci95": "array",
+   "df": "integer",
+   "effect": "number",
+   "prediction95": "array",
+   "q": "number",
+   "se": "number",
+   "tau2": "number",
+   "weights": "array"
+  }
+ },
+ "ultra.synthesis.q_profile": {
+  "args": {
+   "studies": [
+    {
+     "effect": 0.12,
+     "label": "Campus A",
+     "se": 0.06
+    },
+    {
+     "effect": 0.55,
+     "label": "Campus B",
+     "se": 0.151
+    },
+    {
+     "effect": 0.41,
+     "label": "Campus C",
+     "se": 0.086
+    },
+    {
+     "effect": -0.04,
+     "label": "Campus D",
+     "se": 0.177
+    },
+    {
+     "effect": 0.21,
+     "label": "Campus E",
+     "se": 0.11199999999999999
+    },
+    {
+     "effect": 0.27,
+     "label": "Campus F",
+     "se": 0.20299999999999999
+    },
+    {
+     "effect": 0.45,
+     "label": "Campus G",
+     "se": 0.138
+    },
+    {
+     "effect": 0.32,
+     "label": "Campus H",
+     "se": 0.073
+    },
+    {
+     "effect": 0.2,
+     "label": "Campus I",
+     "se": 0.16399999999999998
+    },
+    {
+     "effect": 0.04,
+     "label": "Campus J",
+     "se": 0.099
+    },
+    {
+     "effect": 0.23,
+     "label": "Campus K",
+     "se": 0.19
+    },
+    {
+     "effect": 0.5,
+     "label": "Campus L",
+     "se": 0.125
+    }
+   ]
+  },
+  "output_keys": {
+   "df": "integer",
+   "empty": "boolean",
+   "q": "number",
+   "tau2Limits": "array"
+  }
+ },
+ "ultra.synthesis.selection": {
+  "args": {
+   "direction": "positive",
+   "ratios": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "studies": [
+    {
+     "effect": 0.12,
+     "label": "Campus A",
+     "se": 0.06
+    },
+    {
+     "effect": 0.55,
+     "label": "Campus B",
+     "se": 0.151
+    },
+    {
+     "effect": 0.41,
+     "label": "Campus C",
+     "se": 0.086
+    },
+    {
+     "effect": -0.04,
+     "label": "Campus D",
+     "se": 0.177
+    },
+    {
+     "effect": 0.21,
+     "label": "Campus E",
+     "se": 0.11199999999999999
+    },
+    {
+     "effect": 0.27,
+     "label": "Campus F",
+     "se": 0.20299999999999999
+    },
+    {
+     "effect": 0.45,
+     "label": "Campus G",
+     "se": 0.138
+    },
+    {
+     "effect": 0.32,
+     "label": "Campus H",
+     "se": 0.073
+    },
+    {
+     "effect": 0.2,
+     "label": "Campus I",
+     "se": 0.16399999999999998
+    },
+    {
+     "effect": 0.04,
+     "label": "Campus J",
+     "se": 0.099
+    },
+    {
+     "effect": 0.23,
+     "label": "Campus K",
+     "se": 0.19
+    },
+    {
+     "effect": 0.5,
+     "label": "Campus L",
+     "se": 0.125
+    }
+   ],
+   "target": 0.15
+  },
+  "output_keys": {
+   "favored": "array",
+   "interpretation": "string",
+   "scenarios": "array",
+   "tippingRatio": [
+    "number",
+    "null"
+   ]
+  }
+ },
+ "ultra.synthesis.shrinkage": {
+  "args": {
+   "priorMean": 0,
+   "priorSE": 0.2,
+   "studies": [
+    {
+     "effect": 0.12,
+     "label": "Campus A",
+     "se": 0.06
+    },
+    {
+     "effect": 0.55,
+     "label": "Campus B",
+     "se": 0.151
+    },
+    {
+     "effect": 0.41,
+     "label": "Campus C",
+     "se": 0.086
+    },
+    {
+     "effect": -0.04,
+     "label": "Campus D",
+     "se": 0.177
+    },
+    {
+     "effect": 0.21,
+     "label": "Campus E",
+     "se": 0.11199999999999999
+    },
+    {
+     "effect": 0.27,
+     "label": "Campus F",
+     "se": 0.20299999999999999
+    },
+    {
+     "effect": 0.45,
+     "label": "Campus G",
+     "se": 0.138
+    },
+    {
+     "effect": 0.32,
+     "label": "Campus H",
+     "se": 0.073
+    },
+    {
+     "effect": 0.2,
+     "label": "Campus I",
+     "se": 0.16399999999999998
+    },
+    {
+     "effect": 0.04,
+     "label": "Campus J",
+     "se": 0.099
+    },
+    {
+     "effect": 0.23,
+     "label": "Campus K",
+     "se": 0.19
+    },
+    {
+     "effect": 0.5,
+     "label": "Campus L",
+     "se": 0.125
+    }
+   ],
+   "tau2": 0.01,
+   "threshold": 0.05
+  },
+  "output_keys": {
+   "credible95": "array",
+   "estimates": "array",
+   "mu": "number",
+   "predictive95": "array",
+   "probabilityAbove": "number",
+   "sd": "number"
+  }
+ },
+ "ultra.synthesis.sign_flip": {
+  "args": {
+   "nullEffect": 0,
+   "studies": [
+    {
+     "effect": 0.12,
+     "label": "Campus A",
+     "se": 0.06
+    },
+    {
+     "effect": 0.55,
+     "label": "Campus B",
+     "se": 0.151
+    },
+    {
+     "effect": 0.41,
+     "label": "Campus C",
+     "se": 0.086
+    },
+    {
+     "effect": -0.04,
+     "label": "Campus D",
+     "se": 0.177
+    },
+    {
+     "effect": 0.21,
+     "label": "Campus E",
+     "se": 0.11199999999999999
+    },
+    {
+     "effect": 0.27,
+     "label": "Campus F",
+     "se": 0.20299999999999999
+    },
+    {
+     "effect": 0.45,
+     "label": "Campus G",
+     "se": 0.138
+    },
+    {
+     "effect": 0.32,
+     "label": "Campus H",
+     "se": 0.073
+    },
+    {
+     "effect": 0.2,
+     "label": "Campus I",
+     "se": 0.16399999999999998
+    },
+    {
+     "effect": 0.04,
+     "label": "Campus J",
+     "se": 0.099
+    },
+    {
+     "effect": 0.23,
+     "label": "Campus K",
+     "se": 0.19
+    },
+    {
+     "effect": 0.5,
+     "label": "Campus L",
+     "se": 0.125
+    }
+   ]
+  },
+  "output_keys": {
+   "effect": "number",
+   "extreme": "integer",
+   "p": "number",
+   "permutations": "integer"
+  }
+ },
+ "ultra.synthesis.subgroup": {
+  "args": {
+   "studies": [
+    {
+     "effect": 0.12,
+     "group": "Print",
+     "label": "Campus A",
+     "se": 0.06
+    },
+    {
+     "effect": 0.55,
+     "group": "Print",
+     "label": "Campus B",
+     "se": 0.151
+    },
+    {
+     "effect": 0.41,
+     "group": "Print",
+     "label": "Campus C",
+     "se": 0.086
+    },
+    {
+     "effect": -0.04,
+     "group": "Print",
+     "label": "Campus D",
+     "se": 0.177
+    },
+    {
+     "effect": 0.21,
+     "group": "Print",
+     "label": "Campus E",
+     "se": 0.11199999999999999
+    },
+    {
+     "effect": 0.27,
+     "group": "Print",
+     "label": "Campus F",
+     "se": 0.20299999999999999
+    },
+    {
+     "effect": 0.45,
+     "group": "Audio",
+     "label": "Campus G",
+     "se": 0.138
+    },
+    {
+     "effect": 0.32,
+     "group": "Audio",
+     "label": "Campus H",
+     "se": 0.073
+    },
+    {
+     "effect": 0.2,
+     "group": "Audio",
+     "label": "Campus I",
+     "se": 0.16399999999999998
+    },
+    {
+     "effect": 0.04,
+     "group": "Audio",
+     "label": "Campus J",
+     "se": 0.099
+    },
+    {
+     "effect": 0.23,
+     "group": "Audio",
+     "label": "Campus K",
+     "se": 0.19
+    },
+    {
+     "effect": 0.5,
+     "group": "Audio",
+     "label": "Campus L",
+     "se": 0.125
+    }
+   ]
+  },
+  "output_keys": {
+   "between": "number",
+   "df": "integer",
+   "p": "number",
+   "q": "number",
+   "rows": "array",
+   "within": "number"
+  }
+ },
+ "ultra.validation.conformal": {
+  "args": {
+   "coverage": 0.8,
+   "errors": [
+    -1,
+    2,
+    -1,
+    1,
+    0,
+    2,
+    -3,
+    4,
+    -2
+   ],
+   "future": [
+    23,
+    25
+   ]
+  },
+  "output_keys": {
+   "lower": "array",
+   "radius": "number",
+   "rank": "integer",
+   "upper": "array"
+  }
+ },
+ "ultra.validation.intermittent": {
+  "args": {
+   "alpha": 0.2,
+   "units": [
+    0,
+    4,
+    0,
+    0,
+    6,
+    0,
+    3
+   ]
+  },
+  "output_keys": {
+   "arrivals": "integer",
+   "forecast": "number",
+   "smoothedGap": "number",
+   "smoothedSize": "number"
+  }
+ },
+ "ultra.validation.interval": {
+  "args": {
+   "actual": [
+    2,
+    4,
+    6
+   ],
+   "coverage": 0.8,
+   "lower": [
+    1,
+    3,
+    2
+   ],
+   "upper": [
+    3,
+    5,
+    5
+   ]
+  },
+  "output_keys": {
+   "above": "integer",
+   "below": "integer",
+   "coverage": "number",
+   "meanIntervalScore": "number",
+   "meanWidth": "number"
+  }
+ },
+ "ultra.validation.paired": {
+  "args": {
+   "a": [
+    10,
+    19,
+    19,
+    19
+   ],
+   "actual": [
+    12,
+    17,
+    19,
+    20
+   ],
+   "b": [
+    13,
+    15,
+    20,
+    18
+   ],
+   "lags": 1,
+   "loss": "absolute"
+  },
+  "output_keys": {
+   "meanDifference": "number",
+   "n": "integer",
+   "normal95": "array",
+   "standardError": "number"
+  }
+ },
+ "ultra.validation.point": {
+  "args": {
+   "actual": [
+    12,
+    17,
+    19,
+    20
+   ],
+   "predicted": [
+    10,
+    19,
+    19,
+    19
+   ]
+  },
+  "output_keys": {
+   "bias": "number",
+   "errors": "array",
+   "mae": "number",
+   "rmse": "number",
+   "wape": [
+    "number",
+    "null"
+   ]
+  }
+ },
+ "ultra.validation.purge": {
+  "args": {
+   "first": 3,
+   "gap": 0,
+   "width": 2,
+   "windows": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     9,
+     12
+    ]
+   ]
+  },
+  "output_keys": {
+   "folds": "array"
+  }
+ },
+ "ultra.validation.quantiles": {
+  "args": {
+   "actual": [
+    12,
+    14
+   ],
+   "forecasts": [
+    [
+     10,
+     12,
+     14
+    ],
+    [
+     12,
+     13,
+     17
+    ]
+   ],
+   "levels": [
+    0.1,
+    0.5,
+    0.9
+   ]
+  },
+  "output_keys": {
+   "byLevel": "array",
+   "crossingRows": "array",
+   "meanLoss": "number"
+  }
+ },
+ "ultra.validation.reliability": {
+  "args": {
+   "bins": 4,
+   "events": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "probabilities": [
+    0.1,
+    0.5,
+    0.8,
+    1
+   ]
+  },
+  "output_keys": {
+   "absoluteCalibrationError": "number",
+   "bins": "array",
+   "brier": "number"
+  }
+ },
+ "ultra.validation.rolling": {
+  "args": {
+   "gap": 1,
+   "horizon": 2,
+   "initial": 5,
+   "model": "drift",
+   "stride": 2,
+   "values": [
+    20,
+    23,
+    19,
+    22,
+    25,
+    28,
+    24,
+    27,
+    31,
+    30,
+    29,
+    34
+   ]
+  },
+  "output_keys": {
+   "actual": "array",
+   "origins": "array",
+   "predicted": "array",
+   "targets": "array"
+  }
+ },
+ "ultra.validation.segments": {
+  "args": {
+   "minLength": 2,
+   "penalty": 4,
+   "values": [
+    2,
+    2,
+    3,
+    3,
+    9,
+    8,
+    9,
+    9
+   ]
+  },
+  "output_keys": {
+   "changes": "array",
+   "loss": "number",
+   "runs": "array"
+  }
+ }
+}

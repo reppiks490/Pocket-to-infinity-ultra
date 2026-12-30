@@ -1,0 +1,53 @@
+{
+  "inputs": {
+    "query": "weekday bus ridership March April",
+    "documents": [
+      {"id": "survey", "text": "The April survey included bicycles and buses. Average weekday bus ridership reached 8,200 in April. The agency surveyed 24 bus stops."},
+      {"id": "logbook", "text": "March weekday bus ridership averaged 7,900. Train services changed in February."},
+      {"id": "memo", "text": "A weekday bus ridership count excludes private shuttles. Two new stops opened in June."}
+    ]
+  },
+  "steps": [
+    {
+      "id": "search",
+      "route": "evidence.search",
+      "args": {
+        "documents": {"$input": "documents"},
+        "query": {"$input": "query"},
+        "limit": 8
+      }
+    },
+    {
+      "id": "diversify",
+      "route": "evidence.diversify",
+      "args": {"hits": {"$from": "search", "path": ["hits"]}, "limit": 3, "relevance": 0.7}
+    },
+    {
+      "id": "pack",
+      "route": "evidence.pack",
+      "args": {"hits": {"$from": "diversify", "path": ["hits"]}, "budget": 158}
+    },
+    {
+      "id": "audit",
+      "route": "evidence.audit",
+      "args": {"documents": {"$input": "documents"}, "hits": {"$from": "pack", "path": ["hits"]}},
+      "checks": [{"path": ["valid"], "equals": true}]
+    },
+    {
+      "id": "report",
+      "route": "html.report_create",
+      "args": {
+        "title": "Weekday bus ridership",
+        "subtitle": "Synthetic transit records. Each row contains the source ID, start, exclusive end and exact quotation.",
+        "sections": [
+          {"heading": "Evidence", "paragraphs": [{"$from": "pack", "path": ["context"]}], "bullets": []}
+        ]
+      }
+    }
+  ],
+  "return": {
+    "html": {"$from": "report", "path": ["html"]},
+    "sources": {"$from": "pack", "path": ["hits"]},
+    "checks": {"$from": "audit", "path": ["checks"]}
+  }
+}
