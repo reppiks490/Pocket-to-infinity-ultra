@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-12-30T21:22:00Z",
+  "base": "72b4c775ad6f49498175d41c49f0d7156c8a7d9d",
+  "positive_and_negative": [
+    {
+      "indicator": "SP.URB.TOTL.IN.ZS",
+      "route": "worldbank.indicator",
+      "status": "EXECUTED",
+      "attempted": true,
+      "input_sha256": "13e57ee0616c608b5efe35aa3e757460d8f0e9cb1245809b74b29b7a0414937f",
+      "result_sha256": "b8c43083108728545758dd9a3e887e994badd86c6fa05edab63ad1c56a321118",
+      "result": {
+        "source_url": "https://api.worldbank.org/v2/indicator/SP.URB.TOTL.IN.ZS?format=json",
+        "records": [
+          {
+            "id": "SP.URB.TOTL.IN.ZS",
+            "name": "Urban population (% of total population)",
+            "unit": "",
+            "source": {
+              "id": "2",
+              "value": "World Development Indicators"
+            }
+          }
+        ],
+        "returned_count": 1
+      }
+    },
+    {
+      "indicator": "SP.URB.GROW",
+      "route": "worldbank.indicator",
+      "status": "EXECUTED",
+      "attempted": true,
+      "input_sha256": "cee179a86a8fd4b6e6214f60e3f84474b32b03e7b1e224de644621a3503519a4",
+      "result_sha256": "82e8938db0e85d6e84b8bd1e3cf289018967a9df0428a9f90673dbeb100a0802",
+      "result": {
+        "source_url": "https://api.worldbank.org/v2/indicator/SP.URB.GROW?format=json",
+        "records": [
+          {
+            "id": "SP.URB.GROW",
+            "name": "Urban population growth (annual %)",
+            "unit": "",
+            "source": {
+              "id": "2",
+              "value": "World Development Indicators"
+            }
+          }
+        ],
+        "returned_count": 1
+      }
+    },
+    {
+      "indicator": 3,
+      "route": "worldbank.indicator",
+      "status": "REFUSED",
+      "attempted": false,
+      "detail": "Invalid text"
+    }
+  ],
+  "conclusion": "Urban share versus annual urban population growth are different denominators; explicit names, blank unit fields preserved, no observed series or personal data. Existing routes, no new capability counted."
+}
