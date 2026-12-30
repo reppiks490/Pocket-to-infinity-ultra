@@ -132,3 +132,38 @@ class RouteContracts(unittest.TestCase):
             with self.assertRaises(pocket.Refusal) as err: pocket.bound("denied.fixture",None,True)
             self.assertEqual(err.exception.code,"POLICY_BLOCKED")
             bridge.assert_not_called()
+
+    def test_bound_conflicting_registry_identity_refused(self):
+        for row in ((1,'remote','other.name'),(9,'remote','bound.fixture'),(1,'local','bound.fixture')):
+            with self.subTest(row=row),closing(sqlite3.connect(self.db)) as c,c:
+                c.execute("DELETE FROM invoke_registry WHERE idx=1 OR idx=9")
+                c.execute("INSERT INTO invoke_registry VALUES(?,?,?,'public_api_no_key','','','')",row)
+                c.commit()
+                with patch.object(pocket,"DB",self.db),patch.object(pocket,"mcp_call",return_value={"status":"PLANNED"}) as bridge:
+                    with self.assertRaises(pocket.Refusal) as err: pocket.bound("bound.fixture",None,False)
+                    self.assertEqual(err.exception.code,"IDENTITY_CONFLICT")
+                    bridge.assert_not_called()
+
+    def test_bound_matching_registry_identity_preserves_plan(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("INSERT INTO invoke_registry VALUES(1,'remote','bound.fixture','public_api_no_key','','','')")
+        with patch.object(pocket,"DB",self.db),patch.object(pocket,"mcp_call",return_value={"status":"PLANNED"}) as bridge,contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(pocket.bound("bound.fixture",None,False),0)
+            bridge.assert_called_once_with("pocket_execute",{"route":"bound.fixture","arguments":{},"mode":"plan"})
+
+    def test_ambiguous_invoke_never_inspects_or_smokes(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("INSERT INTO invoke_registry VALUES(21,'remote','fixture-ok','invocable_now','','','')")
+        a=self.args([]);a.id="fixture-ok";a.run=True
+        with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect") as inspect,patch.object(activation,"smoke") as smoke,contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(pocket.run_ref(a),2)
+            inspect.assert_not_called()
+            smoke.assert_not_called()
+
+    def test_duplicate_matching_registry_rows_refused(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.executemany("INSERT INTO invoke_registry VALUES(1,'remote','bound.fixture','public_api_no_key','','','')",[(),()])
+        with patch.object(pocket,"DB",self.db),patch.object(pocket,"mcp_call") as bridge:
+            with self.assertRaises(pocket.Refusal) as err: pocket.bound("bound.fixture",None,False)
+            self.assertEqual(err.exception.code,"IDENTITY_CONFLICT")
+            bridge.assert_not_called()
