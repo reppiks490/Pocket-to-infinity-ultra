@@ -11,3 +11,8 @@ Checkpoint 1 carries main 5eb8d15 and T-114. Replayed 267 gateway operations
 and checked the original Signal Lab transport after sharing its worker implementation.
 Maker CLI, modeling, pattern generation, independent test programs and exchange
 code are included. The browser preview is under construction. See maker/tests.
+
+Checkpoint 2 integrates main 24562fd and delivers Pocket-Maker.html.
+106 example calls passed both the offline browser worker and Maker MCP.
+The UI can open a project, edit and orbit a model, chain tools and save a ZIP.
+The next checkpoint connects the shared gateway and adds an offline Home Screen entry.

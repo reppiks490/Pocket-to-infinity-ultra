@@ -14,7 +14,7 @@ def bundle():
     for name, expose in [
         ('../signal_lab/strict',None),('schema',None),('files',None),
         ('sketch','sketch'),('solid','solid'),('shop','shop'),
-        ('exchange','exchange'),('projects','projects'),('engine',None)]:
+        ('letter','letter'),('exchange','exchange'),('projects','projects'),('engine',None)]:
         body=read(name+'.mjs')
         body=re.sub(r"^import \{[\w, ]+\} from '[.\w/]+'\n",'',body,flags=re.M)
         body=re.sub(r'^export (?=(?:async )?(?:function|const) )','',body,flags=re.M)

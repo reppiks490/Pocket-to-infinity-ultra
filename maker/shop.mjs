@@ -636,7 +636,7 @@ function moulding({sides,apothem,rail}){
  const longPoint=2*(apothem+rail)*Math.tan(angle)
  check(longPoint<=100000,'Piece lengths must fit the bar planner')
  return {outlines,folds:[],shortPoint:2*apothem*Math.tan(angle),miter:180/sides,
-  pieces:[{name:'Ring',quantity:sides,length:longPoint}]}
+  pieces:[{name:'Ring',quantity:sides,length:Math.ceil(longPoint*1000-1e-7)/1000}]}
 }
 
 const leafId=int(1,512)
@@ -665,7 +665,7 @@ shop.push(
  template('unfold','3D strip to flat net','Supply alternating 3D vertices across a strip in mm. Every three consecutive points form a triangle. Unfold at shared edges while preserving lengths. Reject overlapping flat outlines.',
   {strip:arr(vec,3,128)},{flat:arr(point,3,128),...areaShape},
   {strip:[[0,0,0],[0,45,0],[50,0,0],[50,45,0],[80,0,40],[80,45,40],[80,0,90],[80,45,90]]},unfold),
- template('moulding','Polygon frame stock','Lay out a regular polygon ring from straight rails. Apothem measures center to inner flat in mm. Return miter angle from square in degrees and long-point stock for shop.bars.',
+ template('moulding','Polygon frame stock','Lay out a regular polygon ring from straight rails. Apothem measures center to inner flat in mm. Return miter angle from square in degrees and long-point stock rounded up to 0.001 mm for shop.bars.',
   {sides:int(3,96),apothem:mm,rail:mm},{shortPoint:positive,miter:positive,pieces},
   {sides:8,apothem:180,rail:32},moulding)
 )

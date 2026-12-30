@@ -72,7 +72,7 @@ function printModel({mesh:{vertices,faces}}){
   '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources><object id="1" type="model"><mesh><vertices>'+vs.join('')+'</vertices><triangles>'+fs.join('')+'</triangles></mesh></object></resources><build><item objectid="1"/></build></model>'
  }))
 }
-const drawing=obj({outlines:arr(path,0,512),folds:arr(path,0,512)})
+const drawing=obj({outlines:arr(path,0,512),folds:arr(path,0,512),guide:choice('fold','engrave')},['guide'])
 const demo={outlines:[[[0,0],[60,0],[60,40],[0,40]]],folds:[[[30,0],[30,40]]]}
 function lines({outlines,folds}){
  const all=[...outlines,...folds]
@@ -83,7 +83,7 @@ function lines({outlines,folds}){
 function dxf(input){
  const text=['0','SECTION','2','ENTITIES']
  for(const [p,cut] of lines(input)){
-  const layer=cut?'CUT':'FOLD'
+  const layer=cut?'CUT':input.guide==='engrave'?'ENGRAVE':'FOLD'
   text.push('0','POLYLINE','8',layer,'66','1','70',cut?'1':'0','10','0','20','0','30','0')
   for(const [x,y] of p)text.push('0','VERTEX','8',layer,'10',x,'20',y,'30','0')
   text.push('0','SEQEND','8',layer)
@@ -99,9 +99,11 @@ function readDxf({text}){
  }
  get('0','SECTION');get('2','ENTITIES')
  const outlines=[],folds=[]
+ let guide
  while(a[i+1]==='POLYLINE'){
   get('0');const layer=get('8')
-  check(['CUT','FOLD'].includes(layer),'Use CUT or FOLD layers')
+  check(['CUT','FOLD','ENGRAVE'].includes(layer),'Use CUT, ENGRAVE or FOLD layers')
+  if(layer!=='CUT'){check(!guide||guide===layer,'Use one guide type');guide=layer}
   get('66','1');get('70',layer==='CUT'?'1':'0')
   for(const key of ['10','20','30'])get(key,'0')
   const p=[]
@@ -113,7 +115,7 @@ function readDxf({text}){
  }
  get('0','ENDSEC');get('0','EOF');check(i===a.length,'Trailing DXF data')
  lines({outlines,folds})
- return {outlines,folds}
+ return guide==='ENGRAVE'?{outlines,folds,guide:'engrave'}:{outlines,folds}
 }
 function bounds(paths){
  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity
@@ -123,12 +125,12 @@ function bounds(paths){
 const fmt=v=>String(+v.toFixed(6))
 function svg(input){
  const paths=lines(input),{x0,y1,w,h}=bounds(paths)
- const d=paths.map(([p,cut])=>'<path '+(cut?'stroke="#133a53"':'stroke="#bd4e1e" stroke-dasharray="3 1"')+
+ const d=paths.map(([p,cut])=>'<path '+(cut?'stroke="#133a53"':input.guide==='engrave'?'stroke="#bd4e1e"':'stroke="#bd4e1e" stroke-dasharray="3 1"')+
    ' d="M'+p.map(([x,y])=>fmt(x-x0+4)+' '+fmt(y1-y+4)).join(' L')+(cut?' Z':'')+'"/>')
  return file('template.svg','<svg xmlns="http://www.w3.org/2000/svg" width="'+fmt(w+8)+'mm" height="'+fmt(h+8)+'mm" viewBox="0 0 '+fmt(w+8)+' '+fmt(h+8)+'" fill="none" stroke-width="0.2">'+d.join('')+'</svg>')
 }
 // Vector pages at actual size. One user space unit = 1/72 inch.
-function pdf({outlines,folds,paper}){
+function pdf({outlines,folds,paper,guide}){
  const paths=lines({outlines,folds}),{w,h,x0,y0}=bounds(paths)
  const [pw,ph]=paper==='A4'?[210,297]:[215.9,279.4]
  const dw=pw-24,dh=ph-42,stepX=dw-8,stepY=dh-8
@@ -143,11 +145,11 @@ function pdf({outlines,folds,paper}){
   const box=pt(12)+' '+pt(20)+' '+pt(dw)+' '+pt(dh)+' re '
   const label=(a,b,s)=>'BT /F 9 Tf '+pt(a)+' '+pt(b)+' Td ('+s+') Tj ET\n'
   let commands=label(12,ph-12,'Pocket Maker    /    Print at 100%    /    Column '+(x+1)+' of '+cols+'    Row '+(rows-y)+' of '+rows+'    /    8 mm overlap')
-  commands+=label(12,10,'Solid = cut    Dashed = fold or guide    /    '+fmt(w)+' x '+fmt(h)+' mm')
+  commands+=label(12,10,(guide==='engrave'?'Black = cut    Orange = engrave    /    ':'Solid = cut    Dashed = fold or guide    /    ')+fmt(w)+' x '+fmt(h)+' mm')
   commands+=label(pw-76,10,'50 mm')+pt(pw-62)+' '+pt(11)+' m '+pt(pw-12)+' '+pt(11)+' l S\n'
   commands+='q 0.7 G 0.35 w '+box+'S '+box+'W n\n0.5 w\n'
   for(const [p,cut] of paths){
-   commands+=cut?'0 G [] 0 d\n':'0.7 0.25 0.1 RG [6 3] 0 d\n'
+   commands+=cut?'0 G [] 0 d\n':guide==='engrave'?'0.7 0.25 0.1 RG [] 0 d\n':'0.7 0.25 0.1 RG [6 3] 0 d\n'
    commands+=p.map(([u,v],i)=>pt(u-baseX+12)+' '+pt(v-baseY+20)+(i?' l':' m')).join('\n')+(cut?' h S\n':' S\n')
   }
   commands+='Q\n'
@@ -170,9 +172,9 @@ export const exchange=[
  tool('cad.read_stl','Open a binary STL','Index exact float32 coordinates. Assumes millimeters and zero attribute fields.',obj({base64:str(1,2000000)}),mesh,{base64:stl({mesh:example}).base64},readStl),
  tool('cad.binary_stl','Save binary STL','Write float32 facets with calculated normals in mm. Check mesh closure separately.',obj({mesh}),artifact,{mesh:example},stl),
  tool('cad.three_mf','Save a 3MF model','Package vertices, indexed triangles, build item and millimeter units. Check mesh closure separately.',obj({mesh}),artifact,{mesh:example},printModel),
- tool('cad.dxf','Save a DXF template','Write closed CUT and open FOLD polylines in a minimal ASCII DXF. Set the reader to mm.',drawing,artifact,demo,dxf),
+ tool('cad.dxf','Save a DXF template','Write closed CUT and open FOLD or ENGRAVE polylines in a minimal ASCII DXF. Set the reader to mm.',drawing,artifact,demo,dxf),
  tool('cad.read_dxf','Open a template DXF','Read the strict Maker ASCII POLYLINE subset in millimeters.',textInput,drawing,{text:new TextDecoder().decode(binary(dxf(demo).base64))},readDxf),
- tool('cad.svg','Save a scale drawing','Create a 1 to 1 vector template with mm units and dashed guides.',drawing,artifact,demo,svg),
+ tool('cad.svg','Save a scale drawing','Create a 1 to 1 vector template with mm units and dashed fold or continuous engraving guides.',drawing,artifact,demo,svg),
  tool('cad.pdf','Tile a pattern across pages','Print a full-size pattern with an 8 mm overlap and 50 mm check line on up to 32 pages.',
-  obj({...drawing.properties,paper:choice('A4','Letter')}),artifact,{...demo,paper:'A4'},pdf)
+  obj({...drawing.properties,paper:choice('A4','Letter')},['guide']),artifact,{...demo,paper:'A4'},pdf)
 ]

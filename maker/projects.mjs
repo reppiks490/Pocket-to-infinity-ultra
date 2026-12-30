@@ -78,6 +78,8 @@ function gear({teeth,module,pressureAngle,bore,height,density}){
 }
 
 function bookcase({width,height,depth,thickness,shelves,sheetWidth,sheetHeight,margin,kerf,rotate,price}){
+ const cents=Math.round(price*100)
+ check(Math.abs(price*100-cents)<1e-6,"Use a price with at most two decimal places")
  const {parts,opening,area}=call('shop.bookcase',{width,height,depth,thickness,shelves})
  const settings={parts,sheetWidth,sheetHeight,margin,kerf,rotate}
  const plan=call('shop.nest',settings)
@@ -95,7 +97,7 @@ function bookcase({width,height,depth,thickness,shelves,sheetWidth,sheetHeight,m
   }
  }
  check(units.size===parts.reduce((s,p)=>s+p.quantity,0)&&plan.area===area,'Panel totals differ')
- return {...plan,parts,opening,total:Math.round(plan.sheets*price*100)/100}
+ return {...plan,parts,opening,total:plan.sheets*cents/100}
 }
 
 const flat=obj({outlines:arr(path,1,512),folds:arr(path,0,512)})
@@ -104,8 +106,8 @@ export const projects=[
   obj({teeth:int(8,64),module:num(.1,50),pressureAngle:num(14,30),bore:positive,height:positive,density}),
   obj({...report,...flat.properties,pitchDiameter:positive}),
   {teeth:20,module:2,pressureAngle:20,bore:12,height:9,density:1.24},gear),
- tool('project.bookcase','Bookcase cut plan','Size a bookcase, arrange its panels on sheet stock and verify quantities, placement, kerf and purchase cost. Price is per sheet.',
+ tool('project.bookcase','Bookcase cut plan','Size a bookcase, arrange its panels on sheet stock and verify quantities, placement, kerf and purchase cost. Use a price per sheet with up to two decimal places.',
   obj({...spec('shop.bookcase').input.properties,...Object.fromEntries(Object.entries(spec('shop.nest').input.properties).filter(([k])=>k!=='parts')),price:cost}),
-  obj({...spec('shop.nest').output.properties,parts:spec('shop.bookcase').output.properties.parts,opening:positive,total:num(0,1e10)}),
+  obj({...spec('shop.nest').output.properties,parts:spec('shop.bookcase').output.properties.parts,opening:spec('shop.bookcase').output.properties.opening,total:num(0,1e10)}),
   {width:760,height:1200,depth:280,thickness:18,shelves:3,sheetWidth:1220,sheetHeight:2440,margin:10,kerf:3.2,rotate:true,price:48},bookcase)
 ]

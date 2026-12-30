@@ -328,6 +328,10 @@ $('run').onclick=()=>{
 $('saveTool').onclick=()=>download(selected().id+'.json',JSON.stringify(toolPacket),'application/json')
 calculate('catalog',{},entries=>{
  tools=entries;set('toolbox',tools.length+' tools');search();demo(0)
+ const id=location.hash.slice(1)
+ if(tools.some(t=>t.id===id)){
+  $('tool').value=id;choose();$('toolbox').click()
+ }
 })
 
 // Static, script-free report for a recipient without the analysis workbench.

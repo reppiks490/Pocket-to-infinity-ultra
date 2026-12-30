@@ -18,10 +18,10 @@ function boot(){
   if(r.matches){if(r.query===$('query').value){matches=r.matches;library()}return}
   if(r.value){
    tools=r.value;matches=tools.map(t=>t.id)
-   if(!current)select('project.gear')
+   if(!current)select(lookup(location.hash.slice(1))?location.hash.slice(1):'project.gear')
    return
   }
-  if(r.plan!==undefined){build(r.plan);return}
+  if(Object.hasOwn(r,'plan')){build(r.plan);return}
   const {plan,back}=pending
   finish()
   if(back)undos.pop()
@@ -43,6 +43,7 @@ function boot(){
 function finish(){clearTimeout(timer);pending=null;status(false)}
 function stop(message){worker.terminate();finish();boot();say(message)}
 function build(plan,back=false){
+ if(!plan||!Array.isArray(plan.steps)){say("Open a Maker project with a steps list.");return}
  if(pending)return
  say('');status(true);pending={plan,back}
  timer=setTimeout(()=>stop('Calculation stopped after 12 seconds. Try less detail.'),12000)
@@ -107,6 +108,8 @@ function actions(){
  if(steps.length>=12)return
  function add(label,id,bindings){
   const args={...lookup(id).example}
+  const prev=steps.at(-1).args||{}
+  if(['shop.nest','shop.guillotine'].includes(id))for(const k of ['sheetWidth','sheetHeight','margin','kerf','rotate'])if(k in prev)args[k]=prev[k]
   for(const k of Object.keys(bindings))delete args[k]
   bar.append(button(label,()=>build({steps:[...steps,{id,args,bind:bindings}]})))
  }
@@ -167,7 +170,7 @@ function library(){
  $('count').textContent=list.length+' of '+tools.length+' tools · Select to load a working example'
  for(const b of $('picks').children)b.setAttribute('aria-pressed',b.dataset.group===group)
 }
-for(const g of ['','project','sketch','solid','shop','cad']){
+for(const g of ['','project','sketch','solid','shop','letter','cad']){
  const b=button(({project:'Projects',cad:'Files'})[g]||pretty(g)||'All',()=>{group=g;library()})
  b.dataset.group=g;$('picks').append(b)
 }
@@ -193,3 +196,127 @@ $('file').onchange=async e=>{
   }
  }catch(e){say(e.message)}
 }
+function resetView(){
+ yaw=-.4;pitch=.78;zoom=1;draw()
+}
+const color='#82f4d2'
+function draw(){
+ if(!current)return
+ const {model,flat,made}=current
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio||1)
+ canvas.width=w*d;canvas.height=h*d
+ ctx.scale(d,d)
+ const is3=view==='model'&&!!model
+ $('views').hidden=!(flat&&model)
+ $('model').setAttribute('aria-pressed',is3);$('flat').setAttribute('aria-pressed',!is3)
+ $('orientation').textContent=Math.round(zoom*100)+'%'
+ $('modeLabel').textContent=is3?'DRAG TO ORBIT':flat?'PLAN  /  mm':'RESULT'
+ $('controls').hidden=!model&&!flat
+ if(is3)renderModel(model,w,h,d)
+ else if(flat)renderPlan(flat,w,h,made.result)
+ else{
+  ctx.fillStyle=color;ctx.font='bold 16px system-ui'
+  ctx.fillText(lookup(current.plan.steps.at(-1).id).title,20,65,w-40)
+  ctx.font='13px monospace'
+  const values=Object.entries(made.result).filter(([k])=>k!=='base64')
+  for(const [i,[k,v]] of values.slice(0,Math.floor((h-90)/22)).entries()){
+   ctx.fillStyle='#c1cee7'
+   ctx.fillText(pretty(k),20,96+i*22,w*.48-22)
+   ctx.fillStyle='white'
+   ctx.fillText(Array.isArray(v)?v.length+' entries':typeof v==='object'?'See receipt':fmt(v),w*.5,96+i*22,w*.5-16)
+  }
+ }
+}
+// Orthographic projection and a depth buffer keep holes and concave sides visible.
+function renderModel({vertices,faces},w,h,d){
+ const bounds=[0,1,2].map(i=>{
+  const a=vertices.map(p=>p[i]),lo=Math.min(...a),hi=Math.max(...a)
+  return [(lo+hi)/2,hi-lo]
+ })
+ const c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch)
+ const points=vertices.map(p=>{
+  const [x,y,z]=p.map((a,i)=>a-bounds[i][0])
+  const b=s*x+c*y
+  return [x*c-y*s,-b*u-z*v,z*u-b*v]
+ })
+ const scale=d*zoom*Math.min((w-42)/2/Math.max(1e-9,...points.map(p=>Math.abs(p[0]))),(h-100)/2/Math.max(1e-9,...points.map(p=>Math.abs(p[1]))))
+ const W=canvas.width,H=canvas.height,frame=ctx.createImageData(W,H),rgba=frame.data
+ const zbuf=new Float32Array(W*H).fill(-Infinity)
+ const screen=points.map(([x,y,z])=>[x*scale+W/2,y*scale+H*.472,z*scale])
+ let budget=25000000
+ for(const f of faces){
+  const [[x,y,z],[x1,y1,z1],[x2,y2,z2]]=f.map(i=>screen[i])
+  const a=x1-x,b=y1-y,e=z1-z,g=x2-x,k=y2-y,l=z2-z
+  const det=a*k-b*g
+  if(Math.abs(det)<1e-10)continue
+  const minX=Math.max(0,Math.floor(Math.min(x,x1,x2))),maxX=Math.min(W-1,Math.ceil(Math.max(x,x1,x2)))
+  const minY=Math.max(0,Math.floor(Math.min(y,y1,y2))),maxY=Math.min(H-1,Math.ceil(Math.max(y,y1,y2)))
+  if(maxX<minX||maxY<minY)continue
+  budget-=(maxX-minX+1)*(maxY-minY+1)
+  if(budget<0){$('modeLabel').textContent='PARTIAL VIEW · FIT OR SIMPLIFY';break}
+  const nx=b*l-e*k,ny=e*g-a*l,nz=det,length=Math.hypot(nx,ny,nz)
+  const light=Math.sign(det)*(-.46*nx-.52*ny+.72*nz)/length
+  const high=Math.pow(Math.max(0,Math.sign(det)*(-.23*nx-.36*ny+.903*nz)/length),15)
+  for(let py=minY;py<=maxY;py++)for(let px=minX;px<=maxX;px++){
+   const dx=px+.5-x,dy=py+.5-y
+   const t=(dx*k-dy*g)/det,q=(a*dy-b*dx)/det
+   if(t<0||q<0||t+q>1)continue
+   const depth=z+t*e+q*l,i=py*W+px
+   if(depth<=zbuf[i])continue
+   zbuf[i]=depth
+   const shine=Math.min(1,Math.max(0,.17+.58*light+.20*(1-py/H)+.16*px/W))
+   const glint=high*33+Math.max(0,shine-.6)*31
+   rgba[4*i]=16+shine*92+glint;rgba[4*i+1]=50+shine*196+glint
+   rgba[4*i+2]=95+shine*130+glint;rgba[4*i+3]=255
+  }
+ }
+ ctx.putImageData(frame,0,0)
+ ctx.font='12px ui-monospace,monospace';ctx.fillStyle='#e9f1ff'
+ ctx.fillText(bounds.map(a=>fmt(a[1])).join(' × ')+' mm',14,h-19,w-165)
+}
+function renderPlan({outlines,folds},w,h,r){
+ let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity
+ for(const p of [...outlines,...folds])for(const [x,y] of p){x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1)}
+ const s=zoom*Math.min((w-52)/Math.max(1,x1-x0),(h-104)/Math.max(1,y1-y0))
+ const X=x=>w/2+(x-(x0+x1)/2)*s,Y=y=>h/2-10-(y-(y0+y1)/2)*s
+ ctx.beginPath()
+ for(const p of outlines){
+  p.forEach(([x,y],i)=>i?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y)))
+  ctx.closePath()
+ }
+ ctx.fillStyle='#67e5ce27';ctx.fill('evenodd');ctx.strokeStyle=color;ctx.lineWidth=1.4;ctx.stroke()
+ ctx.beginPath()
+ for(const p of folds)p.forEach(([x,y],i)=>i?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y)))
+ ctx.setLineDash(outlines.length&&!current.plan.steps.at(-1).id.startsWith('letter.')?[5,3]:[])
+ ctx.strokeStyle='#ffc56b';ctx.stroke();ctx.setLineDash([])
+ if(r.placements&&r.sheetPitch){
+  ctx.textAlign='center';ctx.font='11px system-ui';ctx.fillStyle='#e3edff'
+  for(const p of r.placements)if(p.height*s>13&&p.width*s>18)ctx.fillText(p.name+' '+p.copy,X(p.x+p.width/2),Y(p.y+p.height/2+(p.sheet-1)*r.sheetPitch)+3,p.width*s-4)
+ }
+ ctx.textAlign='left';ctx.font='12px ui-monospace,monospace';ctx.fillStyle='#e9f1ff'
+ ctx.fillText(fmt(x1-x0)+' × '+fmt(y1-y0)+' mm',14,h-19,w-165)
+}
+let drag
+canvas.onpointerdown=e=>{if(view!=='model')return;canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
+canvas.onpointermove=e=>{
+ if(!drag)return
+ yaw=drag[2]+(e.clientX-drag[0])*.015
+ pitch=drag[3]+(e.clientY-drag[1])*.012
+ refresh()
+}
+canvas.onlostpointercapture=()=>drag=null
+canvas.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return
+ e.preventDefault()
+ yaw+=(e.key==='ArrowLeft'?-.16:e.key==='ArrowRight'?.16:0)
+ pitch+=(e.key==='ArrowUp'?-.16:e.key==='ArrowDown'?.16:0)
+ draw()
+}
+let frameId
+function refresh(){cancelAnimationFrame(frameId);frameId=requestAnimationFrame(draw)}
+for(const id of ['flat','model'])$(id).onclick=()=>{view=id;resetView()}
+$('fit').onclick=resetView
+$('plus').onclick=()=>{zoom=Math.min(4,zoom*1.25);draw()}
+$('minus').onclick=()=>{zoom=Math.max(.25,zoom*.8);draw()}
+window.onresize=refresh
+boot()

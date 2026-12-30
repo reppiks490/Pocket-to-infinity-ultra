@@ -5,10 +5,11 @@ import {projects} from './projects.mjs'
 import {sketch} from './sketch.mjs'
 import {solid} from './solid.mjs'
 import {shop} from './shop.mjs'
+import {letter} from './letter.mjs'
 import {exchange} from './exchange.mjs'
 
 const registry=new Map()
-for(const t of [...projects,...sketch,...solid,...shop,...exchange]){
+for(const t of [...projects,...sketch,...solid,...shop,...letter,...exchange]){
  check(!registry.has(t.id)&&/^[a-z]+\.[a-z0-9_]+$/.test(t.id),'Conflicting operation')
  registry.set(t.id,t)
 }
@@ -107,6 +108,7 @@ export async function deliver(plan){
  if(result.base64&&result.name){entries[result.name]=binary(result.base64);outputs.push(result)}
  const flat=drawing(result),mesh=surface(result)
  if(flat){
+  if(plan.steps.at(-1).id.startsWith('letter.')||result.guide==='engrave')flat.guide='engrave'
   for(const id of ['cad.svg','cad.dxf'])add(id,flat)
   add('cad.pdf',{...flat,paper:'A4'})
  }

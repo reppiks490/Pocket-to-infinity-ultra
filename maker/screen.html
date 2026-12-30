@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#090c17">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Maker · Pocket to Infinity</title>
 <style>
 :root{color-scheme:dark;--ink:#f4f5ff;--muted:#a6afc7;--line:#2a354e;--mint:#80efd4;--night:#0c1020;--amber:#ffc56b;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#090c17}
@@ -38,15 +40,15 @@ pre{white-space:pre-wrap;overflow:auto;max-height:275px;font-size:13px;word-brea
 dialog{background:var(--night);border:1px solid #374461;border-radius:20px;padding:18px;width:min(94vw,650px);max-height:88dvh;color:inherit}
 dialog::backdrop{background:#040716c9}#matches{overflow:auto;max-height:49dvh;margin:10px 0}#matches button{background:none;border:0;border-top:1px solid var(--line);width:100%;text-align:left;display:block;border-radius:0;padding:12px 4px;font-size:16px}
 #matches small{display:block;line-height:1.35;font-weight:400;font-size:13px}#matches button:hover{background:#192039}
-#query{margin:14px 0 10px}#picks{display:flex;gap:6px;overflow:auto}#picks button{flex:none}#save{flex:1}
+#query{margin:14px 0 10px}#picks{display:flex;gap:6px;overflow:auto}#picks button{flex:none}#save{flex:1 0 135px}#actions{gap:6px}#actions button{flex:1;padding:7px 9px}
 #exports{margin:12px 0}#exports a{font-size:13px}#facts{margin:0 10px 14px 0;line-height:1.55}
 footer{margin:32px auto;padding:20px 0;border-top:1px solid var(--line)}
-@media(max-width:780px){body{padding-inline:12px}main{grid-template-columns:100%;gap:15px;padding-top:12px}header{padding:10px 0}.brand{font-size:16px}.brand span{display:none}#stage{margin-top:9px}canvas{height:clamp(235px,36svh,380px)}aside{padding:14px}.bar{flex-wrap:wrap}#stats{margin:10px 0}.row button,.row a{padding-inline:10px}h1{font-size:23px}#exports{margin:6px 0}#stats div{font-size:14px}header button{padding-inline:10px}}
+@media(max-width:780px){body{padding-inline:12px}main{grid-template-columns:100%;gap:15px;padding-top:12px}header{padding:10px 0}.brand{font-size:16px}.brand span{display:none}#stage{margin-top:9px}canvas{height:clamp(235px,36svh,380px)}aside{padding:14px}.bar{flex-wrap:wrap}#stats{margin:10px 0}.row button,.row a{padding-inline:10px}h1{font-size:23px}#exports{margin:8px 0}#save{flex-basis:100%}#exports a:not(#save){flex:1;padding-inline:4px}#stats div{font-size:14px}header button{padding-inline:10px}}
 </style>
 </head>
 <body>
 <header><div class="brand"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M22 16C10 -4 2 5 2 16s8 20 20 0S42 5 42 16 34 36 22 16Z" stroke="#86f1d8" stroke-width="3" fill="none"/><circle cx="31" cy="4" r="3" fill="#ffc56b"/></svg>Maker <span> / Pocket to Infinity</span></div>
-<div class="row"><button id="open">Open</button><button id="choose">Tools ↗</button></div></header>
+<div class="row"><button id="open">Open</button><button id="choose">Tools</button></div></header>
 <main>
 <section>
 <div class="hint" id="category">Pocket to Infinity</div>
