@@ -419,8 +419,14 @@ def restore(a):
         if a.files_sums:
             report.update(check_files(directory, a.files_sums, root, a.max_members, a.files_manifest_sha256, a.require_complete_files, a.max_bytes))
         counts = {"total": a.expect_records, "local": a.expect_local, "remote": a.expect_remote}
+        report["registry_checks"] = {"integrity_check": "not_verified",
+                                     "foreign_key_check": "not_verified",
+                                     "check_constraints": "not_verified"}
         if any(v is not None for v in counts.values()):
             report["registry"] = check_registry(root, counts)
+            # The immutable read-only SQLite integrity check is not a certificate
+            # for arbitrary CHECK constraints, and no body code is executed.
+            report["registry_checks"].update(integrity_check="ok", foreign_key_check="ok")
         publish(root, dest)
     return {**report, "status": "RESTORED_QUARANTINED"}
 

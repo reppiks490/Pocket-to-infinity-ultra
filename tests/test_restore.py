@@ -338,6 +338,20 @@ class RestoreTest(unittest.TestCase):
         self.assertEqual(report["registry"]["total"],1)
         self.assertEqual((self.dest/"index/catalog.sqlite").read_bytes(),original)
 
+    def test_restore_receipt_discloses_registry_check_scope(self):
+        from contextlib import closing
+        path=self.root/"db"
+        with closing(sqlite3.connect(path)) as db,db:
+            db.executescript("CREATE TABLE records(idx,kind); INSERT INTO records VALUES(1,'local'); CREATE TABLE ancillary(x INTEGER CHECK(x>0)); PRAGMA ignore_check_constraints=ON; INSERT INTO ancillary VALUES(-1);")
+        self.pack(("index/catalog.sqlite",path.read_bytes()))
+        result=self.run_cli("--expect-records","1")
+        self.assertEqual(result["status"],"RESTORED_QUARANTINED")
+        self.assertEqual(result["registry_checks"],{"integrity_check":"ok","foreign_key_check":"ok","check_constraints":"not_verified"})
+        self.assertEqual((self.dest/"index/catalog.sqlite").read_bytes(),path.read_bytes())
+        self.dest=self.root/"alternate"
+        result=self.run_cli()
+        self.assertEqual(result["registry_checks"],{"integrity_check":"not_verified","foreign_key_check":"not_verified","check_constraints":"not_verified"})
+
     def test_registry_counts_and_id_integrity(self):
         path = self.root / "db"
         db = sqlite3.connect(path)
