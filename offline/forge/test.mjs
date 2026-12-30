@@ -12,6 +12,18 @@ assert.throws(()=>check({steps:[{name:'BAD',tool:'ultra.validation.point',args:{
 assert.throws(()=>check({steps:[{name:'ok',tool:'ultra.validation.point',args:{}}],idempotencyKey:'bad key'},workflowSchema),/pattern/)
 check('prefix abc suffix',{type:'string',pattern:'abc'})
 console.log('Declared string-pattern controls PASS')
+const alternatives={oneOf:[
+ {type:'object',properties:{sheet:{type:'string'}},required:['sheet'],additionalProperties:false},
+ {type:'object',properties:{rows:{type:'array',items:{type:'number'}}},required:['rows'],additionalProperties:false}
+]}
+check({sheet:'fixture'},alternatives)
+check({rows:[1,2]},alternatives)
+assert.throws(()=>check({},alternatives),/exactly one/)
+assert.throws(()=>check({sheet:'fixture',rows:[1]},alternatives),/exactly one/)
+assert.throws(()=>check('x',{oneOf:[{type:'string'},{type:'string',minLength:1}]}),/exactly one/)
+assert.throws(()=>check('x',{type:'number',oneOf:[{type:'string'},{type:'integer'}]}),/must be/)
+assert.throws(()=>check({}, {oneOf:[]}),/invalid oneOf/)
+console.log('Exclusive schema branch controls PASS')
 const root=fileURLToPath(new URL('../',import.meta.url))
 globalThis.fetch=()=>{throw Error('Unexpected network access')}
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')

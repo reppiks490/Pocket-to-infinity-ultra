@@ -1,8 +1,22 @@
 // A pack exposes only its own local tools. No registry entry can register code.
 const badKey = k => ['prototype','__proto__','constructor'].includes(k)
+class SchemaMismatch extends Error {}
 export function check(v,s={},path='input',depth=0) {
- const fail=msg=>{throw Error(path+' '+msg)}
+ const fail=msg=>{throw new SchemaMismatch(path+' '+msg)}
  if(depth>40)fail('too deeply nested')
+ // Restricted exact-one alternative semantics for reviewed schemas only.
+ // Invalid schemas are faults, not a silently nonmatching alternative.
+ if(s.oneOf!==undefined){
+  const choices=s.oneOf
+  if(!Array.isArray(choices)||!choices.length||choices.length>16||choices.some(x=>!x||typeof x!=='object'||Array.isArray(x)))
+   throw Error(path+' invalid oneOf schema')
+  let matches=0
+  for(const choice of choices){
+   try{check(v,choice,path,depth+1);matches++}
+   catch(e){if(!(e instanceof SchemaMismatch))throw e}
+  }
+  if(matches!==1)fail('must match exactly one schema alternative')
+ }
  if(s.enum&&!s.enum.includes(v))fail('is outside the available choices')
  const type=Array.isArray(v)?'array':v===null?'null':typeof v
  if(s.type && ![s.type].flat().includes(type) && !([s.type].flat().includes('integer')&&Number.isSafeInteger(v)))fail('must be '+s.type)
