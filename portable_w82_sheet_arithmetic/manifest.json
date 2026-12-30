@@ -1,0 +1,676 @@
+[
+  {
+    "name": "sheet.sln",
+    "description": "SLN spreadsheet function. Returns the straight-line depreciation of an asset for one period.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                }
+              ],
+              "items": false
+            }
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "SLN"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        30000,
+        7500,
+        10
+      ]
+    }
+  },
+  {
+    "name": "sheet.syd",
+    "description": "SYD spreadsheet function. Returns the sum-of-years' digits depreciation of an asset for a specified period.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                }
+              ],
+              "items": false
+            }
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "SYD"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        30,
+        7,
+        10,
+        1
+      ]
+    }
+  },
+  {
+    "name": "sheet.ddb",
+    "description": "DDB spreadsheet function. Returns the depreciation of an asset for a specified period by using the double-declining balance method or some other method that you specify.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                }
+              ],
+              "items": false
+            },
+            {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                }
+              ],
+              "items": false
+            }
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "DDB"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        1000000,
+        100000,
+        6,
+        1
+      ]
+    }
+  },
+  {
+    "name": "sheet.effect",
+    "description": "EFFECT spreadsheet function. Returns the effective annual interest rate.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                }
+              ],
+              "items": false
+            }
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "EFFECT"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        0.1,
+        4
+      ]
+    }
+  },
+  {
+    "name": "sheet.nominal",
+    "description": "NOMINAL spreadsheet function. Returns the annual nominal interest rate.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                }
+              ],
+              "items": false
+            }
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "NOMINAL"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        0.1,
+        4
+      ]
+    }
+  },
+  {
+    "name": "sheet.rri",
+    "description": "RRI spreadsheet function. Returns an equivalent interest rate for the growth of an investment.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                }
+              ],
+              "items": false
+            }
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "RRI"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        8,
+        10000,
+        11000
+      ]
+    }
+  },
+  {
+    "name": "sheet.fvschedule",
+    "description": "FVSCHEDULE spreadsheet function. Returns the future value of an initial principal after applying a series of compound interest rates.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 64,
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000000000000.0,
+                    "maximum": 1000000000000.0
+                  }
+                }
+              ],
+              "items": false
+            }
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "FVSCHEDULE"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        100,
+        [
+          0.09,
+          0.1,
+          0.11
+        ]
+      ]
+    }
+  },
+  {
+    "name": "sheet.pduration",
+    "description": "PDURATION spreadsheet function. Returns the number of periods required by an investment to reach a specified value.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                }
+              ],
+              "items": false
+            }
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "PDURATION"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        0.1,
+        1000,
+        2000
+      ]
+    }
+  },
+  {
+    "name": "sheet.npv",
+    "description": "NPV spreadsheet function. Returns the net present value of an investment based on a series of periodic cash flows and a discount rate.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args"
+      ],
+      "properties": {
+        "args": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": -1000000000000.0,
+                      "maximum": 1000000000000.0
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "items": {
+                        "type": "number",
+                        "minimum": -1000000000000.0,
+                        "maximum": 1000000000000.0
+                      }
+                    }
+                  ]
+                }
+              ],
+              "items": false
+            },
+            {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                }
+              ],
+              "items": false
+            }
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "formula",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "type": "string",
+          "enum": [
+            "NPV"
+          ]
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "example": {
+      "args": [
+        0.1,
+        -10000,
+        2000,
+        4000,
+        8000
+      ]
+    }
+  }
+]
