@@ -48,7 +48,12 @@ def encode_response(value):
             if len(item) > budget - len(pending):
                 raise PayloadLimit()
             pending.extend((child, depth + 1) for child in item)
-        elif type(item) not in (int, float, bool, type(None)):
+        elif type(item) is int:
+            # 2**26576 exceeds 10**8000; reject definitely oversized decimal
+            # integers before requesting any string conversion.
+            if item.bit_length() > 26576:
+                raise PayloadLimit()
+        elif type(item) not in (float, bool, type(None)):
             raise ValueError("non-JSON response value")
     parts=[]; length=0
     for part in json.JSONEncoder(indent=1, ensure_ascii=True, allow_nan=False).iterencode(value):

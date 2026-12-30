@@ -171,4 +171,10 @@ class ConnectorReceipts(unittest.TestCase):
                 self.assertEqual(self.fake(error=err),(1,{"error_code":"INVALID_RESPONSE"}))
         err=urllib.error.HTTPError("https://example.invalid",503,"fixture",None,io.BytesIO(b"private marker"))
         self.assertEqual(self.fake(error=err),(1,{"http_status":503,"error_code":"HTTP_ERROR"}))
+    def test_huge_integer_refuses_before_json_encoder(self):
+        with patch.object(m.json,"JSONEncoder") as encoder:
+            with self.assertRaises(m.PayloadLimit):
+                m.encode_response({"number":10**9000})
+            encoder.assert_not_called()
+        self.assertIn("123",m.encode_response({"number":123}))
 if __name__=="__main__": unittest.main()
