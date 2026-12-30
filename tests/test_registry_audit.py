@@ -145,3 +145,13 @@ class RegistryAudit(unittest.TestCase):
             return real(path,expected)
         with patch.object(audit,"digest_snapshot",side_effect=changed):
             with self.assertRaises(audit.AuditRefusal):audit.audit(self.db)
+
+    def test_missing_reference_row_prevents_consistent_verdict(self):
+        self.write("INSERT INTO records VALUES(3,'skill','reference');"
+                   "INSERT INTO invoke_registry VALUES(3,'skill','reference');")
+        report = audit.audit(self.db)
+        self.assertEqual(report["relations"]["records_without_invoke_ids"], 0)
+        self.assertEqual(report["coverage"]["reference_without_ref_ids"], 1)
+        self.assertEqual(report["status"], "REVIEW")
+        self.write("INSERT INTO ref_install VALUES(3);")
+        self.assertEqual(audit.audit(self.db)["status"], "CONSISTENT")

@@ -135,6 +135,7 @@ def audit(filename):
         issues = counts["records"]["rows"] == 0 or any(row.get(k,0) for row in counts.values()
                      for k in ("invalid_id_rows","duplicate_ids","invalid_identity_rows"))
         issues |= any(v for k,v in relations.items() if not k.endswith("_matched_ids"))
+        issues |= any(coverage[k] for k in ("bound_without_invoke_ids", "reference_without_ref_ids", "bound_reference_overlap_ids"))
         return {"schema_version": 1, "snapshot_sha256": measured, "snapshot_bytes": before[2], "status": "REVIEW" if issues else "CONSISTENT",
                 "tables": counts, "relations": relations, "coverage": coverage, "name_resolution": name_resolution, "execution_verified": False,
                 "scope": "structural_snapshot_only"}
