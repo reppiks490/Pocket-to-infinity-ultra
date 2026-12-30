@@ -1,0 +1,49 @@
+{
+  "scope": "Public package identity and upstream license metadata; no installation or execution",
+  "base": "beb6cf2f613ee304721b33af7376ca71d8e8ffe4",
+  "receipt": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "EXECUTED",
+    "route": "npm.version",
+    "attempted": true,
+    "input_sha256": "0678f71e05db3a4adf45b7399e3d76d790b34fff107d14eb72a4ab9feaf6f7bf",
+    "result_sha256": "53f9d50c54e099fca33075c4857b87067d75c68b406b81fd6fcf920d718b26a6",
+    "evidence_grade": "observed_public_rest",
+    "duration_ms": 105,
+    "result": {
+      "source_url": "https://registry.npmjs.org/decimal.js/10.4.3",
+      "source_provider": "registry.npmjs.org",
+      "records": {
+        "name": "decimal.js",
+        "version": "10.4.3",
+        "description": "An arbitrary-precision Decimal type for JavaScript.",
+        "license": "MIT",
+        "repository": {
+          "url": "git+https://github.com/MikeMcl/decimal.js.git",
+          "type": "git"
+        },
+        "homepage": "https://github.com/MikeMcl/decimal.js#readme",
+        "dist.integrity": "sha512-VBBaLc1MgL5XpzgIP7ny5Z6Nx3UrRkIViUkPUdtl9aya5amy3De1gsUUSB1g3+3sExYNjCAsAznmukyxCb1GRA=="
+      },
+      "returned_count": 1
+    }
+  },
+  "source": {
+    "repo": "https://github.com/MikeMcl/decimal.js",
+    "tag": "v10.4.3",
+    "commit": "7f01abd83d5632005d5f97ddbea41e069ee69a74",
+    "license_path": "https://github.com/MikeMcl/decimal.js/blob/7f01abd83d5632005d5f97ddbea41e069ee69a74/LICENCE.md",
+    "license_blob": "1063109d3b1c22396f9c1dfcdcf17d3f94bc4abf",
+    "license": "MIT"
+  },
+  "current_live_overlap": [
+    "math.rational_sum_exact",
+    "math.rational_order",
+    "math.decimal_sum_exact",
+    "math.decimal_rounding_audit",
+    "sheet.decimal"
+  ],
+  "decision": "Existing exact local decimal/rational operations are already registered; do not inflate inventory or install a dependency just to duplicate them. The package could inform later narrowly specified numerical works only if independent tests show actual non-overlap. No package content downloaded, no native capability claimed."
+}
