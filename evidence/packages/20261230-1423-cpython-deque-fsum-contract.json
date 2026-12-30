@@ -1,0 +1,30 @@
+{
+  "runtime": "CPython 3.12.16 (actual installed runtime)",
+  "pin": "v3.12.16",
+  "sources": [
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Doc/library/math.rst",
+      "blob": "1fb440ebb561c45b60447a82f4f8b9410e4a6d84"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Doc/library/collections.rst",
+      "blob": "e5b746a46bbafdb2409d38a28676a6486258414f"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/LICENSE",
+      "blob": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf"
+    }
+  ],
+  "license": "PSF license; stdlib API used, no copied implementation or install",
+  "observations": {
+    "bounded_deque_contents_after_four_appends": [
+      null,
+      6,
+      2
+    ],
+    "fsum_cancellation": 1,
+    "fsum_binary_decimal": 0.30000000000000004
+  },
+  "contract": "Deque maxlen counts rows including null placeholders; oldest element discarded when full. fsum mitigates cancellation but remains floating point, subject to machine rounding. Do not count it as exact decimal or rational arithmetic.",
+  "supports_pr": 37
+}
