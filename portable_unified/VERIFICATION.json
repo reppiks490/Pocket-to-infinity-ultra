@@ -1,5 +1,5 @@
 {
-  "entrypoints": 166,
+  "entrypoints": 172,
   "suites": {
     "exchange": {
       "entrypoints": 68,
@@ -51,6 +51,81 @@
       "positive_calls": 25,
       "refusals": 73,
       "artifacts": 0
+    },
+    "tables": {
+      "routes": 6,
+      "positive_controls": 15,
+      "refusal_controls": 27,
+      "checks": [
+        "CSV typed values",
+        "quoted comma and CRLF",
+        "empty text preserved",
+        "header only",
+        "numeric exponent",
+        "group sum null and zero",
+        "empty grand total",
+        "pivot zero versus all null",
+        "pivot absent cell",
+        "exact product code join",
+        "typed key distinction",
+        "composite keys no collision",
+        "numeric profile",
+        "mixed profile",
+        "unpivot preserves zero/null",
+        "unterminated quote",
+        "ragged row",
+        "nonfinite numeric text",
+        "leading-zero numeric coercion",
+        "invalid boolean",
+        "numeric bound",
+        "nonzero numeric underflow",
+        "duplicate header",
+        "unexpected text after quote",
+        "input bound",
+        "non-numeric measure",
+        "unknown group column",
+        "duplicate pivot columns",
+        "duplicate right keys",
+        "null join key",
+        "output header collision",
+        "nested cell",
+        "row cap",
+        "overlap retain and measure",
+        "unpivot output cap",
+        "unknown fields table.parse_delimited",
+        "unknown fields table.group_summary",
+        "unknown fields table.pivot_summary",
+        "unknown fields table.join_exact",
+        "unknown fields table.profile",
+        "unknown fields table.unpivot",
+        "unregistered route"
+      ],
+      "scope": "Fixed bounded table operations and independent synthetic controls"
+    },
+    "table_transport": {
+      "distinct_routes": 8,
+      "positive_calls": 8,
+      "direct_transport_refusals": 6,
+      "unified_refusals": 2,
+      "workbook_readbacks": 2,
+      "grouped_rows": [
+        [
+          "A",
+          2,
+          1
+        ],
+        [
+          "B",
+          0,
+          0
+        ],
+        [
+          null,
+          4,
+          0
+        ]
+      ],
+      "scope": "Synthetic exact-key inventory tables; bounded CSV to workbook via one local MCP."
     }
   },
   "gateway_boundary_controls": 8,
