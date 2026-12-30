@@ -192,4 +192,11 @@ class ConnectorReceipts(unittest.TestCase):
             self.assertEqual(self.fake(value),(1,{"error_code":"INVALID_RESPONSE"}))
         self.assertEqual(self.fake({"text":"é😀"}),(0,{"text":"é😀"}))
 
+    def test_nonfinite_response_fails_before_encoder(self):
+        with patch.object(m.json,"JSONEncoder") as encoder:
+            for value in ({"n":float("nan")},[float("inf")],{"nested":{"n":float("-inf")}}):
+                with self.assertRaises(ValueError):m.encode_response(value)
+            encoder.assert_not_called()
+        self.assertEqual(self.fake({"n":1e-100}),(0,{"n":1e-100}))
+
 if __name__=="__main__": unittest.main()

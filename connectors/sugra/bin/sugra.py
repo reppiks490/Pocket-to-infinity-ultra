@@ -4,7 +4,7 @@ Usage:
   sugra.py health                      # unauthenticated system endpoint
   sugra.py get /api/v1/fred/series/GDP?limit=3   # authenticated read
 Free tier: 50 requests/day. Be economical."""
-import json, re, sys, urllib.request, urllib.error
+import json, math, re, sys, urllib.request, urllib.error
 sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
 try:
     from dynamic_credentials import add_surrogate_to_request, read_json_response
@@ -63,7 +63,10 @@ def encode_response(value):
             # integers before requesting any string conversion.
             if item.bit_length() > 26576:
                 raise PayloadLimit()
-        elif type(item) not in (float, bool, type(None)):
+        elif type(item) is float:
+            if not math.isfinite(item):
+                raise ValueError("nonfinite response number")
+        elif type(item) not in (bool, type(None)):
             raise ValueError("non-JSON response value")
         if minimum_chars > 8000:
             raise PayloadLimit()
