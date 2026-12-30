@@ -4,7 +4,7 @@ Usage:
   sugra.py health                      # unauthenticated system endpoint
   sugra.py get /api/v1/fred/series/GDP?limit=3   # authenticated read
 Free tier: 50 requests/day. Be economical."""
-import json, sys, urllib.request, urllib.error
+import json, re, sys, urllib.request, urllib.error
 sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
 try:
     from dynamic_credentials import add_surrogate_to_request, read_json_response
@@ -24,7 +24,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def fetch(path, auth):
     # Require a visible ASCII origin-relative path/query, without fragments.
     if (not isinstance(path, str) or not path.startswith("/") or path.startswith("//")
-            or "#" in path or "\\" in path or any(not 33 <= ord(c) <= 126 for c in path)):
+            or "#" in path or "\\" in path or any(not 33 <= ord(c) <= 126 for c in path)
+            or re.search(r"%(?![0-9a-fA-F]{2})|%(?:[01][0-9a-fA-F]|7[fF])", path)):
         print(json.dumps({"error_code": "INVALID_PATH"}))
         sys.exit(1)
     req = urllib.request.Request(BASE + path, headers={"Accept": "application/json"})

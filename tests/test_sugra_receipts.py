@@ -65,4 +65,13 @@ class ConnectorReceipts(unittest.TestCase):
         req=opener.open.call_args.args[0]
         self.assertEqual(req.full_url,m.BASE+"/api/v1/fixture?q=a%20b")
         broker.assert_called_once()
+    def test_invalid_percent_encoding_refused_before_broker(self):
+        for path in ("/a%", "/a%0", "/a%GG", "/a%00", "/a%0D%0a", "/a%7f"):
+            with self.subTest(path=path), patch.object(m,"add_surrogate_to_request") as broker, patch.object(m.urllib.request,"build_opener") as transport, contextlib.redirect_stdout(io.StringIO()) as out:
+                with self.assertRaises(SystemExit) as err:
+                    m.fetch(path,auth=True)
+                self.assertEqual(err.exception.code,1)
+                self.assertEqual(json.loads(out.getvalue()),{"error_code":"INVALID_PATH"})
+                broker.assert_not_called()
+                transport.assert_not_called()
 if __name__=="__main__": unittest.main()
