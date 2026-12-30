@@ -1,0 +1,92 @@
+{
+  "observed_at": "2026-12-30T10:51:00Z",
+  "purpose": "Crossref bibliographic search returns mixed work types; preserve exact DOI and distinguish review from publication.",
+  "executions": [
+    {
+      "route": "crossref.search",
+      "input": {
+        "query": "The global carbon budget",
+        "limit": 3
+      },
+      "source": "https://api.crossref.org/works?query.bibliographic=The+global+carbon+budget&rows=3",
+      "input_sha256": "74fd5d7e4a3f3b68ed372b69e42128bcadfbe69bf0f2c1c45fa91618ea68d433",
+      "result_sha256": "65964a94d5cfc5c9ed587dcc58a354b9f3745b1fc45202d5d3df45badcd7fbd5",
+      "records": [
+        {
+          "DOI": "10.3334/cdiac/gcp_2016",
+          "title": [
+            "Global Carbon Budget 2016"
+          ],
+          "type": "component",
+          "published": null
+        },
+        {
+          "DOI": "10.5194/essd-2017-123-rc2",
+          "title": [
+            "REVIEW OF GLOBAL CARBON BUDGET"
+          ],
+          "type": "peer-review",
+          "published": {
+            "date-parts": [
+              [
+                2017,
+                12,
+                27
+              ]
+            ]
+          }
+        },
+        {
+          "DOI": "10.5194/essd-2017-123-rc3",
+          "title": [
+            "Review of the 2017 GCP Global Carbon Budget"
+          ],
+          "type": "peer-review",
+          "published": {
+            "date-parts": [
+              [
+                2018,
+                1,
+                4
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "route": "crossref.work",
+      "input": {
+        "doi": "10.5194/essd-2017-123-rc2"
+      },
+      "source": "https://api.crossref.org/works/10.5194%2Fessd-2017-123-rc2",
+      "input_sha256": "7adba1b637e3c3a25eebd4ea582ee84c766575333a6fcb02bf250659c3a3764a",
+      "result_sha256": "fbfb70ac315aa6031e01bdf680f354073ba9f6d7214782c95ce514f88a4f9974",
+      "record": {
+        "DOI": "10.5194/essd-2017-123-rc2",
+        "title": [
+          "REVIEW OF GLOBAL CARBON BUDGET"
+        ],
+        "type": "peer-review",
+        "published": {
+          "date-parts": [
+            [
+              2017,
+              12,
+              27
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "checks": {
+    "bounded_three": true,
+    "distinct_dois": true,
+    "mixed_types": true,
+    "exact_doi_type_and_title_match": true,
+    "missing_date_preserved": true
+  },
+  "interpretation": "Ranked query yields a component and two peer-review records, not three research articles. An exact DOI read confirms one peer-review identity. Do not conflate a topic match or provider count with publication type, completeness, or truth.",
+  "limits": "Metadata only. No full text fetched; no new local route, host binding, or exhaustive search claim."
+}
