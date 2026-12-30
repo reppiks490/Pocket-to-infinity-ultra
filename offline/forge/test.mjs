@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import {check,canonical,hash} from '../engine.mjs'
 import {checkPlanReceipt} from './composer.mjs'
+import {createGuide} from './guide.mjs'
 import {exactID,workflowSchema} from './mcp-schemas.mjs'
 check('ultra.validation.point',exactID)
 assert.throws(()=>check('bad route',exactID),/pattern/)
@@ -41,6 +42,16 @@ for(const changed of [{input_sha256:'0'.repeat(64)},{route:'ultra.other'},{mode:
  await assert.rejects(()=>checkPlanReceipt({...planReceipt,...changed},planTool,planArgs),/could not be verified/)
 }
 console.log('Plan receipt binding controls PASS')
+const guideFixture=createGuide([{id:'ultra.fixture.one',title:'Fixture',pack:'fixture',permission:'local_compute',
+ input:{type:'object',properties:{left:{type:'number'},right:{type:'number'}},oneOf:[{required:['left']},{required:['right']}],maxProperties:1},
+ output:{type:'object'}}])
+const gf=args=>guideFixture.suggest({query:'ultra.fixture.one',args}).candidates[0]
+assert.equal(gf({left:1}).fit,'shape_checked')
+for(const args of [{},{left:1,right:2}]){
+ assert.equal(gf(args).fit,'invalid')
+ assert.equal(gf(args).contract_invalid,true)
+}
+console.log('Discovery root-contract controls PASS')
 const root=fileURLToPath(new URL('../',import.meta.url))
 globalThis.fetch=()=>{throw Error('Unexpected network access')}
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
