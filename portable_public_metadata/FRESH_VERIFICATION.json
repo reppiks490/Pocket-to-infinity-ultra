@@ -1,0 +1,55 @@
+{
+  "fresh_source_feature": "9e4337cd1a81dc24844a6ec8853f3771aa30ce44",
+  "previous_binding_count": 226,
+  "new_separate_provider_operations": 4,
+  "prior_local_regression_sha256": "b5d391e0e39d3881f516ac9c4b632d3f317bf3350ff0a0f2188760627c796540",
+  "prior_local_regression_exact_match": true,
+  "prior_frozen_task_compare": true,
+  "offline_controls_replayed": 44,
+  "workbook_replay_exact": true,
+  "fresh_live_cli_calls": 1,
+  "fresh_live_mcp_calls": 4,
+  "fresh_live_receipts": [
+    {
+      "route": "culture.prize_year_metadata",
+      "args": {
+        "year": 2020
+      },
+      "url": "https://api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=2020&limit=6",
+      "status": 200,
+      "retrieved_at": "2026-12-30T15:10:41.884935+00:00",
+      "response_sha256": "e71e47f9eb1258a7389e931d5bfbb2a0e68c649f8831a10bc5a9f81c155e944f"
+    },
+    {
+      "route": "culture.met_departments",
+      "args": {},
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/departments",
+      "status": 200,
+      "retrieved_at": "2026-12-30T15:10:44.700936+00:00",
+      "response_sha256": "b5a60d5715ae725acd47acf071db4e112535d6cf08663cc18088f916dcadf12b"
+    },
+    {
+      "route": "culture.met_object_metadata",
+      "args": {
+        "object_id": 437133
+      },
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437133",
+      "status": 200,
+      "retrieved_at": "2026-12-30T15:10:47.423250+00:00",
+      "response_sha256": "1342ecc93d3aac44eda6ea10cda8628d1f3a5e539ba488d72fa5e1775d93b6d6"
+    },
+    {
+      "route": "culture.met_title_ids",
+      "args": {
+        "title_query": "sunflowers",
+        "limit": 3
+      },
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=sunflowers&title=true&offset=0&limit=3",
+      "status": 200,
+      "retrieved_at": "2026-12-30T15:10:49.383438+00:00",
+      "response_sha256": "3fbd98accc3ba515b507e01f52cb545e2d40df6aefba93fff25c057599a6e962"
+    }
+  ],
+  "same_projected_records": true,
+  "scope": "Separate four public metadata provider operations, no hosted deployment or offline count increase. Existing 226 offline package and 1000 hosted registry unchanged."
+}
