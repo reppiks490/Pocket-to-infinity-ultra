@@ -7,7 +7,8 @@ from ultra import runtime
 from .catalog import Catalog, ROOT
 from .flow import Runner
 from .search import search
-from .recipes import recipes, prepare
+from .recipes import RECIPES, recipes, prepare
+from . import labs
 
 
 def configure(sub):
@@ -104,7 +105,16 @@ def atlas(catalog):
     data=encode(rows).decode().replace("<",r"\u003c").replace(">",r"\u003e").replace("&",r"\u0026")
     page=bounded_file(ROOT/"orbit"/"atlas.html",200000).decode()
     require(page.count("__POCKET_ENTRIES__")==1)
-    return page.replace("__POCKET_ENTRIES__",data)
+    device_recipes={}
+    for name in ("process_review","process_observe"):
+        stages,outputs=RECIPES[name][2]()
+        device_recipes[name]={"steps":stages,"return":outputs}
+    bindings=encode(device_recipes).decode().replace("<",r"\u003c")
+    return (page.replace("__LAB_STYLES__",bounded_file(labs.HERE/"lab.css",100000).decode())
+            .replace("__LAB_PANEL__",bounded_file(labs.HERE/"panel.html",200000).decode())
+            .replace("__LAB_SOURCES__",labs.browser_sources())
+            .replace("__DEVICE_RECIPES__",bindings)
+            .replace("__POCKET_ENTRIES__",data))
 
 
 def command(a,portable=None):

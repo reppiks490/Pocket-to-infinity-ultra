@@ -33,7 +33,7 @@ def check():
             proof[name]=r["result_sha256"]
         except Exception as exc:
             raise ValueError(name+" failed") from exc
-    require(len(proof)==150)
+    require(len(proof)==150+len(c.lab_routes) and c.lab_routes<=proof.keys())
     return dict(operations=len(proof),replays=len(proof),external_calls=0,
                 seconds=round(time.monotonic()-start,3),example_result_sha256=proof,
                 note="Document metadata can vary by runtime. See portable_unified verification for independent content checks.")

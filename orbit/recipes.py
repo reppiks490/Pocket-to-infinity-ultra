@@ -149,7 +149,41 @@ def diagram_audit():
            degrees=ref("degrees"),components=ref("components"),forest=ref("forest"))
 
 
+def process_review():
+    events=ref("log","events")
+    stages=[
+        step("log","process.build_log",dict(table=arg("table"),columns=arg("columns"),clock=arg("clock"))),
+        step("paths","process.variants",dict(events=events),
+             {"path":["case_count"],"near":ref("log","case_count"),"tolerance":0}),
+        step("links","process.transitions",dict(events=events)),
+        step("time","process.case_time",dict(events=events)),
+        step("idle","process.wait_hotspots",dict(events=events),
+             {"path":["wait_seconds"],"near":ref("time","wait_seconds"),"tolerance":0}),
+        step("queue","process.work_in_progress",dict(events=events),
+             {"path":["case_seconds"],"near":ref("time","elapsed","total"),"tolerance":0}),
+        step("visits","process.rework",dict(events=events)),
+        step("resources","process.resource_load",dict(events=events)),
+        step("first","process.first_deviation",dict(events=events,model=arg("model"))),
+        step("repair","process.align",dict(events=events,model=arg("model"),
+             insert_cost=arg("insert_cost"),remove_cost=arg("remove_cost")),
+             {"path":["conforming"],"near":ref("first","conforming"),"tolerance":0})
+    ]
+    outputs={s["id"]:ref(s["id"]) for s in stages[1:]}
+    outputs["tied_start_rows"]=ref("log","tied_start_rows")
+    outputs["identical_event_rows"]=ref("log","identical_event_rows")
+    return stages,outputs
+
+
+def process_observe():
+    stages,outputs=process_review()
+    return stages[:-2],{k:v for k,v in outputs.items() if k not in {"first","repair"}}
+
+
 RECIPES={
+    "process_observe":("Discover workflow variants, waits and resource overlaps without an expected model.",
+        dict(table="object",columns="object",clock="string"),process_observe),
+    "process_review":("Audit case event logs against a process model, find wait hotspots, measure rework and compute least-cost corrections.",
+        dict(table="object",columns="object",clock="string",model="object",insert_cost="integer",remove_cost="integer"),process_review),
     "evidence_report":("Find and audit exact quotations in supplied documents, then produce a readable HTML report.",
         dict(query="string",documents="array",characters="integer"),quotes),
     "forecast_audit":("Read CSV actual,baseline,model_a,model_b. Test rolling forecasts and cross-check errors independently.",
@@ -191,6 +225,10 @@ def prepare(name,inputs):
     if missing:
         return dict(status="NEEDS_INPUT",missing=missing)
     bound=dict(inputs)
+    if name in ("process_review","process_observe"):
+        require(inputs["clock"] in ("seconds","iso8601"),"process clock")
+    if name=="process_review":
+        require(all(1<=inputs[k]<=10000 for k in ("insert_cost","remove_cost")),"process review limits")
     if name=="scenario_choice":
         rows=inputs["payoffs"]
         require(rows and type(rows[0]) is list and 1<=len(rows[0])<=64, "scenario matrix required")

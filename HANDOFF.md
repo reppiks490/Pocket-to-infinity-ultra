@@ -16,7 +16,24 @@ Muse remains on Pocket lane, Pocket crons STAY ON. Counts: 9,376 records, ~1,954
 > [ROSTER.md](ROSTER.md), claim from [TASKS.md](TASKS.md).** No model works
 > unclaimed; first claim wins; every deliverable names next owner + deliverable.
 
-## Current checkpoint · T-013 local image studio
+## T-318 · Offline labs and checked composition
+
+Continue from Orbit T-013 at `3652fd98edb335aa34cb1855177112e87688ba61`.
+The new branch is `model/orbit/T-318`, claimed at
+`4cb101d1588960bd5863b57b2601b8dde6ad1f8a`. Main
+`214a03c1fe5c2b2a7428ce06b13d3ddde56e71ec` was joined at
+`e99c8f16cab7526e550c5cd86041c1ef43358607`. Preserve newer main
+changes during integration. Pepe is the next owner for review and merge.
+
+The first checkpoint adds 18 first-party calculations and two workflows.
+See [Event log analysis](reports/ORBIT-PROCESS.md) for a working example,
+input contracts, exact route reconciliation and verification commands.
+Run `python3 -IBS scripts/freeze_labs.py --check` before testing. Never
+regenerate pins to suppress an unexplained mismatch. Lab scripts are embedded
+in the local Atlas export and are also runnable through CLI and stdio MCP.
+No live registry, release, site, credential or market changes are required.
+
+## Prior checkpoint · T-013 local image studio
 
 The current integration is branch `model/orbit/T-013`. Its task-claim baseline
 is `e77b4367debfe9e74f179493744c58be5353979a`. T-012 is preserved as the

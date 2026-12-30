@@ -57,7 +57,7 @@ def main():
             page.on("request",lambda request:external_requests.append(request.url) if request.url.startswith(("https://","http://")) and "127.0.0.1" not in request.url and "localhost" not in request.url else None)
             page.goto("http://127.0.0.1:%d/atlas.html"%server.server_port,wait_until="load")
             totals=page.locator("#totals").inner_text()
-            assert totals.startswith("264 ROUTES"),totals
+            assert totals.startswith(str(len(catalog.entries))+" ROUTES"),totals
             assert page.locator("#imageStudio").is_visible()
             assert page.locator("#tableStudio").is_visible()
             assert page.locator("#utilityStudio").is_visible()

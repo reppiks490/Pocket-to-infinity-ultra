@@ -118,17 +118,19 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0}
 @media(max-width:850px){main{display:block}body[data-tab=atlas] aside,body[data-tab=flow] #atlas{display:none}.hero{min-height:176px;padding:21px 0}.hero p{font-size:14px;max-width:73%}#sky{right:-12px;width:60%}.hero .eyebrow{font-size:10px}textarea,select{font-size:16px}}
 @media(max-width:520px){.bar{display:flex;gap:8px}#engine{width:100%;min-width:0}.box,.card{padding:15px}nav .sub{display:none}nav button{flex:1}#sky{opacity:.72;width:62%;height:82%}.tag{font-size:9px}.brand svg{width:32px}.brand{font-size:14px}.hero p{max-width:80%}}
 </style>
+<style id="labStyle">__LAB_STYLES__</style>
 </head>
 <body data-tab="atlas">
 <header><div class="brand"><svg viewBox="0 0 52 30" fill="none" aria-hidden="true"><path d="M26 15C17 2 14 3 10 4C-4 8 2 32 16 24C21 21 30 7 36 5C50-1 56 22 42 26C34 28 29 18 26 15Z" stroke="#93edde" stroke-width="3.4"/><circle cx="39" cy="5" r="4.7" fill="#c9b3ff"/></svg>Pocket to Infinity</div><div class="tag">Offline atlas</div></header>
 <section class="hero">
  <canvas id="sky" aria-hidden="true"></canvas>
- <div><div class="eyebrow" id="totals"></div><h1>Galaxy Atlas</h1><p>Find a tool, connect its output to the next step and save a workflow for Pocket.</p></div>
+ <div><div class="eyebrow" id="totals"></div><h1>Galaxy Atlas</h1><p>Run an analysis on this device or connect tools in a workflow for Pocket.</p></div>
 </section>
 <nav id="tabs" aria-label="Workspace">
- <button id="browse" aria-pressed="true">Explore</button><button id="compose" aria-pressed="false">Workflow <span id="counter">0</span></button>
+ <button id="browse" aria-pressed="true">Explore</button><button id="device" aria-pressed="false">On device</button><button id="compose" aria-pressed="false">Workflow <span id="counter">0</span></button>
  <span class="sub">On this device only</span>
 </nav>
+__LAB_PANEL__
 <main>
 <section id="atlas">
  <div class="bar">
@@ -190,7 +192,7 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0}
   <p class="sub">The workflow returns the final step by default. Copied and downloaded JSON includes everything you type.</p>
   <label class="checkbox"><input type="checkbox" id="allResults"> Return all step results</label>
   <p id="status" role="status"></p>
-  <div class="actions"><button id="save" class="strong">Save JSON</button><button id="copy">Copy JSON</button></div>
+  <div class="actions"><button id="runHere" class="strong" hidden>Run on device</button><button id="save" class="strong">Save JSON</button><button id="copy">Copy JSON</button></div>
   <details id="output"><summary>View JSON &amp; CLI commands</summary>
    <pre id="json"></pre>
    <small>Save as workflow.json. From the source folder, run the plan command first. Include the portable package flags for W08 routes. Review the plan and replace HASH with its digest.</small>
@@ -210,7 +212,7 @@ python3 -IBS pocket.py pilot run - --approve HASH &lt; workflow.json</pre>
  </section>
 </aside>
 </main>
-<footer class="sub">Availability reflects the build environment. Verify dependencies on the device running Pocket. This page has no execution, network or account access.</footer>
+<footer class="sub">The device lab runs selected calculations locally. Other workflows need Pocket and its listed dependencies. This page has no network or account access.</footer>
 <div role="status" id="notice" hidden></div>
 <script>
 "use strict";
@@ -254,11 +256,14 @@ function galaxy(){
 galaxy();window.addEventListener('resize',galaxy);
 function tab(name){
  document.body.dataset.tab=name;
+ $('studio').hidden=name!=='lab';
+ $('device').setAttribute('aria-pressed',String(name==='lab'));
  $('browse').setAttribute('aria-pressed',String(name==='atlas'));
  $('compose').setAttribute('aria-pressed',String(name==='flow'));
  $('tabs').scrollIntoView({block:'start'});
 }
 $('browse').onclick=()=>tab('atlas');$('compose').onclick=()=>tab('flow');
+$('device').onclick=()=>tab('lab');
 const engines=[...new Set(catalog.map(c=>c.engine))].sort();
 $('totals').textContent=catalog.length+' routes  ·  '+engines.length+' engines';
 for(const e of engines)$('engine').add(new Option(e,e));
@@ -283,6 +288,7 @@ function card(c){
  line.append(make('span',c.engine,'engine'));
  const add=button(c.available?'＋ Add step':'Unavailable',()=>addStep(c),'strong');
  add.disabled=!c.available;line.append(add);article.append(line);
+ if(c.on_device)line.append(button('Run here',()=>LabUI.openTool(c.route)));
  const title=make('div',undefined,'title');title.append(make('span','✦','star'),make('h3',c.route));
  article.append(title,make('p',c.description),describe(c));return article;
 }
@@ -670,6 +676,7 @@ function refresh(){
  try{value=flow();$('status').textContent='Ready for Pocket to validate.';$('status').className='ok';}
  catch(err){$('status').textContent=err.message;$('status').className='';}
  $('save').disabled=$('copy').disabled=!value;$('json').textContent=value;
+ $('runHere').hidden=!value||!steps.every(s=>s.entry.on_device);
  return value;
 }
 function wire(step,index,editor){
@@ -751,6 +758,8 @@ $('save').onclick=()=>{
  anchor.href=url;anchor.download='workflow.json';document.body.append(anchor);
  anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
+const deviceRecipes=__DEVICE_RECIPES__;
+__LAB_SOURCES__
 browse();draw();
 </script>
 </body></html>

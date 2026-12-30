@@ -33,9 +33,10 @@ class Pipeline(unittest.TestCase):
 
     def test_inventory_reconciled(self):
         counts=self.catalog.counts()
-        self.assertEqual(counts["ids"],264)
+        self.assertEqual(counts["ids"],264+counts["on_device"])
+        self.assertEqual(counts["by_engine"]["process"],18)
         self.assertEqual(counts["overlap_ids_removed"],76)
-        self.assertEqual(counts["workflows"],10)
+        self.assertEqual(counts["workflows"],12)
         self.assertNotIn("public_read",counts["by_engine"])
 
     def test_new_utility_and_diagram_workflows_are_typed_and_composed(self):

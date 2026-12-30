@@ -1,0 +1,48 @@
+<section id="studio" hidden aria-label="Run calculations on this device">
+ <div class="line lab-head">
+  <div><div class="eyebrow">Device lab</div><h2>Analyze here</h2></div>
+  <div id="labChoices" class="actions" role="group" aria-label="Analysis type">
+   <button data-lab="process" aria-pressed="true">Event log</button>
+   <button data-lab="tools" aria-pressed="false">All calculations</button>
+  </div>
+ </div>
+ <div class="lab-grid">
+  <div class="lab-inputs">
+   <section class="box" id="lab-process">
+    <h3>Where does work slow down?</h3>
+    <p class="sub">Compare case histories with an expected path. Try the example or open a CSV with one row per event.</p>
+    <label>Event log · up to 120 KB<input id="logFile" type="file" accept="text/csv,.csv"></label>
+    <label>Or paste CSV<textarea id="logText" spellcheck="false" autocomplete="off" rows="6"></textarea></label>
+    <div class="actions"><button id="logMap">Read columns</button><button id="logSample">Restore example</button></div>
+    <p id="logSource" class="sub" role="status"></p>
+    <div id="logColumns" class="lab-pair"></div>
+    <label>Clock<select id="logClock"><option value="seconds">Whole seconds</option><option value="iso8601">ISO date and time with offset</option></select></label>
+    <label>Expected path<select id="logMode"><option value="path">One task per line</option><option value="model">Branching model · JSON</option><option value="observe">Explore without a model</option></select></label>
+    <label id="expectedLabel"><span id="expectedHint">Activities in order</span><textarea id="logExpected" rows="4" spellcheck="false"></textarea></label>
+    <details id="logCosts"><summary>Cost of each correction</summary>
+     <div class="lab-pair"><label>Insert missing<input id="logInsert" type="number" value="1" min="1" max="10000"></label>
+      <label>Remove extra<input id="logRemove" type="number" value="1" min="1" max="10000"></label></div>
+     <p class="sub">Set a relative cost from 1 to 10,000 for each edit. Suggestions leave the original event log intact.</p>
+    </details>
+    <button id="logRun" class="strong">Analyze event log</button>
+   </section>
+   <section class="box" id="lab-tools" hidden>
+    <label>Calculation<select id="labTool"></select></label>
+    <p id="toolPurpose" class="sub"></p>
+    <label>Arguments · JSON<textarea id="toolData" rows="12" spellcheck="false" autocomplete="off"></textarea></label>
+    <div class="actions"><button id="toolRun" class="strong">Run locally</button><button id="toolSample">Fill example</button></div>
+    <details><summary>Input limits and output fields</summary><pre id="toolSchema"></pre></details>
+   </section>
+   <p class="sub">Calculations run in memory. Reload to clear this page. Downloads may contain your source data.</p>
+  </div>
+  <div id="labStage">
+   <div class="line"><h3 id="labTitle" tabindex="-1">Results</h3><span class="engine" id="labTally"></span></div>
+   <p id="labNotice" class="sub" role="status">Choose a calculation and run it to see the results.</p>
+   <div id="labOutput"></div>
+   <div id="labDownloads" hidden>
+    <div class="actions"><button id="labReport">Save report</button><button id="labResult">Save results</button><button id="labWorkflow">Save workflow</button></div>
+    <details><summary>Calculation details</summary><pre id="labJson"></pre></details>
+   </div>
+  </div>
+ </div>
+</section>

@@ -16,7 +16,8 @@ def check(path,node=None):
     c=Catalog(p)
     portable=[k for k,d in c.entries.items() if d["engine"]=="portable"]
     colliding=sorted(n for n in p.routes if n in c.names)
-    require(len(portable)==1089 and len(colliding)==4 and len(c.entries)==1353)
+    require(len(portable)==1089 and len(colliding)==4 and len(c.entries)==1353+len(c.lab_routes))
+    require(not c.lab_routes.intersection(p.routes))
     require(not any(n in c.entries for n,r in p.routes.items() if r["kind"]=="public_read"))
     for name in portable:
         validate(c.schemas[name],c.examples.get(name,{}))

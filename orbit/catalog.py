@@ -11,13 +11,14 @@ import offline_cli
 from ultra.common import bounded_file, digest, encode, parse, require, Refusal
 from ultra.combined import Combined
 from ultra.portable import W08
-from . import decision, evidence
+from . import decision, evidence, labs, lab_pins
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
+    **lab_pins.PINS,
     "orbit/native_examples.json": "4dcf07f26235349a37315a8ba162f1e4fbd6957c570a11553c9f6c15f22d9bee",
     "orbit/node_examples.json": "21e16d49226157517864931f1f48f51fb4fbc06a3c2436206c89683aaf4f15f3",
-    "orbit/atlas.html": "d32f5b990a6081e14e8f084b0457f3c5541f23721775322de340631d2722e034",
+    "orbit/atlas.html": "bc4071b03e1fce792f1c96105a73598b9d59bb1e92a36aac558d295a4551c363",
     "portable_unified/source_pins.json": "bfd711c504554f415e532b1e9ca78df0251ab6c5bcc0decdbe0810ec37b48926",
     "portable_unified/unified.py": "fb0f763b5635800716eda7166536c96ede0cd725fb83daafee4bf8223ab18371",
     "orbit/extra.json": "4475c90bc53bf56704d731f0a55235b9b6904f3999150cee2f72319f2a1ad277",
@@ -56,7 +57,7 @@ def stamp():
     paths += [ROOT/"pocket.py", ROOT/"offline_cli.py"] + [ROOT/n for n in PINS]
     hashes = {p.relative_to(ROOT).as_posix():hashlib.sha256(bounded_file(p, 2_000_000)).hexdigest()
               for p in sorted(paths)}
-    require(all(hashes[k] == v for k,v in PINS.items()), "source mismatch")
+    require(all((ROOT/k).resolve()==ROOT/k and hashes[k] == v for k,v in PINS.items()), "source mismatch")
     for rel,expected in parse(bounded_file(ROOT/"portable_unified/source_pins.json",500000)).items():
         p=ROOT/rel
         require(p.resolve()==p and hashlib.sha256(bounded_file(p,2_000_000)).hexdigest()==expected,
@@ -195,6 +196,13 @@ class Catalog:
         for name,d in self.pack.items():
             self.add(name,d["description"],name.split(".")[0],shape(d["inputs"]),
                      d["outputs"],d["example"])
+        self.lab_routes=set()
+        for d in labs.descriptors():
+            name=d["name"]
+            self.add(name,d["description"],name.split(".")[0],d["input_schema"],
+                     d["outputs"],d["example"],available=node)
+            self.lab_routes.add(name)
+            self.entries[name]["on_device"]=True
         self.samples={}
         for file in ("native_examples.json","node_examples.json"):
             data=parse(bounded_file(ROOT/"orbit"/file,1_000_000),1_000_000)
@@ -231,6 +239,7 @@ class Catalog:
     def counts(self):
         from .recipes import RECIPES
         return dict(ids=len(self.entries), by_engine=dict(Counter(d["engine"] for d in self.entries.values())),
+                    on_device=len(self.lab_routes),
                     workflows=len(RECIPES), overlap_ids_removed=len(self.overlap), excluded_public=self.external,
                     node_on_path=bool(offline_cli.node_runtime()), verified_live_registry=False,
                     inventory_sha256=self.version,
@@ -240,7 +249,12 @@ class Catalog:
         require(name in self.entries and self.entries[name]["available"], "local route unavailable")
         validate(self.schemas[name],args)
         engine=self.entries[name]["engine"]
-        if name in self.pack:
+        if name in self.lab_routes:
+            out=labs.invoke(name,args)
+            outputs=self.entries[name]["outputs"]
+            require(type(out) is dict and out.keys()==outputs.keys() and
+                    all(valid(t,out[k]) for k,t in outputs.items()),"lab output contract failed")
+        elif name in self.pack:
             d=self.pack[name]
             out=d["run"](args)
             require(type(out) is dict and out.keys()==d["outputs"].keys() and

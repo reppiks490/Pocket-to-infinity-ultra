@@ -82,7 +82,7 @@ def verify(quick=False):
                 assert tool("pocket_find",dict(query="decision.regret"))["matches"][0]["route"]=="decision.regret"
                 assert tool("pocket_recipe",dict(recipe="unit_report",inputs={}))["status"]=="NEEDS_INPUT"
                 for entry in entries:
-                    if entry["engine"] not in (("decision","evidence") if quick else
+                    if not entry.get("on_device") and entry["engine"] not in (("decision","evidence") if quick else
                                                 ("decision","evidence","offline","research")):
                         continue
                     n=entry["route"]
@@ -122,6 +122,10 @@ def verify(quick=False):
     assert abs(samples["forecast_audit"]["result"]["rolling"]["mae"]-1.5467948717948719)<1e-9
     assert samples["typed_table_review"]["result"]["quality"]["valid"] is True
     assert samples["typed_table_review"]["result"]["running"]["table"]["rows"][-1][-1]==4
+    review=samples["process_review"]["result"]
+    assert review["time"]["wait_seconds"]==review["idle"]["wait_seconds"]==15
+    assert review["queue"]["peak"]==3 and review["repair"]["total_cost"]==2
+    assert review["first"]["conforming"]==1
     return dict(registered_ids=len(entries),calculation_or_study_examples=len(scores),recipes=len(samples),
                 other_examples=len(tests),replayed=len(scores)+len(samples)+len(tests),
                 refusals=rejects,mcp_tool_calls=calls,external_calls=0,seconds=round(time.monotonic()-start,3),

@@ -1,0 +1,361 @@
+{
+  "inputs": {
+    "table": {
+      "headers": [
+        "ticket",
+        "step",
+        "start",
+        "end",
+        "team"
+      ],
+      "rows": [
+        [
+          "A",
+          "Open",
+          0,
+          1,
+          "Front"
+        ],
+        [
+          "B",
+          "Open",
+          1,
+          2,
+          "Front"
+        ],
+        [
+          "C",
+          "Open",
+          4,
+          5,
+          "Front"
+        ],
+        [
+          "A",
+          "Review",
+          2,
+          6,
+          "Desk"
+        ],
+        [
+          "A",
+          "Review",
+          7,
+          9,
+          "Desk"
+        ],
+        [
+          "C",
+          "Review",
+          7,
+          10,
+          "Desk"
+        ],
+        [
+          "B",
+          "Close",
+          10,
+          11,
+          "Front"
+        ],
+        [
+          "A",
+          "Close",
+          12,
+          13,
+          "Front"
+        ],
+        [
+          "C",
+          "Close",
+          10,
+          11,
+          "Front"
+        ]
+      ]
+    },
+    "columns": {
+      "case": "ticket",
+      "task": "step",
+      "start": "start",
+      "end": "end",
+      "resource": "team"
+    },
+    "clock": "seconds",
+    "model": {
+      "initial": "new",
+      "accepting": [
+        "closed"
+      ],
+      "transitions": [
+        [
+          "new",
+          "Open",
+          "pending"
+        ],
+        [
+          "pending",
+          "Review",
+          "approved"
+        ],
+        [
+          "approved",
+          "Close",
+          "closed"
+        ]
+      ]
+    },
+    "insert_cost": 1,
+    "remove_cost": 1
+  },
+  "steps": [
+    {
+      "id": "log",
+      "route": "process.build_log",
+      "args": {
+        "table": {
+          "$input": "table"
+        },
+        "columns": {
+          "$input": "columns"
+        },
+        "clock": {
+          "$input": "clock"
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "paths",
+      "route": "process.variants",
+      "args": {
+        "events": {
+          "$from": "log",
+          "path": [
+            "events"
+          ]
+        }
+      },
+      "checks": [
+        {
+          "path": [
+            "case_count"
+          ],
+          "near": {
+            "$from": "log",
+            "path": [
+              "case_count"
+            ]
+          },
+          "tolerance": 0
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "route": "process.transitions",
+      "args": {
+        "events": {
+          "$from": "log",
+          "path": [
+            "events"
+          ]
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "time",
+      "route": "process.case_time",
+      "args": {
+        "events": {
+          "$from": "log",
+          "path": [
+            "events"
+          ]
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "idle",
+      "route": "process.wait_hotspots",
+      "args": {
+        "events": {
+          "$from": "log",
+          "path": [
+            "events"
+          ]
+        }
+      },
+      "checks": [
+        {
+          "path": [
+            "wait_seconds"
+          ],
+          "near": {
+            "$from": "time",
+            "path": [
+              "wait_seconds"
+            ]
+          },
+          "tolerance": 0
+        }
+      ]
+    },
+    {
+      "id": "queue",
+      "route": "process.work_in_progress",
+      "args": {
+        "events": {
+          "$from": "log",
+          "path": [
+            "events"
+          ]
+        }
+      },
+      "checks": [
+        {
+          "path": [
+            "case_seconds"
+          ],
+          "near": {
+            "$from": "time",
+            "path": [
+              "elapsed",
+              "total"
+            ]
+          },
+          "tolerance": 0
+        }
+      ]
+    },
+    {
+      "id": "visits",
+      "route": "process.rework",
+      "args": {
+        "events": {
+          "$from": "log",
+          "path": [
+            "events"
+          ]
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "resources",
+      "route": "process.resource_load",
+      "args": {
+        "events": {
+          "$from": "log",
+          "path": [
+            "events"
+          ]
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "first",
+      "route": "process.first_deviation",
+      "args": {
+        "events": {
+          "$from": "log",
+          "path": [
+            "events"
+          ]
+        },
+        "model": {
+          "$input": "model"
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "repair",
+      "route": "process.align",
+      "args": {
+        "events": {
+          "$from": "log",
+          "path": [
+            "events"
+          ]
+        },
+        "model": {
+          "$input": "model"
+        },
+        "insert_cost": {
+          "$input": "insert_cost"
+        },
+        "remove_cost": {
+          "$input": "remove_cost"
+        }
+      },
+      "checks": [
+        {
+          "path": [
+            "conforming"
+          ],
+          "near": {
+            "$from": "first",
+            "path": [
+              "conforming"
+            ]
+          },
+          "tolerance": 0
+        }
+      ]
+    }
+  ],
+  "return": {
+    "paths": {
+      "$from": "paths",
+      "path": []
+    },
+    "links": {
+      "$from": "links",
+      "path": []
+    },
+    "time": {
+      "$from": "time",
+      "path": []
+    },
+    "idle": {
+      "$from": "idle",
+      "path": []
+    },
+    "queue": {
+      "$from": "queue",
+      "path": []
+    },
+    "visits": {
+      "$from": "visits",
+      "path": []
+    },
+    "resources": {
+      "$from": "resources",
+      "path": []
+    },
+    "first": {
+      "$from": "first",
+      "path": []
+    },
+    "repair": {
+      "$from": "repair",
+      "path": []
+    },
+    "tied_start_rows": {
+      "$from": "log",
+      "path": [
+        "tied_start_rows"
+      ]
+    },
+    "identical_event_rows": {
+      "$from": "log",
+      "path": [
+        "identical_event_rows"
+      ]
+    }
+  }
+}

@@ -197,5 +197,114 @@
         ]
       ]
     }
+  },
+  "process_review": {
+    "table": {
+      "headers": [
+        "ticket",
+        "step",
+        "start",
+        "end",
+        "team"
+      ],
+      "rows": [
+        [
+          "A",
+          "Open",
+          0,
+          1,
+          "Front"
+        ],
+        [
+          "B",
+          "Open",
+          1,
+          2,
+          "Front"
+        ],
+        [
+          "C",
+          "Open",
+          4,
+          5,
+          "Front"
+        ],
+        [
+          "A",
+          "Review",
+          2,
+          6,
+          "Desk"
+        ],
+        [
+          "A",
+          "Review",
+          7,
+          9,
+          "Desk"
+        ],
+        [
+          "C",
+          "Review",
+          7,
+          10,
+          "Desk"
+        ],
+        [
+          "B",
+          "Close",
+          10,
+          11,
+          "Front"
+        ],
+        [
+          "A",
+          "Close",
+          12,
+          13,
+          "Front"
+        ],
+        [
+          "C",
+          "Close",
+          10,
+          11,
+          "Front"
+        ]
+      ]
+    },
+    "columns": {
+      "case": "ticket",
+      "task": "step",
+      "start": "start",
+      "end": "end",
+      "resource": "team"
+    },
+    "clock": "seconds",
+    "model": {
+      "initial": "new",
+      "accepting": [
+        "closed"
+      ],
+      "transitions": [
+        [
+          "new",
+          "Open",
+          "pending"
+        ],
+        [
+          "pending",
+          "Review",
+          "approved"
+        ],
+        [
+          "approved",
+          "Close",
+          "closed"
+        ]
+      ]
+    },
+    "insert_cost": 1,
+    "remove_cost": 1
   }
 }
