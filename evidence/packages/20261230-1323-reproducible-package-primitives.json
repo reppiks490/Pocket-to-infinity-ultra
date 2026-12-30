@@ -1,0 +1,30 @@
+{
+  "observed_at": "2026-12-30T13:23:00Z",
+  "baseline": "fad134393856f44571de5fa01996711728c0877e",
+  "upstream": "python/cpython@v3.12.16",
+  "source_pins": [
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Doc/library/zipfile.rst",
+      "blob_sha": "9394746f6af2a95a4d32d04afaf5653249535cd4"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Doc/library/hashlib.rst",
+      "blob_sha": "e2881a996ece415960ced97dc55d51c055122224"
+    }
+  ],
+  "license": {
+    "source": "https://github.com/python/cpython/blob/v3.12.16/LICENSE",
+    "blob_sha": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+    "scope": "CPython PSF-2.0; no upstream code or library binaries vendored."
+  },
+  "confirmed": [
+    "ZipInfo permits explicit member name and timestamp; ZIP_STORED uses uncompressed members.",
+    "hashlib SHA-256 returns reproducible digest of exact bytes."
+  ],
+  "integration_contract": [
+    "Build only from a fixed reviewed source allowlist and exact hashes; no historic archive or generic extraction.",
+    "Use deterministic member order and fixed timestamp, fixed stored compression, stable permissions and no extra metadata; confirm byte-for-byte rebuild instead of asserting reproducibility by design.",
+    "Verify archive member names and byte lengths against an independently pinned inventory; clean local extraction and actual known-output MCP call required; no package activation without supported host."
+  ],
+  "limits": "Upstream documentation/API metadata only, no ZIP or executable built by this check, no native count increase or installation."
+}
