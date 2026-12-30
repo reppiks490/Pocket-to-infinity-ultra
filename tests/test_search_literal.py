@@ -41,3 +41,10 @@ class LiteralSearch(unittest.TestCase):
     def test_empty_bounded_and_missing(self):
         self.assertEqual(len(self.search("",limit=2)),2)
         self.assertEqual(self.search("not present"),[])
+
+    def test_nul_query_refused_before_registry_read(self):
+        with patch.object(pocket,"rows") as rows:
+            with self.assertRaises(pocket.Refusal) as err:
+                pocket.registry_search(types.SimpleNamespace(query="literal\x00suffix",kind=None,limit=20))
+            self.assertEqual(err.exception.code,"INPUT_INVALID")
+            rows.assert_not_called()

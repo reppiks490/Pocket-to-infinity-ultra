@@ -126,6 +126,8 @@ def local_rows(query="", kind=None):
 
 
 def registry_search(a):
+    if not isinstance(a.query, str) or "\x00" in a.query:
+        raise Refusal("INPUT_INVALID", "Search query must be text without NUL.")
     # Search terms are literal text, not SQL LIKE patterns.
     q = "%" + a.query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
     sql = """SELECT r.idx,r.kind,r.name,r.description,r.origin,r.url,r.status,
