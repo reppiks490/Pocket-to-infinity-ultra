@@ -57,8 +57,8 @@ def pack(home, destination, label):
     def add(name,raw,mode=0o100644):
         safe(name)
         need(name not in content, "Duplicate package path "+name)
-        need(b"muse.ai/files/" not in raw and not re.search(
-            rb"(?:github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[0-9A-Za-z_]{26,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)",raw),
+        need(not re.search(
+            rb"(?:muse[.]ai/files/|github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[0-9A-Za-z_]{26,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)",raw),
             "Excluded content in "+name)
         content[name]=(raw,0o100755 if mode&0o111 else 0o100644)
 
