@@ -4,11 +4,29 @@ Use Python 3.12 or 3.13 with its standard library for the verifiers. Start from 
 
 ```sh
 python3 -I -B home_screen/verify_handoff.py
-python3 -I -B home_screen/verify_forward.py builds/Pocket-Infinity.html --extract exported
-python3 -I -B pocket_forward/portable/Verify.py --archive exported/Pocket-Portable.zip --expected-archive-sha256 51a0b8baf0704995834cd9db87c54d7d7a165652d9428a38528cc83b05eaabf6 --smoke --desktop-smoke
+python3 -I -B home_screen/extract_home.py builds/Home --extract ../home-components
+python3 -I -B home_screen/verify_forward.py ../home-components/Pocket-Infinity.html --extract ../workbench-exports
+python3 -I -B pocket_forward/portable/Verify.py --archive ../workbench-exports/Pocket-Portable.zip --expected-archive-sha256 51a0b8baf0704995834cd9db87c54d7d7a165652d9428a38528cc83b05eaabf6 --smoke --desktop-smoke
 ```
 
-The second command checks every named local receipt against its browser counterpart, enumerates the seven numerical comparisons and reads all embedded downloads. It creates a new directory containing the portable ZIP, Galaxy and Star Atlas. The ZIP contains the Python CLI, MCP launcher and loopback Workbench. Extract to an empty directory, then run `python3 -I -B Pocket.py math.summary --example` from that directory. Use `python3 -I -B MCPLaunch.py` as a local stdio command on a compatible host. No connector sign-in is included or required for local tools. The optional smoke test uses local loopback. All scripts must be run against reviewed, trusted files.
+The third command checks every named local receipt against its browser counterpart, enumerates the seven numerical comparisons and reads all embedded downloads. It creates a new directory containing the portable ZIP, Galaxy and Star Atlas. The ZIP contains the Python CLI, MCP launcher and loopback Workbench. Extract to an empty directory, then run `python3 -I -B Pocket.py math.summary --example` from that directory. Use `python3 -I -B MCPLaunch.py` as a local stdio command on a compatible host. No connector sign-in is included or required for local tools. The optional smoke test uses local loopback. All scripts must be run against reviewed, trusted files.
+
+The Home extractor also checks the compiled index hash against the matching browser receipt. It verifies the Field data application, original workbench and typed examples before creating any files. The final two commands above export the checked portable kit and exercise its reviewed local launchers. Run the smoke test only after review, with a scrubbed environment. Both output directories must be new.
+
+## Rebuild the Home Screen
+
+Use a clean extraction and the recovered components above. This packaging step needs Python 3.12 with zlib and Node.js 24.22. No package manager or network access is needed. The test commands that use Chromium require Playwright for Python and an approved sandboxed Chromium browser. Point CHROMIUM_PATH at the executable. Run the browser in an isolated environment with a scrubbed environment and no public network access.
+
+```sh
+python3 -I -B home_screen/build.py ../home-components/Pocket-Infinity.html builds/Home --check
+node --test home_screen/tests/*.test.mjs
+python3 -I -B home_screen/tests/engine.py builds/Home/index.html --out ../home-replay.json
+python3 -I -B home_screen/tests/composition.py builds/Home/index.html ../home-samples
+```
+
+The exact comparison assumes the same gzip and zlib versions. Build into a new folder with no `--check` option when intentionally changing the UI, then generate new receipts.
+
+To reproduce the outer handoff from Git, use the exact source revision in REVISIONS.json. The packaging command takes a verified Home folder, an existing empty external directory and the label from REVISIONS.json. Run `python3 -I -B home_screen/package.py PATH_TO_HOME EXTERNAL_FOLDER Home-02`, replacing the label for a newer source tag. The two earlier archive inputs under field_delivery and pocket_delivery are already pinned in that Git revision. Extracted handoffs include all their required project files. No archive history downloads are needed to run or rebuild the app from an extracted handoff.
 
 ## Independent rebuild
 
