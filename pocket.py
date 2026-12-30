@@ -151,6 +151,19 @@ def registry_search(a):
     return rows(sql, [*args, a.query, a.limit])
 
 
+def route_metadata_valid(row):
+    if any(row.get(k) is not None and not isinstance(row[k], str)
+           for k in ("invoke_status", "installed_path", "entrypoint", "blocker")):
+        return False
+    # Do not execute before discovering that the corresponding receipt cannot
+    # represent the catalog row as finite JSON.
+    try:
+        json.dumps(row, allow_nan=False)
+    except (TypeError, ValueError, OverflowError, RecursionError):
+        return False
+    return True
+
+
 def run_ref(a):
     """An unrecognized registry ID never gets passed to another execution mechanism."""
     # Bind each invocation row to one exact base record and one storage ID
@@ -186,6 +199,8 @@ def run_ref(a):
         raise Refusal("INVALID_ID", "Registry entry has an invalid ID.")
     if any(not catalog_identity_valid(row.get("kind")) or not catalog_identity_valid(row.get("name")) for row in found):
         raise Refusal("IDENTITY_CONFLICT", "Invocation has a malformed catalog identity.")
+    if any(not route_metadata_valid(row) for row in found):
+        raise Refusal("IDENTITY_CONFLICT", "Invocation has malformed metadata.")
     bindings = [(row.pop("_record_count"), row.pop("_identity_count"), row.pop("_invoke_count")) for row in found]
     rec = found[0]
     ambiguous = len(found) > 1
@@ -256,6 +271,8 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
         if activation.blocked({"idx": idx, "name": route}):
             raise Refusal("POLICY_BLOCKED", "Route is subject to an explicit denial.")
         registry = [row for row in matches if row["_present"] == 1]
+        if any(not route_metadata_valid(row) for row in registry):
+            raise Refusal("IDENTITY_CONFLICT", "Bound route has malformed metadata.")
         if any(activation.blocked(row) or (isinstance(row.get("invoke_status"), str)
                 and activation.category(row) == "quarantined") for row in registry):
             raise Refusal("POLICY_BLOCKED", "Catalog route has a blocked or quarantined invocation record.")
@@ -363,6 +380,8 @@ def main():
                 AND r.kind COLLATE BINARY=i.kind AND r.name COLLATE BINARY=i.name
               WHERE typeof(i.idx)='integer' AND i.idx>=0
                 AND pocket_identity_valid(i.kind)=1 AND pocket_identity_valid(i.name)=1
+                AND typeof(i.installed_path) IN ('null','text') AND typeof(i.entrypoint) IN ('null','text')
+                AND typeof(i.blocker) IN ('null','text')
                 AND pocket_policy_blocked(i.idx,i.name,i.installed_path,i.entrypoint)=0
                 AND i.invoke_status COLLATE BINARY IN (""" + ",".join("?" for _ in states) + ")"
             args.extend(states)

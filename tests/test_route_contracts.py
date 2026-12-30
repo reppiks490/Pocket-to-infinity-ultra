@@ -269,3 +269,28 @@ class RouteContracts(unittest.TestCase):
         with patch.object(activation,"DENIED",{"fixture-denied","deny-marker"}),patch.object(pocket,"DB",self.db),patch.object(pocket,"parse",return_value=a),contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(pocket.main(),0)
         self.assertEqual([r["idx"] for r in json.loads(out.getvalue())],[4])
+
+    def test_nontext_active_metadata_refused_before_smoke(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("UPDATE invoke_registry SET entrypoint=x'7b7d' WHERE idx=3")
+        a=self.args([]);a.id="3";a.run=True
+        with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect",return_value={"dir":"fixture"}) as inspect,patch.object(activation,"smoke",return_value={"exit_code":0}) as smoke,contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
+            self.assertEqual(err.exception.code,"IDENTITY_CONFLICT")
+            inspect.assert_not_called();smoke.assert_not_called()
+
+    def test_nontext_bound_metadata_refused_before_bridge(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("INSERT INTO invoke_registry VALUES(1,'remote','bound.fixture','public_api_no_key',x'00FF','','')")
+        with patch.object(pocket,"DB",self.db),patch.object(pocket,"mcp_call",return_value={"status":"PLANNED"}) as bridge,contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(pocket.Refusal) as err:pocket.bound("bound.fixture",None,False)
+            self.assertEqual(err.exception.code,"IDENTITY_CONFLICT")
+            bridge.assert_not_called()
+
+    def test_invocable_discovery_omits_binary_route_metadata_before_limit(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("UPDATE invoke_registry SET installed_path=x'00FF' WHERE idx=3")
+        a=types.SimpleNamespace(cmd="routes-list",kind="remote",invocable=True,limit=1)
+        with patch.object(activation,"DENIED",{"fixture-denied","deny-marker"}),patch.object(pocket,"DB",self.db),patch.object(pocket,"parse",return_value=a),contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(pocket.main(),0)
+        self.assertEqual([r["idx"] for r in json.loads(out.getvalue())],[4])
