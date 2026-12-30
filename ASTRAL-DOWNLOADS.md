@@ -30,3 +30,16 @@ Verified 2026-12-30 UTC. All 26 ZIPs and 11 checksum files in this group were fe
 ## Boundaries
 
 Keep the separate quarantined archive, credentials, private data, hosting configuration and saved projects out of this public repository. The separate archive transfer is tracked by its own owner under T-001. Refer to [TASKS.md](TASKS.md) for the latest status. A download is not authorization to activate downloaded code or a provider.
+
+## Historical Pocket Infinity builds · full ZIPs for mobile
+
+Every file from each original ZIP was committed to a separate snapshot. These links use GitHub’s own ZIP packaging. GitHub wraps the files in one directory, so the outer ZIP has a different digest. All 5,920 original files across these four snapshots were downloaded back and matched byte for byte. Each snapshot retains its original internal SHA256SUMS.txt, executable builds, baseline, tests, changes, receipts, rebuild instructions and source. Original numbered archives are preserved separately for exact-byte recovery.
+
+| Build and direct download | GitHub ZIP size | Files matched | Snapshot |
+|---|---:|---:|---|
+| [Pocket-Infinity-1173-4c260e1d2526](https://codeload.github.com/reppiks490/Pocket-to-infinity-ultra/zip/a4a2a7c110eb6f2171cb0814e42ef3390a21feed) | 163.1 MB | 1,521 | [a4a2a7c110](https://github.com/reppiks490/Pocket-to-infinity-ultra/tree/a4a2a7c110eb6f2171cb0814e42ef3390a21feed) |
+| [Pocket-Infinity-1149-7e23b4a848c1](https://codeload.github.com/reppiks490/Pocket-to-infinity-ultra/zip/552f3a95b0e2bc3d7f59829e5da9bc7b4cd70855) | 142.5 MB | 1,486 | [552f3a95b0](https://github.com/reppiks490/Pocket-to-infinity-ultra/tree/552f3a95b0e2bc3d7f59829e5da9bc7b4cd70855) |
+| [Pocket-Infinity-1138-8a25273c9d6d](https://codeload.github.com/reppiks490/Pocket-to-infinity-ultra/zip/32ee6f243c63e01b718f3a81adaced14ac155d64) | 142.2 MB | 1,460 | [32ee6f243c](https://github.com/reppiks490/Pocket-to-infinity-ultra/tree/32ee6f243c63e01b718f3a81adaced14ac155d64) |
+| [Pocket-Infinity-1133-6d67950102fc](https://codeload.github.com/reppiks490/Pocket-to-infinity-ultra/zip/0a157b75e160eb4fcd85ca3095c55f52a2b929f2) | 141.7 MB | 1,453 | [0a157b75e1](https://github.com/reppiks490/Pocket-to-infinity-ultra/tree/0a157b75e160eb4fcd85ca3095c55f52a2b929f2) |
+
+Submit the selected source changes to the integrator on a new branch. Keep shared licenses, reviewed execution limits and tests. Do not merge the storage branches into the product tree.
