@@ -137,3 +137,15 @@ class BridgeBound(unittest.TestCase):
                 self.fake_reply(reply.encode(encoding))
             self.assertEqual(err.exception.code,"INVALID_RESPONSE")
         self.assertEqual(self.fake_reply(reply.encode("utf-8")),{"ok":True})
+
+    def test_conflicting_json_content_cannot_certify_structured_receipt(self):
+        import json
+        def reply(text):
+            return json.dumps({"jsonrpc":"2.0","id":2,"result":{"structuredContent":{"ok":True},"content":[{"type":"text","text":text}]}}).encode()
+        for content in ('{"ok":false}','{"ok":1}','{"ok":true,"ok":false}'):
+            with self.subTest(content=content):
+                with self.assertRaises(pocket.Refusal) as err:
+                    self.fake_reply(reply(content))
+                self.assertEqual(err.exception.code,"INVALID_RESPONSE")
+        self.assertEqual(self.fake_reply(reply('{"ok":true}')),{"ok":True})
+        self.assertEqual(self.fake_reply(reply('Human-readable summary')),{"ok":True})

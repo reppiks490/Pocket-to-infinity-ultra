@@ -198,6 +198,28 @@ def mcp_call(tool, arguments):
             raise Refusal("INVALID_RESPONSE", "Bridge returned malformed content.", 4) from None
     if not isinstance(result, (dict, list)):
         raise Refusal("INVALID_RESPONSE", "Expected a JSON object or list.", 4)
+    if "structuredContent" in value and "content" in value:
+        # Backward-compatible JSON text must not contradict the structured
+        # receipt. Human summaries are never treated as execution evidence.
+        if not isinstance(value["content"], list):
+            raise Refusal("INVALID_RESPONSE", "Bridge content envelope is malformed.", 4)
+        canonical = json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        for item in value["content"]:
+            if not isinstance(item, dict):
+                raise Refusal("INVALID_RESPONSE", "Bridge content envelope is malformed.", 4)
+            if item.get("type", "text") != "text":
+                continue
+            raw = item.get("text")
+            if not isinstance(raw, str):
+                raise Refusal("INVALID_RESPONSE", "Bridge text content is malformed.", 4)
+            if not raw.lstrip().startswith(("{", "[")):
+                continue
+            try:
+                text_result = strict_bridge_json(raw)
+                if json.dumps(text_result, sort_keys=True, separators=(",", ":"), allow_nan=False) != canonical:
+                    raise ValueError()
+            except (ValueError, TypeError, RecursionError, OverflowError):
+                raise Refusal("INVALID_RESPONSE", "Bridge structured and JSON text receipts disagree.", 4) from None
     return result
 
 
