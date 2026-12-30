@@ -147,15 +147,23 @@ def registry_search(a):
 
 def run_ref(a):
     """An unrecognized registry ID never gets passed to another execution mechanism."""
+    # Bind each invocation row to one exact base record and one storage ID
+    # in the same SQL snapshot; do not inspect paths from conflicting rows.
+    select = """SELECT i.*,
+      (SELECT count(*) FROM records r WHERE r.idx=i.idx) AS _record_count,
+      (SELECT count(*) FROM records r WHERE typeof(r.idx)='integer' AND r.idx=i.idx
+       AND r.kind COLLATE BINARY=i.kind AND r.name COLLATE BINARY=i.name) AS _identity_count,
+      (SELECT count(*) FROM invoke_registry other WHERE other.idx=i.idx) AS _invoke_count
+      FROM invoke_registry i WHERE """
     numeric = a.id.isdecimal()
     if numeric:
         if not a.id.isascii() or len(a.id) > 18:
             raise Refusal("INVALID_ID", "Use an ASCII registry ID of at most 18 digits.")
         key = int(a.id)
-        found = rows("SELECT * FROM invoke_registry WHERE idx=?", (key,))
+        found = rows(select + "i.idx=?", (key,))
     else:
         key = a.id
-        found = rows("SELECT * FROM invoke_registry WHERE name COLLATE BINARY=? ORDER BY idx", (key,))
+        found = rows(select + "i.name COLLATE BINARY=? ORDER BY i.idx", (key,))
     if not found:
         col = "idx" if numeric else "name COLLATE BINARY"
         matches = rows("SELECT idx,kind,name FROM records WHERE " + col + "=? AND kind COLLATE BINARY IN ('local','remote')", (key,))
@@ -168,9 +176,12 @@ def run_ref(a):
         return bound(matches[0]["name"], a.arguments, a.run, matches[0]["kind"])
     if any(type(row["idx"]) is not int or row["idx"] < 0 for row in found):
         raise Refusal("INVALID_ID", "Registry entry has an invalid ID.")
+    bindings = [(row.pop("_record_count"), row.pop("_identity_count"), row.pop("_invoke_count")) for row in found]
     rec = found[0]
     ambiguous = len(found) > 1
     active = not ambiguous and isinstance(rec.get("invoke_status"), str) and activation.category(rec) == "declared_active"
+    if active and bindings[0] != (1, 1, 1):
+        raise Refusal("IDENTITY_CONFLICT", "Invocation lacks one matching record and one unique registry ID.")
     act = activation.inspect(rec, ACTIVATED) if active else None
     runnable = bool(not ambiguous and act and not act.get("broken"))
     out = {"record": rec, "invoke_command": f"pocket.py invoke {rec['idx']} --run",
@@ -206,11 +217,15 @@ def bound(route, arguments, run, kind=None):
     if activation.blocked({"name": route}):
         raise Refusal("POLICY_BLOCKED", "Route is subject to an explicit denial.")
     if DB.is_file():
-        match = rows("SELECT idx,kind FROM records WHERE name COLLATE BINARY=? AND kind COLLATE BINARY IN ('local','remote')", (route,))
+        match = rows("""SELECT r.idx,r.kind,
+          (SELECT count(*) FROM records other WHERE other.idx=r.idx) AS _record_count
+          FROM records r WHERE r.name COLLATE BINARY=? AND r.kind COLLATE BINARY IN ('local','remote')""", (route,))
         if len(match) != 1:
             raise Refusal("NOT_FOUND", "Select an exact bound route from the catalog.")
         if type(match[0]["idx"]) is not int or match[0]["idx"] < 0:
             raise Refusal("INVALID_ID", "Registry entry has an invalid ID.")
+        if match[0]["_record_count"] != 1:
+            raise Refusal("IDENTITY_CONFLICT", "Bound route does not have one unique record ID.")
         if kind is not None and kind != match[0]["kind"]:
             raise Refusal("NOT_FOUND", "Catalog route kind no longer matches.")
         if activation.blocked({"idx": match[0]["idx"], "name": route}):
@@ -308,16 +323,28 @@ def main():
     if a.cmd == "routes-list":
         if not DB.is_file() or a.kind == "local":
             return output(local_rows(kind=a.kind)[:a.limit] if not a.invocable or core.node_runtime() else [])
-        sql = "SELECT idx,kind,name,invoke_status,installed_path,blocker FROM invoke_registry WHERE 1=1"
+        sql = "SELECT i.idx,i.kind,i.name,i.invoke_status,i.installed_path,i.blocker FROM invoke_registry i WHERE 1=1"
         args = []
         if a.invocable:
             states = sorted(activation.ACTIVE | activation.HOST)
-            sql += " AND typeof(idx)='integer' AND idx>=0 AND pocket_policy_blocked(idx,name,installed_path,entrypoint)=0 AND invoke_status IN (" + ",".join("?" for _ in states) + ")"
+            sql = """WITH record_ids AS (
+                SELECT idx,min(kind) kind,min(name) name FROM records
+                WHERE typeof(idx)='integer' AND idx>=0 GROUP BY idx HAVING count(*)=1
+              ), invoke_ids AS (
+                SELECT idx FROM invoke_registry WHERE typeof(idx)='integer' AND idx>=0
+                GROUP BY idx HAVING count(*)=1
+              )
+              SELECT i.idx,i.kind,i.name,i.invoke_status,i.installed_path,i.blocker FROM invoke_registry i
+              JOIN invoke_ids u ON u.idx=i.idx JOIN record_ids r ON r.idx=i.idx
+                AND r.kind COLLATE BINARY=i.kind AND r.name COLLATE BINARY=i.name
+              WHERE typeof(i.idx)='integer' AND i.idx>=0
+                AND pocket_policy_blocked(i.idx,i.name,i.installed_path,i.entrypoint)=0
+                AND i.invoke_status COLLATE BINARY IN (""" + ",".join("?" for _ in states) + ")"
             args.extend(states)
         if a.kind:
-            sql += " AND kind=?"
+            sql += " AND i.kind COLLATE BINARY=?"
             args.append(a.kind)
-        return output(rows(sql + " ORDER BY idx LIMIT ?", args + [a.limit]))
+        return output(rows(sql + " ORDER BY i.idx LIMIT ?", args + [a.limit]))
     if a.cmd == "invoke":
         if not math.isfinite(a.timeout) or not 0 < a.timeout <= 900:
             raise Refusal("TIMEOUT_INVALID", "Use a finite smoke timeout above zero up to 900 seconds.")

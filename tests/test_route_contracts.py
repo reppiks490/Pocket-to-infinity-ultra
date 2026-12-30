@@ -21,7 +21,8 @@ class RouteContracts(unittest.TestCase):
             (5,'remote','fixture-blocked','quarantined','','',''),
             (6,'remote','fixture-path','invocable_now','deny-marker','',''),
             (7,'remote','fixture-entrypoint','invocable_now','','','deny-marker'),
-            (NULL,'remote','fixture-no-id','invocable_now','','','');""")
+            (NULL,'remote','fixture-no-id','invocable_now','','','');
+            INSERT INTO records SELECT idx,kind,name FROM invoke_registry WHERE idx IS NOT NULL;""")
             c.commit()
         finally:
             c.close()
@@ -178,3 +179,43 @@ class RouteContracts(unittest.TestCase):
                     with self.assertRaises(pocket.Refusal) as err: pocket.bound("bound.fixture",None,False)
                     self.assertEqual(err.exception.code,"ROUTE_NOT_ADMITTED")
                     bridge.assert_not_called()
+
+    def test_active_registry_identity_conflict_refused_before_inspection(self):
+        for record in (None,(3,'remote','other'),(3,'local','fixture-ok')):
+            with self.subTest(record=record),closing(sqlite3.connect(self.db)) as c,c:
+                c.execute("DELETE FROM records WHERE idx=3")
+                if record:c.execute("INSERT INTO records VALUES(?,?,?)",record)
+                c.commit()
+                a=self.args([]);a.id="3";a.run=True
+                with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect",return_value={"dir":"fixture"}) as inspect,patch.object(activation,"smoke",return_value={"exit_code":0}) as smoke,contextlib.redirect_stdout(io.StringIO()):
+                    with self.assertRaises(pocket.Refusal) as err:pocket.run_ref(a)
+                    self.assertEqual(err.exception.code,"IDENTITY_CONFLICT")
+                    inspect.assert_not_called();smoke.assert_not_called()
+
+    def test_matching_active_registry_identity_still_inspects(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("DELETE FROM records WHERE idx=3")
+            c.execute("INSERT INTO records VALUES(3,'remote','fixture-ok')")
+        a=self.args([]);a.id="3";a.run=True
+        with patch.object(pocket,"DB",self.db),patch.object(activation,"inspect",return_value={"dir":"fixture"}) as inspect,patch.object(activation,"smoke",return_value={"exit_code":0}) as smoke,contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(pocket.run_ref(a),0)
+            inspect.assert_called_once();smoke.assert_called_once()
+
+
+    def test_bound_duplicate_base_id_refused_without_bridge(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("INSERT INTO records VALUES(1,'skill','conflicting record')")
+        with patch.object(pocket,"DB",self.db),patch.object(pocket,"mcp_call",return_value={"status":"PLANNED"}) as bridge:
+            with self.assertRaises(pocket.Refusal) as err:pocket.bound("bound.fixture",None,False)
+            self.assertEqual(err.exception.code,"IDENTITY_CONFLICT")
+            bridge.assert_not_called()
+
+    def test_route_discovery_excludes_conflicts_before_limit(self):
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.execute("DELETE FROM records WHERE idx=3")
+            c.execute("INSERT INTO invoke_registry VALUES(8,'remote','valid-after-conflict','public_api_no_key','','','')")
+            c.execute("INSERT INTO records VALUES(8,'remote','valid-after-conflict')")
+        a=types.SimpleNamespace(cmd="routes-list",kind="remote",invocable=True,limit=2)
+        with patch.object(activation,"DENIED",{"fixture-denied","deny-marker"}),patch.object(pocket,"DB",self.db),patch.object(pocket,"parse",return_value=a),contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(pocket.main(),0)
+        self.assertEqual([r["idx"] for r in json.loads(out.getvalue())],[4,8])
