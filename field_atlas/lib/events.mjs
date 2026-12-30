@@ -1,5 +1,5 @@
-import {DAY,HOUR,MIN,D,clamp,round,mod,demand,iso} from './core.mjs';
-import {dayRange,shiftDay,pickLocal,windowInfo,atTime,local,overlap,totalMinutes} from './time.mjs';
+import {DAY,HOUR,MIN,D,round,mod,demand} from './core.mjs';
+import {dayRange,shiftDay,pickLocal,windowInfo,atTime,overlap,totalMinutes} from './time.mjs';
 import {sun,moon,phase,compass,horizontal,separation,formatPosition} from './sky.mjs';
 
 // Find local extrema as well as brackets. Near polar day the two crossings can

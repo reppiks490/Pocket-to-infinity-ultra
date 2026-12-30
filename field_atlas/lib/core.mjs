@@ -8,7 +8,7 @@ export const MIN = 60000;
 export const mod = (x, n = 360) => ((x % n) + n) % n;
 export const wrap = x => mod(x + 180) - 180;
 export const clamp = (x, low = -1, high = 1) => Math.min(high, Math.max(low, x));
-export const round = (x, n = 4) => Math.round(x * 10 ** n) / 10 ** n || 0;
+export const round = (x, n = 4) => Math.round(x * 10 ** n) / 10 ** n + 0;
 export const fold = s => s.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '').replace(/[ß]/g, 'ss')
   .replace(/ø/g, 'o').replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/æ/g, 'ae').replace(/œ/g, 'oe')
   .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
