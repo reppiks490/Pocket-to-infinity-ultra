@@ -51,6 +51,18 @@ class RestoreRegistryIntegrity(unittest.TestCase):
         self.assertEqual(restore.check_registry(self.root,{"total":3,"local":1,"remote":1}),{"total":3,"local":1,"remote":1})
         self.assertEqual(self.db.read_bytes(),before)
 
+    def test_corrupted_ancillary_page_refused_despite_expected_counts(self):
+        from contextlib import closing
+        self.make([(1,"local")])
+        with closing(sqlite3.connect(self.db)) as c,c:
+            c.executescript("CREATE TABLE ancillary(x); INSERT INTO ancillary VALUES(1);")
+            page_size=c.execute("PRAGMA page_size").fetchone()[0]
+            page=c.execute("SELECT rootpage FROM sqlite_master WHERE name='ancillary'").fetchone()[0]
+        with self.db.open("r+b") as f:
+            f.seek((page-1)*page_size);f.write(b"\xff")
+        with self.assertRaises(restore.Refusal) as err:restore.check_registry(self.root,{"total":1,"local":1,"remote":0})
+        self.assertIn("integrity",str(err.exception))
+
 class ArchiveNameBinding(unittest.TestCase):
     def test_named_parts_belong_to_whole_archive(self):
         import hashlib

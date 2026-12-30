@@ -269,6 +269,20 @@ class RestoreTest(unittest.TestCase):
         self.assertTrue(report["file_manifest_pinned"])
         self.assertEqual((self.dest/"file").stat().st_ino,(self.dest/"alias").stat().st_ino)
 
+    def test_corrupt_registry_never_publishes_despite_correct_counts(self):
+        path=self.root/"db"
+        db=sqlite3.connect(path)
+        try:
+            db.executescript("CREATE TABLE records(idx,kind); INSERT INTO records VALUES(1,'local'); CREATE TABLE ancillary(x); INSERT INTO ancillary VALUES(1);")
+            page_size=db.execute("PRAGMA page_size").fetchone()[0]
+            page=db.execute("SELECT rootpage FROM sqlite_master WHERE name='ancillary'").fetchone()[0]
+            db.commit()
+        finally:db.close()
+        with path.open("r+b") as f:
+            f.seek((page-1)*page_size);f.write(b"\xff")
+        self.pack(("index/catalog.sqlite",path.read_bytes()))
+        self.assertIn("integrity",self.rejected("--expect-records","1","--expect-local","1","--expect-remote","0"))
+
     def test_registry_counts_and_id_integrity(self):
         path = self.root / "db"
         db = sqlite3.connect(path)

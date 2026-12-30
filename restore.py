@@ -364,6 +364,9 @@ def check_registry(root, expected):
         require(db.execute("SELECT type FROM pragma_table_list "
                            "WHERE schema='main' AND name='records'").fetchone() == ("table",),
                 "missing records table")
+        # Count agreement does not establish page integrity outside records.
+        require(db.execute("PRAGMA quick_check(1)").fetchall() == [("ok",)],
+                "registry integrity check failed")
         counts = db.execute("SELECT count(*), count(DISTINCT idx), "
                             "count(*) FILTER(WHERE kind COLLATE BINARY='local'), "
                             "count(*) FILTER(WHERE kind COLLATE BINARY='remote') FROM records").fetchone()
