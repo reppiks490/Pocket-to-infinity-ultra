@@ -210,3 +210,21 @@ class BridgeBound(unittest.TestCase):
         with patch.object(pocket,"APP",app),patch.object(pocket,"ROOT",pathlib.Path(self.root)),patch.object(pocket,"bounded_bridge",return_value=CompletedProcess([],0,reply,b"")) as runner:
             self.assertEqual(pocket.mcp_call("fixture",{"1":[True,1,None]}),{"ok":True})
             runner.assert_called_once()
+
+    def test_bridge_json_requires_valid_unicode_scalar_keys_and_values(self):
+        import json
+        from unittest.mock import patch
+        from subprocess import CompletedProcess
+        app=pathlib.Path(self.root)/"app";app.mkdir(exist_ok=True)
+        (app/"MCPLaunch.py").write_text("# inert fixture")
+        def frame(value):
+            return json.dumps({"jsonrpc":"2.0","id":2,"result":{"structuredContent":value}}).encode()
+        for value in ({"text":chr(0xd800)},{chr(0xdfff):"fixture"},{"nested":[chr(0xd800)]}):
+            with self.subTest(type=list(value.keys())[0].isascii()):
+                with self.assertRaises(pocket.Refusal) as err:self.fake_reply(frame(value))
+                self.assertEqual(err.exception.code,"INVALID_RESPONSE")
+                with patch.object(pocket,"APP",app),patch.object(pocket,"ROOT",pathlib.Path(self.root)),patch.object(pocket,"bounded_bridge",return_value=CompletedProcess([],0,frame({"ok":True}),b"")) as runner:
+                    with self.assertRaises(pocket.Refusal) as err:pocket.mcp_call("fixture",value)
+                    self.assertEqual(err.exception.code,"INPUT_INVALID")
+                    runner.assert_not_called()
+        self.assertEqual(self.fake_reply(frame({"text":"é😀"})),{"text":"é😀"})

@@ -141,13 +141,14 @@ def strict_bridge_json(data):
             raise Refusal("INVALID_RESPONSE", "Bridge response must be UTF-8.") from None
     value = json.loads(data, object_pairs_hook=unique, parse_constant=constant)
     try:
+        validate_bridge_data(value)
         json.dumps(value, allow_nan=False)
     except (ValueError, OverflowError, RecursionError):
         raise Refusal("INVALID_RESPONSE", "Bridge JSON is not a finite receipt.", 4) from None
     return value
 
 
-def validate_bridge_request(value, depth=0):
+def validate_bridge_data(value, depth=0):
     # The Python JSON encoder coerces non-string keys and tuples. Reject
     # that before serialization so transmitted identity equals the caller's.
     if depth > 100:
@@ -156,11 +157,14 @@ def validate_bridge_request(value, depth=0):
         for key, child in value.items():
             if type(key) is not str:
                 raise ValueError("request key")
-            validate_bridge_request(child, depth+1)
+            key.encode("utf-8", errors="strict")
+            validate_bridge_data(child, depth+1)
     elif type(value) is list:
         for child in value:
-            validate_bridge_request(child, depth+1)
-    elif type(value) not in (str, int, float, bool, type(None)):
+            validate_bridge_data(child, depth+1)
+    elif type(value) is str:
+        value.encode("utf-8", errors="strict")
+    elif type(value) not in (int, float, bool, type(None)):
         raise ValueError("request type")
 
 
@@ -177,7 +181,7 @@ def mcp_call(tool, arguments):
         {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": tool, "arguments": arguments}},
     ]
     try:
-        validate_bridge_request(msgs)
+        validate_bridge_data(msgs)
         data = "".join(json.dumps(m, allow_nan=False) + "\n" for m in msgs).encode("utf-8")
     except (ValueError, TypeError, OverflowError, RecursionError):
         raise Refusal("INPUT_INVALID", "Bridge request must be finite serializable JSON.") from None
