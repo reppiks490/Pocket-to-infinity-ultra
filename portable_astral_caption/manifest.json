@@ -1,0 +1,146 @@
+[
+  {
+    "name": "caption.coverage",
+    "description": "Measure coverage, overlap, gaps and reading density in supplied timed text.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cues": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 360000000
+        },
+        "minimum_gap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 360000000
+        }
+      },
+      "required": [
+        "cues",
+        "duration_ms",
+        "minimum_gap"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "caption.cut",
+    "description": "Clip supplied timed text to a half-open interval, optionally reset the clip clock.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cues": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "start_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 360000000
+        },
+        "end_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 360000000
+        },
+        "rebase": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cues",
+        "start_ms",
+        "end_ms",
+        "rebase"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "caption.clear_overlaps",
+    "description": "Trim overlapping supplied captions with explicit minimum duration and gap.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cues": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "gap_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "min_duration_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60000
+        }
+      },
+      "required": [
+        "cues",
+        "gap_ms",
+        "min_duration_ms"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "caption.frames",
+    "description": "Align supplied caption boundaries to a rational video frame rate.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cues": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "numerator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2400000
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "cues",
+        "numerator",
+        "denominator"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
