@@ -1,0 +1,205 @@
+[
+  {
+    "name": "learn.markov",
+    "description": "Forecast state probabilities from an event sequence",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          },
+          "minItems": 2,
+          "maxItems": 4096
+        },
+        "current": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        }
+      },
+      "required": [
+        "states",
+        "current",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transition": {
+          "type": "array"
+        },
+        "distribution": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "order",
+        "transition",
+        "distribution"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "states": [
+        "low",
+        "low",
+        "high",
+        "low",
+        "high"
+      ],
+      "current": "low",
+      "steps": 3
+    },
+    "expected": {
+      "order": [
+        "low",
+        "high"
+      ]
+    }
+  },
+  {
+    "name": "learn.viterbi",
+    "description": "Infer the most probable hidden state path",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "initial": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "transition": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 1,
+            "maxItems": 32
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "emission": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 1,
+            "maxItems": 32
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "observed": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31
+          },
+          "minItems": 1,
+          "maxItems": 2048
+        }
+      },
+      "required": [
+        "initial",
+        "transition",
+        "emission",
+        "observed"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "logProbability": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "path",
+        "logProbability"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "initial": [
+        0.5,
+        0.5
+      ],
+      "transition": [
+        [
+          0.8,
+          0.2
+        ],
+        [
+          0.3,
+          0.7
+        ]
+      ],
+      "emission": [
+        [
+          0.7,
+          0.3
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "observed": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    "expected": {
+      "path": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+]
