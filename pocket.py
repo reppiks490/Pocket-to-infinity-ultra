@@ -4,11 +4,15 @@ import argparse
 from collections import Counter
 import json
 import math
+import os
 from pathlib import Path
+import selectors
+import signal
 import sqlite3
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))  # Also works with python3 -I -B.
@@ -41,6 +45,69 @@ def output(value, status=0):
     return status
 
 
+def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
+    """Bound combined process output and elapsed time; never expose stderr."""
+    if os.name != "posix":
+        raise Refusal("BRIDGE_UNAVAILABLE", "Bounded bridge execution requires POSIX process pipes.", 4)
+    if not math.isfinite(timeout) or timeout <= 0 or limit <= 0:
+        raise Refusal("INPUT_INVALID", "Invalid bridge bounds.")
+    deadline = time.monotonic() + timeout
+    stdout = bytearray()
+    total = sent = 0
+    with subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          start_new_session=True) as p, selectors.DefaultSelector() as sel:
+        try:
+            for stream, event, name in ((p.stdout, selectors.EVENT_READ, "stdout"),
+                                         (p.stderr, selectors.EVENT_READ, "stderr"),
+                                         (p.stdin, selectors.EVENT_WRITE, "stdin")):
+                os.set_blocking(stream.fileno(), False)
+                sel.register(stream, event, name)
+            while sel.get_map():
+                left = deadline - time.monotonic()
+                if left <= 0:
+                    raise Refusal("DEADLINE_EXCEEDED", "Pocket bridge timed out.", 124)
+                for key, _ in sel.select(min(left, .1)):
+                    stream = key.fileobj
+                    if key.data == "stdin":
+                        try:
+                            if sent < len(data):
+                                sent += os.write(key.fd, data[sent:sent+65536])
+                        except BlockingIOError:
+                            continue
+                        except BrokenPipeError:
+                            sent = len(data)
+                        if sent >= len(data):
+                            sel.unregister(stream)
+                            stream.close()
+                    else:
+                        try:
+                            block = os.read(key.fd, min(65536, limit-total+1))
+                        except BlockingIOError:
+                            continue
+                        if not block:
+                            sel.unregister(stream)
+                            stream.close()
+                            continue
+                        total += len(block)
+                        if total > limit:
+                            raise Refusal("OUTPUT_LIMIT", "Pocket bridge output exceeds the byte limit.", 4)
+                        if key.data == "stdout":
+                            stdout.extend(block)
+            try:
+                code = p.wait(timeout=max(0, deadline-time.monotonic()))
+            except subprocess.TimeoutExpired:
+                raise Refusal("DEADLINE_EXCEEDED", "Pocket bridge timed out.", 124) from None
+            return subprocess.CompletedProcess(argv, code, bytes(stdout), b"")
+        finally:
+            # Also stop descendants in the bridge process group that retain pipes.
+            try:
+                os.killpg(p.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            p.wait()
+
+
 def mcp_call(tool, arguments):
     # Original vetted, restored Pocket bridge only. Never forward proxies or account environment.
     path = APP / "MCPLaunch.py"
@@ -59,11 +126,7 @@ def mcp_call(tool, arguments):
     # Use a private disposable home, including when the host has cloud config files.
     with tempfile.TemporaryDirectory(prefix=".pocket-", dir=ROOT) as home:
         env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": home, "TMPDIR": home, "LANG": "C.UTF-8"}
-        try:
-            p = subprocess.run([sys.executable, "-I", "-B", str(path)], cwd=APP, env=env, input=data,
-                               capture_output=True, timeout=60)
-        except subprocess.TimeoutExpired:
-            raise Refusal("DEADLINE_EXCEEDED", "Pocket bridge timed out.", 124) from None
+        p = bounded_bridge([sys.executable, "-I", "-B", str(path)], APP, env, data)
     replies = []
     for line in p.stdout.splitlines():
         try:

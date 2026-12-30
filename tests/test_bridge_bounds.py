@@ -1,0 +1,46 @@
+import os,pathlib,sys,tempfile,time,unittest
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
+import pocket
+
+@unittest.skipUnless(os.name=="posix","requires POSIX process groups and pipe selectors")
+class BridgeBound(unittest.TestCase):
+    def setUp(self):
+        tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root=tmp.name
+        self.env={"PATH":"/usr/bin:/bin","HOME":tmp.name,"TMPDIR":tmp.name}
+    def run_fixture(self,code,data=b"",limit=1024,timeout=2):
+        return pocket.bounded_bridge([sys.executable,"-I","-B","-c",code],self.root,self.env,data,timeout,limit)
+    def test_input_and_output(self):
+        data=b"x"*200000
+        r=self.run_fixture("import sys; sys.stdout.buffer.write(sys.stdin.buffer.read())",data,limit=300000)
+        self.assertEqual(r.stdout,data)
+        self.assertEqual(r.returncode,0)
+    def test_stdout_overflow(self):
+        with self.assertRaises(pocket.Refusal) as e:
+            self.run_fixture("import sys; sys.stdout.write('x'*20000)")
+        self.assertEqual(e.exception.code,"OUTPUT_LIMIT")
+    def test_stderr_counts_toward_same_limit(self):
+        with self.assertRaises(pocket.Refusal) as e:
+            self.run_fixture("import sys; sys.stdout.write('x'*600);sys.stderr.write('y'*600)")
+        self.assertEqual(e.exception.code,"OUTPUT_LIMIT")
+    def test_timeout(self):
+        with self.assertRaises(pocket.Refusal) as e:
+            self.run_fixture("import time; time.sleep(10)",timeout=.1)
+        self.assertEqual(e.exception.code,"DEADLINE_EXCEEDED")
+    def test_nonzero_exit_and_stderr_not_propagated(self):
+        r=self.run_fixture("import sys;sys.stderr.write('private fixture');sys.exit(7)")
+        self.assertEqual(r.returncode,7)
+        self.assertEqual(r.stderr,b"")
+    def test_child_closes_stdin(self):
+        r=self.run_fixture("import os,sys;os.close(0);sys.stdout.write('ok')",b"x"*200000)
+        self.assertEqual(r.stdout,b"ok")
+    def test_descendant_holding_pipes_stops_on_timeout(self):
+        marker=pathlib.Path(self.root)/"late-marker"
+        child="import time,pathlib; time.sleep(.4); pathlib.Path('late-marker').write_text('late')"
+        script="import subprocess,sys;subprocess.Popen([sys.executable,'-I','-B','-c',"+repr(child)+"])" 
+        with self.assertRaises(pocket.Refusal) as e:
+            self.run_fixture(script,timeout=.1)
+        self.assertEqual(e.exception.code,"DEADLINE_EXCEEDED")
+        time.sleep(.5)
+        self.assertFalse(marker.exists())
