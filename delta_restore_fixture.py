@@ -209,6 +209,7 @@ def _read_staged_inventory(stage,manifest):
 
 def _verify_staged(stage,manifest):
     observed=_read_staged_inventory(stage,manifest)
+    foreign_key_constraints=0
     for name in manifest["sqlite_paths"]:
         path=stage/name
         require(not any(Path(str(path)+s).exists() for s in ("-wal","-shm","-journal")),"SQLite sidecar present")
@@ -219,11 +220,23 @@ def _verify_staged(stage,manifest):
                 budget=iter(range(1000))
                 db.set_progress_handler(lambda:next(budget,None) is None,10000)
                 require(db.execute("PRAGMA integrity_check(1)").fetchall()==[("ok",)],"SQLite integrity failure")
+                # integrity_check excludes declared referential constraints.
+                # Refuse orphaned rows, and count constraints rather than
+                # component columns so a vacuous check is distinguishable.
+                require(db.execute("PRAGMA foreign_key_check").fetchone() is None,
+                        "SQLite foreign key integrity failure")
+                foreign_key_constraints+=db.execute("""
+                    SELECT count(*) FROM (
+                      SELECT t.name,f.id FROM pragma_table_list t
+                      JOIN pragma_foreign_key_list(t.name,'main') f
+                      WHERE t.schema='main' AND t.type='table'
+                      GROUP BY t.name,f.id)
+                """).fetchone()[0]
                 _check_schema(db,manifest.get("sqlite_contracts",{}).get(name,[]))
         except sqlite3.Error:
             raise RestoreRefusal("SQLite fixture check failed") from None
         require(sha(path.read_bytes())==observed[name],"SQLite stage changed")
-    return observed
+    return observed,foreign_key_constraints
 
 def _manifest_digest(value):
     # Canonical encoding after bounded manifest shape/operation validation.
@@ -250,7 +263,7 @@ def restore_fixture(base,delta,manifest,destination,*,trusted_manifest_sha256=No
         for name,data in sorted(files.items()):
             path=stage/name; path.parent.mkdir(parents=True,exist_ok=True)
             with path.open("xb") as f:f.write(data)
-        observed=_verify_staged(stage,manifest)
+        observed,foreign_key_constraints=_verify_staged(stage,manifest)
         require(_manifest_digest(manifest)==manifest_digest,"fixture manifest changed before publication")
         # Recheck all ordinary files, directory closure and single-link identity
         # after SQLite checks, immediately before the single-writer publish.
@@ -268,6 +281,8 @@ def restore_fixture(base,delta,manifest,destination,*,trusted_manifest_sha256=No
                 "verified_staged_inventory_sha256":staged_inventory_digest,
                 "source_authenticity_verified":False,"durable_publication_verified":False,
                 "final_files":len(files),"sqlite_integrity_checks":len(manifest["sqlite_paths"]),
+                "sqlite_foreign_key_checks":len(manifest["sqlite_paths"]),
+                "sqlite_declared_foreign_key_constraints":foreign_key_constraints,
                 "sqlite_schema_contract_checks":sum(len(tables) for tables in manifest.get("sqlite_contracts",{}).values()),
                 "scope":"single_writer_synthetic_uncompressed_tar"}
     except (OSError,RuntimeError):
