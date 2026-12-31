@@ -1,17 +1,11 @@
-# Pocket native data kit
+# Pocket native data kit v2
 
-Four fixed, directly runnable local data and arithmetic methods. This source-only kit uses the Python standard library and has no network calls, commands, provider actions, downloads, or automatic installation. Local tool discovery does not grant host authorization.
+Nine fixed local productivity and arithmetic methods, including the four v1 methods. This standard-library source kit requires an existing compatible Python 3.10+ runtime. No network, paid calls, automatic installation, arbitrary commands or provider actions.
 
-From this directory, on a machine with Python 3.10+:
+Run from this directory:
+- `python -I -B native_data.py list`
+- `python -I -B verify_native_data.py` (original regression)
+- `python -I -B verify_extended.py` (five additions)
+- `python -I -B native_data.py mcp` (stdio, only within an authorized compatible local MCP client)
 
-```text
-python -I -B native_data.py list
-python -I -B verify_native_data.py
-python -I -B native_data.py mcp
-```
-
-The last command is stdio for an authorized MCP client that supports local processes. Use its documented setup, selecting your existing Python executable and this exact file. It is not proof of availability in ChatGPT Free or an unavailable host.
-
-The four tools are exact rational dot product, reversible header paths, header restoration, and observed scalar schema drift. Actual CLI and stdio tests passed on Python 3.12.16. These are four locally invocable methods, not four new live web routes or native provider actions. Source copied byte-for-byte from the already reviewed P05, P04 and Lattice L01 project-specific source; original authorship and scope are preserved. No third-party archive was fetched or executed. Input is synthetic JSON only. All calls remain fixed data transformations; no arbitrary tool/command dispatch.
-
-Source pins are checked before import. The verification also covers exact values, boundaries, UTF-8/Unicode preservation, and invalid inputs. The separate checksum file documents source bytes. 
+The five additions cover positional table-column order, literal glossary indexing, silent storyboard cue mapping, and reversible line-ending split/restore. The four v1 methods remain unchanged in semantics and source. The pinned modules are direct local functions, not remote connectors; this is not proof of activation in a ChatGPT/Claude/Codex session or compatibility with a free account.
