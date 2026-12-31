@@ -350,3 +350,19 @@ each wave; frontier activation waves join Phase 1 queue.
 - Next: download queue 1,998+500 stars order, solo retry
   Aria/msp/biomcp, stars 1-4 enrichment, Composio/free keys,
   T-001 Releases pre-2027-01-01/02 expiry.
+
+## MCP wave 8 (2026-12-31) — PARTIAL, execution-risk stop
+- Lane A launch failed execution-risk check; stopped immediately, no
+  downloaded code executed further. Queue verified 2,498 (1,998 +
+  wave7 500), eligible 2,494, solo trio skipped-large. 1 clone landed
+  pre-stop (ravitemer/mcp-hub 937,326B quarantined, registry unflipped).
+- Safe lanes: stars 1-4 enrichment metadata-only sub-banded
+  created/pushed (ultra/mcp-wave8-enrichment.json, search-cap
+  truncation + 90-call cap); static text vet of wave7 68: 46
+  smoke-queue, 13 study-only, 3 no-server, 4 no-entry, 2 no-toolchain.
+- Records 19,129, invocable 2,345, disk ~52GiB free. Delta upload
+  60/370 NOT retried (approval expired, Dà tap/always-allow).
+- Resume on fresh explicit Dà approval: lane A downloads, solo
+  Aria/msp/biomcp (tarball/partial-clone), sandboxed smokes PASS-only
+  flips, single-writer register (backup, BEGIN IMMEDIATE, dedupe).
+  Detail ultra/mcp-wave8.md.
