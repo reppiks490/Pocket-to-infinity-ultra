@@ -1,0 +1,20 @@
+F
+======================================================================
+FAIL: test_two_of_four (__main__.Coupled.test_two_of_four)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l08-v3-e-20261231/portable_lattice/l08/coupled-projections/test_coupled.py", line 75, in test_two_of_four
+    x=self.check(sample());self.assertEqual(x['unconditioned']['jointly_attainable_pair_count'],2);self.assertEqual(x['unconditioned']['cartesian_candidate_pair_count'],4)
+      ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l08-v3-e-20261231/portable_lattice/l08/coupled-projections/test_coupled.py", line 55, in check
+    x=get(CLI,q);orders,full,cond=oracle(q)
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l08-v3-e-20261231/portable_lattice/l08/coupled-projections/test_coupled.py", line 13, in get
+    x=run(p,q);assert x.returncode==0 and not x.stderr,(x.returncode,x.stderr);return json.loads(x.stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2, b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l08-v3-e-20261231/portable_lattice/l08/coupled-projections/coupled_projections.py': [Errno 2] No such file or directory\n")
+
+----------------------------------------------------------------------
+Ran 1 test in 0.688s
+
+FAILED (failures=1)
