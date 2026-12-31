@@ -1,0 +1,269 @@
+{
+  "target_commit": "b5a2ec877391b710e84a3487b6f91e3673b2d107",
+  "target_sha256": "222420113320e4cb0332b12d820ed2b074e651faa8230a19b010d717e8697d47",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "scope": "exact signed percent ties, negative zero and byte size round-driven unit promotion; no new native route",
+  "cases": [
+    {
+      "id": "negative-half-away-percent",
+      "args": {
+        "value": "-0.00005",
+        "locale": "en-US",
+        "style": "percent",
+        "places": 2,
+        "grouping": true
+      },
+      "expected": {
+        "formatted": "-0.01%",
+        "rounded_value": "-0.0001",
+        "parsed": "-0.0001"
+      },
+      "actual": {
+        "formatted": "-0.01%",
+        "rounded_value": "-0.0001",
+        "parsed": "-0.0001"
+      },
+      "pass_": true
+    },
+    {
+      "id": "negative-just-below-half",
+      "args": {
+        "value": "-0.000049999999",
+        "locale": "de-DE",
+        "style": "percent",
+        "places": 2,
+        "grouping": true
+      },
+      "expected": {
+        "formatted": "0,00\u00a0%",
+        "rounded_value": "0",
+        "parsed": "0"
+      },
+      "actual": {
+        "formatted": "0,00\u00a0%",
+        "rounded_value": "0",
+        "parsed": "0"
+      },
+      "pass_": true
+    },
+    {
+      "id": "positive-half-away-percent",
+      "args": {
+        "value": "0.00005",
+        "locale": "fr-FR",
+        "style": "percent",
+        "places": 2,
+        "grouping": true
+      },
+      "expected": {
+        "formatted": "0,01\u00a0%",
+        "rounded_value": "0.0001",
+        "parsed": "0.0001"
+      },
+      "actual": {
+        "formatted": "0,01\u00a0%",
+        "rounded_value": "0.0001",
+        "parsed": "0.0001"
+      },
+      "pass_": true
+    },
+    {
+      "id": "positive-just-above-half",
+      "args": {
+        "value": "0.000050000001",
+        "locale": "hi-IN",
+        "style": "percent",
+        "places": 2,
+        "grouping": true
+      },
+      "expected": {
+        "formatted": "0.01%",
+        "rounded_value": "0.0001",
+        "parsed": "0.0001"
+      },
+      "actual": {
+        "formatted": "0.01%",
+        "rounded_value": "0.0001",
+        "parsed": "0.0001"
+      },
+      "pass_": true
+    },
+    {
+      "id": "si-before-promotion",
+      "args": {
+        "bytes": "999499",
+        "locale": "en-US",
+        "system": "SI",
+        "places": 0
+      },
+      "expected": {
+        "formatted": "999 kB",
+        "unit": "kB",
+        "scaled_value": "999",
+        "bytes_exact": "999499"
+      },
+      "actual": {
+        "formatted": "999 kB",
+        "unit": "kB",
+        "scaled_value": "999",
+        "bytes_exact": "999499"
+      },
+      "pass_": true
+    },
+    {
+      "id": "si-promotion-half",
+      "args": {
+        "bytes": "999500",
+        "locale": "en-US",
+        "system": "SI",
+        "places": 0
+      },
+      "expected": {
+        "formatted": "1 MB",
+        "unit": "MB",
+        "scaled_value": "1",
+        "bytes_exact": "999500"
+      },
+      "actual": {
+        "formatted": "1 MB",
+        "unit": "MB",
+        "scaled_value": "1",
+        "bytes_exact": "999500"
+      },
+      "pass_": true
+    },
+    {
+      "id": "si-2dp-before",
+      "args": {
+        "bytes": "999994",
+        "locale": "en-US",
+        "system": "SI",
+        "places": 2
+      },
+      "expected": {
+        "formatted": "999.99 kB",
+        "unit": "kB",
+        "scaled_value": "999.99",
+        "bytes_exact": "999994"
+      },
+      "actual": {
+        "formatted": "999.99 kB",
+        "unit": "kB",
+        "scaled_value": "999.99",
+        "bytes_exact": "999994"
+      },
+      "pass_": true
+    },
+    {
+      "id": "si-2dp-promote",
+      "args": {
+        "bytes": "999995",
+        "locale": "en-US",
+        "system": "SI",
+        "places": 2
+      },
+      "expected": {
+        "formatted": "1.00 MB",
+        "unit": "MB",
+        "scaled_value": "1",
+        "bytes_exact": "999995"
+      },
+      "actual": {
+        "formatted": "1.00 MB",
+        "unit": "MB",
+        "scaled_value": "1",
+        "bytes_exact": "999995"
+      },
+      "pass_": true
+    },
+    {
+      "id": "iec-before-promotion",
+      "args": {
+        "bytes": "1048063",
+        "locale": "en-US",
+        "system": "IEC",
+        "places": 0
+      },
+      "expected": {
+        "formatted": "1,023 KiB",
+        "unit": "KiB",
+        "scaled_value": "1023",
+        "bytes_exact": "1048063"
+      },
+      "actual": {
+        "formatted": "1,023 KiB",
+        "unit": "KiB",
+        "scaled_value": "1023",
+        "bytes_exact": "1048063"
+      },
+      "pass_": true
+    },
+    {
+      "id": "iec-promotion-half",
+      "args": {
+        "bytes": "1048064",
+        "locale": "en-US",
+        "system": "IEC",
+        "places": 0
+      },
+      "expected": {
+        "formatted": "1 MiB",
+        "unit": "MiB",
+        "scaled_value": "1",
+        "bytes_exact": "1048064"
+      },
+      "actual": {
+        "formatted": "1 MiB",
+        "unit": "MiB",
+        "scaled_value": "1",
+        "bytes_exact": "1048064"
+      },
+      "pass_": true
+    },
+    {
+      "id": "iec-2dp-before",
+      "args": {
+        "bytes": "1048570",
+        "locale": "en-US",
+        "system": "IEC",
+        "places": 2
+      },
+      "expected": {
+        "formatted": "1,023.99 KiB",
+        "unit": "KiB",
+        "scaled_value": "1023.99",
+        "bytes_exact": "1048570"
+      },
+      "actual": {
+        "formatted": "1,023.99 KiB",
+        "unit": "KiB",
+        "scaled_value": "1023.99",
+        "bytes_exact": "1048570"
+      },
+      "pass_": true
+    },
+    {
+      "id": "iec-2dp-promote",
+      "args": {
+        "bytes": "1048571",
+        "locale": "en-US",
+        "system": "IEC",
+        "places": 2
+      },
+      "expected": {
+        "formatted": "1.00 MiB",
+        "unit": "MiB",
+        "scaled_value": "1",
+        "bytes_exact": "1048571"
+      },
+      "actual": {
+        "formatted": "1.00 MiB",
+        "unit": "MiB",
+        "scaled_value": "1",
+        "bytes_exact": "1048571"
+      },
+      "pass_": true
+    }
+  ],
+  "passed": 12
+}
