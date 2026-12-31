@@ -54,6 +54,24 @@ def declared_content_encoding(response):
     return "identity"
 
 
+def declared_transfer_encoding(response):
+    # HTTPResponse understands a single chunked transfer coding. Unknown
+    # framing remains adapter-owned; do not infer consumption or size.
+    values = response.headers.get_all("Transfer-Encoding", [])
+    chunked = getattr(response, "chunked", None)
+    if not values:
+        if chunked is True:
+            raise ResponseRefused("INVALID_RESPONSE")
+        return None
+    if len(values) != 1 or type(values[0]) is not str:
+        raise ResponseRefused("INVALID_RESPONSE")
+    if values[0].strip(" \t").lower() != "chunked":
+        raise ResponseRefused("UNSUPPORTED_TRANSFER_ENCODING")
+    if chunked is not True:
+        raise ResponseRefused("INVALID_RESPONSE")
+    return "chunked"
+
+
 def declared_length(response):
     """Conservative Content-Length receipt; no extra reads or inferred EOF."""
     lengths = response.headers.get_all("Content-Length", [])
@@ -199,6 +217,7 @@ def fetch(path, auth):
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
             verify_response_identity(r, BASE + path)
             encoding = declared_content_encoding(r)
+            transfer_encoding = declared_transfer_encoding(r)
             length = declared_length(r)
             # Even a small decoded receipt does not justify an unbounded
             # declared transport read by the external adapter. Unknown
@@ -208,7 +227,8 @@ def fetch(path, auth):
             verify_declared_length(r, length)
             candidate = encode_response(read_json_response(r))
             verify_response_identity(r, BASE + path)
-            if declared_content_encoding(r) != encoding:
+            if (declared_content_encoding(r) != encoding
+                    or declared_transfer_encoding(r) != transfer_encoding):
                 raise ResponseRefused("INVALID_RESPONSE")
             verify_declared_length(r, length, consumed=True)
             # A context manager may suppress an exception from the final
