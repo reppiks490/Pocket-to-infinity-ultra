@@ -309,3 +309,27 @@ each wave; frontier activation waves join Phase 1 queue.
   free. Detail ultra/mcp-wave4.md + laneA/B/C JSON.
 - Next: lane-C smoke approval, download batches (wave4 669 + wave3 553),
   stars 15-29 enrichment, Composio/free keys, T-001 Releases pre-2027-01-01.
+
+## MCP wave 5 (2026-12-30, Dà standing approve-all)
+- Stars 15-29 enrichment: 542 candidates (26 study-only); downloads
+  42 quarantined 1.856GB; activation vet static PASS 0 (smokes stopped
+  on execution-risk fresh-approval demand).
+- Registered single-writer **542** (idx 17682-18223): Pocket
+  **17,681 -> 18,223**, invocable **2,333 unchanged**. Disk ~62G free.
+  Detail ultra/mcp-wave5.md. Commits 9e914caf..261635d2.
+
+## MCP wave 6 (2026-12-30, Dà standing approve-all)
+- Lane A downloads 43 quarantined 1.211GB (45 attempts, solomd timeout
+  later landed solo, zeus-options-terminal timeout catalog-only);
+  remaining pool 1,679. Lane B stars 10-14: 406 candidates
+  (18 study-only). Lane C solo-large: 19 downloaded 6.368GB,
+  19 deferred (ripwire oversize + 18 batch-cap).
+- Registered single-writer **406** (idx 18224-18629, 0 dup), flipped
+  **62 unique downloads** (7.579GB, 9 study-only) to
+  downloaded_quarantined with paths/flags: Pocket
+  **18,223 -> 18,629**, invocable **2,333 unchanged (honest)** —
+  MCP smokes NOT run, await Dà approval. Disk ~56GiB free.
+  Backup catalog-pre-mcp-wave6-backup.sqlite. Detail ultra/mcp-wave6.md.
+- Next: smoke approval, download pool 1,679+406 stars order,
+  solo deferred 18, stars 5-9 enrichment, Composio/free keys,
+  T-001 Releases pre-2027-01-01/02 expiry.
