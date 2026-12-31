@@ -1,0 +1,65 @@
+{
+  "claim_comment": 8254093860,
+  "dependencies": {
+    "inert": {
+      "git_blob": "ec16d060cfd33ae388249123348f5fa673381732",
+      "path": "portable_lattice/l14/inert_table.py",
+      "sha256": "fcd500019cc63038ee7e2fde271a13311c788003423bee36e03b8b823dc91c2a"
+    },
+    "range_a": {
+      "git_blob": "14f54844d19fbba41163be81b6d7ed04dec6a15e",
+      "path": "portable_lattice/l14/range-proof/range_proof.py",
+      "remote_zip_sha256": "5662a323f5fae915ef04fbe298249c01a3bd4a13590251c2eab8915bcfd3f732",
+      "sha256": "aa6fd0b080ced116b0ab4888ba92546d1581566d9eaf326be8e339f90697b114"
+    }
+  },
+  "exact_parent": "fb55ded8ae7dcccd3e5affaffe2406d9e4248163",
+  "fixed_oracle_cases": 8,
+  "fixtures": {
+    "example.prove.expected.json": "ef7e16bbccbd764dd6635d2b2b2418fe9fc6ca859efe207b51fbd3bf159a81f5",
+    "example.prove.json": "e0ff0d9b7b4d1737f2b7dee9835f76307078b8fae8f9b235940eda384dd09e2a",
+    "example.verify.expected.json": "6e01dbc3116050abc82aa1449743909104c8662ad0804f5a8d1b11358f4a42d0",
+    "example.verify.json": "03db49ae7dbf133175ecd18b7c17805907bc2999b71fbfc437e10915c8496b55"
+  },
+  "independent_exhaustive_nonempty_subsets": 247,
+  "independent_seeded_cases": 100,
+  "limitations": [
+    "synthetic offline only",
+    "caller-pinned A root not authenticity or confidentiality",
+    "no raw hidden rows",
+    "no native/spreadsheet/deployment"
+  ],
+  "new_cli_fixture_matches": 2,
+  "new_methods": 8,
+  "observed_main": "9bfa15b5c3aabdf958b511450f5e258c3fde8f4c",
+  "red_first": "8 methods missing source, then dependency accessor typo caused 6 expected harness errors, corrected to exact A accessor; final 8 methods pass",
+  "repeated_a_cli_fixture_matches": 3,
+  "repeated_a_methods": 9,
+  "repeated_pinned_methods": 11,
+  "repeated_root_cli_fixture_matches": 2,
+  "runtime": "3.12.16",
+  "sample": {
+    "membership_rows": 3,
+    "root_sha256": "1c7a5539626df00fbf98f89f8c2bfdec7e97343440368ec0ffbd6b83d2c959ac",
+    "rows": 5,
+    "selected_ranges": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "siblings": 2
+  },
+  "schema": "L14-V3-B verification v1",
+  "source_sha256": "95fa929a0c64867fbe11ec35fd4ad1eeb345ffd253e1c43c950b64c4ac267181",
+  "tamper_control": "two harmless synthetic modified dependencies refused before activation; marker absent",
+  "total_independent_oracle_cases": 355
+}
