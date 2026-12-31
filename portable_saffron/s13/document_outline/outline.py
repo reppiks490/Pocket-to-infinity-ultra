@@ -6,7 +6,7 @@ import sys
 import unicodedata
 
 LIMIT=262144
-HEADING=re.compile(r"^ {0,3}(#{1,6})[ \t]+(.*)$")
+HEADING=re.compile(r"^ {0,3}(#{1,6})(?=[ \t]|$)(.*)$")
 FENCE=re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 CLOSE_HASH=re.compile(r"[ \t]+#+[ \t]*$")
 
