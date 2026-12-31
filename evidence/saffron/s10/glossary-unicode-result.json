@@ -1,0 +1,439 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "entries": [
+          {
+            "count": 2,
+            "matches": [
+              {
+                "end": 6,
+                "label": "caf\u00e9",
+                "start": 2
+              },
+              {
+                "end": 17,
+                "label": "caf\u00e9",
+                "start": 13
+              }
+            ],
+            "term": "caf\u00e9"
+          },
+          {
+            "count": 2,
+            "matches": [
+              {
+                "end": 12,
+                "label": "caf\u00e9",
+                "start": 7
+              },
+              {
+                "end": 5,
+                "label": "cafe\u0301",
+                "start": 0
+              }
+            ],
+            "term": "cafe\u0301"
+          },
+          {
+            "count": 2,
+            "matches": [
+              {
+                "end": 12,
+                "label": "caf\u00e9",
+                "start": 11
+              },
+              {
+                "end": 5,
+                "label": "cafe\u0301",
+                "start": 4
+              }
+            ],
+            "term": "\u0301"
+          },
+          {
+            "count": 0,
+            "matches": [],
+            "term": "CAF\u00c9"
+          }
+        ],
+        "matching": "literal nonoverlapping case-sensitive",
+        "offset_unit": "Unicode code points"
+      },
+      "expected": {
+        "entries": [
+          {
+            "count": 2,
+            "matches": [
+              {
+                "end": 6,
+                "label": "caf\u00e9",
+                "start": 2
+              },
+              {
+                "end": 17,
+                "label": "caf\u00e9",
+                "start": 13
+              }
+            ],
+            "term": "caf\u00e9"
+          },
+          {
+            "count": 2,
+            "matches": [
+              {
+                "end": 12,
+                "label": "caf\u00e9",
+                "start": 7
+              },
+              {
+                "end": 5,
+                "label": "cafe\u0301",
+                "start": 0
+              }
+            ],
+            "term": "cafe\u0301"
+          },
+          {
+            "count": 2,
+            "matches": [
+              {
+                "end": 12,
+                "label": "caf\u00e9",
+                "start": 11
+              },
+              {
+                "end": 5,
+                "label": "cafe\u0301",
+                "start": 4
+              }
+            ],
+            "term": "\u0301"
+          },
+          {
+            "count": 0,
+            "matches": [],
+            "term": "CAF\u00c9"
+          }
+        ],
+        "matching": "literal nonoverlapping case-sensitive",
+        "offset_unit": "Unicode code points"
+      },
+      "id": "canonical-forms-and-offsets",
+      "input": {
+        "notes": [
+          {
+            "label": "caf\u00e9",
+            "text": "\ud83d\ude00 caf\u00e9 cafe\u0301 caf\u00e9"
+          },
+          {
+            "label": "cafe\u0301",
+            "text": "cafe\u0301"
+          }
+        ],
+        "terms": [
+          "caf\u00e9",
+          "cafe\u0301",
+          "\u0301",
+          "CAF\u00c9"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "entries": [
+          {
+            "count": 2,
+            "matches": [
+              {
+                "end": 2,
+                "label": "mixed",
+                "start": 0
+              },
+              {
+                "end": 9,
+                "label": "mixed",
+                "start": 7
+              }
+            ],
+            "term": "\u05d0\u05d1"
+          },
+          {
+            "count": 2,
+            "matches": [
+              {
+                "end": 6,
+                "label": "mixed",
+                "start": 3
+              },
+              {
+                "end": 13,
+                "label": "mixed",
+                "start": 10
+              }
+            ],
+            "term": "\ud83d\udc69\u200d\ud83d\udcbb"
+          },
+          {
+            "count": 2,
+            "matches": [
+              {
+                "end": 5,
+                "label": "mixed",
+                "start": 4
+              },
+              {
+                "end": 12,
+                "label": "mixed",
+                "start": 11
+              }
+            ],
+            "term": "\u200d"
+          },
+          {
+            "count": 2,
+            "matches": [
+              {
+                "end": 6,
+                "label": "mixed",
+                "start": 5
+              },
+              {
+                "end": 13,
+                "label": "mixed",
+                "start": 12
+              }
+            ],
+            "term": "\ud83d\udcbb"
+          }
+        ],
+        "matching": "literal nonoverlapping case-sensitive",
+        "offset_unit": "Unicode code points"
+      },
+      "expected": {
+        "entries": [
+          {
+            "count": 2,
+            "matches": [
+              {
+                "end": 2,
+                "label": "mixed",
+                "start": 0
+              },
+              {
+                "end": 9,
+                "label": "mixed",
+                "start": 7
+              }
+            ],
+            "term": "\u05d0\u05d1"
+          },
+          {
+            "count": 2,
+            "matches": [
+              {
+                "end": 6,
+                "label": "mixed",
+                "start": 3
+              },
+              {
+                "end": 13,
+                "label": "mixed",
+                "start": 10
+              }
+            ],
+            "term": "\ud83d\udc69\u200d\ud83d\udcbb"
+          },
+          {
+            "count": 2,
+            "matches": [
+              {
+                "end": 5,
+                "label": "mixed",
+                "start": 4
+              },
+              {
+                "end": 12,
+                "label": "mixed",
+                "start": 11
+              }
+            ],
+            "term": "\u200d"
+          },
+          {
+            "count": 2,
+            "matches": [
+              {
+                "end": 6,
+                "label": "mixed",
+                "start": 5
+              },
+              {
+                "end": 13,
+                "label": "mixed",
+                "start": 12
+              }
+            ],
+            "term": "\ud83d\udcbb"
+          }
+        ],
+        "matching": "literal nonoverlapping case-sensitive",
+        "offset_unit": "Unicode code points"
+      },
+      "id": "mixed-script-zwj-codepoint-spans",
+      "input": {
+        "notes": [
+          {
+            "label": "mixed",
+            "text": "\u05d0\u05d1 \ud83d\udc69\u200d\ud83d\udcbb \u05d0\u05d1 \ud83d\udc69\u200d\ud83d\udcbb"
+          }
+        ],
+        "terms": [
+          "\u05d0\u05d1",
+          "\ud83d\udc69\u200d\ud83d\udcbb",
+          "\u200d",
+          "\ud83d\udcbb"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "entries": [
+          {
+            "count": 1,
+            "matches": [
+              {
+                "end": 2,
+                "label": "overlap",
+                "start": 0
+              }
+            ],
+            "term": "aa"
+          },
+          {
+            "count": 3,
+            "matches": [
+              {
+                "end": 1,
+                "label": "overlap",
+                "start": 0
+              },
+              {
+                "end": 2,
+                "label": "overlap",
+                "start": 1
+              },
+              {
+                "end": 3,
+                "label": "overlap",
+                "start": 2
+              }
+            ],
+            "term": "a"
+          }
+        ],
+        "matching": "literal nonoverlapping case-sensitive",
+        "offset_unit": "Unicode code points"
+      },
+      "expected": {
+        "entries": [
+          {
+            "count": 1,
+            "matches": [
+              {
+                "end": 2,
+                "label": "overlap",
+                "start": 0
+              }
+            ],
+            "term": "aa"
+          },
+          {
+            "count": 3,
+            "matches": [
+              {
+                "end": 1,
+                "label": "overlap",
+                "start": 0
+              },
+              {
+                "end": 2,
+                "label": "overlap",
+                "start": 1
+              },
+              {
+                "end": 3,
+                "label": "overlap",
+                "start": 2
+              }
+            ],
+            "term": "a"
+          }
+        ],
+        "matching": "literal nonoverlapping case-sensitive",
+        "offset_unit": "Unicode code points"
+      },
+      "id": "nonoverlapping-literal",
+      "input": {
+        "notes": [
+          {
+            "label": "overlap",
+            "text": "aaa"
+          }
+        ],
+        "terms": [
+          "aa",
+          "a"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "duplicate-exact-term",
+      "input": {
+        "notes": [
+          {
+            "label": "caf\u00e9",
+            "text": "\ud83d\ude00 caf\u00e9 cafe\u0301 caf\u00e9"
+          },
+          {
+            "label": "cafe\u0301",
+            "text": "cafe\u0301"
+          }
+        ],
+        "terms": [
+          "caf\u00e9",
+          "caf\u00e9"
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "lone-surrogate",
+      "input": {
+        "notes": [
+          {
+            "label": "x",
+            "text": "\ud800"
+          }
+        ],
+        "terms": [
+          "x"
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "counterfactual": "NFC collapses the distinct terms; UTF-16 counts the first emoji as two rather than one; overlapping aa gives two rather than one.",
+  "limits": "Literal code-point spans only, not visual bidi, grapheme segmentation, normalization or native host.",
+  "python": "3.12.16",
+  "source_pin": "29d3c62e77c801692df01c6a90128938d8e7ed0e",
+  "source_sha256": "b2eaae8f0a17ec5579f503c392a3ba4ba58d18ec7820ac908dd6e406b1f8b879",
+  "unicode": "15.0.0"
+}
