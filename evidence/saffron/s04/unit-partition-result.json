@@ -1,0 +1,602 @@
+{
+  "cases": [
+    {
+      "actual": {
+        " m|2026-01-02T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ],
+        "M|2026-01-02T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ],
+        "cm|2026-01-02T00:00:00Z": [
+          2,
+          true,
+          "1",
+          true,
+          false
+        ],
+        "m|2026-01-02T00:00:00Z": [
+          2,
+          true,
+          "0.01",
+          false,
+          false
+        ],
+        "m|2026-01-03T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ]
+      },
+      "expected": {
+        " m|2026-01-02T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ],
+        "M|2026-01-02T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ],
+        "cm|2026-01-02T00:00:00Z": [
+          2,
+          true,
+          "1",
+          true,
+          false
+        ],
+        "m|2026-01-02T00:00:00Z": [
+          2,
+          true,
+          "0.01",
+          false,
+          false
+        ],
+        "m|2026-01-03T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ]
+      },
+      "id": "unit-and-window-partition",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "A",
+            "unit": "m",
+            "value": "1",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "B",
+            "unit": "m",
+            "value": "1.01",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "C",
+            "unit": "cm",
+            "value": "100",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "D",
+            "unit": "cm",
+            "value": "101",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "E",
+            "unit": " m",
+            "value": "1",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "F",
+            "unit": "M",
+            "value": "1",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "G",
+            "unit": "m",
+            "value": "1",
+            "window_end": "2026-01-03T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "tolerance": "0.01"
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        " m|2026-01-02T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ],
+        "M|2026-01-02T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ],
+        "cm|2026-01-02T00:00:00Z": [
+          2,
+          true,
+          "1",
+          true,
+          false
+        ],
+        "m|2026-01-02T00:00:00Z": [
+          2,
+          true,
+          "0.01",
+          false,
+          false
+        ],
+        "m|2026-01-03T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ]
+      },
+      "expected": {
+        " m|2026-01-02T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ],
+        "M|2026-01-02T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ],
+        "cm|2026-01-02T00:00:00Z": [
+          2,
+          true,
+          "1",
+          true,
+          false
+        ],
+        "m|2026-01-02T00:00:00Z": [
+          2,
+          true,
+          "0.01",
+          false,
+          false
+        ],
+        "m|2026-01-03T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ]
+      },
+      "id": "reverse-input",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "G",
+            "unit": "m",
+            "value": "1",
+            "window_end": "2026-01-03T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "F",
+            "unit": "M",
+            "value": "1",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "E",
+            "unit": " m",
+            "value": "1",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "D",
+            "unit": "cm",
+            "value": "101",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "C",
+            "unit": "cm",
+            "value": "100",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "B",
+            "unit": "m",
+            "value": "1.01",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "A",
+            "unit": "m",
+            "value": "1",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "tolerance": "0.01"
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        " m|2026-01-02T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ],
+        "M|2026-01-02T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ],
+        "cm|2026-01-02T00:00:00Z": [
+          2,
+          true,
+          "1",
+          false,
+          false
+        ],
+        "m|2026-01-02T00:00:00Z": [
+          2,
+          true,
+          "0.01",
+          false,
+          false
+        ],
+        "m|2026-01-03T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ]
+      },
+      "expected": {
+        " m|2026-01-02T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ],
+        "M|2026-01-02T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ],
+        "cm|2026-01-02T00:00:00Z": [
+          2,
+          true,
+          "1",
+          false,
+          false
+        ],
+        "m|2026-01-02T00:00:00Z": [
+          2,
+          true,
+          "0.01",
+          false,
+          false
+        ],
+        "m|2026-01-03T00:00:00Z": [
+          1,
+          false,
+          null,
+          null,
+          false
+        ]
+      },
+      "id": "both-unit-labels-closed-boundary",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "A",
+            "unit": "m",
+            "value": "1",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "B",
+            "unit": "m",
+            "value": "1.01",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "C",
+            "unit": "cm",
+            "value": "100",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "D",
+            "unit": "cm",
+            "value": "101",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "E",
+            "unit": " m",
+            "value": "1",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "F",
+            "unit": "M",
+            "value": "1",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "G",
+            "unit": "m",
+            "value": "1",
+            "window_end": "2026-01-03T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "tolerance": "1"
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "m|2026-01-02T00:00:00Z": [
+          4,
+          true,
+          "0.01",
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "m|2026-01-02T00:00:00Z": [
+          4,
+          true,
+          "0.01",
+          false,
+          false
+        ]
+      },
+      "id": "explicit-conversion-before-audit",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "A",
+            "unit": "m",
+            "value": "1",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "B",
+            "unit": "m",
+            "value": "1.01",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "C",
+            "unit": "m",
+            "value": "1",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "D",
+            "unit": "m",
+            "value": "1.01",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "tolerance": "0.01"
+      },
+      "status": "pass"
+    },
+    {
+      "actual": "invalid_label",
+      "expected": "invalid_label",
+      "id": "refuse-''",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "A",
+            "unit": "",
+            "value": "1",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid_label",
+      "expected": "invalid_label",
+      "id": "refuse-None",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "length",
+            "revision_id": "r1",
+            "source_id": "A",
+            "unit": null,
+            "value": "1",
+            "window_end": "2026-01-02T00:00:00Z",
+            "window_start": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    }
+  ],
+  "grade": "actual isolated",
+  "limitations": "Exact label partition not a units ontology; tolerance applies independently in each label; no native invocation, deployment or source authenticity.",
+  "negative_control": {
+    "actual": {
+      "m|2026-01-02T00:00:00Z": [
+        4,
+        true,
+        "100",
+        true,
+        false
+      ]
+    },
+    "detected": true,
+    "expected_correct": "0.01 spread after explicit conversion",
+    "input": [
+      {
+        "measurement_id": "length",
+        "revision_id": "r1",
+        "source_id": "A",
+        "unit": "m",
+        "value": "1",
+        "window_end": "2026-01-02T00:00:00Z",
+        "window_start": "2026-01-01T00:00:00Z"
+      },
+      {
+        "measurement_id": "length",
+        "revision_id": "r1",
+        "source_id": "B",
+        "unit": "m",
+        "value": "1.01",
+        "window_end": "2026-01-02T00:00:00Z",
+        "window_start": "2026-01-01T00:00:00Z"
+      },
+      {
+        "measurement_id": "length",
+        "revision_id": "r1",
+        "source_id": "C",
+        "unit": "m",
+        "value": "100",
+        "window_end": "2026-01-02T00:00:00Z",
+        "window_start": "2026-01-01T00:00:00Z"
+      },
+      {
+        "measurement_id": "length",
+        "revision_id": "r1",
+        "source_id": "D",
+        "unit": "m",
+        "value": "101",
+        "window_end": "2026-01-02T00:00:00Z",
+        "window_start": "2026-01-01T00:00:00Z"
+      }
+    ]
+  },
+  "runtime": "3.12.16",
+  "source_commit": "d96e8ebdf084be8aaf87b2188ba7153c61dd2775",
+  "source_path": "portable_pepe/native_data/reconcile.py",
+  "source_sha256": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8"
+}
