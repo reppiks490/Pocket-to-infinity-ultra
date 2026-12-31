@@ -1,0 +1,29 @@
+{
+  "base": "a69a052c56a2da9a85c72471021450df5ee041dd",
+  "commands": [
+    "python3 -m unittest test_unit_csv.py",
+    "python3 unit_csv.py < example.json | cmp - example.csv"
+  ],
+  "grade": "actual isolated direct standalone",
+  "green": {
+    "columns": 12,
+    "example_replay_exact": true,
+    "max_data_rows": 527,
+    "meta_rows": 27,
+    "methods": 3,
+    "refusals": 5,
+    "reverse_exact": true
+  },
+  "python": "3.12.16",
+  "red": "stub 1 missing grid error and 2 failures",
+  "sha256": {
+    "README.md": "0087979320c0f85873e3bb19d1ed5ac386c2d4325be9123a5c2b7b911b4aab9a",
+    "example.csv": "a9b53cce316a4630040d45c422570fa24ebf9f01a7748546719dfdc955b17e9b",
+    "example.json": "f861d18f360ddaec84da33c2c7f843c7948f12c59587ee35c893e1084e29ed7c",
+    "pair_units.py": "ebb91daca6398d2748a7aabb7df6f28976de344d6135ebdabb12e985b03040a4",
+    "test_unit_csv.py": "c53df73b93de4a9c4fba874ebaf99674dd65c7d54c7a82584de11192d1ec2db1",
+    "unit_coverage.py": "dd9a14e7188488ed21c6034a0943d8782f8ec028bdc2ff384474daeddc8dfe93",
+    "unit_csv.py": "7d658213759e24bf98ec2c1d4720f0bb9382d98505c1fdb1bdc096f10f92548d"
+  },
+  "source_pr": 640
+}
