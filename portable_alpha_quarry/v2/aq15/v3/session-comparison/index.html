@@ -1,0 +1,314 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HYvmSvmQ9qLxUUOGKmDenHfKCmAcKwZ9TeTJ5LxP6E8='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'"><title>Saved finite-profile policy comparison</title>
+<style>body{font:1rem/1.5 system-ui,sans-serif;max-width:70rem;padding:0 1rem;margin:1rem auto;background:#fafbfc;color:#171b22}textarea,button{font:inherit;min-height:44px;box-sizing:border-box}textarea{width:100%;min-height:8rem;padding:.5rem;border:1px solid #62676b;border-radius:.3rem;background:#fff}button{padding:.6rem 1rem;background:#164687;color:#fff;border:0;border-radius:.3rem;margin:.25rem}button:disabled{background:#777}button:focus-visible,textarea:focus-visible{outline:3px solid #b54a00;outline-offset:3px}label{font-weight:bold;display:block}fieldset{border:1px solid #666;padding:1rem;margin:1rem 0}.scroll{overflow:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;min-width:38rem}th,td{border:1px solid #999;padding:.4rem;text-align:left;overflow-wrap:anywhere}th{background:#e4edfa}dd,p{overflow-wrap:anywhere}#status{border-left:4px solid #164687;background:#eef3fe;padding:.7rem}dt{font-weight:bold}</style></head>
+<body><header><h1>Saved finite-profile policy comparison</h1><p>Compare two explicitly saved local sessions from the profile workbench, only on identical nominal assumptions. No selected decision, spreadsheet opening, advice or unknown risk claim.</p></header><main>
+<button id="demo" type="button">Load synthetic local demo</button>
+<fieldset><legend>Before saved session</legend><label for="before-json">Paste exact canonical before session JSON</label><textarea id="before-json"></textarea><button id="load-before" type="button">Validate before</button><p id="before-status">Not loaded</p></fieldset>
+<fieldset><legend>After saved session</legend><label for="after-json">Paste exact canonical after session JSON</label><textarea id="after-json"></textarea><button id="load-after" type="button">Validate after</button><p id="after-status">Not loaded</p></fieldset>
+<button id="compare" type="button" disabled>Compare checked sessions</button><p role="status" aria-live="polite" id="status">Load two saved sessions or use the synthetic demo.</p>
+<section aria-labelledby="result-title"><h2 id="result-title">Local policy impact</h2><p id="summary"></p><div class="scroll" tabindex="0" role="region" aria-label="Profile policy edits"><table><caption>Introduced, withdrawn or matched profile policy edits</caption><thead><tr><th scope="col">Profile</th><th scope="col">Status</th><th scope="col">Policy edits</th><th scope="col">Changed scenarios</th></tr></thead><tbody id="profile-rows"></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Scenario feasibility and rank changes"><table><caption>Per-profile feasibility, competition rank and cost changes</caption><thead><tr><th scope="col">Profile</th><th scope="col">ID</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Before cost</th><th scope="col">After cost</th><th scope="col">Cost delta</th><th scope="col">Rank delta</th></tr></thead><tbody id="scenario-rows"></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Common feasible scenario changes"><table><caption>Common feasible cost and regret differences; absent values are not zero</caption><thead><tr><th scope="col">ID</th><th scope="col">Status</th><th scope="col">Before max cost</th><th scope="col">After max cost</th><th scope="col">Cost delta</th><th scope="col">Before regret</th><th scope="col">After regret</th><th scope="col">Regret delta</th></tr></thead><tbody id="common-rows"></tbody></table></div></section>
+<section aria-labelledby="audit-title"><h2 id="audit-title">Provided AQ09 policy-impact audit</h2><p>Optional, requires both saved sessions have supplied AQ10 B receipts attached. Verifies provided digest/typed arithmetic parity only, not source authenticity or actual workbook bytes.</p><label for="audit-json">Paste AQ09 C audit JSON</label><textarea id="audit-json"></textarea><button id="attach" type="button" disabled>Validate and attach audit</button><div id="audit-summary"></div></section>
+<section aria-labelledby="pair-title"><h2 id="pair-title">Canonical saved pair</h2><label for="pair-json">Pair JSON (copy and restore locally)</label><textarea id="pair-json"></textarea><button id="export" type="button" disabled>Prepare pair export</button><button id="import" type="button">Import checked pair</button></section>
+</main><script>/* AQ15 V3-A fixed local materials workbench, dependency-free. */
+(function(){
+"use strict";
+const MAX=1048576,component=999999999999,total=999999999999999;
+const ok=(v,msg="Invalid input")=>{if(!v)throw Error(msg);};
+const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
+const shape=(x,keys)=>ok(plain(x)&&Object.keys(x).sort().join("|")===keys.slice().sort().join("|"));
+const integer=(x,lo,hi)=>ok(Number.isSafeInteger(x)&&x>=lo&&x<=hi);
+const array=(x,max)=>ok(Array.isArray(x)&&x.length<=max);
+const hex=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
+function canonical(x,depth=0){
+ ok(depth<=25,"JSON depth limit");
+ if(x===null||typeof x==="string"||typeof x==="boolean")return JSON.stringify(x);
+ if(typeof x==="number"){ok(Number.isSafeInteger(x));return JSON.stringify(x);}
+ if(Array.isArray(x)){ok(x.length<=8192);return "["+x.map(v=>canonical(v,depth+1)).join(",")+"]";}
+ ok(plain(x));const keys=Object.keys(x).sort();ok(keys.length<=8192&&!keys.some(k=>["__proto__","constructor","prototype"].includes(k)));
+ return "{"+keys.map(k=>JSON.stringify(k)+":"+canonical(x[k],depth+1)).join(",")+"}";
+}
+function copy(x){const s=canonical(x);ok(s.length<=MAX,"JSON limit");return JSON.parse(s);}
+function validate(q){
+ shape(q,["assumptions","constraints","uncertainty","objective"]);const a=q.assumptions,c=q.constraints,u=q.uncertainty;
+ shape(a,["title","quantities","unit_cost_cents","batches","fixed_cost_cents"]);
+ ok(typeof a.title==="string"&&a.title.length>=1&&a.title.length<=100&&a.title.trim()===a.title&&!/[\p{C}\p{Zl}\p{Zp}]/u.test(a.title));
+ for(const [k,lo,hi] of [["quantities",1,100000],["unit_cost_cents",0,10000000],["batches",1,1000]]){
+  array(a[k],30);ok(a[k].length>=1&&new Set(a[k]).size===a[k].length);a[k].forEach(x=>integer(x,lo,hi));
+ }
+ integer(a.fixed_cost_cents,0,100000000);
+ const n=a.quantities.length*a.unit_cost_cents.length*a.batches.length;
+ ok(15+a.quantities.length+a.unit_cost_cents.length+a.batches.length+8*n<=256,"Whole-workbook audit bound (256 cells)");
+ shape(c,["min_units","max_units","max_worst_cost_cents"]);integer(c.min_units,0,100000000);integer(c.max_units,0,100000000);ok(c.min_units<=c.max_units);integer(c.max_worst_cost_cents,0,total);
+ shape(u,["reserve_per_unit_cents","fixed_reserve_cents"]);integer(u.reserve_per_unit_cents,0,10000000);integer(u.fixed_reserve_cents,0,100000000);
+ ok(["min_nominal_cost_cents","min_worst_case_cost_cents"].includes(q.objective));
+ return copy(q);
+}
+function calculate(p){
+ p=validate(p);const a=p.assumptions,c=p.constraints,u=p.uncertainty;let id=0;const rows=[];
+ for(const quantity of a.quantities)for(const cost of a.unit_cost_cents)for(const batches of a.batches){
+  const units=quantity*batches,variable=units*cost,reserve=units*u.reserve_per_unit_cents;
+  const nominal=a.fixed_cost_cents+variable,worst=nominal+reserve+u.fixed_reserve_cents;
+  ok(Math.max(variable,reserve,a.fixed_cost_cents,u.fixed_reserve_cents)<=component&&worst<=total,"Control amount bound");
+  const reasons=[];if(units<c.min_units)reasons.push("below_min_units");if(units>c.max_units)reasons.push("above_max_units");if(worst>c.max_worst_cost_cents)reasons.push("above_worst_cost_limit");
+  rows.push({scenario:++id,quantity_per_batch:quantity,unit_cost_cents:cost,batches,total_units:units,nominal_cost_cents:nominal,reserve_per_unit_total_cents:reserve,fixed_reserve_cents:u.fixed_reserve_cents,worst_case_cost_cents:worst,feasible:!reasons.length,reasons});
+ }
+ const k=p.objective==="min_nominal_cost_cents"?"nominal_cost_cents":"worst_case_cost_cents";
+ const ranked=rows.filter(r=>r.feasible).sort((a,b)=>a[k]-b[k]||a.scenario-b.scenario).map(r=>r.scenario);
+ return {scenarios:rows,ranked_feasible_ids:ranked,selected_id:ranked[0]??null,tie_break:"generated scenario ID ascending"};
+}
+function empty(){return {plan:null,result:null,receipts:{},summaries:{}};}
+function edit(state,plan){return {...empty(),plan:validate(plan)};}
+function run(state){ok(state.plan);return {...empty(),plan:copy(state.plan),result:calculate(state.plan)};}
+function aq10(receipt,state){
+ ok(receipt.schema==="aq10.materials-decision.v3");
+ const p={assumptions:receipt.assumptions,constraints:receipt.constraints,uncertainty:receipt.uncertainty,objective:receipt.objective};
+ ok(canonical(validate(p))===canonical(state.plan),"Provided AQ10 plan differs");
+ ok(canonical(receipt.decision)===canonical(state.result),"Provided AQ10 ranking differs");
+ const w=receipt.workbook_reconciliation,d=receipt.dependency_audit,c=receipt.control_reconciliation,n=state.result.scenarios.length;
+ ok(plain(w)&&w.status==="matched_generated_template"&&hex(w.workbook_sha256)&&w.scenario_count===n&&w.formula_cells_checked===7*n&&w.cached_cells_checked===7*n&&w.recalculation_executed===false&&w.source_assumptions_exact===true);
+ ok(plain(d)&&d.verdict==="clear"&&d.formulas===7*n&&d.edges===10*n&&plain(c)&&c.status==="pass"&&c.failed_groups===0);
+ return {status:"provided_decision_matches_local",scenarios:n,reported_workbook_sha256:w.workbook_sha256,reported_formula_cells:7*n,reported_edges:10*n,scope:"local_arithmetic_matches_provided_receipt_not_workbook_verified"};
+}
+function aq09(o){
+ ok(o.schema==="aq09-template-edition-result-v1"&&o.scope==="synthetic_generated_template_static_only"&&o.coordinate_identity_only===true&&o.recalculation_executed===false);
+ for(const w of [o.before,o.after]){ok(plain(w)&&hex(w.workbook_sha256)&&w.source_and_caches_reconciled===true);integer(w.explicit_cells,1,256);integer(w.scenario_count,1,30);ok(w.formulas===7*w.scenario_count&&w.cache_values_checked===w.formulas&&w.edges===10*w.scenario_count);}
+ array(o.common_cache_changes,256);array(o.assumption_edits,256);array(o.edges_added,8192);array(o.edges_removed,8192);
+ ok(o.common_cache_changes.every(v=>plain(v)&&typeof v.cell==="string"&&/^scenarios![B-H][1-9][0-9]{0,2}$/.test(v.cell)&&Number.isSafeInteger(v.before)&&Number.isSafeInteger(v.after)&&v.before!==v.after));
+ ok(new Set(o.common_cache_changes.map(v=>v.cell)).size===o.common_cache_changes.length);
+ ok(typeof o.cache_changes_within_impact==="boolean"&&typeof o.grid_shape_changed==="boolean");
+ return {scope:"separate_provided_receipt",before_reported_sha256:o.before.workbook_sha256,after_reported_sha256:o.after.workbook_sha256,changed_cache_cells:o.common_cache_changes.length,assumption_edits:o.assumption_edits.length,edges_added:o.edges_added.length,edges_removed:o.edges_removed.length,reported_changes_within_impact:o.cache_changes_within_impact,grid_shape_changed:o.grid_shape_changed};
+}
+function aq11(o){
+ ok(o.schema==="aq11.exception-dossier.v1"&&hex(o.baseline_sha256)&&plain(o.baseline));
+ const statuses=["balanced","review_required"];
+ function report(r){ok(plain(r)&&statuses.includes(r.status)&&r.meaning==="synthetic_read_only_reconciliation_not_accounting_action"&&plain(r.controls)&&["pass","fail"].includes(r.controls.status)&&plain(r.identity)&&["pass","review_required","fail"].includes(r.identity.status));array(r.identity.rows,512);return r.identity.rows.filter(v=>v.status==="mismatch").length;}
+ let mismatches=report(o.baseline);array(o.scenarios,32);const ids=new Set();
+ for(const s of o.scenarios){ok(plain(s)&&s.applied===false&&typeof s.id==="string"&&s.id.length<=64&&!ids.has(s.id)&&hex(s.hypothetical_sha256));ids.add(s.id);report(s.report);}
+ return {scope:"separate_provided_receipt",baseline_reported_sha256:o.baseline_sha256,baseline_status:o.baseline.status,baseline_row_mismatches:mismatches,hypotheticals:o.scenarios.length,applied:0};
+}
+function attach(state,kind,data){
+ ok(state.result&&state.plan,"Run local plan first");
+ ok(["aq10","aq09","aq11"].includes(kind),"Unknown fixed receipt");
+ const receipt=copy(data);ok(plain(receipt));
+ const summary=kind==="aq10"?aq10(receipt,state):kind==="aq09"?aq09(receipt):aq11(receipt);
+ return {...state,receipts:{...state.receipts,[kind]:receipt},summaries:{...state.summaries,[kind]:summary}};
+}
+function exportSession(state){ok(state.result&&state.plan,"Run local plan first");return canonical(copy({schema:"aq15.materials-session.v3",plan:state.plan,receipts:state.receipts}));}
+function importSession(raw){
+ ok(typeof raw==="string"&&raw.length<=MAX,"Session limit");const q=JSON.parse(raw);shape(q,["schema","plan","receipts"]);ok(q.schema==="aq15.materials-session.v3"&&canonical(q)===raw,"Canonical session required");ok(plain(q.receipts));
+ let state=run(edit(empty(),q.plan));for(const k of Object.keys(q.receipts))state=attach(state,k,q.receipts[k]);return state;
+}
+const api=Object.freeze({empty,edit,run,attach,exportSession,importSession,canonical});
+globalThis.PocketMaterials=api;if(typeof module!=="undefined")module.exports=api;
+})();
+
+/* AQ15 V3-B finite-profile local workbench; fixed AQ15 V3-A model only. */
+(function(){
+"use strict";
+const base=globalThis.PocketMaterials||(typeof require==="function"?require("./model_pinned.js"):null);
+const ok=(v,m="Invalid input")=>{if(!v)throw Error(m);};
+const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
+const shape=(x,keys)=>ok(plain(x)&&Object.keys(x).sort().join("|")===keys.slice().sort().join("|"));
+const MAX=1048576,canonical=base.canonical;
+const copy=x=>{const raw=canonical(x);ok(raw.length<=MAX,"JSON bound");return JSON.parse(raw);};
+const hex=x=>typeof x==="string"&&/^[0-9a-f]{64}$/.test(x);
+const cmp=(a,b)=>a<b?-1:a>b?1:0;
+/* Portable fixed SHA-256 for canonical UTF-8 session bytes and supplied raw receipt bytes. */
+function sha256(text){
+ ok(typeof text==="string"&&text.length<=MAX,"Hash input bound");
+ const a=new TextEncoder().encode(text);
+ const n=((a.length+9+63)>>>6)<<6,buf=new Uint8Array(n);buf.set(a);buf[a.length]=128;
+ const view=new DataView(buf.buffer);view.setUint32(n-8,Math.floor(a.length*8/4294967296));view.setUint32(n-4,(a.length*8)>>>0);
+ const k=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+ const h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],w=new Uint32Array(64),ro=(x,r)=>(x>>>r)|(x<<(32-r));
+ for(let off=0;off<n;off+=64){
+  for(let i=0;i<16;i++)w[i]=view.getUint32(off+4*i);
+  for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2],s=(ro(x,7)^ro(x,18)^(x>>>3)),z=(ro(y,17)^ro(y,19)^(y>>>10));w[i]=(w[i-16]+s+w[i-7]+z)>>>0;}
+  let [a,b,c,d,e,f,g,j]=h;
+  for(let i=0;i<64;i++){const s=ro(e,6)^ro(e,11)^ro(e,25),ch=(e&f)^(~e&g),t=(j+s+ch+k[i]+w[i])>>>0,m=ro(a,2)^ro(a,13)^ro(a,22),maj=(a&b)^(a&c)^(b&c),t2=(m+maj)>>>0;j=g;g=f;f=e;e=(d+t)>>>0;d=c;c=b;b=a;a=(t+t2)>>>0;}
+  [a,b,c,d,e,f,g,j].forEach((v,i)=>{h[i]=(h[i]+v)>>>0;});
+ }
+ return h.map(v=>v.toString(16).padStart(8,"0")).join("");
+}
+function validate(q){
+ shape(q,["assumptions","profiles"]);ok(Array.isArray(q.profiles)&&q.profiles.length>=2&&q.profiles.length<=8,"2–8 explicit profiles");
+ const seen=new Set(),profiles=[];
+ for(const p of q.profiles){shape(p,["id","constraints","uncertainty"]);ok(typeof p.id==="string"&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,47}$/.test(p.id)&&!seen.has(p.id));seen.add(p.id);
+  const validated=base.edit(base.empty(),{assumptions:q.assumptions,constraints:p.constraints,uncertainty:p.uncertainty,objective:"min_worst_case_cost_cents"}).plan;
+  profiles.push({id:p.id,constraints:validated.constraints,uncertainty:validated.uncertainty});
+ }
+ return copy({assumptions:q.assumptions,profiles:profiles.sort((a,b)=>cmp(a.id,b.id))});
+}
+function calculate(plan){
+ const p=validate(plan);let identities=null;const reports=[];
+ for(const profile of p.profiles){
+  const s=base.run(base.edit(base.empty(),{assumptions:p.assumptions,constraints:profile.constraints,uncertainty:profile.uncertainty,objective:"min_worst_case_cost_cents"}));
+  const current=s.result.scenarios.map(r=>({scenario:r.scenario,quantity_per_batch:r.quantity_per_batch,unit_cost_cents:r.unit_cost_cents,batches:r.batches,total_units:r.total_units,nominal_cost_cents:r.nominal_cost_cents}));
+  if(identities===null)identities=current;else ok(canonical(current)===canonical(identities));
+  const rows=s.result.scenarios.map(r=>({scenario:r.scenario,worst_case_cost_cents:r.worst_case_cost_cents,reserve_per_unit_total_cents:r.reserve_per_unit_total_cents,fixed_reserve_cents:r.fixed_reserve_cents,feasible:r.feasible,reasons:r.reasons}));
+  const feasible=rows.filter(r=>r.feasible),best=feasible.length?Math.min(...feasible.map(r=>r.worst_case_cost_cents)):null;
+  reports.push({id:profile.id,constraints:profile.constraints,uncertainty:profile.uncertainty,scenario_results:rows,feasible_ids:feasible.map(r=>r.scenario),profile_best_worst_cost_cents:best,profile_best_ids:feasible.filter(r=>r.worst_case_cost_cents===best).map(r=>r.scenario)});
+ }
+ const common=identities.filter(r=>reports.every(p=>p.feasible_ids.includes(r.scenario))).map(r=>r.scenario);
+ const rows=common.map(i=>{
+  const values=reports.map(p=>{const r=p.scenario_results[i-1],regret=r.worst_case_cost_cents-p.profile_best_worst_cost_cents;ok(r.feasible&&regret>=0);return {profile_id:p.id,worst_case_cost_cents:r.worst_case_cost_cents,regret_to_profile_feasible_best_cents:regret};});
+  const worst=Math.max(...values.map(v=>v.worst_case_cost_cents)),regret=Math.max(...values.map(v=>v.regret_to_profile_feasible_best_cents));
+  return {scenario:i,max_worst_cost_cents:worst,max_regret_cents:regret,profile_costs_and_regrets:values,max_worst_cost_profile_ids:values.filter(v=>v.worst_case_cost_cents===worst).map(v=>v.profile_id),max_regret_profile_ids:values.filter(v=>v.regret_to_profile_feasible_best_cents===regret).map(v=>v.profile_id)};
+ });
+ const mc=rows.length?Math.min(...rows.map(r=>r.max_worst_cost_cents)):null,mr=rows.length?Math.min(...rows.map(r=>r.max_regret_cents)):null;
+ return {scenario_identities:identities,profiles:reports,empty_profile_ids:reports.filter(r=>r.feasible_ids.length===0).map(r=>r.id),comparison:{status:rows.length?"common_feasible":"no_common_feasible",common_feasible_ids:common,common_scenarios:rows,least_max_cost_cents:mc,least_max_regret_cents:mr,least_max_cost_ids:rows.filter(r=>r.max_worst_cost_cents===mc).map(r=>r.scenario),least_max_regret_ids:rows.filter(r=>r.max_regret_cents===mr).map(r=>r.scenario),selected_id:null}};
+}
+function empty(){return {plan:null,result:null,plan_sha256:null,result_sha256:null,attachment:null,summary:null};}
+function edit(state,q){const plan=validate(q);return {...empty(),plan,plan_sha256:sha256(canonical(plan))};}
+function run(state){ok(state.plan);const plan=validate(state.plan),result=calculate(plan);return {...empty(),plan,result,plan_sha256:sha256(canonical(plan)),result_sha256:sha256(canonical(result))};}
+function attach(state,raw){
+ ok(state.plan&&state.result,"Run local profiles first");ok(typeof raw==="string"&&raw.length<=MAX,"Receipt bound");
+ const o=JSON.parse(raw);ok(plain(o)&&o.schema==="aq10.materials-profile-comparison.v1"&&o.same_nominal_workbook_verified===true&&hex(o.nominal_workbook_sha256));
+ ok(plain(o.pin)&&o.pin.commit==="ffa2f7274003eaacfc5dcffbd2713203ce5e5a11"&&o.pin.decision_sha256==="3422a6296da38e936bdb25de9d0a00e5c35ac372faad025a417542329d630bf7","Provided receipt pin mismatch");
+ ok(canonical(o.assumptions)===canonical(state.plan.assumptions)&&canonical(o.scenario_identities)===canonical(state.result.scenario_identities)&&canonical(o.comparison)===canonical(state.result.comparison),"Provided profile comparison differs");
+ ok(Array.isArray(o.profiles)&&o.profiles.length===state.result.profiles.length);
+ const n=state.result.scenario_identities.length;
+ for(let i=0;i<o.profiles.length;i++){
+  const p=o.profiles[i],expected=state.result.profiles[i];
+  const subset=Object.fromEntries(Object.keys(expected).map(k=>[k,p[k]]));ok(canonical(subset)===canonical(expected),"Provided profile rows differ");
+  const w=p.workbook_reconciliation,g=p.dependency_summary,c=p.control_summary;
+  ok(hex(p.profile_full_receipt_sha256)&&hex(p.profile_input_sha256)&&plain(w)&&w.status==="matched_generated_template"&&w.workbook_sha256===o.nominal_workbook_sha256&&w.scenario_count===n&&w.formula_cells_checked===7*n&&w.cached_cells_checked===7*n&&w.recalculation_executed===false&&w.source_assumptions_exact===true);
+  ok(plain(g)&&g.verdict==="clear"&&g.formulas===7*n&&g.edges===10*n&&plain(c)&&c.status==="pass"&&c.failed_groups===0);
+ }
+ const h=sha256(raw);
+ return {...state,attachment:{raw,sha256:h},summary:{status:"provided_profile_arithmetic_matches",raw_receipt_sha256:h,reported_nominal_workbook_sha256:o.nominal_workbook_sha256,profile_count:o.profiles.length,scenario_count:n,scope:"local_arithmetic_only_provided_receipt_not_authenticated_or_workbook_opened"}};
+}
+function clearReceipt(s){return {...s,attachment:null,summary:null};}
+function exportSession(s){ok(s.plan&&s.result,"Run local profiles first");const raw=canonical({schema:"aq15.materials-profile-session.v1",plan:s.plan,plan_sha256:s.plan_sha256,result_sha256:s.result_sha256,attachment:s.attachment});ok(raw.length<=MAX,"Session bound");return raw;}
+function importSession(raw){
+ ok(typeof raw==="string"&&raw.length<=MAX,"Session bound");const q=JSON.parse(raw);shape(q,["schema","plan","plan_sha256","result_sha256","attachment"]);ok(q.schema==="aq15.materials-profile-session.v1"&&canonical(q)===raw,"Exact canonical session required");
+ let s=run(edit(empty(),q.plan));ok(s.plan_sha256===q.plan_sha256&&s.result_sha256===q.result_sha256,"Session digest mismatch");
+ if(q.attachment!==null){shape(q.attachment,["raw","sha256"]);ok(sha256(q.attachment.raw)===q.attachment.sha256,"Receipt bytes mismatch");s=attach(s,q.attachment.raw);}
+ return s;
+}
+const api=Object.freeze({empty,edit,run,attach,exportSession,importSession,clearReceipt,canonical,sha256});globalThis.PocketProfiles=api;if(typeof module!=="undefined")module.exports=api;
+})();
+/* AQ15 V3-C local byte-bound saved profile session comparison, exact fixed B only. */
+(function(){
+"use strict";
+const b=globalThis.PocketProfiles||(typeof require==="function"?require("./profile_model_pinned.js"):null);
+const canonical=b.canonical,sha256=b.sha256,MAX=2097152;
+const ok=(v,m="Invalid input")=>{if(!v)throw Error(m);};
+const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
+const shape=(x,keys)=>ok(plain(x)&&Object.keys(x).sort().join("|")===keys.slice().sort().join("|"));
+const eq=(a,c)=>canonical(a)===canonical(c);
+const copy=x=>JSON.parse(canonical(x));
+function empty(){return {slots:{before:null,after:null},result:null,result_sha256:null,attachment:null,summary:null};}
+function importSlot(s,side,raw){ok(["before","after"].includes(side));const session=b.importSession(raw);return {...empty(),slots:{...s.slots,[side]:{raw,sha256:sha256(raw),session}}};}
+function clearSlot(s,side){ok(["before","after"].includes(side));return {...empty(),slots:{...s.slots,[side]:null}};}
+function resolve(slot){ok(slot&&typeof slot.raw==="string"&&slot.sha256===sha256(slot.raw),"Saved slot digest mismatch");return b.importSession(slot.raw);}
+function policy(p){if(!p)return null;const out={};for(const group of ["constraints","uncertainty"])for(const [k,v] of Object.entries(p[group]))out[group+"."+k]=v;return out;}
+function rows(p){
+ if(!p)return {};
+ const feasible=p.scenario_results.filter(r=>r.feasible).map(r=>r.worst_case_cost_cents);
+ return Object.fromEntries(p.scenario_results.map(r=>[r.scenario,{worst_cost_cents:r.worst_case_cost_cents,reserve_per_unit_total_cents:r.reserve_per_unit_total_cents,fixed_reserve_cents:r.fixed_reserve_cents,feasible:r.feasible,reasons:r.reasons,competition_rank:r.feasible?1+feasible.filter(v=>v<r.worst_case_cost_cents).length:null}]));
+}
+function delta(a,c,key){return a===null||c===null||a[key]===null||c[key]===null?null:c[key]-a[key];}
+function common(s){return Object.fromEntries(s.result.comparison.common_scenarios.map(r=>[r.scenario,{max_worst_cost_cents:r.max_worst_cost_cents,max_regret_cents:r.max_regret_cents}]));}
+function compare(s){
+ const a=resolve(s.slots.before),c=resolve(s.slots.after);
+ ok(eq(a.plan.assumptions,c.plan.assumptions)&&eq(a.result.scenario_identities,c.result.scenario_identities),"Nominal grid differs; compare only identical ordered assumptions");
+ const ids=a.result.scenario_identities.map(r=>r.scenario),aa=Object.fromEntries(a.result.profiles.map(p=>[p.id,p])),cc=Object.fromEntries(c.result.profiles.map(p=>[p.id,p]));
+ const profiles=[];
+ for(const id of [...new Set([...Object.keys(aa),...Object.keys(cc)])].sort()){
+  const x=aa[id]||null,y=cc[id]||null,ar=rows(x),cr=rows(y),beforePolicy=policy(x),afterPolicy=policy(y);
+  const edits=x&&y?Object.keys(beforePolicy).sort().filter(k=>beforePolicy[k]!==afterPolicy[k]).map(k=>({field:k,before:beforePolicy[k],after:afterPolicy[k]})):[];
+  const changes=ids.map(i=>{
+   const old=ar[i]||null,now=cr[i]||null;
+   const transition=!old?"profile_introduced":!now?"profile_withdrawn":!old.feasible&&now.feasible?"entered_feasible":old.feasible&&!now.feasible?"left_feasible":old.feasible?"remained_feasible":"remained_infeasible";
+   return {scenario:i,before:old,after:now,feasibility_transition:transition,worst_cost_delta_cents:delta(old,now,"worst_cost_cents"),rank_delta:delta(old,now,"competition_rank"),
+    reason_codes_added:old&&now?now.reasons.filter(v=>!old.reasons.includes(v)):null,reason_codes_removed:old&&now?old.reasons.filter(v=>!now.reasons.includes(v)):null,changed:!eq(old,now)};
+  });
+  profiles.push({profile_id:id,status:!x?"introduced":!y?"withdrawn":"matched",policy_edits:edits,before_policy:beforePolicy,after_policy:afterPolicy,scenario_changes:changes,changed_scenarios:changes.filter(r=>r.changed).length});
+ }
+ const ac=common(a),bc=common(c),cross=ids.map(i=>{
+  const old=ac[i]||null,now=bc[i]||null;
+  return {scenario:i,before:old,after:now,status:!old&&now?"entered_common":old&&!now?"left_common":old?"remained_common":"not_common_either",worst_cost_delta_cents:delta(old,now,"max_worst_cost_cents"),regret_delta_cents:delta(old,now,"max_regret_cents")};
+ });
+ const tied=s=>({least_max_cost_ids:s.result.comparison.least_max_cost_ids,least_max_regret_ids:s.result.comparison.least_max_regret_ids});
+ const result={scenario_identities:a.result.scenario_identities,profiles,common_before_ids:a.result.comparison.common_feasible_ids,common_after_ids:c.result.comparison.common_feasible_ids,
+  common_scenario_changes:cross,before_tied_minimum_sets:tied(a),after_tied_minimum_sets:tied(c),selected_id:null};
+ return {...empty(),slots:{before:{...s.slots.before,session:a},after:{...s.slots.after,session:c}},result,result_sha256:sha256(canonical(result))};
+}
+/* Python AQ09/AQ10 canonical JSON uses ensure_ascii=True; preserve escaped UTF-16 units in digest. */
+function asciiCanonical(x){return canonical(x).replace(/[\u007f-\uffff]/g,v=>"\\u"+v.charCodeAt(0).toString(16).padStart(4,"0"));}
+function attachAudit(s,raw){
+ ok(s.result,"Compare sessions first");ok(typeof raw==="string"&&raw.length<=1048576,"Audit receipt bound");
+ // Recompute pair from exact saved bytes and reject stale result, rather than trusting caller state.
+ const recomputed=compare(s);ok(s.result_sha256===recomputed.result_sha256&&eq(s.result,recomputed.result),"Stale local comparison");
+ const x=recomputed.slots.before.session,y=recomputed.slots.after.session;
+ ok(x.attachment&&y.attachment,"Both exact provided AQ10 receipts required");
+ const a=JSON.parse(x.attachment.raw),c=JSON.parse(y.attachment.raw),o=JSON.parse(raw);
+ ok(plain(o)&&o.schema==="aq09.materials-policy-impact.v1"&&o.selected_id===null&&plain(o.pin)&&o.pin.commit==="16d5ed6d3beda42f0102a967256a468d4d9a1f4c"&&o.pin.profile_comparison_sha256==="26601e625c3af3a50f4c75596f7799250bcd16e186417fee4c42fc6d4d2d04d9","Wrong fixed audit contract");
+ ok(o.before_receipt_sha256===sha256(asciiCanonical(a))&&o.after_receipt_sha256===sha256(asciiCanonical(c)),"Provided AQ10 receipt digest mismatch");
+ const nominal=o.nominal_workbook;
+ ok(plain(nominal)&&nominal.unchanged_exact_bytes===true&&nominal.literal_formula_cache_changes===0&&nominal.recalculation_executed===false&&nominal.source_and_cache_reconciled===true&&nominal.sha256===a.nominal_workbook_sha256&&nominal.sha256===c.nominal_workbook_sha256,"Provided nominal workbook claim differs");
+ for(const k of Object.keys(s.result)){
+  if(k==="profiles")continue;ok(eq(o[k],s.result[k]),"Provided impact differs: "+k);
+ }
+ ok(Array.isArray(o.profiles)&&o.profiles.length===s.result.profiles.length);
+ const before=Object.fromEntries(a.profiles.map(p=>[p.id,p.profile_full_receipt_sha256])),after=Object.fromEntries(c.profiles.map(p=>[p.id,p.profile_full_receipt_sha256]));
+ for(let i=0;i<o.profiles.length;i++){
+  const got=o.profiles[i],expected=s.result.profiles[i],subset=Object.fromEntries(Object.keys(expected).map(k=>[k,got[k]]));
+  ok(eq(subset,expected)&&got.before_profile_receipt_sha256===(before[expected.profile_id]??null)&&got.after_profile_receipt_sha256===(after[expected.profile_id]??null),"Provided profile impact differs");
+ }
+ const h=sha256(raw);return {...s,attachment:{raw,sha256:h},summary:{status:"provided_policy_impact_matches_local",raw_audit_sha256:h,reported_nominal_workbook_sha256:nominal.sha256,
+  scope:"local_saved_session_arithmetic_and_provided_receipt_digest_parity_only_not_authentication_or_workbook_verification"}};
+}
+function clearAudit(s){return {...s,attachment:null,summary:null};}
+function exportPair(s){
+ ok(s.result,"Compare sessions first");const recomputed=compare(s);ok(eq(recomputed.result,s.result)&&recomputed.result_sha256===s.result_sha256,"Stale comparison");
+ if(s.attachment!==null){const fresh=attachAudit(recomputed,s.attachment.raw);ok(fresh.attachment.sha256===s.attachment.sha256,"Audit byte digest mismatch");}
+ const raw=canonical({schema:"aq15.profile-session-pair.v1",slots:Object.fromEntries(["before","after"].map(k=>[k,{raw:s.slots[k].raw,sha256:s.slots[k].sha256}])),result_sha256:s.result_sha256,attachment:s.attachment});
+ ok(raw.length<=MAX,"Pair session bound");return raw;
+}
+function importPair(raw){
+ ok(typeof raw==="string"&&raw.length<=MAX,"Pair session bound");const q=JSON.parse(raw);shape(q,["schema","slots","result_sha256","attachment"]);ok(q.schema==="aq15.profile-session-pair.v1"&&canonical(q)===raw,"Exact canonical pair required");
+ shape(q.slots,["before","after"]);let s=empty();
+ for(const side of ["before","after"]){const slot=q.slots[side];shape(slot,["raw","sha256"]);ok(sha256(slot.raw)===slot.sha256,"Saved slot bytes changed");s=importSlot(s,side,slot.raw);}
+ s=compare(s);ok(s.result_sha256===q.result_sha256,"Pair comparison digest mismatch");
+ if(q.attachment!==null){shape(q.attachment,["raw","sha256"]);ok(sha256(q.attachment.raw)===q.attachment.sha256,"Audit receipt bytes changed");s=attachAudit(s,q.attachment.raw);}return s;
+}
+const api=Object.freeze({empty,importSlot,clearSlot,compare,attachAudit,clearAudit,exportPair,importPair,canonical});globalThis.PocketSessionCompare=api;if(typeof module!=="undefined")module.exports=api;
+})();
+(function(){
+"use strict";
+const api=globalThis.PocketSessionCompare,b=globalThis.PocketProfiles,el=id=>document.getElementById(id);
+let state=api.empty();const status=m=>{el("status").textContent=m;};
+function row(id,values){const tr=document.createElement("tr");for(const v of values){const td=document.createElement("td");td.textContent=v===null?"—":String(v);tr.append(td);}el(id).append(tr);}
+function summarySide(v){return v===null?"Profile absent":v.feasible?"Feasible; rank "+v.competition_rank:"Infeasible: "+v.reasons.join(", ");}
+function render(){
+ for(const side of ["before","after"]){const slot=state.slots[side];el(side+"-status").textContent=slot?"Checked exact saved session; plan SHA "+slot.session.plan_sha256:"Not loaded";}
+ el("compare").disabled=!state.slots.before||!state.slots.after;el("export").disabled=!state.result;el("attach").disabled=!state.result;
+ for(const id of ["summary","profile-rows","scenario-rows","common-rows","audit-summary"])el(id).textContent="";
+ if(!state.result)return;const r=state.result;
+ const list=v=>v.length?v.join(", "):"none";
+ el("summary").textContent="Common feasible before: "+list(r.common_before_ids)+"; after: "+list(r.common_after_ids)+". Before min max cost IDs: "+list(r.before_tied_minimum_sets.least_max_cost_ids)+"; regret IDs: "+list(r.before_tied_minimum_sets.least_max_regret_ids)+". After min max cost IDs: "+list(r.after_tied_minimum_sets.least_max_cost_ids)+"; regret IDs: "+list(r.after_tied_minimum_sets.least_max_regret_ids)+". No decision selected.";
+ for(const p of r.profiles){row("profile-rows",[p.profile_id,p.status,p.policy_edits.map(e=>e.field+": "+e.before+" → "+e.after).join("; ")||"none",p.changed_scenarios]);
+  for(const z of p.scenario_changes)row("scenario-rows",[p.profile_id,z.scenario,summarySide(z.before),summarySide(z.after),z.before?.worst_cost_cents??null,z.after?.worst_cost_cents??null,z.worst_cost_delta_cents,z.rank_delta]);}
+ for(const z of r.common_scenario_changes)row("common-rows",[z.scenario,z.status,z.before?.max_worst_cost_cents??null,z.after?.max_worst_cost_cents??null,z.worst_cost_delta_cents,z.before?.max_regret_cents??null,z.after?.max_regret_cents??null,z.regret_delta_cents]);
+ if(state.summary){const dl=document.createElement("dl");for(const [k,v] of Object.entries(state.summary)){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k.replaceAll("_"," ");dd.textContent=String(v);dl.append(dt,dd);}el("audit-summary").append(dl);}
+}
+function invalidatePair(){el("pair-json").value="";el("audit-json").value="";}
+for(const side of ["before","after"]){
+ el(side+"-json").addEventListener("input",()=>{state=api.clearSlot(state,side);invalidatePair();render();status("Saved session text edited; load it again. Prior comparison and audit cleared.");});
+ el("load-"+side).addEventListener("click",()=>{try{state=api.importSlot(state,side,el(side+"-json").value);invalidatePair();render();status("Saved "+side+" session checked; compare after both slots loaded.");}catch(e){state=api.clearSlot(state,side);invalidatePair();render();status("Rejected: "+e.message);}});
+}
+el("compare").addEventListener("click",()=>{try{state=api.compare(state);invalidatePair();render();status("Local pair recomputed. Identical nominal assumptions required; no workbook opened or decision selected.");}catch(e){state={...state,result:null,result_sha256:null,attachment:null,summary:null};invalidatePair();render();status(e.message);}});
+el("audit-json").addEventListener("input",()=>{state=api.clearAudit(state);el("pair-json").value="";render();status("Audit edited. Validate exact provided bytes again.");});
+el("attach").addEventListener("click",()=>{try{state=api.attachAudit(state,el("audit-json").value);render();status("Provided AQ09 impact matches local comparison and supplied AQ10 receipt digests. Not authenticated.");}catch(e){state=api.clearAudit(state);render();status(e.message);}});
+el("export").addEventListener("click",()=>{try{el("pair-json").value=api.exportPair(state);el("pair-json").focus();el("pair-json").select();status("Canonical pair prepared; copy to save locally.");}catch(e){status(e.message);}});
+el("import").addEventListener("click",()=>{try{const s=api.importPair(el("pair-json").value);state=s;for(const side of ["before","after"])el(side+"-json").value=state.slots[side].raw;el("audit-json").value=state.attachment?state.attachment.raw:"";render();status("Exact saved session bytes and local result digests checked and recomputed.");}catch(e){status("Import rejected: "+e.message);}});
+el("demo").addEventListener("click",()=>{try{
+ const a={assumptions:{title:"Synthetic policy comparison",quantities:[2,4],unit_cost_cents:[3,9],batches:[1,3],fixed_cost_cents:5},profiles:[{id:"low",constraints:{min_units:2,max_units:9,max_worst_cost_cents:100},uncertainty:{reserve_per_unit_cents:0,fixed_reserve_cents:0}},{id:"high",constraints:{min_units:4,max_units:12,max_worst_cost_cents:90},uncertainty:{reserve_per_unit_cents:4,fixed_reserve_cents:3}},{id:"strict",constraints:{min_units:6,max_units:12,max_worst_cost_cents:100},uncertainty:{reserve_per_unit_cents:1,fixed_reserve_cents:0}}]};
+ const c=JSON.parse(JSON.stringify(a));c.profiles[0].constraints.min_units=4;c.profiles[1].uncertainty.reserve_per_unit_cents=1;
+ state=api.empty();for(const [side,p] of [["before",a],["after",c]]){const raw=b.exportSession(b.run(b.edit(b.empty(),p)));el(side+"-json").value=raw;state=api.importSlot(state,side,raw);}state=api.compare(state);invalidatePair();render();status("Synthetic local demo loaded; no external receipt attached.");
+ }catch(e){status(e.message);}});
+render();
+})();</script></body></html>

@@ -1,0 +1,1 @@
+AQ15 V3-C claim8254790331; #115 parent 366e9da009e8c9a211ca0e32d7cfba0d6aa1e322, main 7de77f70fcd06a3421c704ab968a638fe3856bf7. Additive v3/session-comparison only. Verify archive, authorized extraction, node test_comparison.js and python -B build.py exact HTML. No workbook/authentication/deploy; browser unverified.
