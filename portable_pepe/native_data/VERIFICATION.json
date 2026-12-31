@@ -1,29 +1,26 @@
 {
-  "base": "b5a2ec877391b710e84a3487b6f91e3673b2d107",
-  "source_pins": [
-    {
-      "original": "portable_pepe/p05_rational_dot/rational_dot.py",
-      "commit": "daefae5d82e2f06337748607a132e0c2f0482b16",
-      "sha256": "b305c0806021a2cdd4475d291d9ed995fb951d62b6ec14a6ffd93dc3b689b58b"
-    },
-    {
-      "original": "portable_pepe/p04_header_paths/header_paths.py",
-      "commit": "d91a6539ebf0a4c73fcc51429269d3f84ac058ee",
-      "sha256": "3d8a9b182db840bece2240f8c8b07a8a83847724746d896d8d59bd4dab0d9e3f"
-    },
-    {
-      "original": "portable_lattice/l01/schema_drift.py",
-      "commit": "b5a2ec877391b710e84a3487b6f91e3673b2d107",
-      "sha256": "ca63076b3b09a6a0e0fe85d10c600b98fdab8ab2a2e96d3d9003de3be02bd4a9"
-    }
+  "base": "8df60c77b017c708180138edd2339f77657740dc",
+  "v1": "a95d82db1019157b0c17f49c13caba6b03be8b21",
+  "source_prs": [
+    208,
+    215,
+    218,
+    220
   ],
-  "actual": {
-    "four_fixed_native_methods": 4,
-    "cli_mcp_positive_cases": 104,
-    "negative_cases": 11,
-    "runtime": "3.12.16",
-    "no_dependencies": true
+  "exact_source_replay": {
+    "positive": 412,
+    "refusals": 32
   },
-  "separate_tamper_refusal": true,
-  "scope": "Standalone actual native local stdio and CLI; no web route promotion, no arbitrary execution, no provider connection."
+  "original_gateway_regression": {
+    "positive": 104,
+    "refusals": 11
+  },
+  "new_gateway_actual": {
+    "positive_transport_calls": 10,
+    "refusals": 10
+  },
+  "fixed_methods": 9,
+  "new_methods": 5,
+  "runtime": "3.12.16",
+  "scope": "Direct pure local CLI and stdio; no provider connection, installed host activation or web route registration."
 }

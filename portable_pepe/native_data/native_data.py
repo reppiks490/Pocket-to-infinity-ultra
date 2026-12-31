@@ -1,4 +1,4 @@
-"""Four local, fixed data-metadata and arithmetic operations. No network or subprocess.
+"""Nine local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, hashlib, json, pathlib, sys
@@ -7,6 +7,10 @@ PINS = {
  "rational_dot.py": "b305c0806021a2cdd4475d291d9ed995fb951d62b6ec14a6ffd93dc3b689b58b",
  "header_paths.py": "3d8a9b182db840bece2240f8c8b07a8a83847724746d896d8d59bd4dab0d9e3f",
  "schema_drift.py": "ca63076b3b09a6a0e0fe85d10c600b98fdab8ab2a2e96d3d9003de3be02bd4a9",
+ "column_order.py": "2c0f0b943398fe84d2c56123bae88be3df39efab2dfdc8db8b965b2e7d0783e0",
+ "glossary_index.py": "b2eaae8f0a17ec5579f503c392a3ba4ba58d18ec7820ac908dd6e406b1f8b879",
+ "shot_cues.py": "72fce49ba328bf9b477de98b39ef724485dfc80dcf1863a16ee7e7e37af10510",
+ "line_endings.py": "47816096b328703383d405cb406b8b85daffc8f379aabe5056165d21ed3645e0",
 }
 MAX = 1_048_576
 def verify_sources():
@@ -19,6 +23,16 @@ sys.path.insert(0,str(HERE))
 from rational_dot import rational_dot
 from header_paths import header_paths,restore_headers
 from schema_drift import compare
+from column_order import reorder
+from glossary_index import index
+from shot_cues import map_cues
+from line_endings import split, restore
+def split_lines(a):
+ if set(a)!={"text"}:raise ValueError("Invalid line input")
+ return split(a["text"])
+def restore_lines(a):
+ if set(a)!={"rows"}:raise ValueError("Invalid line rows")
+ return restore(a["rows"])
 def compare_rows(a):
  if type(a) is not dict or set(a)!={"before","after"}:raise ValueError("Invalid comparison input")
  return compare(a["before"],a["after"])
@@ -31,11 +45,22 @@ policy={"type":"string","enum":["literal","carry_horizontal_missing"]}
 fraction=array({"type":"string","maxLength":11},2,2)
 column=obj({"id":{"type":"string"},"raw":array(label,1,4),"effective":array(label,1,4)})
 row={"type":"object","maxProperties":128,"additionalProperties":{"type":["string","number","boolean","null"]}}
+scalar={"type":["string","number","boolean","null"]}
+pos={"type":"integer","minimum":0,"maximum":63}
+shot=obj({"id":{"type":"string","maxLength":64},"start_ms":{"type":"integer","minimum":0,"maximum":86400000},"end_ms":{"type":"integer","minimum":0,"maximum":86400000}})
+cue=obj({**shot["properties"],"text":{"type":"string","maxLength":1024}})
+line=obj({"text":{"type":"string","maxLength":65536},"ending":{"type":"string","enum":["CRLF","CR","LF","NEL","LS","PS","NONE"]}})
+note=obj({"label":{"type":"string","maxLength":128},"text":{"type":"string","maxLength":8192}})
 OPS={
  "math.rational_dot_exact":(rational_dot,"Compute an exact bounded fraction dot product.",obj({"left":array(fraction,1,32),"right":array(fraction,1,32)})),
  "data.header_paths":(header_paths,"Preserve literal multi-row header paths and explicit horizontal carry.",obj({"headers":array(array(label,1,64),1,4),"policy":policy})),
  "data.restore_headers":(restore_headers,"Restore original headers from verified positional metadata.",obj({"policy":policy,"header_rows":{"type":"integer","minimum":1,"maximum":4},"column_count":{"type":"integer","minimum":1,"maximum":64},"columns":array(column,1,64)})),
  "data.observed_schema_drift":(compare_rows,"Compare two observed scalar-record snapshots, without emitting values.",obj({"before":array(row),"after":array(row)})),
+ "data.reorder_columns":(reorder,"Reorder positional scalar table columns and return inverse order.",obj({"rows":array(array(scalar,1,64),0,256),"order":array(pos,1,64)})),
+ "text.glossary_concordance":(index,"Index literal terms in supplied labeled notes.",obj({"notes":array(note,1,64),"terms":array({"type":"string","maxLength":64},1,64)})),
+ "media.silent_shot_cues":(map_cues,"Map original silent cues to contiguous shot-local times.",obj({"shots":array(shot,1,128),"cues":array(cue,0,512)})),
+ "text.split_line_endings":(split_lines,"Preserve original line endings and provide normalized LF preview.",obj({"text":{"type":"string","maxLength":65536}})),
+ "text.restore_line_endings":(restore_lines,"Restore exact text from canonical line records.",obj({"rows":array(line,1,4096)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -68,7 +93,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"1.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"2.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
