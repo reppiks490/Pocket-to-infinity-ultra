@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_equal_extrema_distinct_certificates (__main__.Test.test_equal_extrema_distinct_certificates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l06/availability-certificates/test_certificates.py", line 41, in test_equal_extrema_distinct_certificates
+    x,y=self.check(a),self.check(b)
+        ^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l06/availability-certificates/test_certificates.py", line 26, in check
+    p=call(bind(r,cols));self.assertEqual(p.returncode,0,p.stderr);o=json.loads(p.stdout);v,local,glob=oracle(r,cols)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"python: can't open file '<extracted-root>/portable_lattice/l06/availability-certificates/availability_certificates.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.164s
+
+FAILED (failures=1)
