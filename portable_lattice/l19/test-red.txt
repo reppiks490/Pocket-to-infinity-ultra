@@ -1,0 +1,19 @@
+test_coverage_report (unittest.loader._FailedTest.test_coverage_report) ... ERROR
+
+======================================================================
+ERROR: test_coverage_report (unittest.loader._FailedTest.test_coverage_report)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_coverage_report
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l19-20261231/portable_lattice/l19/test_coverage_report.py", line 10, in <module>
+    import coverage_report as subject
+ModuleNotFoundError: No module named 'coverage_report'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

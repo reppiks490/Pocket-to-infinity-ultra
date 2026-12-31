@@ -1,0 +1,232 @@
+{
+  "grid": {
+    "duplicate_on_grid_observations": 2,
+    "end": "2026-01-01T00:00:11Z",
+    "expected_buckets": 6,
+    "gap_ranges": [
+      {
+        "buckets": 2,
+        "end": "2026-01-01T00:00:06Z",
+        "start": "2026-01-01T00:00:02Z"
+      },
+      {
+        "buckets": 2,
+        "end": "2026-01-01T00:00:11Z",
+        "start": "2026-01-01T00:00:08Z"
+      }
+    ],
+    "missing_buckets": 4,
+    "observation_only": true,
+    "observed_buckets": 2,
+    "observed_fraction": {
+      "denominator": 6,
+      "numerator": 2
+    },
+    "observed_points": [
+      {
+        "count": 2,
+        "timestamp": "2026-01-01T00:00:00Z"
+      },
+      {
+        "count": 2,
+        "timestamp": "2026-01-01T00:00:06Z"
+      }
+    ],
+    "off_grid_observations": 1,
+    "off_grid_points": [
+      {
+        "count": 1,
+        "timestamp": "2026-01-01T00:00:03Z"
+      }
+    ],
+    "out_of_window_observations": 2,
+    "out_of_window_points": [
+      {
+        "count": 1,
+        "side": "before_start",
+        "timestamp": "2025-12-31T23:59:59Z"
+      },
+      {
+        "count": 1,
+        "side": "at_or_after_end",
+        "timestamp": "2026-01-01T00:00:11Z"
+      }
+    ],
+    "schema": "pocket.lattice.l03.utc_grid_coverage.v1",
+    "start": "2026-01-01T00:00:00Z",
+    "step_seconds": 2,
+    "total_observations": 7
+  },
+  "interval": {
+    "conservation": {
+      "interval_partition": true,
+      "multiplicity": true,
+      "window_partition": true
+    },
+    "counts": {
+      "clipped": 2,
+      "fully_inside": 2,
+      "input": 6,
+      "outside": 1,
+      "zero_length": 1
+    },
+    "duration_by_concurrency": [
+      {
+        "count": 0,
+        "duration": 2
+      },
+      {
+        "count": 1,
+        "duration": 7
+      },
+      {
+        "count": 2,
+        "duration": 3
+      }
+    ],
+    "durations": {
+      "double_covered": 3,
+      "excess_multiplicity": 3,
+      "gap": 2,
+      "multiplicity": 13,
+      "union": 10,
+      "window": 12
+    },
+    "input_duration_accounting": {
+      "inside": 13,
+      "outside": 6,
+      "raw": 19
+    },
+    "intervals": [
+      {
+        "id": "cross",
+        "input_duration": 5,
+        "inside": [
+          1,
+          6
+        ],
+        "inside_duration": 5,
+        "outside_duration": 0,
+        "status": "fully_inside"
+      },
+      {
+        "id": "empty",
+        "input_duration": 0,
+        "inside": null,
+        "inside_duration": 0,
+        "outside_duration": 0,
+        "status": "zero_length"
+      },
+      {
+        "id": "left",
+        "input_duration": 6,
+        "inside": [
+          -2,
+          2
+        ],
+        "inside_duration": 4,
+        "outside_duration": 2,
+        "status": "clipped"
+      },
+      {
+        "id": "outside",
+        "input_duration": 2,
+        "inside": null,
+        "inside_duration": 0,
+        "outside_duration": 2,
+        "status": "outside"
+      },
+      {
+        "id": "right",
+        "input_duration": 4,
+        "inside": [
+          8,
+          10
+        ],
+        "inside_duration": 2,
+        "outside_duration": 2,
+        "status": "clipped"
+      },
+      {
+        "id": "touch",
+        "input_duration": 2,
+        "inside": [
+          2,
+          4
+        ],
+        "inside_duration": 2,
+        "outside_duration": 0,
+        "status": "fully_inside"
+      }
+    ],
+    "peak_concurrency": 2,
+    "schema": "pocket.lattice.l09.interval_conflict_ledger.v1",
+    "scope": "supplied_intervals_only",
+    "segments": [
+      {
+        "active_ids": [
+          "left"
+        ],
+        "count": 1,
+        "end": 1,
+        "kind": "covered",
+        "omitted_active_ids": 0,
+        "start": -2
+      },
+      {
+        "active_ids": [
+          "cross",
+          "left"
+        ],
+        "count": 2,
+        "end": 2,
+        "kind": "overlap",
+        "omitted_active_ids": 0,
+        "start": 1
+      },
+      {
+        "active_ids": [
+          "cross",
+          "touch"
+        ],
+        "count": 2,
+        "end": 4,
+        "kind": "overlap",
+        "omitted_active_ids": 0,
+        "start": 2
+      },
+      {
+        "active_ids": [
+          "cross"
+        ],
+        "count": 1,
+        "end": 6,
+        "kind": "covered",
+        "omitted_active_ids": 0,
+        "start": 4
+      },
+      {
+        "active_ids": [],
+        "count": 0,
+        "end": 8,
+        "kind": "gap",
+        "omitted_active_ids": 0,
+        "start": 6
+      },
+      {
+        "active_ids": [
+          "right"
+        ],
+        "count": 1,
+        "end": 10,
+        "kind": "covered",
+        "omitted_active_ids": 0,
+        "start": 8
+      }
+    ],
+    "window": [
+      -2,
+      10
+    ]
+  }
+}
