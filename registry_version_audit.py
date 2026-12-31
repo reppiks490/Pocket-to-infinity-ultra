@@ -65,6 +65,9 @@ def read_copy(filename):
 def compare(before_file,after_file):
     before,old,old_names,old_stat,old_path=read_copy(before_file)
     after,new,new_names,new_stat,new_path=read_copy(after_file)
+    # As with the history API, two observations must identify distinct
+    # physical copies; byte-identical independently stored copies are valid.
+    require(old_stat[:2]!=new_stat[:2],"comparison requires distinct physical copies")
     shared=old.keys()&new.keys()
     stable=sum(old[idx]==new[idx] for idx in shared)
     reassigned=len(shared)-stable
