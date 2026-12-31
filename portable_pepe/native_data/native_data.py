@@ -1,4 +1,4 @@
-"""Twenty-four local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Twenty-seven local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, hashlib, json, pathlib, sys
@@ -25,6 +25,9 @@ PINS = {
  "literal_range.py": "a3cc4cc0adbd7862184668c05b0d63539aed2248b3a8e08a7a1166a78074b5e6",
  "histogram_svg.py": "1d43fbe463cc641654314b577df8d54e5cded875ecd5ea3a1c1dd841019e4599",
  "unicode_offsets.py": "65434675839fe72f3440e6151465a44bc48ece3ef735444ba5d6f871169d969c",
+ "multiset_delta.py": "b63a26f8160254dd55408d6fcf61610be94532687bedf1f7d99405d670a4c347",
+ "revision_audit.py": "d5816edccc7fc71006387f957174c8565157c07d0adf86ade8ae879f996711e5",
+ "foreign_key_audit.py": "38e610a730148306577e502015fc400eda5f2a4f2f3d9e866e4a22c81e3fbc17",
 }
 MAX = 1_048_576
 def verify_sources():
@@ -55,6 +58,18 @@ from definition_variants import variants
 from literal_range import select as literal_range
 from histogram_svg import chart as histogram
 from unicode_offsets import convert as unicode_offsets
+from multiset_delta import compare as multiset_compare
+from revision_audit import audit as revision_audit
+from foreign_key_audit import audit as foreign_key_audit
+def keyed_multiset(a):
+ if set(a)!={"before","after","key_fields"}:raise ValueError("Invalid snapshots")
+ return multiset_compare(a["before"],a["after"],a["key_fields"])
+def revision_sequence(a):
+ if set(a) not in ({"events"},{"events","windows"}) or ("windows" in a and a["windows"] is None):raise ValueError("Invalid revision observations")
+ return revision_audit(**a)
+def foreign_key(a):
+ if set(a)!={"parents","children","parent_keys","child_keys"}:raise ValueError("Invalid relation observations")
+ return foreign_key_audit(**a)
 def scalar_encode(a):
  if set(a)!={"values"}:raise ValueError("Invalid scalar values")
  return runs_encode(a["values"])
@@ -119,6 +134,9 @@ OPS={
  "data.literal_a1_range":(literal_range,"Select an explicit rectangle of supplied literal typed cells.",obj({"rows":array(array(scalar,1,128),1,256),"start":{"type":"string","maxLength":5},"end":{"type":"string","maxLength":5}})),
  "chart.integer_histogram_svg":(histogram,"Create exact integer counts and an editable labeled SVG histogram.",obj({"title":{"type":"string","maxLength":80},"minimum":{"type":"integer","minimum":-1000000,"maximum":1000000},"maximum":{"type":"integer","minimum":-1000000,"maximum":1000000},"bins":{"type":"integer","minimum":1,"maximum":24},"values":array({"type":"integer","minimum":-1000000000,"maximum":1000000000},0,4096)})),
  "text.unicode_offsets":(unicode_offsets,"Translate exact Unicode scalar boundaries between codepoint, UTF-8 and UTF-16 units.",obj({"text":{"type":"string","maxLength":65536},"unit":{"type":"string","enum":["codepoint","utf8_byte","utf16_unit"]},"offsets":array({"type":"integer","minimum":0},0,4096)})),
+ "data.keyed_multiset_delta":(keyed_multiset,"Compare supplied typed record snapshots, retaining duplicate ambiguity.",obj({"before":array(row,0,1000),"after":array(row,0,1000),"key_fields":array({"type":"string","maxLength":128},1,8)})),
+ "data.foreign_key_audit":(foreign_key,"Report exact typed parent-child integrity and ambiguous duplicates without joining data.",obj({"parents":array({**row,"maxProperties":64},0,10000),"children":array({**row,"maxProperties":64},0,10000),"parent_keys":array({"type":"string","maxLength":256},1,16),"child_keys":array({"type":"string","maxLength":256},1,16)})),
+ "data.revision_sequence_audit":(revision_sequence,"Report missing and conflicting supplied revision observations without inferring continuity.",{"type":"object","properties":{"events":array(obj({"entity_id":{"type":"string","maxLength":256},"sequence":{"type":"integer","minimum":1,"maximum":9007199254740991},"revision_id":{"type":"string","maxLength":256},"payload_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}}),0,10000),"windows":array(obj({"entity_id":{"type":"string","maxLength":256},"start":{"type":"integer","minimum":1,"maximum":9007199254740991},"end":{"type":"integer","minimum":1,"maximum":9007199254740991}}),0,10000)},"required":["events"],"additionalProperties":False}),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -151,7 +169,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"4.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"5.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
