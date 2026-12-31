@@ -17,6 +17,14 @@ python3 -I -B pocket.py workflow - --run < examples/compare.json
 
 The example point forecast has mean absolute error 1, root mean squared error 1 and zero mean error. For host integration, launch `python3 -I -B /absolute/path/to/pocket.py mcp` over stdio. It exposes only the local computation gateways.
 
+## Create a matched study
+
+Run `python3 -I -B pocket.py study demo --lite` to generate a mobile report, a
+review checklist, an editable diagram and a task timeline from a synthetic
+release review. Omit `--lite` for editable Word and Excel files with the optional
+Office packages. See [the study guide](portable_study/README.md) for input
+examples, CI checks and the separate `study mcp` local server.
+
 ## Operate and verify
 
 - [Runtime guide, route counts, tests and limitations](reports/ULTRA-OFFLINE.md)

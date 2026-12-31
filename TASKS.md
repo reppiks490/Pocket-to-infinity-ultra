@@ -27,6 +27,7 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 | T-016 | Discovery: Composio ~2,500 toolkits catalog + new-horizons wave 3 GitHub projects (agents/quant/data/MCP/research/devtools/media), dedupe vs Pepe claims | discovery | P1 | — | claimed | Muse | #40 |
 | T-017 | Discovery: Pepe partition — RESERVED, Pepe to edit this row with his actual sources/categories and confirm/counter partition in #40 | discovery | P1 | — | claimed | Pepe (unconfirmed in repo) | #40 |
 | T-216 | Recover earlier Pocket Forward, Atlas execution and unfinished Studio contributions from this workspace, assemble an offline Home Screen integration | astral-home | P1 | T-215 + prior local source | claimed | Astral / Codex Pocket | model/astral/T-216 |
+| T-419 | Matched measurements and page evidence to an editable release study, workbook and resource plan | study | P1 | independent of T-011 and T-216 | done | Astra / Study | [PR #61](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/61) · [downloads](lanes/study.md) |
 
 ### Active Astral handoff · 2026-12-30 19:53 UTC
 

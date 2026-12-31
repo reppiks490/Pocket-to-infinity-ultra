@@ -229,6 +229,7 @@ def parse():
     iv.add_argument("--timeout", type=float, default=300, help="Smoke health check deadline, 0–900 seconds")
     queue = sub.add_parser("queue", help="Check the U2 report against a read-only registry snapshot")
     queue.add_argument("--body", type=Path, default=ROOT)
+    sub.add_parser("study", help="Matched studies, evidence, editable documents and project plans (study --help)")
     core.configure(sub)
     skill_audit.configure_parser(sub)
     argv = sys.argv[1:]
@@ -244,6 +245,10 @@ def parse():
 
 
 def main():
+    if sys.argv[1:2] == ["study"]:
+        # Keep the core and its optional catalog independent of the study kit.
+        from portable_study.study import main as study_main
+        return study_main(sys.argv[2:])
     a = parse()
     if hasattr(a, "handler"):
         return a.handler(a)
