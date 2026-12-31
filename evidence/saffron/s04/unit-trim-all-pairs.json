@@ -1,0 +1,445 @@
+{
+  "exact_pair_cases": 52,
+  "pins": {
+    "unit_trim.py": "c0fcdfdee3fb8e87bfc31dbc57ff441d7c112eaa63ea9514bd9f58d89c3722fe",
+    "weighted_trim.py": "b643b322ec9776f8dd20feb77873abca99253262e3501b3c2fb0e8d6932ae558"
+  },
+  "python": "3.12.16",
+  "refusals": [
+    {
+      "case": "below_absolute_zero",
+      "input_sha256": "3cddbe74fe6340252384727058e076ba217b0953af2b8e32130918bb5149672b",
+      "refusal": "Invalid input: invalid negative absolute measurement"
+    },
+    {
+      "case": "difference_normalized_denominator_exceeds_12",
+      "input_sha256": "9621d78aa0a47f9daf3921307fa1463b2f7e559baec6afbbed966d4afb91171f",
+      "refusal": "Invalid input: expected bounded decimal or rational string"
+    },
+    {
+      "case": "incompatible_units",
+      "input_sha256": "04088bff6f1d41f7d29815a641b2185e59739ac229ad4dad8bba7f9daf765e23",
+      "refusal": "Invalid input: unsupported or incompatible input unit"
+    }
+  ],
+  "results": [
+    {
+      "dimension": "temperature_absolute",
+      "expected": "300",
+      "input_sha256": "058910a6f0eb6cdee090ee8058fe44915059cacf00b1d2e3a29f868bd64b145b",
+      "output_sha256": "bd0a6f3a5132eac43097bc205705d98a4cc366a3902b5085f0cf1af7174ff171",
+      "source": "K",
+      "target": "K"
+    },
+    {
+      "dimension": "temperature_absolute",
+      "expected": "537/20",
+      "input_sha256": "a1f49629b48de65efaea9cf883bf7715184c968695b041c45ef66638b3ce9071",
+      "output_sha256": "43468e15b241885c94f505a5f9e8e558bc81acdbf3c5106b4eb209a1ce1a103b",
+      "source": "K",
+      "target": "C"
+    },
+    {
+      "dimension": "temperature_absolute",
+      "expected": "8033/100",
+      "input_sha256": "cb4dd1ae08de6c30ebb57789f5a76f090f1f8f47e9b6af743b92640cf5bf737d",
+      "output_sha256": "13f30c8635d8777daa4da2ca3471a9162d7fe219d788e510ef70124cb6eb6cbb",
+      "source": "K",
+      "target": "F"
+    },
+    {
+      "dimension": "temperature_absolute",
+      "expected": "300",
+      "input_sha256": "d93c91b9637559e5c081bf6ac68e0a555f9ccbe73d0024cfa200f10ba1a6ebb5",
+      "output_sha256": "65eb29b7df974020ac1fb2924e5c4d9655038aca8fcfee5e9bbb27847bcc4cc8",
+      "source": "C",
+      "target": "K"
+    },
+    {
+      "dimension": "temperature_absolute",
+      "expected": "537/20",
+      "input_sha256": "288d41f88a247483cd725744c4c6abf769f4b583806aae81b62f3f26eef378ed",
+      "output_sha256": "06f214b869466e0dda0b2caa4cde71c0cbdeaab8a4dca778b75cc6b7d928581b",
+      "source": "C",
+      "target": "C"
+    },
+    {
+      "dimension": "temperature_absolute",
+      "expected": "8033/100",
+      "input_sha256": "3623550703f95c66a8b52c45c97ae4fc981862a049cf2b1975de5758aefe7568",
+      "output_sha256": "ce560b02638fcaba50cd967fc1e1f6f6a50720500bc85656078e27197477d24b",
+      "source": "C",
+      "target": "F"
+    },
+    {
+      "dimension": "temperature_absolute",
+      "expected": "300",
+      "input_sha256": "6b4c50005f05bada731599eccc9f9cc566ee31f585e0c725a0806300773c7d61",
+      "output_sha256": "2dbb7b81e12b06981dd959766128d8a81303d8a271374b7a47d3ba852e12970c",
+      "source": "F",
+      "target": "K"
+    },
+    {
+      "dimension": "temperature_absolute",
+      "expected": "537/20",
+      "input_sha256": "4e2cf723f27d3ee9dc9969794dcc578d25fc6603c2524edb8c1bbd35f809cc3f",
+      "output_sha256": "7c7b1f2a52d05dcd925fa1f12adfd34ff00c543565cee892ca18463b8ecee17c",
+      "source": "F",
+      "target": "C"
+    },
+    {
+      "dimension": "temperature_absolute",
+      "expected": "8033/100",
+      "input_sha256": "c51c4227132b726f898e4600bb945859efd5d72fa2b890b6b44a1d31f38a589a",
+      "output_sha256": "17cc4cd3ae4fce27803f041584f712e6e074f73e59a4402677fa66e037c0f0f8",
+      "source": "F",
+      "target": "F"
+    },
+    {
+      "dimension": "temperature_difference",
+      "expected": "-9/5",
+      "input_sha256": "16a71a47292f3daee74fe9e668adc7bf94dbdb05728a97e638bf506198626875",
+      "output_sha256": "782a254f24b664c35efcab304a9e49b9d4eba68b3b2deb9eea2c85e3daf7f420",
+      "source": "K",
+      "target": "K"
+    },
+    {
+      "dimension": "temperature_difference",
+      "expected": "-9/5",
+      "input_sha256": "b826eaf45c9ceae1a5815d0d4b5d9fc2716d4a9765955636a528993c984bdc50",
+      "output_sha256": "44acbd124a14eb6ea7c1c881f5547f2056848a216baaf31518baf18fc9545faf",
+      "source": "K",
+      "target": "C"
+    },
+    {
+      "dimension": "temperature_difference",
+      "expected": "-81/25",
+      "input_sha256": "558c1072698456fd8a3bd9eeeb20ba6665724798560708e6457f2145d0c98251",
+      "output_sha256": "4983555f4bd598161c8630f3e37fa51b86b732caaa95a6be106eaa65dc4f6912",
+      "source": "K",
+      "target": "F"
+    },
+    {
+      "dimension": "temperature_difference",
+      "expected": "-9/5",
+      "input_sha256": "4dc2947532f0287c469d6beefc0361a84e479ae7fed17c97d583a72bddfec2c9",
+      "output_sha256": "f1ad018e13cb27421271d7e0db5d85f2868b32dbc3829088c9450df77c78d924",
+      "source": "C",
+      "target": "K"
+    },
+    {
+      "dimension": "temperature_difference",
+      "expected": "-9/5",
+      "input_sha256": "9f7875335450eecea4db8ede46c65375a7b24e66220a4becb2e190b6ba30d2cf",
+      "output_sha256": "2104c0e45f71d78fa7fcfa2eb495bc33fd26dc56b97ca00d04e620222cb57c3a",
+      "source": "C",
+      "target": "C"
+    },
+    {
+      "dimension": "temperature_difference",
+      "expected": "-81/25",
+      "input_sha256": "d34bbb34c87bd12c7de102394a13a32196636d4c92ab828f304154afb5ee550d",
+      "output_sha256": "fd7c4fe8e18dca25ee9d2fbe58eae4d6da6e0d327d68cc2b1fbac83bad6bd9d5",
+      "source": "C",
+      "target": "F"
+    },
+    {
+      "dimension": "temperature_difference",
+      "expected": "-9/5",
+      "input_sha256": "a91d13ac863e7b0f432e9f4d81ff2e66a6382c49817dec60e135bb3a18024f96",
+      "output_sha256": "b738afb38c6ae2cd401f314fb11f8598cd0af492f64bed39e521056585640ebb",
+      "source": "F",
+      "target": "K"
+    },
+    {
+      "dimension": "temperature_difference",
+      "expected": "-9/5",
+      "input_sha256": "6e4f5604f04d45f3dbf46895192c3ccd4d49355f60f7edd345dd3d705cfdcad7",
+      "output_sha256": "f356ea2518eb2d7e0045ecaa80b6b1e5281d48e536056ca73f63bb2335ff23b2",
+      "source": "F",
+      "target": "C"
+    },
+    {
+      "dimension": "temperature_difference",
+      "expected": "-81/25",
+      "input_sha256": "562fbf002e27d08f2f2f152da15738e684ba111666dfde1d7087be0d0a56123e",
+      "output_sha256": "617a6e203b6ddc1ff015b361e8e270e15e83dd9f86179978202ef0b87f445de2",
+      "source": "F",
+      "target": "F"
+    },
+    {
+      "dimension": "length",
+      "expected": "1",
+      "input_sha256": "179394d1d6dbff83ebca2676ac847c276fd1eea7569b39df2b4cb4532c4d04a4",
+      "output_sha256": "eef467340648d26c59f4a2ac25bf951201931514d8453138d009b5fc776c3ef2",
+      "source": "m",
+      "target": "m"
+    },
+    {
+      "dimension": "length",
+      "expected": "100",
+      "input_sha256": "3424814767e142c47457d1e7b5f8df9a8e31a3d19288100e8d6a07a479e84608",
+      "output_sha256": "6242419733d48c06d235bdbc21f18b54745f621590ea225dddc8a6dd7981eb7f",
+      "source": "m",
+      "target": "cm"
+    },
+    {
+      "dimension": "length",
+      "expected": "1000",
+      "input_sha256": "631bd23675f0f51ea663ec6a4c2fe777955ee92e94f225568c1996f3bcd1248d",
+      "output_sha256": "38fdbd3a524e00ce4309213f2b041afe3574c3a1443b7ba033c037addb6f5ce1",
+      "source": "m",
+      "target": "mm"
+    },
+    {
+      "dimension": "length",
+      "expected": "1/1000",
+      "input_sha256": "fa51b3be7675f0633f41be2622307d829bdafce31399df3df724658c4ea80044",
+      "output_sha256": "4efa9e63a23ccd342e52acc57b0db6f77bc3886f0f50d8445df95eb0363427d1",
+      "source": "m",
+      "target": "km"
+    },
+    {
+      "dimension": "length",
+      "expected": "5000/127",
+      "input_sha256": "9d3ffe7827a93e814fd5e5b9c036231de6b0938725ac0f2bf176ce11869ec97e",
+      "output_sha256": "deea1e6e43ed269fba201636e8307196645aa5930375887d794bcc24856b60f6",
+      "source": "m",
+      "target": "in"
+    },
+    {
+      "dimension": "length",
+      "expected": "1",
+      "input_sha256": "ade6a17217e055e0be9054d12d802643e45ae5ccb40f318575aba665f00549ff",
+      "output_sha256": "b42202df3efbbe39f6654c30e4f844c4de46417f884ff5ebdb84b4151ecb35bb",
+      "source": "cm",
+      "target": "m"
+    },
+    {
+      "dimension": "length",
+      "expected": "100",
+      "input_sha256": "bba9512888cb03b5fef10494209aa3da4a654f0e06e09d43b7a16c516a4a40d2",
+      "output_sha256": "82548e1f852da021c1f641a3b356a85a289464be59e76723e2c9afa75c070a6b",
+      "source": "cm",
+      "target": "cm"
+    },
+    {
+      "dimension": "length",
+      "expected": "1000",
+      "input_sha256": "03c5cd57cd4722e322fad51c29a9510fbc702c5d0dd6338e88b85c0dbbb7b39c",
+      "output_sha256": "0ad90fb9b9eb25243ecc38310bb58aefcc83545b49419f6863d17089fb5c6561",
+      "source": "cm",
+      "target": "mm"
+    },
+    {
+      "dimension": "length",
+      "expected": "1/1000",
+      "input_sha256": "5989b63e29a52fa63cbf9b4158895dee0015111c40e6b3e69852bac7a7a387a8",
+      "output_sha256": "ff83fa638abf6ae45fe33c9ecad1104e975177f7d1f415999434166df921ad30",
+      "source": "cm",
+      "target": "km"
+    },
+    {
+      "dimension": "length",
+      "expected": "5000/127",
+      "input_sha256": "0c45f69b4ce5f01172c95ea6f078373facc25a046ecbcaf79e2451f6141562dc",
+      "output_sha256": "74e056bcd04377a0996b8bfb316b8ef86386bb22c4ad273e6a81644bdbe84e53",
+      "source": "cm",
+      "target": "in"
+    },
+    {
+      "dimension": "length",
+      "expected": "1",
+      "input_sha256": "f390d666d2aff9e0545e09f9e72de1e045406454a5cd160f0591453f121f0206",
+      "output_sha256": "fb4c96af0cc70046050c4ccf9a44cdc2a30a0271c0d5d817d6d5929bd30f9bbd",
+      "source": "mm",
+      "target": "m"
+    },
+    {
+      "dimension": "length",
+      "expected": "100",
+      "input_sha256": "f78f523855f697cb60079ccf4ac34d2bede1aa1bbe907909c238146bac954115",
+      "output_sha256": "903b8365acaa4c8a8da5e67231b8038d99e2aac84039b45fca2a06546f22f77a",
+      "source": "mm",
+      "target": "cm"
+    },
+    {
+      "dimension": "length",
+      "expected": "1000",
+      "input_sha256": "e288cbd0b1ca1d5d7f4892c933b98b8e52a3b4507502bbabb0923947b2134fe4",
+      "output_sha256": "4cf94792b4c4d62a5a849f3c9f57eab28d1191db3950ae87186e9d986c07de0e",
+      "source": "mm",
+      "target": "mm"
+    },
+    {
+      "dimension": "length",
+      "expected": "1/1000",
+      "input_sha256": "37ab0d8fb6f9007dd12183e451082749144d7df4bfeb19afa096691ec766e7e3",
+      "output_sha256": "e4e061c2fd079f5d01de94aec7d4b5b480afec73878796007c961b914c6f0231",
+      "source": "mm",
+      "target": "km"
+    },
+    {
+      "dimension": "length",
+      "expected": "5000/127",
+      "input_sha256": "9767cc5d04bcc02c152df58061308fcdac149bf07a42a9eabce82752650abc7b",
+      "output_sha256": "e782b3c8c331ab4f9561c52bb04a75c03f4b231b2eb3e2b45131d54479712caa",
+      "source": "mm",
+      "target": "in"
+    },
+    {
+      "dimension": "length",
+      "expected": "1",
+      "input_sha256": "43d940294cfd8c6560259a84ba6ad519a92a68b881f89ecb66f01d541932f7d3",
+      "output_sha256": "cdd5a786e877499b173dedb34f9be93d9a3db7500a82c17d3babf89cfeb7c57c",
+      "source": "km",
+      "target": "m"
+    },
+    {
+      "dimension": "length",
+      "expected": "100",
+      "input_sha256": "3dbd79a1b9c905cf4613af26cd63af58feb408fc3c2764f95507a0ea95ac0d92",
+      "output_sha256": "6a437b1873e9501934443466113d44b1e52a56fb6bbc69c130a8a6e5a0411ba5",
+      "source": "km",
+      "target": "cm"
+    },
+    {
+      "dimension": "length",
+      "expected": "1000",
+      "input_sha256": "d74ad9af4ca3a4c34b7770ddb6964142e8cedd1acd297944cefc8a8a0ca524c1",
+      "output_sha256": "84762ed64cf2903b1e28a798c0a563ff7c7671ff4bd0e5c0f613a600af74740d",
+      "source": "km",
+      "target": "mm"
+    },
+    {
+      "dimension": "length",
+      "expected": "1/1000",
+      "input_sha256": "2006d0660e08f84b12c3f8984998244fc55192b92045a19e90b33d9cae8dc8e0",
+      "output_sha256": "fd8eba797458bbe2663ca2c899b21811b4fafdedb8b40cc6b8c8d7d2a103eea7",
+      "source": "km",
+      "target": "km"
+    },
+    {
+      "dimension": "length",
+      "expected": "5000/127",
+      "input_sha256": "37ad69e192be7db0b3d4ce84d1143f753f85a3c02807430254fbbbabf165400f",
+      "output_sha256": "58224797bfce70779c19901a9bdc5ac5abcc8662126df1051f72f978dbd7883c",
+      "source": "km",
+      "target": "in"
+    },
+    {
+      "dimension": "length",
+      "expected": "1",
+      "input_sha256": "760c33ae36219ca413721aff3fa9823a74d5b69aab0447fd965df66582e52312",
+      "output_sha256": "8dcdc7c8b0e55b460adfd6114c3ea7e25d15885d8388f459134fa14d9eeca529",
+      "source": "in",
+      "target": "m"
+    },
+    {
+      "dimension": "length",
+      "expected": "100",
+      "input_sha256": "63309afee0e2bdda52a695cf39124d3549b9e0205952a38fea4b583ee22ef648",
+      "output_sha256": "bb4b5eb6284e2b24f5d2666896caf4e7146b6dcb060709c990ddfda7d10d3fb2",
+      "source": "in",
+      "target": "cm"
+    },
+    {
+      "dimension": "length",
+      "expected": "1000",
+      "input_sha256": "8798185c44291763cabada5941a1bf9d198bc1e60ca90a3f0a6abc141ef796f6",
+      "output_sha256": "b6b58767908a8b285b31d888a9461407c06cf74bc023d3d254e4f28e9358d6b1",
+      "source": "in",
+      "target": "mm"
+    },
+    {
+      "dimension": "length",
+      "expected": "1/1000",
+      "input_sha256": "2e02fc14423c4e57578a29355be8231a34fb0bd0965267e07f8ab456f29149ad",
+      "output_sha256": "a8e87b98c231da70c33cdae225dd42bcc355bece6e4ee8b82d33396b58b6e1e2",
+      "source": "in",
+      "target": "km"
+    },
+    {
+      "dimension": "length",
+      "expected": "5000/127",
+      "input_sha256": "689c15ab1f9267ee1a417c15d69b2834993462407c910475deb5419df360bf7e",
+      "output_sha256": "b0e16fb0188bf5f7a098910210cd9a777221e09781a1e471088f02929b8c3780",
+      "source": "in",
+      "target": "in"
+    },
+    {
+      "dimension": "mass",
+      "expected": "1",
+      "input_sha256": "1d46825b0ba7339e0b124708e8e166daa62d6cef88916acf6523fc1cf18d8493",
+      "output_sha256": "d5a75d69ffcca98b7fc5319830bcd3a8bbe692355ec6964d9c2f05fa35cc8769",
+      "source": "kg",
+      "target": "kg"
+    },
+    {
+      "dimension": "mass",
+      "expected": "1000",
+      "input_sha256": "8e681316b116be5d70d18979d774dd67c9b05d3523b7966f7f95755cff2e4971",
+      "output_sha256": "9f034ceb1294f0be736cd2bb431cac9e55f1527b1eee252aaef5650003904692",
+      "source": "kg",
+      "target": "g"
+    },
+    {
+      "dimension": "mass",
+      "expected": "1000000",
+      "input_sha256": "63558db30ad9f85c739c6bc9f7d27b27cc31c6e18739f008e9e5bf94e5f34c93",
+      "output_sha256": "85ed378ce0b7835067dfae8239b9922e604091e7f086a0d14ee35e765d4167df",
+      "source": "kg",
+      "target": "mg"
+    },
+    {
+      "dimension": "mass",
+      "expected": "1",
+      "input_sha256": "a016e087693405f5177f8fc360474a22a65cac1130ea98da2f4d240f9ff873fd",
+      "output_sha256": "07473cb6f8afe8bca84c834c330bc023e5b3c15bc3e097c875c79ad75606fcee",
+      "source": "g",
+      "target": "kg"
+    },
+    {
+      "dimension": "mass",
+      "expected": "1000",
+      "input_sha256": "17bc71fa2d8c039beed426e4a9733555e25aa9d9aff184347f109fbf7f189f05",
+      "output_sha256": "968ba929d0326c374e5a12395cc9d72bb9ac2d1f6bc6425dfa1993f79e2face4",
+      "source": "g",
+      "target": "g"
+    },
+    {
+      "dimension": "mass",
+      "expected": "1000000",
+      "input_sha256": "3f8a0d1cc466ca14624a7b8c830d9c764153c76ee06e0f5f39398d36756283e2",
+      "output_sha256": "640c5aabbb667dad9b4b6f4ba26c24ed35de7596cf65c2622cb9453460ccbd0c",
+      "source": "g",
+      "target": "mg"
+    },
+    {
+      "dimension": "mass",
+      "expected": "1",
+      "input_sha256": "6412d4afb6b6c9532ede35f43df8a11879272ecad9cd6990c135d9e4c13faee9",
+      "output_sha256": "247eaa71af5f63c471f82b5b6da05374edfa3ff1d83475b96bf8bef96eedead6",
+      "source": "mg",
+      "target": "kg"
+    },
+    {
+      "dimension": "mass",
+      "expected": "1000",
+      "input_sha256": "6c0243b5196cb81288baba927e1fb9e03bf8b6123bb71e96b3d78138bd5d5606",
+      "output_sha256": "4e0e3d89408c28d0910bd7e4453cd4ecf95498e62febd5b1469e7de853e4d45e",
+      "source": "mg",
+      "target": "g"
+    },
+    {
+      "dimension": "mass",
+      "expected": "1000000",
+      "input_sha256": "d82caf37e5c5c30f6b89604469424958d56412a85872adf000e4bc05928f4ae9",
+      "output_sha256": "e19870b9c6e22479340cf2c920a92c610072da6e786d2dd92755e20e0791f18f",
+      "source": "mg",
+      "target": "mg"
+    }
+  ],
+  "scope": "actual isolated fixed source, exact known quantity unit pairs; no host or deployment",
+  "source_ref": "bb72985d8ea66a27f12a4560dae992ac181507bb"
+}
