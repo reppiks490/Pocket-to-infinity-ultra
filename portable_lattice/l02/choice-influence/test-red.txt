@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_each_side_possible_pair_impossible (__main__.Influence.test_each_side_possible_pair_impossible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "portable_lattice/l02/choice-influence/test_influence.py", line 82, in test_each_side_possible_pair_impossible
+    x=self.check(q);self.assertTrue(all(v['satisfying_combination_count']>0 for g in x['groups'] for v in g['sides'].values()))
+      ^^^^^^^^^^^^^
+  File "portable_lattice/l02/choice-influence/test_influence.py", line 59, in check
+    p=run(CLI,q);self.assertEqual((p.returncode,p.stderr),(0,b''),p.stderr);self.assertTrue(p.stdout,'missing group-choice influence receipt')
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'' is not true : missing group-choice influence receipt
+
+----------------------------------------------------------------------
+Ran 1 test in 0.399s
+
+FAILED (failures=1)
