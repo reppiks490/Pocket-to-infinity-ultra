@@ -62,6 +62,16 @@ def _read_tar(data,digest):
                 with stream:payload=stream.read(MAX_FILE_BYTES+1)
                 require(len(payload)==member.size,"fixture member byte count mismatch")
                 files[path]=payload
+            # tarfile may stop at the first zero header or tolerate a
+            # truncated end. A generated stream is closed only when the
+            # remaining input is aligned, contains both required zero
+            # blocks, and contains nothing but zero padding.
+            end=t.offset
+            require(0<=end<=len(data) and end%tarfile.BLOCKSIZE==0
+                    and len(data)%tarfile.BLOCKSIZE==0
+                    and len(data)-end>=2*tarfile.BLOCKSIZE
+                    and not any(memoryview(data)[end:]),
+                    "fixture tar stream not closed")
     except (OSError,tarfile.TarError,OverflowError):
         raise RestoreRefusal("invalid fixture tar") from None
     _no_prefix_conflict(files)
