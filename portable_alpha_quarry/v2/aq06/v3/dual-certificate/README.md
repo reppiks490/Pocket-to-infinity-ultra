@@ -1,0 +1,19 @@
+# AQ06 V3-B · Independent integer primal/dual assignment certificate
+Offline synthetic unit-demand minimum-cost assignment with explicit upper-bound resource capacities. This is a fixed **verifier of a caller-supplied certificate**, not a general certificate generator, solver, schedule, allocation action, signature, or financial tool.
+
+```sh
+python -B dual_certificate.py < example.json
+python -B test_dual_certificate.py
+```
+
+Input is strict typed JSON {operation:"verify_dual", problem:{costs,capacities}, certificate:{schema:"aq06.integer-primal-dual.v1",problem_sha256,columns,row_potentials,resource_multipliers,declared_cost}}. Canonical SHA-256 binds exact problem (sorted keys, ASCII escapes, compact separators), not author/authenticity. Columns zero-based, one per row. Cost integers signed ±1e9; null means forbidden. Same bounded problem as prior AQ06 DP: 1–12 rows,1–8 columns, capacities each 0–12 and total <=16. Integer row potentials unrestricted in sign within ±1e12; resource multipliers nonpositive within same magnitude. 262144 byte input; strict integer types (no bool/float), duplicate keys/nonfinite refused.
+
+### Exact proof
+For minimization with each row assigned exactly once and column use at most capacity, feasible dual variables are row value y_i unrestricted, resource multiplier b_j <= 0, and y_i+b_j <= c_ij for every allowed edge. Forbidden edges have no primal variables, no inequality. For any feasible assignment x,
+`sum c_ij x_ij >= sum_i y_i + sum_j b_j * used_j >= sum_i y_i + sum_j b_j * capacity_j`
+because b_j <= 0 and used_j <= capacity_j. If the supplied feasible assignment reaches this lower bound it is globally optimal for the stated exact objective. The verifier checks all allowed edges (including zero-capacity resources), primal edge/capacity feasibility, exact declared cost, tight used edges, b_j*(capacity_j-used_j)=0, exact objective equality. Output includes exact slacks (null for forbidden), counts, capacities, integer primal/dual and gap=0. No call to DP or exhaustive enumeration in verifier. Time O(n*m) for mathematical checks, excluding serialization and hashing (also bounded). It is not a certificate of lexicographic tie break, uniqueness, all solutions, or infeasibility; both tied candidates can be accepted. Prior V3-A keeps exhaustive canonical tie and Hall witness verification for its smaller domain. Refuses invalid certificates with specific first violation; refusal does not prove problem infeasible.
+
+### Beyond exhaustive cap
+The fixed example has 12 rows × 8 columns, nominal Cartesian domain 68,719,476,736 tuples (not all feasible, not enumerated), far beyond V3-A cap 65,536. Explicit construction in test file sets selected edges tight, nonselected allowed edges with positive slack, negative multipliers only saturated/zero-capacity resources; evaluates 80 allowed-edge inequalities, 16 forbidden edges, 12 selected edges. Certified exact objective -36, dual -36, used [2,2,2,2,2,2,0,0] with remaining [0,0,0,0,0,0,2,0]. Supplemental actual read-only fixed CLI controls at pinned V3-A #90 head: exhaustive certify refused on cap while original reviewed DP returned optimum -36. comparison-evidence.json records those two separate invocations; verifier uses neither. No speedup claim from comparing incompatible runs.
+
+Seven actual test methods, 55 CLI invocations per green run including 30 newly seeded small independently enumerated optimum cases; negative costs, ties/noncanonical certificate accepted, unused/zero capacity, unselected violated edge, selected slack, negative multiplier on unused capacity, sign, forbidden edge, hash and schema tamper, strict bounds. TDD baseline verify_dual request refused on old V3-A CLI; implemented new verifier and green. CPython 3.12.16 Linux fixed in-memory execution due read-only worker. No physical extraction/other-host claim. Exit 0 valid objective proof; exit 2 invalid input/certificate.

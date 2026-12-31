@@ -1,0 +1,113 @@
+{
+  "operation": "cost_sensitivity",
+  "problem": {
+    "costs": [
+      [
+        -5,
+        -2,
+        null
+      ],
+      [
+        -4,
+        0,
+        -1
+      ]
+    ],
+    "capacities": [
+      1,
+      1,
+      1
+    ]
+  },
+  "certificate": {
+    "schema": "aq06.integer-primal-dual.v1",
+    "problem_sha256": "6295918aa0145eba9c5849fafa4415f82c9e3833b95533bb786d7d20158ac410",
+    "columns": [
+      1,
+      0
+    ],
+    "row_potentials": [
+      -2,
+      -1
+    ],
+    "resource_multipliers": [
+      -3,
+      0,
+      0
+    ],
+    "declared_cost": -6
+  },
+  "scenarios": [
+    {
+      "id": "raise_unselected",
+      "baseline_problem_sha256": "6295918aa0145eba9c5849fafa4415f82c9e3833b95533bb786d7d20158ac410",
+      "baseline_certificate_sha256": "f0cdc58e97fc1b6705476fcd874b0be23c098fe1805844967874c6001e6210f2",
+      "changes": [
+        {
+          "row": 0,
+          "column": 0,
+          "old_cost": -5,
+          "new_cost": -4
+        }
+      ]
+    },
+    {
+      "id": "new_allowed",
+      "baseline_problem_sha256": "6295918aa0145eba9c5849fafa4415f82c9e3833b95533bb786d7d20158ac410",
+      "baseline_certificate_sha256": "f0cdc58e97fc1b6705476fcd874b0be23c098fe1805844967874c6001e6210f2",
+      "changes": [
+        {
+          "row": 0,
+          "column": 2,
+          "old_cost": null,
+          "new_cost": -2
+        }
+      ]
+    },
+    {
+      "id": "decrease_selected",
+      "baseline_problem_sha256": "6295918aa0145eba9c5849fafa4415f82c9e3833b95533bb786d7d20158ac410",
+      "baseline_certificate_sha256": "f0cdc58e97fc1b6705476fcd874b0be23c098fe1805844967874c6001e6210f2",
+      "changes": [
+        {
+          "row": 0,
+          "column": 1,
+          "old_cost": -2,
+          "new_cost": -3
+        }
+      ]
+    },
+    {
+      "id": "remove_selected",
+      "baseline_problem_sha256": "6295918aa0145eba9c5849fafa4415f82c9e3833b95533bb786d7d20158ac410",
+      "baseline_certificate_sha256": "f0cdc58e97fc1b6705476fcd874b0be23c098fe1805844967874c6001e6210f2",
+      "changes": [
+        {
+          "row": 0,
+          "column": 1,
+          "old_cost": -2,
+          "new_cost": null
+        }
+      ]
+    },
+    {
+      "id": "offset",
+      "baseline_problem_sha256": "6295918aa0145eba9c5849fafa4415f82c9e3833b95533bb786d7d20158ac410",
+      "baseline_certificate_sha256": "f0cdc58e97fc1b6705476fcd874b0be23c098fe1805844967874c6001e6210f2",
+      "changes": [
+        {
+          "row": 0,
+          "column": 1,
+          "old_cost": -2,
+          "new_cost": -1
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "old_cost": -4,
+          "new_cost": -5
+        }
+      ]
+    }
+  ]
+}

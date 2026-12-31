@@ -1,0 +1,69 @@
+{
+  "schema": "aq06.v3b.fixed-comparison.v1",
+  "case": "example.json",
+  "prior_commit": "a2efdbada6201c9cb5686fffda6efabb4d73eb0c",
+  "prior_exhaustive": {
+    "path": "portable_alpha_quarry/v2/aq06/v3/certificate.py",
+    "sha256": "05bef973c36de2182e3316b7875c85f5238cb82a204f5b3c2ccbca0e1e550543",
+    "request_operation": "certify",
+    "exit": 2,
+    "output": {
+      "error": "invalid_request"
+    },
+    "scope": "V3-A expected refusal above 65536 candidate tuples"
+  },
+  "prior_dp": {
+    "path": "portable_alpha_quarry/v2/aq06/v3/capacitated.py",
+    "sha256": "26ff49db4f84e6a7097d4cf1515c4ecd5fc441576368d9af21df90f377b28123",
+    "exit": 0,
+    "output": {
+      "status": "optimal",
+      "cost": -36,
+      "columns": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5
+      ],
+      "used_capacities": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      "remaining_capacities": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    }
+  },
+  "new_verifier": {
+    "candidate_tuple_count": 68719476736,
+    "allowed_edge_checks": 80,
+    "forbidden_edges": 16,
+    "primal_objective": -36,
+    "dual_objective": -36,
+    "duality_gap": 0,
+    "canonical_tie_certified": false
+  },
+  "supplemental_prior_cli_calls": 2,
+  "not_counted_in_new_suite": true
+}
