@@ -42,3 +42,40 @@ class DisplayRisk(unittest.TestCase):
             with self.subTest(name=name):
                 for r in self.results(name,[row(1,name)]):
                     self.assertEqual(r["status"],"DISCOVERY_ONLY");self.assertEqual(r["suggested_id"],1)
+
+    def test_unicode_line_and_paragraph_separators_never_suggest(self):
+        for ch in ("\u2028","\u2029"):
+            with self.subTest(cp=ord(ch)):
+                name="alpha"+ch+"beta"
+                self.assert_review(name,[row(1,name)])
+                self.assert_review("clean alias",[row(1,name,["clean alias"])])
+                self.assert_review("normal",[row(1,"normal",description="alpha"+ch+"beta")])
+
+    def test_separator_in_unknown_query_requires_review_before_prefix(self):
+        for ch in ("\u2028","\u2029"):
+            self.assert_review("calcu"+ch+"land",[row(1,"calculation landscape")])
+
+    def test_ordinary_nonbreaking_spaces_remain_discoverable(self):
+        for ch in ("\u00a0","\u202f"):
+            name="alpha"+ch+"beta"
+            for r in self.results(name,[row(1,name)]):
+                self.assertEqual(r["status"],"DISCOVERY_ONLY")
+                self.assertEqual(r["suggested_id"],1)
+
+    def test_old_separator_suggestion_receipt_does_not_replay(self):
+        import intent_receipt as receipt
+        name="alpha\u2028beta";rows=[row(1,name)]
+        # Exact prior receipt captured from the unchanged historical snapshot.
+        old={"schema":"pocket.intent-review/1","scope":"synthetic_advisory_replay_only",
+             "snapshot_sha256":"a3846f9ca6267d08cf27ebb90cc27e8b3a6f74aed7d9c522817581a20e99118d",
+             "query_sha256":"2a3cbecbbc1fd52bbc55b909afb6cf3fab80ade69ce0d314498de263f6b875a1",
+             "k":10,"prefix_review":False,
+             "result_sha256":"eecade0fadc6a70f1bda113226f1d2d1bec065470821c0761b2ef5acd5e8711c",
+             "result":{"status":"DISCOVERY_ONLY","suggested_id":1,"best_ties":1,
+                       "candidates":[{"id":1,"score":0,"reason":"exact_name","declared_state":"declared"}],
+                       "invocation_authorized":False,"scope":"advisory_supplied_descriptors_only"},
+             "invocation_authorized":False,"source_authenticity_verified":False}
+        current=receipt.capture(name,rows)
+        self.assertEqual(current["snapshot_sha256"],old["snapshot_sha256"])
+        self.assertEqual(receipt.verify(old,name,rows)["reason"],"RESULT_MISMATCH")
+        self.assertEqual(receipt.verify(current,name,rows)["status"],"REPLAY_MATCHED")

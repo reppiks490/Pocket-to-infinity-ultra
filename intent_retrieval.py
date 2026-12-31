@@ -20,7 +20,7 @@ STATES={"declared","unverified","blocked","quarantined","unknown"}
 # Preserve original identity and ordinary joiners/variation selectors.
 DISPLAY_REVIEW_CONTROLS=frozenset(
     "\u061c\u200b\u200e\u200f\u2060\ufeff"
-    "\u202a\u202b\u202c\u202d\u202e"
+    "\u2028\u2029\u202a\u202b\u202c\u202d\u202e"
     "\u2066\u2067\u2068\u2069"
 )
 def display_risk(value):
