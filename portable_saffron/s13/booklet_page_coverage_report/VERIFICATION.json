@@ -1,0 +1,37 @@
+{
+  "source_ref": "bd4f09f78e762ee46e3c1f030d00e9ba7be13562",
+  "pins": [
+    {
+      "name": "render_booklet_coverage.py",
+      "sha256": "b75e48cafd3f6d41f39f9bbd3395f390ecc651b00c75c85d96426fe7e1f280fc"
+    },
+    {
+      "name": "booklet_coverage.py",
+      "sha256": "7690794923dbd9edb9f7c30b40864e7f3a41bd608778f0e7451a51dc27d7dcb1"
+    },
+    {
+      "name": "booklet_sheet_plan.py",
+      "sha256": "1b2ca8adf1c54b85adebe89cc75708f44cdb259cf3ea0d37426afb5291474c3b"
+    },
+    {
+      "name": "test_booklet_report.py",
+      "sha256": "2eb86f4747193353dcf3c8ee0f64a089bba6f3b020ead57434f3d994ddcc22c4"
+    },
+    {
+      "name": "example.json",
+      "sha256": "b08cf8bd329dce7fe593fc0389f6b81f6892301647d9c9304d946bfa2d680508"
+    },
+    {
+      "name": "example.html",
+      "sha256": "858fa250b6533ac6361741c6a098efd6980777b9edbb6df3a8eebbd5f4cc9d5c"
+    }
+  ],
+  "runtime": "Python 3.12.16",
+  "red": "2 missing table errors and 1 refusal failure from empty stub",
+  "green": "3 methods; exact max256 original rows and256 slot rows, worked mixed and empty record set; escaped literal markup/title Unicode; 2 refusals and repeated HTML exact",
+  "commands": [
+    "python3 -m unittest test_booklet_report.py",
+    "python3 render_booklet_coverage.py < example.json"
+  ],
+  "limitations": "Source/static HTML only, no actual viewport, physical print, PDF or installed host."
+}
