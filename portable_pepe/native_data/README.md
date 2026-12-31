@@ -1,10 +1,10 @@
-# Pocket native data kit v7
+# Pocket native data kit v8
 
 ## Prior v3 baseline
 
 Fifteen fixed local productivity and arithmetic methods. Nine prior methods remain available, with six new methods: typed transpose, milestone date variance, exact unit allocation, first-occurrence citation ordering, supplied-observation degree-day aggregation, and prewrapped text pagination.
 
-Use existing Python 3.10+ and run all seven verification scripts in this folder. For tool discovery: `python -I -B native_data.py list`. For a supported authorized local MCP host: `python -I -B native_data.py mcp`.
+Use existing Python 3.10+ and run all eight verification scripts in this folder. For tool discovery: `python -I -B native_data.py list`. For a supported authorized local MCP host: `python -I -B native_data.py mcp`.
 
 No automatic installation, external API calls, credentials, arbitrary commands, or arbitrary tool dispatch. Local operation proof is not a claim of availability inside any free or paid AI account. Web v68 remains a separate published build.
 
@@ -21,3 +21,6 @@ From this directory, run `python -I -B verify_v4.py` along with the three prior 
 
 ## Native v7
 32 fixed local methods. Adds exact L03 supplied UTC-grid coverage, L09 half-open integer interval coverage, and L19 static coverage report from the actual two receipts. No source or timestamp verification beyond internal receipt consistency. Passed independent seeded integer-oracle comparisons with both CLI and stdio; output HTML and text hashes verified. L19 native call has the gateway 1 MiB input cap and does not attach the source CLI raw request hash. No deployment or installed host activation.
+
+## Native v8
+41 fixed local methods. Adds nine reviewed source operations: exact rational polynomial common factor; precedence-only business-day plan with CSV; literal rectangular paste preview and inverse; original silent clip/cue timing; exact record field rename; partial date claim comparison; observed gauge increments; two-revision literal anchors; static HTML from logical-page receipt. Actual CLI and stdio positives and refusals include inverse round trips and a pagination-to-HTML chain. No external provider availability, physical print certification, media processing, or installed-host activation. Existing web v68 and 226 separate legacy descriptors are unchanged; exact name overlap is zero.
