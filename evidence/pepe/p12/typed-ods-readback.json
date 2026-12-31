@@ -1,0 +1,70 @@
+{
+  "track": "P12",
+  "base": "daefae5d82e2f06337748607a132e0c2f0482b16",
+  "source": "portable_astral_ods_web/astral_ods_web_ops.py",
+  "source_blob": "54223e6b2f3993a74ba5a0213736941534b301ab",
+  "source_sha256": "11d87b9eea15ec54776dcf1e5d33b72bfe5a7c7098c1515fa5027dde80923fc6",
+  "input": {
+    "headers": [
+      "Item",
+      "Qty",
+      "Cost",
+      "Confirmed",
+      "Literal"
+    ],
+    "rows": [
+      [
+        "Café Ω",
+        0,
+        12.345,
+        false,
+        "=1+1"
+      ],
+      [
+        "Blue",
+        2,
+        -0.25,
+        true,
+        "  two spaces  "
+      ],
+      [
+        "Empty",
+        null,
+        null,
+        null,
+        ""
+      ],
+      [
+        "Null label",
+        1,
+        0,
+        false,
+        null
+      ]
+    ]
+  },
+  "result": {
+    "artifacts": 1,
+    "sha256": "65ddefc074c7e3891d9c1331fd9ffd09bf37d3d6fb8e73bf9930ee4e6929279f",
+    "rows": 4,
+    "columns": 5,
+    "numeric": 6,
+    "controls": {
+      "exact_types": 20,
+      "decimal_total": "12.095",
+      "fixed_members": 3,
+      "crc": true,
+      "literal_formula_text": true,
+      "unicode": true,
+      "no_formula_or_href": true,
+      "refusals": 4
+    }
+  },
+  "controls": [
+    "Duplicate headers",
+    "Wrong row width",
+    "Precision greater than 6 decimals",
+    "Non-finite number"
+  ],
+  "scope": "Existing staged ODS source, independent generated ZIP/XML readback only; no external archive or file retrieval, no original active content. No XLSX overlap or new route; ODS not live in v65."
+}
