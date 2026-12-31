@@ -1,0 +1,174 @@
+{
+  "before": [
+    {
+      "k": true,
+      "v": 0.0
+    },
+    {
+      "k": 1,
+      "v": null
+    },
+    {
+      "k": 1,
+      "v": null
+    },
+    {
+      "k": 1.0,
+      "v": -0.0
+    },
+    {
+      "k": "1"
+    }
+  ],
+  "key_fields": [
+    "k"
+  ],
+  "report": {
+    "added_rows": 4,
+    "duplicate_key_groups": 1,
+    "groups": [
+      {
+        "after_count": 1,
+        "after_residual": [
+          {
+            "count": 1,
+            "row": {
+              "k": "1",
+              "v": null
+            }
+          }
+        ],
+        "before_count": 1,
+        "before_residual": [
+          {
+            "count": 1,
+            "row": {
+              "k": "1"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after_present": true,
+            "after_value": null,
+            "before_present": false,
+            "field": "v"
+          }
+        ],
+        "key": [
+          "1"
+        ],
+        "status": "unique_changed",
+        "unchanged_count": 0
+      },
+      {
+        "after_count": 1,
+        "after_residual": [
+          {
+            "count": 1,
+            "row": {
+              "k": 1.0,
+              "v": 0.0
+            }
+          }
+        ],
+        "before_count": 1,
+        "before_residual": [
+          {
+            "count": 1,
+            "row": {
+              "k": 1.0,
+              "v": -0.0
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after_present": true,
+            "after_value": 0.0,
+            "before_present": true,
+            "before_value": -0.0,
+            "field": "v"
+          }
+        ],
+        "key": [
+          1.0
+        ],
+        "status": "unique_changed",
+        "unchanged_count": 0
+      },
+      {
+        "after_count": 2,
+        "after_residual": [
+          {
+            "count": 1,
+            "row": {
+              "k": 1
+            }
+          }
+        ],
+        "before_count": 2,
+        "before_residual": [
+          {
+            "count": 1,
+            "row": {
+              "k": 1,
+              "v": null
+            }
+          }
+        ],
+        "changes": [],
+        "key": [
+          1
+        ],
+        "status": "duplicate_delta",
+        "unchanged_count": 1
+      },
+      {
+        "after_count": 1,
+        "after_residual": [
+          {
+            "count": 1,
+            "row": {
+              "k": true,
+              "v": -0.0
+            }
+          }
+        ],
+        "before_count": 1,
+        "before_residual": [
+          {
+            "count": 1,
+            "row": {
+              "k": true,
+              "v": 0.0
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after_present": true,
+            "after_value": -0.0,
+            "before_present": true,
+            "before_value": 0.0,
+            "field": "v"
+          }
+        ],
+        "key": [
+          true
+        ],
+        "status": "unique_changed",
+        "unchanged_count": 0
+      }
+    ],
+    "key_fields": [
+      "k"
+    ],
+    "removed_rows": 4,
+    "rows_after": 5,
+    "rows_before": 5,
+    "schema": "pocket.lattice.l02.keyed_multiset_delta.v1",
+    "unchanged_rows": 1,
+    "unique_changed_groups": 3
+  }
+}
