@@ -1,0 +1,74 @@
+{
+  "observed_utc": "2026-12-31T03:52:29Z",
+  "question": "Meaning of forest area and forest-area share indicators",
+  "sources": [
+    {
+      "indicator": "AG.LND.FRST.K2",
+      "url": "https://api.worldbank.org/v2/indicator/AG.LND.FRST.K2?format=json",
+      "provider": "api.worldbank.org",
+      "result_sha256": "e102faf74f739a90b2dbd04480ab64faa37af04eb2ae95ea8f4b63be6eeb2ed3",
+      "name": "Forest area (sq. km)",
+      "reported_unit": "",
+      "dataset": {
+        "id": "2",
+        "value": "World Development Indicators"
+      },
+      "provider_source": "FAOSTAT"
+    },
+    {
+      "indicator": "AG.LND.TOTL.K2",
+      "url": "https://api.worldbank.org/v2/indicator/AG.LND.TOTL.K2?format=json",
+      "provider": "api.worldbank.org",
+      "result_sha256": "e375f5f0d647c1ce26ba92d548845654bb59218c936caa85a817e78f9b88b217",
+      "name": "Land area (sq. km)",
+      "reported_unit": "",
+      "dataset": {
+        "id": "2",
+        "value": "World Development Indicators"
+      },
+      "provider_source": "FAOSTAT"
+    },
+    {
+      "indicator": "AG.LND.FRST.ZS",
+      "url": "https://api.worldbank.org/v2/indicator/AG.LND.FRST.ZS?format=json",
+      "provider": "api.worldbank.org",
+      "result_sha256": "43417b09184effe4d67e5d317ea767e96560565c886e674cefa7beb433308f82",
+      "name": "Forest area (% of land area)",
+      "reported_unit": "",
+      "dataset": {
+        "id": "2",
+        "value": "World Development Indicators"
+      },
+      "provider_source": "FAOSTAT"
+    }
+  ],
+  "checks": {
+    "identity": true,
+    "unit_blank": true,
+    "same_dataset": true,
+    "synthetic_example": true,
+    "invalid_denominator_and_range": true
+  },
+  "synthetic_example": {
+    "status": "EXECUTED",
+    "numerator": "250000",
+    "denominator": "10000",
+    "example_percent": 25
+  },
+  "synthetic_refusals": [
+    {
+      "status": "REFUSED"
+    },
+    {
+      "status": "REFUSED"
+    }
+  ],
+  "artifact": {
+    "name": "report.docx",
+    "bytes": 3605,
+    "sha256": "2d1b94b787c3b1b84e2d85c5c2c18075533d605069c2bb2fe2d090078dd3d474",
+    "base64": "UEsDBBQAAAAAAAAAISg2V97cGAEAABgBAAALAAAAX3JlbHMvLnJlbHM8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PjxSZWxhdGlvbnNoaXBzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L3JlbGF0aW9uc2hpcHMiPjxSZWxhdGlvbnNoaXAgSWQ9InJJZDEiIFR5cGU9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMvb2ZmaWNlRG9jdW1lbnQiIFRhcmdldD0id29yZC9kb2N1bWVudC54bWwiLz48L1JlbGF0aW9uc2hpcHM+UEsDBBQAAAAAAAAAISiq5AVVCQoAAAkKAAARAAAAd29yZC9kb2N1bWVudC54bWw8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/Pjx3OmRvY3VtZW50IHhtbG5zOnc9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy93b3JkcHJvY2Vzc2luZ21sLzIwMDYvbWFpbiI+PHc6Ym9keT48dzpwPjx3OnBQcj48dzpzcGFjaW5nIHc6YWZ0ZXI9IjE4MCIgdzpsaW5lPSIzMTAiLz48L3c6cFByPjx3OnI+PHc6clByPjx3OmIvPjx3OmNvbG9yIHc6dmFsPSIxMjNDNTUiLz48dzpzeiB3OnZhbD0iNDgiLz48L3c6clByPjx3OnQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+Rm9yZXN0IGFyZWEgYW5kIHNoYXJlOiB1bml0IGFuZCBkZW5vbWluYXRvciBjb250cm9sczwvdzp0PjwvdzpyPjwvdzpwPjx3OnA+PHc6cFByPjx3OnNwYWNpbmcgdzphZnRlcj0iMTgwIiB3OmxpbmU9IjMxMCIvPjwvdzpwUHI+PHc6cj48dzpyUHI+PHc6Y29sb3Igdzp2YWw9IjEwNkU2NiIvPjx3OnN6IHc6dmFsPSIyMiIvPjwvdzpyUHI+PHc6dCB4bWw6c3BhY2U9InByZXNlcnZlIj5Qb2NrZXQgT3BlbiBTY2llbmNlIExhYjwvdzp0PjwvdzpyPjwvdzpwPjx3OnA+PHc6cFByPjx3OnNwYWNpbmcgdzphZnRlcj0iMTgwIiB3OmxpbmU9IjMxMCIvPjwvdzpwUHI+PHc6cj48dzpyUHI+PHc6Y29sb3Igdzp2YWw9IjIyMkYzQyIvPjx3OnN6IHc6dmFsPSIyMyIvPjwvdzpyUHI+PHc6dCB4bWw6c3BhY2U9InByZXNlcnZlIj5UaGUgV29ybGQgRGV2ZWxvcG1lbnQgSW5kaWNhdG9ycyBkYXRhc2V0IHB1Ymxpc2hlcyBmb3Jlc3QgYXJlYSBhcyBzcXVhcmUga2lsb21ldHJlcywgbGFuZCBhcmVhIGFzIHNxdWFyZSBraWxvbWV0cmVzLCBhbmQgZm9yZXN0IHNoYXJlIGFzIGEgcGVyY2VudGFnZSBvZiBsYW5kIGFyZWEuIFRoZSBwcm92aWRlciYjeDI3O3MgZXhwbGljaXQgdW5pdCBmaWVsZCBpcyBibGFuayBmb3IgYWxsIHRocmVlOyB0aGUgdW5pdHMgYXJlIGluIGluZGljYXRvciBsYWJlbHMuPC93OnQ+PC93OnI+PC93OnA+PHc6cD48dzpwUHI+PHc6c3BhY2luZyB3OmFmdGVyPSIxODAiIHc6bGluZT0iMzEwIi8+PC93OnBQcj48dzpyPjx3OnJQcj48dzpjb2xvciB3OnZhbD0iMjIyRjNDIi8+PHc6c3ogdzp2YWw9IjIzIi8+PC93OnJQcj48dzp0IHhtbDpzcGFjZT0icHJlc2VydmUiPkZvcmVzdCBhcmVhIGluY2x1ZGVzIHF1YWxpZnlpbmcgbmF0dXJhbC9wbGFudGVkIHRyZWUgc3RhbmRzIGFuZCBleGNsdWRlcyBhZ3JpY3VsdHVyYWwgdHJlZSBzdGFuZHMgYW5kIHVyYmFuIGdhcmRlbnMuIExhbmQgYXJlYSBleGNsdWRlcyBpbmxhbmQgd2F0ZXIgYm9kaWVzIGFuZCBvZmZzaG9yZSBjbGFpbXMuIFVzZSBtYXRjaGVkIGdlb2dyYXBoeSwgZGF0ZSwgYW5kIHNvdXJjZSBkZWZpbml0aW9ucyBiZWZvcmUgY2FsY3VsYXRpbmcgYSByYXRpby48L3c6dD48L3c6cj48L3c6cD48dzpwPjx3OnBQcj48dzpzcGFjaW5nIHc6YWZ0ZXI9IjE4MCIgdzpsaW5lPSIzMTAiLz48L3c6cFByPjx3OnI+PHc6clByPjx3OmNvbG9yIHc6dmFsPSIyMjJGM0MiLz48dzpzeiB3OnZhbD0iMjMiLz48L3c6clByPjx3OnQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+U3ludGhldGljIGNhbGN1bGF0aW9uIG9ubHk6IDIsNTAwIHNxIGttIGZvcmVzdCAvIDEwLDAwMCBzcSBrbSBsYW5kID0gMjUlLiBaZXJvIGRlbm9taW5hdG9yIGFuZCBmb3Jlc3QgbGFyZ2VyIHRoYW4gbGFuZCBhcmUgcmVqZWN0ZWQuIE5vIGNvdW50cnkgbWVhc3VyZW1lbnQgd2FzIHJldHJpZXZlZC48L3c6dD48L3c6cj48L3c6cD48dzpwPjx3OnBQcj48dzpzcGFjaW5nIHc6YWZ0ZXI9IjE4MCIgdzpsaW5lPSIzMTAiLz48L3c6cFByPjx3OnI+PHc6clByPjx3OmNvbG9yIHc6dmFsPSIyMjJGM0MiLz48dzpzeiB3OnZhbD0iMjMiLz48L3c6clByPjx3OnQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+QUcuTE5ELkZSU1QuSzI6IGh0dHBzOi8vYXBpLndvcmxkYmFuay5vcmcvdjIvaW5kaWNhdG9yL0FHLkxORC5GUlNULksyP2Zvcm1hdD1qc29uOyBvYnNlcnZlZCAyMDI2LTEyLTMxIFVUQy48L3c6dD48L3c6cj48L3c6cD48dzpwPjx3OnBQcj48dzpzcGFjaW5nIHc6YWZ0ZXI9IjE4MCIgdzpsaW5lPSIzMTAiLz48L3c6cFByPjx3OnI+PHc6clByPjx3OmNvbG9yIHc6dmFsPSIyMjJGM0MiLz48dzpzeiB3OnZhbD0iMjMiLz48L3c6clByPjx3OnQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+QUcuTE5ELlRPVEwuSzI6IGh0dHBzOi8vYXBpLndvcmxkYmFuay5vcmcvdjIvaW5kaWNhdG9yL0FHLkxORC5UT1RMLksyP2Zvcm1hdD1qc29uOyBvYnNlcnZlZCAyMDI2LTEyLTMxIFVUQy48L3c6dD48L3c6cj48L3c6cD48dzpwPjx3OnBQcj48dzpzcGFjaW5nIHc6YWZ0ZXI9IjE4MCIgdzpsaW5lPSIzMTAiLz48L3c6cFByPjx3OnI+PHc6clByPjx3OmNvbG9yIHc6dmFsPSIyMjJGM0MiLz48dzpzeiB3OnZhbD0iMjMiLz48L3c6clByPjx3OnQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+QUcuTE5ELkZSU1QuWlM6IGh0dHBzOi8vYXBpLndvcmxkYmFuay5vcmcvdjIvaW5kaWNhdG9yL0FHLkxORC5GUlNULlpTP2Zvcm1hdD1qc29uOyBvYnNlcnZlZCAyMDI2LTEyLTMxIFVUQy48L3c6dD48L3c6cj48L3c6cD48L3c6Ym9keT48L3c6ZG9jdW1lbnQ+UEsDBBQAAAAAAAAAISjMVIwQnAEAAJwBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbDw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04Ij8+PFR5cGVzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L2NvbnRlbnQtdHlwZXMiPjxEZWZhdWx0IEV4dGVuc2lvbj0icmVscyIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1wYWNrYWdlLnJlbGF0aW9uc2hpcHMreG1sIi8+PERlZmF1bHQgRXh0ZW5zaW9uPSJ4bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi94bWwiLz48T3ZlcnJpZGUgUGFydE5hbWU9Ii93b3JkL2RvY3VtZW50LnhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC53b3JkcHJvY2Vzc2luZ21sLmRvY3VtZW50Lm1haW4reG1sIi8+PC9UeXBlcz5QSwECFAAUAAAAAAAAACEoNlfe3BgBAAAYAQAACwAAAAAAAAAAAAAAAAAAAAAAX3JlbHMvLnJlbHNQSwECFAAUAAAAAAAAACEoquQFVQkKAAAJCgAAEQAAAAAAAAAAAAAAAABBAQAAd29yZC9kb2N1bWVudC54bWxQSwECFAAUAAAAAAAAACEozFSMEJwBAACcAQAAEwAAAAAAAAAAAAAAAAB5CwAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLBQYAAAAAAwADALkAAABGDQAAAAA=",
+    "literal_content_check": true
+  },
+  "scope": "Three indicator metadata reads; no country measurement, no claim of real forest area or calculated real ratio. No new routes."
+}
