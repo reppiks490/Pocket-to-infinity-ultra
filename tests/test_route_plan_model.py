@@ -92,9 +92,16 @@ class ModelCheck(unittest.TestCase):
                          "REFUSED:NONCE_ALREADY_SEEN","REFUSED:PLAN_MISMATCH","REFUSED:PLAN_EXPIRED",
                          "REFUSED:PLAN_ALREADY_CONSUMED","REFUSED:PLAN_CANCELLED",
                          "REFUSED:CLOCK_REGRESSION","REFUSED:INVALID_CLOCK","REFUSED:ROUTE_STATE"})
-        print("PLAN_MODEL",json.dumps({"paths":10000,"transition_instances":40000,
-                                       "counts":dict(sorted(counts.items())),"sha256":digest.hexdigest()},
-                                      sort_keys=True))
+        # Keep the ordinary verifier log grammar strict. The prior exact
+        # independently replayed semantic trace is now asserted, not printed.
+        self.assertEqual(digest.hexdigest(),
+            "59e4ea67ba5af0827f5e590f7790efe348f7033b901db385338bb2b835537f1d")
+        self.assertEqual(dict(counts),{
+            "PLAN_CANCELLED":542,"PLAN_ISSUED":6878,"REFUSED:CLOCK_REGRESSION":1800,
+            "REFUSED:INVALID_CLOCK":2000,"REFUSED:NONCE_ALREADY_SEEN":1122,
+            "REFUSED:PLAN_ALREADY_CONSUMED":179,"REFUSED:PLAN_CANCELLED":175,
+            "REFUSED:PLAN_EXPIRED":1389,"REFUSED:PLAN_MISMATCH":25076,
+            "REFUSED:ROUTE_STATE":271,"SYNTHETIC_REVIEW_CONSUMED":568})
 
     def test_oracle_detects_injected_replay_false_positive(self):
         class ReplayBroken(SyntheticPlanLedger):
