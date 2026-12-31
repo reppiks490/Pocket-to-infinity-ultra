@@ -1,0 +1,756 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "columns": [
+          "z",
+          "a",
+          "middle",
+          "extra",
+          "end"
+        ],
+        "records": [
+          {
+            "present": "10101",
+            "values": [
+              null,
+              false,
+              -0.0
+            ]
+          },
+          {
+            "present": "01001",
+            "values": [
+              "",
+              0
+            ]
+          },
+          {
+            "present": "00010",
+            "values": [
+              0.0
+            ]
+          },
+          {
+            "present": "00000",
+            "values": []
+          }
+        ]
+      },
+      "expected": {
+        "columns": [
+          "z",
+          "a",
+          "middle",
+          "extra",
+          "end"
+        ],
+        "records": [
+          {
+            "present": "10101",
+            "values": [
+              null,
+              false,
+              -0.0
+            ]
+          },
+          {
+            "present": "01001",
+            "values": [
+              "",
+              0
+            ]
+          },
+          {
+            "present": "00010",
+            "values": [
+              0.0
+            ]
+          },
+          {
+            "present": "00000",
+            "values": []
+          }
+        ]
+      },
+      "id": "four-disjoint-rows",
+      "input": {
+        "columns": [
+          "z",
+          "a",
+          "middle",
+          "extra",
+          "end"
+        ],
+        "rows": [
+          {
+            "end": -0.0,
+            "middle": false,
+            "z": null
+          },
+          {
+            "a": "",
+            "end": 0
+          },
+          {
+            "extra": 0.0
+          },
+          {}
+        ]
+      },
+      "restored": {
+        "columns": [
+          "z",
+          "a",
+          "middle",
+          "extra",
+          "end"
+        ],
+        "rows": [
+          {
+            "end": -0.0,
+            "middle": false,
+            "z": null
+          },
+          {
+            "a": "",
+            "end": 0
+          },
+          {
+            "extra": 0.0
+          },
+          {}
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "columns": [
+          "end",
+          "extra",
+          "middle",
+          "a",
+          "z"
+        ],
+        "records": [
+          {
+            "present": "10101",
+            "values": [
+              -0.0,
+              false,
+              null
+            ]
+          },
+          {
+            "present": "10010",
+            "values": [
+              0,
+              ""
+            ]
+          },
+          {
+            "present": "01000",
+            "values": [
+              0.0
+            ]
+          },
+          {
+            "present": "00000",
+            "values": []
+          }
+        ]
+      },
+      "expected": {
+        "columns": [
+          "end",
+          "extra",
+          "middle",
+          "a",
+          "z"
+        ],
+        "records": [
+          {
+            "present": "10101",
+            "values": [
+              -0.0,
+              false,
+              null
+            ]
+          },
+          {
+            "present": "10010",
+            "values": [
+              0,
+              ""
+            ]
+          },
+          {
+            "present": "01000",
+            "values": [
+              0.0
+            ]
+          },
+          {
+            "present": "00000",
+            "values": []
+          }
+        ]
+      },
+      "id": "reverse-declared-column-order",
+      "input": {
+        "columns": [
+          "end",
+          "extra",
+          "middle",
+          "a",
+          "z"
+        ],
+        "rows": [
+          {
+            "end": -0.0,
+            "middle": false,
+            "z": null
+          },
+          {
+            "a": "",
+            "end": 0
+          },
+          {
+            "extra": 0.0
+          },
+          {}
+        ]
+      },
+      "restored": {
+        "columns": [
+          "end",
+          "extra",
+          "middle",
+          "a",
+          "z"
+        ],
+        "rows": [
+          {
+            "end": -0.0,
+            "middle": false,
+            "z": null
+          },
+          {
+            "a": "",
+            "end": 0
+          },
+          {
+            "extra": 0.0
+          },
+          {}
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "columns": [
+          "field00",
+          "field01",
+          "field02",
+          "field03",
+          "field04",
+          "field05",
+          "field06",
+          "field07",
+          "field08",
+          "field09",
+          "field10",
+          "field11",
+          "field12",
+          "field13",
+          "field14",
+          "field15",
+          "field16",
+          "field17",
+          "field18",
+          "field19",
+          "field20",
+          "field21",
+          "field22",
+          "field23",
+          "field24",
+          "field25",
+          "field26",
+          "field27",
+          "field28",
+          "field29",
+          "field30",
+          "field31",
+          "field32",
+          "field33",
+          "field34",
+          "field35",
+          "field36",
+          "field37",
+          "field38",
+          "field39",
+          "field40",
+          "field41",
+          "field42",
+          "field43",
+          "field44",
+          "field45",
+          "field46",
+          "field47",
+          "field48",
+          "field49",
+          "field50",
+          "field51",
+          "field52",
+          "field53",
+          "field54",
+          "field55",
+          "field56",
+          "field57",
+          "field58",
+          "field59",
+          "field60",
+          "field61",
+          "field62",
+          "field63"
+        ],
+        "records": [
+          {
+            "present": "1000000000000000000000000000000010000000000000000000000000000001",
+            "values": [
+              false,
+              null,
+              0
+            ]
+          },
+          {
+            "present": "0000000000000000000000000000000100000000000000000000000000000000",
+            "values": [
+              -0.0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "columns": [
+          "field00",
+          "field01",
+          "field02",
+          "field03",
+          "field04",
+          "field05",
+          "field06",
+          "field07",
+          "field08",
+          "field09",
+          "field10",
+          "field11",
+          "field12",
+          "field13",
+          "field14",
+          "field15",
+          "field16",
+          "field17",
+          "field18",
+          "field19",
+          "field20",
+          "field21",
+          "field22",
+          "field23",
+          "field24",
+          "field25",
+          "field26",
+          "field27",
+          "field28",
+          "field29",
+          "field30",
+          "field31",
+          "field32",
+          "field33",
+          "field34",
+          "field35",
+          "field36",
+          "field37",
+          "field38",
+          "field39",
+          "field40",
+          "field41",
+          "field42",
+          "field43",
+          "field44",
+          "field45",
+          "field46",
+          "field47",
+          "field48",
+          "field49",
+          "field50",
+          "field51",
+          "field52",
+          "field53",
+          "field54",
+          "field55",
+          "field56",
+          "field57",
+          "field58",
+          "field59",
+          "field60",
+          "field61",
+          "field62",
+          "field63"
+        ],
+        "records": [
+          {
+            "present": "1000000000000000000000000000000010000000000000000000000000000001",
+            "values": [
+              false,
+              null,
+              0
+            ]
+          },
+          {
+            "present": "0000000000000000000000000000000100000000000000000000000000000000",
+            "values": [
+              -0.0
+            ]
+          }
+        ]
+      },
+      "id": "wide-column-mask",
+      "input": {
+        "columns": [
+          "field00",
+          "field01",
+          "field02",
+          "field03",
+          "field04",
+          "field05",
+          "field06",
+          "field07",
+          "field08",
+          "field09",
+          "field10",
+          "field11",
+          "field12",
+          "field13",
+          "field14",
+          "field15",
+          "field16",
+          "field17",
+          "field18",
+          "field19",
+          "field20",
+          "field21",
+          "field22",
+          "field23",
+          "field24",
+          "field25",
+          "field26",
+          "field27",
+          "field28",
+          "field29",
+          "field30",
+          "field31",
+          "field32",
+          "field33",
+          "field34",
+          "field35",
+          "field36",
+          "field37",
+          "field38",
+          "field39",
+          "field40",
+          "field41",
+          "field42",
+          "field43",
+          "field44",
+          "field45",
+          "field46",
+          "field47",
+          "field48",
+          "field49",
+          "field50",
+          "field51",
+          "field52",
+          "field53",
+          "field54",
+          "field55",
+          "field56",
+          "field57",
+          "field58",
+          "field59",
+          "field60",
+          "field61",
+          "field62",
+          "field63"
+        ],
+        "rows": [
+          {
+            "field00": false,
+            "field32": null,
+            "field63": 0
+          },
+          {
+            "field31": -0.0
+          }
+        ]
+      },
+      "restored": {
+        "columns": [
+          "field00",
+          "field01",
+          "field02",
+          "field03",
+          "field04",
+          "field05",
+          "field06",
+          "field07",
+          "field08",
+          "field09",
+          "field10",
+          "field11",
+          "field12",
+          "field13",
+          "field14",
+          "field15",
+          "field16",
+          "field17",
+          "field18",
+          "field19",
+          "field20",
+          "field21",
+          "field22",
+          "field23",
+          "field24",
+          "field25",
+          "field26",
+          "field27",
+          "field28",
+          "field29",
+          "field30",
+          "field31",
+          "field32",
+          "field33",
+          "field34",
+          "field35",
+          "field36",
+          "field37",
+          "field38",
+          "field39",
+          "field40",
+          "field41",
+          "field42",
+          "field43",
+          "field44",
+          "field45",
+          "field46",
+          "field47",
+          "field48",
+          "field49",
+          "field50",
+          "field51",
+          "field52",
+          "field53",
+          "field54",
+          "field55",
+          "field56",
+          "field57",
+          "field58",
+          "field59",
+          "field60",
+          "field61",
+          "field62",
+          "field63"
+        ],
+        "rows": [
+          {
+            "field00": false,
+            "field32": null,
+            "field63": 0
+          },
+          {
+            "field31": -0.0
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "Invalid compact value count",
+      "expected": "Invalid compact value count",
+      "id": "decode-second-row-length",
+      "input": {
+        "columns": [
+          "z",
+          "a",
+          "middle",
+          "extra",
+          "end"
+        ],
+        "records": [
+          {
+            "present": "10101",
+            "values": [
+              null,
+              false,
+              -0.0
+            ]
+          },
+          {
+            "present": "10001",
+            "values": [
+              null
+            ]
+          }
+        ]
+      },
+      "operation": "decode",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "Invalid packed row",
+      "expected": "Invalid packed row",
+      "id": "decode-second-row-extra-field",
+      "input": {
+        "columns": [
+          "z",
+          "a",
+          "middle",
+          "extra",
+          "end"
+        ],
+        "records": [
+          {
+            "present": "10101",
+            "values": [
+              null,
+              false,
+              -0.0
+            ]
+          },
+          {
+            "extra": null,
+            "present": "01000",
+            "values": [
+              0
+            ]
+          }
+        ]
+      },
+      "operation": "decode",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "Unexpected field",
+      "expected": "Unexpected field",
+      "id": "encode-late-unknown-field",
+      "input": {
+        "columns": [
+          "z",
+          "a",
+          "middle",
+          "extra",
+          "end"
+        ],
+        "rows": [
+          {
+            "end": -0.0,
+            "middle": false,
+            "z": null
+          },
+          {
+            "unknown": null
+          }
+        ]
+      },
+      "operation": "encode",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "Invalid columns",
+      "expected": "Invalid columns",
+      "id": "columns-one-over",
+      "input": {
+        "columns": [
+          "field00",
+          "field01",
+          "field02",
+          "field03",
+          "field04",
+          "field05",
+          "field06",
+          "field07",
+          "field08",
+          "field09",
+          "field10",
+          "field11",
+          "field12",
+          "field13",
+          "field14",
+          "field15",
+          "field16",
+          "field17",
+          "field18",
+          "field19",
+          "field20",
+          "field21",
+          "field22",
+          "field23",
+          "field24",
+          "field25",
+          "field26",
+          "field27",
+          "field28",
+          "field29",
+          "field30",
+          "field31",
+          "field32",
+          "field33",
+          "field34",
+          "field35",
+          "field36",
+          "field37",
+          "field38",
+          "field39",
+          "field40",
+          "field41",
+          "field42",
+          "field43",
+          "field44",
+          "field45",
+          "field46",
+          "field47",
+          "field48",
+          "field49",
+          "field50",
+          "field51",
+          "field52",
+          "field53",
+          "field54",
+          "field55",
+          "field56",
+          "field57",
+          "field58",
+          "field59",
+          "field60",
+          "field61",
+          "field62",
+          "field63",
+          "field64"
+        ],
+        "rows": []
+      },
+      "operation": "encode",
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "countercontrols": {
+    "absent_as_null": "DETECTED",
+    "column-order_ignored": "DETECTED"
+  },
+  "python": "3.12.16",
+  "scope": "reviewed data-only candidate, declared column order and scalar identity, not original dictionary insertion order; no native host or file mutation",
+  "source_pin": "7aa683d8fed50d9669990d239289f984d73e3b51",
+  "source_sha256": "d2b6e130313ec05847423904a4595159134ccc8fe39a913afd55aeb73763a11d"
+}
