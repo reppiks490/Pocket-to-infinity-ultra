@@ -1,0 +1,19 @@
+test_cumulative (unittest.loader._FailedTest.test_cumulative) ... ERROR
+
+======================================================================
+ERROR: test_cumulative (unittest.loader._FailedTest.test_cumulative)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_cumulative
+Traceback (most recent call last):
+  File "python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "portable_lattice/l20/cumulative/test_cumulative.py", line 5, in <module>
+    import verify_cumulative as v
+ModuleNotFoundError: No module named 'verify_cumulative'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
