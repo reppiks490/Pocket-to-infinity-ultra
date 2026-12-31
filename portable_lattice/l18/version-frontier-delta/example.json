@@ -1,0 +1,81 @@
+{
+  "new": {
+    "frontier_request": {
+      "claims": [
+        {
+          "lower": "1",
+          "measurement_id": "M",
+          "revision_id": "r2",
+          "source_id": "a",
+          "unit": "u",
+          "upper": "2",
+          "window_end": "2026-01-01T00:01:00Z",
+          "window_start": "2026-01-01T00:00:00Z"
+        },
+        {
+          "lower": "1",
+          "measurement_id": "M",
+          "revision_id": "r2",
+          "source_id": "b",
+          "unit": "u",
+          "upper": "2",
+          "window_end": "2026-01-01T00:01:00Z",
+          "window_start": "2026-01-01T00:00:00Z"
+        }
+      ],
+      "group_id": "new version context",
+      "source_groups": [
+        {
+          "dependence_group_id": "A",
+          "source_id": "a"
+        },
+        {
+          "dependence_group_id": "B",
+          "source_id": "b"
+        }
+      ]
+    },
+    "receipt_sha256": "11168f0fd4ae2745d93ac2754bf635f00c7ec9a64f087d206fc1eb4c9cf38ab4",
+    "scenario_revision_id": "new version"
+  },
+  "old": {
+    "frontier_request": {
+      "claims": [
+        {
+          "lower": "0",
+          "measurement_id": "M",
+          "revision_id": "r1",
+          "source_id": "a",
+          "unit": "u",
+          "upper": "1",
+          "window_end": "2026-01-01T00:01:00Z",
+          "window_start": "2026-01-01T00:00:00Z"
+        },
+        {
+          "lower": "0",
+          "measurement_id": "M",
+          "revision_id": "r1",
+          "source_id": "b",
+          "unit": "u",
+          "upper": "1",
+          "window_end": "2026-01-01T00:01:00Z",
+          "window_start": "2026-01-01T00:00:00Z"
+        }
+      ],
+      "group_id": "old version context",
+      "source_groups": [
+        {
+          "dependence_group_id": "A",
+          "source_id": "a"
+        },
+        {
+          "dependence_group_id": "B",
+          "source_id": "b"
+        }
+      ]
+    },
+    "receipt_sha256": "99ff4a0bf6a1cfcf8b127ba28423979eb2fd4cfb28a46168d1acd460bdbe58a6",
+    "scenario_revision_id": "old version"
+  },
+  "target_k": "2"
+}
