@@ -1,0 +1,14 @@
+# L15-E portable exact-index nested JSON shape comparison
+
+Claim #1 comment 8250221003; exact #147 head 5cef7fb899ad0765efb822a0e3f8c1c54a2f3ec8. Exact root nested_shape.py Git blob b67be5d6328c52fdd5c56bb6767262ce7e739ae4 SHA256 04ce1ba4d5ec6043aa5c82aa81e2fced4d2171c93873438e58ebe828b9dd125d independently matched and full source read before execution. This is base exact index/key path comparison, not wildcard array projection.
+
+Pure ES module compare(parseRequest(text)), fixed Node stdin CLI. Strict lexical parser brands finite real and safe integer categories separately before losing numeric value (1, 1.0, 1e0, -0, -0.0 stay correct categories, extreme finite and underflow real accepted like root). Number payloads not retained. API requires parseRequest-created numeric tokens; direct unbranded JS Number refused because original lexical type cannot be recovered. Both value and documents modes, explicit root even empty document collections, distinct typed index/key path segments, literal dotted keys and numeric-looking key names, Unicode codepoint path order (index before key, index numeric), present/absent/types/null/empty containers, exact rational rate signs using integer cross products. No scalar payload values emitted, explicit path field names and array indices retained. Observation only, no inferred schema or source completeness.
+
+Bounds: 1MiB raw input, shared 1MiB UTF8 key/string payload budget and 1MiB distinct serialized path bytes, max depth24, 20k combined nodes,4096 distinct paths,1000 documents per side,128 fields/object,1000 items/array,128 UTF8 key bytes,4096 UTF8 scalar text bytes, safe integer lexical limit17 and exact magnitude <=2^53-1, finite real tokens (no additional lexical float cap beyond raw request like root), no duplicate keys/invalid UTF8. Parser depth guard 128 is narrower than Python runtime on malformed deeply nested input, but valid shape depth <=24 (plus envelope). Full canonical semantic report equality tested; error formatting differs, no blanket malformed error precedence claim.
+
+From ZIP root:
+- node --test portable_lattice/l15/js-exact-path/test.mjs
+- node portable_lattice/l15/js-exact-path/cli.mjs < portable_lattice/l15/js-exact-path/example.json | cmp - portable_lattice/l15/js-exact-path/example.expected.json
+- python -B portable_lattice/l15/js-exact-path/parity.py | cmp - portable_lattice/l15/js-exact-path/receipt.json
+
+175 actual paired Python/Node CLI cases:153 accepted full report matches and independent per-document path map oracle cases,7349 checked path reports,22 shared refusal controls,17 document permutations;4 Node tests. Max 20k nodes/1000 documents,4096 paths,24 depth, max fields/array/text/key, near path byte limit and over-limit refusal, 1MiB exact raw and oversized refusal, long finite real token. Synthetic offline only; no provider, installs, arbitrary dispatch, browser/device, deployment or GitHub writes.
