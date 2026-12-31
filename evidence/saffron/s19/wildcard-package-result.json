@@ -1,0 +1,70 @@
+{
+  "grade": "actual isolated package replay",
+  "source_pr": 303,
+  "source_head": "6fe010490e33f936b5f29df8104846d1ccb70225",
+  "archive_bytes": 15288,
+  "archive_sha256": "028a14b0cadb3666ef83182fa92118b60c68e1fb84bcdb6ef46ec4a74be6bfb4",
+  "manifest_sha256": "f702f52b5c2ebbdb43197e6ebb0c23a098b0c5516ccedab0b21bea7fd166d170",
+  "members": 8,
+  "member_sources": [
+    {
+      "name": "wildcard.mjs",
+      "path": "portable_lattice/l15/js-wildcard/wildcard.mjs",
+      "ref": "5cef7fb899ad0765efb822a0e3f8c1c54a2f3ec8",
+      "sha256": "bd951ee46831f54bb8ef97a4f0bae001a0c252571a519dfb5ecfd235b0a4f23c"
+    },
+    {
+      "name": "portable_lattice/l15/wildcard/wildcard_shape.py",
+      "path": "portable_lattice/l15/wildcard/wildcard_shape.py",
+      "ref": "ccdb5406ccb59adf057a08ba66aa5d405e586bcd",
+      "sha256": "17befe9c78164ecf503754e338e14773c7a9e47cc73f547c67422643416038c3"
+    },
+    {
+      "name": "portable_lattice/l15/nested_shape.py",
+      "path": "portable_lattice/l15/nested_shape.py",
+      "ref": "ccdb5406ccb59adf057a08ba66aa5d405e586bcd",
+      "sha256": "04ce1ba4d5ec6043aa5c82aa81e2fced4d2171c93873438e58ebe828b9dd125d"
+    },
+    {
+      "name": "prior-unicode-paths.json",
+      "path": "evidence/saffron/s10/unicode-paths-result.json",
+      "ref": "4c8a23aa45103036fae1c75f4dcf15ae3381c95c",
+      "sha256": "dbafd3725b9dd3318b90cc044385b929dba5536ff0361a565aadad25e9fd0639"
+    },
+    {
+      "name": "verify-wildcard-host-parity.py",
+      "path": "verification/saffron/s18/verify-wildcard-host-parity.py",
+      "ref": "6fe010490e33f936b5f29df8104846d1ccb70225",
+      "sha256": "d0712e9538bce305aa61704976f19aaa8da9312024f73be5fc611c860ed34837"
+    },
+    {
+      "name": "wildcard-driver.mjs",
+      "path": "verification/saffron/s18/wildcard-driver.mjs",
+      "ref": "6fe010490e33f936b5f29df8104846d1ccb70225",
+      "sha256": "61d3bfb121e5cd81fe84cfc8457e6e19bae943f5d47b10d46b6b4b76a40f38e7"
+    },
+    {
+      "name": "wildcard-host-parity-result.json",
+      "path": "evidence/saffron/s18/wildcard-host-parity-result.json",
+      "ref": "6fe010490e33f936b5f29df8104846d1ccb70225",
+      "sha256": "2a27349828b9dc6ad8efb510a9bf9fce552e5524005f8bcca0648005b68bb40a"
+    }
+  ],
+  "crc_ok": true,
+  "negative_changed_archive_refused": true,
+  "replay_sha256": "2a27349828b9dc6ad8efb510a9bf9fce552e5524005f8bcca0648005b68bb40a",
+  "replay_summary": {
+    "passed": 5,
+    "failed": 0,
+    "positive": 3,
+    "refusals": 2
+  },
+  "command": "python3 -B verify-wildcard-package.py > wildcard-package-result.json",
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "reused": "all five PR303 cases; not new test count",
+  "not_run": [
+    "browser",
+    "native/deployment"
+  ]
+}
