@@ -1,0 +1,15 @@
+test_equal_marginals_disjoint (__main__.Turnover.test_equal_marginals_disjoint) ... FAIL
+
+======================================================================
+FAIL: test_equal_marginals_disjoint (__main__.Turnover.test_equal_marginals_disjoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l10/threshold-turnover/test_turnover.py", line 58, in test_equal_marginals_disjoint
+    r=self.positive(example());self.assertEqual(r['turnover'],dict(neither=0,old_only=1,new_only=1,both=0,undefined=0))
+      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l10/threshold-turnover/test_turnover.py", line 50, in positive
+    p=call(HERE/'turnover.py',q);self.assertEqual((p.returncode,p.stderr),(0,b''));r=json.loads(p.stdout)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[208 chars]y\n") != (0, b'')
+
+Expected success; actual exit2 (entrypoint absent).
