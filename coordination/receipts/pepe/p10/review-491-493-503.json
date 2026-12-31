@@ -1,0 +1,55 @@
+{
+  "mission": "P10",
+  "base": "27907047ccc6a853fd7f01fe7b9102b398b20759",
+  "status": "separate_reference_qualification_for_fixed_integration",
+  "candidates": [
+    {
+      "pr": 491,
+      "head": "2c83e61339f83a2c17a83051cf48d96362c28021",
+      "source_sha256": "3e12bcb7700fd9734079eda583588c6fa366e7edaa899c7cba0eec64dfe7a77b",
+      "tests_sha256": "0868e919fba0a847ce106735a4151ad681bc572d0c2ebb8c8a8b99cbc3732048",
+      "original_unit_methods": 5,
+      "original_positive": 290,
+      "original_refusals": 18,
+      "new_oracle_cases": 160,
+      "new_refusals": 2,
+      "oracle": "rank by determinant minors of coefficient and augmented matrices"
+    },
+    {
+      "pr": 493,
+      "head": "9e0fd01af328ec8f2f7183e2744d30267b6c549d",
+      "source_sha256": "53604f526d381b85f2863152235b551e7b4a44f4f4b676e4703d0daa2cc0f644",
+      "tests_sha256": "a608825034f717660597d665cb0839b08bfada2764b3af2c346272aef10f22a5",
+      "original_unit_methods": 4,
+      "original_positive": 517,
+      "original_refusals": 16,
+      "new_oracle_cases": 224,
+      "new_refusals": 2,
+      "oracle": "whole-week count plus remainder and explicit holiday adjustment; CSV field readback"
+    },
+    {
+      "pr": 503,
+      "head": "7438574e4939e9854df49ec3ad59533bdc941d60",
+      "source_sha256": "08e4c424b204e9cc8ed5d2dec7b703b62d16b35f763e0db35bb1158ad49b4828",
+      "tests_sha256": "5402494d634d864a66d9b45585792d0e13a3a318822b6730fcbe0b2c2f56899b",
+      "original_unit_methods": 3,
+      "original_field_checks": 691,
+      "original_refusals": 10,
+      "new_oracle_cases": 144,
+      "new_refusals": 2,
+      "oracle": "exhaustive typed scalar pair truth table, absence separate"
+    }
+  ],
+  "independent_script_sha256": "d44803753f0385ac86bfaa110f2a21251645558c78f2c40de2cb3f166987654f",
+  "commands": [
+    "python -m unittest -v test_rational_linear_system test_workday_milestone_variance test_literal_record_reconcile",
+    "python independent_491_493_503.py"
+  ],
+  "outcomes": {
+    "original_unit_methods": 12,
+    "original_refusals": 44,
+    "new_reference_cases": 528,
+    "new_refusals": 6
+  },
+  "limits": "Separate test oracle from this Dot, not external reviewer identity. Reviewed synthetic ordinary local code only; no gateway integration, no host assertion. Native v14 inventory compared; three distinct fixed operations."
+}

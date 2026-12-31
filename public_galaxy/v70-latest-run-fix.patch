@@ -1,0 +1,22 @@
+--- a/galaxy/native-center.js
++++ b/galaxy/native-center.js
+@@ -136,7 +136,7 @@
+ });
+ export async function browserRun(name,raw){if(Object.hasOwn(newBrowserCards,name))return runNewBrowser(name,raw);if(!Object.hasOwn(browserCards,name))fail("Unavailable browser computation");const result=await browserCards[name].fn(parseLiteral(raw));return {...result,input_sha256:await sha(enc.encode(raw))}}
+ if(typeof document!=="undefined"){
+- const el=id=>document.getElementById(id),list=el("list"),query=el("search"),runner=el("runner"),input=el("input"),out=el("output"),status=el("status");let chosen="",artifactURL=null;
++ const el=id=>document.getElementById(id),list=el("list"),query=el("search"),runner=el("runner"),input=el("input"),out=el("output"),status=el("status");let chosen="",artifactURL=null,runIdentity=0;
+  const artifact=document.createElement("div");artifact.className="artifact-bar";artifact.hidden=true;out.after(artifact);
+  function clearArtifact(){if(artifactURL!==null){URL.revokeObjectURL(artifactURL);artifactURL=null}artifact.replaceChildren();artifact.hidden=true}
+  function showArtifact(x){clearArtifact();let blob,name,summary={...x};
+@@ -149,7 +149,8 @@
+    const link=document.createElement("a");link.href=artifactURL;link.download=name;link.textContent="Save generated result";artifact.append(link);}
+   out.textContent=JSON.stringify(summary,null,2)
+  }
+- function choose(name){clearArtifact();chosen=name;el("selected").textContent=name;if(Object.hasOwn(browserCards,name)){runner.hidden=false;input.value=JSON.stringify(browserCards[name].example,null,2);input.maxLength=Object.hasOwn(newBrowserCards,name)?newBrowserCards[name].limit:65536;out.textContent="";status.textContent="Ready. Runs on this device."}else{runner.hidden=true;status.textContent="Verified in the local Python kit. Requires a compatible host; no automatic installation."}}
++ function choose(name){++runIdentity;clearArtifact();out.textContent="";chosen=name;el("selected").textContent=name;if(Object.hasOwn(browserCards,name)){runner.hidden=false;input.value=JSON.stringify(browserCards[name].example,null,2);input.maxLength=Object.hasOwn(newBrowserCards,name)?newBrowserCards[name].limit:65536;out.textContent="";status.textContent="Ready. Runs on this device."}else{runner.hidden=true;status.textContent="Verified in the local Python kit. Requires a compatible host; no automatic installation."}}
+  fetch("/api/native-kit",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Catalog unavailable");return r.json()}).then(meta=>{const render=()=>{list.replaceChildren();const q=query.value.toLowerCase();for(const d of meta.descriptors.filter(d=>(d.name+" "+d.description).toLowerCase().includes(q))){const li=document.createElement("button");li.className="entry";const name=document.createElement("strong");name.textContent=d.name;const tag=document.createElement("span");tag.className="badge";tag.textContent=Object.hasOwn(browserCards,d.name)?"Run here":"Local kit";const desc=document.createElement("small");desc.textContent=d.description;li.append(name,tag,desc);li.onclick=()=>choose(d.name);list.append(li)}el("matches").textContent=list.childElementCount+" of "+meta.descriptors.length};query.oninput=render;render();choose("science.exact_rate_duration")}).catch(()=>{status.textContent="Native catalog could not load. The original Galaxy remains available."});
+- el("go").onclick=async()=>{if(!Object.hasOwn(browserCards,chosen))return;const n=chosen,raw=input.value;try{clearArtifact();status.textContent="Running…";const x=await browserRun(n,raw);if(chosen!==n)return;if(Object.hasOwn(newBrowserCards,n))showArtifact(x);else out.textContent=JSON.stringify(x,null,2);status.textContent="Completed on this device."}catch(e){if(chosen!==n)return;out.textContent="";status.textContent="Input refused: "+e.message}};
++ input.oninput=()=>{++runIdentity;clearArtifact();out.textContent="";if(Object.hasOwn(browserCards,chosen))status.textContent="Ready. Runs on this device."};
++ el("go").onclick=async()=>{if(!Object.hasOwn(browserCards,chosen))return;const n=chosen,raw=input.value,identity=++runIdentity;try{clearArtifact();out.textContent="";status.textContent="Running…";const x=await browserRun(n,raw);if(chosen!==n||identity!==runIdentity)return;if(Object.hasOwn(newBrowserCards,n))showArtifact(x);else out.textContent=JSON.stringify(x,null,2);status.textContent="Completed on this device."}catch(e){if(chosen!==n||identity!==runIdentity)return;clearArtifact();out.textContent="";status.textContent="Input refused: "+e.message}};
+ }

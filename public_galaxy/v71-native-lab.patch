@@ -1,0 +1,246 @@
+diff --git a/README.md b/README.md
+index f54617b..b27b1ac 100644
+--- a/README.md
++++ b/README.md
+@@ -31,6 +31,6 @@ Download [Pocket-Atlas.html](https://pocket-to-infinity.orange-cake-1541.chatgpt
+ 
+ The public desktop ZIP is self-contained. Its Python reader uses the public index embedded in Pocket-Galaxy.html, so keep the file beside the launcher.
+ 
+-## Native Lab (site v70 candidate)
++## Native Lab (site v71 candidate)
+ 
+-Open /native from the existing Galaxy Home Screen. The 57 fixed local Python/stdio methods from reviewed native v12 are included in the portable ZIP and also independently packaged at /native-kit.zip. Nine on-device browser companions are available in the lab. Counts are separate and may overlap. All 1,137 web route registrations and 844 local sample executions are preserved. No provider entitlement or third-party host activation is claimed.
++Open /native from the existing Galaxy Home Screen. The 60 fixed local Python/stdio methods from reviewed native v13 are included in the portable ZIP and also independently packaged at /native-kit.zip. Nine on-device browser companions are available in the lab. Counts are separate and may overlap. All 1,137 web route registrations and 844 local sample executions are preserved. No provider entitlement or third-party host activation is claimed.
+diff --git a/RELEASE_V71_NATIVE.md b/RELEASE_V71_NATIVE.md
+new file mode 100644
+index 0000000..1c4944e
+--- /dev/null
++++ b/RELEASE_V71_NATIVE.md
+@@ -0,0 +1,9 @@
++# Site v71 candidate — correct latest-run output, native kit v13
++
++Supersedes held v70. The exact prior source exhibited stale artifact results when two runs overlap, a tool is left and revisited, or input changes before a result completes. The #481 fix increments run identity on selection, input and run start; stale success and refusal cannot replace current output or leave a mismatched save link. Actual browser module with deterministic synthetic DOM/delayed digest: 3 prior positives and 15 prior expectation failures; all 18 corrected acceptance controls pass, covering original PNG, original silent WAV and typed JSON artifacts. Actual physical-browser Save/viewport not measured.
++
++Exact source kit ULTRA 505245e02cac6c63a8cb5629fd44a637975507a8: 73 exact files, 60 fixed CLI/MCP local methods, 332 positive and 225 expected refusals (557 total). Independently reproduced clean archive #484; ZIP 121,745 bytes SHA256 cfa1b29e348ce605bdc1506c93b259db3eba6f02d3c8ea92d73e400888d603d6. New v13 local methods: exact fraction-weighted influence, civil date assignment coverage worksheet, and bounded typed roundtrip CSV. They require a compatible local Python/MCP host, not browser execution.
++
++Nine browser companions retained. Existing six: 75 exact checks / seven refusals. Three newer: 81 exact JSON/WAV matches, 33 pixel-level PNG matches (compressed bytes differ), 12 refusals and unknown operation refused. No automatic downloads; user may save generated artifacts. All 1,137 existing web routes and 844 local examples remain. No external host entitlement, arbitrary execution, or automatic public deployment.
++
++Fresh explicit approval required for v71. Do not publish held v70.
+diff --git a/galaxy/app.js b/galaxy/app.js
+index de2b764..33eb4db 100644
+--- a/galaxy/app.js
++++ b/galaxy/app.js
+@@ -361,7 +361,7 @@ function info(mode){
+  if(mode==='ai'){
+  const text='Use Pocket to Infinity for this task. Start at '+hub+'/.well-known/ai-catalog.json. If the plugin is connected, call pocket_execution with operation list and validate the chosen route with plan before execution. Otherwise use the public catalog to find a route supported by your host.';
+  d.append(heading('AI access'),node('p','Give this instruction to a model with web access. The connected plugin uses pocket_to_infinity for discovery and pocket_execution for approved calls.'),node('pre',text),copyBtn('Copy instruction',text),node('h3','On your computer'),node('p','The download includes a Python MCP server with pocket_execution_routes and pocket_execute. External actions need the corresponding provider connection.'));
+- link(d,hub+'/native','Native Lab v12 · 57 verified methods ↗');link(d,hub+'/.well-known/ai-catalog.json','AI guide ↗');link(d,hub+'/openapi.json','API schema ↗');link(d,hub+'/classic','Classic view ↗')
++ link(d,hub+'/native','Native Lab v13 · 60 verified methods ↗');link(d,hub+'/.well-known/ai-catalog.json','AI guide ↗');link(d,hub+'/openapi.json','API schema ↗');link(d,hub+'/classic','Classic view ↗')
+  }else{
+  d.append(heading('Take it with you'),node('p','Open the HTML file in a browser to explore and calculate offline. The desktop plugin also runs public data queries and multi-step workflows through Python 3.10 or newer.'));
+  const box=node('div',null,'actions');
+diff --git a/galaxy/index.html b/galaxy/index.html
+index b86138c..5ca164f 100644
+--- a/galaxy/index.html
++++ b/galaxy/index.html
+@@ -13,7 +13,7 @@
+ <main>
+ <section id="catalog" aria-label="Catalog">
+ <div class="tools">
+-<div class="heading"><h1>Explore</h1><span class="native-heading"><a href="/native" id="nativeHub" aria-label="Open Native Lab" title="57 native kit methods">Native Lab</a><span id="total">Loading…</span></span></div>
++<div class="heading"><h1>Explore</h1><span class="native-heading"><a href="/native" id="nativeHub" aria-label="Open Native Lab" title="60 native kit methods">Native Lab</a><span id="total">Loading…</span></span></div>
+ <div class="search"><span data-icon="search"></span><input type="search" id="query" placeholder="Search topics or route IDs" aria-label="Search the galaxy" autocomplete="off" maxlength="512"><kbd>/</kbd><button id="clearQuery" data-icon="close" aria-label="Clear search" title="Clear search" hidden></button></div>
+ <div class="filters"><label><select id="topic" aria-label="Category"></select></label><label><select id="kind" aria-label="Record type"></select></label></div>
+ <div class="tabs"><button id="all" aria-pressed="true">Everything</button><button id="run" data-icon="play">Executable</button><button id="stars" data-icon="star">Saved</button></div>
+diff --git a/galaxy/native-center.html b/galaxy/native-center.html
+index 5be1903..29f8ecd 100644
+--- a/galaxy/native-center.html
++++ b/galaxy/native-center.html
+@@ -1,5 +1,5 @@
+ <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090a16"><title>Pocket to Infinity · Native Lab</title>
+ <style>
+ *{box-sizing:border-box}html{color-scheme:dark;background:#080913;color:#f6f5ff;font:16px/1.5 system-ui,sans-serif}body{margin:0}a{color:#97dfff}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) max(16px,calc((100vw - 1080px)/2)) 14px;border-bottom:1px solid #333449;background:#111223}header strong{letter-spacing:.04em;font-weight:650}main{max-width:1080px;margin:auto;padding:24px 16px 64px}.hero{padding:26px 24px;background:radial-gradient(ellipse at top right,#3c2e57,#17182b 55%,#10121d);border:1px solid #555475;border-radius:20px}h1{font-size:clamp(28px,5vw,46px);line-height:1.05;letter-spacing:-1.3px;margin:6px 0 14px}h2{font-size:1.13rem;margin:0 0 12px}p{color:#c2c4dc;margin:8px 0}.stats{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.stat{flex:1;min-width:125px;border-radius:13px;border:1px solid #454565;background:#191a2a;padding:12px}.stat b{display:block;font-size:1.65rem;color:#bdb2ff;line-height:1}.stat small{color:#c2c4dc}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.btn,button{font:inherit;color:#e8e7fb;border:1px solid #565771;border-radius:10px;background:#1a1c30;min-height:44px;padding:10px 14px;text-decoration:none;cursor:pointer}.btn.primary,#go{background:#ada4ff;color:#111324;border-color:#ada4ff;font-weight:700}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #91dcff;outline-offset:2px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;margin-top:18px}.card{border:1px solid #35364e;background:#10121f;border-radius:16px;padding:16px;min-width:0}.search,textarea{background:#090b15;border:1px solid #51526d;border-radius:10px;color:#f6f5ff;font:inherit;padding:10px;width:100%;min-height:44px}.search{margin-bottom:10px}textarea{font-family:ui-monospace,monospace;font-size:.86rem;min-height:218px;resize:vertical;white-space:pre-wrap}#list{display:grid;gap:6px;max-height:600px;overflow:auto}.entry{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:start;background:#191b2d;width:100%;min-width:0}.entry strong{overflow-wrap:anywhere;font-size:.88rem}.entry small{grid-column:1/-1;color:#babdd6;font-size:.78rem}.badge{font-size:.72rem;color:#9ee9c3;white-space:nowrap}.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.13em;color:#a9b0ca}.muted{color:#aeb3ce;font-size:.84rem}.result{font:13px/1.45 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;background:#070a13;padding:12px;border-radius:10px;max-height:460px;overflow:auto}#selected{overflow-wrap:anywhere}.artifact-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0}.artifact-bar img{border:1px solid #565771;background:#080913;border-radius:8px}.artifact-bar a{display:inline-flex;padding:10px 14px;min-height:44px;border:1px solid #565771;border-radius:10px;align-items:center}#status{min-height:1.5rem}.note{padding:12px;border-left:3px solid #b3a5ff;background:#22203b;border-radius:7px}[hidden]{display:none!important}@media(max-width:700px){main{padding:14px 12px 44px}.hero{padding:20px 16px}.grid{grid-template-columns:1fr;gap:12px}.grid .runner-card{grid-row:1}#list{max-height:370px}.stat{min-width:100px}.btn{font-size:.85rem}.card{padding:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+-</style></head><body><header><a class="btn" href="/">← Back to Galaxy</a><strong>NATIVE LAB · V12</strong></header><main><section class="hero"><span class="label">Unified verified release · local tools</span><h1>Power you can actually use.</h1><p>All 57 independently tested fixed native methods are included in the Pocket kit. Nine run on this page without installing anything, including typed receipt compaction, original PNG creation and original silent WAV creation. The other 48 require a compatible local Python/MCP host.</p><div class="stats"><div class="stat"><b>1,137</b><small>Existing Galaxy routes</small></div><div class="stat"><b>57</b><small>Fixed local kit methods</small></div><div class="stat"><b>9</b><small>Run on this page</small></div><div class="stat"><b>525</b><small>Native validation checks</small></div></div><div class="actions"><a class="btn primary" href="/native-kit.zip">Optional native kit ZIP</a><a class="btn" href="/pocket.zip">Full portable Pocket</a><a class="btn" href="/api/native-kit">Machine-readable native catalog</a><a class="btn" href="https://github.com/reppiks490/Pocket-to-infinity-ultra/tree/3a650a33e34d05c11e7819d69acf3226076d7bb5/portable_pepe/native_data">Verified source ↗</a></div><p class="muted">Numbers describe separate layers, not additive unique capabilities. No subscription bypass, external permissions or universal host activation is implied.</p></section>
+-<div class="grid"><section class="card"><h2>Native capability library</h2><input id="search" class="search" type="search" aria-label="Search native methods" placeholder="Search 57 verified methods" maxlength="200"><p id="matches" class="muted" aria-live="polite">Loading…</p><div id="list"></div></section><section class="card runner-card"><span class="label">On-device execution</span><h2 id="selected">Choose a method</h2><p id="status" role="status" aria-live="polite">Loading catalog…</p><div id="runner" hidden><label for="input">Edit the example JSON</label><textarea id="input" spellcheck="false" maxlength="524288"></textarea><div class="actions"><button id="go">Run tool</button></div><pre id="output" class="result" aria-label="Calculation results" tabindex="0"></pre></div><p class="note">Browser computations run locally and do not submit your input to a provider. For the native Python kit, open the linked README; use only a host you have authorized.</p></section></div></main><script type="module" src="/native-center.js"></script></body></html>
++</style></head><body><header><a class="btn" href="/">← Back to Galaxy</a><strong>NATIVE LAB · V13</strong></header><main><section class="hero"><span class="label">Unified verified release · local tools</span><h1>Power you can actually use.</h1><p>All 60 independently tested fixed native methods are included in the Pocket kit. Nine run on this page without installing anything, including typed receipt compaction, original PNG creation and original silent WAV creation. The other 51 require a compatible local Python/MCP host.</p><div class="stats"><div class="stat"><b>1,137</b><small>Existing Galaxy routes</small></div><div class="stat"><b>60</b><small>Fixed local kit methods</small></div><div class="stat"><b>9</b><small>Run on this page</small></div><div class="stat"><b>557</b><small>Native validation checks</small></div></div><div class="actions"><a class="btn primary" href="/native-kit.zip">Optional native kit ZIP</a><a class="btn" href="/pocket.zip">Full portable Pocket</a><a class="btn" href="/api/native-kit">Machine-readable native catalog</a><a class="btn" href="https://github.com/reppiks490/Pocket-to-infinity-ultra/tree/505245e02cac6c63a8cb5629fd44a637975507a8/portable_pepe/native_data">Verified source ↗</a></div><p class="muted">Numbers describe separate layers, not additive unique capabilities. No subscription bypass, external permissions or universal host activation is implied.</p></section>
++<div class="grid"><section class="card"><h2>Native capability library</h2><input id="search" class="search" type="search" aria-label="Search native methods" placeholder="Search 60 verified methods" maxlength="200"><p id="matches" class="muted" aria-live="polite">Loading…</p><div id="list"></div></section><section class="card runner-card"><span class="label">On-device execution</span><h2 id="selected">Choose a method</h2><p id="status" role="status" aria-live="polite">Loading catalog…</p><div id="runner" hidden><label for="input">Edit the example JSON</label><textarea id="input" spellcheck="false" maxlength="524288"></textarea><div class="actions"><button id="go">Run tool</button></div><pre id="output" class="result" aria-label="Calculation results" tabindex="0"></pre></div><p class="note">Browser computations run locally and do not submit your input to a provider. For the native Python kit, open the linked README; use only a host you have authorized.</p></section></div></main><script type="module" src="/native-center.js"></script></body></html>
+diff --git a/galaxy/native-center.js b/galaxy/native-center.js
+index 42bfaca..6d51a18 100644
+--- a/galaxy/native-center.js
++++ b/galaxy/native-center.js
+@@ -136,7 +136,7 @@ export const browserCards=Object.freeze({
+ });
+ export async function browserRun(name,raw){if(Object.hasOwn(newBrowserCards,name))return runNewBrowser(name,raw);if(!Object.hasOwn(browserCards,name))fail("Unavailable browser computation");const result=await browserCards[name].fn(parseLiteral(raw));return {...result,input_sha256:await sha(enc.encode(raw))}}
+ if(typeof document!=="undefined"){
+- const el=id=>document.getElementById(id),list=el("list"),query=el("search"),runner=el("runner"),input=el("input"),out=el("output"),status=el("status");let chosen="",artifactURL=null;
++ const el=id=>document.getElementById(id),list=el("list"),query=el("search"),runner=el("runner"),input=el("input"),out=el("output"),status=el("status");let chosen="",artifactURL=null,runIdentity=0;
+  const artifact=document.createElement("div");artifact.className="artifact-bar";artifact.hidden=true;out.after(artifact);
+  function clearArtifact(){if(artifactURL!==null){URL.revokeObjectURL(artifactURL);artifactURL=null}artifact.replaceChildren();artifact.hidden=true}
+  function showArtifact(x){clearArtifact();let blob,name,summary={...x};
+@@ -149,7 +149,8 @@ if(typeof document!=="undefined"){
+    const link=document.createElement("a");link.href=artifactURL;link.download=name;link.textContent="Save generated result";artifact.append(link);}
+   out.textContent=JSON.stringify(summary,null,2)
+  }
+- function choose(name){clearArtifact();chosen=name;el("selected").textContent=name;if(Object.hasOwn(browserCards,name)){runner.hidden=false;input.value=JSON.stringify(browserCards[name].example,null,2);input.maxLength=Object.hasOwn(newBrowserCards,name)?newBrowserCards[name].limit:65536;out.textContent="";status.textContent="Ready. Runs on this device."}else{runner.hidden=true;status.textContent="Verified in the local Python kit. Requires a compatible host; no automatic installation."}}
++ function choose(name){++runIdentity;clearArtifact();out.textContent="";chosen=name;el("selected").textContent=name;if(Object.hasOwn(browserCards,name)){runner.hidden=false;input.value=JSON.stringify(browserCards[name].example,null,2);input.maxLength=Object.hasOwn(newBrowserCards,name)?newBrowserCards[name].limit:65536;out.textContent="";status.textContent="Ready. Runs on this device."}else{runner.hidden=true;status.textContent="Verified in the local Python kit. Requires a compatible host; no automatic installation."}}
+  fetch("/api/native-kit",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Catalog unavailable");return r.json()}).then(meta=>{const render=()=>{list.replaceChildren();const q=query.value.toLowerCase();for(const d of meta.descriptors.filter(d=>(d.name+" "+d.description).toLowerCase().includes(q))){const li=document.createElement("button");li.className="entry";const name=document.createElement("strong");name.textContent=d.name;const tag=document.createElement("span");tag.className="badge";tag.textContent=Object.hasOwn(browserCards,d.name)?"Run here":"Local kit";const desc=document.createElement("small");desc.textContent=d.description;li.append(name,tag,desc);li.onclick=()=>choose(d.name);list.append(li)}el("matches").textContent=list.childElementCount+" of "+meta.descriptors.length};query.oninput=render;render();choose("science.exact_rate_duration")}).catch(()=>{status.textContent="Native catalog could not load. The original Galaxy remains available."});
+- el("go").onclick=async()=>{if(!Object.hasOwn(browserCards,chosen))return;const n=chosen,raw=input.value;try{clearArtifact();status.textContent="Running…";const x=await browserRun(n,raw);if(chosen!==n)return;if(Object.hasOwn(newBrowserCards,n))showArtifact(x);else out.textContent=JSON.stringify(x,null,2);status.textContent="Completed on this device."}catch(e){if(chosen!==n)return;out.textContent="";status.textContent="Input refused: "+e.message}};
++ input.oninput=()=>{++runIdentity;clearArtifact();out.textContent="";if(Object.hasOwn(browserCards,chosen))status.textContent="Ready. Runs on this device."};
++ el("go").onclick=async()=>{if(!Object.hasOwn(browserCards,chosen))return;const n=chosen,raw=input.value,identity=++runIdentity;try{clearArtifact();out.textContent="";status.textContent="Running…";const x=await browserRun(n,raw);if(chosen!==n||identity!==runIdentity)return;if(Object.hasOwn(newBrowserCards,n))showArtifact(x);else out.textContent=JSON.stringify(x,null,2);status.textContent="Completed on this device."}catch(e){if(chosen!==n||identity!==runIdentity)return;clearArtifact();out.textContent="";status.textContent="Input refused: "+e.message}};
+ }
+diff --git a/scripts/pack-native-center.py b/scripts/pack-native-center.py
+index 087419e..77bf1a7 100644
+--- a/scripts/pack-native-center.py
++++ b/scripts/pack-native-center.py
+@@ -2,7 +2,7 @@
+ import hashlib,json,zipfile,subprocess,sys
+ from pathlib import Path
+ root=Path(__file__).resolve().parents[1]
+-kit=root/'portable/native-v12';out=root/'build-galaxy';out.mkdir(exist_ok=True)
++kit=root/'portable/native-v13';out=root/'build-galaxy';out.mkdir(exist_ok=True)
+ rows=(kit/'SHA256SUMS').read_text().splitlines()
+ members=[]
+ for row in rows:
+@@ -11,7 +11,7 @@ for row in rows:
+  assert hashlib.sha256((kit/n).read_bytes()).hexdigest()==h,n
+  members.append(n)
+ members.append('SHA256SUMS')
+-assert len(members)==len(set(members))==69
++assert len(members)==len(set(members))==73
+ assert set(members)=={p.name for p in kit.iterdir() if p.is_file()}
+ z=out/'native-kit.zip'
+ with zipfile.ZipFile(z,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as arc:
+@@ -19,8 +19,8 @@ with zipfile.ZipFile(z,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as
+   i=zipfile.ZipInfo(n,date_time=(2026,1,1,0,0,0));i.external_attr=0o100644<<16;i.compress_type=zipfile.ZIP_DEFLATED
+   arc.writestr(i,(kit/n).read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+ h=hashlib.sha256(z.read_bytes()).hexdigest()
+-assert h=='5ae7874605628e05a82962c7e69a2ea78c7da540407e8d3a7e6b1f0edb83577b'
++assert h=='cfa1b29e348ce605bdc1506c93b259db3eba6f02d3c8ea92d73e400888d603d6'
+ descriptors=json.loads(subprocess.check_output([sys.executable,'-I','-B',str(kit/'native_data.py'),'list']))
+-assert len(descriptors)==len({d['name'] for d in descriptors})==57
+-meta={'version':'12.0.0','source_commit':'3a650a33e34d05c11e7819d69acf3226076d7bb5','source_members':69,'fixed_local_methods':57,'positive_checks':318,'expected_refusals':207,'web_routes_existing':1137,'browser_companions':['design.opaque_contrast_matrix','design.rgba_grid_audit','media.silent_cue_coverage','math.weighted_mean_influence','science.exact_rate_duration','project.civil_date_coverage','data.compact_civil_coverage_receipt','design.literal_rgba_png','media.original_silent_pcm_wav'],'zip_sha256':h,'zip_bytes':z.stat().st_size,'scope':'Local Python CLI and MCP stdio verified; browser companions run on-device. No external host activation or permission grant. The 57 and 1,137 layers may overlap in functionality.','descriptors':descriptors}
++assert len(descriptors)==len({d['name'] for d in descriptors})==60
++meta={'version':'13.0.0','source_commit':'505245e02cac6c63a8cb5629fd44a637975507a8','source_members':73,'fixed_local_methods':60,'positive_checks':332,'expected_refusals':225,'web_routes_existing':1137,'browser_companions':['design.opaque_contrast_matrix','design.rgba_grid_audit','media.silent_cue_coverage','math.weighted_mean_influence','science.exact_rate_duration','project.civil_date_coverage','data.compact_civil_coverage_receipt','design.literal_rgba_png','media.original_silent_pcm_wav'],'zip_sha256':h,'zip_bytes':z.stat().st_size,'scope':'Local Python CLI and MCP stdio verified; browser companions run on-device. No external host activation or permission grant. The 60 and 1,137 layers may overlap in functionality.','descriptors':descriptors}
+ (out/'native-kit-meta.json').write_text(json.dumps(meta,ensure_ascii=True,separators=(',',':')))
+diff --git a/scripts/verify-built-native-v70.mjs b/scripts/verify-built-native-v71.mjs
+similarity index 74%
+rename from scripts/verify-built-native-v70.mjs
+rename to scripts/verify-built-native-v71.mjs
+index ad68a55..201d24b 100644
+--- a/scripts/verify-built-native-v70.mjs
++++ b/scripts/verify-built-native-v71.mjs
+@@ -4,11 +4,11 @@ import worker from "../dist/server/index.js";
+ const req=path=>worker.fetch(new Request("https://pocket.test"+path),{},{});
+ const [h,j,m,z]=await Promise.all(["/native","/native-center.js","/api/native-kit","/native-kit.zip"].map(req));for(const r of [h,j,m,z])assert.equal(r.status,200);
+ const html=await h.text(),js=await j.text(),meta=await m.json(),zip=Buffer.from(await z.arrayBuffer());
+-assert.equal(meta.fixed_local_methods,57);assert.equal(meta.descriptors.length,57);assert.equal(meta.browser_companions.length,9);assert.equal(meta.positive_checks+meta.expected_refusals,525);
+-assert.equal(zip.length,113169);assert.equal(createHash("sha256").update(zip).digest("hex"),meta.zip_sha256);
+-assert.ok(html.includes("NATIVE LAB · V12")&&html.includes("Nine run on this page")&&html.includes("Search 57 verified methods"));
++assert.equal(meta.fixed_local_methods,60);assert.equal(meta.descriptors.length,60);assert.equal(meta.browser_companions.length,9);assert.equal(meta.positive_checks+meta.expected_refusals,557);
++assert.equal(zip.length,121745);assert.equal(createHash("sha256").update(zip).digest("hex"),meta.zip_sha256);
++assert.ok(html.includes("NATIVE LAB · V13")&&html.includes("Nine run on this page")&&html.includes("Search 60 verified methods"));
+ const {browserCards,browserRun}=await import("data:text/javascript;base64,"+Buffer.from(js).toString("base64"));
+ assert.deepEqual(Object.keys(browserCards).sort(),meta.browser_companions.slice().sort());
+ for(const [n,c] of Object.entries(browserCards)){const r=await browserRun(n,JSON.stringify(c.example));assert.ok(r&&typeof r==="object");if(n==="design.literal_rgba_png")assert.equal(r.mime_type,"image/png");if(n==="media.original_silent_pcm_wav")assert.equal(r.bytes,192044);if(n==="data.compact_civil_coverage_receipt")assert.ok(JSON.parse(r.compact_json).days===1)}
+ assert.ok(js.includes("Save generated result")&&js.includes("URL.revokeObjectURL"));
+-console.log(JSON.stringify({source_endpoint:true,methods:57,browser_companions:9,browser_module_examples:9,zip_sha256:meta.zip_sha256,scope:"Built Worker and Node Web APIs; no actual device viewport assertion."}));
++console.log(JSON.stringify({source_endpoint:true,methods:60,browser_companions:9,browser_module_examples:9,zip_sha256:meta.zip_sha256,scope:"Built Worker and Node Web APIs; no actual device viewport assertion."}));
+diff --git a/scripts/verify-native-center-ui.mjs b/scripts/verify-native-center-ui.mjs
+index 8c3279a..600568d 100644
+--- a/scripts/verify-native-center-ui.mjs
++++ b/scripts/verify-native-center-ui.mjs
+@@ -9,7 +9,7 @@ try{browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:t
+  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+  // The canonical offline link uses the deployed hostname. For this exact local test, navigate the same route within the local Worker.
+  await page.locator('#nativeHub').waitFor({state:'visible'});assert.ok((await page.locator('#nativeHub').getAttribute('href')).endsWith('/native'));await page.goto(base+'/native',{waitUntil:'networkidle'});
+- await page.waitForFunction(()=>document.querySelectorAll('#list .entry').length===57);assert.equal(await page.locator('#matches').textContent(),'57 of 57');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'horizontal overflow');
++ await page.waitForFunction(()=>document.querySelectorAll('#list .entry').length===60);assert.equal(await page.locator('#matches').textContent(),'60 of 60');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'horizontal overflow');
+  await page.locator('#go').click();await page.waitForFunction(()=>document.querySelector('#status').textContent==='Completed on this device.');assert.equal(JSON.parse(await page.locator('#output').textContent()).total_quantity,'18050');
+  await page.locator('#search').fill('silent_cue_coverage');await page.waitForFunction(()=>document.querySelectorAll('#list .entry').length===1);await page.locator('#list .entry').click();await page.locator('#go').click();await page.waitForFunction(()=>document.querySelector('#status').textContent==='Completed on this device.');assert.equal(JSON.parse(await page.locator('#output').textContent()).covered_frames,36000);
+  await page.locator('#input').fill('{"frames":1,"sample_rate":0,"cues":[]}');await page.locator('#go').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Input refused:'));
+diff --git a/scripts/verify-native-center-v12.mjs b/scripts/verify-native-center-v12.mjs
+index 9857003..2f03bd7 100644
+--- a/scripts/verify-native-center-v12.mjs
++++ b/scripts/verify-native-center-v12.mjs
+@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
+ import { inflateSync } from "node:zlib";
+ import { resolve } from "node:path";
+ import {browserRun as runNewBrowser} from "../galaxy/native-center.js";
+-const root=resolve(process.argv[2]??"portable/native-v12");
++const root=resolve(process.argv[2]??"portable/native-v13");
+ const files={"data.compact_civil_coverage_receipt":"saffron_compact_coverage.py","design.literal_rgba_png":"saffron_grid_png.py","media.original_silent_pcm_wav":"saffron_silent_wav.py"};
+ const sha=b=>createHash("sha256").update(b).digest("hex");
+ function native(file,raw){return spawnSync("python",["-I","-B",resolve(root,file)],{input:raw,maxBuffer:2**20,timeout:10000})}
+diff --git a/scripts/verify-native-center.mjs b/scripts/verify-native-center.mjs
+index 020f94e..8caa720 100644
+--- a/scripts/verify-native-center.mjs
++++ b/scripts/verify-native-center.mjs
+@@ -1,7 +1,7 @@
+ import assert from 'node:assert/strict';
+ import {execFileSync,spawnSync} from 'node:child_process';
+ import {browserCards,browserRun} from '../galaxy/native-center.js';
+-const cli='portable/native-v12/native_data.py';
++const cli='portable/native-v13/native_data.py';
+ function exact(name,raw){return JSON.parse(execFileSync('python3',['-I','-B',cli,'call',name],{input:JSON.stringify({json_text:raw}),encoding:'utf8',maxBuffer:2*1024*1024}))}
+ let positive=0,negative=0;
+ for(const [name,card] of Object.entries(browserCards)){
+diff --git a/scripts/verify-native-latest-run.mjs b/scripts/verify-native-latest-run.mjs
+new file mode 100644
+index 0000000..80deb91
+--- /dev/null
++++ b/scripts/verify-native-latest-run.mjs
+@@ -0,0 +1,41 @@
++/* Actual fixed native-center module with a deterministic synthetic DOM and delayed digest.
++   No real browser, download click, or site deployment. */
++import assert from "node:assert/strict";
++import { createHash } from "node:crypto";
++import {pathToFileURL} from "node:url";
++import {resolve} from "node:path";
++const mode=process.argv[3]??"fixed",source=pathToFileURL(resolve(process.argv[2])).href;
++const cases=[
++ {kind:"png",name:"design.literal_rgba_png",first:{width:1,height:1,pixels:["#FF0000FF"]},second:{width:1,height:1,pixels:["#00FF00FF"]},file:"pocket-original-grid.png"},
++ {kind:"wav",name:"media.original_silent_pcm_wav",first:{sample_rate:8000,channels:1,sample_width:1,frames:3},second:{sample_rate:16000,channels:2,sample_width:2,frames:5},file:"pocket-original-silence.wav"},
++ {kind:"json",name:"data.compact_civil_coverage_receipt",first:{schema:"saffron-date-coverage-v1",input_sha256:"a".repeat(64),days:1,covered_days:1,overlap_days:0,uncovered_days:0,segments:[{start:"2024-01-01",end:"2024-01-02",days:1,ids:["a"]}],convention:"start inclusive, end exclusive; civil Gregorian dates, no elapsed-time or workday assumption"},second:{schema:"saffron-date-coverage-v1",input_sha256:"b".repeat(64),days:1,covered_days:1,overlap_days:0,uncovered_days:0,segments:[{start:"2024-01-01",end:"2024-01-02",days:1,ids:["β"]}],convention:"start inclusive, end exclusive; civil Gregorian dates, no elapsed-time or workday assumption"},file:"pocket-coverage.json"}
++];
++const hash=b=>createHash("sha256").update(b).digest("hex");
++let seq=0;
++async function harness(){
++ const nodes=new Map(),blobs=new Map(),requests=[];let serial=0,artifact;
++ const make=()=>({children:[],style:{},textContent:"",hidden:false,value:"",append(...x){this.children.push(...x)},replaceChildren(){this.children=[]},after(x){artifact=x}});
++ const document={getElementById(id){if(!nodes.has(id))nodes.set(id,make());return nodes.get(id)},createElement:make};
++ Object.defineProperty(globalThis,"document",{configurable:true,value:document});
++ Object.defineProperty(globalThis,"URL",{configurable:true,value:{createObjectURL(b){const id="blob:fixture-"+(++serial);blobs.set(id,b);return id},revokeObjectURL(id){blobs.delete(id)}}});
++ Object.defineProperty(globalThis,"fetch",{configurable:true,value:async()=>({ok:true,json:async()=>({descriptors:cases.map(x=>({name:x.name,description:x.kind}))})})});
++ Object.defineProperty(globalThis,"crypto",{configurable:true,value:{subtle:{digest(name,input){assert.equal(name,"SHA-256");const bytes=Buffer.from(input);return new Promise((resolve,reject)=>requests.push({bytes,resolve:()=>{const digest=createHash("sha256").update(bytes).digest();resolve(digest.buffer.slice(digest.byteOffset,digest.byteOffset+digest.byteLength))},reject}))}}}});
++ await import(source+"?case="+(++seq));await new Promise(r=>setImmediate(r));assert.equal(nodes.get("list").children.length,3);
++ const select=name=>{const li=nodes.get("list").children.find(x=>x.children[0].textContent===name);assert.ok(li);li.onclick()};
++ const run=input=>{nodes.get("input").value=JSON.stringify(input);return nodes.get("go").onclick()};
++ const edit=input=>{nodes.get("input").value=JSON.stringify(input);if(nodes.get("input").oninput)nodes.get("input").oninput()};
++ const state=async()=>{const link=artifact.children.find(x=>x.download);return {status:nodes.get("status").textContent,output:nodes.get("output").textContent,hidden:artifact.hidden,filename:link?.download??null,bytes:link?hash(Buffer.from(await blobs.get(link.href).arrayBuffer())):null,live:blobs.size}};
++ return {select,run,edit,requests,state};
++}
++const observations=[];let passed=0,failed=0;
++async function observe(kind,test,fn){try{await fn();passed++;observations.push({kind,test,pass:true})}catch(e){failed++;observations.push({kind,test,pass:false,error:String(e.message).slice(0,200)})}}
++for(const c of cases){
++ await observe(c.kind,"single success exact generated bytes",async()=>{const h=await harness();h.select(c.name);const p=h.run(c.second);const b=h.requests[0].bytes;h.requests[0].resolve();await p;const s=await h.state();assert.equal(s.status,"Completed on this device.");assert.equal(s.filename,c.file);assert.equal(s.bytes,hash(b));assert.equal(s.live,1);assert.equal(JSON.parse(s.output).sha256,hash(b))});
++ await observe(c.kind,"old refusal cannot erase latest success",async()=>{const h=await harness();h.select(c.name);const a=h.run(c.first),b=h.run(c.second);h.requests[1].resolve();await b;const before=await h.state();h.requests[0].reject(Error("old refusal"));await a;assert.deepEqual(await h.state(),before)});
++ await observe(c.kind,"old success cannot replace latest success",async()=>{const h=await harness();h.select(c.name);const a=h.run(c.first),b=h.run(c.second);h.requests[1].resolve();await b;const before=await h.state();h.requests[0].resolve();await a;assert.deepEqual(await h.state(),before)});
++ await observe(c.kind,"leaving and returning invalidates prior run",async()=>{const h=await harness();h.select(c.name);const a=h.run(c.first);h.select(cases.find(x=>x.name!==c.name).name);h.select(c.name);const ready=await h.state();h.requests[0].resolve();await a;assert.deepEqual(await h.state(),ready)});
++ await observe(c.kind,"editing input invalidates prior run",async()=>{const h=await harness();h.select(c.name);const a=h.run(c.first);h.edit(c.second);const ready=await h.state();h.requests[0].resolve();await a;assert.deepEqual(await h.state(),ready);assert.equal(ready.live,0)});
++ await observe(c.kind,"latest refusal remains after old success",async()=>{const h=await harness();h.select(c.name);const a=h.run(c.first),b=h.run(c.second);h.requests[1].reject(Error("latest refused"));await b;const before=await h.state();h.requests[0].resolve();await a;assert.deepEqual(await h.state(),before);assert.equal(before.live,0);assert.equal(before.status,"Input refused: latest refused")});
++}
++console.log(JSON.stringify({mode,passed,failed,observations,scope:"Actual fixed JS module with synthetic DOM and delayed digest, not a physical browser Save test or deployment."}));
++if(mode==="fixed")assert.equal(failed,0);else assert.ok(failed>0);
+diff --git a/worker/index.template.js b/worker/index.template.js
+index 742f9ea..47cc859 100644
+--- a/worker/index.template.js
++++ b/worker/index.template.js
+@@ -394,7 +394,7 @@ async function handleRequest(request, env) {
+     if (url.pathname === "/native") return new Response(body(NATIVE_CENTER_PAGE), {headers:{...noCache,"content-type":"text/html; charset=utf-8","content-security-policy":"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"}});
+     if (url.pathname === "/native-center.js") return new Response(body(NATIVE_CENTER_SCRIPT), {headers:{...noCache,"content-type":"text/javascript; charset=utf-8"}});
+     if (url.pathname === "/api/native-kit") return new Response(body(NATIVE_KIT_META), {headers:{...noCache,...corsHeaders(),"content-type":"application/json; charset=utf-8"}});
+-    if (url.pathname === "/native-kit.zip") return new Response(body(decodeBase64(NATIVE_KIT_B64)), {headers:{...noCache,"content-type":"application/zip","content-disposition":"attachment; filename=Pocket-native-v12.zip"}});
++    if (url.pathname === "/native-kit.zip") return new Response(body(decodeBase64(NATIVE_KIT_B64)), {headers:{...noCache,"content-type":"application/zip","content-disposition":"attachment; filename=Pocket-native-v13.zip"}});
+   }
+   const data = await loadRegistry();
+   const groups = makeGroups(data);

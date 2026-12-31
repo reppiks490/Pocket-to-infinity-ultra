@@ -1,9 +1,22 @@
-"""Forty-four local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Seventy-three local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
-import argparse, hashlib, json, pathlib, sys
+import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "anchored_tag_index.py": "867817eba151d882fc1b96491f62c75a116d65a6eb42012cd6de40f957f017eb",
+ "booklet_sheet_plan.py": "1b2ca8adf1c54b85adebe89cc75708f44cdb259cf3ea0d37426afb5291474c3b",
+ "contributor_order_compare.py": "be1625ae2b2f1d912122c93205417b7e3cd1ebb30590c81a4c90a574c2fc0d59",
+ "silent_cue_lanes.py": "9ce23e8f2b80b513095eab9a839c3e77736d17aad9517f768d37e8c1bbc42695",
+ "interval_depth_ledger.py": "9c6132721778cf11f5620a1401d04a96a5f5ec1161b8b8aa154e818fad7c93c9",
+ "rational_linear_system.py": "3e12bcb7700fd9734079eda583588c6fa366e7edaa899c7cba0eec64dfe7a77b",
+ "workday_milestone_variance.py": "53604f526d381b85f2863152235b551e7b4a44f4f4b676e4703d0daa2cc0f644",
+ "literal_record_reconcile.py": "08e4c424b204e9cc8ed5d2dec7b703b62d16b35f763e0db35bb1158ad49b4828",
+ "literal_typed_xlsx.py": "e07fb6532ac83e4d7e55ab0712720123cab11009db8242392dca9d7b87130226",
+ "paired_comparison_svg.py": "63baa0ab0f1db2b554165716d6631f3429c107a6161dfa393ffbe958dbffc78c",
+ "literal_indent_preview.py": "6c6f1e885d6d9da8cdf95b4965ab46ddd59b14f59d9c1c24293ca77462eaa014",
+ "weighted_trim.py": "b643b322ec9776f8dd20feb77873abca99253262e3501b3c2fb0e8d6932ae558",
+ "trim_csv.py": "feb5df5eee5d1b22b59ba705a4d607ee113eb4c2f35c8e9267c63d7d44a96c95",
  "rational_dot.py": "b305c0806021a2cdd4475d291d9ed995fb951d62b6ec14a6ffd93dc3b689b58b",
  "header_paths.py": "3d8a9b182db840bece2240f8c8b07a8a83847724746d896d8d59bd4dab0d9e3f",
  "schema_drift.py": "ca63076b3b09a6a0e0fe85d10c600b98fdab8ab2a2e96d3d9003de3be02bd4a9",
@@ -41,9 +54,25 @@ PINS = {
  "date_claim_compare.py": "d656f4d5c1cc3443adeced5f284f962520140868bf01f053d60f6d96fc7120f1",
  "gauge_intervals.py": "260af19fc6e95e03296eed5a808b299b1c2261604b54449bec026386402d7ce5",
  "revision_anchors.py": "a684b51cafc36fe3625da2f04214640d6d8216c7ae7e18e51c6275d98324acc4",
- "logical_pages_html.py": "ed41464827aba45e2e26fcd6fa929f705c29ec80e7e2ca5cc3568a810d67c7e0",
+ "logical_pages_html.py": "5bf12f3c0ff6eca02aad3f09e11aa35593d34463a37b3ea93095c97994d491f6",
  "sparse_records.py": "d2b6e130313ec05847423904a4595159134ccc8fe39a913afd55aeb73763a11d",
  "shared_workdays.py": "f9f470fb119b205738c8d88010888cc6e2c121597f614eba892b41fffb7f2966",
+ "saffron_palette.py": "ba476033189d1e87fe5c44d80fec8e6c96e896dca80eeb9564e5c8bc26c65021",
+ "saffron_mean_bounds.py": "76766d0584b85daa748e96c3c89a1b6d6728e8892ec08facd51919d82659f075",
+ "saffron_date_coverage.py": "d476233348d4c4e22bbf628dd996d4a884751cba8e8a9da0412c630af6b5bc0d",
+ "saffron_sum_diagnostic.py": "814eb6166e9d8b55f2a4037ed941974766addb43f405fe44089df5f46205fd98",
+ "saffron_weighted_influence.py": "b7f9c193a74eb99290777cb8b8fe5030c0b9d8e784fb8869b4e7ba6352adeea4",
+ "saffron_offset_overlap.py": "2926d420930fd9ed6955da26a06f6088217645243c4d580e57287292c076a381",
+ "saffron_rgba_audit.py": "a7b0ba2d8059929b41d6fce4558b06ac0a158813aede86b7bbd3ff1423c89ec9",
+ "saffron_cue_coverage.py": "bf8246809a7472cee0107f363e1eeab12fe3d269731e054d089000f0454825a2",
+ "saffron_rate_duration.py": "eef3555cf7ad64fd7d5f4162f465be483c88e2d748926ea0cd6c7741cdd7e610",
+ "saffron_norm_diagnostic.py": "921ff1585a9dfb2202f5ffa25348c2554fcf993cb5e598608813409550d20ad5",
+ "saffron_compact_coverage.py": "52fc08148fcca1fe0781ab932ed87ab58879754e44c5d693f681823f80c7768a",
+ "saffron_grid_png.py": "dc5a4e6060512109d13022c7efc6cff128912c450ced39db13704d83563009c6",
+ "saffron_silent_wav.py": "80360105b4b966d639e127b25331c065cfd605f3ea5e51e898bae09591b34424",
+ "direct_adapters.py": "5d813dbfa710098ec40480f93bf57906cba7f5d727e3e3e45dd84526b81e3743",
+ "saffron_coverage_csv.py": "4de3fbb380b93dc8efb27ed762ff0064a803e5902c3f6607262f6f1450d63e60",
+ "saffron_coverage_import.py": "b4676e9505881e87c060fb2d32f4a9fc516a2f6f971c3197d33531e1de18bf23",
 }
 MAX = 1_048_576
 def verify_sources():
@@ -53,6 +82,19 @@ def verify_sources():
    raise ValueError("Reviewed source mismatch")
 verify_sources()
 sys.path.insert(0,str(HERE))
+from anchored_tag_index import index as tag_index
+from booklet_sheet_plan import plan as booklet_plan
+from contributor_order_compare import compare as abstract_order
+from silent_cue_lanes import pack as silent_lanes
+from interval_depth_ledger import total as interval_depth
+from rational_linear_system import solve as linear_solve
+from workday_milestone_variance import evaluate as workday_variance
+from literal_record_reconcile import reconcile as record_reconcile
+from literal_typed_xlsx import build as typed_xlsx
+from paired_comparison_svg import render as paired_svg
+from literal_indent_preview import preview as indent_preview
+from weighted_trim import evaluate as trim_eval
+from trim_csv import export as trim_export
 from rational_dot import rational_dot
 from header_paths import header_paths,restore_headers
 from schema_drift import compare
@@ -93,6 +135,56 @@ from revision_anchors import reconcile as anchor_reconcile
 from logical_pages_html import render as page_html
 from sparse_records import encode as sparse_pack,decode as sparse_restore
 from shared_workdays import compare as shared_days
+from saffron_palette import evaluate as contrast_eval
+from saffron_mean_bounds import evaluate as mean_eval
+from saffron_date_coverage import evaluate as civil_eval
+from saffron_sum_diagnostic import evaluate as sum_diag_eval
+from saffron_weighted_influence import evaluate as weighted_inf_eval
+from saffron_offset_overlap import evaluate as offset_ov_eval
+from saffron_rgba_audit import evaluate as rgba_audit_eval
+from saffron_cue_coverage import evaluate as cue_cov_eval
+from saffron_rate_duration import evaluate as rate_dur_eval
+from saffron_norm_diagnostic import evaluate as norm_eval
+from saffron_compact_coverage import compact as compact_eval
+from saffron_grid_png import encode as png_eval
+from saffron_silent_wav import encode as silence_eval
+from direct_adapters import rational_influence as rational_inf_eval, capacity_worksheet as capacity_eval, coverage_roundtrip_csv as coverage_csv_eval
+def literal_json_bytes(a):
+ if set(a)!={"json_text"} or type(a["json_text"]) is not str:raise ValueError("Expected literal JSON text")
+ raw=a["json_text"].encode("utf-8","strict")
+ if len(raw)>65536:raise ValueError("Literal JSON byte limit")
+ return raw
+def weighted_trim(a):return trim_eval(literal_json_bytes(a))
+def weighted_trim_csv(a):
+ out=trim_export(literal_json_bytes(a))
+ return {"csv":out.decode("utf8"),"bytes":len(out),"sha256":hashlib.sha256(out).hexdigest(),"scope":"Exact generated typed receipt, not original row reconstruction."}
+def contrast_matrix(a):return contrast_eval(literal_json_bytes(a))
+def missing_mean(a):return mean_eval(literal_json_bytes(a))
+def civil_coverage(a):return civil_eval(literal_json_bytes(a))
+def sum_diag(a):return sum_diag_eval(literal_json_bytes(a))
+def weighted_inf(a):return weighted_inf_eval(literal_json_bytes(a))
+def offset_ov(a):return offset_ov_eval(literal_json_bytes(a))
+def rgba_audit(a):return rgba_audit_eval(literal_json_bytes(a))
+def cue_cov(a):return cue_cov_eval(literal_json_bytes(a))
+def rate_dur(a):return rate_dur_eval(literal_json_bytes(a))
+def norm_diagnostic(a):return norm_eval(literal_json_bytes(a))
+def wide_literal_json_bytes(a):
+ if set(a)!={"json_text"} or type(a["json_text"]) is not str:raise ValueError("Expected literal JSON text")
+ raw=a["json_text"].encode("utf-8","strict")
+ if len(raw)>524288:raise ValueError("Literal JSON byte limit")
+ return raw
+def compact_civil(a):
+ out=compact_eval(wide_literal_json_bytes(a))
+ return {"compact_json":out.decode("utf-8"),"bytes":len(out),"sha256":hashlib.sha256(out).hexdigest(),"scope":"Structural verification only; source digest label is not authentication."}
+def binary_result(out,mime):
+ return {"mime_type":mime,"bytes":len(out),"sha256":hashlib.sha256(out).hexdigest(),"base64":base64.b64encode(out).decode("ascii")}
+def grid_png(a):return binary_result(png_eval(literal_json_bytes(a)),"image/png")
+def silent_wav(a):return binary_result(silence_eval(literal_json_bytes(a)),"audio/wav")
+def rational_weighted(a):return rational_inf_eval(literal_json_bytes(a))
+def civil_capacity(a):return capacity_eval(wide_literal_json_bytes(a))
+def civil_csv(a):
+ out=coverage_csv_eval(wide_literal_json_bytes(a))
+ return {"csv":out.decode("utf-8"),"bytes":len(out),"sha256":hashlib.sha256(out).hexdigest(),"scope":"Verified typed roundtrip, source digest label is not authentication."}
 def grid_observations(a):
  if set(a)!={"start","end","step_seconds","observations"}:raise ValueError("Invalid grid")
  return grid_coverage(**a)
@@ -170,6 +262,22 @@ bounded_grid=array(array(scalar,1,128),1,256)
 business_date={"type":"string","maxLength":10}
 business_task=obj({"id":{"type":"string","maxLength":48},"days":{"type":"integer","minimum":1,"maximum":3660},"predecessors":array({"type":"string","maxLength":48},0,128)})
 cut=obj({"id":{"type":"string","maxLength":64},"start_ms":{"type":"integer","minimum":0,"maximum":86400000},"end_ms":{"type":"integer","minimum":0,"maximum":86400000}})
+compact_json=obj({"json_text":{"type":"string","maxLength":524288,"description":"Literal JSON text, maximum 524288 UTF-8 bytes, outer transport maximum 1 MiB. No paths or commands."}})
+literal_json=obj({"json_text":{"type":"string","maxLength":65536,"description":"Literal JSON payload, UTF-8 byte limit 65536; no paths, files or commands."}})
+rational_pair_int=array({"type":"integer","minimum":-1000000,"maximum":1000000},2,2)
+calendar_date={"type":"string","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+milestone_dates=obj({"id":{"type":"string","maxLength":48},"baseline":calendar_date,"revised":calendar_date})
+literal_scalar={"type":["null","boolean","integer","string"],"maximum":9007199254740991,"minimum":-9007199254740991,"maxLength":1024}
+literal_record={"type":"object","maxProperties":128,"additionalProperties":literal_scalar}
+xlsx_kind={"type":"string","enum":["null","boolean","integer","decimal","text"]}
+xlsx_cell=obj({"type":xlsx_kind,"value":{"type":["null","boolean","integer","string"],"maximum":999999999999999,"minimum":-999999999999999,"maxLength":256}})
+chart_row=obj({"label":{"type":"string","maxLength":20},"before":{"type":"integer","minimum":-1000000,"maximum":1000000},"after":{"type":"integer","minimum":-1000000,"maximum":1000000}})
+abstract_id={"type":"string","maxLength":64}
+abstract_claim=obj({"work":abstract_id,"source":abstract_id,"scope":{"type":"string","enum":["complete","partial","unknown"]},"contributors":{"type":["array","null"],"items":abstract_id,"maxItems":128}})
+lane_cue=obj({"id":{"type":"string","maxLength":48},"start":{"type":"integer","minimum":0,"maximum":1000000},"end":{"type":"integer","minimum":1,"maximum":1000000},"text":{"type":"string","maxLength":1024}})
+depth_interval=obj({"id":{"type":"string","maxLength":48},"series":{"type":"string","maxLength":48},"start":{"type":"integer","minimum":0,"maximum":31536000},"end":{"type":"integer","minimum":1,"maximum":31536000},"unit":{"type":"string","enum":["mm","in"]},"depth":{"type":["string","null"],"maxLength":16}})
+tag_anchor=obj({"tag":{"type":"string","maxLength":64},"start":{"type":"integer","minimum":0,"maximum":8192},"end":{"type":"integer","minimum":1,"maximum":8192},"quote":{"type":"string","maxLength":256}})
+anchored_note=obj({"id":{"type":"string","maxLength":48},"text":{"type":"string","maxLength":8192},"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"tags":array(tag_anchor,0,64)})
 OPS={
  "math.rational_dot_exact":(rational_dot,"Compute an exact bounded fraction dot product.",obj({"left":array(fraction,1,32),"right":array(fraction,1,32)})),
  "data.header_paths":(header_paths,"Preserve literal multi-row header paths and explicit horizontal carry.",obj({"headers":array(array(label,1,64),1,4),"policy":policy})),
@@ -215,6 +323,35 @@ OPS={
  "data.sparse_records_pack":(sparse_pack,"Pack supplied scalar records into ordered fields and explicit presence masks.",obj({"columns":array({"type":"string","maxLength":128},1,64),"rows":array({"type":"object","maxProperties":64,"additionalProperties":{"type":["string","number","boolean","null"]}},0,256)})),
  "data.sparse_records_restore":(sparse_restore,"Restore supplied sparse records without turning absent fields into nulls.",obj({"columns":array({"type":"string","maxLength":128},1,64),"records":array(obj({"present":{"type":"string","maxLength":64,"pattern":"^[01]+$"},"values":array(scalar,0,64)}),0,256)})),
  "calendar.shared_project_days":(shared_days,"Compare explicit abstract project calendars and return shared workdays and an editable CSV.",obj({"start":business_date,"end":business_date,"calendars":array(obj({"id":{"type":"string","maxLength":48,"pattern":"^[A-Za-z][A-Za-z0-9_-]*$"},"weekdays":array({"type":"integer","minimum":1,"maximum":7},0,7),"open":array(business_date,0,366),"closed":array(business_date,0,366)}),2,16)})),
+ "design.opaque_contrast_matrix":(contrast_matrix,"Evaluate caller-supplied opaque sRGB token pairs and thresholds. No accessibility certification.",literal_json),
+ "data.missing_mean_bounds":(missing_mean,"Compute exact conditional mean bounds from supplied decimal JSON text; no imputation or inference beyond caller bounds.",literal_json),
+ "project.civil_date_coverage":(civil_coverage,"Segment supplied half-open Gregorian date spans and count covered, overlapping and uncovered civil days.",literal_json),
+ "math.decimal_sum_diagnostic":(sum_diag,"Compare exact supplied decimal sum against binary conversion and arithmetic error.",literal_json),
+ "math.weighted_mean_influence":(weighted_inf,"Compute exact nonnegative weight shares, weighted mean and leave-one-out influence.",literal_json),
+ "calendar.explicit_offset_overlap":(offset_ov,"Compare two explicit-offset half-open UTC intervals; no timezone rules inferred.",literal_json),
+ "design.rgba_grid_audit":(rgba_audit,"Audit caller-supplied small literal RGBA grid, palette and alpha bounds; no file decoding.",literal_json),
+ "media.silent_cue_coverage":(cue_cov,"Count covered, overlapping and uncovered frame spans for supplied silent cue metadata.",literal_json),
+ "science.exact_rate_duration":(rate_dur,"Reconcile provided signed piecewise constant ordinary rates and positive durations in matching units.",literal_json),
+ "math.euclidean_norm_diagnostic":(norm_diagnostic,"Compare exact squared norm with naive and stable float results; bounded numeric input.",literal_json),
+ "data.compact_civil_coverage_receipt":(compact_civil,"Validate and compact a literal civil date coverage receipt. Digest label is not authentication.",compact_json),
+ "design.literal_rgba_png":(grid_png,"Encode supplied original bounded RGBA pixels as a lossless PNG returned as base64.",literal_json),
+ "media.original_silent_pcm_wav":(silent_wav,"Generate bounded original silent PCM WAV returned as base64; no music or recordings.",literal_json),
+ "math.exact_weighted_trim":(weighted_trim,"Compute descriptive exact weighted tail trim and winsorized mean from supplied ordinary measurements.",literal_json),
+ "data.weighted_trim_csv_roundtrip":(weighted_trim_csv,"Return an inert typed CSV of exact weighted trim receipt after roundtrip validation.",literal_json),
+ "math.rational_weighted_influence":(rational_weighted,"Exact weighted influence with explicit integer fractions or decimal strings, bounded scale.",literal_json),
+ "project.civil_coverage_capacity":(civil_capacity,"Validated literal civil coverage worksheet, assignment-days and exact active-count statistics.",compact_json),
+ "data.civil_coverage_csv_roundtrip":(civil_csv,"Produce bounded inert coverage CSV only after exact typed roundtrip validation.",compact_json),
+ "math.rational_linear_system":(linear_solve,"Solve a bounded square rational linear system; report unique, non-unique or inconsistent with exact residual.",obj({"matrix":array(array(rational_pair_int,1,8),1,8),"rhs":array(rational_pair_int,1,8)})),
+ "project.workday_milestone_variance":(workday_variance,"Compare explicit milestone dates on a caller-supplied work calendar, with signed civil/workday variance and CSV.",obj({"start":calendar_date,"end":calendar_date,"weekdays":array({"type":"integer","minimum":1,"maximum":7},1,7),"holidays":array(calendar_date,0,3661),"milestones":array(milestone_dates,1,512)})),
+ "data.literal_record_reconcile":(record_reconcile,"Reconcile two supplied scalar records, preserving conflicting values and distinguishing absent from null.",obj({"left":literal_record,"right":literal_record})),
+ "doc.literal_typed_xlsx":(typed_xlsx,"Create an original bounded literal XLSX with parallel type grid, no executable formulas; returns base64.",obj({"rows":array(array(xlsx_cell,1,32),1,128)})),
+ "chart.paired_comparison_svg":(paired_svg,"Generate an original static paired comparison SVG from bounded integer measurements.",obj({"title":{"type":"string","maxLength":60},"before_label":{"type":"string","maxLength":16},"after_label":{"type":"string","maxLength":16},"rows":array(chart_row,1,20)})),
+ "text.literal_indent_preview":(indent_preview,"Preview leading ASCII tab expansion with reversible codepoint offsets, without editing files.",obj({"text":{"type":"string","maxLength":16384},"tab_width":{"type":"integer","minimum":1,"maximum":16}})),
+ "research.abstract_order_compare":(abstract_order,"Compare two supplied abstract ordered label claims; no identity inference or factual attribution.",obj({"left":abstract_claim,"right":abstract_claim})),
+ "media.silent_cue_lanes":(silent_lanes,"Place supplied original silent cue metadata in minimal nonoverlapping lanes; timing CSV only.",obj({"duration_frames":{"type":"integer","minimum":1,"maximum":1000000},"cues":array(lane_cue,0,512)})),
+ "science.observed_interval_depth":(interval_depth,"Sum supplied nonoverlapping observed depth intervals, explicit mm/in units; no extrapolation or prediction.",obj({"start_second":{"type":"integer","minimum":0,"maximum":31536000},"end_second":{"type":"integer","minimum":1,"maximum":31536000},"series":{"type":"string","maxLength":48},"intervals":array(depth_interval,0,1024)})),
+ "text.literal_anchored_tag_index":(tag_index,"Index caller-labeled literal source anchors and note-level cooccurrences; no fact, relationship or identity inference.",obj({"notes":array(anchored_note,1,64)})),
+ "doc.logical_booklet_sheet_plan":(booklet_plan,"Create an original logical left-bound booklet placement plan with editable CSV and static HTML; no physical print settings.",obj({"title":{"type":"string","maxLength":120},"pages":{"type":"integer","minimum":1,"maximum":256}})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -247,7 +384,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"9.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"17.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":

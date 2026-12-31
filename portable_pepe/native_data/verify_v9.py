@@ -12,7 +12,7 @@ def call(name,args,mode,refuse=False):
         return json.loads(r.stdout)
     q=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}},{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":name,"arguments":args}}]
     r=subprocess.run(BASE+["mcp"],input="".join(json.dumps(x)+"\n" for x in q),text=True,capture_output=True,timeout=10,check=True)
-    i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="9.0.0"
+    i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="17.0.0"
     if refuse:
         assert z["error"]["code"]==-32602
         return
@@ -43,7 +43,7 @@ for mode in ("cli","stdio"):
     long="😀"*240
     receipt=call("doc.plain_pages",{"lines_per_page":3,"sections":[{"heading":"Heading","lines":[long]}]},mode);pos+=1
     html=call("doc.logical_pages_html",{"title":"Report","receipt":receipt},mode);pos+=1
-    p=Parser();p.feed(html["html"]);assert p.viewport and p.lines==["Heading",long] and html["html"].count("overflow-wrap:anywhere")==2
+    p=Parser();p.feed(html["html"]);assert p.viewport and p.lines==["Heading",long] and html["html"].count("overflow-wrap:anywhere")==3
     assert hashlib.sha256(html["html"].encode()).hexdigest()==html["html_sha256"]
     outputs=[packed,restored,cal,html]
     if reference is not None:assert canon(outputs)==canon(reference)
@@ -57,4 +57,4 @@ for mode in ("cli","stdio"):
         ("calendar.shared_project_days",dict(plan,calendars=[plan["calendars"][0]]*2)),
         ("doc.logical_pages_html",{"title":"Report","receipt":dict(receipt,text="wrong")})]:
         call(name,bad,mode,True);neg+=1
-print(json.dumps({"fixed_methods":44,"new_methods":3,"positive_transport_calls":pos,"refusals":neg,"static_reflow":True,"installed_host":False}))
+print(json.dumps({"fixed_methods":73,"new_methods":3,"positive_transport_calls":pos,"refusals":neg,"static_reflow":True,"installed_host":False}))

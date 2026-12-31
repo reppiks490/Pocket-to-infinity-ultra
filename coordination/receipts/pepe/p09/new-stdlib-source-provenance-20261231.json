@@ -1,0 +1,63 @@
+{
+  "mission": "P09",
+  "base": "0b9c8e9812fb633757e8c05cf937e5d1f28be0bf",
+  "status": "source_import_readback_only",
+  "sources": [
+    {
+      "ref": "96634a97c4f25bb8bfc7dd877405614530991416",
+      "path": "portable_pepe/native_candidates/literal_typed_xlsx/literal_typed_xlsx.py",
+      "sha": "90fd177e006f59ef037da010ed8e8987a453ee68",
+      "imports": [
+        "import base64",
+        "import hashlib",
+        "import io",
+        "import re",
+        "import zipfile",
+        "from xml.sax.saxutils import escape"
+      ],
+      "error": false
+    },
+    {
+      "ref": "ef85632916896c19416248ab346cf3332de68c70",
+      "path": "portable_pepe/native_candidates/paired_comparison_svg/paired_comparison_svg.py",
+      "sha": "b9de1708fcbb06b744e6216d156143c9ba9b854d",
+      "imports": [
+        "import hashlib",
+        "import re",
+        "from xml.sax.saxutils import escape"
+      ],
+      "error": false
+    },
+    {
+      "ref": "dc842cfd618249dc3c3c73992035646ca93fd2d6",
+      "path": "portable_pepe/native_candidates/literal_indent_preview/literal_indent_preview.py",
+      "sha": "3fdf00ec8282adf38a559b839b6dd1d6255d6b15",
+      "imports": [
+        "import re",
+        "import hashlib"
+      ],
+      "error": false
+    }
+  ],
+  "observations": [
+    "All visible imports are Python standard library. No external runtime dependency claim for P12, P14, or P16.",
+    "P12 compression requires optional zlib support, so not every Python installation can generate the XLSX. Host must verify available zlib before execution.",
+    "P14 and P12 use xml.sax.saxutils.escape. P16 uses re and hashlib. No evidence that installing a separate package is necessary for these fixed paths.",
+    "The exact main root LICENSE path returned 404; this is not evidence that the project has no license, and no redistribution permission is inferred from public repository visibility."
+  ],
+  "official_references": [
+    {
+      "url": "https://docs.python.org/3.12/library/zipfile.html",
+      "scope": "compression dependency and ZIP generation support"
+    },
+    {
+      "url": "https://docs.python.org/3.12/library/xml.sax.utils.html",
+      "scope": "literal XML escaping API"
+    },
+    {
+      "url": "https://docs.python.org/3.12/license.html",
+      "scope": "Python runtime license, not Pocket source or third-party license grant"
+    }
+  ],
+  "limits": "Static exact source import readback only. Candidate validation was performed separately, not repeated here. No install, downloads, or execution; actual supported host and source redistribution license review remain distinct."
+}

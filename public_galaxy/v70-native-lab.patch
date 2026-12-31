@@ -1,0 +1,341 @@
+diff --git a/README.md b/README.md
+index ed6de33..f54617b 100644
+--- a/README.md
++++ b/README.md
+@@ -31,6 +31,6 @@ Download [Pocket-Atlas.html](https://pocket-to-infinity.orange-cake-1541.chatgpt
+ 
+ The public desktop ZIP is self-contained. Its Python reader uses the public index embedded in Pocket-Galaxy.html, so keep the file beside the launcher.
+ 
+-## Native Lab (site v69)
++## Native Lab (site v70 candidate)
+ 
+-Open /native from the existing Galaxy Home Screen. The 53 fixed local Python/stdio methods from reviewed native v11 are included in the portable ZIP and also independently packaged at /native-kit.zip. Six matching on-device browser companions are available in the lab. Counts are separate and may overlap. All 1,137 web route registrations and 844 local sample executions are preserved. No provider entitlement or third-party host activation is claimed.
++Open /native from the existing Galaxy Home Screen. The 57 fixed local Python/stdio methods from reviewed native v12 are included in the portable ZIP and also independently packaged at /native-kit.zip. Nine on-device browser companions are available in the lab. Counts are separate and may overlap. All 1,137 web route registrations and 844 local sample executions are preserved. No provider entitlement or third-party host activation is claimed.
+diff --git a/RELEASE_V70_NATIVE.md b/RELEASE_V70_NATIVE.md
+new file mode 100644
+index 0000000..47385b0
+--- /dev/null
++++ b/RELEASE_V70_NATIVE.md
+@@ -0,0 +1,6 @@
++# Site v70 candidate — Native Lab v12
++
++- Exact native source ULTRA 3a650a33e34d05c11e7819d69acf3226076d7bb5. 69 files, 57 fixed CLI/MCP local methods, 318 positive and 207 expected-refusal checks. Independent archive proof PR453. Exact kit ZIP 113,169 bytes, SHA-256 5ae7874605628e05a82962c7e69a2ea78c7da540407e8d3a7e6b1f0edb83577b.
++- Preserve all 1,137 registered web routes and 844 local samples. Existing six browser companions preserved. Three additional fixed on-device companions: compact typed coverage receipt, lossless original RGBA PNG, original silent PCM WAV. PNG browser uses stored DEFLATE; pixels match native but compressed bytes intentionally may differ. Optional save link only for user-generated output; no external transfer. Browser inputs stay local.
++- Cross-runtime tests: 75 prior exact checks, seven prior matched refusals; 81 new exact JSON/WAV checks, 33 decoded PNG pixel matches, 12 matched new refusals and unknown operation refused. Node Web APIs test; actual mobile viewport and installed-host activation not established. No universal entitlement, arbitrary execution, or provider calls.
++- No publication without explicit approval.
+diff --git a/galaxy/app.js b/galaxy/app.js
+index 2ada458..de2b764 100644
+--- a/galaxy/app.js
++++ b/galaxy/app.js
+@@ -361,7 +361,7 @@ function info(mode){
+  if(mode==='ai'){
+  const text='Use Pocket to Infinity for this task. Start at '+hub+'/.well-known/ai-catalog.json. If the plugin is connected, call pocket_execution with operation list and validate the chosen route with plan before execution. Otherwise use the public catalog to find a route supported by your host.';
+  d.append(heading('AI access'),node('p','Give this instruction to a model with web access. The connected plugin uses pocket_to_infinity for discovery and pocket_execution for approved calls.'),node('pre',text),copyBtn('Copy instruction',text),node('h3','On your computer'),node('p','The download includes a Python MCP server with pocket_execution_routes and pocket_execute. External actions need the corresponding provider connection.'));
+- link(d,hub+'/native','Native Lab v11 · 53 verified methods ↗');link(d,hub+'/.well-known/ai-catalog.json','AI guide ↗');link(d,hub+'/openapi.json','API schema ↗');link(d,hub+'/classic','Classic view ↗')
++ link(d,hub+'/native','Native Lab v12 · 57 verified methods ↗');link(d,hub+'/.well-known/ai-catalog.json','AI guide ↗');link(d,hub+'/openapi.json','API schema ↗');link(d,hub+'/classic','Classic view ↗')
+  }else{
+  d.append(heading('Take it with you'),node('p','Open the HTML file in a browser to explore and calculate offline. The desktop plugin also runs public data queries and multi-step workflows through Python 3.10 or newer.'));
+  const box=node('div',null,'actions');
+diff --git a/galaxy/index.html b/galaxy/index.html
+index b17fd64..b86138c 100644
+--- a/galaxy/index.html
++++ b/galaxy/index.html
+@@ -13,7 +13,7 @@
+ <main>
+ <section id="catalog" aria-label="Catalog">
+ <div class="tools">
+-<div class="heading"><h1>Explore</h1><span class="native-heading"><a href="/native" id="nativeHub" aria-label="Open Native Lab" title="53 native kit methods">Native Lab</a><span id="total">Loading…</span></span></div>
++<div class="heading"><h1>Explore</h1><span class="native-heading"><a href="/native" id="nativeHub" aria-label="Open Native Lab" title="57 native kit methods">Native Lab</a><span id="total">Loading…</span></span></div>
+ <div class="search"><span data-icon="search"></span><input type="search" id="query" placeholder="Search topics or route IDs" aria-label="Search the galaxy" autocomplete="off" maxlength="512"><kbd>/</kbd><button id="clearQuery" data-icon="close" aria-label="Clear search" title="Clear search" hidden></button></div>
+ <div class="filters"><label><select id="topic" aria-label="Category"></select></label><label><select id="kind" aria-label="Record type"></select></label></div>
+ <div class="tabs"><button id="all" aria-pressed="true">Everything</button><button id="run" data-icon="play">Executable</button><button id="stars" data-icon="star">Saved</button></div>
+diff --git a/galaxy/native-center.html b/galaxy/native-center.html
+index c1cd79c..5be1903 100644
+--- a/galaxy/native-center.html
++++ b/galaxy/native-center.html
+@@ -1,5 +1,5 @@
+ <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090a16"><title>Pocket to Infinity · Native Lab</title>
+ <style>
+-*{box-sizing:border-box}html{color-scheme:dark;background:#080913;color:#f6f5ff;font:16px/1.5 system-ui,sans-serif}body{margin:0}a{color:#97dfff}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) max(16px,calc((100vw - 1080px)/2)) 14px;border-bottom:1px solid #333449;background:#111223}header strong{letter-spacing:.04em;font-weight:650}main{max-width:1080px;margin:auto;padding:24px 16px 64px}.hero{padding:26px 24px;background:radial-gradient(ellipse at top right,#3c2e57,#17182b 55%,#10121d);border:1px solid #555475;border-radius:20px}h1{font-size:clamp(28px,5vw,46px);line-height:1.05;letter-spacing:-1.3px;margin:6px 0 14px}h2{font-size:1.13rem;margin:0 0 12px}p{color:#c2c4dc;margin:8px 0}.stats{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.stat{flex:1;min-width:125px;border-radius:13px;border:1px solid #454565;background:#191a2a;padding:12px}.stat b{display:block;font-size:1.65rem;color:#bdb2ff;line-height:1}.stat small{color:#c2c4dc}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.btn,button{font:inherit;color:#e8e7fb;border:1px solid #565771;border-radius:10px;background:#1a1c30;min-height:44px;padding:10px 14px;text-decoration:none;cursor:pointer}.btn.primary,#go{background:#ada4ff;color:#111324;border-color:#ada4ff;font-weight:700}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #91dcff;outline-offset:2px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;margin-top:18px}.card{border:1px solid #35364e;background:#10121f;border-radius:16px;padding:16px;min-width:0}.search,textarea{background:#090b15;border:1px solid #51526d;border-radius:10px;color:#f6f5ff;font:inherit;padding:10px;width:100%;min-height:44px}.search{margin-bottom:10px}textarea{font-family:ui-monospace,monospace;font-size:.86rem;min-height:218px;resize:vertical;white-space:pre-wrap}#list{display:grid;gap:6px;max-height:600px;overflow:auto}.entry{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:start;background:#191b2d;width:100%;min-width:0}.entry strong{overflow-wrap:anywhere;font-size:.88rem}.entry small{grid-column:1/-1;color:#babdd6;font-size:.78rem}.badge{font-size:.72rem;color:#9ee9c3;white-space:nowrap}.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.13em;color:#a9b0ca}.muted{color:#aeb3ce;font-size:.84rem}.result{font:13px/1.45 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;background:#070a13;padding:12px;border-radius:10px;max-height:460px;overflow:auto}#selected{overflow-wrap:anywhere}#status{min-height:1.5rem}.note{padding:12px;border-left:3px solid #b3a5ff;background:#22203b;border-radius:7px}[hidden]{display:none!important}@media(max-width:700px){main{padding:14px 12px 44px}.hero{padding:20px 16px}.grid{grid-template-columns:1fr;gap:12px}.grid .runner-card{grid-row:1}#list{max-height:370px}.stat{min-width:100px}.btn{font-size:.85rem}.card{padding:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+-</style></head><body><header><a class="btn" href="/">← Back to Galaxy</a><strong>NATIVE LAB · V11</strong></header><main><section class="hero"><span class="label">Unified verified release · local tools</span><h1>Power you can actually use.</h1><p>All 53 independently tested fixed native methods are included in the Pocket kit. Six have matching browser computations below, so you can run them here without installing anything. The other 47 require a compatible local Python/MCP host.</p><div class="stats"><div class="stat"><b>1,137</b><small>Existing Galaxy routes</small></div><div class="stat"><b>53</b><small>Fixed local kit methods</small></div><div class="stat"><b>6</b><small>Run on this page</small></div><div class="stat"><b>485</b><small>Native validation checks</small></div></div><div class="actions"><a class="btn primary" href="/native-kit.zip">Optional native kit ZIP</a><a class="btn" href="/pocket.zip">Full portable Pocket</a><a class="btn" href="/api/native-kit">Machine-readable native catalog</a><a class="btn" href="https://github.com/reppiks490/Pocket-to-infinity-ultra/tree/68e2d01c6b83d4d72a7ea6c371ce943fd99c47b9/portable_pepe/native_data">Verified source ↗</a></div><p class="muted">Numbers describe separate layers, not additive unique capabilities. No subscription bypass, external permissions or universal host activation is implied.</p></section>
+-<div class="grid"><section class="card"><h2>Native capability library</h2><input id="search" class="search" type="search" aria-label="Search native methods" placeholder="Search 53 verified methods" maxlength="200"><p id="matches" class="muted" aria-live="polite">Loading…</p><div id="list"></div></section><section class="card runner-card"><span class="label">On-device execution</span><h2 id="selected">Choose a method</h2><p id="status" role="status" aria-live="polite">Loading catalog…</p><div id="runner" hidden><label for="input">Edit the example JSON</label><textarea id="input" spellcheck="false" maxlength="65536"></textarea><div class="actions"><button id="go">Run calculation</button></div><pre id="output" class="result" aria-label="Calculation results" tabindex="0"></pre></div><p class="note">Browser computations run locally and do not submit your input to a provider. For the native Python kit, open the linked README; use only a host you have authorized.</p></section></div></main><script type="module" src="/native-center.js"></script></body></html>
++*{box-sizing:border-box}html{color-scheme:dark;background:#080913;color:#f6f5ff;font:16px/1.5 system-ui,sans-serif}body{margin:0}a{color:#97dfff}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) max(16px,calc((100vw - 1080px)/2)) 14px;border-bottom:1px solid #333449;background:#111223}header strong{letter-spacing:.04em;font-weight:650}main{max-width:1080px;margin:auto;padding:24px 16px 64px}.hero{padding:26px 24px;background:radial-gradient(ellipse at top right,#3c2e57,#17182b 55%,#10121d);border:1px solid #555475;border-radius:20px}h1{font-size:clamp(28px,5vw,46px);line-height:1.05;letter-spacing:-1.3px;margin:6px 0 14px}h2{font-size:1.13rem;margin:0 0 12px}p{color:#c2c4dc;margin:8px 0}.stats{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.stat{flex:1;min-width:125px;border-radius:13px;border:1px solid #454565;background:#191a2a;padding:12px}.stat b{display:block;font-size:1.65rem;color:#bdb2ff;line-height:1}.stat small{color:#c2c4dc}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.btn,button{font:inherit;color:#e8e7fb;border:1px solid #565771;border-radius:10px;background:#1a1c30;min-height:44px;padding:10px 14px;text-decoration:none;cursor:pointer}.btn.primary,#go{background:#ada4ff;color:#111324;border-color:#ada4ff;font-weight:700}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #91dcff;outline-offset:2px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;margin-top:18px}.card{border:1px solid #35364e;background:#10121f;border-radius:16px;padding:16px;min-width:0}.search,textarea{background:#090b15;border:1px solid #51526d;border-radius:10px;color:#f6f5ff;font:inherit;padding:10px;width:100%;min-height:44px}.search{margin-bottom:10px}textarea{font-family:ui-monospace,monospace;font-size:.86rem;min-height:218px;resize:vertical;white-space:pre-wrap}#list{display:grid;gap:6px;max-height:600px;overflow:auto}.entry{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:start;background:#191b2d;width:100%;min-width:0}.entry strong{overflow-wrap:anywhere;font-size:.88rem}.entry small{grid-column:1/-1;color:#babdd6;font-size:.78rem}.badge{font-size:.72rem;color:#9ee9c3;white-space:nowrap}.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.13em;color:#a9b0ca}.muted{color:#aeb3ce;font-size:.84rem}.result{font:13px/1.45 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;background:#070a13;padding:12px;border-radius:10px;max-height:460px;overflow:auto}#selected{overflow-wrap:anywhere}.artifact-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0}.artifact-bar img{border:1px solid #565771;background:#080913;border-radius:8px}.artifact-bar a{display:inline-flex;padding:10px 14px;min-height:44px;border:1px solid #565771;border-radius:10px;align-items:center}#status{min-height:1.5rem}.note{padding:12px;border-left:3px solid #b3a5ff;background:#22203b;border-radius:7px}[hidden]{display:none!important}@media(max-width:700px){main{padding:14px 12px 44px}.hero{padding:20px 16px}.grid{grid-template-columns:1fr;gap:12px}.grid .runner-card{grid-row:1}#list{max-height:370px}.stat{min-width:100px}.btn{font-size:.85rem}.card{padding:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
++</style></head><body><header><a class="btn" href="/">← Back to Galaxy</a><strong>NATIVE LAB · V12</strong></header><main><section class="hero"><span class="label">Unified verified release · local tools</span><h1>Power you can actually use.</h1><p>All 57 independently tested fixed native methods are included in the Pocket kit. Nine run on this page without installing anything, including typed receipt compaction, original PNG creation and original silent WAV creation. The other 48 require a compatible local Python/MCP host.</p><div class="stats"><div class="stat"><b>1,137</b><small>Existing Galaxy routes</small></div><div class="stat"><b>57</b><small>Fixed local kit methods</small></div><div class="stat"><b>9</b><small>Run on this page</small></div><div class="stat"><b>525</b><small>Native validation checks</small></div></div><div class="actions"><a class="btn primary" href="/native-kit.zip">Optional native kit ZIP</a><a class="btn" href="/pocket.zip">Full portable Pocket</a><a class="btn" href="/api/native-kit">Machine-readable native catalog</a><a class="btn" href="https://github.com/reppiks490/Pocket-to-infinity-ultra/tree/3a650a33e34d05c11e7819d69acf3226076d7bb5/portable_pepe/native_data">Verified source ↗</a></div><p class="muted">Numbers describe separate layers, not additive unique capabilities. No subscription bypass, external permissions or universal host activation is implied.</p></section>
++<div class="grid"><section class="card"><h2>Native capability library</h2><input id="search" class="search" type="search" aria-label="Search native methods" placeholder="Search 57 verified methods" maxlength="200"><p id="matches" class="muted" aria-live="polite">Loading…</p><div id="list"></div></section><section class="card runner-card"><span class="label">On-device execution</span><h2 id="selected">Choose a method</h2><p id="status" role="status" aria-live="polite">Loading catalog…</p><div id="runner" hidden><label for="input">Edit the example JSON</label><textarea id="input" spellcheck="false" maxlength="524288"></textarea><div class="actions"><button id="go">Run tool</button></div><pre id="output" class="result" aria-label="Calculation results" tabindex="0"></pre></div><p class="note">Browser computations run locally and do not submit your input to a provider. For the native Python kit, open the linked README; use only a host you have authorized.</p></section></div></main><script type="module" src="/native-center.js"></script></body></html>
+diff --git a/galaxy/native-center.js b/galaxy/native-center.js
+index 4b16214..42bfaca 100644
+--- a/galaxy/native-center.js
++++ b/galaxy/native-center.js
+@@ -1,3 +1,82 @@
++const {newBrowserCards,runNewBrowser}=(()=>{
++/* Original fixed browser companions for reviewed local v12 outputs.
++   No network, user-supplied paths, arbitrary code, or external libraries. */
++const enc=new TextEncoder();
++const fail=m=>{throw Error(m)};
++function literal(raw,limit){
++ if(typeof raw!=="string"||enc.encode(raw).length>limit)fail("Literal JSON byte limit");
++ let p=0;const ws=()=>{while(p<raw.length&&/[ \t\r\n]/.test(raw[p]))p++};
++ const string=()=>{if(raw[p]!=='"')fail("Expected JSON string");let start=p++;while(p<raw.length){const c=raw[p++];if(c==='"'){const v=JSON.parse(raw.slice(start,p));if(Array.from(v).some(x=>{const n=x.codePointAt(0);return n>=0xd800&&n<=0xdfff}))fail("Invalid Unicode scalar");return v}if(c==='\\')p++}fail("Unterminated JSON string")};
++ function value(depth){if(depth>32)fail("JSON nesting exceeds 32");ws();const c=raw[p];
++  if(c==='"')return string();
++  if(c==='{'){p++;ws();const v=Object.create(null);if(raw[p]==='}'){p++;return v}while(true){ws();const k=string();if(Object.hasOwn(v,k))fail("Duplicate JSON field");ws();if(raw[p++]!==':')fail("Expected colon");v[k]=value(depth+1);ws();if(raw[p]==='}'){p++;return v}if(raw[p++]!==',')fail("Expected comma")}}
++  if(c==='['){p++;ws();const v=[];if(raw[p]===']'){p++;return v}while(true){v.push(value(depth+1));ws();if(raw[p]===']'){p++;return v}if(raw[p++]!==',')fail("Expected comma")}}
++  const m=raw.slice(p).match(/^(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/);
++  if(!m)fail("Invalid JSON value");p+=m[0].length;
++  const v=JSON.parse(m[0]);if(typeof v==="number"&&(!/^-?(?:0|[1-9]\d*)$/.test(m[0])||!Number.isSafeInteger(v)))fail("Expected safe integer token");
++  return v
++ }
++ const a=value(0);ws();if(p!==raw.length)fail("Trailing JSON content");return a
++}
++const fields=(a,keys)=>{if(!a||typeof a!=="object"||Array.isArray(a)||Object.keys(a).length!==keys.length||keys.some(k=>!Object.hasOwn(a,k)))fail("Unexpected fields")};
++const integer=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi;
++const scalarCompare=(a,b)=>{const x=Array.from(a,c=>c.codePointAt(0)),y=Array.from(b,c=>c.codePointAt(0));for(let i=0;i<Math.min(x.length,y.length);i++)if(x[i]!==y[i])return x[i]-y[i];return x.length-y.length};
++const same=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((x,i)=>x===b[i]);
++const day=x=>{if(typeof x!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(x)||x.startsWith("0000"))fail("Invalid Gregorian date");const d=Date.parse(x+"T00:00:00Z");if(!Number.isFinite(d)||new Date(d).toISOString().slice(0,10)!==x)fail("Invalid Gregorian date");return d/86400000};
++const canonical=x=>{if(Array.isArray(x))return x.map(canonical);if(x&&typeof x==="object"){const v=Object.create(null);for(const k of Object.keys(x).sort(scalarCompare))v[k]=canonical(x[k]);return v}return x};
++const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");
++const base64=b=>{let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
++async function binary(b,mime){return {mime_type:mime,bytes:b.length,sha256:await sha(b),base64:base64(b)}}
++const convention="start inclusive, end exclusive; civil Gregorian dates, no elapsed-time or workday assumption";
++async function compact(a){
++ fields(a,["schema","input_sha256","days","covered_days","overlap_days","uncovered_days","segments","convention"]);
++ if(a.schema!=="saffron-date-coverage-v1"||a.convention!==convention||typeof a.input_sha256!=="string"||!/^[0-9a-f]{64}$/.test(a.input_sha256))fail("Unexpected receipt schema or digest label");
++ for(const k of ["days","covered_days","overlap_days","uncovered_days"])if(!integer(a[k],0,3660))fail("Invalid day count");
++ if(!Array.isArray(a.segments)||!integer(a.segments.length,1,129))fail("Invalid segments");
++ let total=0,covered=0,overlap=0,last=null,prior=null;const seen=new Set(),closed=new Set();
++ for(const r of a.segments){
++  fields(r,["start","end","days","ids"]);const start=day(r.start),end=day(r.end),dur=end-start;
++  if(!integer(r.days,1,3660)||r.days!==dur||(last!==null&&start!==last))fail("Invalid or discontinuous segment");
++  const ids=r.ids;if(!Array.isArray(ids)||ids.length>64||ids.some(x=>typeof x!=="string"||!integer(Array.from(x).length,1,128)))fail("Invalid ID list");
++  if(!same(ids,[...new Set(ids)].sort(scalarCompare))||same(ids,prior))fail("Noncanonical ID list");
++  const active=new Set(ids);for(const id of active){if(closed.has(id))fail("Span ID reappears");seen.add(id)}
++  if(seen.size>64)fail("Too many span IDs");if(prior!==null)for(const id of prior)if(!active.has(id))closed.add(id);
++  total+=dur;if(ids.length)covered+=dur;if(ids.length>1)overlap+=dur;last=end;prior=ids
++ }
++ if(total!==a.days||covered!==a.covered_days||overlap!==a.overlap_days||total-covered!==a.uncovered_days)fail("Incorrect summary");
++ const compact_json=JSON.stringify(canonical(a)),bytes=enc.encode(compact_json);if(bytes.length>262144)fail("Compact output exceeds 262144 bytes");
++ return {compact_json,bytes:bytes.length,sha256:await sha(bytes),scope:"Structural verification only; source digest label is not authentication."}
++}
++function ascii(b,offset,s){for(let i=0;i<s.length;i++)b[offset+i]=s.charCodeAt(i)}
++async function silentWav(a){
++ fields(a,["sample_rate","channels","sample_width","frames"]);const {sample_rate:r,channels:c,sample_width:w,frames:f}=a;
++ if(!integer(r,1,48000)||![1,2].includes(c)||![1,2].includes(w)||!integer(f,1,48000))fail("Unsupported PCM parameters");
++ const align=c*w,n=f*align,b=new Uint8Array(44+n+n%2),v=new DataView(b.buffer);
++ ascii(b,0,"RIFF");v.setUint32(4,b.length-8,true);ascii(b,8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,c,true);v.setUint32(24,r,true);v.setUint32(28,r*align,true);v.setUint16(32,align,true);v.setUint16(34,w*8,true);ascii(b,36,"data");v.setUint32(40,n,true);
++ if(w===1)b.fill(128,44,44+n);return binary(b,"audio/wav")
++}
++function concat(...xs){const b=new Uint8Array(xs.reduce((n,x)=>n+x.length,0));let p=0;for(const x of xs){b.set(x,p);p+=x.length}return b}
++function u32(n){const b=new Uint8Array(4);new DataView(b.buffer).setUint32(0,n>>>0);return b}
++function crc32(b){let c=0xffffffff;for(const x of b){c^=x;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^0xffffffff)>>>0}
++function chunk(kind,data){const k=enc.encode(kind),body=concat(k,data);return concat(u32(data.length),body,u32(crc32(body)))}
++function storedZlib(raw){if(raw.length>65535)fail("Unexpected PNG scan size");let a=1,b=0;for(const x of raw){a=(a+x)%65521;b=(b+a)%65521}const n=raw.length;return concat(Uint8Array.of(0x78,0x01,0x01,n&255,n>>>8,(~n)&255,((~n)>>>8)&255),raw,u32((b<<16)|a))}
++async function png(a){
++ fields(a,["width","height","pixels"]);const {width:w,height:h,pixels:p}=a;
++ if(!integer(w,1,32)||!integer(h,1,32)||!Array.isArray(p)||p.length!==w*h||!p.every(x=>typeof x==="string"&&/^#[0-9A-Fa-f]{8}$/.test(x)))fail("Expected bounded RGBA grid");
++ const raw=new Uint8Array(h*(1+4*w));for(let i=0;i<p.length;i++){let offset=Math.floor(i/w)*(1+4*w)+1+4*(i%w);for(let j=0;j<4;j++)raw[offset+j]=parseInt(p[i].slice(1+2*j,3+2*j),16)}
++ const header=concat(u32(w),u32(h),Uint8Array.of(8,6,0,0,0));
++ const b=concat(Uint8Array.of(137,80,78,71,13,10,26,10),chunk("IHDR",header),chunk("IDAT",storedZlib(raw)),chunk("IEND",new Uint8Array()));
++ const r=await binary(b,"image/png");return {...r,encoding:"Browser lossless stored-DEFLATE; decoded RGBA matches native, compressed bytes can differ."}
++}
++const newBrowserCards=Object.freeze({
++ "data.compact_civil_coverage_receipt":{limit:524288,fn:compact,example:{schema:"saffron-date-coverage-v1",input_sha256:"a".repeat(64),days:1,covered_days:1,overlap_days:0,uncovered_days:0,segments:[{start:"2024-01-01",end:"2024-01-02",days:1,ids:["α"]}],convention}},
++ "design.literal_rgba_png":{limit:65536,fn:png,example:{width:2,height:2,pixels:["#00000000","#FF000080","#0000FFFF","#12345678"]}},
++ "media.original_silent_pcm_wav":{limit:4096,fn:silentWav,example:{sample_rate:48000,channels:2,sample_width:2,frames:48000}}
++});
++async function runNewBrowser(name,raw){if(!Object.hasOwn(newBrowserCards,name))fail("Unavailable browser computation");const a=newBrowserCards[name];return a.fn(literal(raw,a.limit))}
++
++return {newBrowserCards,runNewBrowser};
++})();
+ /* Original bounded browser computations, no network, no arbitrary execution. */
+ const enc = new TextEncoder();
+ const fail = m=>{throw Error(m)};
+@@ -47,6 +126,7 @@ function rate(a){fields(a,["segments"]);if(!Array.isArray(a.segments)||!integer(
+ function civil(a){fields(a,["start","end","spans"]);const day=x=>{if(typeof x!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(x)||x.startsWith("0000"))fail("Expected valid Gregorian date");let d=Date.parse(x+"T00:00:00Z");if(!Number.isFinite(d)||new Date(d).toISOString().slice(0,10)!==x)fail("Invalid date");return d/86400000},fmt=d=>new Date(d*86400000).toISOString().slice(0,10);let start=day(a.start),end=day(a.end);if(!integer(end-start,1,3660)||!Array.isArray(a.spans)||a.spans.length>64)fail("Invalid project horizon");const points=new Set([start,end]),seen=new Set(),spans=[];for(const x of a.spans){fields(x,["id","start","end"]);if(typeof x.id!=="string"||!integer(Array.from(x.id).length,1,128)||seen.has(x.id))fail("Bad span ID");seen.add(x.id);const l=day(x.start),h=day(x.end);if(l>=h)fail("Reversed span");let lo=Math.max(start,l),hi=Math.min(end,h);if(lo<hi){points.add(lo);points.add(hi);spans.push([x.id,lo,hi])}}
+  const scalarCompare=(a,b)=>{let x=Array.from(a,c=>c.codePointAt(0)),y=Array.from(b,c=>c.codePointAt(0));for(let i=0;i<Math.min(x.length,y.length);i++)if(x[i]!==y[i])return x[i]-y[i];return x.length-y.length};const p=[...points].sort((a,b)=>a-b),segments=[];let covered=0,overlap=0;for(let i=0;i<p.length-1;i++){let l=p[i],h=p[i+1],ids=spans.filter(x=>x[1]<=l&&l<x[2]).map(x=>x[0]).sort(scalarCompare),n=h-l;if(ids.length)covered+=n;if(ids.length>1)overlap+=n;let last=segments.at(-1);if(last&&JSON.stringify(last.ids)===JSON.stringify(ids)){last.end=fmt(h);last.days+=n}else segments.push({start:fmt(l),end:fmt(h),ids,days:n})}return {schema:"saffron-date-coverage-v1",days:end-start,covered_days:covered,overlap_days:overlap,uncovered_days:end-start-covered,segments,convention:"start inclusive, end exclusive; civil Gregorian dates, no elapsed-time or workday assumption"}}
+ export const browserCards=Object.freeze({
++ ...newBrowserCards,
+  "design.opaque_contrast_matrix":{fn:contrast,example:{colors:{dark:"#000000",light:"#FFFFFF",muted:"#777777"},pairs:[{id:"A",foreground:"dark",background:"light",minimum:21},{id:"B",foreground:"muted",background:"light",minimum:4.5}]}},
+  "design.rgba_grid_audit":{fn:rgba,example:{width:2,height:2,pixels:["#00000000","#FF000080","#00000000","#0000FFFF"]}},
+  "media.silent_cue_coverage":{fn:cues,example:{frames:48000,sample_rate:48000,cues:[{id:"a",start_frame:0,end_frame:24000},{id:"b",start_frame:12000,end_frame:36000}]}},
+@@ -54,10 +134,22 @@ export const browserCards=Object.freeze({
+  "science.exact_rate_duration":{fn:rate,example:{segments:[{rate:"36",rate_unit:"km/h",duration:"30",duration_unit:"min"},{rate:"5",rate_unit:"m/s",duration:"10",duration_unit:"s"}]}},
+  "project.civil_date_coverage":{fn:civil,example:{start:"2024-02-27",end:"2024-03-04",spans:[{id:"a",start:"2024-02-27",end:"2024-03-01"},{id:"b",start:"2024-02-29",end:"2024-03-02"}]}}
+ });
+-export async function browserRun(name,raw){if(!Object.hasOwn(browserCards,name))fail("Unavailable browser computation");const result=await browserCards[name].fn(parseLiteral(raw));return {...result,input_sha256:await sha(enc.encode(raw))}}
++export async function browserRun(name,raw){if(Object.hasOwn(newBrowserCards,name))return runNewBrowser(name,raw);if(!Object.hasOwn(browserCards,name))fail("Unavailable browser computation");const result=await browserCards[name].fn(parseLiteral(raw));return {...result,input_sha256:await sha(enc.encode(raw))}}
+ if(typeof document!=="undefined"){
+- const el=id=>document.getElementById(id),list=el("list"),query=el("search"),runner=el("runner"),input=el("input"),out=el("output"),status=el("status");let chosen="";
+- function choose(name){chosen=name;el("selected").textContent=name;if(Object.hasOwn(browserCards,name)){runner.hidden=false;input.value=JSON.stringify(browserCards[name].example,null,2);out.textContent="";status.textContent="Ready. Runs on this device."}else{runner.hidden=true;status.textContent="Verified in the local Python kit. Requires a compatible host; no automatic installation."}}
++ const el=id=>document.getElementById(id),list=el("list"),query=el("search"),runner=el("runner"),input=el("input"),out=el("output"),status=el("status");let chosen="",artifactURL=null;
++ const artifact=document.createElement("div");artifact.className="artifact-bar";artifact.hidden=true;out.after(artifact);
++ function clearArtifact(){if(artifactURL!==null){URL.revokeObjectURL(artifactURL);artifactURL=null}artifact.replaceChildren();artifact.hidden=true}
++ function showArtifact(x){clearArtifact();let blob,name,summary={...x};
++  if(x.mime_type==="image/png"||x.mime_type==="audio/wav"){
++   const raw=atob(x.base64),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
++   blob=new Blob([bytes],{type:x.mime_type});name=x.mime_type==="image/png"?"pocket-original-grid.png":"pocket-original-silence.wav";
++   delete summary.base64;
++  }else if(typeof x.compact_json==="string"){blob=new Blob([x.compact_json],{type:"application/json"});name="pocket-coverage.json";}
++  if(blob){artifactURL=URL.createObjectURL(blob);artifact.hidden=false;if(x.mime_type==="image/png"){const img=document.createElement("img");img.alt="Original RGBA grid preview";img.src=artifactURL;img.width=128;img.height=128;img.style.imageRendering="pixelated";img.style.objectFit="contain";artifact.append(img)}
++   const link=document.createElement("a");link.href=artifactURL;link.download=name;link.textContent="Save generated result";artifact.append(link);}
++  out.textContent=JSON.stringify(summary,null,2)
++ }
++ function choose(name){clearArtifact();chosen=name;el("selected").textContent=name;if(Object.hasOwn(browserCards,name)){runner.hidden=false;input.value=JSON.stringify(browserCards[name].example,null,2);input.maxLength=Object.hasOwn(newBrowserCards,name)?newBrowserCards[name].limit:65536;out.textContent="";status.textContent="Ready. Runs on this device."}else{runner.hidden=true;status.textContent="Verified in the local Python kit. Requires a compatible host; no automatic installation."}}
+  fetch("/api/native-kit",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Catalog unavailable");return r.json()}).then(meta=>{const render=()=>{list.replaceChildren();const q=query.value.toLowerCase();for(const d of meta.descriptors.filter(d=>(d.name+" "+d.description).toLowerCase().includes(q))){const li=document.createElement("button");li.className="entry";const name=document.createElement("strong");name.textContent=d.name;const tag=document.createElement("span");tag.className="badge";tag.textContent=Object.hasOwn(browserCards,d.name)?"Run here":"Local kit";const desc=document.createElement("small");desc.textContent=d.description;li.append(name,tag,desc);li.onclick=()=>choose(d.name);list.append(li)}el("matches").textContent=list.childElementCount+" of "+meta.descriptors.length};query.oninput=render;render();choose("science.exact_rate_duration")}).catch(()=>{status.textContent="Native catalog could not load. The original Galaxy remains available."});
+- el("go").onclick=async()=>{if(!Object.hasOwn(browserCards,chosen))return;const n=chosen,raw=input.value;try{status.textContent="Running…";const x=await browserRun(n,raw);if(chosen!==n)return;out.textContent=JSON.stringify(x,null,2);status.textContent="Completed on this device."}catch(e){if(chosen!==n)return;out.textContent="";status.textContent="Input refused: "+e.message}};
++ el("go").onclick=async()=>{if(!Object.hasOwn(browserCards,chosen))return;const n=chosen,raw=input.value;try{clearArtifact();status.textContent="Running…";const x=await browserRun(n,raw);if(chosen!==n)return;if(Object.hasOwn(newBrowserCards,n))showArtifact(x);else out.textContent=JSON.stringify(x,null,2);status.textContent="Completed on this device."}catch(e){if(chosen!==n)return;out.textContent="";status.textContent="Input refused: "+e.message}};
+ }
+diff --git a/scripts/pack-native-center.py b/scripts/pack-native-center.py
+index b880049..087419e 100644
+--- a/scripts/pack-native-center.py
++++ b/scripts/pack-native-center.py
+@@ -2,7 +2,7 @@
+ import hashlib,json,zipfile,subprocess,sys
+ from pathlib import Path
+ root=Path(__file__).resolve().parents[1]
+-kit=root/'portable/native-v11';out=root/'build-galaxy';out.mkdir(exist_ok=True)
++kit=root/'portable/native-v12';out=root/'build-galaxy';out.mkdir(exist_ok=True)
+ rows=(kit/'SHA256SUMS').read_text().splitlines()
+ members=[]
+ for row in rows:
+@@ -11,7 +11,7 @@ for row in rows:
+  assert hashlib.sha256((kit/n).read_bytes()).hexdigest()==h,n
+  members.append(n)
+ members.append('SHA256SUMS')
+-assert len(members)==len(set(members))==64
++assert len(members)==len(set(members))==69
+ assert set(members)=={p.name for p in kit.iterdir() if p.is_file()}
+ z=out/'native-kit.zip'
+ with zipfile.ZipFile(z,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as arc:
+@@ -19,8 +19,8 @@ with zipfile.ZipFile(z,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as
+   i=zipfile.ZipInfo(n,date_time=(2026,1,1,0,0,0));i.external_attr=0o100644<<16;i.compress_type=zipfile.ZIP_DEFLATED
+   arc.writestr(i,(kit/n).read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+ h=hashlib.sha256(z.read_bytes()).hexdigest()
+-assert h=='c2497a7ab87d3ac8adf35f5e90c4613e2088c30621f53803223eec599cc3e9df'
++assert h=='5ae7874605628e05a82962c7e69a2ea78c7da540407e8d3a7e6b1f0edb83577b'
+ descriptors=json.loads(subprocess.check_output([sys.executable,'-I','-B',str(kit/'native_data.py'),'list']))
+-assert len(descriptors)==len({d['name'] for d in descriptors})==53
+-meta={'version':'11.0.0','source_commit':'68e2d01c6b83d4d72a7ea6c371ce943fd99c47b9','source_members':64,'fixed_local_methods':53,'positive_checks':298,'expected_refusals':187,'web_routes_existing':1137,'browser_companions':['design.opaque_contrast_matrix','design.rgba_grid_audit','media.silent_cue_coverage','math.weighted_mean_influence','science.exact_rate_duration','project.civil_date_coverage'],'zip_sha256':h,'zip_bytes':z.stat().st_size,'scope':'Local Python CLI and MCP stdio verified; browser companions run on-device. No external host activation or permission grant. The 53 and 1,137 layers may overlap in functionality.','descriptors':descriptors}
++assert len(descriptors)==len({d['name'] for d in descriptors})==57
++meta={'version':'12.0.0','source_commit':'3a650a33e34d05c11e7819d69acf3226076d7bb5','source_members':69,'fixed_local_methods':57,'positive_checks':318,'expected_refusals':207,'web_routes_existing':1137,'browser_companions':['design.opaque_contrast_matrix','design.rgba_grid_audit','media.silent_cue_coverage','math.weighted_mean_influence','science.exact_rate_duration','project.civil_date_coverage','data.compact_civil_coverage_receipt','design.literal_rgba_png','media.original_silent_pcm_wav'],'zip_sha256':h,'zip_bytes':z.stat().st_size,'scope':'Local Python CLI and MCP stdio verified; browser companions run on-device. No external host activation or permission grant. The 57 and 1,137 layers may overlap in functionality.','descriptors':descriptors}
+ (out/'native-kit-meta.json').write_text(json.dumps(meta,ensure_ascii=True,separators=(',',':')))
+diff --git a/scripts/verify-built-native-v70.mjs b/scripts/verify-built-native-v70.mjs
+new file mode 100644
+index 0000000..ad68a55
+--- /dev/null
++++ b/scripts/verify-built-native-v70.mjs
+@@ -0,0 +1,14 @@
++import assert from "node:assert/strict";
++import {createHash} from "node:crypto";
++import worker from "../dist/server/index.js";
++const req=path=>worker.fetch(new Request("https://pocket.test"+path),{},{});
++const [h,j,m,z]=await Promise.all(["/native","/native-center.js","/api/native-kit","/native-kit.zip"].map(req));for(const r of [h,j,m,z])assert.equal(r.status,200);
++const html=await h.text(),js=await j.text(),meta=await m.json(),zip=Buffer.from(await z.arrayBuffer());
++assert.equal(meta.fixed_local_methods,57);assert.equal(meta.descriptors.length,57);assert.equal(meta.browser_companions.length,9);assert.equal(meta.positive_checks+meta.expected_refusals,525);
++assert.equal(zip.length,113169);assert.equal(createHash("sha256").update(zip).digest("hex"),meta.zip_sha256);
++assert.ok(html.includes("NATIVE LAB · V12")&&html.includes("Nine run on this page")&&html.includes("Search 57 verified methods"));
++const {browserCards,browserRun}=await import("data:text/javascript;base64,"+Buffer.from(js).toString("base64"));
++assert.deepEqual(Object.keys(browserCards).sort(),meta.browser_companions.slice().sort());
++for(const [n,c] of Object.entries(browserCards)){const r=await browserRun(n,JSON.stringify(c.example));assert.ok(r&&typeof r==="object");if(n==="design.literal_rgba_png")assert.equal(r.mime_type,"image/png");if(n==="media.original_silent_pcm_wav")assert.equal(r.bytes,192044);if(n==="data.compact_civil_coverage_receipt")assert.ok(JSON.parse(r.compact_json).days===1)}
++assert.ok(js.includes("Save generated result")&&js.includes("URL.revokeObjectURL"));
++console.log(JSON.stringify({source_endpoint:true,methods:57,browser_companions:9,browser_module_examples:9,zip_sha256:meta.zip_sha256,scope:"Built Worker and Node Web APIs; no actual device viewport assertion."}));
+diff --git a/scripts/verify-native-center-ui.mjs b/scripts/verify-native-center-ui.mjs
+index 069264f..8c3279a 100644
+--- a/scripts/verify-native-center-ui.mjs
++++ b/scripts/verify-native-center-ui.mjs
+@@ -9,7 +9,7 @@ try{browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:t
+  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+  // The canonical offline link uses the deployed hostname. For this exact local test, navigate the same route within the local Worker.
+  await page.locator('#nativeHub').waitFor({state:'visible'});assert.ok((await page.locator('#nativeHub').getAttribute('href')).endsWith('/native'));await page.goto(base+'/native',{waitUntil:'networkidle'});
+- await page.waitForFunction(()=>document.querySelectorAll('#list .entry').length===53);assert.equal(await page.locator('#matches').textContent(),'53 of 53');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'horizontal overflow');
++ await page.waitForFunction(()=>document.querySelectorAll('#list .entry').length===57);assert.equal(await page.locator('#matches').textContent(),'57 of 57');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'horizontal overflow');
+  await page.locator('#go').click();await page.waitForFunction(()=>document.querySelector('#status').textContent==='Completed on this device.');assert.equal(JSON.parse(await page.locator('#output').textContent()).total_quantity,'18050');
+  await page.locator('#search').fill('silent_cue_coverage');await page.waitForFunction(()=>document.querySelectorAll('#list .entry').length===1);await page.locator('#list .entry').click();await page.locator('#go').click();await page.waitForFunction(()=>document.querySelector('#status').textContent==='Completed on this device.');assert.equal(JSON.parse(await page.locator('#output').textContent()).covered_frames,36000);
+  await page.locator('#input').fill('{"frames":1,"sample_rate":0,"cues":[]}');await page.locator('#go').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Input refused:'));
+diff --git a/scripts/verify-native-center-v12.mjs b/scripts/verify-native-center-v12.mjs
+new file mode 100644
+index 0000000..9857003
+--- /dev/null
++++ b/scripts/verify-native-center-v12.mjs
+@@ -0,0 +1,51 @@
++/* Cross-runtime verification: fixed reviewed project-owned native sources only. */
++import { createHash } from "node:crypto";
++import { spawnSync } from "node:child_process";
++import assert from "node:assert/strict";
++import { inflateSync } from "node:zlib";
++import { resolve } from "node:path";
++import {browserRun as runNewBrowser} from "../galaxy/native-center.js";
++const root=resolve(process.argv[2]??"portable/native-v12");
++const files={"data.compact_civil_coverage_receipt":"saffron_compact_coverage.py","design.literal_rgba_png":"saffron_grid_png.py","media.original_silent_pcm_wav":"saffron_silent_wav.py"};
++const sha=b=>createHash("sha256").update(b).digest("hex");
++function native(file,raw){return spawnSync("python",["-I","-B",resolve(root,file)],{input:raw,maxBuffer:2**20,timeout:10000})}
++function decodePng(b,w,h){
++ assert.deepEqual([...b.subarray(0,8)],[137,80,78,71,13,10,26,10]);let p=8,parts=[];
++ while(p<b.length){const n=b.readUInt32BE(p),k=b.toString("ascii",p+4,p+8),d=b.subarray(p+8,p+8+n),given=b.readUInt32BE(p+8+n);
++ let c=0xffffffff;for(const x of b.subarray(p+4,p+8+n)){c^=x;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0)}assert.equal((c^0xffffffff)>>>0,given);parts.push([k,d]);p+=n+12}
++ assert.deepEqual(parts.map(x=>x[0]),["IHDR","IDAT","IEND"]);const hdr=parts[0][1];assert.equal(hdr.readUInt32BE(0),w);assert.equal(hdr.readUInt32BE(4),h);assert.deepEqual([...hdr.subarray(8)],[8,6,0,0,0]);const raw=inflateSync(parts[1][1]);assert.equal(raw.length,h*(w*4+1));for(let i=0;i<h;i++)assert.equal(raw[i*(w*4+1)],0);return Buffer.concat(Array.from({length:h},(_,i)=>raw.subarray(i*(w*4+1)+1,(i+1)*(w*4+1))))
++}
++const C="data.compact_civil_coverage_receipt",P="design.literal_rgba_png",W="media.original_silent_pcm_wav";let exact=0,pixels=0,refusals=0;
++async function positive(name,input){
++ const raw=JSON.stringify(input);const n=native(files[name],raw);assert.equal(n.status,0,n.stderr?.toString());const b=await runNewBrowser(name,raw);
++ if(name===C){assert.deepEqual(b,{compact_json:n.stdout.toString(),bytes:n.stdout.length,sha256:sha(n.stdout),scope:"Structural verification only; source digest label is not authentication."});exact++}
++ else {const bytes=Buffer.from(b.base64,"base64");assert.equal(b.bytes,bytes.length);assert.equal(b.sha256,sha(bytes));
++ if(name===W){assert.deepEqual(bytes,n.stdout);assert.equal(b.mime_type,"audio/wav");exact++}
++ else {assert.equal(b.mime_type,"image/png");const px=decodePng(bytes,input.width,input.height);assert.deepEqual(px,decodePng(n.stdout,input.width,input.height));assert.deepEqual(px,Buffer.from(input.pixels.map(x=>x.slice(1)).join(""),"hex"));pixels++}}
++}
++for(let i=0;i<48;i++){const frames=i===47?48000:(i+1)*113%48000+1;await positive(W,{sample_rate:i===0?1:48000-i*123,channels:i%2+1,sample_width:Math.floor(i/2)%2+1,frames})}
++for(let i=0;i<32;i++){const width=i+1,height=32-i;let px=Array.from({length:width*height},(_,j)=>"#"+((j*2654435761+i*65537)>>>0).toString(16).padStart(8,"0"));await positive(P,{width,height,pixels:px})}
++await positive(P,{width:32,height:32,pixels:Array.from({length:1024},(_,j)=>"#"+((j*2654435761)>>>0).toString(16).padStart(8,"0"))});
++const date=(i)=>new Date(Date.UTC(2024,0,1+i)).toISOString().slice(0,10);
++for(let n=1;n<=32;n++){
++ const spans=Array.from({length:n},(_,i)=>({id:"α"+String(i).padStart(2,"0")+(i%2?"😀":"é"),start:date(i*2+1),end:date(i*2+2)}));
++ const input={start:date(0),end:date(3660),spans};const r=native("saffron_date_coverage.py",JSON.stringify(input));assert.equal(r.status,0);await positive(C,JSON.parse(r.stdout))
++}
++const span64=Array.from({length:64},(_,i)=>({id:"😀"+String(i).padStart(2,"0"),start:date(i*2+1),end:date(i*2+2)}));const r=native("saffron_date_coverage.py",JSON.stringify({start:date(0),end:date(3660),spans:span64}));assert.equal(r.status,0);const actual=JSON.parse(r.stdout);assert.equal(actual.segments.length,129);await positive(C,actual);
++const invalid=[
++ [W,'{"sample_rate":48000,"channels":2,"sample_width":2,"frames":1,"frames":2}'],
++ [W,'{"sample_rate":48000,"channels":2.0,"sample_width":2,"frames":1}'],
++ [W,JSON.stringify({sample_rate:48001,channels:2,sample_width:2,frames:1})],
++ [W,JSON.stringify({sample_rate:48000,channels:true,sample_width:2,frames:1})],
++ [W,JSON.stringify({sample_rate:48000,channels:2,sample_width:2,frames:48001})],
++ [P,'{"width":1.0,"height":1,"pixels":["#00000000"]}'],
++ [P,JSON.stringify({width:33,height:1,pixels:Array(33).fill("#00000000")})],
++ [P,JSON.stringify({width:1,height:1,pixels:["#000000"]})],
++ [C,JSON.stringify({...actual,covered_days:true})],
++ [C,JSON.stringify({...actual,segments:[...actual.segments,actual.segments.at(-1)]})],
++ [C,JSON.stringify({...actual,input_sha256:"bad"})],
++ [C,JSON.stringify({...actual,segments:actual.segments.map((s,i)=>i===1?{...s,days:2}:s)})]
++];
++for(const [name,raw] of invalid){assert.notEqual(native(files[name],raw).status,0);await assert.rejects(runNewBrowser(name,raw));refusals++}
++await assert.rejects(runNewBrowser("unavailable","{}"));refusals++;
++console.log(JSON.stringify({browser_companions:3,exact_binary_or_json_cases:exact,decoded_png_pixel_cases:pixels,matched_native_refusals:refusals-1,unknown_browser_refusal:true,scope:"Node Web APIs, source-only; not measured in actual phone browser, no deployment. PNG compressed bytes may differ."}))
+diff --git a/scripts/verify-native-center.mjs b/scripts/verify-native-center.mjs
+index e5c7217..020f94e 100644
+--- a/scripts/verify-native-center.mjs
++++ b/scripts/verify-native-center.mjs
+@@ -1,11 +1,11 @@
+ import assert from 'node:assert/strict';
+ import {execFileSync,spawnSync} from 'node:child_process';
+ import {browserCards,browserRun} from '../galaxy/native-center.js';
+-const cli='portable/native-v11/native_data.py';
++const cli='portable/native-v12/native_data.py';
+ function exact(name,raw){return JSON.parse(execFileSync('python3',['-I','-B',cli,'call',name],{input:JSON.stringify({json_text:raw}),encoding:'utf8',maxBuffer:2*1024*1024}))}
+ let positive=0,negative=0;
+ for(const [name,card] of Object.entries(browserCards)){
+- const raw=JSON.stringify(card.example,null,2);assert.deepEqual(await browserRun(name,raw),exact(name,raw),name);positive++;
++ if(['data.compact_civil_coverage_receipt','design.literal_rgba_png','media.original_silent_pcm_wav'].includes(name))continue; const raw=JSON.stringify(card.example,null,2);assert.deepEqual(await browserRun(name,raw),exact(name,raw),name);positive++;
+ }
+ for(let i=1;i<=12;i++){
+  const data=[
+diff --git a/worker/index.template.js b/worker/index.template.js
+index e4bdb13..742f9ea 100644
+--- a/worker/index.template.js
++++ b/worker/index.template.js
+@@ -394,7 +394,7 @@ async function handleRequest(request, env) {
+     if (url.pathname === "/native") return new Response(body(NATIVE_CENTER_PAGE), {headers:{...noCache,"content-type":"text/html; charset=utf-8","content-security-policy":"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"}});
+     if (url.pathname === "/native-center.js") return new Response(body(NATIVE_CENTER_SCRIPT), {headers:{...noCache,"content-type":"text/javascript; charset=utf-8"}});
+     if (url.pathname === "/api/native-kit") return new Response(body(NATIVE_KIT_META), {headers:{...noCache,...corsHeaders(),"content-type":"application/json; charset=utf-8"}});
+-    if (url.pathname === "/native-kit.zip") return new Response(body(decodeBase64(NATIVE_KIT_B64)), {headers:{...noCache,"content-type":"application/zip","content-disposition":"attachment; filename=Pocket-native-v11.zip"}});
++    if (url.pathname === "/native-kit.zip") return new Response(body(decodeBase64(NATIVE_KIT_B64)), {headers:{...noCache,"content-type":"application/zip","content-disposition":"attachment; filename=Pocket-native-v12.zip"}});
+   }
+   const data = await loadRegistry();
+   const groups = makeGroups(data);

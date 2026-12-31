@@ -1,0 +1,23 @@
+{
+  "mission": "P05",
+  "baseline": "0b9c8e9812fb633757e8c05cf937e5d1f28be0bf",
+  "native_inventory_pin": "505245e02cac6c63a8cb5629fd44a637975507a8",
+  "status": "candidate_pending_independent_review",
+  "operation": "math.rational_linear_system",
+  "input": "1-8 square matrix and matching RHS, integer rational pairs, component bound 1000000",
+  "result": "unique exact solution with residual, or non_unique/inconsistent exact rank; no approximate or invented answer",
+  "command": "python -m unittest -v test_rational_linear_system.py",
+  "tests": {
+    "suites": 5,
+    "cramer_permutation": 144,
+    "constructed_known_solution": 128,
+    "singular": 16,
+    "cancellation_pivot": 2,
+    "malformed_refusals": 18
+  },
+  "sha256": {
+    "rational_linear_system.py": "3e12bcb7700fd9734079eda583588c6fa366e7edaa899c7cba0eec64dfe7a77b",
+    "test_rational_linear_system.py": "0868e919fba0a847ce106735a4151ad681bc572d0c2ebb8c8a8b99cbc3732048"
+  },
+  "limits": "Synthetic ordinary math only. Not wired into fixed native gateway or browser; no model performance, engineering safety, or provider claims."
+}

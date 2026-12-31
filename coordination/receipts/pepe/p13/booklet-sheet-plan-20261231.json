@@ -1,0 +1,21 @@
+{
+  "mission": "P13",
+  "base": "27907047ccc6a853fd7f01fe7b9102b398b20759",
+  "status": "candidate_pending_independent_review",
+  "operation": "doc.booklet_sheet_plan",
+  "native_inventory_pin": "34d67eeaaba99c89ee174082793cb55ec413f62e",
+  "contract": "1–256 original logical page positions, left-bound outer-to-inner sheet order, padded blanks; static accessible HTML table and editable CSV. No incoming manuscript or arbitrary archives.",
+  "command": "python -m unittest -v test_booklet_sheet_plan.py",
+  "tests": {
+    "suites": 3,
+    "independent_folded_plans": 256,
+    "html_csv_readback": 256,
+    "hand_example": 1,
+    "refusals": 10
+  },
+  "sha256": {
+    "booklet_sheet_plan.py": "1b2ca8adf1c54b85adebe89cc75708f44cdb259cf3ea0d37426afb5291474c3b",
+    "test_booklet_sheet_plan.py": "ee97d7c8cf327af4487cbbbf8ac44bcb018fc2d63cd973beb83ab841fe659b36"
+  },
+  "limits": "Logical page placement only; physical printing, duplex settings, visual fit, app rendering and gateway integration unverified."
+}

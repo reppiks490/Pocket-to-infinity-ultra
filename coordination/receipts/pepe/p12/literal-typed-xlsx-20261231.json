@@ -1,0 +1,20 @@
+{
+  "mission": "P12",
+  "base": "0b9c8e9812fb633757e8c05cf937e5d1f28be0bf",
+  "status": "candidate_pending_independent_review",
+  "operation": "data.literal_typed_xlsx",
+  "native_inventory_pin": "505245e02cac6c63a8cb5629fd44a637975507a8",
+  "format": "Original 1-128 rows, 1-32 columns; editable Values grid and parallel Types grid. Null absent; boolean true/false; integer <=15 digits; exact decimal lexical text; inline text never executable.",
+  "command": "python -m unittest -v test_literal_typed_xlsx.py",
+  "tests": {
+    "suites": 3,
+    "independent_cell_readbacks": 4296,
+    "refusals": 18,
+    "checks": "ZIP CRC, exact file names, no formula/macro/link elements, XML parsing, decimal totals, digest and deterministic repeat."
+  },
+  "sha256": {
+    "literal_typed_xlsx.py": "e07fb6532ac83e4d7e55ab0712720123cab11009db8242392dca9d7b87130226",
+    "test_literal_typed_xlsx.py": "583110dff3cadd9ebf7800c93760a409f9f2c450706b9d56304c63b293cb0474"
+  },
+  "limits": "Local creation only, no arbitrary archive reader, no actual desktop spreadsheet application test, no install, not integrated in gateway. Exact decimal values intentionally text to prevent precision loss."
+}

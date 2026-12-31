@@ -1,0 +1,20 @@
+{
+  "mission": "P04",
+  "base": "0b9c8e9812fb633757e8c05cf937e5d1f28be0bf",
+  "status": "candidate_pending_independent_review",
+  "operation": "data.literal_record_reconcile",
+  "native_inventory_pin": "505245e02cac6c63a8cb5629fd44a637975507a8",
+  "contract": "Two explicitly paired literal scalar records; agreed, left-only, right-only, conflict fields; retain exact typed presence and alternatives, uncontested values only, reversible original reconstruction.",
+  "command": "python -m unittest -v test_literal_record_reconcile.py",
+  "tests": {
+    "suites": 3,
+    "independent_field_comparisons": 691,
+    "roundtrip_pairs": 128,
+    "refusals": 10
+  },
+  "sha256": {
+    "literal_record_reconcile.py": "08e4c424b204e9cc8ed5d2dec7b703b62d16b35f763e0db35bb1158ad49b4828",
+    "test_literal_record_reconcile.py": "5402494d634d864a66d9b45585792d0e13a3a318822b6730fcbe0b2c2f56899b"
+  },
+  "limits": "Exact JSON booleans, null, integer and strings; noninteger numeric values refused rather than coerced. No entity matching, personal data, file edits or gateway integration."
+}

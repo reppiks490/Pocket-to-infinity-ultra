@@ -1,0 +1,43 @@
+{
+  "mission": "P10",
+  "base": "0b9c8e9812fb633757e8c05cf937e5d1f28be0bf",
+  "status": "exact_source_qualified_for_fixed_reviewed_integration_not_gateway",
+  "candidate_heads": [
+    {
+      "pr": 479,
+      "head": "02f23f7e109950669111fbde9fbd56d924f94438",
+      "base": "505245e02cac6c63a8cb5629fd44a637975507a8",
+      "source_blob": "907c1a165f72c1f1d6d0b0f096693fea960e6824"
+    },
+    {
+      "pr": 480,
+      "head": "8f6bd1b78f63bbf5473eef2e70948487236e3860",
+      "base": "505245e02cac6c63a8cb5629fd44a637975507a8",
+      "source_blob": "d0d91d3a99f27ea021893f5ca21fefb6f57c82a7"
+    }
+  ],
+  "source_sha256": {
+    "weighted_trim.py": "b643b322ec9776f8dd20feb77873abca99253262e3501b3c2fb0e8d6932ae558",
+    "trim_csv.py": "feb5df5eee5d1b22b59ba705a4d607ee113eb4c2f35c8e9267c63d7d44a96c95",
+    "test_trim.py": "91b1d142e7fdae7aa3a085d13ffc1830c1aabcdeeee726b0c9a27d453ce6556b",
+    "test_trim_csv.py": "ac2afc756f29623f24ddcea017d45a1efd86ec3dd9158d53b42d9f81ffb8e67a",
+    "independent_trim.py": "c7f60d98e835f3545c7eae3f9320e0c8a6f9515368792ce89ed420f14f1a1a9b"
+  },
+  "commands": [
+    "python -m unittest -v test_trim test_trim_csv",
+    "python independent_trim.py"
+  ],
+  "outcomes": {
+    "original_unit_methods": 12,
+    "independent_fractional_cases": 192,
+    "exact_typed_csv_roundtrips": 192,
+    "matched_refusals": 22
+  },
+  "findings": [
+    "Both copies of weighted_trim match same Git blob and SHA256.",
+    "Fixed math method adds exact tail mass removal and winsorized mean, distinct from prior weighted mean influence.",
+    "CSV values all type-prefixed; generated-only roundtrip and size bounds, no arbitrary file input.",
+    "Core CLI and CSV source passed scrubbed standalone tests. Integration must use exact fixed local gateway and re-run prior suites; current execution is not evidence of installed hosts or web deployment."
+  ],
+  "limits": "Review of bounded candidate source and tests, only synthetic samples; no arbitrary unknown code, network, finance/medical data, or deployment."
+}
