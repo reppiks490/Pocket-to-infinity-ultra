@@ -1,0 +1,121 @@
+{
+  "shortest": {
+    "after": {
+      "datasets": [
+        {
+          "dataset_id": "x",
+          "kind": "external",
+          "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+        },
+        {
+          "dataset_id": "A",
+          "kind": "generated",
+          "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+        },
+        {
+          "dataset_id": "B",
+          "kind": "generated",
+          "sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+        },
+        {
+          "dataset_id": "T",
+          "kind": "generated",
+          "sha256": "e632b7095b0bf32c260fa4c539e9fd7b852d0de454e9be26f24d0d6f91d069d3"
+        },
+        {
+          "dataset_id": "C",
+          "kind": "generated",
+          "sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+        }
+      ],
+      "steps": [
+        {
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "A",
+            "B"
+          ],
+          "step_id": "p"
+        },
+        {
+          "inputs": [
+            "A",
+            "C"
+          ],
+          "outputs": [
+            "T"
+          ],
+          "step_id": "q"
+        },
+        {
+          "inputs": [
+            "B"
+          ],
+          "outputs": [
+            "C"
+          ],
+          "step_id": "r"
+        }
+      ]
+    },
+    "ancestry_receipt_sha256": "735f6192a6704223b84d1f22a373f0fb34c735fbcae920d2fc96583aa5da8c3a",
+    "before": {
+      "datasets": [
+        {
+          "dataset_id": "x",
+          "kind": "external",
+          "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+        },
+        {
+          "dataset_id": "A",
+          "kind": "generated",
+          "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+        },
+        {
+          "dataset_id": "B",
+          "kind": "generated",
+          "sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+        },
+        {
+          "dataset_id": "T",
+          "kind": "generated",
+          "sha256": "e632b7095b0bf32c260fa4c539e9fd7b852d0de454e9be26f24d0d6f91d069d3"
+        }
+      ],
+      "steps": [
+        {
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "A",
+            "B"
+          ],
+          "step_id": "p"
+        },
+        {
+          "inputs": [
+            "A"
+          ],
+          "outputs": [
+            "T"
+          ],
+          "step_id": "q"
+        }
+      ]
+    },
+    "descendant_receipt_sha256": "e413c65a399e0c665695c75b7302f1500eb98be8b616e6ee42a815327444440f",
+    "pairs": [
+      {
+        "producer_id": "p",
+        "target": {
+          "id": "T",
+          "type": "dataset"
+        }
+      }
+    ]
+  },
+  "shortest_sha256": "45784e37c125b9bf501838c3b2ec063af7221029f057fd3121da25876ab61b4f"
+}
