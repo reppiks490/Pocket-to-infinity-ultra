@@ -1,0 +1,130 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "html_otherwise_identical": true,
+        "new_wrap_count": 3,
+        "page_line_scope_identical": true,
+        "prior_wrap_count": 2,
+        "title_preserved": true
+      },
+      "expected": {
+        "html_otherwise_identical": true,
+        "new_wrap_count": 3,
+        "page_line_scope_identical": true,
+        "prior_wrap_count": 2,
+        "title_preserved": true
+      },
+      "id": "max-title",
+      "input": {
+        "receipt": {
+          "heading_locations": [
+            {
+              "heading": "Heading",
+              "line": 1,
+              "page": 1
+            }
+          ],
+          "pages": [
+            [
+              "Heading",
+              "Body"
+            ]
+          ],
+          "scope": "prewrapped logical lines; not physical print measurement",
+          "text": "Heading\nBody"
+        },
+        "title": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+      },
+      "new_html_sha256": "7a8fca46889d182b92edba969aebf8c5400457ce3b9ab1528098fbe70d46c6ad",
+      "old_html_sha256": "3730bab93af934e908ef711fa5726c96f0bfe5e015be847f31aa1a4702956f4e",
+      "status": "REPLAY_STATIC_PASS"
+    },
+    {
+      "actual": {
+        "html_otherwise_identical": true,
+        "new_wrap_count": 3,
+        "page_line_scope_identical": true,
+        "prior_wrap_count": 2,
+        "title_preserved": true
+      },
+      "expected": {
+        "html_otherwise_identical": true,
+        "new_wrap_count": 3,
+        "page_line_scope_identical": true,
+        "prior_wrap_count": 2,
+        "title_preserved": true
+      },
+      "id": "short-title",
+      "input": {
+        "receipt": {
+          "heading_locations": [
+            {
+              "heading": "Heading",
+              "line": 1,
+              "page": 1
+            }
+          ],
+          "pages": [
+            [
+              "Heading",
+              "Body"
+            ]
+          ],
+          "scope": "prewrapped logical lines; not physical print measurement",
+          "text": "Heading\nBody"
+        },
+        "title": "Short heading"
+      },
+      "new_html_sha256": "7128d1cc11534f40fe3bd3d5bf8315e1219f1698533ffe10b0a6c30d7398c481",
+      "old_html_sha256": "5059a69309603de521a1c03daa0d5af91c9b658a86cb3e46f765f7c8a07fbf09",
+      "status": "REPLAY_STATIC_PASS"
+    },
+    {
+      "actual": {
+        "new": "invalid line",
+        "old": "invalid line"
+      },
+      "expected": {
+        "new": "invalid line",
+        "old": "invalid line"
+      },
+      "id": "over-title",
+      "input": {
+        "receipt": {
+          "heading_locations": [
+            {
+              "heading": "Heading",
+              "line": 1,
+              "page": 1
+            }
+          ],
+          "pages": [
+            [
+              "Heading",
+              "Body"
+            ]
+          ],
+          "scope": "prewrapped logical lines; not physical print measurement",
+          "text": "Heading\nBody"
+        },
+        "title": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+      },
+      "status": "REPLAY_EXPECTED_REFUSAL"
+    }
+  ],
+  "countercontrol": "old two-wrap-rule expectation would reject corrected candidate",
+  "prior_receipt_ref": "7d677c39f067c4e40586b0c231768877302ac317",
+  "prior_receipt_sha256": "132e77ec5d95599dbb6a996a74a4e54f8453912aa364d9a54d654c4e9470a895",
+  "prior_source_pin": "64cee0bbf864a68bc83098841e2e5c7b6b606d55",
+  "prior_source_sha256": "ed41464827aba45e2e26fcd6fa929f705c29ec80e7e2ca5cc3568a810d67c7e0",
+  "python": "3.12.16",
+  "scope": "static candidate correction confirmed, exact prior vectors reused; not measured browser overflow, print fit, native invocation or deployment",
+  "source_pin": "82549d9527532f2acdafa3066f48830ff7c341e1",
+  "source_sha256": "5bf12f3c0ff6eca02aad3f09e11aa35593d34463a37b3ea93095c97994d491f6",
+  "viewport_measurements": {
+    "320px": "NOT_RUN",
+    "375px": "NOT_RUN",
+    "768px": "NOT_RUN"
+  }
+}
