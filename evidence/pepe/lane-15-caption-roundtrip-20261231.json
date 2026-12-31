@@ -1,0 +1,84 @@
+{
+  "fixture": "Original silent seed growth storyboard text; no audio/music",
+  "cues": [
+    [
+      0,
+      2500,
+      "Seed & soil"
+    ],
+    [
+      2750,
+      5000,
+      "A tiny root appears."
+    ],
+    [
+      5200,
+      8000,
+      "The first leaf unfolds."
+    ]
+  ],
+  "checks": {
+    "srt_roundtrip": true,
+    "retimed_exactly": true,
+    "vtt_escaped_literal_text": true,
+    "audit_flags": [],
+    "markup_srt_refused": true
+  },
+  "results": [
+    {
+      "route": "caption.srt_create",
+      "status": "REFUSED"
+    },
+    {
+      "route": "caption.webvtt",
+      "status": "EXECUTED",
+      "result_sha256": "b0db0124ad7f3c17d4e26b5df5a9952a59740464b1a24b7c96229578d61420cc",
+      "input_sha256": "03b22680fae8bdfed3fa0c24b4a363ef931682cead874225491e4a45edbcf16c",
+      "artifact": {
+        "name": "track.vtt",
+        "sha256": "8999ae229424a2d62bb9b41185e1dfc0a09e3b45697f10045fd9d2c4bbd5cbe2",
+        "bytes": 208
+      }
+    },
+    {
+      "route": "caption.audit",
+      "status": "EXECUTED",
+      "result_sha256": "c181b9256360fcda01f2f12388f96d7a288174c2c4bc8ddfd4fd4f31ad36212e",
+      "input_sha256": "e98f4b706afbdfececff0d8d95427c5b4f148b69191e845ed6f87f79f769160d"
+    },
+    {
+      "route": "caption.srt_create",
+      "status": "EXECUTED",
+      "result_sha256": "c620b04dababb31dcc551289a38985eda8def94ac469e760567890f91971aa77",
+      "input_sha256": "1659a1b4fcb0e8a7c3f2c34037e51d3758002e9e0b488371fcff0fa0cd4f0807",
+      "artifact": {
+        "name": "subtitles.srt",
+        "sha256": "8e058ec0c11b5746e466c640683e62e54a62911b7f0eec51f8b30b0e43cbaa7f",
+        "bytes": 155
+      }
+    },
+    {
+      "route": "caption.srt_read",
+      "status": "EXECUTED",
+      "result_sha256": "c2a4aa6092c0a1ed552f1079059ab6cadda960999707253882c3830e4750d1c4",
+      "input_sha256": "5428ba66d04663dd6f62cad98f8732da7e8d03cb7b14ecb2a7a0e23d9f538038"
+    },
+    {
+      "route": "caption.retime",
+      "status": "EXECUTED",
+      "result_sha256": "2299826dab582b5baebae5ad681118cc398663b03bd579153ac83d9b1c27b306",
+      "input_sha256": "e0c8a958ed33f09ef9c5e005e3a46f46444232c98fe7131f881c3182c962babf",
+      "artifact": {
+        "name": "subtitles.srt",
+        "sha256": "d252dfbea7cecd50254a4e9b8e18b061375db779ac4cbaf7151787b747a04a51",
+        "bytes": 155
+      }
+    }
+  ],
+  "outputs": {
+    "srt": "1\n00:00:00,000 --> 00:00:02,500\nSeed & soil\n\n2\n00:00:02,750 --> 00:00:05,000\nA tiny root appears.\n\n3\n00:00:05,200 --> 00:00:08,000\nThe first leaf unfolds.\n",
+    "webvtt": "WEBVTT\n\n00:00:00.000 --> 00:00:02.500 align:center\nSeed &amp; soil\n\n00:00:02.750 --> 00:00:05.000 align:center\nA tiny root appears.\n\n00:00:05.200 --> 00:00:08.000 align:center\nThe first &lt;leaf&gt; unfolds.\n",
+    "retimed_srt": "1\n00:00:01,000 --> 00:00:03,500\nSeed & soil\n\n2\n00:00:03,750 --> 00:00:06,000\nA tiny root appears.\n\n3\n00:00:06,200 --> 00:00:09,000\nThe first leaf unfolds.\n"
+  },
+  "scope": "Three generated captions, no overlap, no speech inference. SRT strict markup refusal differs from VTT escaping and is intentional contract distinction, not a new route."
+}
