@@ -1,0 +1,81 @@
+{
+  "dimension": "length",
+  "input_sha256": "1c4f0069757f4269b86dd6a82148ea3955b40e4150fb60b31f03425e8c2f6e91",
+  "normalized_input_sha256": "8d531abb58dd875da011ab92e58c191fc8d9d5c7d49a77d4c1ff10bf17fd3134",
+  "normalized_rows": [
+    {
+      "id": "A",
+      "input_unit": "mm",
+      "normalized_value": "0.005",
+      "original_value": "5"
+    },
+    {
+      "id": "B",
+      "input_unit": "cm",
+      "normalized_value": "0.005",
+      "original_value": "0.5"
+    },
+    {
+      "id": "C",
+      "input_unit": "m",
+      "normalized_value": "0.005",
+      "original_value": "0.005"
+    },
+    {
+      "id": "Adjustment",
+      "input_unit": "mm",
+      "normalized_value": "-0.004",
+      "original_value": "-4"
+    }
+  ],
+  "output_unit": "m",
+  "rounding": {
+    "exact_total": "11/1000",
+    "independent_total_units": 3,
+    "input_sha256": "8d531abb58dd875da011ab92e58c191fc8d9d5c7d49a77d4c1ff10bf17fd3134",
+    "method": "floor then largest fractional remainder; input order ties; minimizes squared rounding error among floor/ceiling choices at conserved aggregate",
+    "mode": "half_away",
+    "rounded_total": "0.01",
+    "rounded_total_units": 1,
+    "rows": [
+      {
+        "adjustment_units": 0,
+        "allocated_units": 1,
+        "exact_error_units": "1/2",
+        "id": "A",
+        "independent_units": 1,
+        "input": "0.005",
+        "rounded_value": "0.01"
+      },
+      {
+        "adjustment_units": -1,
+        "allocated_units": 0,
+        "exact_error_units": "-1/2",
+        "id": "B",
+        "independent_units": 1,
+        "input": "0.005",
+        "rounded_value": "0.00"
+      },
+      {
+        "adjustment_units": -1,
+        "allocated_units": 0,
+        "exact_error_units": "-1/2",
+        "id": "C",
+        "independent_units": 1,
+        "input": "0.005",
+        "rounded_value": "0.00"
+      },
+      {
+        "adjustment_units": 0,
+        "allocated_units": 0,
+        "exact_error_units": "2/5",
+        "id": "Adjustment",
+        "independent_units": 0,
+        "input": "-0.004",
+        "rounded_value": "0.00"
+      }
+    ],
+    "scale": 2
+  },
+  "scope": "Signed additive quantities/adjustments only, no absolute temperatures; exact normalization without pre-rounding."
+}
