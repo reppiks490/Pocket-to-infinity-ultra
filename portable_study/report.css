@@ -36,3 +36,15 @@ blockquote{margin:10px 0;font:1.1rem/1.4 Georgia,serif;white-space:pre-wrap}
 footer{color:#536477}
 @media(max-width:660px){main{margin:0}.plot{display:none}th,td{padding:8px 5px}table{font-size:.82rem}.numbers{font-size:.8rem}.kicker{margin-top:32px}}
 @media print{main{box-shadow:none;margin:0}header,section,footer{padding:14pt 6pt}header,header p,.numbers,.numbers b,.numbers div:last-child b,.kicker,.brand span{color:#102941;background:white}h1{font-size:25pt}.scroll{overflow:visible}img{min-width:0}tr,article,h2{break-inside:avoid}h2{break-after:avoid}input,label{display:none}#only:checked~.scroll tr.normal{display:table-row}}
+@media screen and (max-width:767px){
+  .tasks :is(table,tbody,tr,th,td){display:block}
+  .tasks thead{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}
+  .tasks tbody tr{border-top:1px solid var(--rule);padding:14px 0}
+  .tasks td,.tasks th{border:none;padding:3px 0;white-space:normal}
+  .tasks th{font-size:1rem;margin-bottom:6px}
+  .tasks td{display:grid;grid-template-columns:30% 1fr;gap:8px}
+  .tasks td:before{content:attr(data-label);text-align:left;color:#536477}
+  .chart:before{display:block;content:"Scroll sideways to see the full timeline →";font-size:.8rem;color:var(--accent)}
+  .chart img{min-width:1100px}
+  .chart{border:1px solid var(--rule);padding:8px}
+}

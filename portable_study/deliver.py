@@ -117,22 +117,26 @@ def html(study):
     status = LABELS[d["verdict"]]
     notes = "".join(f"<li>{escape(msg)}</li>" for msg in study["caveats"])
     if d['exceptions']:
+        losses = set(d['exceptions'])
+        flagged = [(r['id'], change(r['before'], r['after'])) for r in study['rows'] if r['id'] in losses]
+        worst, amount = max(flagged, key=lambda pair:abs(pair[1]))
+        alert = f'<p>Largest loss &nbsp; <b>{escape(worst)} · {fmt(abs(amount))} {unit}</b></p>'
         toggle = '<input type="checkbox" id="only"><label for="only">Show only regressions</label>'
     else:
-        toggle = ''
+        alert = toggle = ''
     schedule = ''
     if plan:
         graphic = b64encode(roadmap.gantt(plan)).decode("ascii")
         entries = "".join(
-            f'<tr><th scope="row">{escape(t["title"])}</th><td>{escape(t["owner"])}</td>'
-            f'<td>{t["start"]}</td><td>{t["finish"]}</td><td>{t["wait_days"]}</td></tr>'
+            f'<tr><th scope="row">{escape(t["title"])}</th><td data-label="Owner">{escape(t["owner"])}</td>'
+            f'<td data-label="Start">{t["start"]}</td><td data-label="Finish">{t["finish"]}</td><td data-label="Wait days">{t["wait_days"]}</td></tr>'
             for t in plan['tasks'])
         schedule = f"""
         <section><h2>Implementation plan</h2>
         <p>{plan['workdays']} workdays · {plan['start']} through {plan['finish']} ·
         lower bound {plan['lower_bound_days']} workdays</p>
-        <div class="scroll"><img src="data:image/svg+xml;base64,{graphic}" alt="Task timeline. See the schedule below."></div>
-        <div class="scroll"><table><thead><tr><th>Task</th><th>Owner</th><th>Start</th><th>Finish</th><th>Wait days</th></tr></thead>
+        <div class="scroll chart" tabindex="0" role="region" aria-label="Scrollable workday chart"><img src="data:image/svg+xml;base64,{graphic}" alt="Task timeline. See the schedule below."></div>
+        <div class="scroll tasks"><table><thead><tr><th>Task</th><th>Owner</th><th>Start</th><th>Finish</th><th>Wait days</th></tr></thead>
         <tbody>{entries}</tbody></table></div>
         <p>Each owner handles one task at a time. Waiting days reflect owner availability after prerequisites finish.
         Weekends and listed holidays are excluded. Dates are inclusive. A shorter feasible schedule may exist.</p></section>"""
@@ -147,7 +151,7 @@ def html(study):
     <div class="numbers"><div>Before<b>{fmt(s['before_mean'])}</b></div>
     <div>After<b>{fmt(s['after_mean'])}</b></div><div>Mean change<b>{signed(s['mean_delta'])} {unit}</b></div></div></header>
     <section><h2 class="{'warning' if study['needs_review'] else 'pass'}">{status}</h2>
-    <p>{explain(d,unit)}</p><ul>{notes}</ul></section>
+    <p>{explain(d,unit)}</p>{alert}<ul>{notes}</ul></section>
     <section><h2>Change by pair</h2>
     <p>{s['n']} pairs · {s['decreased']} decreased · {s['increased']} increased · {s['ties']} tied</p>
     {toggle}<div class="scroll"><table><thead><tr><th>Pair ID</th><th>Before</th><th>After</th><th>Δ {unit}</th>
