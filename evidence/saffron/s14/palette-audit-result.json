@@ -1,0 +1,159 @@
+{
+  "target_commit": "b5a2ec877391b710e84a3487b6f91e3673b2d107",
+  "target_sha256": "a8e6a83745039d073ba2b0c0c5ae9703fcecb66ac9003a712bbf3fde92feff1f",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "scope": "valid tiny synthetic palette and grayscale PNG metadata/decoded pixels only; no malformed decoder invocation or rendering",
+  "cases": [
+    {
+      "id": "palette-trns-default-opaque",
+      "args": {
+        "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAMAAABFaP0WAAAACVBMVEUKFB4oMjxGUFoWrIR0AAAAAnRSTlMAgJsrThgAAAAOSURBVHicY2BgZGBiBAAADwAFK9xkTwAAAABJRU5ErkJggg=="
+      },
+      "expected": {
+        "width": 2,
+        "height": 2,
+        "pixels": 4,
+        "decoded_mode": "P",
+        "fully_transparent": 1,
+        "partially_transparent": 2,
+        "opaque": 1,
+        "channel_min": [
+          10,
+          20,
+          30,
+          0
+        ],
+        "channel_max": [
+          70,
+          80,
+          90,
+          255
+        ],
+        "rgba_sha256": "6f69e26bf7c4d7eb28bc4d8e2c1bf586e77b8490faa0f7003b0ad009c76d09f5"
+      },
+      "actual": {
+        "width": 2,
+        "height": 2,
+        "pixels": 4,
+        "decoded_mode": "P",
+        "fully_transparent": 1,
+        "partially_transparent": 2,
+        "opaque": 1,
+        "channel_min": [
+          10,
+          20,
+          30,
+          0
+        ],
+        "channel_max": [
+          70,
+          80,
+          90,
+          255
+        ],
+        "rgba_sha256": "6f69e26bf7c4d7eb28bc4d8e2c1bf586e77b8490faa0f7003b0ad009c76d09f5"
+      },
+      "pass_": true
+    },
+    {
+      "id": "palette-vs-rgba-exact-pixels",
+      "args": {
+        "left_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAMAAABFaP0WAAAACVBMVEUKFB4oMjxGUFoWrIR0AAAAAnRSTlMAgJsrThgAAAAOSURBVHicY2BgZGBiBAAADwAFK9xkTwAAAABJRU5ErkJggg==",
+        "right_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAGElEQVR4nGPgEpFj0DCyaWBwC4j6D2IAAB1XBFjMdluMAAAAAElFTkSuQmCC"
+      },
+      "expected": {
+        "pixel_identical": true,
+        "file_identical": false,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "absolute_channel_error_sum": 0,
+        "max_channel_error": 0
+      },
+      "actual": {
+        "pixel_identical": true,
+        "file_identical": false,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "absolute_channel_error_sum": 0,
+        "max_channel_error": 0
+      },
+      "pass_": true
+    },
+    {
+      "id": "hidden-rgb-distinct",
+      "args": {
+        "left_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAMAAABFaP0WAAAACVBMVEUKFB4oMjxGUFoWrIR0AAAAAnRSTlMAgJsrThgAAAAOSURBVHicY2BgZGBiBAAADwAFK9xkTwAAAABJRU5ErkJggg==",
+        "right_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAGElEQVR4nGPgFpFj0DCyaWBwC4j6D2IAAB1oBFnaqyLuAAAAAElFTkSuQmCC"
+      },
+      "expected": {
+        "pixel_identical": false,
+        "file_identical": false,
+        "different_pixels": 1,
+        "different_channels": 1,
+        "absolute_channel_error_sum": 1,
+        "max_channel_error": 1
+      },
+      "actual": {
+        "pixel_identical": false,
+        "file_identical": false,
+        "different_pixels": 1,
+        "different_channels": 1,
+        "absolute_channel_error_sum": 1,
+        "max_channel_error": 1
+      },
+      "pass_": true
+    },
+    {
+      "id": "gray-alpha-expands-channels",
+      "args": {
+        "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAQAAABeK7cBAAAADUlEQVR4nGMQYTjRAAACZQFd3R1XyQAAAABJRU5ErkJggg=="
+      },
+      "expected": {
+        "width": 2,
+        "height": 1,
+        "pixels": 2,
+        "decoded_mode": "LA",
+        "fully_transparent": 1,
+        "partially_transparent": 1,
+        "opaque": 0,
+        "channel_min": [
+          20,
+          20,
+          20,
+          0
+        ],
+        "channel_max": [
+          200,
+          200,
+          200,
+          128
+        ],
+        "rgba_sha256": "79c94905cf1d96f84f64471ccfa86e241abeee8ea466fb78761d103ed1377920"
+      },
+      "actual": {
+        "width": 2,
+        "height": 1,
+        "pixels": 2,
+        "decoded_mode": "LA",
+        "fully_transparent": 1,
+        "partially_transparent": 1,
+        "opaque": 0,
+        "channel_min": [
+          20,
+          20,
+          20,
+          0
+        ],
+        "channel_max": [
+          200,
+          200,
+          200,
+          128
+        ],
+        "rgba_sha256": "79c94905cf1d96f84f64471ccfa86e241abeee8ea466fb78761d103ed1377920"
+      },
+      "pass_": true
+    }
+  ],
+  "passed": 4
+}
