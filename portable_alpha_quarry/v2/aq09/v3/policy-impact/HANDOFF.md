@@ -1,0 +1,1 @@
+AQ09 V3-C claim 8254671207; parent 41f93c8990a1c55402b1b5d1b39ae0bf2d15c541; main 68e2d01c6b83d4d72a7ea6c371ce943fd99c47b9. Additive v3/policy-impact only; original A/B untouched. Check source ZIP, authorized physical extraction, run tests and reproduce sample+no-common outputs. Exact same nominal workbook audit only, not a new decision or recalculation. No registry/deploy.

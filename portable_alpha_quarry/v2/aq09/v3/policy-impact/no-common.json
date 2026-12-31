@@ -1,0 +1,1104 @@
+{
+  "before": {
+    "request": {
+      "assumptions": {
+        "title": "Synthetic policy impact",
+        "quantities": [
+          2,
+          4
+        ],
+        "unit_cost_cents": [
+          3,
+          9
+        ],
+        "batches": [
+          1,
+          3
+        ],
+        "fixed_cost_cents": 5
+      },
+      "profiles": [
+        {
+          "id": "low",
+          "constraints": {
+            "min_units": 2,
+            "max_units": 9,
+            "max_worst_cost_cents": 100
+          },
+          "uncertainty": {
+            "reserve_per_unit_cents": 0,
+            "fixed_reserve_cents": 0
+          }
+        },
+        {
+          "id": "high",
+          "constraints": {
+            "min_units": 4,
+            "max_units": 12,
+            "max_worst_cost_cents": 90
+          },
+          "uncertainty": {
+            "reserve_per_unit_cents": 4,
+            "fixed_reserve_cents": 3
+          }
+        },
+        {
+          "id": "strict",
+          "constraints": {
+            "min_units": 6,
+            "max_units": 12,
+            "max_worst_cost_cents": 100
+          },
+          "uncertainty": {
+            "reserve_per_unit_cents": 1,
+            "fixed_reserve_cents": 0
+          }
+        }
+      ]
+    },
+    "receipt": {
+      "schema": "aq10.materials-profile-comparison.v1",
+      "assumptions": {
+        "title": "Synthetic policy impact",
+        "quantities": [
+          2,
+          4
+        ],
+        "unit_cost_cents": [
+          3,
+          9
+        ],
+        "batches": [
+          1,
+          3
+        ],
+        "fixed_cost_cents": 5
+      },
+      "same_nominal_workbook_verified": true,
+      "nominal_workbook_base64": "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",
+      "nominal_workbook_sha256": "eff4ef4ebfb2bb8e621dbd917c187cd4539a6cf64cc84abb7ccd45476abf5350",
+      "scenario_identities": [
+        {
+          "scenario": 1,
+          "quantity_per_batch": 2,
+          "unit_cost_cents": 3,
+          "batches": 1,
+          "total_units": 2,
+          "nominal_cost_cents": 11
+        },
+        {
+          "scenario": 2,
+          "quantity_per_batch": 2,
+          "unit_cost_cents": 3,
+          "batches": 3,
+          "total_units": 6,
+          "nominal_cost_cents": 23
+        },
+        {
+          "scenario": 3,
+          "quantity_per_batch": 2,
+          "unit_cost_cents": 9,
+          "batches": 1,
+          "total_units": 2,
+          "nominal_cost_cents": 23
+        },
+        {
+          "scenario": 4,
+          "quantity_per_batch": 2,
+          "unit_cost_cents": 9,
+          "batches": 3,
+          "total_units": 6,
+          "nominal_cost_cents": 59
+        },
+        {
+          "scenario": 5,
+          "quantity_per_batch": 4,
+          "unit_cost_cents": 3,
+          "batches": 1,
+          "total_units": 4,
+          "nominal_cost_cents": 17
+        },
+        {
+          "scenario": 6,
+          "quantity_per_batch": 4,
+          "unit_cost_cents": 3,
+          "batches": 3,
+          "total_units": 12,
+          "nominal_cost_cents": 41
+        },
+        {
+          "scenario": 7,
+          "quantity_per_batch": 4,
+          "unit_cost_cents": 9,
+          "batches": 1,
+          "total_units": 4,
+          "nominal_cost_cents": 41
+        },
+        {
+          "scenario": 8,
+          "quantity_per_batch": 4,
+          "unit_cost_cents": 9,
+          "batches": 3,
+          "total_units": 12,
+          "nominal_cost_cents": 113
+        }
+      ],
+      "profiles": [
+        {
+          "id": "high",
+          "constraints": {
+            "min_units": 4,
+            "max_units": 12,
+            "max_worst_cost_cents": 90
+          },
+          "uncertainty": {
+            "reserve_per_unit_cents": 4,
+            "fixed_reserve_cents": 3
+          },
+          "profile_input_sha256": "2edd601b7ed0511b896f1966347292f882a1ac512ecb4bfef87c1413beab5023",
+          "profile_full_receipt_sha256": "ed99da94d57ad906183756d3e45df23975f7f56ecd690f06e0be2530495abeb0",
+          "scenario_results": [
+            {
+              "scenario": 1,
+              "worst_case_cost_cents": 22,
+              "reserve_per_unit_total_cents": 8,
+              "fixed_reserve_cents": 3,
+              "feasible": false,
+              "reasons": [
+                "below_min_units"
+              ]
+            },
+            {
+              "scenario": 2,
+              "worst_case_cost_cents": 50,
+              "reserve_per_unit_total_cents": 24,
+              "fixed_reserve_cents": 3,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 3,
+              "worst_case_cost_cents": 34,
+              "reserve_per_unit_total_cents": 8,
+              "fixed_reserve_cents": 3,
+              "feasible": false,
+              "reasons": [
+                "below_min_units"
+              ]
+            },
+            {
+              "scenario": 4,
+              "worst_case_cost_cents": 86,
+              "reserve_per_unit_total_cents": 24,
+              "fixed_reserve_cents": 3,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 5,
+              "worst_case_cost_cents": 36,
+              "reserve_per_unit_total_cents": 16,
+              "fixed_reserve_cents": 3,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 6,
+              "worst_case_cost_cents": 92,
+              "reserve_per_unit_total_cents": 48,
+              "fixed_reserve_cents": 3,
+              "feasible": false,
+              "reasons": [
+                "above_worst_cost_limit"
+              ]
+            },
+            {
+              "scenario": 7,
+              "worst_case_cost_cents": 60,
+              "reserve_per_unit_total_cents": 16,
+              "fixed_reserve_cents": 3,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 8,
+              "worst_case_cost_cents": 164,
+              "reserve_per_unit_total_cents": 48,
+              "fixed_reserve_cents": 3,
+              "feasible": false,
+              "reasons": [
+                "above_worst_cost_limit"
+              ]
+            }
+          ],
+          "feasible_ids": [
+            2,
+            4,
+            5,
+            7
+          ],
+          "profile_best_worst_cost_cents": 36,
+          "profile_best_ids": [
+            5
+          ],
+          "workbook_reconciliation": {
+            "status": "matched_generated_template",
+            "workbook_sha256": "eff4ef4ebfb2bb8e621dbd917c187cd4539a6cf64cc84abb7ccd45476abf5350",
+            "scenario_count": 8,
+            "formula_cells_checked": 56,
+            "cached_cells_checked": 56,
+            "source_assumptions_exact": true,
+            "recalculation_executed": false
+          },
+          "dependency_summary": {
+            "verdict": "clear",
+            "cells": 85,
+            "formulas": 56,
+            "edges": 80
+          },
+          "control_summary": {
+            "status": "pass",
+            "source_rows": 48,
+            "control_rows": 16,
+            "failed_groups": 0
+          }
+        },
+        {
+          "id": "low",
+          "constraints": {
+            "min_units": 2,
+            "max_units": 9,
+            "max_worst_cost_cents": 100
+          },
+          "uncertainty": {
+            "reserve_per_unit_cents": 0,
+            "fixed_reserve_cents": 0
+          },
+          "profile_input_sha256": "d4ce047ce5a6463be40db617c6e71c90d12b30517a8f6cf9312fa666d4c944fb",
+          "profile_full_receipt_sha256": "a28cf54e46f05c81a41e37e6c586917db3b892f470b409b0839ff1e673a5bf7d",
+          "scenario_results": [
+            {
+              "scenario": 1,
+              "worst_case_cost_cents": 11,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 2,
+              "worst_case_cost_cents": 23,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 3,
+              "worst_case_cost_cents": 23,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 4,
+              "worst_case_cost_cents": 59,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 5,
+              "worst_case_cost_cents": 17,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 6,
+              "worst_case_cost_cents": 41,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "above_max_units"
+              ]
+            },
+            {
+              "scenario": 7,
+              "worst_case_cost_cents": 41,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 8,
+              "worst_case_cost_cents": 113,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "above_max_units",
+                "above_worst_cost_limit"
+              ]
+            }
+          ],
+          "feasible_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "profile_best_worst_cost_cents": 11,
+          "profile_best_ids": [
+            1
+          ],
+          "workbook_reconciliation": {
+            "status": "matched_generated_template",
+            "workbook_sha256": "eff4ef4ebfb2bb8e621dbd917c187cd4539a6cf64cc84abb7ccd45476abf5350",
+            "scenario_count": 8,
+            "formula_cells_checked": 56,
+            "cached_cells_checked": 56,
+            "source_assumptions_exact": true,
+            "recalculation_executed": false
+          },
+          "dependency_summary": {
+            "verdict": "clear",
+            "cells": 85,
+            "formulas": 56,
+            "edges": 80
+          },
+          "control_summary": {
+            "status": "pass",
+            "source_rows": 48,
+            "control_rows": 16,
+            "failed_groups": 0
+          }
+        },
+        {
+          "id": "strict",
+          "constraints": {
+            "min_units": 6,
+            "max_units": 12,
+            "max_worst_cost_cents": 100
+          },
+          "uncertainty": {
+            "reserve_per_unit_cents": 1,
+            "fixed_reserve_cents": 0
+          },
+          "profile_input_sha256": "a4ad03fef33913fb592aedc2f481ed09c1e323ff02e5c813c889e9e1e86e7a77",
+          "profile_full_receipt_sha256": "70fb2ae808d2cdcc0ec005080b444bb39975ad697cc0e029430618459ff38567",
+          "scenario_results": [
+            {
+              "scenario": 1,
+              "worst_case_cost_cents": 13,
+              "reserve_per_unit_total_cents": 2,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "below_min_units"
+              ]
+            },
+            {
+              "scenario": 2,
+              "worst_case_cost_cents": 29,
+              "reserve_per_unit_total_cents": 6,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 3,
+              "worst_case_cost_cents": 25,
+              "reserve_per_unit_total_cents": 2,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "below_min_units"
+              ]
+            },
+            {
+              "scenario": 4,
+              "worst_case_cost_cents": 65,
+              "reserve_per_unit_total_cents": 6,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 5,
+              "worst_case_cost_cents": 21,
+              "reserve_per_unit_total_cents": 4,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "below_min_units"
+              ]
+            },
+            {
+              "scenario": 6,
+              "worst_case_cost_cents": 53,
+              "reserve_per_unit_total_cents": 12,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 7,
+              "worst_case_cost_cents": 45,
+              "reserve_per_unit_total_cents": 4,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "below_min_units"
+              ]
+            },
+            {
+              "scenario": 8,
+              "worst_case_cost_cents": 125,
+              "reserve_per_unit_total_cents": 12,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "above_worst_cost_limit"
+              ]
+            }
+          ],
+          "feasible_ids": [
+            2,
+            4,
+            6
+          ],
+          "profile_best_worst_cost_cents": 29,
+          "profile_best_ids": [
+            2
+          ],
+          "workbook_reconciliation": {
+            "status": "matched_generated_template",
+            "workbook_sha256": "eff4ef4ebfb2bb8e621dbd917c187cd4539a6cf64cc84abb7ccd45476abf5350",
+            "scenario_count": 8,
+            "formula_cells_checked": 56,
+            "cached_cells_checked": 56,
+            "source_assumptions_exact": true,
+            "recalculation_executed": false
+          },
+          "dependency_summary": {
+            "verdict": "clear",
+            "cells": 85,
+            "formulas": 56,
+            "edges": 80
+          },
+          "control_summary": {
+            "status": "pass",
+            "source_rows": 48,
+            "control_rows": 16,
+            "failed_groups": 0
+          }
+        }
+      ],
+      "comparison": {
+        "status": "common_feasible",
+        "common_feasible_ids": [
+          2,
+          4
+        ],
+        "common_scenarios": [
+          {
+            "scenario": 2,
+            "max_worst_cost_cents": 50,
+            "max_regret_cents": 14,
+            "profile_costs_and_regrets": [
+              {
+                "profile_id": "high",
+                "worst_case_cost_cents": 50,
+                "regret_to_profile_feasible_best_cents": 14
+              },
+              {
+                "profile_id": "low",
+                "worst_case_cost_cents": 23,
+                "regret_to_profile_feasible_best_cents": 12
+              },
+              {
+                "profile_id": "strict",
+                "worst_case_cost_cents": 29,
+                "regret_to_profile_feasible_best_cents": 0
+              }
+            ],
+            "max_worst_cost_profile_ids": [
+              "high"
+            ],
+            "max_regret_profile_ids": [
+              "high"
+            ]
+          },
+          {
+            "scenario": 4,
+            "max_worst_cost_cents": 86,
+            "max_regret_cents": 50,
+            "profile_costs_and_regrets": [
+              {
+                "profile_id": "high",
+                "worst_case_cost_cents": 86,
+                "regret_to_profile_feasible_best_cents": 50
+              },
+              {
+                "profile_id": "low",
+                "worst_case_cost_cents": 59,
+                "regret_to_profile_feasible_best_cents": 48
+              },
+              {
+                "profile_id": "strict",
+                "worst_case_cost_cents": 65,
+                "regret_to_profile_feasible_best_cents": 36
+              }
+            ],
+            "max_worst_cost_profile_ids": [
+              "high"
+            ],
+            "max_regret_profile_ids": [
+              "high"
+            ]
+          }
+        ],
+        "least_max_cost_cents": 50,
+        "least_max_regret_cents": 14,
+        "least_max_cost_ids": [
+          2
+        ],
+        "least_max_regret_ids": [
+          2
+        ],
+        "selected_id": null
+      },
+      "disclaimer": "Only the explicitly supplied finite policy/reserve profiles are compared. Profile regret is deterministic cost difference against that profile's individually feasible minimum (not the intersection minimum). No distribution, unknown uncertainty, prediction, financial advice, Excel calculation or selected decision. The unchanged nominal workbook does not encode the profile policies; this is a separate inert comparison receipt.",
+      "pin": {
+        "commit": "ffa2f7274003eaacfc5dcffbd2713203ce5e5a11",
+        "decision_sha256": "3422a6296da38e936bdb25de9d0a00e5c35ac372faad025a417542329d630bf7"
+      }
+    }
+  },
+  "after": {
+    "request": {
+      "assumptions": {
+        "title": "Synthetic policy impact",
+        "quantities": [
+          2,
+          4
+        ],
+        "unit_cost_cents": [
+          3,
+          9
+        ],
+        "batches": [
+          1,
+          3
+        ],
+        "fixed_cost_cents": 5
+      },
+      "profiles": [
+        {
+          "id": "low",
+          "constraints": {
+            "min_units": 7,
+            "max_units": 9,
+            "max_worst_cost_cents": 100
+          },
+          "uncertainty": {
+            "reserve_per_unit_cents": 0,
+            "fixed_reserve_cents": 0
+          }
+        },
+        {
+          "id": "high",
+          "constraints": {
+            "min_units": 4,
+            "max_units": 12,
+            "max_worst_cost_cents": 90
+          },
+          "uncertainty": {
+            "reserve_per_unit_cents": 1,
+            "fixed_reserve_cents": 3
+          }
+        },
+        {
+          "id": "new",
+          "constraints": {
+            "min_units": 2,
+            "max_units": 12,
+            "max_worst_cost_cents": 120
+          },
+          "uncertainty": {
+            "reserve_per_unit_cents": 2,
+            "fixed_reserve_cents": 0
+          }
+        }
+      ]
+    },
+    "receipt": {
+      "schema": "aq10.materials-profile-comparison.v1",
+      "assumptions": {
+        "title": "Synthetic policy impact",
+        "quantities": [
+          2,
+          4
+        ],
+        "unit_cost_cents": [
+          3,
+          9
+        ],
+        "batches": [
+          1,
+          3
+        ],
+        "fixed_cost_cents": 5
+      },
+      "same_nominal_workbook_verified": true,
+      "nominal_workbook_base64": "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",
+      "nominal_workbook_sha256": "eff4ef4ebfb2bb8e621dbd917c187cd4539a6cf64cc84abb7ccd45476abf5350",
+      "scenario_identities": [
+        {
+          "scenario": 1,
+          "quantity_per_batch": 2,
+          "unit_cost_cents": 3,
+          "batches": 1,
+          "total_units": 2,
+          "nominal_cost_cents": 11
+        },
+        {
+          "scenario": 2,
+          "quantity_per_batch": 2,
+          "unit_cost_cents": 3,
+          "batches": 3,
+          "total_units": 6,
+          "nominal_cost_cents": 23
+        },
+        {
+          "scenario": 3,
+          "quantity_per_batch": 2,
+          "unit_cost_cents": 9,
+          "batches": 1,
+          "total_units": 2,
+          "nominal_cost_cents": 23
+        },
+        {
+          "scenario": 4,
+          "quantity_per_batch": 2,
+          "unit_cost_cents": 9,
+          "batches": 3,
+          "total_units": 6,
+          "nominal_cost_cents": 59
+        },
+        {
+          "scenario": 5,
+          "quantity_per_batch": 4,
+          "unit_cost_cents": 3,
+          "batches": 1,
+          "total_units": 4,
+          "nominal_cost_cents": 17
+        },
+        {
+          "scenario": 6,
+          "quantity_per_batch": 4,
+          "unit_cost_cents": 3,
+          "batches": 3,
+          "total_units": 12,
+          "nominal_cost_cents": 41
+        },
+        {
+          "scenario": 7,
+          "quantity_per_batch": 4,
+          "unit_cost_cents": 9,
+          "batches": 1,
+          "total_units": 4,
+          "nominal_cost_cents": 41
+        },
+        {
+          "scenario": 8,
+          "quantity_per_batch": 4,
+          "unit_cost_cents": 9,
+          "batches": 3,
+          "total_units": 12,
+          "nominal_cost_cents": 113
+        }
+      ],
+      "profiles": [
+        {
+          "id": "high",
+          "constraints": {
+            "min_units": 4,
+            "max_units": 12,
+            "max_worst_cost_cents": 90
+          },
+          "uncertainty": {
+            "reserve_per_unit_cents": 1,
+            "fixed_reserve_cents": 3
+          },
+          "profile_input_sha256": "fb9f9a513e129e3c5541ad11953b3a4b76be2325ad1bc28b2f9da82d35ff2e24",
+          "profile_full_receipt_sha256": "36fa0079e51571a15d8a7b200944e348edf93fd9eb4184b001bef322b3385e13",
+          "scenario_results": [
+            {
+              "scenario": 1,
+              "worst_case_cost_cents": 16,
+              "reserve_per_unit_total_cents": 2,
+              "fixed_reserve_cents": 3,
+              "feasible": false,
+              "reasons": [
+                "below_min_units"
+              ]
+            },
+            {
+              "scenario": 2,
+              "worst_case_cost_cents": 32,
+              "reserve_per_unit_total_cents": 6,
+              "fixed_reserve_cents": 3,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 3,
+              "worst_case_cost_cents": 28,
+              "reserve_per_unit_total_cents": 2,
+              "fixed_reserve_cents": 3,
+              "feasible": false,
+              "reasons": [
+                "below_min_units"
+              ]
+            },
+            {
+              "scenario": 4,
+              "worst_case_cost_cents": 68,
+              "reserve_per_unit_total_cents": 6,
+              "fixed_reserve_cents": 3,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 5,
+              "worst_case_cost_cents": 24,
+              "reserve_per_unit_total_cents": 4,
+              "fixed_reserve_cents": 3,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 6,
+              "worst_case_cost_cents": 56,
+              "reserve_per_unit_total_cents": 12,
+              "fixed_reserve_cents": 3,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 7,
+              "worst_case_cost_cents": 48,
+              "reserve_per_unit_total_cents": 4,
+              "fixed_reserve_cents": 3,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 8,
+              "worst_case_cost_cents": 128,
+              "reserve_per_unit_total_cents": 12,
+              "fixed_reserve_cents": 3,
+              "feasible": false,
+              "reasons": [
+                "above_worst_cost_limit"
+              ]
+            }
+          ],
+          "feasible_ids": [
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "profile_best_worst_cost_cents": 24,
+          "profile_best_ids": [
+            5
+          ],
+          "workbook_reconciliation": {
+            "status": "matched_generated_template",
+            "workbook_sha256": "eff4ef4ebfb2bb8e621dbd917c187cd4539a6cf64cc84abb7ccd45476abf5350",
+            "scenario_count": 8,
+            "formula_cells_checked": 56,
+            "cached_cells_checked": 56,
+            "source_assumptions_exact": true,
+            "recalculation_executed": false
+          },
+          "dependency_summary": {
+            "verdict": "clear",
+            "cells": 85,
+            "formulas": 56,
+            "edges": 80
+          },
+          "control_summary": {
+            "status": "pass",
+            "source_rows": 48,
+            "control_rows": 16,
+            "failed_groups": 0
+          }
+        },
+        {
+          "id": "low",
+          "constraints": {
+            "min_units": 7,
+            "max_units": 9,
+            "max_worst_cost_cents": 100
+          },
+          "uncertainty": {
+            "reserve_per_unit_cents": 0,
+            "fixed_reserve_cents": 0
+          },
+          "profile_input_sha256": "19cd320ebcaeb57146f14592a57854090ff0c060aa76b553a92c2314a5a855e2",
+          "profile_full_receipt_sha256": "8e7afa999065410ca1575d33c38b4ce6e9a823e5e043356b476ab0383c849386",
+          "scenario_results": [
+            {
+              "scenario": 1,
+              "worst_case_cost_cents": 11,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "below_min_units"
+              ]
+            },
+            {
+              "scenario": 2,
+              "worst_case_cost_cents": 23,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "below_min_units"
+              ]
+            },
+            {
+              "scenario": 3,
+              "worst_case_cost_cents": 23,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "below_min_units"
+              ]
+            },
+            {
+              "scenario": 4,
+              "worst_case_cost_cents": 59,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "below_min_units"
+              ]
+            },
+            {
+              "scenario": 5,
+              "worst_case_cost_cents": 17,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "below_min_units"
+              ]
+            },
+            {
+              "scenario": 6,
+              "worst_case_cost_cents": 41,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "above_max_units"
+              ]
+            },
+            {
+              "scenario": 7,
+              "worst_case_cost_cents": 41,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "below_min_units"
+              ]
+            },
+            {
+              "scenario": 8,
+              "worst_case_cost_cents": 113,
+              "reserve_per_unit_total_cents": 0,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "above_max_units",
+                "above_worst_cost_limit"
+              ]
+            }
+          ],
+          "feasible_ids": [],
+          "profile_best_worst_cost_cents": null,
+          "profile_best_ids": [],
+          "workbook_reconciliation": {
+            "status": "matched_generated_template",
+            "workbook_sha256": "eff4ef4ebfb2bb8e621dbd917c187cd4539a6cf64cc84abb7ccd45476abf5350",
+            "scenario_count": 8,
+            "formula_cells_checked": 56,
+            "cached_cells_checked": 56,
+            "source_assumptions_exact": true,
+            "recalculation_executed": false
+          },
+          "dependency_summary": {
+            "verdict": "clear",
+            "cells": 85,
+            "formulas": 56,
+            "edges": 80
+          },
+          "control_summary": {
+            "status": "pass",
+            "source_rows": 48,
+            "control_rows": 16,
+            "failed_groups": 0
+          }
+        },
+        {
+          "id": "new",
+          "constraints": {
+            "min_units": 2,
+            "max_units": 12,
+            "max_worst_cost_cents": 120
+          },
+          "uncertainty": {
+            "reserve_per_unit_cents": 2,
+            "fixed_reserve_cents": 0
+          },
+          "profile_input_sha256": "562769569523c1a120f74ffffecaeef2ca0f7260b58aff4ed5e9b5cba5a580be",
+          "profile_full_receipt_sha256": "9b56b67096f4925a5ef65973b548f59c08e9a38ba7d59860b50e1f22dd150c9c",
+          "scenario_results": [
+            {
+              "scenario": 1,
+              "worst_case_cost_cents": 15,
+              "reserve_per_unit_total_cents": 4,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 2,
+              "worst_case_cost_cents": 35,
+              "reserve_per_unit_total_cents": 12,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 3,
+              "worst_case_cost_cents": 27,
+              "reserve_per_unit_total_cents": 4,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 4,
+              "worst_case_cost_cents": 71,
+              "reserve_per_unit_total_cents": 12,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 5,
+              "worst_case_cost_cents": 25,
+              "reserve_per_unit_total_cents": 8,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 6,
+              "worst_case_cost_cents": 65,
+              "reserve_per_unit_total_cents": 24,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 7,
+              "worst_case_cost_cents": 49,
+              "reserve_per_unit_total_cents": 8,
+              "fixed_reserve_cents": 0,
+              "feasible": true,
+              "reasons": []
+            },
+            {
+              "scenario": 8,
+              "worst_case_cost_cents": 137,
+              "reserve_per_unit_total_cents": 24,
+              "fixed_reserve_cents": 0,
+              "feasible": false,
+              "reasons": [
+                "above_worst_cost_limit"
+              ]
+            }
+          ],
+          "feasible_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "profile_best_worst_cost_cents": 15,
+          "profile_best_ids": [
+            1
+          ],
+          "workbook_reconciliation": {
+            "status": "matched_generated_template",
+            "workbook_sha256": "eff4ef4ebfb2bb8e621dbd917c187cd4539a6cf64cc84abb7ccd45476abf5350",
+            "scenario_count": 8,
+            "formula_cells_checked": 56,
+            "cached_cells_checked": 56,
+            "source_assumptions_exact": true,
+            "recalculation_executed": false
+          },
+          "dependency_summary": {
+            "verdict": "clear",
+            "cells": 85,
+            "formulas": 56,
+            "edges": 80
+          },
+          "control_summary": {
+            "status": "pass",
+            "source_rows": 48,
+            "control_rows": 16,
+            "failed_groups": 0
+          }
+        }
+      ],
+      "comparison": {
+        "status": "no_common_feasible",
+        "common_feasible_ids": [],
+        "common_scenarios": [],
+        "least_max_cost_cents": null,
+        "least_max_regret_cents": null,
+        "least_max_cost_ids": [],
+        "least_max_regret_ids": [],
+        "selected_id": null
+      },
+      "disclaimer": "Only the explicitly supplied finite policy/reserve profiles are compared. Profile regret is deterministic cost difference against that profile's individually feasible minimum (not the intersection minimum). No distribution, unknown uncertainty, prediction, financial advice, Excel calculation or selected decision. The unchanged nominal workbook does not encode the profile policies; this is a separate inert comparison receipt.",
+      "pin": {
+        "commit": "ffa2f7274003eaacfc5dcffbd2713203ce5e5a11",
+        "decision_sha256": "3422a6296da38e936bdb25de9d0a00e5c35ac372faad025a417542329d630bf7"
+      }
+    }
+  }
+}
