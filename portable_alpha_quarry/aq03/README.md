@@ -1,0 +1,7 @@
+# AQ03 · arXiv syntax utility
+Run `printf '%s' '"arXiv:1501.00001v2"' | python3 -I -B arxiv_id.py`.
+JSON string or nonempty list (up to 1,000 entries); returns structured syntax assessment. Results include scheme, canonical arXiv identifier, publication month/year encoded in identifier, sequence and optional version. Null version is unspecified, not a fetched latest version. Supported inputs: bare identifier, exact arXiv: prefix, HTTPS arxiv.org abs/pdf locators, optional .pdf suffix for pdf. No percent decoding, query, fragments, other hosts, partial IDs or citation prose. Only ASCII grammar; ASCII spaces trimmed. Legacy archive names are shape-checked, not checked against a taxonomy; a two-letter class hint is preserved separately and stripped from preferred external identifier according to official interacting services guidance. Syntax success is not article existence, identity or assignment; future modern identifiers through 2099 may pass, future century schemes not modeled. Legacy range July 1991–March 2007, modern April 2007 onward; 4-digit monthly sequence until 2014-12, 5 after; nonzero sequence, positive version without leading zeros. No network calls, fetch or lookup. Max 200 chars per row and 1 MiB request. Invalid rows return reason, invalid JSON or request limit exit 2.
+Sources (accessed 2026-12-31):
+- https://info.arxiv.org/help/arxiv_identifier.html
+- https://info.arxiv.org/help/arxiv_identifier_for_services.html
+Run tests: `python3 -I -B test_aq03.py -v`.
