@@ -1,0 +1,28 @@
+F
+======================================================================
+FAIL: test_reorder_signed_zero_null_empty (__main__.CrossRoot.test_reorder_signed_zero_null_empty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l14-v3-e-20261231/portable_lattice/l14/cross-root-comparison/test_cross_root.py", line 64, in test_reorder_signed_zero_null_empty
+    x=self.check(*sample());self.assertEqual(x['counts']['same_type_changed_cells'],1);self.assertEqual(x['counts']['type_changed_cells'],1)
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l14-v3-e-20261231/portable_lattice/l14/cross-root-comparison/test_cross_root.py", line 47, in check
+    q=bind(t,u,pairs);p=run(CLI,q);self.assertEqual((p.returncode,p.stderr),(0,b''),p.stderr);x=json.loads(p.stdout)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[225 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: c'
+-  b"an't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l14-v3-e-2026"
+-  b"1231/portable_lattice/l14/cross-root-comparison/cross_root_comparison.py': ["
+-  b'Errno 2] No such file or directory\n') : b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l14-v3-e-20261231/portable_lattice/l14/cross-root-comparison/cross_root_comparison.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 1.072s
+
+FAILED (failures=1)
