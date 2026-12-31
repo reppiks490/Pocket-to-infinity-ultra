@@ -1,0 +1,22 @@
+kind,row_id,field,declared_type,role,state,value_type,value_json,unexpected_nonblank,required,valid,coverage,detail_json
+summary,,,,,,,,,5,2,2/5,"json:{""complete_required_rows"":1,""not_applicable"":3,""optional"":4,""required"":5,""required_fraction"":""2/5"",""required_valid"":2,""rows_with_required"":3,""unexpected_nonblank"":1}"
+digest,,,,,,,,,,,,sha256:3249cedef0ab8842db49487bd99d3855ff09cb821f22045dfc244c46aa143ac1
+field,,approved,boolean,,,,,,2,1,1/2,"json:{""not_applicable"":1,""optional"":1,""required"":2,""required_fraction"":""1/2"",""required_valid"":1,""states"":{""absent"":2,""blank"":0,""invalid"":0,""null"":0,""valid"":2},""type"":""boolean"",""unexpected_nonblank"":1}"
+field,,count,integer,,,,,,2,1,1/2,"json:{""not_applicable"":1,""optional"":1,""required"":2,""required_fraction"":""1/2"",""required_valid"":1,""states"":{""absent"":1,""blank"":0,""invalid"":1,""null"":1,""valid"":1},""type"":""integer"",""unexpected_nonblank"":0}"
+field,,note,text,,,,,,1,0,0,"json:{""not_applicable"":1,""optional"":2,""required"":1,""required_fraction"":""0"",""required_valid"":0,""states"":{""absent"":1,""blank"":2,""invalid"":0,""null"":1,""valid"":0},""type"":""text"",""unexpected_nonblank"":0}"
+row,a,,,,,,,,2,2,1,
+cell,a,approved,boolean,required,valid,boolean,json:false,false,,,,
+cell,a,count,integer,required,valid,integer,json:0,false,,,,
+cell,a,note,text,optional,blank,text,"json:""""",false,,,,
+row,b,,,,,,,,2,0,0,
+cell,b,approved,boolean,not_applicable,valid,boolean,json:true,true,,,,
+cell,b,count,integer,required,null,null,json:null,false,,,,
+cell,b,note,text,required,blank,text,"json:"" """,false,,,,
+row,c,,,,,,,,1,0,0,
+cell,c,approved,boolean,required,absent,absent,,false,,,,
+cell,c,count,integer,optional,invalid,text,"json:""0""",false,,,,
+cell,c,note,text,not_applicable,null,null,json:null,false,,,,
+row,d,,,,,,,,0,0,,
+cell,d,approved,boolean,optional,absent,absent,,false,,,,
+cell,d,count,integer,not_applicable,absent,absent,,false,,,,
+cell,d,note,text,optional,absent,absent,,false,,,,
