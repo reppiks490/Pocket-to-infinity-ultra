@@ -1,0 +1,175 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "duplicate_on_grid_observations": 0,
+        "expected_buckets": 3,
+        "gap_ranges": [
+          {
+            "buckets": 1,
+            "end": "2026-11-01T07:00:00Z",
+            "start": "2026-11-01T06:30:00Z"
+          }
+        ],
+        "missing_buckets": 1,
+        "observed_buckets": 2,
+        "observed_fraction": {
+          "denominator": 3,
+          "numerator": 2
+        },
+        "off_grid_observations": 0,
+        "out_of_window_observations": 0
+      },
+      "expected": {
+        "duplicate_on_grid_observations": 0,
+        "expected_buckets": 3,
+        "gap_ranges": [
+          {
+            "buckets": 1,
+            "end": "2026-11-01T07:00:00Z",
+            "start": "2026-11-01T06:30:00Z"
+          }
+        ],
+        "missing_buckets": 1,
+        "observed_buckets": 2,
+        "observed_fraction": {
+          "denominator": 3,
+          "numerator": 2
+        },
+        "off_grid_observations": 0,
+        "out_of_window_observations": 0
+      },
+      "id": "two-offset-starts",
+      "input": {
+        "end": "2026-11-01T07:30:00Z",
+        "observations": [
+          "2026-11-01T06:00:00Z",
+          "2026-11-01T07:00:00Z"
+        ],
+        "start": "2026-11-01T06:00:00Z",
+        "step_seconds": 1800
+      },
+      "reused_fold_vectors": true,
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "duplicate_on_grid_observations": 1,
+        "expected_buckets": 3,
+        "gap_ranges": [
+          {
+            "buckets": 1,
+            "end": "2026-11-01T07:00:00Z",
+            "start": "2026-11-01T06:30:00Z"
+          }
+        ],
+        "missing_buckets": 1,
+        "observed_buckets": 2,
+        "observed_fraction": {
+          "denominator": 3,
+          "numerator": 2
+        },
+        "off_grid_observations": 1,
+        "out_of_window_observations": 1
+      },
+      "expected": {
+        "duplicate_on_grid_observations": 1,
+        "expected_buckets": 3,
+        "gap_ranges": [
+          {
+            "buckets": 1,
+            "end": "2026-11-01T07:00:00Z",
+            "start": "2026-11-01T06:30:00Z"
+          }
+        ],
+        "missing_buckets": 1,
+        "observed_buckets": 2,
+        "observed_fraction": {
+          "denominator": 3,
+          "numerator": 2
+        },
+        "off_grid_observations": 1,
+        "out_of_window_observations": 1
+      },
+      "id": "unordered-duplicate-offgrid-exclusive-end",
+      "input": {
+        "end": "2026-11-01T07:30:00Z",
+        "observations": [
+          "2026-11-01T07:30:00Z",
+          "2026-11-01T07:00:00Z",
+          "2026-11-01T06:00:00Z",
+          "2026-11-01T06:00:00Z",
+          "2026-11-01T06:15:00Z"
+        ],
+        "start": "2026-11-01T06:00:00Z",
+        "step_seconds": 1800
+      },
+      "reused_fold_vectors": true,
+      "status": "pass"
+    },
+    {
+      "actual": "timestamp must be canonical YYYY-MM-DDTHH:MM:SSZ",
+      "expected": "timestamp must be canonical YYYY-MM-DDTHH:MM:SSZ",
+      "id": "raw-explicit-offset-refused",
+      "input": {
+        "end": "2026-11-01T07:30:00Z",
+        "observations": [
+          "2026-11-01T01:00:00-05:00"
+        ],
+        "start": "2026-11-01T06:00:00Z",
+        "step_seconds": 1800
+      },
+      "reused_fold_vectors": true,
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "timestamp must be canonical YYYY-MM-DDTHH:MM:SSZ",
+      "expected": "timestamp must be canonical YYYY-MM-DDTHH:MM:SSZ",
+      "id": "raw-naive-refused",
+      "input": {
+        "end": "2026-11-01T07:30:00Z",
+        "observations": [
+          "2026-11-01T01:00:00"
+        ],
+        "start": "2026-11-01T06:00:00Z",
+        "step_seconds": 1800
+      },
+      "reused_fold_vectors": true,
+      "status": "refused_as_expected"
+    }
+  ],
+  "grade": "actual isolated",
+  "limitations": "Reused prior synthetic explicit-offset vectors in a new grid composition; no IANA rule, provider completeness, native invocation, or deployment.",
+  "negative_control": {
+    "detected": true,
+    "wrong_actual": {
+      "duplicate_on_grid_observations": 1,
+      "expected_buckets": 3,
+      "gap_ranges": [
+        {
+          "buckets": 2,
+          "end": "2026-11-01T07:30:00Z",
+          "start": "2026-11-01T06:30:00Z"
+        }
+      ],
+      "missing_buckets": 2,
+      "observed_buckets": 1,
+      "observed_fraction": {
+        "denominator": 3,
+        "numerator": 1
+      },
+      "off_grid_observations": 0,
+      "out_of_window_observations": 0
+    },
+    "wrong_observations": [
+      "2026-11-01T06:00:00Z",
+      "2026-11-01T06:00:00Z"
+    ]
+  },
+  "prior_ref": "b33b8055802c39ba95ffe3b143d857e7edc942ce",
+  "prior_sha256": "ba86f5e2765e236042b7e36122c3c9308aa229f6f09d8d6395a823cbb21dbee7",
+  "runtime": "3.12.16",
+  "source_commit": "61f4d7647e95531742b02afe20cd54f161b6f595",
+  "source_path": "portable_pepe/native_data/grid_coverage.py",
+  "source_sha256": "eaabd97615949c59808ada2d2c5e8a46a05a9d7432e96376df65b6c9d4696868"
+}
