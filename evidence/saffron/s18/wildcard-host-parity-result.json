@@ -1,0 +1,770 @@
+{
+  "grade": "actual isolated differential",
+  "sources": [
+    {
+      "path": "portable_lattice/l15/js-wildcard/wildcard.mjs",
+      "ref": "5cef7fb899ad0765efb822a0e3f8c1c54a2f3ec8",
+      "sha256": "bd951ee46831f54bb8ef97a4f0bae001a0c252571a519dfb5ecfd235b0a4f23c"
+    },
+    {
+      "path": "portable_lattice/l15/wildcard/wildcard_shape.py",
+      "ref": "ccdb5406ccb59adf057a08ba66aa5d405e586bcd",
+      "sha256": "17befe9c78164ecf503754e338e14773c7a9e47cc73f547c67422643416038c3"
+    },
+    {
+      "path": "portable_lattice/l15/nested_shape.py",
+      "ref": "ccdb5406ccb59adf057a08ba66aa5d405e586bcd",
+      "sha256": "04ce1ba4d5ec6043aa5c82aa81e2fced4d2171c93873438e58ebe828b9dd125d"
+    },
+    {
+      "path": "evidence/saffron/s10/unicode-paths-result.json",
+      "ref": "4c8a23aa45103036fae1c75f4dcf15ae3381c95c",
+      "sha256": "dbafd3725b9dd3318b90cc044385b929dba5536ff0361a565aadad25e9fd0639"
+    }
+  ],
+  "command": "python3 -B verify-wildcard-host-parity.py > wildcard-host-parity-result.json",
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "unicode_version": "15.0.0",
+  "cases": [
+    {
+      "id": "literal-combining-zwj-variation-rtl-keys",
+      "input": {
+        "before": [
+          {
+            "items": [
+              {
+                "é": null,
+                "é": null,
+                "👩‍🔬": null,
+                "👩🔬": null,
+                "שלום": null,
+                "שָׁלוֹם": null,
+                "☀": null,
+                "☀️": null
+              },
+              {
+                "é": 0,
+                "é": 0,
+                "👩‍🔬": 0,
+                "👩🔬": 0
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "é": false
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "items": [
+              {
+                "é": 0,
+                "é": false,
+                "👩‍🔬": null,
+                "☀️": "x"
+              }
+            ]
+          }
+        ],
+        "mode": "documents"
+      },
+      "input_sha256": "f69f24034651138c4e445844aa42ac9952d51b494fee4d28010814915b61603f",
+      "exact_wire_sha256": "f69f24034651138c4e445844aa42ac9952d51b494fee4d28010814915b61603f",
+      "expected": [
+        {
+          "key": "é",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "integer": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "é",
+          "before": [
+            3,
+            2,
+            {
+              "null": 1,
+              "integer": 1,
+              "boolean": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "boolean": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "👩‍🔬",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "👩🔬",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "שלום",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "שָׁלוֹם",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "☀",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "☀️",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "string": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        }
+      ],
+      "actual": [
+        {
+          "key": "é",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "integer": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "é",
+          "before": [
+            3,
+            2,
+            {
+              "null": 1,
+              "integer": 1,
+              "boolean": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "boolean": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "👩‍🔬",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "👩🔬",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "שלום",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "שָׁלוֹם",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "☀",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "☀️",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "string": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        }
+      ],
+      "common_projection_sha256": "8954553357cf195dda952e2094d6cb83ba3939b92fe76829366c2e2fc7d2aedb",
+      "status": "PASS",
+      "reused": true
+    },
+    {
+      "id": "array-reorder-preserves-literal-path-counts",
+      "input": {
+        "before": [
+          {
+            "items": [
+              {
+                "é": 0,
+                "é": 0,
+                "👩‍🔬": 0,
+                "👩🔬": 0
+              },
+              {
+                "é": null,
+                "é": null,
+                "👩‍🔬": null,
+                "👩🔬": null,
+                "שלום": null,
+                "שָׁלוֹם": null,
+                "☀": null,
+                "☀️": null
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "é": false
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "items": [
+              {
+                "é": 0,
+                "é": false,
+                "👩‍🔬": null,
+                "☀️": "x"
+              }
+            ]
+          }
+        ],
+        "mode": "documents"
+      },
+      "input_sha256": "9ffedeb361645abf2886cf91c995643f07012b10b2fefeb7bd296e483f5b8e9f",
+      "exact_wire_sha256": "9ffedeb361645abf2886cf91c995643f07012b10b2fefeb7bd296e483f5b8e9f",
+      "expected": [
+        {
+          "key": "é",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "integer": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "é",
+          "before": [
+            3,
+            2,
+            {
+              "null": 1,
+              "integer": 1,
+              "boolean": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "boolean": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "👩‍🔬",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "👩🔬",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "שלום",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "שָׁלוֹם",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "☀",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "☀️",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "string": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        }
+      ],
+      "actual": [
+        {
+          "key": "é",
+          "before": [
+            2,
+            1,
+            {
+              "integer": 1,
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "integer": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "é",
+          "before": [
+            3,
+            2,
+            {
+              "integer": 1,
+              "null": 1,
+              "boolean": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "boolean": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "👩‍🔬",
+          "before": [
+            2,
+            1,
+            {
+              "integer": 1,
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "👩🔬",
+          "before": [
+            2,
+            1,
+            {
+              "integer": 1,
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "שלום",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "שָׁלוֹם",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "☀",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "☀️",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "string": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        }
+      ],
+      "common_projection_sha256": "8954553357cf195dda952e2094d6cb83ba3939b92fe76829366c2e2fc7d2aedb",
+      "status": "PASS",
+      "reused": true
+    },
+    {
+      "id": "literal-key-128-bytes",
+      "input": {
+        "before": {
+          "items": [
+            {
+              "🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴": null
+            }
+          ]
+        },
+        "after": {},
+        "mode": "value"
+      },
+      "input_sha256": "65cd7f01d0e266014f5cf7ae1ac15f8d183aae5b294fbbf8a399e31262f44773",
+      "exact_wire_sha256": "65cd7f01d0e266014f5cf7ae1ac15f8d183aae5b294fbbf8a399e31262f44773",
+      "expected": "accepted",
+      "actual": "accepted",
+      "common_projection_sha256": "784d0d7f110c44d6d0efccb6a0f35a1508f375f0cef50e8b183bebd408a725b9",
+      "status": "PASS",
+      "reused": true
+    },
+    {
+      "id": "literal-key-132-bytes",
+      "input": {
+        "before": {
+          "items": [
+            {
+              "🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴": null
+            }
+          ]
+        },
+        "after": {},
+        "mode": "value"
+      },
+      "input_sha256": "ca5827881c234743a10b526b3046549b9952ad52b113c5e6ecbfccd6268e198b",
+      "exact_wire_sha256": "ca5827881c234743a10b526b3046549b9952ad52b113c5e6ecbfccd6268e198b",
+      "expected": "refused",
+      "actual": "refused",
+      "common_projection_sha256": null,
+      "status": "EXPECTED_REFUSAL",
+      "reused": true
+    },
+    {
+      "id": "exact-duplicate-escape-refused",
+      "input": {
+        "utf8": "{\"before\":{\"\\u00e9\":1,\"\\u00e9\":2},\"after\":null,\"mode\":\"value\"}"
+      },
+      "input_sha256": "47ac9bafac4d414896324b2d95fb015da0cca1c154512f3e2057697a539aac41",
+      "exact_wire_sha256": "47eab0d780ff9ab981cf03bf0e1d7a2e258b0fa3ea4a92e0eb8328d058c955f8",
+      "expected": "refused",
+      "actual": "refused",
+      "common_projection_sha256": null,
+      "status": "EXPECTED_REFUSAL",
+      "reused": true
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "positive": 3,
+    "refusals": 2
+  },
+  "negative_control": "NFC normalization would collapse distinct literal keys",
+  "limits": "Full common projection compared after excluding schema and Python-only pin/verification fields; five prior exact inputs reused, no new unique count, no visual bidi or native browser or deployment."
+}
