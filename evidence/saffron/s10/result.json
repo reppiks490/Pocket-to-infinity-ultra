@@ -1,0 +1,444 @@
+{
+  "base": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "target": "c82e38d9b5b976b38fca0665f783cb708780a651",
+  "blob": "4864fb288f6e99c8bd9609c85c42ba9108af8c00",
+  "node": "v24.24.0",
+  "unicode": "17.0",
+  "caseCount": 8,
+  "pass": 8,
+  "fail": 0,
+  "naiveUtf16SortDifferent": true,
+  "normalizationChangesIdentity": true,
+  "cases": [
+    {
+      "caseId": "unicode-code-point-ascending",
+      "route": "table.sort_stable",
+      "args": {
+        "table": {
+          "headers": [
+            "text"
+          ],
+          "rows": [
+            [
+              "é"
+            ],
+            [
+              "é"
+            ],
+            [
+              "א"
+            ],
+            [
+              "ا"
+            ],
+            [
+              "雪"
+            ],
+            [
+              ""
+            ],
+            [
+              "🚀"
+            ],
+            [
+              "👩‍💻"
+            ],
+            [
+              "👩"
+            ],
+            [
+              "e"
+            ],
+            [
+              "‏"
+            ]
+          ]
+        },
+        "keys": [
+          {
+            "field": "text",
+            "type": "text",
+            "direction": "asc",
+            "nulls": "last"
+          }
+        ]
+      },
+      "expected": [
+        9,
+        0,
+        1,
+        2,
+        3,
+        10,
+        4,
+        5,
+        8,
+        7,
+        6
+      ],
+      "actual": [
+        9,
+        0,
+        1,
+        2,
+        3,
+        10,
+        4,
+        5,
+        8,
+        7,
+        6
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "unicode-code-point-descending",
+      "route": "table.sort_stable",
+      "args": {
+        "table": {
+          "headers": [
+            "text"
+          ],
+          "rows": [
+            [
+              "é"
+            ],
+            [
+              "é"
+            ],
+            [
+              "א"
+            ],
+            [
+              "ا"
+            ],
+            [
+              "雪"
+            ],
+            [
+              ""
+            ],
+            [
+              "🚀"
+            ],
+            [
+              "👩‍💻"
+            ],
+            [
+              "👩"
+            ],
+            [
+              "e"
+            ],
+            [
+              "‏"
+            ]
+          ]
+        },
+        "keys": [
+          {
+            "field": "text",
+            "type": "text",
+            "direction": "desc",
+            "nulls": "last"
+          }
+        ]
+      },
+      "expected": [
+        6,
+        7,
+        8,
+        5,
+        4,
+        10,
+        3,
+        2,
+        1,
+        0,
+        9
+      ],
+      "actual": [
+        6,
+        7,
+        8,
+        5,
+        4,
+        10,
+        3,
+        2,
+        1,
+        0,
+        9
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "normalization-distinct-exact",
+      "route": "table.filter_conditions",
+      "args": {
+        "table": {
+          "headers": [
+            "text"
+          ],
+          "rows": [
+            [
+              "é"
+            ],
+            [
+              "é"
+            ],
+            [
+              "א"
+            ],
+            [
+              "ا"
+            ],
+            [
+              "雪"
+            ],
+            [
+              ""
+            ],
+            [
+              "🚀"
+            ],
+            [
+              "👩‍💻"
+            ],
+            [
+              "👩"
+            ],
+            [
+              "e"
+            ],
+            [
+              "‏"
+            ]
+          ]
+        },
+        "conditions": [
+          {
+            "field": "text",
+            "op": "eq",
+            "value": "é"
+          }
+        ],
+        "combine": "all"
+      },
+      "expected": [
+        1
+      ],
+      "actual": [
+        1
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "bidi-plaintext-preservation",
+      "route": "table.filter_conditions",
+      "args": {
+        "table": {
+          "headers": [
+            "text"
+          ],
+          "rows": [
+            [
+              "é"
+            ],
+            [
+              "é"
+            ],
+            [
+              "א"
+            ],
+            [
+              "ا"
+            ],
+            [
+              "雪"
+            ],
+            [
+              ""
+            ],
+            [
+              "🚀"
+            ],
+            [
+              "👩‍💻"
+            ],
+            [
+              "👩"
+            ],
+            [
+              "e"
+            ],
+            [
+              "‏"
+            ]
+          ]
+        },
+        "conditions": [
+          {
+            "field": "text",
+            "op": "eq",
+            "value": "‏"
+          }
+        ],
+        "combine": "all"
+      },
+      "expected": [
+        "‏"
+      ],
+      "actual": [
+        "‏"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "ZWJ-grapheme-not-split",
+      "route": "table.filter_conditions",
+      "args": {
+        "table": {
+          "headers": [
+            "text"
+          ],
+          "rows": [
+            [
+              "é"
+            ],
+            [
+              "é"
+            ],
+            [
+              "א"
+            ],
+            [
+              "ا"
+            ],
+            [
+              "雪"
+            ],
+            [
+              ""
+            ],
+            [
+              "🚀"
+            ],
+            [
+              "👩‍💻"
+            ],
+            [
+              "👩"
+            ],
+            [
+              "e"
+            ],
+            [
+              "‏"
+            ]
+          ]
+        },
+        "conditions": [
+          {
+            "field": "text",
+            "op": "eq",
+            "value": "👩‍💻"
+          }
+        ],
+        "combine": "all"
+      },
+      "expected": [
+        "👩‍💻"
+      ],
+      "actual": [
+        "👩‍💻"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "400-supplementary-codepoints-allowed",
+      "route": "table.sort_stable",
+      "args": {
+        "table": {
+          "headers": [
+            "text"
+          ],
+          "rows": [
+            [
+              "🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀"
+            ]
+          ]
+        },
+        "keys": [
+          {
+            "field": "text",
+            "type": "text",
+            "direction": "asc",
+            "nulls": "last"
+          }
+        ]
+      },
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS"
+    },
+    {
+      "caseId": "401-supplementary-codepoints-refused",
+      "route": "table.sort_stable",
+      "args": {
+        "table": {
+          "headers": [
+            "text"
+          ],
+          "rows": [
+            [
+              "🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀"
+            ]
+          ]
+        },
+        "keys": [
+          {
+            "field": "text",
+            "type": "text",
+            "direction": "asc",
+            "nulls": "last"
+          }
+        ]
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "header-NEL-whitespace-refused",
+      "route": "table.key_quality",
+      "args": {
+        "table": {
+          "headers": [
+            "name"
+          ],
+          "rows": [
+            [
+              "x"
+            ]
+          ]
+        },
+        "key_columns": [
+          "name"
+        ],
+        "required_columns": []
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "PASS"
+    }
+  ]
+}
