@@ -1,0 +1,59 @@
+{
+  "pr": 148,
+  "head": "e0b61d03884c03fd2033ed3bf553f82cbbb8f292",
+  "files": [
+    {
+      "path": "portable_lattice/l18/reconcile.py",
+      "blob": "993fb32a81eb24ce5671811774df0b292cf19227"
+    },
+    {
+      "path": "portable_lattice/l18/test_reconcile.py",
+      "blob": "3d2df23bd529d465c5cbd032fb743857d52168dc"
+    },
+    {
+      "path": "portable_lattice/l18/README.md",
+      "blob": "a1034c414c66dd559823b7ae48a0d63372cd9314"
+    },
+    {
+      "path": "portable_lattice/l18/SHA256SUMS",
+      "blob": "ddfef964641805c562cb966744d1cbfb3049bbda"
+    },
+    {
+      "path": "portable_lattice/l18/example.json",
+      "blob": "47aa84a2e4fe01d15532614205bdbcd3155f00c1"
+    },
+    {
+      "path": "portable_lattice/l18/example.expected.json",
+      "blob": "7b05893d439f3aa10d117e176d1061482b99299c"
+    }
+  ],
+  "review": {
+    "exact_blobs": 6,
+    "source_pins": 5,
+    "source_test_methods": 12,
+    "independent_positive": 2,
+    "independent_refusals": 2
+  },
+  "independent_fixture": {
+    "values": [
+      "-1.25",
+      "2.25",
+      "350"
+    ],
+    "units": [
+      "m",
+      "m",
+      "cm"
+    ],
+    "thresholds": [
+      "3.5",
+      "3.4999"
+    ],
+    "expected": [
+      "equal threshold not disagreement",
+      "lower threshold disagreement",
+      "different unit not comparable"
+    ]
+  },
+  "scope": "Supplied synthetic measurement records only; no truth adjudication, providers, or native registration. Root exact source only; no archives."
+}
