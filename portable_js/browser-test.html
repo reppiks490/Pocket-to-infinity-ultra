@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket portable JS — browser task test</title>
+<h1>Pocket portable JS browser test</h1>
+<p>Runs the 12 ported table/diagram tools entirely in this browser
+(no network, no credentials). Serve the repo root over HTTP(S) or open via
+the Galaxy app; ES modules do not load from file:// in some browsers.</p>
+<pre id="out">running…</pre>
+<script type="module">
+import { callTool, TOOL_NAMES } from "./worker.mjs";
+import { runExamples } from "./examples/examples.mjs";
+
+const lines = [];
+let pass = 0, fail = 0;
+function check(name, cond) {
+  lines.push(`${cond ? "PASS" : "FAIL"} ${name}`);
+  if (cond) pass += 1; else fail += 1;
+}
+try {
+  check("12 tools registered", TOOL_NAMES.length === 12);
+  const examples = runExamples();
+  check("examples cover all tools", Object.keys(examples).length === 12);
+  check("filter source_indices", JSON.stringify(
+    examples["table.filter_conditions"].source_indices) === "[0,3]");
+  check("degree_sum handshake", examples["diagram.degree_summary"].degree_sum === 8);
+  check("components", examples["diagram.components"].component_count === 3);
+  let refused = false;
+  try { callTool("diagram.components", { diagram: { nodes: ["A", "A"], edges: [] } }); }
+  catch { refused = true; }
+  check("refusal fails closed", refused);
+} catch (err) {
+  lines.push(`FAIL exception: ${err && err.message ? err.message : err}`);
+  fail += 1;
+}
+lines.push(`\n${pass} passed, ${fail} failed`);
+document.getElementById("out").textContent = lines.join("\n");
+document.title = fail === 0 ? "PASS — Pocket portable JS" : "FAIL — Pocket portable JS";
+</script>
