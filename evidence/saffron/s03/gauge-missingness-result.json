@@ -1,0 +1,423 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "complete": false,
+        "counts": {
+          "decrease": 1,
+          "epoch_change": 1,
+          "gap": 1,
+          "missing": 2,
+          "observed": 3
+        },
+        "increments": [
+          [
+            "observed",
+            0
+          ],
+          [
+            "missing",
+            null
+          ],
+          [
+            "epoch_change",
+            null
+          ],
+          [
+            "missing",
+            null
+          ],
+          [
+            "gap",
+            null
+          ],
+          [
+            "decrease",
+            null
+          ],
+          [
+            "observed",
+            3
+          ],
+          [
+            "observed",
+            0
+          ]
+        ],
+        "observed": 3,
+        "observed_seconds": 15,
+        "window_seconds": 42
+      },
+      "expected": {
+        "complete": false,
+        "counts": {
+          "decrease": 1,
+          "epoch_change": 1,
+          "gap": 1,
+          "missing": 2,
+          "observed": 3
+        },
+        "increments": [
+          [
+            "observed",
+            0
+          ],
+          [
+            "missing",
+            null
+          ],
+          [
+            "epoch_change",
+            null
+          ],
+          [
+            "missing",
+            null
+          ],
+          [
+            "gap",
+            null
+          ],
+          [
+            "decrease",
+            null
+          ],
+          [
+            "observed",
+            3
+          ],
+          [
+            "observed",
+            0
+          ]
+        ],
+        "observed": 3,
+        "observed_seconds": 15,
+        "window_seconds": 42
+      },
+      "id": "priority-and-observed-denominator",
+      "input": {
+        "max_gap_seconds": 5,
+        "samples": [
+          {
+            "cumulative_micrometres": 0,
+            "epoch": "A",
+            "second": 0
+          },
+          {
+            "cumulative_micrometres": 0,
+            "epoch": "A",
+            "second": 5
+          },
+          {
+            "cumulative_micrometres": null,
+            "epoch": "A",
+            "second": 11
+          },
+          {
+            "cumulative_micrometres": null,
+            "epoch": "B",
+            "second": 20
+          },
+          {
+            "cumulative_micrometres": 4,
+            "epoch": "B",
+            "second": 25
+          },
+          {
+            "cumulative_micrometres": 3,
+            "epoch": "B",
+            "second": 31
+          },
+          {
+            "cumulative_micrometres": 2,
+            "epoch": "B",
+            "second": 32
+          },
+          {
+            "cumulative_micrometres": 5,
+            "epoch": "B",
+            "second": 37
+          },
+          {
+            "cumulative_micrometres": 5,
+            "epoch": "B",
+            "second": 42
+          }
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "complete": false,
+        "counts": {
+          "decrease": 0,
+          "epoch_change": 0,
+          "gap": 0,
+          "missing": 1,
+          "observed": 0
+        },
+        "increments": [
+          [
+            "missing",
+            null
+          ]
+        ],
+        "observed": 0,
+        "observed_seconds": 0,
+        "window_seconds": 5
+      },
+      "expected": {
+        "complete": false,
+        "counts": {
+          "decrease": 0,
+          "epoch_change": 0,
+          "gap": 0,
+          "missing": 1,
+          "observed": 0
+        },
+        "increments": [
+          [
+            "missing",
+            null
+          ]
+        ],
+        "observed": 0,
+        "observed_seconds": 0,
+        "window_seconds": 5
+      },
+      "id": "all-missing-not-observed-zero",
+      "input": {
+        "max_gap_seconds": 5,
+        "samples": [
+          {
+            "cumulative_micrometres": null,
+            "epoch": "A",
+            "second": 0
+          },
+          {
+            "cumulative_micrometres": null,
+            "epoch": "A",
+            "second": 5
+          }
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "complete": true,
+        "counts": {
+          "decrease": 0,
+          "epoch_change": 0,
+          "gap": 0,
+          "missing": 0,
+          "observed": 1
+        },
+        "increments": [
+          [
+            "observed",
+            0
+          ]
+        ],
+        "observed": 0,
+        "observed_seconds": 5,
+        "window_seconds": 5
+      },
+      "expected": {
+        "complete": true,
+        "counts": {
+          "decrease": 0,
+          "epoch_change": 0,
+          "gap": 0,
+          "missing": 0,
+          "observed": 1
+        },
+        "increments": [
+          [
+            "observed",
+            0
+          ]
+        ],
+        "observed": 0,
+        "observed_seconds": 5,
+        "window_seconds": 5
+      },
+      "id": "measured-zero-complete",
+      "input": {
+        "max_gap_seconds": 5,
+        "samples": [
+          {
+            "cumulative_micrometres": 0,
+            "epoch": "A",
+            "second": 0
+          },
+          {
+            "cumulative_micrometres": 0,
+            "epoch": "A",
+            "second": 5
+          }
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "complete": false,
+        "counts": {
+          "decrease": 0,
+          "epoch_change": 0,
+          "gap": 0,
+          "missing": 2,
+          "observed": 1
+        },
+        "increments": [
+          [
+            "missing",
+            null
+          ],
+          [
+            "missing",
+            null
+          ],
+          [
+            "observed",
+            2
+          ]
+        ],
+        "observed": 2,
+        "observed_seconds": 5,
+        "window_seconds": 7
+      },
+      "expected": {
+        "complete": false,
+        "counts": {
+          "decrease": 0,
+          "epoch_change": 0,
+          "gap": 0,
+          "missing": 2,
+          "observed": 1
+        },
+        "increments": [
+          [
+            "missing",
+            null
+          ],
+          [
+            "missing",
+            null
+          ],
+          [
+            "observed",
+            2
+          ]
+        ],
+        "observed": 2,
+        "observed_seconds": 5,
+        "window_seconds": 7
+      },
+      "id": "post-missing-recovery",
+      "input": {
+        "max_gap_seconds": 5,
+        "samples": [
+          {
+            "cumulative_micrometres": 2,
+            "epoch": "A",
+            "second": 0
+          },
+          {
+            "cumulative_micrometres": null,
+            "epoch": "A",
+            "second": 1
+          },
+          {
+            "cumulative_micrometres": 9,
+            "epoch": "A",
+            "second": 2
+          },
+          {
+            "cumulative_micrometres": 11,
+            "epoch": "A",
+            "second": 7
+          }
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": "invalid gauge reading",
+      "expected": "invalid gauge reading",
+      "id": "blank-reading",
+      "input": {
+        "max_gap_seconds": 5,
+        "samples": [
+          {
+            "cumulative_micrometres": 0,
+            "epoch": "A",
+            "second": 0
+          },
+          {
+            "cumulative_micrometres": "",
+            "epoch": "A",
+            "second": 5
+          }
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid gauge reading",
+      "expected": "invalid gauge reading",
+      "id": "numeric-string",
+      "input": {
+        "max_gap_seconds": 5,
+        "samples": [
+          {
+            "cumulative_micrometres": 0,
+            "epoch": "A",
+            "second": 0
+          },
+          {
+            "cumulative_micrometres": "0",
+            "epoch": "A",
+            "second": 5
+          }
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid gauge reading",
+      "expected": "invalid gauge reading",
+      "id": "bool-reading",
+      "input": {
+        "max_gap_seconds": 5,
+        "samples": [
+          {
+            "cumulative_micrometres": 0,
+            "epoch": "A",
+            "second": 0
+          },
+          {
+            "cumulative_micrometres": false,
+            "epoch": "A",
+            "second": 5
+          }
+        ]
+      },
+      "status": "refused_as_expected"
+    }
+  ],
+  "grade": "actual isolated",
+  "limitations": "Supplied synthetic integer gauge observations only. No rate extrapolation, weather forecast, external measurement, native invocation or deployment.",
+  "negative_control": {
+    "detected": true,
+    "expected_observed_seconds": 15,
+    "wrong_full_window_denominator": 42
+  },
+  "runtime": "3.12.16",
+  "source_commit": "db0b6da960390bb640a1d09b0a73bb60f70e61ae",
+  "source_path": "portable_pepe/native_data/gauge_intervals.py",
+  "source_sha256": "260af19fc6e95e03296eed5a808b299b1c2261604b54449bec026386402d7ce5"
+}
