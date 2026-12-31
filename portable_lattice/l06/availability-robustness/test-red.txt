@@ -1,0 +1,77 @@
+FFEE
+======================================================================
+ERROR: test_wrong_snapshot_digest (__main__.Test.test_wrong_snapshot_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-c-20261231/portable_lattice/l06/availability-robustness/test_robustness.py", line 62, in test_wrong_snapshot_digest
+    r=fixture();r["snapshot_sha256"]="0"*64;self.refuse(r,"SNAPSHOT_BINDING")
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-c-20261231/portable_lattice/l06/availability-robustness/test_robustness.py", line 33, in refuse
+    q=call(r,raw);self.assertEqual(q.returncode,2,q.stderr.decode());self.assertEqual(q.stdout,b"");self.assertEqual(json.loads(q.stderr)["error"],code)
+                                                                                                                     ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_known_cell_refused (__main__.Test.test_known_cell_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-c-20261231/portable_lattice/l06/availability-robustness/test_robustness.py", line 64, in test_known_cell_refused
+    r=fixture();r["uncertain_cells"]=[cell("x",0,"a","absent")];self.refuse(r,"AVAILABILITY_GATE")
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-c-20261231/portable_lattice/l06/availability-robustness/test_robustness.py", line 33, in refuse
+    q=call(r,raw);self.assertEqual(q.returncode,2,q.stderr.decode());self.assertEqual(q.stdout,b"");self.assertEqual(json.loads(q.stderr)["error"],code)
+                                                                                                                     ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_aggregate_stratum_counterexample (__main__.Test.test_aggregate_stratum_counterexample)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-c-20261231/portable_lattice/l06/availability-robustness/test_robustness.py", line 54, in test_aggregate_stratum_counterexample
+    x=self.check(fixture());a=next(v for v in x["subsets"] if v["optional_columns"]==["a"]);b=next(v for v in x["subsets"] if v["optional_columns"]==["b"])
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-c-20261231/portable_lattice/l06/availability-robustness/test_robustness.py", line 35, in check
+    x=self.ok(r);N=2**len(r["uncertain_cells"]);O=[oracle(r,m) for m in range(N)]
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-c-20261231/portable_lattice/l06/availability-robustness/test_robustness.py", line 31, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-c-20261231/portable_lattice/l06/availability-robustness/availability_robustness.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_absent_null_state_distinct (__main__.Test.test_absent_null_state_distinct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-c-20261231/portable_lattice/l06/availability-robustness/test_robustness.py", line 57, in test_absent_null_state_distinct
+    x=self.check(fixture());self.assertEqual([c["baseline_state"] for c in x["uncertain_cells"]],["absent","null"])
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-c-20261231/portable_lattice/l06/availability-robustness/test_robustness.py", line 35, in check
+    x=self.ok(r);N=2**len(r["uncertain_cells"]);O=[oracle(r,m) for m in range(N)]
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-c-20261231/portable_lattice/l06/availability-robustness/test_robustness.py", line 31, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-c-20261231/portable_lattice/l06/availability-robustness/availability_robustness.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.192s
+
+FAILED (failures=2, errors=2)

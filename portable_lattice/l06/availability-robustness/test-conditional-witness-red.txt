@@ -1,0 +1,17 @@
+E
+======================================================================
+ERROR: test_aggregate_stratum_counterexample (__main__.Test.test_aggregate_stratum_counterexample)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-c-20261231/portable_lattice/l06/availability-robustness/test_robustness.py", line 57, in test_aggregate_stratum_counterexample
+    x=self.check(fixture());a=next(v for v in x["subsets"] if v["optional_columns"]==["a"]);b=next(v for v in x["subsets"] if v["optional_columns"]==["b"])
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-c-20261231/portable_lattice/l06/availability-robustness/test_robustness.py", line 54, in check
+    else:self.assertIsNone(t["feasible_negative_witness_mask"])
+                           ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'feasible_negative_witness_mask'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.207s
+
+FAILED (errors=1)
