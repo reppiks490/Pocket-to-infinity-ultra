@@ -1,0 +1,667 @@
+{
+  "targets": [
+    {
+      "commit": "daefae5d82e2f06337748607a132e0c2f0482b16",
+      "module": "document_ops.py",
+      "sha256": "fd00aca0246614c3470b5fbd2e352e7eed649ccc3edde78c13252dd27df277fb"
+    },
+    {
+      "commit": "9f03f870f02a94baad9d2fe17551c56dd4c88e84",
+      "module": "csvqa.py",
+      "sha256": "2201696447b9d0ebb255f3c72ca5aaf0168bb1c7906937836d389c01d8689e14"
+    }
+  ],
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "scope": "artifact + parser; comma only AQ audit; None versus empty collapsed by CSV contract, not typed transport; no spreadsheet execution",
+  "cases": [
+    {
+      "id": "comma-bom-False",
+      "args": {
+        "headers": [
+          "item",
+          "notes",
+          "amount"
+        ],
+        "rows": [
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            0
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            null
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            7
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "delimiter": "comma",
+        "bom": false
+      },
+      "expected": {
+        "rows": [
+          [
+            "item",
+            "notes",
+            "amount"
+          ],
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            "0"
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            ""
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            "7"
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "bytes": 118,
+        "sha256": "61baabf927b5c2fa4d03ddda0a2e7b462d8267ed5b7b5fa6362c2e9a8b6747bb",
+        "protected": 0,
+        "bom": false,
+        "audit": {
+          "rc": 0,
+          "rows": 4,
+          "numeric_cells": 4,
+          "missing": 2,
+          "width_mismatch": 0,
+          "chunks": 2,
+          "complete": true
+        }
+      },
+      "actual": {
+        "rows": [
+          [
+            "item",
+            "notes",
+            "amount"
+          ],
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            "0"
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            ""
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            "7"
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "bytes": 118,
+        "sha256": "61baabf927b5c2fa4d03ddda0a2e7b462d8267ed5b7b5fa6362c2e9a8b6747bb",
+        "protected": 0,
+        "bom": false,
+        "audit": {
+          "rc": 0,
+          "rows": 4,
+          "numeric_cells": 4,
+          "missing": 2,
+          "width_mismatch": 0,
+          "chunks": 2,
+          "complete": true
+        }
+      },
+      "pass_": true
+    },
+    {
+      "id": "comma-bom-True",
+      "args": {
+        "headers": [
+          "item",
+          "notes",
+          "amount"
+        ],
+        "rows": [
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            0
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            null
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            7
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "delimiter": "comma",
+        "bom": true
+      },
+      "expected": {
+        "rows": [
+          [
+            "item",
+            "notes",
+            "amount"
+          ],
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            "0"
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            ""
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            "7"
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "bytes": 121,
+        "sha256": "4c1b436d900db8bc98bd9efe5fd3158275747be127d79a6f5c57e04e569fea65",
+        "protected": 0,
+        "bom": true,
+        "audit": {
+          "rc": 0,
+          "rows": 4,
+          "numeric_cells": 4,
+          "missing": 2,
+          "width_mismatch": 0,
+          "chunks": 2,
+          "complete": true
+        }
+      },
+      "actual": {
+        "rows": [
+          [
+            "item",
+            "notes",
+            "amount"
+          ],
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            "0"
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            ""
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            "7"
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "bytes": 121,
+        "sha256": "4c1b436d900db8bc98bd9efe5fd3158275747be127d79a6f5c57e04e569fea65",
+        "protected": 0,
+        "bom": true,
+        "audit": {
+          "rc": 0,
+          "rows": 4,
+          "numeric_cells": 4,
+          "missing": 2,
+          "width_mismatch": 0,
+          "chunks": 2,
+          "complete": true
+        }
+      },
+      "pass_": true
+    },
+    {
+      "id": "semicolon-bom-False",
+      "args": {
+        "headers": [
+          "item",
+          "notes",
+          "amount"
+        ],
+        "rows": [
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            0
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            null
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            7
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "delimiter": "semicolon",
+        "bom": false
+      },
+      "expected": {
+        "rows": [
+          [
+            "item",
+            "notes",
+            "amount"
+          ],
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            "0"
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            ""
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            "7"
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "bytes": 118,
+        "sha256": "2aa07c6c926b9d4a5be9fb6d8a8fd75f5edea2fa546f707a7a68cd67771da734",
+        "protected": 0,
+        "bom": false
+      },
+      "actual": {
+        "rows": [
+          [
+            "item",
+            "notes",
+            "amount"
+          ],
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            "0"
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            ""
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            "7"
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "bytes": 118,
+        "sha256": "2aa07c6c926b9d4a5be9fb6d8a8fd75f5edea2fa546f707a7a68cd67771da734",
+        "protected": 0,
+        "bom": false
+      },
+      "pass_": true
+    },
+    {
+      "id": "semicolon-bom-True",
+      "args": {
+        "headers": [
+          "item",
+          "notes",
+          "amount"
+        ],
+        "rows": [
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            0
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            null
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            7
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "delimiter": "semicolon",
+        "bom": true
+      },
+      "expected": {
+        "rows": [
+          [
+            "item",
+            "notes",
+            "amount"
+          ],
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            "0"
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            ""
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            "7"
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "bytes": 121,
+        "sha256": "c9edf8998adfd602bdd7e1ec1a100b78f384aaf341398376284ed06d1083d453",
+        "protected": 0,
+        "bom": true
+      },
+      "actual": {
+        "rows": [
+          [
+            "item",
+            "notes",
+            "amount"
+          ],
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            "0"
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            ""
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            "7"
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "bytes": 121,
+        "sha256": "c9edf8998adfd602bdd7e1ec1a100b78f384aaf341398376284ed06d1083d453",
+        "protected": 0,
+        "bom": true
+      },
+      "pass_": true
+    },
+    {
+      "id": "tab-bom-False",
+      "args": {
+        "headers": [
+          "item",
+          "notes",
+          "amount"
+        ],
+        "rows": [
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            0
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            null
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            7
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "delimiter": "tab",
+        "bom": false
+      },
+      "expected": {
+        "rows": [
+          [
+            "item",
+            "notes",
+            "amount"
+          ],
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            "0"
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            ""
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            "7"
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "bytes": 118,
+        "sha256": "bba87bb3d744e9293a70ee929775db4e11780a7a278e0777724b6414799eac80",
+        "protected": 0,
+        "bom": false
+      },
+      "actual": {
+        "rows": [
+          [
+            "item",
+            "notes",
+            "amount"
+          ],
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            "0"
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            ""
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            "7"
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "bytes": 118,
+        "sha256": "bba87bb3d744e9293a70ee929775db4e11780a7a278e0777724b6414799eac80",
+        "protected": 0,
+        "bom": false
+      },
+      "pass_": true
+    },
+    {
+      "id": "tab-bom-True",
+      "args": {
+        "headers": [
+          "item",
+          "notes",
+          "amount"
+        ],
+        "rows": [
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            0
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            null
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            7
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "delimiter": "tab",
+        "bom": true
+      },
+      "expected": {
+        "rows": [
+          [
+            "item",
+            "notes",
+            "amount"
+          ],
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            "0"
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            ""
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            "7"
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "bytes": 121,
+        "sha256": "c49106e5b0ee3a56b3774b921374f1c476a09983d96bcbaa9ddba9f5a07dde78",
+        "protected": 0,
+        "bom": true
+      },
+      "actual": {
+        "rows": [
+          [
+            "item",
+            "notes",
+            "amount"
+          ],
+          [
+            "e\u0301",
+            "a,b; c\t d",
+            "0"
+          ],
+          [
+            "\u00e9",
+            "said \"yes\"\r\nnext",
+            ""
+          ],
+          [
+            "\ud83e\udeb4",
+            "",
+            "7"
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ],
+        "bytes": 121,
+        "sha256": "c49106e5b0ee3a56b3774b921374f1c476a09983d96bcbaa9ddba9f5a07dde78",
+        "protected": 0,
+        "bom": true
+      },
+      "pass_": true
+    },
+    {
+      "id": "absent-cell-rejected",
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    }
+  ],
+  "passed": 7
+}
