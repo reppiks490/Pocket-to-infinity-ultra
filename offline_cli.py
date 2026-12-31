@@ -99,15 +99,29 @@ def local(name, args=None):
         raise Refusal("INPUT_LIMIT", "Request exceeds 12 MB.")
     try:
         result = subprocess.run(cmd, cwd=CORE, env=env, input=request, capture_output=True, timeout=190)
-        output = json.loads(result.stdout)
-        if not isinstance(output, dict):
-            raise ValueError()
     except subprocess.TimeoutExpired:
         raise Refusal("DEADLINE_EXCEEDED", "Local runtime stopped.", 124) from None
     except (ValueError, OSError):
         raise Refusal("RUNTIME_UNAVAILABLE", "Check Node.js 22+ and the offline source manifest.", 4) from None
-    print(json.dumps(output, ensure_ascii=True, allow_nan=False))
-    return result.returncode if result.returncode in (0, 3) else 4
+    def unique_response(pairs):
+        out = dict(pairs)
+        if len(out) != len(pairs):
+            raise ValueError("Duplicate response key")
+        return out
+    try:
+        output = json.loads(result.stdout.decode("utf-8"), object_pairs_hook=unique_response)
+        if not isinstance(output, dict):
+            raise ValueError()
+        # Mirror the reviewed host's failure-status set. Descriptors and
+        # discovery may legitimately omit a status; no success is invented.
+        failed = output.get("status") in ("REFUSED", "PARTIAL", "FAILED", "STOPPED")
+        if result.returncode != (3 if failed else 0):
+            raise ValueError()
+        encoded = json.dumps(output, ensure_ascii=True, allow_nan=False)
+    except (ValueError, TypeError, OverflowError, RecursionError, AttributeError):
+        raise Refusal("RUNTIME_RESPONSE_INVALID", "Local runtime returned an inconsistent or invalid response.", 4) from None
+    print(encoded)
+    return result.returncode
 
 
 def configure(sub):
