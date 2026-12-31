@@ -59,4 +59,4 @@ for mode in ('cli','stdio'):
  call('data.utc_grid_coverage',dict(g,step_seconds=0),mode,True)
  call('data.interval_coverage_ledger',dict(i,intervals=[i['intervals'][0]]*2),mode,True)
  negative+=2
-print(json.dumps({'fixed_methods':32,'new_methods':3,'positive_transport_calls':positive,'refusals':negative,'independent_cases':12}))
+print(json.dumps({'fixed_methods':41,'new_methods':3,'positive_transport_calls':positive,'refusals':negative,'independent_cases':12}))
