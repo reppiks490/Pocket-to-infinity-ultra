@@ -1,0 +1,108 @@
+{
+  "modeled_lower_bound_days": 5,
+  "modeled_plan_sha256": "e31b65572c4a75da91343465dd334bdea43721d5372f2997fa9aa9b825ea2ce5",
+  "modeled_workdays": 5,
+  "owner_groups": [
+    {
+      "owner_key": "team a",
+      "summary": {
+        "coverage_fraction": "1",
+        "observed_tasks": 2,
+        "planned_days_all": 5,
+        "planned_days_matched": 5,
+        "reported_days": 5,
+        "states": {
+          "invalid": 0,
+          "missing_value": 0,
+          "not_supplied": 0,
+          "recorded_positive": 1,
+          "recorded_zero": 1,
+          "reported_null": 0
+        },
+        "tasks": 2,
+        "variance_days": 0
+      }
+    },
+    {
+      "owner_key": "team b",
+      "summary": {
+        "coverage_fraction": "0",
+        "observed_tasks": 0,
+        "planned_days_all": 4,
+        "planned_days_matched": 0,
+        "reported_days": null,
+        "states": {
+          "invalid": 0,
+          "missing_value": 0,
+          "not_supplied": 1,
+          "recorded_positive": 0,
+          "recorded_zero": 0,
+          "reported_null": 0
+        },
+        "tasks": 1,
+        "variance_days": null
+      }
+    }
+  ],
+  "schema": "roadmap-observation-v1",
+  "scope": "Caller-reported effort days only; not observed elapsed time, completion, forecast or optimized schedule. Owner keys follow planning label convention, not identity inference.",
+  "source_sha256": "52892678a7896403e8239cd9942dd83c19b0cabf93a78ba0c787201d5836d9d4",
+  "summary": {
+    "coverage_fraction": "2/3",
+    "observed_tasks": 2,
+    "planned_days_all": 9,
+    "planned_days_matched": 5,
+    "reported_days": 5,
+    "states": {
+      "invalid": 0,
+      "missing_value": 0,
+      "not_supplied": 1,
+      "recorded_positive": 1,
+      "recorded_zero": 1,
+      "reported_null": 0
+    },
+    "tasks": 3,
+    "variance_days": 0
+  },
+  "tasks": [
+    {
+      "id": "A",
+      "model_wait_days": 0,
+      "owner": "Team A",
+      "owner_key": "team a",
+      "planned_days": 2,
+      "planned_finish": "2026-12-29",
+      "planned_start": "2026-12-28",
+      "reported_days": 0,
+      "state": "recorded_zero",
+      "title": "Design",
+      "variance_days": -2
+    },
+    {
+      "id": "B",
+      "model_wait_days": 0,
+      "owner": "Team A",
+      "owner_key": "team a",
+      "planned_days": 3,
+      "planned_finish": "2027-01-04",
+      "planned_start": "2026-12-30",
+      "reported_days": 5,
+      "state": "recorded_positive",
+      "title": "Review",
+      "variance_days": 2
+    },
+    {
+      "id": "C",
+      "model_wait_days": 0,
+      "owner": "Team B",
+      "owner_key": "team b",
+      "planned_days": 4,
+      "planned_finish": "2026-12-31",
+      "planned_start": "2026-12-28",
+      "reported_days": null,
+      "state": "not_supplied",
+      "title": "Document",
+      "variance_days": null
+    }
+  ]
+}
