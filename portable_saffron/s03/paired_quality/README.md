@@ -1,0 +1,6 @@
+# Paired record quality worksheet
+Compare manually paired ordinary records, e.g. two supplied inventory snapshots for each explicitly provided pair. No matching inference, editing, account access or imputation. Pinned v15 literal_record_reconcile source (exact #503 original) generates reversible detail receipts; this standalone summary adds across-pair per-field denominators.
+
+Run `python3 -B pair_quality.py < example.json`; tests `python3 -B test_quality.py -v`. Input pairs [{id,left,right}], 1–64, unique ASCII ID; each record at most128 fields, total union at most256, source scalars as defined in pinned module (null, bool, exact safe integer, string, no floats/nested), input 256 KiB and output 8 MiB. No package installs.
+
+Each field preserves counts for absent, null, exact empty string, integer zero, boolean, nonzero integer and nonempty text separately, across all supplied pairs. Whitespace-only remains literal text. Both-present counts include explicit null and blank; both-nonblank-nonnull excludes them. Agreement uses literal typed equality divided by both-present (null when denominator zero). Full original pair receipts preserve conflicts without selecting a winner. The data is synthetic unless supplied by the user. No actual installed Pocket or spreadsheet verification.
