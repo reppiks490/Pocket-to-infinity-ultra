@@ -43,7 +43,12 @@ def route_label_valid(value):
                and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value)))
 
 
-def rows(sql, args=(), *, required_tables=()):
+# Computed binding columns must never be supplied by the catalog schema.
+ROUTE_RESULT_ALIASES = frozenset(("_present", "_record_count", "_identity_count",
+                                  "_invoke_count", "_base_idx", "_base_kind", "_name_count"))
+
+
+def rows(sql, args=(), *, required_tables=(), route_alias_guard=False):
     if not DB.is_file() or DB.resolve() != DB:
         raise Refusal("CATALOG_UNAVAILABLE", "Restore the verified body for registry records. Offline ULTRA tools remain available.", 4)
     with_db = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True, timeout=5)
@@ -56,6 +61,10 @@ def rows(sql, args=(), *, required_tables=()):
             kinds = dict(with_db.execute("SELECT name,type FROM pragma_table_list WHERE schema='main'"))
             if any(kinds.get(table) != "table" for table in required_tables):
                 raise sqlite3.DatabaseError("Required ordinary table missing")
+            if route_alias_guard:
+                columns = {r[1].casefold() for r in with_db.execute("PRAGMA main.table_xinfo(invoke_registry)")}
+                if columns & ROUTE_RESULT_ALIASES:
+                    raise sqlite3.DatabaseError("Reserved binding result alias")
         # Use the same admission policy in discovery, before applying LIMIT.
         with_db.create_function("pocket_policy_blocked", 4,
             lambda idx, name, installed_path, entrypoint: int(activation.blocked({
@@ -192,7 +201,7 @@ def route_metadata_valid(row):
 
 def route_rows(sql, args=()):
     try:
-        return rows(sql, args, required_tables=("records", "invoke_registry"))
+        return rows(sql, args, required_tables=("records", "invoke_registry"), route_alias_guard=True)
     except (sqlite3.Error, UnicodeError, OSError):
         raise Refusal("CATALOG_QUERY_FAILED", "Route catalog could not establish a binding.", 4) from None
 
@@ -203,11 +212,11 @@ def run_ref(a):
         raise Refusal("INPUT_INVALID", "Execution mode must be an explicit boolean.")
     # Bind each invocation row to one exact base record and one storage ID
     # in the same SQL snapshot; do not inspect paths from conflicting rows.
-    select = """SELECT i.*,
+    select = """SELECT
       (SELECT count(*) FROM records r WHERE r.idx=i.idx) AS _record_count,
       (SELECT count(*) FROM records r WHERE typeof(r.idx)='integer' AND r.idx=i.idx
        AND r.kind COLLATE BINARY=i.kind AND r.name COLLATE BINARY=i.name) AS _identity_count,
-      (SELECT count(*) FROM invoke_registry other WHERE other.idx=i.idx) AS _invoke_count
+      (SELECT count(*) FROM invoke_registry other WHERE other.idx=i.idx) AS _invoke_count, i.*
       FROM invoke_registry i WHERE """
     if not route_input_valid(a.id):
         raise Refusal("INPUT_INVALID", "Registry route must have a nonblank text identity without controls.")
@@ -306,7 +315,7 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
           (SELECT count(*) FROM records other WHERE other.name COLLATE BINARY=r.name
             AND other.kind COLLATE BINARY IN ('local','remote')) AS _name_count,
           i.* FROM records r LEFT JOIN
-            (SELECT *,1 AS _present FROM invoke_registry) i
+            (SELECT 1 AS _present,* FROM invoke_registry) i
             ON i.idx=r.idx OR i.name COLLATE BINARY=r.name
           WHERE r.name COLLATE BINARY=? AND r.kind COLLATE BINARY IN ('local','remote')""", (route,))
         if not matches or any(row["_name_count"] != 1 for row in matches):
