@@ -1,0 +1,37 @@
+{
+  "source_ref": "3a7908d8ebb6afc2288692b852eb2d9ee04cc1e2",
+  "pins": [
+    {
+      "name": "render_tag_coverage.py",
+      "sha256": "eb844b08e331b2b46d81754efc40dfdc6f3cdccfa8c236fc93a871f5c7b1e49a"
+    },
+    {
+      "name": "tag_coverage.py",
+      "sha256": "ef88dc7010841ca71734f9613b09f9a21e980d4288f01ea9b416314d77b19f06"
+    },
+    {
+      "name": "anchored_tag_index.py",
+      "sha256": "867817eba151d882fc1b96491f62c75a116d65a6eb42012cd6de40f957f017eb"
+    },
+    {
+      "name": "test_tag_report.py",
+      "sha256": "a493f1bd286f7f23ef57724c4b205759c3cc1efd6117d890daf2527f7c7be7d9"
+    },
+    {
+      "name": "example.json",
+      "sha256": "5b2cd460e646ecf18af364e2dfd5782b4a2a4a10fb748f1087990142ebad755c"
+    },
+    {
+      "name": "example.html",
+      "sha256": "547d6bcbd483d049c932a5dae5a8258dbe2b41700dcd1bb7c909986fb8685850"
+    }
+  ],
+  "runtime": "Python 3.12.16",
+  "red": "2 missing table errors and 1 missing refusal from stub",
+  "green": "3 methods passed, max64 note rows64 tag rows256 anchor rows independently parsed, sample literal markup/combining/astral escaped, no active tags, empty tag set, two refusals, repeated HTML exact",
+  "commands": [
+    "python3 -m unittest test_tag_report.py",
+    "python3 render_tag_coverage.py < example.json"
+  ],
+  "limitations": "No actual browser viewport, print or installed host; source bodies and quotes deliberately omitted from report."
+}
