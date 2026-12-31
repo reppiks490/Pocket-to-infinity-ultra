@@ -1,0 +1,256 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "cooling_numerator": 0,
+        "denominator": 2000,
+        "heating_numerator": 732000,
+        "method": "daily min/max midpoint; supplied dates only",
+        "observed_days": 366,
+        "unit": "Celsius degree-days"
+      },
+      "expected": {
+        "cooling_numerator": 0,
+        "denominator": 2000,
+        "heating_numerator": 732000,
+        "method": "daily min/max midpoint; supplied dates only",
+        "observed_days": 366,
+        "unit": "Celsius degree-days"
+      },
+      "id": "leap-century-366-day-bound",
+      "input": {
+        "base": 0,
+        "month_lengths": [
+          31,
+          29,
+          31,
+          30,
+          31,
+          30,
+          31,
+          31,
+          30,
+          31,
+          30,
+          31
+        ],
+        "temperature_millicelsius": -1000,
+        "year": 2000
+      },
+      "input_sha256": "0c623b56ab174930b332ca898f7e5747360c1a3ad88c41cc5524ee7f14e03006",
+      "output_sha256": "11d38311b559f5236d182b0eed255dbedc288f79bc6829d35d7e176eea4a3ad1",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "cooling_numerator": 0,
+        "denominator": 2000,
+        "heating_numerator": 8000,
+        "method": "daily min/max midpoint; supplied dates only",
+        "observed_days": 4,
+        "unit": "Celsius degree-days"
+      },
+      "expected": {
+        "cooling_numerator": 0,
+        "denominator": 2000,
+        "heating_numerator": 8000,
+        "method": "daily min/max midpoint; supplied dates only",
+        "observed_days": 4,
+        "unit": "Celsius degree-days"
+      },
+      "id": "nonconsecutive-century-days",
+      "input": {
+        "base_millicelsius": 0,
+        "days": [
+          {
+            "date": "1900-02-28",
+            "max_millicelsius": -1000,
+            "min_millicelsius": -1000
+          },
+          {
+            "date": "1900-03-02",
+            "max_millicelsius": -1000,
+            "min_millicelsius": -1000
+          },
+          {
+            "date": "2000-02-29",
+            "max_millicelsius": -1000,
+            "min_millicelsius": -1000
+          },
+          {
+            "date": "2100-03-01",
+            "max_millicelsius": -1000,
+            "min_millicelsius": -1000
+          }
+        ]
+      },
+      "input_sha256": "172ecf9ef937ab30ec165a00e0325f5a506f499c7ceaf7fd0fb5e344ed54c851",
+      "output_sha256": "faaf2a791b1796dbb0b9ff5ba2f67d1f84f1078ec2bfa11bcee7dd364c226885",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "cooling_numerator": 0,
+        "denominator": 2000,
+        "heating_numerator": 4000,
+        "method": "daily min/max midpoint; supplied dates only",
+        "observed_days": 2,
+        "unit": "Celsius degree-days"
+      },
+      "expected": {
+        "cooling_numerator": 0,
+        "denominator": 2000,
+        "heating_numerator": 4000,
+        "method": "daily min/max midpoint; supplied dates only",
+        "observed_days": 2,
+        "unit": "Celsius degree-days"
+      },
+      "id": "proleptic-endpoints",
+      "input": {
+        "base_millicelsius": 0,
+        "days": [
+          {
+            "date": "0001-01-01",
+            "max_millicelsius": -1000,
+            "min_millicelsius": -1000
+          },
+          {
+            "date": "9999-12-31",
+            "max_millicelsius": -1000,
+            "min_millicelsius": -1000
+          }
+        ]
+      },
+      "input_sha256": "760f52fafaaa494b851fc459691dfe331138d9b4c675fa68543a6483084cec45",
+      "output_sha256": "a5a4c9f2eb337bc52159506cf7413703845bfdf3acf82fb1a515e882528cd6f8",
+      "status": "PASS"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "367-observations",
+      "input": {
+        "base": 0,
+        "month_lengths": [
+          31,
+          29,
+          31,
+          30,
+          31,
+          30,
+          31,
+          31,
+          30,
+          31,
+          30,
+          31
+        ],
+        "plus": "2001-01-01",
+        "temperature_millicelsius": -1000,
+        "year": 2000
+      },
+      "input_sha256": "21a16de80054a38f17eb41a1402a8d0464467ae420756bfc985532fb25a95a85",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "1900-not-leap",
+      "input": {
+        "base_millicelsius": 0,
+        "days": [
+          {
+            "date": "1900-02-29",
+            "max_millicelsius": -1000,
+            "min_millicelsius": -1000
+          }
+        ]
+      },
+      "input_sha256": "c550a8ee17fc90b63fd3b0fddcd988b896b9be113c1a87d5cf01204b17190a65",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "2100-not-leap",
+      "input": {
+        "base_millicelsius": 0,
+        "days": [
+          {
+            "date": "2100-02-29",
+            "max_millicelsius": -1000,
+            "min_millicelsius": -1000
+          }
+        ]
+      },
+      "input_sha256": "8b1f016533289d2866b5ca0a79538b1268fd32cc0be026121e3385836656106a",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "duplicate-date",
+      "input": {
+        "base_millicelsius": 0,
+        "days": [
+          {
+            "date": "2000-02-29",
+            "max_millicelsius": -1000,
+            "min_millicelsius": -1000
+          },
+          {
+            "date": "2000-02-29",
+            "max_millicelsius": -1000,
+            "min_millicelsius": -1000
+          }
+        ]
+      },
+      "input_sha256": "21c513e407872d538745dae6fc17b7263d23c9dc0f64ed1878c1bc8e253a7760",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "reverse-across-year",
+      "input": {
+        "base_millicelsius": 0,
+        "days": [
+          {
+            "date": "2001-01-01",
+            "max_millicelsius": -1000,
+            "min_millicelsius": -1000
+          },
+          {
+            "date": "2000-12-31",
+            "max_millicelsius": -1000,
+            "min_millicelsius": -1000
+          }
+        ]
+      },
+      "input_sha256": "2d0e1ee2397ff5f17927d04109172dc64cf445a303cfd26113e5c7dd8e2e2a8d",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "noncanonical-iso",
+      "input": {
+        "base_millicelsius": 0,
+        "days": [
+          {
+            "date": "2000-2-29",
+            "max_millicelsius": -1000,
+            "min_millicelsius": -1000
+          }
+        ]
+      },
+      "input_sha256": "d6131f55ece480e56c1d6d4766e550104a2f82e197a5128d152944d8597ff305",
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "limits": "Calendar dates only with fixed supplied values; no actual weather, timezone durations, imputation or native deployment.",
+  "negative_control": "Calendar span is not denominator: sparse century labels are four supplied observations, not elapsed daily coverage.",
+  "python": "3.12.16",
+  "source_pin": "cc78729e3a1dcd5bb3c5c6e78f1748e18c25dcb6",
+  "source_sha256": "705e5a97e9581c885d9ba2f44b35ed8f142151c89d1a0723adeeb2ee4d2b16cb"
+}
