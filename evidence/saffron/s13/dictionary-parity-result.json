@@ -1,0 +1,590 @@
+{
+  "target_commit": "764db1a9b32eb9efe36ad8c4ebf3c3efbe6d9d9a",
+  "target_sha256": "1abcb9bf5e62c6db9bf69426bf829c345b518c9e519e9ffcf81af0a8c960ab2c",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "scope": "exact structured HTML and tabular text cells from supplied synthetic counts; no browser rendering or accessibility certification, no schema correctness claim",
+  "cases": [
+    {
+      "id": "MISSING-fields-order-and-text-parity",
+      "args": {
+        "fields": [
+          {
+            "name": "c",
+            "type": "string",
+            "description": "Caf\u00e9 & tea",
+            "required": false
+          },
+          {
+            "name": "a",
+            "type": "integer",
+            "description": "a < b",
+            "required": true,
+            "unit": "pieces"
+          },
+          {
+            "name": "b",
+            "type": "boolean",
+            "description": "\u6771\u4eac",
+            "required": true
+          }
+        ],
+        "column_counts": [
+          {
+            "column": "c",
+            "denominator": 4,
+            "absent": 2,
+            "null": 0,
+            "observed": 2,
+            "unobserved": 2
+          },
+          {
+            "column": "b",
+            "denominator": 4,
+            "absent": 2,
+            "null": 0,
+            "observed": 2,
+            "unobserved": 2
+          },
+          {
+            "column": "a",
+            "denominator": 4,
+            "absent": 2,
+            "null": 0,
+            "observed": 2,
+            "unobserved": 2
+          }
+        ]
+      },
+      "expected": {
+        "html": [
+          [
+            "Field name",
+            "Declared type",
+            "Description",
+            "Unit",
+            "Contract required",
+            "Observed required",
+            "Observed non-null",
+            "Absent",
+            "Null",
+            "Observed"
+          ],
+          [
+            "c",
+            "string",
+            "Caf\u00e9 & tea",
+            "Not specified",
+            "No",
+            "No",
+            "No",
+            "2 / 4",
+            "0 / 4",
+            "2 / 4"
+          ],
+          [
+            "a",
+            "integer",
+            "a < b",
+            "pieces",
+            "Yes",
+            "No",
+            "No",
+            "2 / 4",
+            "0 / 4",
+            "2 / 4"
+          ],
+          [
+            "b",
+            "boolean",
+            "\u6771\u4eac",
+            "Not specified",
+            "Yes",
+            "No",
+            "No",
+            "2 / 4",
+            "0 / 4",
+            "2 / 4"
+          ]
+        ],
+        "text": [
+          [
+            "Field name",
+            "Declared type",
+            "Description",
+            "Unit",
+            "Contract required",
+            "Observed required",
+            "Observed non-null",
+            "Absent",
+            "Null",
+            "Observed"
+          ],
+          [
+            "c",
+            "string",
+            "Caf\u00e9 & tea",
+            "Not specified",
+            "No",
+            "No",
+            "No",
+            "2 / 4",
+            "0 / 4",
+            "2 / 4"
+          ],
+          [
+            "a",
+            "integer",
+            "a < b",
+            "pieces",
+            "Yes",
+            "No",
+            "No",
+            "2 / 4",
+            "0 / 4",
+            "2 / 4"
+          ],
+          [
+            "b",
+            "boolean",
+            "\u6771\u4eac",
+            "Not specified",
+            "Yes",
+            "No",
+            "No",
+            "2 / 4",
+            "0 / 4",
+            "2 / 4"
+          ]
+        ],
+        "scopes_ok": true,
+        "hashes_ok": true
+      },
+      "actual": {
+        "html": [
+          [
+            "Field name",
+            "Declared type",
+            "Description",
+            "Unit",
+            "Contract required",
+            "Observed required",
+            "Observed non-null",
+            "Absent",
+            "Null",
+            "Observed"
+          ],
+          [
+            "c",
+            "string",
+            "Caf\u00e9 & tea",
+            "Not specified",
+            "No",
+            "No",
+            "No",
+            "2 / 4",
+            "0 / 4",
+            "2 / 4"
+          ],
+          [
+            "a",
+            "integer",
+            "a < b",
+            "pieces",
+            "Yes",
+            "No",
+            "No",
+            "2 / 4",
+            "0 / 4",
+            "2 / 4"
+          ],
+          [
+            "b",
+            "boolean",
+            "\u6771\u4eac",
+            "Not specified",
+            "Yes",
+            "No",
+            "No",
+            "2 / 4",
+            "0 / 4",
+            "2 / 4"
+          ]
+        ],
+        "text": [
+          [
+            "Field name",
+            "Declared type",
+            "Description",
+            "Unit",
+            "Contract required",
+            "Observed required",
+            "Observed non-null",
+            "Absent",
+            "Null",
+            "Observed"
+          ],
+          [
+            "c",
+            "string",
+            "Caf\u00e9 & tea",
+            "Not specified",
+            "No",
+            "No",
+            "No",
+            "2 / 4",
+            "0 / 4",
+            "2 / 4"
+          ],
+          [
+            "a",
+            "integer",
+            "a < b",
+            "pieces",
+            "Yes",
+            "No",
+            "No",
+            "2 / 4",
+            "0 / 4",
+            "2 / 4"
+          ],
+          [
+            "b",
+            "boolean",
+            "\u6771\u4eac",
+            "Not specified",
+            "Yes",
+            "No",
+            "No",
+            "2 / 4",
+            "0 / 4",
+            "2 / 4"
+          ]
+        ],
+        "scopes_ok": true,
+        "hashes_ok": true
+      },
+      "pass_": true,
+      "html_sha256": "bceeabe1c66776d52848e9ab28a292c4eb3d924fc23c56f5fd6fde19178cb9a5",
+      "text_sha256": "cd64c686222a596ea775d63d3a5eb9048286d753489a9501068d100dd12d5fc9"
+    },
+    {
+      "id": "NULL-fields-order-and-text-parity",
+      "args": {
+        "fields": [
+          {
+            "name": "c",
+            "type": "string",
+            "description": "Caf\u00e9 & tea",
+            "required": false
+          },
+          {
+            "name": "a",
+            "type": "integer",
+            "description": "a < b",
+            "required": true,
+            "unit": "pieces"
+          },
+          {
+            "name": "b",
+            "type": "boolean",
+            "description": "\u6771\u4eac",
+            "required": true
+          }
+        ],
+        "column_counts": [
+          {
+            "column": "c",
+            "denominator": 4,
+            "absent": 0,
+            "null": 2,
+            "observed": 2,
+            "unobserved": 2
+          },
+          {
+            "column": "b",
+            "denominator": 4,
+            "absent": 0,
+            "null": 2,
+            "observed": 2,
+            "unobserved": 2
+          },
+          {
+            "column": "a",
+            "denominator": 4,
+            "absent": 0,
+            "null": 2,
+            "observed": 2,
+            "unobserved": 2
+          }
+        ]
+      },
+      "expected": {
+        "html": [
+          [
+            "Field name",
+            "Declared type",
+            "Description",
+            "Unit",
+            "Contract required",
+            "Observed required",
+            "Observed non-null",
+            "Absent",
+            "Null",
+            "Observed"
+          ],
+          [
+            "c",
+            "string",
+            "Caf\u00e9 & tea",
+            "Not specified",
+            "No",
+            "Yes",
+            "No",
+            "0 / 4",
+            "2 / 4",
+            "2 / 4"
+          ],
+          [
+            "a",
+            "integer",
+            "a < b",
+            "pieces",
+            "Yes",
+            "Yes",
+            "No",
+            "0 / 4",
+            "2 / 4",
+            "2 / 4"
+          ],
+          [
+            "b",
+            "boolean",
+            "\u6771\u4eac",
+            "Not specified",
+            "Yes",
+            "Yes",
+            "No",
+            "0 / 4",
+            "2 / 4",
+            "2 / 4"
+          ]
+        ],
+        "text": [
+          [
+            "Field name",
+            "Declared type",
+            "Description",
+            "Unit",
+            "Contract required",
+            "Observed required",
+            "Observed non-null",
+            "Absent",
+            "Null",
+            "Observed"
+          ],
+          [
+            "c",
+            "string",
+            "Caf\u00e9 & tea",
+            "Not specified",
+            "No",
+            "Yes",
+            "No",
+            "0 / 4",
+            "2 / 4",
+            "2 / 4"
+          ],
+          [
+            "a",
+            "integer",
+            "a < b",
+            "pieces",
+            "Yes",
+            "Yes",
+            "No",
+            "0 / 4",
+            "2 / 4",
+            "2 / 4"
+          ],
+          [
+            "b",
+            "boolean",
+            "\u6771\u4eac",
+            "Not specified",
+            "Yes",
+            "Yes",
+            "No",
+            "0 / 4",
+            "2 / 4",
+            "2 / 4"
+          ]
+        ],
+        "scopes_ok": true,
+        "hashes_ok": true
+      },
+      "actual": {
+        "html": [
+          [
+            "Field name",
+            "Declared type",
+            "Description",
+            "Unit",
+            "Contract required",
+            "Observed required",
+            "Observed non-null",
+            "Absent",
+            "Null",
+            "Observed"
+          ],
+          [
+            "c",
+            "string",
+            "Caf\u00e9 & tea",
+            "Not specified",
+            "No",
+            "Yes",
+            "No",
+            "0 / 4",
+            "2 / 4",
+            "2 / 4"
+          ],
+          [
+            "a",
+            "integer",
+            "a < b",
+            "pieces",
+            "Yes",
+            "Yes",
+            "No",
+            "0 / 4",
+            "2 / 4",
+            "2 / 4"
+          ],
+          [
+            "b",
+            "boolean",
+            "\u6771\u4eac",
+            "Not specified",
+            "Yes",
+            "Yes",
+            "No",
+            "0 / 4",
+            "2 / 4",
+            "2 / 4"
+          ]
+        ],
+        "text": [
+          [
+            "Field name",
+            "Declared type",
+            "Description",
+            "Unit",
+            "Contract required",
+            "Observed required",
+            "Observed non-null",
+            "Absent",
+            "Null",
+            "Observed"
+          ],
+          [
+            "c",
+            "string",
+            "Caf\u00e9 & tea",
+            "Not specified",
+            "No",
+            "Yes",
+            "No",
+            "0 / 4",
+            "2 / 4",
+            "2 / 4"
+          ],
+          [
+            "a",
+            "integer",
+            "a < b",
+            "pieces",
+            "Yes",
+            "Yes",
+            "No",
+            "0 / 4",
+            "2 / 4",
+            "2 / 4"
+          ],
+          [
+            "b",
+            "boolean",
+            "\u6771\u4eac",
+            "Not specified",
+            "Yes",
+            "Yes",
+            "No",
+            "0 / 4",
+            "2 / 4",
+            "2 / 4"
+          ]
+        ],
+        "scopes_ok": true,
+        "hashes_ok": true
+      },
+      "pass_": true,
+      "html_sha256": "8bd2d4f6d1304cd34422382d0db572a47d262b781767bf0f8c4ee89eaa94f856",
+      "text_sha256": "ada722249e004b788fde0135d4877956f85559b27e8e3cf66d250488bef54df2"
+    },
+    {
+      "id": "mixed-snapshot-denominators",
+      "args": {
+        "fields": [
+          {
+            "name": "c",
+            "type": "string",
+            "description": "Caf\u00e9 & tea",
+            "required": false
+          },
+          {
+            "name": "a",
+            "type": "integer",
+            "description": "a < b",
+            "required": true,
+            "unit": "pieces"
+          },
+          {
+            "name": "b",
+            "type": "boolean",
+            "description": "\u6771\u4eac",
+            "required": true
+          }
+        ],
+        "column_counts": [
+          {
+            "column": "a",
+            "denominator": 5,
+            "absent": 0,
+            "null": 2,
+            "observed": 3,
+            "unobserved": 2
+          },
+          {
+            "column": "b",
+            "denominator": 4,
+            "absent": 0,
+            "null": 2,
+            "observed": 2,
+            "unobserved": 2
+          },
+          {
+            "column": "c",
+            "denominator": 4,
+            "absent": 0,
+            "null": 2,
+            "observed": 2,
+            "unobserved": 2
+          }
+        ]
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    }
+  ],
+  "passed": 3
+}
