@@ -1,0 +1,37 @@
+Synthetic lab documentation
+
+Table of contents
+- Audit scope [overview]
+  - Claim lab [c-lab]
+  - Claim research [c-research]
+  - Evidence paired-new [e-paired-new]
+  - Evidence contrast [e-contrast]
+  - Evidence dossier [e-dossier]
+
+## Audit scope [overview]
+Synthetic descriptive receipt projections only. Links bind exact declared receipt bytes, not evidence supporting a statement, authenticity, permissions, source truth, statistical confidence, or real-world conclusions.
+Explicit caller-approved identical-receipt relocations: paired-old to paired-new
+
+### Claim lab [c-lab]
+Synthetic lab: paired support and declared contrast
+Reference paired-old, expected aq04-paired SHA-256 de463bdfe189998b311a1da646b5ff8321791aebb7c01b0c9b5444e65853791c [see: e-paired-new]
+Reference contrast, expected aq08-contrast SHA-256 367e540f1f72fd165257c316398adb6f42b463637bf57e1ee1bae6da4e8f4254 [see: e-contrast]
+
+### Claim research [c-research]
+Synthetic research declaration revision
+Reference dossier, expected aq01-revision SHA-256 3106e0693b190be66f208603bcbb560334fd2d26980bf58830d4cee9799bed0f [see: e-dossier]
+
+### Evidence paired-new [e-paired-new]
+aq04-paired declared producer commit b425042e931c968d49aea9682ef9b90fe5490b5d
+Exact receipt SHA-256 de463bdfe189998b311a1da646b5ff8321791aebb7c01b0c9b5444e65853791c
+Checked descriptive projection: {"common_mean_difference":"-109/62","common_seconds":31,"difference_value_seconds":"-109/2","duration_seconds":60,"left_only_seconds":25,"neither_seconds":0,"right_only_seconds":4,"unit":"m"}
+
+### Evidence contrast [e-contrast]
+aq08-contrast declared producer commit 269f98f5df85e0572abfdf2dc22c5477941b75ef
+Exact receipt SHA-256 367e540f1f72fd165257c316398adb6f42b463637bf57e1ee1bae6da4e8f4254
+Checked descriptive projection: {"difference_exact":"2","k_exact":"2","margin_squared_exact":"4","margin_vs_threshold":"below","threshold_squared_exact":"12","unit":"m","variance_exact":"3"}
+
+### Evidence dossier [e-dossier]
+aq01-revision declared producer commit bb022d24b3bb1eccf4b39a7ec82547446bf6cc64
+Exact receipt SHA-256 3106e0693b190be66f208603bcbb560334fd2d26980bf58830d4cee9799bed0f
+Checked descriptive projection: {"after_ambiguous_identities":0,"after_input_sha256":"5d1a7ddd7736956b89b123a49c39fa91c88ebd7c1e58fc341cbe9bd76035bc41","after_missing_identities":1,"before_input_sha256":"aca8c25e161887249f614d6ebc60f447004dfdc2753a75b77ad5397dd0a76723","changed_claims":1,"introduced_claims":1,"unchanged_claims":0,"withdrawn_claims":1}

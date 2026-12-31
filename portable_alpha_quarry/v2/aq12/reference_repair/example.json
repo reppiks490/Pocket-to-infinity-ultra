@@ -1,0 +1,166 @@
+{
+  "apply": true,
+  "old": {
+    "title": "Old",
+    "sections": [
+      {
+        "id": "keep",
+        "title": "KEEP",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Literal & plain"
+          },
+          {
+            "type": "bullets",
+            "items": [
+              "One",
+              "Two"
+            ]
+          },
+          {
+            "type": "reference",
+            "label": "See legacy",
+            "target": "legacy"
+          }
+        ]
+      },
+      {
+        "id": "legacy",
+        "title": "LEGACY",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Literal & plain"
+          },
+          {
+            "type": "bullets",
+            "items": [
+              "One",
+              "Two"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "middle",
+        "title": "MIDDLE",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Literal & plain"
+          },
+          {
+            "type": "bullets",
+            "items": [
+              "One",
+              "Two"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "title": "LOST",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Literal & plain"
+          },
+          {
+            "type": "bullets",
+            "items": [
+              "One",
+              "Two"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "new": {
+    "title": "New",
+    "sections": [
+      {
+        "id": "keep",
+        "title": "KEEP",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Literal & plain"
+          },
+          {
+            "type": "bullets",
+            "items": [
+              "One",
+              "Two"
+            ]
+          },
+          {
+            "type": "reference",
+            "label": "See legacy",
+            "target": "legacy"
+          },
+          {
+            "type": "reference",
+            "label": "See legacy",
+            "target": "legacy"
+          },
+          {
+            "type": "reference",
+            "label": "See lost",
+            "target": "lost"
+          },
+          {
+            "type": "reference",
+            "label": "See ghost",
+            "target": "ghost"
+          },
+          {
+            "type": "reference",
+            "label": "See keep",
+            "target": "keep"
+          }
+        ]
+      },
+      {
+        "id": "current",
+        "title": "CURRENT",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Literal & plain"
+          },
+          {
+            "type": "bullets",
+            "items": [
+              "One",
+              "Two"
+            ]
+          },
+          {
+            "type": "reference",
+            "label": "See middle",
+            "target": "middle"
+          }
+        ]
+      }
+    ]
+  },
+  "mappings": [
+    {
+      "from": "legacy",
+      "to": "middle"
+    },
+    {
+      "from": "middle",
+      "to": "current"
+    }
+  ]
+}

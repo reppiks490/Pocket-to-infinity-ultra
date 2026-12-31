@@ -1,0 +1,66 @@
+Evidence review staleness
+
+Table of contents
+- Review staleness scope [overview]
+  - Claim c [c-c]
+  - Claim d [c-d]
+  - Claim unmapped [c-unmapped]
+  - Evidence dossier [e-dossier]
+- Explicit review-status bridge [review-status-bridge]
+  - Association 1 [review-bridge-1]
+  - Association 2 [review-bridge-2]
+  - Association 3 [review-bridge-3]
+  - Association 4 [review-bridge-4]
+
+## Review staleness scope [overview]
+Synthetic review staleness only. Exact prior acknowledgement is historical, not a new approval, evidence support, authenticity, rights or factual inference. No automatic repair, review migration, or alias selection.
+
+### Claim c [c-c]
+Claim state: changed
+Changed statement
+Reference ordinal 0: exact_binding_unchanged; requires_rereview; required review reasons: claim_digest_changed.
+Current expected evidence dossier SHA-256 c3e65ca59e3bad0af73f9fe8e6614cbe8135379109b91cd55b50c1ea92638a77 [see: e-dossier]
+
+### Claim d [c-d]
+Claim state: unchanged
+Synthetic claim
+Reference ordinal 0: exact_binding_unchanged; previous_exact_acknowledgement; required review reasons: none.
+Current expected evidence dossier SHA-256 c3e65ca59e3bad0af73f9fe8e6614cbe8135379109b91cd55b50c1ea92638a77 [see: e-dossier]
+
+### Claim unmapped [c-unmapped]
+Claim state: introduced
+Separate synthetic assertion
+Reference ordinal 0: introduced_reference; unreviewed; required review reasons: none.
+Current expected evidence dossier SHA-256 c3e65ca59e3bad0af73f9fe8e6614cbe8135379109b91cd55b50c1ea92638a77 [see: e-dossier]
+
+### Evidence dossier [e-dossier]
+Exact receipt SHA-256 c3e65ca59e3bad0af73f9fe8e6614cbe8135379109b91cd55b50c1ea92638a77
+Validated aq01-revision projection only; no factual support claim.
+
+## Explicit review-status bridge [review-status-bridge]
+An explicit AQ01 fresh review is a target-bound read-only disposition, not current manual approval, evidence support, source truth or permission. Historical manual review state remains unchanged. No review migration or automatic resolution.
+Unassociated current manual references: 1
+
+### Association 1 [review-bridge-1]
+Manual claim c reference 0; existing manual review state requires_rereview.
+AQ01 target claim C, identity {"scheme":"doi","value":"10.1234/a"}; structural status ambiguous; current review status explicit_fresh_target_review.
+Historical AQ01 review SHA ee16e8c6afdf7dc1a2b34850ca11e84afc9d852c031abf97480c64222bfdc0ea (stale=True); fresh explicit review SHA 78b35d9c2c2c533ffd0377a5386a97fbded46b4a0834bcd0fb1d8f71dd63753b.
+Current exact evidence dossier SHA-256 c3e65ca59e3bad0af73f9fe8e6614cbe8135379109b91cd55b50c1ea92638a77 [see: e-dossier]
+
+### Association 2 [review-bridge-2]
+Manual claim c reference 0; existing manual review state requires_rereview.
+AQ01 target claim C, identity {"scheme":"local","value":"missing"}; structural status missing; current review status explicit_fresh_target_review.
+Historical AQ01 review SHA 068995b99d71c73f8adb1d06ebdcec9f4b1903cf33aa011399cf2463ecab7ae3 (stale=True); fresh explicit review SHA 701753811d1ff8e3edeaf0b652be830f3e1d46d0585e9af28c1c7f3f4ae7c584.
+Current exact evidence dossier SHA-256 c3e65ca59e3bad0af73f9fe8e6614cbe8135379109b91cd55b50c1ea92638a77 [see: e-dossier]
+
+### Association 3 [review-bridge-3]
+Manual claim c reference 0; existing manual review state requires_rereview.
+AQ01 target claim C, identity {"scheme":"local","value":"x"}; structural status ambiguous; current review status historical_stale_no_fresh_review.
+Historical AQ01 review SHA e157f0c51f83ed90341b4c4ddde57a3bb8cdd0a08e1582246d106ff8b4bb51ca (stale=True); fresh explicit review SHA None.
+Current exact evidence dossier SHA-256 c3e65ca59e3bad0af73f9fe8e6614cbe8135379109b91cd55b50c1ea92638a77 [see: e-dossier]
+
+### Association 4 [review-bridge-4]
+Manual claim d reference 0; existing manual review state previous_exact_acknowledgement.
+AQ01 target claim D, identity {"scheme":"local","value":"z"}; structural status linked; current review status historical_stale_no_fresh_review.
+Historical AQ01 review SHA 2cd88e40fb15f128207f2867cb29f7a5bcc5a3a333bc41df8e2ac0219d651372 (stale=True); fresh explicit review SHA None.
+Current exact evidence dossier SHA-256 c3e65ca59e3bad0af73f9fe8e6614cbe8135379109b91cd55b50c1ea92638a77 [see: e-dossier]
