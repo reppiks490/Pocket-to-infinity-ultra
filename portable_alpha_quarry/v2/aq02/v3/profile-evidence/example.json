@@ -1,0 +1,76 @@
+{
+  "schema": "AQ02-V3-profile-evidence-1",
+  "synthetic_context": "fixture",
+  "timestamp_unit": "microseconds_utc",
+  "tick_size": "0.25",
+  "tick_origin": "0.10",
+  "volume_unit": "synthetic_units",
+  "side_convention": "caller_labels_only",
+  "poc_convention": "highest_positive_volume_all_ties_lowest_tick",
+  "sessions": [
+    {
+      "id": "a",
+      "start_us": 0,
+      "end_us": 10,
+      "declared_event_count": 3,
+      "declared_volume": "6"
+    },
+    {
+      "id": "b",
+      "start_us": 10,
+      "end_us": 20,
+      "declared_event_count": 2,
+      "declared_volume": "2"
+    }
+  ],
+  "events": [
+    {
+      "id": "a0",
+      "timestamp_us": 9,
+      "price": "0.10",
+      "volume": "2",
+      "side": "buy"
+    },
+    {
+      "id": "a1",
+      "timestamp_us": 0,
+      "price": "0.1",
+      "volume": "1",
+      "side": null
+    },
+    {
+      "id": "a2",
+      "timestamp_us": 1,
+      "price": "0.35",
+      "volume": "3",
+      "side": "sell"
+    },
+    {
+      "id": "b0",
+      "timestamp_us": 10,
+      "price": "-0.15",
+      "volume": "2",
+      "side": "unknown"
+    },
+    {
+      "id": "b1",
+      "timestamp_us": 19,
+      "price": "-0.15",
+      "volume": "0"
+    },
+    {
+      "id": "out1",
+      "timestamp_us": 20,
+      "price": "0.10",
+      "volume": "4",
+      "side": "buy"
+    },
+    {
+      "id": "out2",
+      "timestamp_us": -1,
+      "price": "0.35",
+      "volume": "3",
+      "side": "sell"
+    }
+  ]
+}
