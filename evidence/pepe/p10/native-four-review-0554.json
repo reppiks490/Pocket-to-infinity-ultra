@@ -1,0 +1,73 @@
+{
+  "base": "29d3c62e77c801692df01c6a90128938d8e7ed0e",
+  "source": [
+    {
+      "pr": 229,
+      "head": "a4a1aa9c79035904f12c80c03f68f42c2266e5fd",
+      "path": "portable_pepe/p04_typed_transpose/test_typed_transpose.py",
+      "blob": "7261609b29a87f9be6c666437e77d3ae5f08e087"
+    },
+    {
+      "pr": 229,
+      "head": "a4a1aa9c79035904f12c80c03f68f42c2266e5fd",
+      "path": "portable_pepe/p04_typed_transpose/typed_transpose.py",
+      "blob": "4481aab2e7dc2ad49761ca669639bcfdfb1249ca"
+    },
+    {
+      "pr": 230,
+      "head": "a136598f12b8b46115f2c1c9ec8bc3a47bd0a557",
+      "path": "portable_pepe/p06_milestone_variance/milestone_variance.py",
+      "blob": "ecba4dd54d95efbc3bc477f69c4dbab1824e2311"
+    },
+    {
+      "pr": 230,
+      "head": "a136598f12b8b46115f2c1c9ec8bc3a47bd0a557",
+      "path": "portable_pepe/p06_milestone_variance/test_milestone_variance.py",
+      "blob": "56347d31b23afebfdbeabe4b2a4ee5692fd30d13"
+    },
+    {
+      "pr": 231,
+      "head": "4a62ef21b5bbc134cd94485e7783cb83685d7758",
+      "path": "portable_pepe/p05_integer_apportion/integer_apportion.py",
+      "blob": "67a59425f3858b326fdfa51612dff3ab82536db5"
+    },
+    {
+      "pr": 231,
+      "head": "4a62ef21b5bbc134cd94485e7783cb83685d7758",
+      "path": "portable_pepe/p05_integer_apportion/test_integer_apportion.py",
+      "blob": "1740a74f25d9e79aeaaa1876456a644052a93db4"
+    },
+    {
+      "pr": 232,
+      "head": "a4c790a04ffd26dbcf5f0e3d50351627ef32a731",
+      "path": "portable_pepe/p07_citation_order/citation_order.py",
+      "blob": "392453cfe9390d3f13afd9762f84f3ec12d6d13c"
+    },
+    {
+      "pr": 232,
+      "head": "a4c790a04ffd26dbcf5f0e3d50351627ef32a731",
+      "path": "portable_pepe/p07_citation_order/test_citation_order.py",
+      "blob": "3e3ad07433a164277eb9af0a063b69b58d45dd5e"
+    }
+  ],
+  "sha256": [
+    "a462327e5f9aad503125d7fb9b83b1414f47aed73bd75f9faaf35028568a3b8f  portable_pepe/p04_typed_transpose/test_typed_transpose.py",
+    "99ed9ab7bee9beec425af2255446cfb109b2d8c7527b6bd2c9ae6ba4d450708b  portable_pepe/p04_typed_transpose/typed_transpose.py",
+    "0ad2072b83270b16a2ae2fa481dcccf7b18cbd8dbd53cab4fa5c68da3626c9d4  portable_pepe/p05_integer_apportion/integer_apportion.py",
+    "28f0cc81f32cdc97688dec3f042532f1fb97f78c4fe988ed1eea1fe3cd2ec00e  portable_pepe/p05_integer_apportion/test_integer_apportion.py",
+    "3a62a3cec1f6092e6516c878a6820803adc842dde5fc1d4bfdbaae60dd34380f  portable_pepe/p06_milestone_variance/milestone_variance.py",
+    "ec53ab1e7f3c27d4376a5019341f8b52c4a835ac48cca29b8a4f3eb8af29ad95  portable_pepe/p06_milestone_variance/test_milestone_variance.py",
+    "fb58e0197b76a52400425103018ed6f4f5a7d9b16274d6aa1d529128461441b6  portable_pepe/p07_citation_order/citation_order.py",
+    "7ac43bb15309ef109a9c0c8ff4bac7cba78540b354652e31922a46e855e8d8fa  portable_pepe/p07_citation_order/test_citation_order.py"
+  ],
+  "replay": {
+    "positive": 250,
+    "refusals": 31
+  },
+  "independent": {
+    "positive": 5,
+    "refusals": 4,
+    "script": "import json,pathlib,subprocess,sys\nroot=pathlib.Path(__file__).parent/\"portable_pepe\"\ndef call(p,a):\n    return subprocess.run([sys.executable,\"-I\",\"-B\",str(root/p)],input=json.dumps(a),encoding=\"utf-8\",capture_output=True,timeout=10)\ndef ok(p,a):\n    r=call(p,a);assert r.returncode==0;return json.loads(r.stdout)\np=\"p04_typed_transpose/typed_transpose.py\"\na={\"row_count\":128,\"column_count\":128,\"rows\":[[i*1000+j for j in range(128)] for i in range(128)]}\nv=ok(p,a);assert v[\"rows\"][127][0]==127 and v[\"rows\"][0][127]==127000 and ok(p,v)==a\nassert call(p,{\"row_count\":128,\"column_count\":1,\"rows\":[[float(\"inf\")]]*128}).returncode!=0\np=\"p05_integer_apportion/integer_apportion.py\"\na={\"units\":129,\"weights\":[10**9]*128};v=ok(p,a);assert v[\"allocations\"]==[2]+[1]*127 and v[\"total_units\"]==129\nassert call(p,{\"units\":129,\"weights\":[10**9]*129}).returncode!=0\np=\"p06_milestone_variance/milestone_variance.py\"\na={\"milestones\":[{\"id\":str(i),\"baseline\":\"2024-02-28\",\"revised\":\"2024-03-01\"} for i in range(512)]};v=ok(p,a)\nassert v[\"counts\"]=={\"later\":512,\"earlier\":0,\"unchanged\":0,\"unplanned\":0,\"unscheduled\":0} and all(x[\"calendar_day_variance\"]==2 for x in v[\"milestones\"])\nassert call(p,{\"milestones\":a[\"milestones\"]+[{\"id\":\"extra\",\"baseline\":\"2024-01-01\",\"revised\":None}]}).returncode!=0\np=\"p07_citation_order/citation_order.py\"\nrecords=[{\"id\":str(i),\"title\":\"Original \"+str(i),\"year\":2026} for i in range(256)]\nsections=[{\"label\":\"A\",\"citations\":[str(i) for i in range(255,127,-1)]},{\"label\":\"B\",\"citations\":[str(i) for i in range(127,-1,-1)]}]\nv=ok(p,{\"records\":records,\"sections\":sections})\nassert [x[\"number\"] for x in v[\"bibliography\"]]==list(range(1,257)) and [x[\"id\"] for x in v[\"bibliography\"]]==[str(i) for i in range(255,-1,-1)] and not v[\"uncited_ids\"]\nassert call(p,{\"records\":records+[{\"id\":\"extra\",\"title\":\"extra\",\"year\":None}],\"sections\":sections}).returncode!=0\nprint(json.dumps({\"positive\":5,\"refusals\":4,\"scope\":\"maximum table/milestone/citation/weight counts, exact row restoration and known controls\"}))\n"
+  },
+  "scope": "Fixed local source review only. No hosted or installed native host claims."
+}
