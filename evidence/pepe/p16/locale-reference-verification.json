@@ -1,0 +1,165 @@
+{
+  "track": "P16",
+  "base": "daefae5d82e2f06337748607a132e0c2f0482b16",
+  "scope": "Synthetic locale and exact Unicode reference only",
+  "format_receipts": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "locale.decimal_format",
+      "attempted": true,
+      "input_sha256": "a56cc8c9634aea7b400d2f3e434d7d18ddb1fdaef29945815bcfae669d0c5a1c",
+      "result_sha256": "0d5f1442fec54e3f88287bd79c4160fb371f84c5e5182acdcc69d7a36e303704",
+      "evidence_grade": "bundled_or_local_compute",
+      "duration_ms": 0,
+      "request_id": "f23aa3ac-7bd3-4d4f-9bd4-afb97cc7654e",
+      "result": {
+        "formatted": "1,234.57",
+        "rounded_value": "1234.57",
+        "rounding": "half_away_from_zero",
+        "locale": "en-US",
+        "style": "decimal"
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "locale.decimal_format",
+      "attempted": true,
+      "input_sha256": "713712f0d3ddf5d268e51fd2e9b0b5779621d95c6091f433b63d444fec9866b1",
+      "result_sha256": "0d4ca33f3d1e80598d6997c7cc9d06431cbc26df13b323993475fa91391d709c",
+      "evidence_grade": "bundled_or_local_compute",
+      "duration_ms": 0,
+      "request_id": "14e1b017-58ab-4006-b324-06297e6d80fe",
+      "result": {
+        "formatted": "1.234,57",
+        "rounded_value": "1234.57",
+        "rounding": "half_away_from_zero",
+        "locale": "de-DE",
+        "style": "decimal"
+      }
+    }
+  ],
+  "parse_receipts": [
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "locale.decimal_parse",
+      "attempted": true,
+      "input_sha256": "201d5f4566202382af8aa5817326c0025b23560c185bd982fe8f1ae3625f18d4",
+      "result_sha256": "c5950179c1ebc250701a866b55c47da8f9dcbb5262c83957353e61171b51d913",
+      "evidence_grade": "bundled_or_local_compute",
+      "duration_ms": 0,
+      "request_id": "fc8ae08e-e5bb-4555-845a-686507114da0",
+      "result": {
+        "value": "1234.57",
+        "grouped": true,
+        "locale": "en-US",
+        "style": "decimal"
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "locale.decimal_parse",
+      "attempted": true,
+      "input_sha256": "ff9cd9c31ba1d68c199ea392372562e748926fccf3607a81e839b1048411a36a",
+      "result_sha256": "8e5149372c9634f07aec2764cd48d8d6d5fdcc59ba6f9a01769da33d12440a8d",
+      "evidence_grade": "bundled_or_local_compute",
+      "duration_ms": 0,
+      "request_id": "f113d1af-ffe1-427c-ad85-455346b3ede4",
+      "result": {
+        "value": "1234.57",
+        "grouped": true,
+        "locale": "de-DE",
+        "style": "decimal"
+      }
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "REFUSED",
+      "route": "locale.decimal_parse",
+      "attempted": false,
+      "detail": "Invalid bounded utility input"
+    },
+    {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "REFUSED",
+      "route": "locale.decimal_parse",
+      "attempted": false,
+      "detail": "Invalid bounded utility input"
+    }
+  ],
+  "table_receipt": {
+    "production_write_authorized": false,
+    "paid_call_authorized": false,
+    "trading_authorized": false,
+    "status": "EXECUTED",
+    "route": "doc.web_table",
+    "attempted": true,
+    "input_sha256": "9083e1476c4a3c30da501aadfc3641ebb32e341127da46b4937d2a0a43539584",
+    "result_sha256": "c3722c615c2397d6a430ff4a8336bca5af2692125a73877f9a72778318f8f2f5",
+    "evidence_grade": "bundled_or_local_compute",
+    "duration_ms": 0,
+    "request_id": "1f6543a1-9aca-42b1-bb84-6b3e3cc4b66c",
+    "result": {
+      "cells": 18,
+      "file": {
+        "name": "table.html",
+        "mime": "text/html;charset=utf-8",
+        "base64": "PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iZW4iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLCBpbml0aWFsLXNjYWxlPTEiPjxtZXRhIGh0dHAtZXF1aXY9IkNvbnRlbnQtU2VjdXJpdHktUG9saWN5IiBjb250ZW50PSJkZWZhdWx0LXNyYyAnbm9uZSc7IHN0eWxlLXNyYyAndW5zYWZlLWlubGluZSciPjx0aXRsZT5SZWFkaW5nIG51bWJlcnMgaW4gdHdvIGxvY2FsZXM8L3RpdGxlPjxzdHlsZT4qe2JveC1zaXppbmc6Ym9yZGVyLWJveH1ib2R5e2ZvbnQ6MTZweC8xLjUgc3lzdGVtLXVpO2NvbG9yOiMxZjM0NDk7bWFyZ2luOjUlIGF1dG87CiAgICBtYXgtd2lkdGg6OTAwcHg7cGFkZGluZzoxZW19aDEsaDJ7bGluZS1oZWlnaHQ6MS4xNX1oMix0aCxzdW1tYXJ5e2NvbG9yOiMxNDZiNjJ9CiAgICB0ZCx0aHtwYWRkaW5nOi42ZW07dGV4dC1hbGlnbjpsZWZ0O2JvcmRlci1ib3R0b206MXB4IHNvbGlkICNiZmNmZDI7dmVydGljYWwtYWxpZ246dG9wfQogICAgdGFibGV7d2lkdGg6MTAwJTtib3JkZXItY29sbGFwc2U6Y29sbGFwc2V9dHI6bnRoLWNoaWxkKGV2ZW4pe2JhY2tncm91bmQ6I2YyZjZmOH0KICAgIHRyLGxpLGRldGFpbHN7YnJlYWstaW5zaWRlOmF2b2lkfW1haW57b3ZlcmZsb3ctd3JhcDphbnl3aGVyZX1zdW1tYXJ5e2N1cnNvcjpwb2ludGVyO2ZvbnQtd2VpZ2h0OmJvbGR9CiAgICBAbWVkaWEgcHJpbnR7Ym9keXttYXJnaW46MDtwYWRkaW5nOjB9aDJ7YnJlYWstYWZ0ZXI6YXZvaWR9fTwvc3R5bGU+PGJvZHk+PG1haW4+PGgxPlJlYWRpbmcgbnVtYmVycyBpbiB0d28gbG9jYWxlczwvaDE+PHRhYmxlPjx0aGVhZD48dHI+PHRoIHNjb3BlPSJjb2wiPk9yaWdpbmFsIGxhYmVsPC90aD48dGggc2NvcGU9ImNvbCI+U291cmNlIGRlY2ltYWw8L3RoPjx0aCBzY29wZT0iY29sIj5Mb2NhbGU8L3RoPjx0aCBzY29wZT0iY29sIj5EaXNwbGF5ZWQ8L3RoPjx0aCBzY29wZT0iY29sIj5QYXJzZWQ8L3RoPjx0aCBzY29wZT0iY29sIj5NZWFuaW5nPC90aD48L3RyPjwvdGhlYWQ+PHRib2R5Pjx0cj48dGQ+Q2Fmw6kg8J+MsTwvdGQ+PHRkPjEyMzQuNTY1PC90ZD48dGQ+ZW4tVVM8L3RkPjx0ZD4xLDIzNC41NzwvdGQ+PHRkPjEyMzQuNTc8L3RkPjx0ZD5Sb3VuZGVkIGZvciBkaXNwbGF5PC90ZD48L3RyPjx0cj48dGQ+Q2FmZcyBIPCfjLE8L3RkPjx0ZD4xMjM0LjU2NTwvdGQ+PHRkPmRlLURFPC90ZD48dGQ+MS4yMzQsNTc8L3RkPjx0ZD4xMjM0LjU3PC90ZD48dGQ+Um91bmRlZCBmb3IgZGlzcGxheTwvdGQ+PC90cj48dHI+PHRkPiZsdDtLZWVwICZhbXA7IHJlYWQmZ3Q7PC90ZD48dGQ+MTIzNC41NjU8L3RkPjx0ZD5vcmlnaW5hbDwvdGQ+PHRkPjEyMzQuNTY1PC90ZD48dGQ+MTIzNC41NjU8L3RkPjx0ZD5Ob3QgY2hhbmdlZDwvdGQ+PC90cj48L3Rib2R5PjwvdGFibGU+PC9tYWluPjwvYm9keT48L2h0bWw+"
+      },
+      "bytes": 1470,
+      "sha256": "64b40f552d344cbe63f3ab7a429bf6ab83f4b021fff7ff47c3252359d9b74190"
+    }
+  },
+  "independent": {
+    "headers": [
+      "Original label",
+      "Source decimal",
+      "Locale",
+      "Displayed",
+      "Parsed",
+      "Meaning"
+    ],
+    "cells": [
+      "Café 🌱",
+      "1234.565",
+      "en-US",
+      "1,234.57",
+      "1234.57",
+      "Rounded for display",
+      "Café 🌱",
+      "1234.565",
+      "de-DE",
+      "1.234,57",
+      "1234.57",
+      "Rounded for display",
+      "<Keep & read>",
+      "1234.565",
+      "original",
+      "1234.565",
+      "1234.565",
+      "Not changed"
+    ],
+    "source_preserved": true,
+    "unicode_distinct": true,
+    "literal_escape": true,
+    "rounded_value": "1234.57",
+    "no_active_elements": true,
+    "sha256": "64b40f552d344cbe63f3ab7a429bf6ab83f4b021fff7ff47c3252359d9b74190"
+  },
+  "limits": "No translation, normalization, language-based inference or accessibility certification. Existing registered read-only local routes, no added route."
+}
