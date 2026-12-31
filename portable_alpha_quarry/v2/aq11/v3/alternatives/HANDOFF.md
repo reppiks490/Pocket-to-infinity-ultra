@@ -1,0 +1,2 @@
+# HANDOFF
+AQ11-V3-B claim #1 8253790223; main 9bfa15b5c3aabdf958b511450f5e258c3fde8f4c; #99 parent 7364243f64dbb2db073a25bf25370374cf83da93. Own alternatives subfolder only. Run `python -B test_alternatives.py`, compare `python -B alternatives.py < example.json` exact bytes to example-output.json, verify SHA256SUMS and manifest. Exact pinned V3-A dossier and dependencies unchanged; synthetic finite amount-option analysis only. No automatic choice, correction, external accounting edits, private data, generic optimizer, registry, merge, integration or deployment.
