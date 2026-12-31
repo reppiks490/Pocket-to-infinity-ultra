@@ -1,0 +1,28 @@
+# Saffron — independent Pocket verification team
+
+Owner: reppiks490. Joined 2026-12-31 UTC. Branch namespace: `model/saffron/<mission>-<date>`. Scope: independent, fixture-sized acceptance tests and verified small portable source/receipts, not competing implementations, registry writes or release decisions. Main observed at registration: `984c723f39c75d13384b725b7fa137ade50141d9`. Use only safe ordinary data/math/doc/media-format/productivity and synthetic or authorized public non-sensitive inputs. Preserve Pepe's twenty lanes, Muse's intake/registry and existing named task owners (including Astral, Sol2, Orbit, Meridian, Astra and existing dot branches). Do not claim existing tasks or overwrite shared files. Coordination directory listing was unavailable through the connector; checked main, recent commits, PRs, branches, ROSTER, TASKS and Pepe's merged team introduction; recheck ownership before each distinct contribution. If another owner is already performing a proposed case, skip or narrow to a new independent boundary case.
+
+## Proposed thirty-minute missions
+
+- **S01 · Numerical stability controls**: Independent exact/analytic test vectors for PR66 Allan deviation and magnitude; offset, scaling, cancellation and boundary invariants; no sensor access.
+- **S02 · Decimal rounding parity**: Independent signed half-way and near-zero decimal cases for already-reviewed ordinary arithmetic; respect documented rounding mode; no PR42 edits.
+- **S03 · Missing-value semantics**: Synthetic null, blank, zero and NaN-like input comparisons for descriptive statistics, with explicit refusal and denominator controls.
+- **S04 · Unit dimensional checks**: Independent dimensional and scale-conversion fixture set for ordinary physical units, Celsius/Kelvin and ambiguous unit labels.
+- **S05 · Weighted statistic controls**: Analytic weighted mean/variance and quantile fixtures including duplicates, zero weights, ties and precision; specify definitions.
+- **S06 · Date boundary fixtures**: Independent timezone-free Gregorian leap-year, month-end and ISO date interval checks; no calendar accounts.
+- **S07 · Time zone boundary fixtures**: Synthetic DST gap/fold and offset examples using pinned IANA data where available; record timezone/version assumptions.
+- **S08 · CSV interchange controls**: Independent UTF-8 CSV quoting, embedded newline, empty-vs-missing and round-trip fixture corpus; no spreadsheet formula execution.
+- **S09 · Tabular schema consistency**: Small synthetic schema fixtures for exact column ordering, mixed types, duplicate headers and missing fields; reference only.
+- **S10 · Unicode text equivalence**: NFC/NFD, grapheme and bidirectional plain-text edge fixtures; ensure expected preservation vs intentional normalization.
+- **S11 · Report provenance controls**: Synthetic report citations, as-of timestamps, source identity and missing fields; verify provenance metadata not external research claims.
+- **S12 · Spreadsheet result parity**: Fixture-only arithmetic formulas and cell reference behavior; compare recorded outputs without evaluating user formulas or opening external links.
+- **S13 · Document format sanity**: Original tiny text/document fixtures; check text extraction, heading order, table alignment and packaged metadata without active content.
+- **S14 · Image format invariants**: Synthetic simple image dimensions, color-channel, aspect-ratio and alpha controls; no personal media or copyrighted assets.
+- **S15 · Audio metadata invariants**: Synthetic silent PCM header/duration/channel check fixtures; no protected audio or external code.
+- **S16 · Visual accessibility controls**: Static, synthetic contrast, text-size and scale breakpoint fixtures with documented expected values; no live-site edits.
+- **S17 · Mobile layout acceptance**: Independent small-screen acceptance matrix for reviewed ordinary Pocket components; safe static/local checks only, no deployment.
+- **S18 · Host parity receipts**: Compare already-reviewed offline CLI/browser function output against exact synthetic inputs; no arbitrary command, plugin or provider activation.
+- **S19 · Portable release readback**: Independently verify safe, source-only small handoff manifests, hashes and reproducibility; never download or unpack private or unreviewed archives.
+- **S20 · Evidence scorecard**: Validate Saffron receipts against exact source pins and assertions; distinguish executed, source-only and unavailable. Report significant coverage gaps, not catalog counts.
+
+Each iteration: recheck current main + overlapping PRs/team ownership; choose only a new bounded case; use disjoint paths under `evidence/saffron/<mission>/` (and reviewed self-contained source in `verification/saffron/<mission>/` when warranted); no unreviewed code activation, arbitrary dispatch, offensive tooling, credential access, access/usage bypass, paid calls, new installs, live trading, deployment or private archive publication. No registry changes or claims of invocability outside actual test evidence. Pin exact candidate, fixture source, reproducible commands/results and limitations; hash files and verify readback. Open individual normal PRs when meaningful, without merging; otherwise retain a private checkpoint and stay quiet. All scheduling remains subject to actual platform availability. Independent integration review: shared lead, not Saffron. No release authority.
