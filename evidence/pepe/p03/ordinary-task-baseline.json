@@ -1,0 +1,530 @@
+{
+  "schema": "pocket-ordinary-task-baseline-v1",
+  "scope": "12 distinct deterministic tasks; 11 local + 1 approved read-only bibliographic provider; not a model comparison; no new route count",
+  "source_version": "live v65",
+  "cases": [
+    {
+      "id": "T01",
+      "purpose": "Descriptive calculation",
+      "route": "math.summary",
+      "arguments": {
+        "values": [
+          2,
+          4,
+          6,
+          8
+        ]
+      },
+      "expected": "mean 5, count 4",
+      "actual_status": "EXECUTED",
+      "result_sha256": "28754c2468fcd8b1bbc0ce3b4b37c4deafe3a26e84fbb97b742539c881894789",
+      "input_sha256": "0511f1d4e5d9c657fa0a86a0f077bdf68d8f761003c792faf4e0aa914d42d344",
+      "evidence": {
+        "count": 4,
+        "minimum": 2,
+        "maximum": 8,
+        "mean": 5,
+        "median": 5,
+        "population_stddev": 2.23606797749979
+      }
+    },
+    {
+      "id": "T02",
+      "purpose": "Exact decimal reconciliation",
+      "route": "math.decimal_sum_exact",
+      "arguments": {
+        "values": [
+          "0.10",
+          "0.20",
+          "-0.05"
+        ]
+      },
+      "expected": "sum 0.25",
+      "actual_status": "EXECUTED",
+      "result_sha256": "925e399d0b307baa9bf9843132052a8d64a4d77710a9f442a7798767fc7ad010",
+      "input_sha256": "3a9336999468edc1476adec03504d17a2edd445db4b2372df535a7e5e739efeb",
+      "evidence": {
+        "count": 3,
+        "scale": 2,
+        "sum": "0.25",
+        "scope": "EXACT_BASE10_DECIMAL_STRINGS_NO_FLOATING_POINT"
+      }
+    },
+    {
+      "id": "T03",
+      "purpose": "Source outline",
+      "route": "doc.markdown_outline",
+      "arguments": {
+        "text": "# Field notes\n## Observations\n## Summary"
+      },
+      "expected": "three headings, ordered",
+      "actual_status": "EXECUTED",
+      "result_sha256": "cff5f8815fcd5cf11441f0ac441177555daacc19ea1dc8cf131f95bb3b344bdb",
+      "input_sha256": "258f32a08b1a22156a2d5bb4e8d459e72b8423dea02fdc617253f705717c7c5f",
+      "evidence": {
+        "headings": [
+          {
+            "line": 1,
+            "level": 1,
+            "title": "Field notes",
+            "anchor": "field-notes",
+            "parent_anchor": null
+          },
+          {
+            "line": 2,
+            "level": 2,
+            "title": "Observations",
+            "anchor": "observations",
+            "parent_anchor": "field-notes"
+          },
+          {
+            "line": 3,
+            "level": 2,
+            "title": "Summary",
+            "anchor": "summary",
+            "parent_anchor": "field-notes"
+          }
+        ],
+        "count": 3
+      }
+    },
+    {
+      "id": "T04",
+      "purpose": "Literal text metrics",
+      "route": "text.metrics",
+      "arguments": {
+        "text": "red blue"
+      },
+      "expected": "8 characters",
+      "actual_status": "EXECUTED",
+      "result_sha256": "6cede341b6521f9e18a843a7b0ceb5b4c9f2662136d939de32695d65a69d9ebf",
+      "input_sha256": "99313e939edd5aef708fcb8887253fa496dc81363bb67835bee6a7b3e06d091e",
+      "evidence": {
+        "bytes": 8,
+        "characters": 8,
+        "words": 2,
+        "lines": 1
+      }
+    },
+    {
+      "id": "T05",
+      "purpose": "Editable exchange table",
+      "route": "doc.delimited_file",
+      "arguments": {
+        "headers": [
+          "Name",
+          "Count"
+        ],
+        "rows": [
+          [
+            "A",
+            3
+          ],
+          [
+            "B",
+            7
+          ]
+        ],
+        "delimiter": "comma",
+        "bom": false
+      },
+      "expected": "two data rows, two columns, A=3 B=7",
+      "actual_status": "EXECUTED",
+      "result_sha256": "41be77a78ab8543728e4b2823193aeffacacfd85a0f2417d15ac573270e0d382",
+      "input_sha256": "a98c47876f7d59a9738ebfa7bf183f8759d479c770cc8cc7a73fa7b977313bfd",
+      "evidence": {
+        "name": "table.csv",
+        "bytes": 34,
+        "sha256": "f687eeb71897018707c343322d1bdb4be9f51f5a9dbdec42aedf0816e8b14fb6",
+        "metadata": {
+          "rows": 2,
+          "columns": 2,
+          "delimiter": "comma",
+          "protected": 0,
+          "bom": false,
+          "bytes": 34,
+          "sha256": "f687eeb71897018707c343322d1bdb4be9f51f5a9dbdec42aedf0816e8b14fb6"
+        }
+      }
+    },
+    {
+      "id": "T06",
+      "purpose": "Printable accessible table",
+      "route": "doc.web_table",
+      "arguments": {
+        "title": "Sample inventory",
+        "headers": [
+          "Item",
+          "Count"
+        ],
+        "rows": [
+          [
+            "Pens",
+            2
+          ],
+          [
+            "Paper",
+            5
+          ]
+        ]
+      },
+      "expected": "two literal rows, two columns",
+      "actual_status": "EXECUTED",
+      "result_sha256": "b3e3705a44a8186b24ece54e8fb2819345835fe70cb3474d462137736daf661c",
+      "input_sha256": "59e435982283efa08dca2ac21a7a6feb9a39932bee90a390c195906370e1ae04",
+      "evidence": {
+        "name": "table.html",
+        "bytes": 1006,
+        "sha256": "e042d465da337353e86168beacb7cca77a25d8ba17ffa618165973a9ef05df92",
+        "metadata": {
+          "cells": 4,
+          "bytes": 1006,
+          "sha256": "e042d465da337353e86168beacb7cca77a25d8ba17ffa618165973a9ef05df92"
+        }
+      }
+    },
+    {
+      "id": "T07",
+      "purpose": "Editable office report",
+      "route": "doc.docx_create",
+      "arguments": {
+        "title": "Sample report",
+        "author": "Pocket",
+        "paragraphs": [
+          "Two samples were reviewed."
+        ]
+      },
+      "expected": "one paragraph, report.docx",
+      "actual_status": "EXECUTED",
+      "result_sha256": "439e3d200dd34f64effddd5fe5075abaa102d137707f3c5e07fbd2b0707afd5b",
+      "input_sha256": "575fa8af61e7b812c9ae4df9996be0aa6c8da72ae11d2d0003268a872206c1dc",
+      "evidence": {
+        "name": "report.docx",
+        "bytes": 1736,
+        "sha256": "d3c04dd056bc432ab02258ce3a5ccb0490404878b8cb2e738bccb893b0d36eba",
+        "metadata": {
+          "title": "Sample report",
+          "paragraphs": 1,
+          "bytes": 1736,
+          "sha256": "d3c04dd056bc432ab02258ce3a5ccb0490404878b8cb2e738bccb893b0d36eba"
+        }
+      }
+    },
+    {
+      "id": "T08",
+      "purpose": "Dated project tasks",
+      "route": "doc.ics_tasks",
+      "arguments": {
+        "tasks": [
+          [
+            "Draft",
+            "2027-01-01",
+            3,
+            false
+          ],
+          [
+            "Review",
+            "2027-01-02",
+            5,
+            true
+          ]
+        ],
+        "stamp": "2026-12-30T00:00:00Z"
+      },
+      "expected": "two tasks, one pending",
+      "actual_status": "EXECUTED",
+      "result_sha256": "1078e0f5c9b2f2c51f2f6593ae67b4177906d24675b5fd7e29639549701c363e",
+      "input_sha256": "5c7d001869221d2b5c608314462eb23b4833537baf9dfa30fc88aafa57e2d206",
+      "evidence": {
+        "name": "tasks.ics",
+        "bytes": 451,
+        "sha256": "8f2279d010fedb573f79361fd43656a025802c05dcbb4f279daafaa661b05412",
+        "metadata": {
+          "tasks": 2,
+          "pending": 1,
+          "bytes": 451,
+          "sha256": "8f2279d010fedb573f79361fd43656a025802c05dcbb4f279daafaa661b05412"
+        }
+      }
+    },
+    {
+      "id": "T09",
+      "purpose": "Timed accessibility text",
+      "route": "caption.srt_create",
+      "arguments": {
+        "cues": [
+          [
+            0,
+            2000,
+            "Start"
+          ],
+          [
+            2500,
+            5000,
+            "Finish"
+          ]
+        ]
+      },
+      "expected": "two cues, end 5000 ms",
+      "actual_status": "EXECUTED",
+      "result_sha256": "b6c887ab1b0dc774d85c0a5cab26860152e6eb9beb4de42cc90960592e0f70d1",
+      "input_sha256": "87805567c7156ea85aef0420a75941dbe534d9ec3193e0bf629d52117e8561a2",
+      "evidence": {
+        "name": "subtitles.srt",
+        "bytes": 78,
+        "sha256": "e3f5bb8b6ca215e922fa79c6c373f9c53b13a370a8495584906f65f574c7000e",
+        "metadata": {
+          "count": 2,
+          "lastEndMs": 5000,
+          "bytes": 78,
+          "sha256": "e3f5bb8b6ca215e922fa79c6c373f9c53b13a370a8495584906f65f574c7000e"
+        }
+      }
+    },
+    {
+      "id": "T10",
+      "purpose": "Caption quality audit",
+      "route": "caption.audit",
+      "arguments": {
+        "cues": [
+          [
+            0,
+            2000,
+            "Start"
+          ],
+          [
+            1500,
+            3000,
+            "Finish"
+          ]
+        ],
+        "maxCps": 18,
+        "maxWidth": 42,
+        "minMs": 1000
+      },
+      "expected": "overlap at cue 2",
+      "actual_status": "EXECUTED",
+      "result_sha256": "3bc88059ca905d2aa196af9233f3ce8ca171ceaa3f3179521cbb506b1f787032",
+      "input_sha256": "f9a1db297b7a91b99153bc07858ebbd4cd6cfb055c30a6dd6b32168405413f59",
+      "evidence": {
+        "overlap": [
+          2
+        ],
+        "brief": [],
+        "longLine": [],
+        "fast": [],
+        "flagged": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "purpose": "Reflowable publication",
+      "route": "doc.epub_create",
+      "arguments": {
+        "title": "Tiny field guide",
+        "author": "Pocket",
+        "chapters": [
+          [
+            "Opening",
+            "A seed grows."
+          ],
+          [
+            "Closing",
+            "A leaf unfolds."
+          ]
+        ]
+      },
+      "expected": "two chapters, book.epub",
+      "actual_status": "EXECUTED",
+      "result_sha256": "961c96e914dc4f642fb156ac24524c7a149fef24e29f92645c1d51b5a9cdae38",
+      "input_sha256": "c01dd163d79eac557a82800176ecdac0ab9ae821f2289b105d01d3e76b5200e8",
+      "evidence": {
+        "name": "book.epub",
+        "bytes": 2435,
+        "sha256": "94a095a6d74d27addb79e3a5266b26c7c9ba9a999d28127fd1a74fe1dfee79e1",
+        "metadata": {
+          "chapters": 2,
+          "first": "Opening",
+          "bytes": 2435,
+          "sha256": "94a095a6d74d27addb79e3a5266b26c7c9ba9a999d28127fd1a74fe1dfee79e1"
+        }
+      }
+    },
+    {
+      "id": "T12",
+      "purpose": "Public DOI registration authority",
+      "route": "crossref.agency",
+      "arguments": {
+        "doi": "10.1038/nature14539"
+      },
+      "expected": "Crossref registration source, exact DOI",
+      "actual_status": "EXECUTED",
+      "result_sha256": "fbf8ed683a507f1405c225c7382df38fbb93e0a2e700f1d32a511162f9d0c5e5",
+      "input_sha256": "f00d7cc49138a45b0c85e47ee3fdc2e15bef290dd9ac7929bb9691fdaeb08b94",
+      "evidence": {
+        "source_url": "https://api.crossref.org/works/10.1038%2Fnature14539/agency",
+        "source_provider": "api.crossref.org",
+        "records": {
+          "DOI": "10.1038/nature14539",
+          "agency": {
+            "id": "crossref",
+            "label": "Crossref"
+          }
+        },
+        "returned_count": 1
+      }
+    }
+  ],
+  "independent_checks": [
+    {
+      "id": "T01",
+      "pass": true,
+      "actual_route": "math.summary",
+      "grade": "bundled_or_local_compute"
+    },
+    {
+      "id": "T02",
+      "pass": true,
+      "actual_route": "math.decimal_sum_exact",
+      "grade": "bundled_or_local_compute"
+    },
+    {
+      "id": "T03",
+      "pass": true,
+      "actual_route": "doc.markdown_outline",
+      "grade": "bundled_or_local_compute"
+    },
+    {
+      "id": "T04",
+      "pass": true,
+      "actual_route": "text.metrics",
+      "grade": "bundled_or_local_compute"
+    },
+    {
+      "id": "T05",
+      "pass": true,
+      "actual_route": "doc.delimited_file",
+      "grade": "bundled_or_local_compute"
+    },
+    {
+      "id": "T06",
+      "pass": true,
+      "actual_route": "doc.web_table",
+      "grade": "bundled_or_local_compute"
+    },
+    {
+      "id": "T07",
+      "pass": true,
+      "actual_route": "doc.docx_create",
+      "grade": "bundled_or_local_compute"
+    },
+    {
+      "id": "T08",
+      "pass": true,
+      "actual_route": "doc.ics_tasks",
+      "grade": "bundled_or_local_compute"
+    },
+    {
+      "id": "T09",
+      "pass": true,
+      "actual_route": "caption.srt_create",
+      "grade": "bundled_or_local_compute"
+    },
+    {
+      "id": "T10",
+      "pass": true,
+      "actual_route": "caption.audit",
+      "grade": "bundled_or_local_compute"
+    },
+    {
+      "id": "T11",
+      "pass": true,
+      "actual_route": "doc.epub_create",
+      "grade": "bundled_or_local_compute"
+    },
+    {
+      "id": "T12",
+      "pass": true,
+      "actual_route": "crossref.agency",
+      "grade": "observed_public_rest"
+    }
+  ],
+  "negative_controls": [
+    {
+      "id": "T01",
+      "status": "REFUSED",
+      "attempted": false,
+      "reason": "Missing or unapproved input fields"
+    },
+    {
+      "id": "T02",
+      "status": "REFUSED",
+      "attempted": false,
+      "reason": "Invalid bounded input"
+    },
+    {
+      "id": "T03",
+      "status": "REFUSED",
+      "attempted": false,
+      "reason": "invalid Markdown input"
+    },
+    {
+      "id": "T04",
+      "status": "REFUSED",
+      "attempted": false,
+      "reason": "Missing or unapproved input fields"
+    },
+    {
+      "id": "T05",
+      "status": "REFUSED",
+      "attempted": false,
+      "reason": "Missing or unapproved input fields"
+    },
+    {
+      "id": "T06",
+      "status": "REFUSED",
+      "attempted": false,
+      "reason": "Missing or unapproved input fields"
+    },
+    {
+      "id": "T07",
+      "status": "REFUSED",
+      "attempted": false,
+      "reason": "Missing or unapproved input fields"
+    },
+    {
+      "id": "T08",
+      "status": "REFUSED",
+      "attempted": false,
+      "reason": "Missing or unapproved input fields"
+    },
+    {
+      "id": "T09",
+      "status": "REFUSED",
+      "attempted": false,
+      "reason": "Missing or unapproved input fields"
+    },
+    {
+      "id": "T10",
+      "status": "REFUSED",
+      "attempted": false,
+      "reason": "Missing or unapproved input fields"
+    },
+    {
+      "id": "T11",
+      "status": "REFUSED",
+      "attempted": false,
+      "reason": "Missing or unapproved input fields"
+    },
+    {
+      "id": "T12",
+      "status": "REFUSED",
+      "attempted": false,
+      "reason": "Missing or unapproved input fields"
+    }
+  ],
+  "verified_positive": 12,
+  "verified_refusals": 12
+}
