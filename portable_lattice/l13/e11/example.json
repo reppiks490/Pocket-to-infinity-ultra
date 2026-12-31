@@ -1,0 +1,218 @@
+{
+  "after_fields": [
+    {
+      "description": "Synthetic field",
+      "name": "temperature",
+      "required": false,
+      "type": "number",
+      "unit": ""
+    },
+    {
+      "description": "<script> & \"literal\"",
+      "name": "<tag>",
+      "required": false,
+      "type": "mixed"
+    },
+    {
+      "description": "Synthetic field",
+      "name": "never",
+      "required": false,
+      "type": "mixed"
+    },
+    {
+      "description": "Synthetic field",
+      "name": "new",
+      "required": false,
+      "type": "mixed"
+    }
+  ],
+  "before_fields": [
+    {
+      "description": "Synthetic field",
+      "name": "temperature",
+      "required": true,
+      "type": "integer"
+    },
+    {
+      "description": "<script> & \"literal\"",
+      "name": "<tag>",
+      "required": false,
+      "type": "mixed"
+    },
+    {
+      "description": "Synthetic field",
+      "name": "never",
+      "required": false,
+      "type": "mixed"
+    },
+    {
+      "description": "Synthetic field",
+      "name": "old",
+      "required": false,
+      "type": "mixed"
+    }
+  ],
+  "expected_chunk_ids": [
+    "a",
+    "b"
+  ],
+  "receipts": [
+    {
+      "chunk_id": "a",
+      "fields": [
+        {
+          "after": {
+            "absent": 1,
+            "null": 0,
+            "present": 1,
+            "required_observed": false,
+            "types": {
+              "boolean": 1
+            }
+          },
+          "before": {
+            "absent": 1,
+            "null": 0,
+            "present": 1,
+            "required_observed": false,
+            "types": {
+              "integer": 1
+            }
+          },
+          "field": "<tag>"
+        },
+        {
+          "after": {
+            "absent": 1,
+            "null": 0,
+            "present": 1,
+            "required_observed": false,
+            "types": {
+              "string": 1
+            }
+          },
+          "before": {
+            "absent": 2,
+            "null": 0,
+            "present": 0,
+            "required_observed": false,
+            "types": {}
+          },
+          "field": "new"
+        },
+        {
+          "after": {
+            "absent": 2,
+            "null": 0,
+            "present": 0,
+            "required_observed": false,
+            "types": {}
+          },
+          "before": {
+            "absent": 1,
+            "null": 0,
+            "present": 1,
+            "required_observed": false,
+            "types": {
+              "string": 1
+            }
+          },
+          "field": "old"
+        },
+        {
+          "after": {
+            "absent": 0,
+            "null": 1,
+            "present": 2,
+            "required_observed": true,
+            "types": {
+              "boolean": 1
+            }
+          },
+          "before": {
+            "absent": 0,
+            "null": 1,
+            "present": 2,
+            "required_observed": true,
+            "types": {
+              "integer": 1
+            }
+          },
+          "field": "temperature"
+        }
+      ],
+      "input_sha256": "5d8006d5dc3fed9a567a8e4ea21b2224a1dd3789fa12636fc4f5c961280910f9",
+      "receipt_sha256": "7725a5b06ca0d6f9fa56893d2a7bc3f3df41b376a6a8e5d1af9d475116ebee88",
+      "rows_after": 2,
+      "rows_before": 2,
+      "schema": "pocket.lattice.l01-b.chunk.v1"
+    },
+    {
+      "chunk_id": "b",
+      "fields": [
+        {
+          "after": {
+            "absent": 3,
+            "null": 0,
+            "present": 0,
+            "required_observed": false,
+            "types": {}
+          },
+          "before": {
+            "absent": 1,
+            "null": 1,
+            "present": 1,
+            "required_observed": false,
+            "types": {}
+          },
+          "field": "<tag>"
+        },
+        {
+          "after": {
+            "absent": 1,
+            "null": 1,
+            "present": 2,
+            "required_observed": false,
+            "types": {
+              "integer": 1
+            }
+          },
+          "before": {
+            "absent": 2,
+            "null": 0,
+            "present": 0,
+            "required_observed": false,
+            "types": {}
+          },
+          "field": "new"
+        },
+        {
+          "after": {
+            "absent": 2,
+            "null": 0,
+            "present": 1,
+            "required_observed": false,
+            "types": {
+              "integer": 1
+            }
+          },
+          "before": {
+            "absent": 1,
+            "null": 0,
+            "present": 1,
+            "required_observed": false,
+            "types": {
+              "real": 1
+            }
+          },
+          "field": "temperature"
+        }
+      ],
+      "input_sha256": "564631eba642b54d94e4db211b4143c2510d61f6e464cd9c7254cb38ceb37c31",
+      "receipt_sha256": "696e2b875f6bd23aedf9770ea8bd80800b5a3b2a0ecebad3449bab0bfd247196",
+      "rows_after": 3,
+      "rows_before": 2,
+      "schema": "pocket.lattice.l01-b.chunk.v1"
+    }
+  ]
+}
