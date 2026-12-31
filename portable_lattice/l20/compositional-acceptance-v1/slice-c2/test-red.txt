@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_complete_partial_rectangle (__main__.C2.test_complete_partial_rectangle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "portable_lattice/l20/compositional-acceptance-v1/slice-c2/test_c2.py", line 73, in test_complete_partial_rectangle
+    x=self.check(sample());self.assertEqual(x['rectangle']['acceptance'],'partial')
+      ^^^^^^^^^^^^^^^^^^^^
+  File "portable_lattice/l20/compositional-acceptance-v1/slice-c2/test_c2.py", line 55, in check
+    p=run(CLI,q);self.assertEqual((p.returncode,p.stderr),(0,b''),p.stderr);self.assertTrue(p.stdout,'missing qualified rectangle receipt')
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'' is not true : missing qualified rectangle receipt
+
+----------------------------------------------------------------------
+Ran 1 test in 0.405s
+
+FAILED (failures=1)
