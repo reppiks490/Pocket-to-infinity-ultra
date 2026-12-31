@@ -1,0 +1,472 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "missing_date_count": 0,
+        "possible_intersection": [
+          "0001-01-01",
+          "0001-01-01"
+        ],
+        "state": "overlap",
+        "verified_publication_date": null
+      },
+      "expected": {
+        "missing_date_count": 0,
+        "possible_intersection": [
+          "0001-01-01",
+          "0001-01-01"
+        ],
+        "state": "overlap",
+        "verified_publication_date": null
+      },
+      "id": "lower-limit",
+      "input": {
+        "claims": [
+          {
+            "date": "0001",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-0"
+          },
+          {
+            "date": "0001-01",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-1"
+          },
+          {
+            "date": "0001-01-01",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-2"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "missing_date_count": 0,
+        "possible_intersection": [
+          "9999-12-31",
+          "9999-12-31"
+        ],
+        "state": "overlap",
+        "verified_publication_date": null
+      },
+      "expected": {
+        "missing_date_count": 0,
+        "possible_intersection": [
+          "9999-12-31",
+          "9999-12-31"
+        ],
+        "state": "overlap",
+        "verified_publication_date": null
+      },
+      "id": "upper-limit",
+      "input": {
+        "claims": [
+          {
+            "date": "9999",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-0"
+          },
+          {
+            "date": "9999-12",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-1"
+          },
+          {
+            "date": "9999-12-31",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-2"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "missing_date_count": 0,
+        "possible_intersection": [
+          "1900-02-01",
+          "1900-02-28"
+        ],
+        "state": "overlap",
+        "verified_publication_date": null
+      },
+      "expected": {
+        "missing_date_count": 0,
+        "possible_intersection": [
+          "1900-02-01",
+          "1900-02-28"
+        ],
+        "state": "overlap",
+        "verified_publication_date": null
+      },
+      "id": "century-1900",
+      "input": {
+        "claims": [
+          {
+            "date": "1900",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-0"
+          },
+          {
+            "date": "1900-02",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-1"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "missing_date_count": 0,
+        "possible_intersection": [
+          "2000-02-01",
+          "2000-02-29"
+        ],
+        "state": "overlap",
+        "verified_publication_date": null
+      },
+      "expected": {
+        "missing_date_count": 0,
+        "possible_intersection": [
+          "2000-02-01",
+          "2000-02-29"
+        ],
+        "state": "overlap",
+        "verified_publication_date": null
+      },
+      "id": "century-2000",
+      "input": {
+        "claims": [
+          {
+            "date": "2000",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-0"
+          },
+          {
+            "date": "2000-02",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-1"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "missing_date_count": 0,
+        "possible_intersection": [
+          "2100-02-01",
+          "2100-02-28"
+        ],
+        "state": "overlap",
+        "verified_publication_date": null
+      },
+      "expected": {
+        "missing_date_count": 0,
+        "possible_intersection": [
+          "2100-02-01",
+          "2100-02-28"
+        ],
+        "state": "overlap",
+        "verified_publication_date": null
+      },
+      "id": "century-2100",
+      "input": {
+        "claims": [
+          {
+            "date": "2100",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-0"
+          },
+          {
+            "date": "2100-02",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-1"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "missing_date_count": 0,
+        "possible_intersection": [
+          "2000-02-29",
+          "2000-02-29"
+        ],
+        "state": "overlap",
+        "verified_publication_date": null
+      },
+      "expected": {
+        "missing_date_count": 0,
+        "possible_intersection": [
+          "2000-02-29",
+          "2000-02-29"
+        ],
+        "state": "overlap",
+        "verified_publication_date": null
+      },
+      "id": "touch-inclusive",
+      "input": {
+        "claims": [
+          {
+            "date": "2000-02",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-0"
+          },
+          {
+            "date": "2000-02-29",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-1"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "missing_date_count": 0,
+        "possible_intersection": null,
+        "state": "disjoint",
+        "verified_publication_date": null
+      },
+      "expected": {
+        "missing_date_count": 0,
+        "possible_intersection": null,
+        "state": "disjoint",
+        "verified_publication_date": null
+      },
+      "id": "one-day-disjoint",
+      "input": {
+        "claims": [
+          {
+            "date": "2000-02",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-0"
+          },
+          {
+            "date": "2000-03-01",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-1"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "missing_date_count": 0,
+        "possible_intersection": null,
+        "state": "disjoint",
+        "verified_publication_date": null
+      },
+      "expected": {
+        "missing_date_count": 0,
+        "possible_intersection": null,
+        "state": "disjoint",
+        "verified_publication_date": null
+      },
+      "id": "year-month-disjoint",
+      "input": {
+        "claims": [
+          {
+            "date": "1999",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-0"
+          },
+          {
+            "date": "2000-01",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-1"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "missing_date_count": 1,
+        "possible_intersection": [
+          "2400-02-01",
+          "2400-02-29"
+        ],
+        "state": "same_interval",
+        "verified_publication_date": null
+      },
+      "expected": {
+        "missing_date_count": 1,
+        "possible_intersection": [
+          "2400-02-01",
+          "2400-02-29"
+        ],
+        "state": "same_interval",
+        "verified_publication_date": null
+      },
+      "id": "same-leap-month",
+      "input": {
+        "claims": [
+          {
+            "date": "2400-02",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-0"
+          },
+          {
+            "date": "2400-02",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-1"
+          },
+          {
+            "date": null,
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-2"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "ValueError",
+      "expected": "ValueError",
+      "id": "invalid-0000",
+      "input": {
+        "claims": [
+          {
+            "date": "0000",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-a"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "ValueError",
+      "expected": "ValueError",
+      "id": "invalid-10000",
+      "input": {
+        "claims": [
+          {
+            "date": "10000",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-a"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "ValueError",
+      "expected": "ValueError",
+      "id": "invalid-1900-02-29",
+      "input": {
+        "claims": [
+          {
+            "date": "1900-02-29",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-a"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "ValueError",
+      "expected": "ValueError",
+      "id": "invalid-2100-02-29",
+      "input": {
+        "claims": [
+          {
+            "date": "2100-02-29",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-a"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "ValueError",
+      "expected": "ValueError",
+      "id": "invalid-2000-04-31",
+      "input": {
+        "claims": [
+          {
+            "date": "2000-04-31",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-a"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "ValueError",
+      "expected": "ValueError",
+      "id": "invalid-2000-2",
+      "input": {
+        "claims": [
+          {
+            "date": "2000-2",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-a"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "ValueError",
+      "expected": "ValueError",
+      "id": "invalid-2000-00",
+      "input": {
+        "claims": [
+          {
+            "date": "2000-00",
+            "event": "published",
+            "identity": "synthetic",
+            "source": "source-a"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "countercontrols": {
+    "exclusive_endpoint": "DETECTED",
+    "incorrect_1900_leap": "DETECTED"
+  },
+  "python": "3.12.16",
+  "scope": "standalone direct source fixtures; no native host or publication-date truth verified",
+  "source_pin": "db0b6da960390bb640a1d09b0a73bb60f70e61ae",
+  "source_sha256": "d656f4d5c1cc3443adeced5f284f962520140868bf01f053d60f6d96fc7120f1"
+}
