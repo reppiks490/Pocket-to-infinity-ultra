@@ -1,0 +1,34 @@
+{
+  "source_ref": "0b08ff0c316c5017cd9c28a2af072d222be0c8f0",
+  "original_ref": "897788daec378ae74ce9e62d4e58ece1ec530470",
+  "pins": [
+    {
+      "name": "booklet_coverage.py",
+      "sha256": "7690794923dbd9edb9f7c30b40864e7f3a41bd608778f0e7451a51dc27d7dcb1"
+    },
+    {
+      "name": "booklet_sheet_plan.py",
+      "sha256": "1b2ca8adf1c54b85adebe89cc75708f44cdb259cf3ea0d37426afb5291474c3b"
+    },
+    {
+      "name": "test_booklet_coverage.py",
+      "sha256": "72db6081a8b2eba5eb2df69e0c8896e02fe4db874e6f067a46f582f4fd33a53b"
+    },
+    {
+      "name": "example.json",
+      "sha256": "b08cf8bd329dce7fe593fc0389f6b81f6892301647d9c9304d946bfa2d680508"
+    },
+    {
+      "name": "example.expected.json",
+      "sha256": "ba03184ae809f33f6a09e54a52c6794bc218b155448752e6f259b5abd3758dd8"
+    }
+  ],
+  "runtime": "Python 3.12.16",
+  "red": "2 missing-key errors and 1 missing refusal from empty-return stub",
+  "green": "3 methods, mixed five original pages/three padding,256 original pages/64 sheets, empty record set, 4 refusals, exact repeat and reversed record order",
+  "commands": [
+    "python3 -m unittest test_booklet_coverage.py",
+    "python3 booklet_coverage.py < example.json"
+  ],
+  "scope": "Actual isolated logical placement and synthetic text coverage only; no physical print/PDF/installed host."
+}

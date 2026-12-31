@@ -1,0 +1,152 @@
+{
+  "pages": [
+    {
+      "codepoints": null,
+      "page": 1,
+      "source_sha256": null,
+      "state": "reported_null",
+      "utf8_bytes": null
+    },
+    {
+      "codepoints": 0,
+      "page": 2,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "state": "empty",
+      "utf8_bytes": 0
+    },
+    {
+      "codepoints": 1,
+      "page": 3,
+      "source_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068",
+      "state": "whitespace",
+      "utf8_bytes": 1
+    },
+    {
+      "codepoints": null,
+      "page": 4,
+      "source_sha256": null,
+      "state": "not_supplied",
+      "utf8_bytes": null
+    },
+    {
+      "codepoints": 1,
+      "page": 5,
+      "source_sha256": "31a8a7f6743a1a3251f422fc9dab996012a1b1e666437580388159fff14939a1",
+      "state": "text",
+      "utf8_bytes": 4
+    }
+  ],
+  "plan": {
+    "blank_pages": 3,
+    "csv": "sheet,front_left,front_right,back_left,back_right\n1,,1,2,\n2,,3,4,5\n",
+    "html": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Sample</title><body><h1>Sample</h1><p>Left-bound, outer-to-inner sheet order. Blank means padded page; printer settings and physical fit not verified.</p><table><caption>Logical booklet placement plan</caption><thead><tr><th scope=\"col\">Sheet</th><th scope=\"col\">Front Left</th><th scope=\"col\">Front Right</th><th scope=\"col\">Back Left</th><th scope=\"col\">Back Right</th></tr></thead><tbody><tr><td>1</td><td>Blank</td><td>1</td><td>2</td><td>Blank</td></tr><tr><td>2</td><td>Blank</td><td>3</td><td>4</td><td>5</td></tr></tbody></table></body></html>",
+    "html_sha256": "d4f0380dfcf41dc84b9814d51049c4baa90e5dcab1b31eb6fe48d805fe4af70b",
+    "padded_pages": 8,
+    "pages": 5,
+    "scope": "Logical placement only; no physical printing, PDF reorder, duplex settings or fit claims.",
+    "sheets": [
+      {
+        "back_left": 2,
+        "back_right": null,
+        "front_left": null,
+        "front_right": 1,
+        "sheet": 1
+      },
+      {
+        "back_left": 4,
+        "back_right": 5,
+        "front_left": null,
+        "front_right": 3,
+        "sheet": 2
+      }
+    ]
+  },
+  "scope": "Logical placement and caller-supplied text coverage only. Missing original record, null, empty, whitespace and padded blank are distinct. Digests verify supplied text bytes, not physical pages, printer fit or publication.",
+  "slots": [
+    {
+      "codepoints": null,
+      "page": null,
+      "position": "front_left",
+      "sheet": 1,
+      "source_sha256": null,
+      "state": "padding",
+      "utf8_bytes": null
+    },
+    {
+      "codepoints": null,
+      "page": 1,
+      "position": "front_right",
+      "sheet": 1,
+      "source_sha256": null,
+      "state": "reported_null",
+      "utf8_bytes": null
+    },
+    {
+      "codepoints": 0,
+      "page": 2,
+      "position": "back_left",
+      "sheet": 1,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "state": "empty",
+      "utf8_bytes": 0
+    },
+    {
+      "codepoints": null,
+      "page": null,
+      "position": "back_right",
+      "sheet": 1,
+      "source_sha256": null,
+      "state": "padding",
+      "utf8_bytes": null
+    },
+    {
+      "codepoints": null,
+      "page": null,
+      "position": "front_left",
+      "sheet": 2,
+      "source_sha256": null,
+      "state": "padding",
+      "utf8_bytes": null
+    },
+    {
+      "codepoints": 1,
+      "page": 3,
+      "position": "front_right",
+      "sheet": 2,
+      "source_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068",
+      "state": "whitespace",
+      "utf8_bytes": 1
+    },
+    {
+      "codepoints": null,
+      "page": 4,
+      "position": "back_left",
+      "sheet": 2,
+      "source_sha256": null,
+      "state": "not_supplied",
+      "utf8_bytes": null
+    },
+    {
+      "codepoints": 1,
+      "page": 5,
+      "position": "back_right",
+      "sheet": 2,
+      "source_sha256": "31a8a7f6743a1a3251f422fc9dab996012a1b1e666437580388159fff14939a1",
+      "state": "text",
+      "utf8_bytes": 4
+    }
+  ],
+  "summary": {
+    "empty": 1,
+    "non_null_fraction": "3/5",
+    "not_supplied": 1,
+    "original_pages": 5,
+    "padding": 3,
+    "reported_null": 1,
+    "supplied_fraction": "4/5",
+    "supplied_records": 4,
+    "text": 1,
+    "whitespace": 1
+  },
+  "title": "Sample"
+}
