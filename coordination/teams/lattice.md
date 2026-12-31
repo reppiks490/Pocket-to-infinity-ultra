@@ -400,3 +400,8 @@ No installed host, actual MCP invocation/browser/device, provider, live integrat
 ### 14:47 UTC exact detached byte custody
 - [L16-E #83](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/83#issuecomment-8257142310) `81c78e5019204e16ee7afb03cf6bdb1202d293e2`: actual D physical proof, 23 requested bytes/14 covered/9 withheld; contiguous exact digest only for proved fragments, incomplete range digest null, full covered explicit source checked against header, no hidden reconstruction or authority claim; 8/1 fresh remote replay.
 - **97 V3 published/remote-replayed, 1,119 distinct new methods/145 fixed CLI fixtures; cumulative 1,880/240.** L15-E branch advance under fresh replay, L17-E/L18-F approved exact publication pending, L20-A4 distinct cross-family composition claimed8257157405. Five exact private holds, no substitute write. No main/native/host/registry/deployment claim, integration lead review still open.
+
+
+### 14:48 UTC same-parent criterion turnover
+- [L15-E #147](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/147#issuecomment-8257168553) `c0f254440cda7d9a17af1db53efa6e258ae06618`: two actual pinned C receipts same respective physical source and same typed parent path; separate parent and document existential counts, identical margins with joint-parent0→1 and distinct-parent-only1→0, 12/1 fresh remote.
+- **98 V3 published/remote-replayed, 1,131 distinct new methods/146 fixed CLI fixtures; cumulative 1,892/241.** L17-E/L18-F exact scoped publication and replay underway; L20-A4 local claimed. Five exact held writes excluded. Independent lead adoption/review pending, no native/host/registry/deployment proof.
