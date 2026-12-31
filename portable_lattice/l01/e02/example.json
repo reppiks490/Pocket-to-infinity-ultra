@@ -1,0 +1,24 @@
+{
+  "after_jsonl": "{\"=SUM(1,2)\": 0, \"<script>alert(1)</script>\": \"\"}\n{\"=SUM(1,2)\": null, \"other\": \"SYNTHETIC_VALUE\"}\n{\"<script>alert(1)</script>\": false}\n{\"x\":1,\"x\":2}\n{\"nested\":[]}\n",
+  "before_jsonl": "{\"=SUM(1,2)\": 1, \"<script>alert(1)</script>\": null}\n",
+  "fields": [
+    {
+      "description": "Declared & <review>",
+      "name": "=SUM(1,2)",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "description": "Literal <b>field</b>",
+      "name": "<script>alert(1)</script>",
+      "required": false,
+      "type": "text"
+    },
+    {
+      "description": "Not observed yet",
+      "name": "never_seen",
+      "required": true,
+      "type": "boolean"
+    }
+  ]
+}
