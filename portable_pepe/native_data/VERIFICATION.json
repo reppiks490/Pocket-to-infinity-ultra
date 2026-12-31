@@ -1,26 +1,31 @@
 {
-  "base": "8df60c77b017c708180138edd2339f77657740dc",
-  "v1": "a95d82db1019157b0c17f49c13caba6b03be8b21",
+  "v2": "29d3c62e77c801692df01c6a90128938d8e7ed0e",
+  "base": "1c44278f273df40c881ad9a219ba23ff3cb35d93",
   "source_prs": [
-    208,
-    215,
-    218,
-    220
+    229,
+    230,
+    231,
+    232,
+    236,
+    238
   ],
-  "exact_source_replay": {
-    "positive": 412,
-    "refusals": 32
+  "source_review": {
+    "positive": 283,
+    "refusals": 45,
+    "additional_boundary_positive": 5,
+    "additional_boundary_refusals": 4
   },
-  "original_gateway_regression": {
+  "prior_gateway": {
     "positive": 104,
-    "refusals": 11
+    "refusals": 11,
+    "v2_new_positive": 10,
+    "v2_new_refusals": 10
   },
-  "new_gateway_actual": {
-    "positive_transport_calls": 10,
-    "refusals": 10
+  "native_v3_actual": {
+    "new_methods": 6,
+    "positive_transport_calls": 12,
+    "refusals": 12,
+    "fixed_methods": 15
   },
-  "fixed_methods": 9,
-  "new_methods": 5,
-  "runtime": "3.12.16",
-  "scope": "Direct pure local CLI and stdio; no provider connection, installed host activation or web route registration."
+  "scope": "Fixed local CLI/MCP, no installed host or web deployment."
 }
