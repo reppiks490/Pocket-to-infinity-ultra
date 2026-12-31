@@ -1,0 +1,76 @@
+[
+  {
+    "name": "sensor.allan",
+    "description": "Overlapping Allan deviation of supplied uniformly sampled numerical values across powers-of-two block sizes; offline numerical analysis only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 1024,
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          }
+        },
+        "sampleRate": {
+          "type": "number",
+          "minimum": 1e-06,
+          "maximum": 100000000.0
+        }
+      },
+      "required": [
+        "values",
+        "sampleRate"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sensor.triaxial",
+    "description": "Combine three supplied aligned numerical axes into magnitude and RMS summaries; offline numerical analysis only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 1024,
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          }
+        },
+        "y": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 1024,
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          }
+        },
+        "z": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 1024,
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          }
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
