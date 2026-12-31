@@ -1,0 +1,172 @@
+{
+  "base": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "scope": "standalone local IANA reference, no Pocket route invoked",
+  "python": "3.12.16",
+  "ianaVersion": "# version 2026c",
+  "zoneFileSHA256": {
+    "America/Chicago": "feba326ebe88eac20017a718748c46c68469a1e7f5e7716dcb8f1d43a6e6f686",
+    "Europe/Berlin": "5ee475f71a0fc1a32faeb849f8c39c6e7aa66d6d41ec742b97b3a7436b3b0701",
+    "Australia/Lord_Howe": "a323c5433991a963eb497b7da4d1d09848bf3ef5f5d64d9c9649f388e4bab9df",
+    "Pacific/Apia": "33740ab29ef943b1f55f769e13ff59a90962f5a12434209072d650e6c10abb4d"
+  },
+  "passCount": 15,
+  "failCount": 0,
+  "naiveGapNegativeControl": "2024-03-10T08:30:00+00:00",
+  "cases": [
+    {
+      "caseId": "S07-wall-0",
+      "zone": "America/Chicago",
+      "wall": "2024-03-10T02:30:00",
+      "expected": [],
+      "actual": [],
+      "policy": "reject gap; explicit disambiguation required for fold; unique accepted",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S07-wall-1",
+      "zone": "America/Chicago",
+      "wall": "2024-11-03T01:30:00",
+      "expected": [
+        "2024-11-03T06:30:00+00:00",
+        "2024-11-03T07:30:00+00:00"
+      ],
+      "actual": [
+        "2024-11-03T06:30:00+00:00",
+        "2024-11-03T07:30:00+00:00"
+      ],
+      "policy": "reject gap; explicit disambiguation required for fold; unique accepted",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S07-wall-2",
+      "zone": "America/Chicago",
+      "wall": "2024-03-10T03:00:00",
+      "expected": [
+        "2024-03-10T08:00:00+00:00"
+      ],
+      "actual": [
+        "2024-03-10T08:00:00+00:00"
+      ],
+      "policy": "reject gap; explicit disambiguation required for fold; unique accepted",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S07-wall-3",
+      "zone": "Europe/Berlin",
+      "wall": "2024-03-31T02:30:00",
+      "expected": [],
+      "actual": [],
+      "policy": "reject gap; explicit disambiguation required for fold; unique accepted",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S07-wall-4",
+      "zone": "Europe/Berlin",
+      "wall": "2024-10-27T02:30:00",
+      "expected": [
+        "2024-10-27T00:30:00+00:00",
+        "2024-10-27T01:30:00+00:00"
+      ],
+      "actual": [
+        "2024-10-27T00:30:00+00:00",
+        "2024-10-27T01:30:00+00:00"
+      ],
+      "policy": "reject gap; explicit disambiguation required for fold; unique accepted",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S07-wall-5",
+      "zone": "Australia/Lord_Howe",
+      "wall": "2024-10-06T02:15:00",
+      "expected": [],
+      "actual": [],
+      "policy": "reject gap; explicit disambiguation required for fold; unique accepted",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S07-wall-6",
+      "zone": "Australia/Lord_Howe",
+      "wall": "2024-04-07T01:45:00",
+      "expected": [
+        "2024-04-06T14:45:00+00:00",
+        "2024-04-06T15:15:00+00:00"
+      ],
+      "actual": [
+        "2024-04-06T14:45:00+00:00",
+        "2024-04-06T15:15:00+00:00"
+      ],
+      "policy": "reject gap; explicit disambiguation required for fold; unique accepted",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S07-wall-7",
+      "zone": "Pacific/Apia",
+      "wall": "2011-12-30T12:00:00",
+      "expected": [],
+      "actual": [],
+      "policy": "reject gap; explicit disambiguation required for fold; unique accepted",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S07-wall-8",
+      "zone": "Pacific/Apia",
+      "wall": "2011-12-31T00:00:00",
+      "expected": [
+        "2011-12-30T10:00:00+00:00"
+      ],
+      "actual": [
+        "2011-12-30T10:00:00+00:00"
+      ],
+      "policy": "reject gap; explicit disambiguation required for fold; unique accepted",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S07-day-0",
+      "zone": "America/Chicago",
+      "day": "2024-03-10",
+      "expectedHours": 23,
+      "actualHours": 23.0,
+      "result": "PASS"
+    },
+    {
+      "caseId": "S07-day-1",
+      "zone": "America/Chicago",
+      "day": "2024-11-03",
+      "expectedHours": 25,
+      "actualHours": 25.0,
+      "result": "PASS"
+    },
+    {
+      "caseId": "S07-day-2",
+      "zone": "Europe/Berlin",
+      "day": "2024-03-31",
+      "expectedHours": 23,
+      "actualHours": 23.0,
+      "result": "PASS"
+    },
+    {
+      "caseId": "S07-day-3",
+      "zone": "Europe/Berlin",
+      "day": "2024-10-27",
+      "expectedHours": 25,
+      "actualHours": 25.0,
+      "result": "PASS"
+    },
+    {
+      "caseId": "S07-day-4",
+      "zone": "Australia/Lord_Howe",
+      "day": "2024-10-06",
+      "expectedHours": 23.5,
+      "actualHours": 23.5,
+      "result": "PASS"
+    },
+    {
+      "caseId": "S07-day-5",
+      "zone": "Australia/Lord_Howe",
+      "day": "2024-04-07",
+      "expectedHours": 24.5,
+      "actualHours": 24.5,
+      "result": "PASS"
+    }
+  ]
+}
