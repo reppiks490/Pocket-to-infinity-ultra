@@ -24,6 +24,7 @@ def compact(raw):
     seg=d["segments"]
     if type(seg) is not list or not 1<=len(seg)<=129:raise ValueError("bad segments")
     total=covered=overlap=0;last=None;prior_ids=None
+    seen=set();closed=set()
     for row in seg:
         if type(row) is not dict or set(row)!={"start","end","days","ids"}:raise ValueError("bad segment")
         start,end=day(row["start"]),day(row["end"])
@@ -32,6 +33,11 @@ def compact(raw):
         ids=row["ids"]
         if type(ids) is not list or len(ids)>64 or any(type(i) is not str or not 1<=len(i)<=128 for i in ids):raise ValueError("invalid ID list")
         if ids!=sorted(set(ids)) or ids==prior_ids:raise ValueError("noncanonical repeated IDs or segment")
+        active=set(ids)
+        if active & closed:raise ValueError("span ID reappears after its interval ended")
+        seen.update(active)
+        if len(seen)>64:raise ValueError("receipt contains more than 64 distinct span IDs")
+        if prior_ids is not None:closed.update(set(prior_ids)-active)
         total+=dur;covered+=dur if ids else 0;overlap+=dur if len(ids)>1 else 0
         last=end;prior_ids=ids
     if (total,covered,overlap,total-covered)!=(d["days"],d["covered_days"],d["overlap_days"],d["uncovered_days"]):raise ValueError("incorrect summary")
