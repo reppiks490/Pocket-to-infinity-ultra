@@ -1,0 +1,108 @@
+{
+  "custody_request": {
+    "anchor": {
+      "entry_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sequence": 0
+    },
+    "entity_id": "synthetic-entity",
+    "expected_end": 4,
+    "segments": [
+      {
+        "chain": {
+          "anchor": {
+            "entry_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sequence": 0
+          },
+          "entity_id": "synthetic-entity",
+          "entries": [
+            {
+              "entry_sha256": "18f11f427f94c090b55ebe632f55519b5a4db078fb29087bb2178e18f50023b3",
+              "payload_base64": "c3ludGhldGljLXBheWxvYWQtMQ==",
+              "payload_sha256": "a537a3c691675dcd01560791fdb927be63d6f76090cddd184c73babf617090d2",
+              "previous_entry_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "revision_id": "private-revision-1",
+              "sequence": 1
+            },
+            {
+              "entry_sha256": "f887aaff240160c6ae88102bbc39cc4f4f3f61e0c827513989aa789823c3c891",
+              "payload_base64": "c3ludGhldGljLXBheWxvYWQtMg==",
+              "payload_sha256": "1de6f62e5aba7cbd87fdc9a306a9789a187a0b80b20a1a8667c09b0166ed0ab7",
+              "previous_entry_sha256": "18f11f427f94c090b55ebe632f55519b5a4db078fb29087bb2178e18f50023b3",
+              "revision_id": "private-revision-2",
+              "sequence": 2
+            }
+          ],
+          "expected_end": 2
+        },
+        "receipt_sha256": "3ee4d56288a2463647bd65a2112f02793fb51c0115069360a4d83805697d9381",
+        "segment_id": "copy-a"
+      },
+      {
+        "chain": {
+          "anchor": {
+            "entry_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sequence": 0
+          },
+          "entity_id": "synthetic-entity",
+          "entries": [
+            {
+              "entry_sha256": "18f11f427f94c090b55ebe632f55519b5a4db078fb29087bb2178e18f50023b3",
+              "payload_base64": "c3ludGhldGljLXBheWxvYWQtMQ==",
+              "payload_sha256": "a537a3c691675dcd01560791fdb927be63d6f76090cddd184c73babf617090d2",
+              "previous_entry_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "revision_id": "private-revision-1",
+              "sequence": 1
+            },
+            {
+              "entry_sha256": "f887aaff240160c6ae88102bbc39cc4f4f3f61e0c827513989aa789823c3c891",
+              "payload_base64": "c3ludGhldGljLXBheWxvYWQtMg==",
+              "payload_sha256": "1de6f62e5aba7cbd87fdc9a306a9789a187a0b80b20a1a8667c09b0166ed0ab7",
+              "previous_entry_sha256": "18f11f427f94c090b55ebe632f55519b5a4db078fb29087bb2178e18f50023b3",
+              "revision_id": "private-revision-2",
+              "sequence": 2
+            }
+          ],
+          "expected_end": 2
+        },
+        "receipt_sha256": "3ee4d56288a2463647bd65a2112f02793fb51c0115069360a4d83805697d9381",
+        "segment_id": "copy-b"
+      },
+      {
+        "chain": {
+          "anchor": {
+            "entry_sha256": "f887aaff240160c6ae88102bbc39cc4f4f3f61e0c827513989aa789823c3c891",
+            "sequence": 2
+          },
+          "entity_id": "synthetic-entity",
+          "entries": [
+            {
+              "entry_sha256": "da8e84c5f35c9245e830052af83d1819b3110752f5d95e0eeba37778120887af",
+              "payload_base64": "c3ludGhldGljLXBheWxvYWQtMw==",
+              "payload_sha256": "8bba37af1721ec8bf71d191bc7427050fcba9e7061f056cbba9c48b9f9d1b222",
+              "previous_entry_sha256": "f887aaff240160c6ae88102bbc39cc4f4f3f61e0c827513989aa789823c3c891",
+              "revision_id": "private-revision-3",
+              "sequence": 3
+            },
+            {
+              "entry_sha256": "0e880cd0fc0baefd0699957e7597f34ec3dd1e53fee2b1f5e29f13dc76ebfadd",
+              "payload_base64": "c3ludGhldGljLXBheWxvYWQtNA==",
+              "payload_sha256": "b78b2ce1b3782867c5cafa0f27a9b4cb98c129c959b231c48b79fbc2dd1e0c6a",
+              "previous_entry_sha256": "da8e84c5f35c9245e830052af83d1819b3110752f5d95e0eeba37778120887af",
+              "revision_id": "private-revision-4",
+              "sequence": 4
+            }
+          ],
+          "expected_end": 4
+        },
+        "receipt_sha256": "bdb1e2bc423c17291d2eeaad0d14034d1ea4bba1f096882b0554dbe8d9bcbe0e",
+        "segment_id": "tail"
+      }
+    ]
+  },
+  "nominated_segment_ids": [
+    "tail",
+    "copy-b",
+    "copy-a"
+  ],
+  "original_c_stdout_sha256": "c34b2a0b4cc4b45cfab3367c5b09e917b68ca3a7a6e378f89c39daaecd30aeff"
+}
