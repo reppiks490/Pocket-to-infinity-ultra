@@ -1,0 +1,240 @@
+{
+  "cases": [
+    {
+      "actual": "task_id,workdays,predecessors,earliest_start,earliest_last_workday,latest_start,latest_last_workday,slack_workdays\nA,1,,2024-02-28,2024-02-28,2024-02-28,2024-02-28,0\nJoin,2,A;Z,2024-02-29,2024-03-04,2024-02-29,2024-03-04,0\nQ,1,,2024-02-28,2024-02-28,2024-03-04,2024-03-04,2\nZ,1,,2024-02-28,2024-02-28,2024-02-28,2024-02-28,0\n",
+      "expected": "task_id,workdays,predecessors,earliest_start,earliest_last_workday,latest_start,latest_last_workday,slack_workdays\nA,1,,2024-02-28,2024-02-28,2024-02-28,2024-02-28,0\nJoin,2,A;Z,2024-02-29,2024-03-04,2024-02-29,2024-03-04,0\nQ,1,,2024-02-28,2024-02-28,2024-03-04,2024-03-04,2\nZ,1,,2024-02-28,2024-02-28,2024-02-28,2024-02-28,0\n",
+      "id": "exact-csv",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "Z",
+            "predecessors": []
+          },
+          {
+            "days": 2,
+            "id": "Join",
+            "predecessors": [
+              "Z",
+              "A"
+            ]
+          },
+          {
+            "days": 1,
+            "id": "Q",
+            "predecessors": []
+          },
+          {
+            "days": 1,
+            "id": "A",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": "task_id,workdays,predecessors,earliest_start,earliest_last_workday,latest_start,latest_last_workday,slack_workdays\nA,1,,2024-02-28,2024-02-28,2024-02-28,2024-02-28,0\nJoin,2,A;Z,2024-02-29,2024-03-04,2024-02-29,2024-03-04,0\nQ,1,,2024-02-28,2024-02-28,2024-03-04,2024-03-04,2\nZ,1,,2024-02-28,2024-02-28,2024-02-28,2024-02-28,0\n",
+      "expected": "task_id,workdays,predecessors,earliest_start,earliest_last_workday,latest_start,latest_last_workday,slack_workdays\nA,1,,2024-02-28,2024-02-28,2024-02-28,2024-02-28,0\nJoin,2,A;Z,2024-02-29,2024-03-04,2024-02-29,2024-03-04,0\nQ,1,,2024-02-28,2024-02-28,2024-03-04,2024-03-04,2\nZ,1,,2024-02-28,2024-02-28,2024-02-28,2024-02-28,0\n",
+      "id": "reverse-row-dependency-order",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A",
+            "predecessors": []
+          },
+          {
+            "days": 1,
+            "id": "Q",
+            "predecessors": []
+          },
+          {
+            "days": 2,
+            "id": "Join",
+            "predecessors": [
+              "A",
+              "Z"
+            ]
+          },
+          {
+            "days": 1,
+            "id": "Z",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": "task_id,workdays,predecessors,earliest_start,earliest_last_workday,latest_start,latest_last_workday,slack_workdays\nAbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,1,,2024-02-28,2024-02-28,2024-02-28,2024-02-28,0\n",
+      "expected": "task_id,workdays,predecessors,earliest_start,earliest_last_workday,latest_start,latest_last_workday,slack_workdays\nAbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,1,,2024-02-28,2024-02-28,2024-02-28,2024-02-28,0\n",
+      "id": "max-literal-id",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "Abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": "invalid or duplicate task ID",
+      "expected": "invalid or duplicate task ID",
+      "id": "comma-id",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A,B",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid or duplicate task ID",
+      "expected": "invalid or duplicate task ID",
+      "id": "semicolon-id",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A;B",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid or duplicate task ID",
+      "expected": "invalid or duplicate task ID",
+      "id": "newline-id",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A\nB",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid or duplicate task ID",
+      "expected": "invalid or duplicate task ID",
+      "id": "overlength-id",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "Abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "refused_as_expected"
+    }
+  ],
+  "grade": "actual isolated",
+  "limitations": "Restricted ASCII task IDs, exact UTF-8/LF CSV for supplied calendar only. No active content, spreadsheet application, calendar writes, resource guarantees or deployed host.",
+  "negative_control": {
+    "detected": true,
+    "expected_row_width": 8,
+    "wrong_row_width": 7
+  },
+  "runtime": "3.12.16",
+  "source_commit": "985b44ab54d5df85b2e2cb5daa979f5ab4a6652f",
+  "source_path": "portable_pepe/p06/business_day_plan/business_day_plan.py",
+  "source_sha256": "7ae53b0ae490f05b843deb6023115f988a7e3138eac60c57d2eaf3163eae1940"
+}
