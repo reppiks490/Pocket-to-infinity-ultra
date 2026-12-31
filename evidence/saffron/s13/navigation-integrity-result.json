@@ -1,0 +1,161 @@
+{
+  "grade": "actual isolated",
+  "sources": [
+    {
+      "path": "portable_alpha_quarry/v2/aq12/manual.py",
+      "ref": "d8f2a7efdb018fd22e939f48a075817a200681e3",
+      "sha256": "043f03924c02fa280b9fcdc6560924974e931afba703f305cb19ebb8570b7b53"
+    },
+    {
+      "path": "portable_alpha_quarry/v2/aq12/navigation_audit/navigation_audit.py",
+      "ref": "d8f2a7efdb018fd22e939f48a075817a200681e3",
+      "sha256": "0b52e3dad09525eb596a50c5e649c02333f60035dd39c7fef3a75a9f4bfe6425"
+    },
+    {
+      "path": "evidence/saffron/s13/manual-depth-result.json",
+      "ref": "dec3680dfa583d00e5b1a4f5fc4d10093682d338",
+      "sha256": "0e81049b901b867529a48ec255f2f3a749231292402d3991274772810840fcb7"
+    }
+  ],
+  "python": "3.12.16",
+  "command": "python3 -B verify-navigation-integrity.py > navigation-integrity-result.json",
+  "cases": [
+    {
+      "id": "original-deep-manual",
+      "input": {
+        "title": "Résumé — 測定",
+        "sections": [
+          {
+            "id": "root",
+            "title": "Café",
+            "level": 1,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "向こう",
+                "target": "leaf"
+              }
+            ]
+          },
+          {
+            "id": "a",
+            "title": "Café",
+            "level": 2,
+            "blocks": []
+          },
+          {
+            "id": "b",
+            "title": "Café",
+            "level": 3,
+            "blocks": [
+              {
+                "type": "bullets",
+                "items": [
+                  "α & β",
+                  "零",
+                  "🙂"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "leaf",
+            "title": "測定",
+            "level": 4,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "Self",
+                "target": "leaf"
+              },
+              {
+                "type": "reference",
+                "label": "Back",
+                "target": "root"
+              }
+            ]
+          },
+          {
+            "id": "sibling",
+            "title": "測定",
+            "level": 2,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "Missing",
+                "target": "absent"
+              }
+            ]
+          },
+          {
+            "id": "last",
+            "title": "Café",
+            "level": 1,
+            "blocks": []
+          }
+        ]
+      },
+      "reused": true,
+      "expected": true,
+      "actual": true,
+      "html_sha256": "638165b8e1a0293babc03521d0e272d152de730da0affd109ba55cf78dbf3434",
+      "status": "PASS"
+    },
+    {
+      "id": "missing-resolved-link",
+      "input": {
+        "original_receipt": "PR275",
+        "replace_literal": "<a href=\"#s-leaf\">向こう</a>",
+        "with_literal": "向こう"
+      },
+      "expected": "compiler_navigation",
+      "actual": "compiler_navigation",
+      "html_sha256": "4e2932e428170c5cc82df520e9ad81719212bb92e09539aa934621d80aa4e0d2",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "wrong-heading-level",
+      "input": {
+        "original_receipt": "PR275",
+        "replace_literal": "<h5 id=\"s-leaf\">測定</h5>",
+        "with_literal": "<h4 id=\"s-leaf\">測定</h4>"
+      },
+      "expected": "compiler_navigation",
+      "actual": "compiler_navigation",
+      "html_sha256": "98721e25530ca0ab50cfde0b524e4676f0ad95b8352771a55b7a187d0aec6827",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "duplicate-heading-id",
+      "input": {
+        "original_receipt": "PR275",
+        "replace_literal": "<h3 id=\"s-sibling\">測定</h3>",
+        "with_literal": "<h3 id=\"s-a\">測定</h3>"
+      },
+      "expected": "compiler_navigation",
+      "actual": "compiler_navigation",
+      "html_sha256": "7a288ed6ce1bad26448399bcd305af753544d3bbcbb5a16b2fc9aaecac489348",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "duplicate-reference-link",
+      "input": {
+        "original_receipt": "PR275",
+        "replace_literal": "<a href=\"#s-root\">Back</a>",
+        "with_literal": "<a href=\"#s-root\">Back</a><a href=\"#s-root\">Back</a>"
+      },
+      "expected": "compiler_navigation",
+      "actual": "compiler_navigation",
+      "html_sha256": "fa2bcbf52f10dacaa616d95259a63448079d13a59996b73c75cc37047022ced0",
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "positive": 1,
+    "refusals": 4
+  },
+  "negative_control": "four inert markup corruption controls refused",
+  "limits": "Direct reviewed compile_manual and verify_navigation functions only; wrapper load_compiler/exec, arbitrary markup, browser, screen reader, native render and deployment not run."
+}
