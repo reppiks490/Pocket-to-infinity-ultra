@@ -1,0 +1,50 @@
+{
+  "base": "9ff5eae3e0fcb0f31b5b60456a3ae307fa50edf0",
+  "limitations": [
+    "not integrated",
+    "no existence or registration verification",
+    "no live resolver call",
+    "Windows/macOS not tested"
+  ],
+  "mission": "AQ02",
+  "source_files": [
+    {
+      "path": "README.md",
+      "sha256": "ce0870d3ee08f5a81fc6eef786f26ee87bf386f46956f491ff610673769f7ebc",
+      "size_bytes": 4205
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "5bc2fef5b0c20bfebc0be4b2a79eb7c08eb3c9c698d534696e73bf2d695c40d2",
+      "size_bytes": 1361
+    },
+    {
+      "path": "normalize_doi.py",
+      "sha256": "538459cd2cda2749c8302ff96efd5dbd8a552a60703fd085fa02376b9fb3a28e",
+      "size_bytes": 4056
+    },
+    {
+      "path": "test_aq02.py",
+      "sha256": "013bc500011bb01a7ce7a7909898f43e09b07096e37bcf0c49494091fd45d7ea",
+      "size_bytes": 2965
+    },
+    {
+      "path": "cases.json",
+      "sha256": "bb6fb5b9140eef76ffd6f18d4f81b94ea4295be851d4fa71fd53da2187d5e836",
+      "size_bytes": 2138
+    }
+  ],
+  "team": "Alpha-Quarry",
+  "tests": {
+    "ascii_symbol_rows": 93,
+    "ascii_url_roundtrip_rows": 93,
+    "command": "python3 -I -B test_aq02.py -v",
+    "exact_batch_limit": 1000,
+    "fixed_rows": 34,
+    "malformed_requests": 5,
+    "methods": 6,
+    "positive_roundtrip_rows": 14,
+    "python": "3.12.16",
+    "status": "passed_local"
+  }
+}
