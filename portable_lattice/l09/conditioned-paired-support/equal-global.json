@@ -1,0 +1,201 @@
+{
+  "condition": {
+    "both_overload_duration_max": "100",
+    "both_overload_duration_min": "0",
+    "left_common_deficit_max": "1",
+    "left_common_deficit_min": "1",
+    "right_common_deficit_max": "100",
+    "right_common_deficit_min": "0"
+  },
+  "paired_receipt_sha256": "9c3a239834d05ad01fa1b73794c2da75d8c33b7baf534ee1baee289baa4c5d9b",
+  "paired_request": {
+    "left": {
+      "run_receipt_sha256": "355f70d42833ca988eac1f9766f2ad8cbc31b20906a61951aeb4b37127bdb61b",
+      "run_request": {
+        "local_receipt_sha256": "086451492b4276f8b91e4f051c6b5868ffb8395c4ad83b5a0794758ba3b46b60",
+        "local_request": {
+          "coupled_receipt_sha256": "71f41e348f74cc4069f7859ab9e71ff025266dc5ff82d75b735b718222f6d444",
+          "coupled_request": {
+            "binding_sha256": "ae57d530ab35151ae717455b571d2f4e85977957f7c9d9f3b5bcdea1e05dee57",
+            "choices": [
+              {
+                "schedule_ordinal": 0,
+                "values": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "schedule_ordinal": 1,
+                "values": [
+                  0,
+                  2
+                ]
+              }
+            ],
+            "receipt_sha256": "6767c57e918b7eb4194c94d2e9a90a1bd4375a92991f6d65071d69d2102e95e0",
+            "request": {
+              "intervals": [
+                {
+                  "end": 2,
+                  "id": "a",
+                  "start": 0,
+                  "weight": 1
+                }
+              ],
+              "schedule": [
+                {
+                  "end": 1,
+                  "max_capacity": 2,
+                  "min_capacity": 0,
+                  "start": 0
+                },
+                {
+                  "end": 2,
+                  "max_capacity": 2,
+                  "min_capacity": 0,
+                  "start": 1
+                }
+              ],
+              "window": [
+                0,
+                2
+              ]
+            },
+            "rules": [
+              {
+                "kind": "budget",
+                "max_unit_time": "2",
+                "min_unit_time": "2",
+                "ordinals": [
+                  0,
+                  1
+                ]
+              }
+            ],
+            "units": {
+              "demand": "load",
+              "duration": "unit"
+            }
+          },
+          "nominated_ordinals": []
+        }
+      }
+    },
+    "pair_rules": [
+      {
+        "allowed_pairs": [
+          {
+            "left_capacity": 0,
+            "right_capacity": 0
+          },
+          {
+            "left_capacity": 2,
+            "right_capacity": 2
+          }
+        ],
+        "left_ordinal": 0,
+        "right_ordinal": 0
+      },
+      {
+        "allowed_pairs": [
+          {
+            "left_capacity": 0,
+            "right_capacity": 0
+          },
+          {
+            "left_capacity": 2,
+            "right_capacity": 2
+          }
+        ],
+        "left_ordinal": 1,
+        "right_ordinal": 1
+      }
+    ],
+    "right": {
+      "run_receipt_sha256": "355f70d42833ca988eac1f9766f2ad8cbc31b20906a61951aeb4b37127bdb61b",
+      "run_request": {
+        "local_receipt_sha256": "086451492b4276f8b91e4f051c6b5868ffb8395c4ad83b5a0794758ba3b46b60",
+        "local_request": {
+          "coupled_receipt_sha256": "71f41e348f74cc4069f7859ab9e71ff025266dc5ff82d75b735b718222f6d444",
+          "coupled_request": {
+            "binding_sha256": "ae57d530ab35151ae717455b571d2f4e85977957f7c9d9f3b5bcdea1e05dee57",
+            "choices": [
+              {
+                "schedule_ordinal": 0,
+                "values": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "schedule_ordinal": 1,
+                "values": [
+                  0,
+                  2
+                ]
+              }
+            ],
+            "receipt_sha256": "6767c57e918b7eb4194c94d2e9a90a1bd4375a92991f6d65071d69d2102e95e0",
+            "request": {
+              "intervals": [
+                {
+                  "end": 2,
+                  "id": "a",
+                  "start": 0,
+                  "weight": 1
+                }
+              ],
+              "schedule": [
+                {
+                  "end": 1,
+                  "max_capacity": 2,
+                  "min_capacity": 0,
+                  "start": 0
+                },
+                {
+                  "end": 2,
+                  "max_capacity": 2,
+                  "min_capacity": 0,
+                  "start": 1
+                }
+              ],
+              "window": [
+                0,
+                2
+              ]
+            },
+            "rules": [
+              {
+                "kind": "budget",
+                "max_unit_time": "2",
+                "min_unit_time": "2",
+                "ordinals": [
+                  0,
+                  1
+                ]
+              }
+            ],
+            "units": {
+              "demand": "load",
+              "duration": "unit"
+            }
+          },
+          "nominated_ordinals": []
+        }
+      }
+    }
+  },
+  "subintervals": [
+    {
+      "end": 1,
+      "id": "0",
+      "start": 0
+    },
+    {
+      "end": 2,
+      "id": "1",
+      "start": 1
+    }
+  ]
+}
