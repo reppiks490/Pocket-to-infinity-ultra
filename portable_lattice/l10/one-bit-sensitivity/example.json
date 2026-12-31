@@ -1,0 +1,101 @@
+{
+  "joint_request": {
+    "coupled_request": {
+      "roster_ids": [
+        "private-fixed-a",
+        "private-fixed-b",
+        "private-a",
+        "private-b"
+      ],
+      "shared_unknown_ids": [
+        "private-a",
+        "private-b"
+      ],
+      "waves": [
+        {
+          "records": [
+            {
+              "eligibility": "eligible",
+              "id": "private-fixed-a",
+              "invited": true,
+              "response_status": "complete"
+            },
+            {
+              "eligibility": "eligible",
+              "id": "private-fixed-b",
+              "invited": true,
+              "response_status": "none"
+            },
+            {
+              "eligibility": "unknown",
+              "id": "private-a",
+              "invited": true,
+              "response_status": "complete"
+            },
+            {
+              "eligibility": "unknown",
+              "id": "private-b",
+              "invited": true,
+              "response_status": "none"
+            }
+          ],
+          "wave_id": "before"
+        },
+        {
+          "records": [
+            {
+              "eligibility": "eligible",
+              "id": "private-fixed-a",
+              "invited": true,
+              "response_status": "complete"
+            },
+            {
+              "eligibility": "eligible",
+              "id": "private-fixed-b",
+              "invited": true,
+              "response_status": "none"
+            },
+            {
+              "eligibility": "unknown",
+              "id": "private-a",
+              "invited": true,
+              "response_status": "complete"
+            },
+            {
+              "eligibility": "unknown",
+              "id": "private-b",
+              "invited": true,
+              "response_status": "none"
+            }
+          ],
+          "wave_id": "after"
+        }
+      ]
+    },
+    "metrics": [
+      {
+        "constraints": [
+          {
+            "op": "==",
+            "target": "before_rate",
+            "value": "1/2"
+          }
+        ],
+        "metric": "invited_eligible_complete",
+        "receipt_sha256": "799e72db80b68ad2c726e599eecc733173cd596aef44922fe9f20cb3606cf63e"
+      },
+      {
+        "constraints": [
+          {
+            "op": ">=",
+            "target": "after_rate",
+            "value": "0"
+          }
+        ],
+        "metric": "eligible_nonexcluded_recorded_response",
+        "receipt_sha256": "694a6cfe9916cc51f810c8083de280af26743c09aab2e7d69d8de9f58653dce8"
+      }
+    ]
+  },
+  "joint_stdout_sha256": "d13ad8239f6ca191e415c55206b6d6bc6b6798955347a6ed8bccb4b135724ffd"
+}
