@@ -1,0 +1,151 @@
+{
+  "target_commit": "59751186ece5a3084fb81cda3314be32c80d35bb",
+  "target_sha256": "e5903684e0fc25c7fe8b2cbcc3076216cc2240eb260fb3d3472448b55aa11ac2",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "scope": "silence only; target consumes separately derived duration not audio content, no playback",
+  "cases": [
+    {
+      "id": "short-stereo",
+      "input": {
+        "rate": "24",
+        "unit": "seconds",
+        "rounding": "nearest_even",
+        "segments": [
+          {
+            "id": "short-stereo",
+            "start": "0",
+            "end": "1/100"
+          }
+        ]
+      },
+      "wave_sha256": "94988ef93524fb8b65c1884f413729ae71b526e694d63aca79adf27e27b02222",
+      "wave_bytes": 1964,
+      "expected": {
+        "duration": "1/100",
+        "sample_frames": 480,
+        "channels": 2,
+        "bytes_per_sample": 2,
+        "end_frame": 0,
+        "residual": "-1/100"
+      },
+      "actual": {
+        "duration": "1/100",
+        "sample_frames": 480,
+        "channels": 2,
+        "bytes_per_sample": 2,
+        "end_frame": 0,
+        "residual": "-1/100"
+      },
+      "pass_": true
+    },
+    {
+      "id": "fractional-frame",
+      "input": {
+        "rate": "30000/1001",
+        "unit": "seconds",
+        "rounding": "nearest_even",
+        "segments": [
+          {
+            "id": "fractional-frame",
+            "start": "0",
+            "end": "1001/48000"
+          }
+        ]
+      },
+      "wave_sha256": "07648c7ee12c86d25a311c45639f683bc6de3b3d7eddf3e619606bd6b58afa70",
+      "wave_bytes": 2046,
+      "expected": {
+        "duration": "1001/48000",
+        "sample_frames": 1001,
+        "channels": 1,
+        "bytes_per_sample": 2,
+        "end_frame": 1,
+        "residual": "1001/80000"
+      },
+      "actual": {
+        "duration": "1001/48000",
+        "sample_frames": 1001,
+        "channels": 1,
+        "bytes_per_sample": 2,
+        "end_frame": 1,
+        "residual": "1001/80000"
+      },
+      "pass_": true
+    },
+    {
+      "id": "half-frame-tie",
+      "input": {
+        "rate": "24",
+        "unit": "seconds",
+        "rounding": "nearest_even",
+        "segments": [
+          {
+            "id": "half-frame-tie",
+            "start": "0",
+            "end": "1/48"
+          }
+        ]
+      },
+      "wave_sha256": "d5694f0b1ce0cb374e5c82a5302b72c434d8f66dcdc819d6f916bc3f3e274b45",
+      "wave_bytes": 4044,
+      "expected": {
+        "duration": "1/48",
+        "sample_frames": 1000,
+        "channels": 2,
+        "bytes_per_sample": 2,
+        "end_frame": 0,
+        "residual": "-1/48"
+      },
+      "actual": {
+        "duration": "1/48",
+        "sample_frames": 1000,
+        "channels": 2,
+        "bytes_per_sample": 2,
+        "end_frame": 0,
+        "residual": "-1/48"
+      },
+      "pass_": true
+    },
+    {
+      "id": "exact-frame",
+      "input": {
+        "rate": "30",
+        "unit": "seconds",
+        "rounding": "nearest_even",
+        "segments": [
+          {
+            "id": "exact-frame",
+            "start": "0",
+            "end": "1/30"
+          }
+        ]
+      },
+      "wave_sha256": "e648e63077f58d77f9cca4808c135bba9ab74373d29f7ded44af58f09751fe31",
+      "wave_bytes": 1514,
+      "expected": {
+        "duration": "1/30",
+        "sample_frames": 1470,
+        "channels": 1,
+        "bytes_per_sample": 1,
+        "end_frame": 1,
+        "residual": "0"
+      },
+      "actual": {
+        "duration": "1/30",
+        "sample_frames": 1470,
+        "channels": 1,
+        "bytes_per_sample": 1,
+        "end_frame": 1,
+        "residual": "0"
+      },
+      "pass_": true
+    },
+    {
+      "id": "raw-audio-sample-rate-outside-target-contract",
+      "expected": "rate",
+      "actual": "rate",
+      "pass_": true
+    }
+  ],
+  "passed": 5
+}
