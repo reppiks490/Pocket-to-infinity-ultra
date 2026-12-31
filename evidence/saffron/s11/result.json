@@ -1,0 +1,407 @@
+{
+  "base": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "scope": "Saffron-specific synthetic structural guard; not authenticity or artifact verification",
+  "python": "3.12.16",
+  "passCount": 14,
+  "failCount": 0,
+  "cases": [
+    {
+      "caseId": "good",
+      "packet": {
+        "source": "synthetic/fixture",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2026-12-31T03:50:00Z",
+        "grade": "actual-isolated",
+        "method": "fixed oracle",
+        "counterevidence": "wrong denominator fails",
+        "limitations": "one synthetic case only",
+        "artifact_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "cases": [
+          {
+            "id": "x",
+            "status": "PASS"
+          },
+          {
+            "id": "y",
+            "status": "NOT_RUN"
+          }
+        ],
+        "claim": "target-executed"
+      },
+      "expected": "OK",
+      "actual": "OK",
+      "summary": {
+        "case_count": 2,
+        "passed": 1,
+        "failed": 0,
+        "refused": 0,
+        "not_run": 1
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "wrong-pin",
+      "packet": {
+        "source": "synthetic/fixture",
+        "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "as_of": "2026-12-31T03:50:00Z",
+        "grade": "actual-isolated",
+        "method": "fixed oracle",
+        "counterevidence": "wrong denominator fails",
+        "limitations": "one synthetic case only",
+        "artifact_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "cases": [
+          {
+            "id": "x",
+            "status": "PASS"
+          },
+          {
+            "id": "y",
+            "status": "NOT_RUN"
+          }
+        ],
+        "claim": "target-executed"
+      },
+      "expected": "PIN_MISMATCH",
+      "actual": "PIN_MISMATCH",
+      "summary": null,
+      "result": "PASS"
+    },
+    {
+      "caseId": "short-hash",
+      "packet": {
+        "source": "synthetic/fixture",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2026-12-31T03:50:00Z",
+        "grade": "actual-isolated",
+        "method": "fixed oracle",
+        "counterevidence": "wrong denominator fails",
+        "limitations": "one synthetic case only",
+        "artifact_sha256": "00",
+        "cases": [
+          {
+            "id": "x",
+            "status": "PASS"
+          },
+          {
+            "id": "y",
+            "status": "NOT_RUN"
+          }
+        ],
+        "claim": "target-executed"
+      },
+      "expected": "HASH_FORMAT",
+      "actual": "HASH_FORMAT",
+      "summary": null,
+      "result": "PASS"
+    },
+    {
+      "caseId": "stale",
+      "packet": {
+        "source": "synthetic/fixture",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2026-12-31T03:00:00Z",
+        "grade": "actual-isolated",
+        "method": "fixed oracle",
+        "counterevidence": "wrong denominator fails",
+        "limitations": "one synthetic case only",
+        "artifact_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "cases": [
+          {
+            "id": "x",
+            "status": "PASS"
+          },
+          {
+            "id": "y",
+            "status": "NOT_RUN"
+          }
+        ],
+        "claim": "target-executed"
+      },
+      "expected": "FRESHNESS",
+      "actual": "FRESHNESS",
+      "summary": null,
+      "result": "PASS"
+    },
+    {
+      "caseId": "future",
+      "packet": {
+        "source": "synthetic/fixture",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2026-12-31T04:00:01Z",
+        "grade": "actual-isolated",
+        "method": "fixed oracle",
+        "counterevidence": "wrong denominator fails",
+        "limitations": "one synthetic case only",
+        "artifact_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "cases": [
+          {
+            "id": "x",
+            "status": "PASS"
+          },
+          {
+            "id": "y",
+            "status": "NOT_RUN"
+          }
+        ],
+        "claim": "target-executed"
+      },
+      "expected": "FRESHNESS",
+      "actual": "FRESHNESS",
+      "summary": null,
+      "result": "PASS"
+    },
+    {
+      "caseId": "naive-time",
+      "packet": {
+        "source": "synthetic/fixture",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2026-12-31T03:50:00",
+        "grade": "actual-isolated",
+        "method": "fixed oracle",
+        "counterevidence": "wrong denominator fails",
+        "limitations": "one synthetic case only",
+        "artifact_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "cases": [
+          {
+            "id": "x",
+            "status": "PASS"
+          },
+          {
+            "id": "y",
+            "status": "NOT_RUN"
+          }
+        ],
+        "claim": "target-executed"
+      },
+      "expected": "UTC_REQUIRED",
+      "actual": "UTC_REQUIRED",
+      "summary": null,
+      "result": "PASS"
+    },
+    {
+      "caseId": "missing-counterevidence",
+      "packet": {
+        "source": "synthetic/fixture",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2026-12-31T03:50:00Z",
+        "grade": "actual-isolated",
+        "method": "fixed oracle",
+        "counterevidence": "",
+        "limitations": "one synthetic case only",
+        "artifact_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "cases": [
+          {
+            "id": "x",
+            "status": "PASS"
+          },
+          {
+            "id": "y",
+            "status": "NOT_RUN"
+          }
+        ],
+        "claim": "target-executed"
+      },
+      "expected": "REQUIRED_TEXT",
+      "actual": "REQUIRED_TEXT",
+      "summary": null,
+      "result": "PASS"
+    },
+    {
+      "caseId": "duplicate",
+      "packet": {
+        "source": "synthetic/fixture",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2026-12-31T03:50:00Z",
+        "grade": "actual-isolated",
+        "method": "fixed oracle",
+        "counterevidence": "wrong denominator fails",
+        "limitations": "one synthetic case only",
+        "artifact_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "cases": [
+          {
+            "id": "x",
+            "status": "PASS"
+          },
+          {
+            "id": "x",
+            "status": "FAIL"
+          }
+        ],
+        "claim": "target-executed"
+      },
+      "expected": "CASES",
+      "actual": "CASES",
+      "summary": null,
+      "result": "PASS"
+    },
+    {
+      "caseId": "source-overclaim",
+      "packet": {
+        "source": "synthetic/fixture",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2026-12-31T03:50:00Z",
+        "grade": "source-only",
+        "method": "fixed oracle",
+        "counterevidence": "wrong denominator fails",
+        "limitations": "one synthetic case only",
+        "artifact_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "cases": [
+          {
+            "id": "x",
+            "status": "PASS"
+          },
+          {
+            "id": "y",
+            "status": "NOT_RUN"
+          }
+        ],
+        "claim": "target-executed"
+      },
+      "expected": "CLAIM_GRADE",
+      "actual": "CLAIM_GRADE",
+      "summary": null,
+      "result": "PASS"
+    },
+    {
+      "caseId": "source-fake-pass",
+      "packet": {
+        "source": "synthetic/fixture",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2026-12-31T03:50:00Z",
+        "grade": "source-only",
+        "method": "fixed oracle",
+        "counterevidence": "wrong denominator fails",
+        "limitations": "one synthetic case only",
+        "artifact_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "cases": [
+          {
+            "id": "x",
+            "status": "PASS"
+          },
+          {
+            "id": "y",
+            "status": "NOT_RUN"
+          }
+        ],
+        "claim": "source-only"
+      },
+      "expected": "SOURCE_ONLY_EXECUTION",
+      "actual": "SOURCE_ONLY_EXECUTION",
+      "summary": null,
+      "result": "PASS"
+    },
+    {
+      "caseId": "fixture-overclaim",
+      "packet": {
+        "source": "synthetic/fixture",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2026-12-31T03:50:00Z",
+        "grade": "standalone-fixture",
+        "method": "fixed oracle",
+        "counterevidence": "wrong denominator fails",
+        "limitations": "one synthetic case only",
+        "artifact_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "cases": [
+          {
+            "id": "x",
+            "status": "PASS"
+          },
+          {
+            "id": "y",
+            "status": "NOT_RUN"
+          }
+        ],
+        "claim": "target-executed"
+      },
+      "expected": "CLAIM_GRADE",
+      "actual": "CLAIM_GRADE",
+      "summary": null,
+      "result": "PASS"
+    },
+    {
+      "caseId": "no-execution",
+      "packet": {
+        "source": "synthetic/fixture",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2026-12-31T03:50:00Z",
+        "grade": "actual-isolated",
+        "method": "fixed oracle",
+        "counterevidence": "wrong denominator fails",
+        "limitations": "one synthetic case only",
+        "artifact_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "cases": [
+          {
+            "id": "y",
+            "status": "NOT_RUN"
+          }
+        ],
+        "claim": "target-executed"
+      },
+      "expected": "NO_EXECUTION",
+      "actual": "NO_EXECUTION",
+      "summary": null,
+      "result": "PASS"
+    },
+    {
+      "caseId": "retained-negative",
+      "packet": {
+        "source": "synthetic/fixture",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2026-12-31T03:50:00Z",
+        "grade": "actual-isolated",
+        "method": "fixed oracle",
+        "counterevidence": "wrong denominator fails",
+        "limitations": "one synthetic case only",
+        "artifact_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "cases": [
+          {
+            "id": "z",
+            "status": "FAIL"
+          }
+        ],
+        "claim": "target-executed"
+      },
+      "expected": "OK",
+      "actual": "OK",
+      "summary": {
+        "case_count": 1,
+        "passed": 0,
+        "failed": 1,
+        "refused": 0,
+        "not_run": 0
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "source-only-honest",
+      "packet": {
+        "source": "synthetic/fixture",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2026-12-31T03:50:00Z",
+        "grade": "source-only",
+        "method": "fixed oracle",
+        "counterevidence": "wrong denominator fails",
+        "limitations": "one synthetic case only",
+        "artifact_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "cases": [
+          {
+            "id": "z",
+            "status": "NOT_RUN"
+          }
+        ],
+        "claim": "source-only"
+      },
+      "expected": "OK",
+      "actual": "OK",
+      "summary": {
+        "case_count": 1,
+        "passed": 0,
+        "failed": 0,
+        "refused": 0,
+        "not_run": 1
+      },
+      "result": "PASS"
+    }
+  ]
+}
