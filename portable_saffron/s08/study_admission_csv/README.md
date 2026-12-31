@@ -1,0 +1,3 @@
+# Study admission diagnostic CSV
+This canonical typed UTF-8/CRLF summary composes the exact S03 diagnostic. It has 11 columns, 28 metadata rows and up to 1000 explicit ID rows. Cells use s: text, i: integer, b: boolean, n: absent field. Source values are not emitted; SHA-256 does not anonymize low-entropy values. Eligible fraction uses the original union IDs, not only overlap. No ID inference, imputation or native import.
+Run python3 -m unittest test_admission_csv.py, then python3 admission_csv.py < example.json. The sample has 5 record rows and 28 metadata rows. Byte verification requires original JSON; the CSV cannot reconstruct the original values. Literal typed output only; no formula evaluation, external links or installed office claim.

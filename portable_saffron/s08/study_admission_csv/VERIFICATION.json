@@ -1,0 +1,29 @@
+{
+  "base": "e4f65bcca2fcf5bfb1add9b46f44df20507cdfdc",
+  "commands": [
+    "python3 -m unittest test_admission_csv.py",
+    "python3 admission_csv.py < example.json | cmp - example.csv"
+  ],
+  "grade": "actual isolated direct standalone",
+  "green": {
+    "columns": 11,
+    "example_replay_exact": true,
+    "max_data_rows": 1028,
+    "max_records": 1000,
+    "metadata_rows": 28,
+    "methods": 3,
+    "refusals": 5,
+    "reverse_exact": true
+  },
+  "python": "3.12.16",
+  "red": "stub 3 failures",
+  "sha256": {
+    "README.md": "9d9060b1898bc65ff3c44998d6c29b5103499a9e9aa66cdcf7e5fc19f68c0a3c",
+    "admission_csv.py": "2aefa734f47e6e076bee32bd1b5471458e0fa6f61b580b36e066bc1651dd7fdf",
+    "example.csv": "8cf47b3eba7eba825f00d271ee0af1ba619bf11e636b0820da664575f731f38f",
+    "example.json": "0e6624aa34deb657b968aa24b06bf2cc160403f6cf36e470fd7e345c141cfecc",
+    "study_admission.py": "dd6d868df9968be2e4c0155089565efda4ffca70cd400d244f597cc567c37f6b",
+    "test_admission_csv.py": "e811c952299f384f7dcce4bef65ab41a50a2f5fb3c8b5f1968d2ecd3e5e4b41e"
+  },
+  "source_pr": 611
+}
