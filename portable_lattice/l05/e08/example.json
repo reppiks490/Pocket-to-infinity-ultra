@@ -1,0 +1,136 @@
+{
+  "after": [
+    {
+      "entity_id": "a",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision_id": "a1",
+      "sequence": 1
+    },
+    {
+      "entity_id": "a",
+      "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revision_id": "a2",
+      "sequence": 2
+    },
+    {
+      "entity_id": "b",
+      "payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "revision_id": "b1",
+      "sequence": 1
+    },
+    {
+      "entity_id": "a",
+      "payload_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "revision_id": "a3",
+      "sequence": 3
+    },
+    {
+      "entity_id": "b",
+      "payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "revision_id": "b2",
+      "sequence": 2
+    }
+  ],
+  "after_windows": [
+    {
+      "end": 3,
+      "entity_id": "a",
+      "start": 1
+    },
+    {
+      "end": 2,
+      "entity_id": "b",
+      "start": 1
+    }
+  ],
+  "before": [
+    {
+      "entity_id": "a",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision_id": "a1",
+      "sequence": 1
+    },
+    {
+      "entity_id": "a",
+      "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revision_id": "a2",
+      "sequence": 2
+    },
+    {
+      "entity_id": "b",
+      "payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "revision_id": "b1",
+      "sequence": 1
+    }
+  ],
+  "before_windows": [
+    {
+      "end": 2,
+      "entity_id": "a",
+      "start": 1
+    },
+    {
+      "end": 1,
+      "entity_id": "b",
+      "start": 1
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "A",
+      "kind": "external",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "dataset_id": "B",
+      "kind": "external",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "dataset_id": "X",
+      "kind": "generated",
+      "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    {
+      "dataset_id": "Y",
+      "kind": "generated",
+      "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "dataset_id": "Z",
+      "kind": "external",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  ],
+  "mapping": [
+    {
+      "dataset_id": "A",
+      "entity_id": "a"
+    },
+    {
+      "dataset_id": "B",
+      "entity_id": "b"
+    }
+  ],
+  "steps": [
+    {
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "X"
+      ],
+      "step_id": "s1"
+    },
+    {
+      "inputs": [
+        "X"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "step_id": "s2"
+    }
+  ]
+}
