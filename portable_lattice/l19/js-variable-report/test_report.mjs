@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {report} from './report.mjs';
+const t='2026-01-01T00:00:00Z',e='2026-01-01T00:00:03Z';
+const base=()=>({grid:{start:t,end:e,step_seconds:1,sources:[{source_id:'<script>\n&"',observations:[t]}]},capacity:{window:[0,3],intervals:[{id:'a',start:0,end:3,weight:2}],schedule:[{start:0,end:1,capacity:0}]}});
+test('machine domains separate and escape source labels',async()=>{const r=await report(base());assert.equal(r.machine.combined_score,null);assert.equal(r.machine.capacity.durations.unknown,2);assert.equal(r.machine.grid.counts.union,1);assert.ok(r.html.includes('&lt;script&gt;'));assert.ok(!r.html.includes('<script>'));assert.ok(r.text.includes('Unknown'));});
+test('zero denominators unavailable',async()=>{const x=base();x.grid.end=t;x.capacity.window=[0,0];x.capacity.schedule=[];const r=await report(x);assert.equal(r.machine.grid.union_fraction,null);assert.equal(r.machine.capacity.known_fraction,null);assert.ok(r.text.includes('Unavailable'));});
+test('exact large unit time',async()=>{const x=base();x.capacity={window:[-2147483648,2147483647],intervals:[{id:'x',start:-2147483648,end:2147483647,weight:2147483647}],schedule:[]};const r=await report(x);assert.equal(r.machine.capacity.unit_time.unknown_demand,String(4294967295n*2147483647n));});
+test('invalid domains fail closed',async()=>{const x=base();x.capacity.schedule.push({start:0,end:2,capacity:0});await assert.rejects(report(x));const q=base();q.grid.step_seconds=0;await assert.rejects(report(q));});
