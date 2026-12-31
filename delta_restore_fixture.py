@@ -6,6 +6,7 @@ no live body, links, opaque archive, deployment or runtime activation.
 from contextlib import closing
 import hashlib
 import io
+import json
 import os
 from pathlib import Path,PurePosixPath
 import re
@@ -192,8 +193,22 @@ def _verify_staged(stage,manifest):
         require(sha(path.read_bytes())==observed[name],"SQLite stage changed")
     return observed
 
-def restore_fixture(base,delta,manifest,destination):
+def _manifest_digest(value):
+    # Canonical encoding after bounded manifest shape/operation validation.
+    try:
+        return sha(json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=True,allow_nan=False).encode("ascii"))
+    except (ValueError,TypeError,UnicodeError,RecursionError):
+        raise RestoreRefusal("fixture manifest cannot be canonically encoded") from None
+
+def restore_fixture(base,delta,manifest,destination,*,trusted_manifest_sha256=None):
+    """Single-writer fixture; a supplied digest pin is not authenticated truth."""
+    require(trusted_manifest_sha256 is None or valid_hash(trusted_manifest_sha256),
+            "invalid fixture manifest pin")
     files=_plan(base,delta,manifest)
+    manifest_digest=_manifest_digest(manifest)
+    require(trusted_manifest_sha256 is None or manifest_digest==trusted_manifest_sha256,
+            "fixture manifest pin mismatch")
+    base_digest=manifest["base_sha256"];delta_digest=manifest["delta_sha256"]
     dest=Path(destination).absolute()
     stage=None
     try:
@@ -203,12 +218,18 @@ def restore_fixture(base,delta,manifest,destination):
         for name,data in sorted(files.items()):
             path=stage/name; path.parent.mkdir(parents=True,exist_ok=True)
             with path.open("xb") as f:f.write(data)
-        _verify_staged(stage,manifest)
+        observed=_verify_staged(stage,manifest)
+        require(_manifest_digest(manifest)==manifest_digest,"fixture manifest changed before publication")
+        staged_inventory_digest=_manifest_digest(observed)
         require(not dest.exists() and not dest.is_symlink(),"destination already exists")
         # The fixture assumes one publisher in an exclusive disposable parent.
         os.rename(stage,dest)
         stage=None
         return {"status":"SYNTHETIC_RESTORE_VERIFIED","actual_archive_verified":False,
+                "manifest_sha256":manifest_digest,"manifest_pin_verified":trusted_manifest_sha256 is not None,
+                "verified_base_sha256":base_digest,"verified_delta_sha256":delta_digest,
+                "verified_staged_inventory_sha256":staged_inventory_digest,
+                "source_authenticity_verified":False,"durable_publication_verified":False,
                 "final_files":len(files),"sqlite_integrity_checks":len(manifest["sqlite_paths"]),
                 "sqlite_schema_contract_checks":sum(len(tables) for tables in manifest.get("sqlite_contracts",{}).values()),
                 "scope":"single_writer_synthetic_uncompressed_tar"}
