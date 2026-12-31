@@ -1,0 +1,56 @@
+{
+  "fields": {
+    "approved": "boolean",
+    "count": "integer",
+    "note": "text"
+  },
+  "rows": [
+    {
+      "id": "a",
+      "roles": {
+        "approved": "required",
+        "count": "required",
+        "note": "optional"
+      },
+      "values": {
+        "approved": false,
+        "count": 0,
+        "note": ""
+      }
+    },
+    {
+      "id": "b",
+      "roles": {
+        "approved": "not_applicable",
+        "count": "required",
+        "note": "required"
+      },
+      "values": {
+        "approved": true,
+        "count": null,
+        "note": " "
+      }
+    },
+    {
+      "id": "c",
+      "roles": {
+        "approved": "required",
+        "count": "optional",
+        "note": "not_applicable"
+      },
+      "values": {
+        "count": "0",
+        "note": null
+      }
+    },
+    {
+      "id": "d",
+      "roles": {
+        "approved": "optional",
+        "count": "not_applicable",
+        "note": "optional"
+      },
+      "values": {}
+    }
+  ]
+}
