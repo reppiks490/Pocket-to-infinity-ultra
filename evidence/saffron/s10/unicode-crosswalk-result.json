@@ -1,0 +1,268 @@
+{
+  "target_commit": "6fd3a441282d55a723e9ed238130b552c9013377",
+  "target_sha256": "c59e0b6c08d0a091e56973577ba83f6c73815799a64ab385aa1d91d557259bee",
+  "unicode_version": "15.0.0",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "scope": "literal codepoint preservation in chosen categorical mappings only; no translation/grapheme rendering, normalization or inference",
+  "cases": [
+    {
+      "id": "literal-unicode-version-swap",
+      "args": {
+        "source_vocab": [
+          "\u00e9",
+          "e\u0301",
+          "\ud83d\udc69\u200d\ud83d\udd2c",
+          "\u6771\u4eac",
+          "\u05e9\u05dc\u05d5\u05dd"
+        ],
+        "target_vocab": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "selected_version": "v2",
+        "cardinality": "one_to_one",
+        "edges": [
+          {
+            "source": "\u00e9",
+            "target": "A",
+            "version": "v2"
+          },
+          {
+            "source": "e\u0301",
+            "target": "B",
+            "version": "v2"
+          },
+          {
+            "source": "\ud83d\udc69\u200d\ud83d\udd2c",
+            "target": "C",
+            "version": "v2"
+          },
+          {
+            "source": "\u6771\u4eac",
+            "target": "D",
+            "version": "v2"
+          },
+          {
+            "source": "\u05e9\u05dc\u05d5\u05dd",
+            "target": "E",
+            "version": "v2"
+          },
+          {
+            "source": "\u00e9",
+            "target": "B",
+            "version": "v1"
+          },
+          {
+            "source": "e\u0301",
+            "target": "A",
+            "version": "v1"
+          },
+          {
+            "source": "\ud83d\udc69\u200d\ud83d\udd2c",
+            "target": "C",
+            "version": "v1"
+          },
+          {
+            "source": "\u6771\u4eac",
+            "target": "D",
+            "version": "v1"
+          },
+          {
+            "source": "\u05e9\u05dc\u05d5\u05dd",
+            "target": "E",
+            "version": "v1"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "version_differences": [
+          {
+            "version": "v1",
+            "source": "e\u0301",
+            "other_targets": [
+              "A"
+            ],
+            "selected_targets": [
+              "B"
+            ]
+          },
+          {
+            "version": "v1",
+            "source": "\u00e9",
+            "other_targets": [
+              "B"
+            ],
+            "selected_targets": [
+              "A"
+            ]
+          }
+        ]
+      },
+      "actual": {
+        "valid": true,
+        "version_differences": [
+          {
+            "version": "v1",
+            "source": "e\u0301",
+            "other_targets": [
+              "A"
+            ],
+            "selected_targets": [
+              "B"
+            ]
+          },
+          {
+            "version": "v1",
+            "source": "\u00e9",
+            "other_targets": [
+              "B"
+            ],
+            "selected_targets": [
+              "A"
+            ]
+          }
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "id": "canonically-equivalent-not-an-explicit-edge",
+      "args": {
+        "source_vocab": [
+          "\u00e9"
+        ],
+        "target_vocab": [
+          "A"
+        ],
+        "selected_version": "v2",
+        "cardinality": "one_to_one",
+        "edges": [
+          {
+            "source": "e\u0301",
+            "target": "A",
+            "version": "v2"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "unmapped": [
+          "\u00e9"
+        ],
+        "unknown": [
+          {
+            "source": "e\u0301",
+            "target": "A",
+            "count": 1,
+            "unknown_source": true,
+            "unknown_target": false
+          }
+        ]
+      },
+      "actual": {
+        "valid": false,
+        "unmapped": [
+          "\u00e9"
+        ],
+        "unknown": [
+          {
+            "source": "e\u0301",
+            "target": "A",
+            "count": 1,
+            "unknown_source": true,
+            "unknown_target": false
+          }
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "id": "version-name-exact",
+      "args": {
+        "source_vocab": [
+          "a"
+        ],
+        "target_vocab": [
+          "b"
+        ],
+        "selected_version": "\u00e9",
+        "cardinality": "one_to_one",
+        "edges": [
+          {
+            "source": "a",
+            "target": "b",
+            "version": "e\u0301"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "selected_version_present": false
+      },
+      "actual": {
+        "valid": false,
+        "selected_version_present": false
+      },
+      "pass_": true
+    },
+    {
+      "id": "utf8-bound-128",
+      "args": {
+        "source_vocab": [
+          "\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4"
+        ],
+        "target_vocab": [
+          "a"
+        ],
+        "selected_version": "v2",
+        "cardinality": "one_to_one",
+        "edges": [
+          {
+            "source": "\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4",
+            "target": "a",
+            "version": "v2"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true
+      },
+      "actual": {
+        "valid": true
+      },
+      "pass_": true
+    },
+    {
+      "id": "utf8-bound-129",
+      "args": {
+        "source_vocab": [
+          "\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4"
+        ],
+        "target_vocab": [
+          "a"
+        ],
+        "selected_version": "v2",
+        "cardinality": "one_to_one",
+        "edges": [
+          {
+            "source": "\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4",
+            "target": "a",
+            "version": "v2"
+          }
+        ]
+      },
+      "expected": {
+        "refused": "invalid_string"
+      },
+      "actual": {
+        "refused": "invalid_string"
+      },
+      "pass_": true
+    }
+  ],
+  "passed": 5
+}
