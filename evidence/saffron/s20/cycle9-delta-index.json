@@ -1,0 +1,568 @@
+{
+  "cycle": 9,
+  "exact_nonreused_input_identity_duplicates": [],
+  "limits": "Five exact receipt files, thirteen distinct source/artifact pins; shared sources associated explicitly. Prior Unicode inputs and replay separately recorded, no unique-case aggregate. No invocation by index, no native browser or deployment.",
+  "negative_control": "changed receipt byte detected",
+  "next": [
+    "S18: L17 JS lineage at exact #146 pin versus PR217; no arbitrary graph dispatcher.",
+    "S01\u2013S17: only new ordinary source after ownership checks; no duplicate unchanged work.",
+    "S17: actual renderer unavailable; no workaround."
+  ],
+  "not_run": [
+    {
+      "pr": 304,
+      "scope": "browser"
+    },
+    {
+      "pr": 304,
+      "scope": "native/deployment"
+    }
+  ],
+  "observed_main": "d96e8ebdf084be8aaf87b2188ba7153c61dd2775",
+  "python": "3.12.16",
+  "receipts": [
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 2,
+        "PASS": 2
+      },
+      "cases": [
+        {
+          "id": "missing-null-blank-zero",
+          "input_sha256": "f7b1bae1535a81b1e874316ef59dae39fc443e308980a61d02b27ad021ae2925",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "reversed-order",
+          "input_sha256": "c65aa20898a1725fca57c2c260402e87baff958b03aa74101ae729e1701bd2f4",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "missing-key",
+          "input_sha256": "d6f91c8da007f3f315052b0babb1c83441bbbd439e7602788340ef9b0b4d150b",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "null-key",
+          "input_sha256": "54c539aaca876b3fb0820d8ae4002e7aab75fb615663beaee6754d6f89e21e9f",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "4adee13e646a8d736317275f672eb6208c28796a",
+      "host": {
+        "node": null,
+        "python": "3.12.16"
+      },
+      "limits": "Synthetic keyed snapshots only; field-level changes only for unique groups, no duplicate alignment, imputation or deployment.",
+      "merged_observed": false,
+      "mission": "S03",
+      "pr": 295,
+      "receipt_sha256": "14e747f581cdb3f031245741bdbba22fb54b04fe97545bc1f6ea1d4488db2c52",
+      "source_pins": [
+        {
+          "bytes": 7866,
+          "path": "portable_pepe/native_data/multiset_delta.py",
+          "ref": "daaab1b702d461363525f704d2b4dc624ab259f4",
+          "sha256": "b63a26f8160254dd55408d6fcf61610be94532687bedf1f7d99405d670a4c347",
+          "used_by": [
+            295
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 2,
+        "PASS": 2
+      },
+      "cases": [
+        {
+          "id": "typed-composite-and-signed-zero",
+          "input_sha256": "5dd9ed6cce7fbe29205cc086e7706e39448cb92a22c50d5d49ad52b28c0ee7cc",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "ordered-key-positions-preserved",
+          "input_sha256": "162268a1b4f0c9434813b506a73cc788ec99378847c4e39b01b5b763a05e4446",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "repeated-key-field",
+          "input_sha256": "c7150a59fc4d2de3e2b3f27949569e0b42fb0a2599cf1bd35431689e24875b41",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "ignored-payload-not-scalar",
+          "input_sha256": "ea24c5ebe919ec007355afcbb008962ee675ddc522689acb9ff0f12559e21c54",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "3d52e724618ee11382c9a00fd7159376483e2a6e",
+      "host": {
+        "node": null,
+        "python": "3.12.16"
+      },
+      "limits": "Synthetic exact typed keys, no join, database or deployed schema migration.",
+      "merged_observed": false,
+      "mission": "S09",
+      "pr": 299,
+      "receipt_sha256": "ec9e38a2b4dcca7534bd1c82d7dfa483f5fb15fd2b8b38b54283dd93b0de9024",
+      "source_pins": [
+        {
+          "bytes": 5004,
+          "path": "portable_pepe/native_data/foreign_key_audit.py",
+          "ref": "daaab1b702d461363525f704d2b4dc624ab259f4",
+          "sha256": "38e610a730148306577e502015fc400eda5f2a4f2f3d9e866e4a22c81e3fbc17",
+          "used_by": [
+            299
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 3,
+        "PASS": 2
+      },
+      "cases": [
+        {
+          "id": "gap-and-global-conflict-barriers",
+          "input_sha256": "e2d9aa4c8eeaa850d4db4405143a5c61d5ffeec78a9f2f8435780c5edeb94b5d",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "order-independent-receipt",
+          "input_sha256": "5672f3c7507815725957c75da65e72ce96dee58c5579abc68c9daa1e21765ab9",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "outside-window",
+          "input_sha256": "b6ec0cd6a2f355c3c17ae516dc4856540d7c9aad1353b5650a20ef46b976eab9",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "uppercase-digest",
+          "input_sha256": "84ab3c61daf51c26c445636a8339f008758a0b762a6a8587a0e3f9f59a7a87a7",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "boolean-sequence",
+          "input_sha256": "19d4ca0cfac068d77e0d74808b57312286b8d9a7f77933bd0681a2694995666e",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "6f078c72a2196e9da98a8477c943452855630b23",
+      "host": {
+        "node": null,
+        "python": "3.12.16"
+      },
+      "limits": "Synthetic declared sequence and digest metadata only; no source existence, authenticated payload, first-known timestamp or deployment.",
+      "merged_observed": false,
+      "mission": "S11",
+      "pr": 301,
+      "receipt_sha256": "f155572afb6395f1f5aba2ff030a8720c0e6c4ded9af4f5badedeafde5347b2a",
+      "source_pins": [
+        {
+          "bytes": 6903,
+          "path": "portable_pepe/native_data/revision_audit.py",
+          "ref": "daaab1b702d461363525f704d2b4dc624ab259f4",
+          "sha256": "d5816edccc7fc71006387f957174c8565157c07d0adf86ade8ae879f996711e5",
+          "used_by": [
+            301
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 2,
+        "PASS": 3
+      },
+      "cases": [
+        {
+          "id": "literal-combining-zwj-variation-rtl-keys",
+          "input_sha256": "f69f24034651138c4e445844aa42ac9952d51b494fee4d28010814915b61603f",
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "id": "array-reorder-preserves-literal-path-counts",
+          "input_sha256": "9ffedeb361645abf2886cf91c995643f07012b10b2fefeb7bd296e483f5b8e9f",
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "id": "literal-key-128-bytes",
+          "input_sha256": "65cd7f01d0e266014f5cf7ae1ac15f8d183aae5b294fbbf8a399e31262f44773",
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "id": "literal-key-132-bytes",
+          "input_sha256": "ca5827881c234743a10b526b3046549b9952ad52b113c5e6ecbfccd6268e198b",
+          "reused": true,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "exact-duplicate-escape-refused",
+          "input_sha256": "47ac9bafac4d414896324b2d95fb015da0cca1c154512f3e2057697a539aac41",
+          "reused": true,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "differential",
+      "head": "6fe010490e33f936b5f29df8104846d1ccb70225",
+      "host": {
+        "node": "v24.24.0",
+        "python": "3.12.16"
+      },
+      "limits": "Full common projection compared after excluding schema and Python-only pin/verification fields; five prior exact inputs reused, no new unique count, no visual bidi or native browser or deployment.",
+      "merged_observed": false,
+      "mission": "S18",
+      "pr": 303,
+      "receipt_sha256": "2a27349828b9dc6ad8efb510a9bf9fce552e5524005f8bcca0648005b68bb40a",
+      "source_pins": [
+        {
+          "bytes": 7346,
+          "path": "portable_lattice/l15/js-wildcard/wildcard.mjs",
+          "ref": "5cef7fb899ad0765efb822a0e3f8c1c54a2f3ec8",
+          "sha256": "bd951ee46831f54bb8ef97a4f0bae001a0c252571a519dfb5ecfd235b0a4f23c",
+          "used_by": [
+            303,
+            304
+          ]
+        },
+        {
+          "bytes": 9549,
+          "path": "portable_lattice/l15/wildcard/wildcard_shape.py",
+          "ref": "ccdb5406ccb59adf057a08ba66aa5d405e586bcd",
+          "sha256": "17befe9c78164ecf503754e338e14773c7a9e47cc73f547c67422643416038c3",
+          "used_by": [
+            303,
+            304
+          ]
+        },
+        {
+          "bytes": 7604,
+          "path": "portable_lattice/l15/nested_shape.py",
+          "ref": "ccdb5406ccb59adf057a08ba66aa5d405e586bcd",
+          "sha256": "04ce1ba4d5ec6043aa5c82aa81e2fced4d2171c93873438e58ebe828b9dd125d",
+          "used_by": [
+            303,
+            304
+          ]
+        },
+        {
+          "bytes": 15357,
+          "path": "evidence/saffron/s10/unicode-paths-result.json",
+          "ref": "4c8a23aa45103036fae1c75f4dcf15ae3381c95c",
+          "sha256": "dbafd3725b9dd3318b90cc044385b929dba5536ff0361a565aadad25e9fd0639",
+          "used_by": [
+            303,
+            304
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "REPLAY_PASS": 1
+      },
+      "cases": [
+        {
+          "case_summary": {
+            "failed": 0,
+            "passed": 5,
+            "positive": 3,
+            "refusals": 2
+          },
+          "id": "PR303 sealed replay",
+          "reused": true,
+          "status": "REPLAY_PASS"
+        }
+      ],
+      "grade": "replay",
+      "head": "7223e2592ec4cc7eacfafb43f0c78b56e5c97750",
+      "host": {
+        "node": "v24.24.0",
+        "python": "3.12.16"
+      },
+      "limits": null,
+      "merged_observed": false,
+      "mission": "S19",
+      "pr": 304,
+      "receipt_sha256": "d809bfe7563cc9219092e52e449b57fab4bb1da7de50b59a44a65d0058b5de1a",
+      "source_pins": [
+        {
+          "bytes": 7346,
+          "path": "portable_lattice/l15/js-wildcard/wildcard.mjs",
+          "ref": "5cef7fb899ad0765efb822a0e3f8c1c54a2f3ec8",
+          "sha256": "bd951ee46831f54bb8ef97a4f0bae001a0c252571a519dfb5ecfd235b0a4f23c",
+          "used_by": [
+            303,
+            304
+          ]
+        },
+        {
+          "bytes": 9549,
+          "path": "portable_lattice/l15/wildcard/wildcard_shape.py",
+          "ref": "ccdb5406ccb59adf057a08ba66aa5d405e586bcd",
+          "sha256": "17befe9c78164ecf503754e338e14773c7a9e47cc73f547c67422643416038c3",
+          "used_by": [
+            303,
+            304
+          ]
+        },
+        {
+          "bytes": 7604,
+          "path": "portable_lattice/l15/nested_shape.py",
+          "ref": "ccdb5406ccb59adf057a08ba66aa5d405e586bcd",
+          "sha256": "04ce1ba4d5ec6043aa5c82aa81e2fced4d2171c93873438e58ebe828b9dd125d",
+          "used_by": [
+            303,
+            304
+          ]
+        },
+        {
+          "bytes": 15357,
+          "path": "evidence/saffron/s10/unicode-paths-result.json",
+          "ref": "4c8a23aa45103036fae1c75f4dcf15ae3381c95c",
+          "sha256": "dbafd3725b9dd3318b90cc044385b929dba5536ff0361a565aadad25e9fd0639",
+          "used_by": [
+            303,
+            304
+          ]
+        },
+        {
+          "bytes": 3549,
+          "path": "verification/saffron/s18/verify-wildcard-host-parity.py",
+          "ref": "6fe010490e33f936b5f29df8104846d1ccb70225",
+          "sha256": "d0712e9538bce305aa61704976f19aaa8da9312024f73be5fc611c860ed34837",
+          "used_by": [
+            304
+          ]
+        },
+        {
+          "bytes": 237,
+          "path": "verification/saffron/s18/wildcard-driver.mjs",
+          "ref": "6fe010490e33f936b5f29df8104846d1ccb70225",
+          "sha256": "61d3bfb121e5cd81fe84cfc8457e6e19bae943f5d47b10d46b6b4b76a40f38e7",
+          "used_by": [
+            304
+          ]
+        },
+        {
+          "bytes": 16515,
+          "path": "evidence/saffron/s18/wildcard-host-parity-result.json",
+          "ref": "6fe010490e33f936b5f29df8104846d1ccb70225",
+          "sha256": "2a27349828b9dc6ad8efb510a9bf9fce552e5524005f8bcca0648005b68bb40a",
+          "used_by": [
+            304
+          ]
+        },
+        {
+          "bytes": 2193,
+          "path": "verification/saffron/s19/wildcard-manifest.json",
+          "ref": "7223e2592ec4cc7eacfafb43f0c78b56e5c97750",
+          "sha256": "f702f52b5c2ebbdb43197e6ebb0c23a098b0c5516ccedab0b21bea7fd166d170",
+          "used_by": [
+            304
+          ]
+        },
+        {
+          "bytes": 15288,
+          "path": "evidence/saffron/s19/wildcard-replay.zip.b64",
+          "ref": "7223e2592ec4cc7eacfafb43f0c78b56e5c97750",
+          "sha256": "028a14b0cadb3666ef83182fa92118b60c68e1fb84bcdb6ef46ec4a74be6bfb4",
+          "used_by": [
+            304
+          ]
+        }
+      ],
+      "state_observed": "open"
+    }
+  ],
+  "reused_inputs": [
+    {
+      "id": "literal-combining-zwj-variation-rtl-keys",
+      "pr": 303
+    },
+    {
+      "id": "array-reorder-preserves-literal-path-counts",
+      "pr": 303
+    },
+    {
+      "id": "literal-key-128-bytes",
+      "pr": 303
+    },
+    {
+      "id": "literal-key-132-bytes",
+      "pr": 303
+    },
+    {
+      "id": "exact-duplicate-escape-refused",
+      "pr": 303
+    },
+    {
+      "id": "all PR303 cases",
+      "pr": 304
+    }
+  ],
+  "unchanged": [
+    "S01",
+    "S02",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S10",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17"
+  ],
+  "verified_source_artifact_pins": [
+    {
+      "bytes": 7866,
+      "path": "portable_pepe/native_data/multiset_delta.py",
+      "ref": "daaab1b702d461363525f704d2b4dc624ab259f4",
+      "sha256": "b63a26f8160254dd55408d6fcf61610be94532687bedf1f7d99405d670a4c347",
+      "used_by": [
+        295
+      ]
+    },
+    {
+      "bytes": 5004,
+      "path": "portable_pepe/native_data/foreign_key_audit.py",
+      "ref": "daaab1b702d461363525f704d2b4dc624ab259f4",
+      "sha256": "38e610a730148306577e502015fc400eda5f2a4f2f3d9e866e4a22c81e3fbc17",
+      "used_by": [
+        299
+      ]
+    },
+    {
+      "bytes": 6903,
+      "path": "portable_pepe/native_data/revision_audit.py",
+      "ref": "daaab1b702d461363525f704d2b4dc624ab259f4",
+      "sha256": "d5816edccc7fc71006387f957174c8565157c07d0adf86ade8ae879f996711e5",
+      "used_by": [
+        301
+      ]
+    },
+    {
+      "bytes": 7346,
+      "path": "portable_lattice/l15/js-wildcard/wildcard.mjs",
+      "ref": "5cef7fb899ad0765efb822a0e3f8c1c54a2f3ec8",
+      "sha256": "bd951ee46831f54bb8ef97a4f0bae001a0c252571a519dfb5ecfd235b0a4f23c",
+      "used_by": [
+        303,
+        304
+      ]
+    },
+    {
+      "bytes": 9549,
+      "path": "portable_lattice/l15/wildcard/wildcard_shape.py",
+      "ref": "ccdb5406ccb59adf057a08ba66aa5d405e586bcd",
+      "sha256": "17befe9c78164ecf503754e338e14773c7a9e47cc73f547c67422643416038c3",
+      "used_by": [
+        303,
+        304
+      ]
+    },
+    {
+      "bytes": 7604,
+      "path": "portable_lattice/l15/nested_shape.py",
+      "ref": "ccdb5406ccb59adf057a08ba66aa5d405e586bcd",
+      "sha256": "04ce1ba4d5ec6043aa5c82aa81e2fced4d2171c93873438e58ebe828b9dd125d",
+      "used_by": [
+        303,
+        304
+      ]
+    },
+    {
+      "bytes": 15357,
+      "path": "evidence/saffron/s10/unicode-paths-result.json",
+      "ref": "4c8a23aa45103036fae1c75f4dcf15ae3381c95c",
+      "sha256": "dbafd3725b9dd3318b90cc044385b929dba5536ff0361a565aadad25e9fd0639",
+      "used_by": [
+        303,
+        304
+      ]
+    },
+    {
+      "bytes": 3549,
+      "path": "verification/saffron/s18/verify-wildcard-host-parity.py",
+      "ref": "6fe010490e33f936b5f29df8104846d1ccb70225",
+      "sha256": "d0712e9538bce305aa61704976f19aaa8da9312024f73be5fc611c860ed34837",
+      "used_by": [
+        304
+      ]
+    },
+    {
+      "bytes": 237,
+      "path": "verification/saffron/s18/wildcard-driver.mjs",
+      "ref": "6fe010490e33f936b5f29df8104846d1ccb70225",
+      "sha256": "61d3bfb121e5cd81fe84cfc8457e6e19bae943f5d47b10d46b6b4b76a40f38e7",
+      "used_by": [
+        304
+      ]
+    },
+    {
+      "bytes": 16515,
+      "path": "evidence/saffron/s18/wildcard-host-parity-result.json",
+      "ref": "6fe010490e33f936b5f29df8104846d1ccb70225",
+      "sha256": "2a27349828b9dc6ad8efb510a9bf9fce552e5524005f8bcca0648005b68bb40a",
+      "used_by": [
+        304
+      ]
+    },
+    {
+      "bytes": 32401,
+      "path": "evidence/saffron/s20/cycle8-delta-index.json",
+      "ref": "62aba517128e6b191973b95a94d5cef660569538",
+      "sha256": "5ac9498586402d9ee9bc187a7174f152d827dc42b58f30aedbd5d7bf00485c92",
+      "used_by": []
+    },
+    {
+      "bytes": 2193,
+      "path": "verification/saffron/s19/wildcard-manifest.json",
+      "ref": "7223e2592ec4cc7eacfafb43f0c78b56e5c97750",
+      "sha256": "f702f52b5c2ebbdb43197e6ebb0c23a098b0c5516ccedab0b21bea7fd166d170",
+      "used_by": [
+        304
+      ]
+    },
+    {
+      "bytes": 15288,
+      "path": "evidence/saffron/s19/wildcard-replay.zip.b64",
+      "ref": "7223e2592ec4cc7eacfafb43f0c78b56e5c97750",
+      "sha256": "028a14b0cadb3666ef83182fa92118b60c68e1fb84bcdb6ef46ec4a74be6bfb4",
+      "used_by": [
+        304
+      ]
+    }
+  ]
+}
