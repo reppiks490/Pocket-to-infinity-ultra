@@ -1,0 +1,1917 @@
+{
+  "base": "f1e92f106755ad238c84e01d51fea3074a28b2a2",
+  "receiptFilesVerified": 20,
+  "duplicateExactTargetInputCaseIdentity": 0,
+  "casesWithoutEmbeddedInputDigest": 33,
+  "policy": "Do not aggregate across standalone, target, measured, replay and not-run. Hashes confirm exact bytes; not authenticity, coverage or executable tool count. Missing embedded input stays null. S18/S19 replays are not new inputs.",
+  "next": [
+    "S17 browser rendering only on authorized available host; no install",
+    "S16 document owner evaluate explicit foreground/background pairing",
+    "S01 corrected main precision PR144 and S19 replay documented; next use new edge cases, not same trials",
+    "S04/S05/S07/S14/S15 standalone fixtures need matching reviewed targets",
+    "S18 compare S03/S09/S12 to reviewed alternate host with same inputs"
+  ],
+  "entries": [
+    {
+      "id": "S01-baseline",
+      "pr": 70,
+      "sha": "4813e3c4e10a432c9df503c6f512554a103c14c6",
+      "path": "s01/result.json",
+      "hash": "fbea280ec0e1151459064b233f22eda74b53f6ea5784074f9245c5e7acdd11c5",
+      "grade": "actual-isolated",
+      "blob": "7c03c0f582b8f34d63c8bb0f41c3ea8b190fd442",
+      "sha256Verified": "fbea280ec0e1151459064b233f22eda74b53f6ea5784074f9245c5e7acdd11c5",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": "11d38a9568b4a4f63df75a8af23bee67620e5c3e",
+      "host": null,
+      "summary": {
+        "pass": 16,
+        "fail": 0
+      },
+      "caseIndex": [
+        {
+          "id": "linear ramp n=1024 offset=0 slope=1 rate=0.000001",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "linear ramp n=1024 offset=900000 slope=9.5367431640625e-7 rate=100000000",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "linear ramp n=1024 offset=-900000 slope=-9.5367431640625e-7 rate=4",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "linear ramp n=1024 offset=0 slope=-0.25 rate=8",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "odd sample count n=1023: exact number of blocks and pairs",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "maximum-length constant values: all deviations zero",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "one exact dyadic alternating component at large offset",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "three-axis all equal norm: earliest peak index and closed-form RMS",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "both endpoints and signed zero: equal maxima first index",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "non-finite input",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "null input",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "below rate bound",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "above rate bound",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "above length bound",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "misaligned axes",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "unrecognized route",
+          "inputDigest": null,
+          "status": "PASS",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 16
+      }
+    },
+    {
+      "id": "S01-boundary",
+      "pr": 74,
+      "sha": "5051f762718e1bf26f7807a69ef0a3fbc36450d4",
+      "path": "s01/dynamic-range-result.json",
+      "hash": "02b82674da519d1eb42bfeb19fd628c68deb11cb10c1866b7b077a819734688e",
+      "grade": "actual-isolated-measured",
+      "blob": "61b112cd2104abec14085f01858aea9f25351315",
+      "sha256Verified": "02b82674da519d1eb42bfeb19fd628c68deb11cb10c1866b7b077a819734688e",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": "984c723f39c75d13384b725b7fa137ade50141d9",
+      "host": "v24.24.0",
+      "summary": {
+        "caseCount": 10
+      },
+      "caseIndex": [
+        {
+          "id": "S01-dynamic-range--10",
+          "inputDigest": "fba977191b71c89b39b1eec50c71b614fd1fdc9d7f9800fef3de422de8b629eb",
+          "status": "MEASURED_NONZERO",
+          "replay": false
+        },
+        {
+          "id": "S01-dynamic-range--16",
+          "inputDigest": "de9dd8e86b890568788db7107e2c382ae1fe575496f3dd635d04869319c8a366",
+          "status": "MEASURED_NONZERO",
+          "replay": false
+        },
+        {
+          "id": "S01-dynamic-range--20",
+          "inputDigest": "03945332d191dd41cedceb109b4546abd93d356006742f6ffce42377b821d3b2",
+          "status": "MEASURED_NONZERO",
+          "replay": false
+        },
+        {
+          "id": "S01-dynamic-range--22",
+          "inputDigest": "f2c249d31ec2f883df7dd510906ca7047d3632e6e65d2eebf197cc8b37c3a5f4",
+          "status": "MEASURED_NONZERO",
+          "replay": false
+        },
+        {
+          "id": "S01-dynamic-range--23",
+          "inputDigest": "3ef1df96eaf9f4d167bfdad26b52c698d09d6b160713554f2cd463286bbed56b",
+          "status": "MEASURED_NONZERO",
+          "replay": false
+        },
+        {
+          "id": "S01-dynamic-range--24",
+          "inputDigest": "d18f70e4c34e0485ee7e5f66253abcb9bf6ab4c7d03dc3b073bea2e0f05406d3",
+          "status": "MEASURED_ZERO_AT_TINY_INPUT",
+          "replay": false
+        },
+        {
+          "id": "S01-dynamic-range--25",
+          "inputDigest": "760cb5cf0068f7675b5a57041f44ecf862279a53a9b25300b3342bb983be42aa",
+          "status": "MEASURED_ZERO_AT_TINY_INPUT",
+          "replay": false
+        },
+        {
+          "id": "S01-dynamic-range--26",
+          "inputDigest": "f8ecdc8a4c934b42c874acb00f3b34ca32d322f17ad5ba2ae5d309f91d7b6e15",
+          "status": "MEASURED_ZERO_AT_TINY_INPUT",
+          "replay": false
+        },
+        {
+          "id": "S01-dynamic-range--28",
+          "inputDigest": "594736e1f40d002810799cd1cb1d78e42607f9a675779d2d5a0c4a2144843dac",
+          "status": "MEASURED_ZERO_AT_TINY_INPUT",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "MEASURED_NONZERO": 5,
+        "MEASURED_ZERO_AT_TINY_INPUT": 4
+      }
+    },
+    {
+      "id": "S02",
+      "pr": 78,
+      "sha": "2de48a7e7f68b5539c00633988b894b9985b5b5c",
+      "path": "s02/result.json",
+      "hash": "2bdd87413a03366ed7388db16d659d294814894fbcf7ffe62f683755a09e60ea",
+      "grade": "actual-isolated-unmerged",
+      "blob": "4be79e33230d750e66dbc7799119d1e70a45ac21",
+      "sha256Verified": "2bdd87413a03366ed7388db16d659d294814894fbcf7ffe62f683755a09e60ea",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": "c82e38d9b5b976b38fca0665f783cb708780a651",
+      "host": "v24.24.0",
+      "summary": {
+        "pass": 34,
+        "fail": 0,
+        "caseCount": 34,
+        "negativeControl": {
+          "naive": 0,
+          "oracle": 8.271806125530277e-25,
+          "detected": true
+        }
+      },
+      "caseIndex": [
+        {
+          "id": "S02-0-sum",
+          "inputDigest": "75037ebbf0388276cc2b08cc39453fdc883f9f63dbd5978267252a43b08d29c3",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-0-mean",
+          "inputDigest": "75037ebbf0388276cc2b08cc39453fdc883f9f63dbd5978267252a43b08d29c3",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-1-sum",
+          "inputDigest": "e184d54a445caca3ae0e4187b8cdcf2f1adbf542fd97a634c089de8ad6f0e100",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-1-mean",
+          "inputDigest": "e184d54a445caca3ae0e4187b8cdcf2f1adbf542fd97a634c089de8ad6f0e100",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-2-sum",
+          "inputDigest": "b97071a4ffc3527c1ce3560d0cf1c7ae56cbaca9ea2ac22901bfdd002baa5773",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-2-mean",
+          "inputDigest": "b97071a4ffc3527c1ce3560d0cf1c7ae56cbaca9ea2ac22901bfdd002baa5773",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-3-sum",
+          "inputDigest": "05ebf5a2770b6199320ca3e343c64dd304b36d6ee06dc766ae0fd63f9d81a72a",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-3-mean",
+          "inputDigest": "05ebf5a2770b6199320ca3e343c64dd304b36d6ee06dc766ae0fd63f9d81a72a",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-4-sum",
+          "inputDigest": "fd1c12e7868061460e0eff9a43f18dffc25e8cd7436d75871f72113a259738ee",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-4-mean",
+          "inputDigest": "fd1c12e7868061460e0eff9a43f18dffc25e8cd7436d75871f72113a259738ee",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-5-sum",
+          "inputDigest": "15fb7644c174a6bc2d2d7257541aaa58eca8127a3879ef601bc45ca837cddc11",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-5-mean",
+          "inputDigest": "15fb7644c174a6bc2d2d7257541aaa58eca8127a3879ef601bc45ca837cddc11",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-6-sum",
+          "inputDigest": "0925020e5eaa76b2e4cfe95f16c18a84ad26c6e8a98ad4416d4c3d3cf986ca08",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-6-mean",
+          "inputDigest": "0925020e5eaa76b2e4cfe95f16c18a84ad26c6e8a98ad4416d4c3d3cf986ca08",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-7-sum",
+          "inputDigest": "af7e036034e232c1192547d6b687f0f58d48b4caa226c659fed27f37ff720d17",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-7-mean",
+          "inputDigest": "af7e036034e232c1192547d6b687f0f58d48b4caa226c659fed27f37ff720d17",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-8-sum",
+          "inputDigest": "cc172ba3f68d1bd2df1e9f192ed6d1f525cabeaef1962d06cd6f89cb26420f0e",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-8-mean",
+          "inputDigest": "cc172ba3f68d1bd2df1e9f192ed6d1f525cabeaef1962d06cd6f89cb26420f0e",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-9-sum",
+          "inputDigest": "4f3dc9ae0f73aee484f137d9fb3eeed98726086f7041bbd25259a2c4c9533159",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-9-mean",
+          "inputDigest": "4f3dc9ae0f73aee484f137d9fb3eeed98726086f7041bbd25259a2c4c9533159",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-10-sum",
+          "inputDigest": "00e048d91464fd4ed12a2eadf8dfb3d5da2d56b73b8d66d677b3e1ec89bf32cc",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-10-mean",
+          "inputDigest": "00e048d91464fd4ed12a2eadf8dfb3d5da2d56b73b8d66d677b3e1ec89bf32cc",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-11-sum",
+          "inputDigest": "b6a9c2bd181c0fb90b15021711f29e72a6d1874d1a4710e09d8e266aeb95ac6b",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-11-mean",
+          "inputDigest": "b6a9c2bd181c0fb90b15021711f29e72a6d1874d1a4710e09d8e266aeb95ac6b",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-12-sum",
+          "inputDigest": "3633c1ad75132fede851cc6c8b510ae4e454d81e1b4217ca8d81d6f4c4d2c6dd",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-12-mean",
+          "inputDigest": "3633c1ad75132fede851cc6c8b510ae4e454d81e1b4217ca8d81d6f4c4d2c6dd",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-13-sum",
+          "inputDigest": "f733275e1baa6d0a8839d288ead53d0f3da6365508d6c75908a23be8c54323af",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-13-mean",
+          "inputDigest": "f733275e1baa6d0a8839d288ead53d0f3da6365508d6c75908a23be8c54323af",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-14-sum",
+          "inputDigest": "dd3f33614320c72a227015ac2cbd365f1bc106c20c3f94260c7042f22ecc60fb",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-14-mean",
+          "inputDigest": "dd3f33614320c72a227015ac2cbd365f1bc106c20c3f94260c7042f22ecc60fb",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-15-sum",
+          "inputDigest": "32115357dd907be9240556a9e29a7baffd57615f7e28b57782b589d601522fa0",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-15-mean",
+          "inputDigest": "32115357dd907be9240556a9e29a7baffd57615f7e28b57782b589d601522fa0",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-16-sum",
+          "inputDigest": "16d9cdc7dde77c089d4dfdd4357daaa7b1fcfa12dccdeb980e9a9d3e10f20bde",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S02-16-mean",
+          "inputDigest": "16d9cdc7dde77c089d4dfdd4357daaa7b1fcfa12dccdeb980e9a9d3e10f20bde",
+          "status": "PASS",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 34
+      }
+    },
+    {
+      "id": "S03",
+      "pr": 81,
+      "sha": "5a604f56c5873c2b25be3b62d8ea9bf55561c6ee",
+      "path": "s03/result.json",
+      "hash": "3b8d6d2467603d5fa89c83b3782022af5a493845bddc2865a961d058c60ec231",
+      "grade": "actual-isolated",
+      "blob": "72c232cf0c47c2e7d3806f6303b4864ac1775dd7",
+      "sha256Verified": "3b8d6d2467603d5fa89c83b3782022af5a493845bddc2865a961d058c60ec231",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": "0514b5150bba9eefd13c2379d87964d62e39334a",
+      "host": "3.12.16",
+      "summary": {
+        "pass": 8,
+        "fail": 0,
+        "refusals": 7
+      },
+      "caseIndex": [
+        {
+          "id": "leading-null-zero-gap",
+          "inputDigest": "410a9b2097ab1bfca011806316a5117c5ebfcad9f95fbeb8799cfe41571dcc9c",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "propagate-not-impute",
+          "inputDigest": "6529c634a1d93421e32126b9043e045bb5f9c9a2a134d6a9d927baebe8000c07",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "rolling-mean-denominator",
+          "inputDigest": "2110fa0cfe3b0713d4d8660ca749990a7f1b9e37d86b2e1c056591d517b97f66",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "rolling-min-periods",
+          "inputDigest": "5f5a01e49b667cd76e4ba9ad2cd22666060b4a81dddcbbc6b44476e693d6b7d7",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "rolling-propagate",
+          "inputDigest": "c931bb9132797d3543be5f35ba5639d172c83dd90bafb4550b51cf2357cb73bf",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "interleaved-groups",
+          "inputDigest": "0808ba5f00ab00a9ace963111129440ba47750380aee412400ca6c6ddb951d22",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "empty-text",
+          "inputDigest": "18eeedee416036dce665b913ccfc9113644fa51e45d38a1ebf34d2ddc50decdd",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "bool-is-not-number",
+          "inputDigest": "f9d91bceb787da029d5d1b3b4a1a10d04ef28a3c6ec913561812f65e45a79559",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "nan-like-text",
+          "inputDigest": "7c45c882c100c5849d64209a5e4738126a9c15d8ee86696da791c1d87e15c305",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "missing-cell",
+          "inputDigest": "c7b1e61137c05dc8af5ec5b6f9fee86b0c62f4309232d8affda83a7e6576b7b5",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "extra-cell",
+          "inputDigest": "4f264c56867b372fccd2ac02909995d77e5aa0ac2d54ec87bb1d2c6876f4098f",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "missing-measure-column",
+          "inputDigest": "616971b8086b848cd624d3c75fe360eb1d6c52260e4b1bab12cd94e72169f969",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "no-rows",
+          "inputDigest": "a9b3a91e01d0b701159c11b90b3d9425baafcb7f82b098088cc5609769ee2c08",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "null-vs-zero-denominator",
+          "inputDigest": "aa1c2e603a41fe9f5b0e8dd13dc867ba45cb20d736f12bdaf0a13f1f5496092f",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "zero-policy-refuse",
+          "inputDigest": "c1bb316a801401b5a79386b94fe3d1e753eac5b7a72c4d63ca4d42f1e2ba9f12",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 8,
+        "REFUSED_AS_EXPECTED": 7
+      }
+    },
+    {
+      "id": "S04",
+      "pr": 82,
+      "sha": "c768e741539ea1f256d2d1493f0646501f68649b",
+      "path": "s04/result.json",
+      "hash": "48e726e3cb34b7b217dd3723460d769fda4cce2cb4fbeefb9bb8c53f70339cd4",
+      "grade": "standalone-fixture",
+      "blob": "3d00f55438b284a3c830f6f45b994a29ab2cb03f",
+      "sha256Verified": "48e726e3cb34b7b217dd3723460d769fda4cce2cb4fbeefb9bb8c53f70339cd4",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": null,
+      "host": "3.12.16",
+      "summary": {
+        "passCount": 14,
+        "failCount": 0
+      },
+      "caseIndex": [
+        {
+          "id": "S04-0",
+          "inputDigest": "6f6fdbd8f4db153be5e2007ad830f367cf16944b93ecd9cc1d5c0be4dbb8b41d",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S04-1",
+          "inputDigest": "f11c1a7f863a4a7d7fcc6e257e653b660a306d03b4a20afc37c1d5b22dd6b6db",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S04-2",
+          "inputDigest": "55de2597bb27dedeedc02f80cd5e98fb1980703b5ce2732917f4731ce6cd5ebb",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S04-3",
+          "inputDigest": "18956b5c1ffb404644a3ca92f571e73fd49717fb0fba2fbd050dcd992b65a4a3",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S04-4",
+          "inputDigest": "566feafd4c232b211bff259f390f0a42bb6a1c219b21747aeda3527a8b33bd4a",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S04-5",
+          "inputDigest": "388704abe296beb8fca1a1ccb10b6c8a2ba62954e278dfdd1f9f8ba9c9edc653",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S04-6",
+          "inputDigest": "8e7aec13ffa590819cd368f43a2266cd213ff3c67926e07351ab537cc96656b3",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S04-7",
+          "inputDigest": "a567309e7a2e08dc9d99336db181af66a5fe6867a21110d12141f243ca55de20",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S04-8",
+          "inputDigest": "1a9f7508e0a5a0704accb97d5374decaee500abe1a6ccbdb46eac33924884628",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S04-9",
+          "inputDigest": "b5ec5316351a76d8d64456c152b11d1f0b858e55cc105067a06dfcb3a85cf740",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S04-10",
+          "inputDigest": "6eaa09e960615af2100288d2a55c6c0c1ca8b1b26312dc2aa53331b93d9e1d79",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S04-11",
+          "inputDigest": "b504489f02ed8d13d383d63753bd40aceacf9662954adf5a05dadd347d8ac60e",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S04-12",
+          "inputDigest": "f38fe11b14819cd833e56f0fc8e1a92d221f2a5fc2e9f6077c9d8d3a059cba9b",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S04-13",
+          "inputDigest": "3d5eee7ec76524d5bba8c8830c260fc08f04acead5d8b8efe85f7551f7b63796",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S04-14",
+          "inputDigest": "4d087fa023bed948498e58f0274c805d411e81a6641894c016a79b051d812a71",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "S04-15",
+          "inputDigest": "3ca5f0af706025dcb381f087959f825e380b15a8114243f43d304dfceadecd7c",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "S04-16",
+          "inputDigest": "3dc3a2b610281e6729fcf99e502ef1fde1b5afa8f078b1e53cc4f2fc00902f33",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "S04-17",
+          "inputDigest": "78ae5755221b6afff01826f33aaf03765faaa51d371ee982761dd04981750fdf",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "S04-18",
+          "inputDigest": "5355aeb28762c64c5cd45856fb7554281baebc85bf5c04b532a59dbcfc28402e",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 14,
+        "REFUSED_AS_EXPECTED": 5
+      }
+    },
+    {
+      "id": "S05",
+      "pr": 94,
+      "sha": "0389d31449cdfc79170a4418c6f84b6e506ef0bd",
+      "path": "s05/result.json",
+      "hash": "6d49276a7f9b0639de28f836d51ff305e2b662e47f3967f74c8228d9a58ab2a5",
+      "grade": "standalone-fixture",
+      "blob": "feb6e5dad4471c6301e2fb288388eefbf9050cdb",
+      "sha256Verified": "6d49276a7f9b0639de28f836d51ff305e2b662e47f3967f74c8228d9a58ab2a5",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": null,
+      "host": "3.12.16",
+      "summary": {
+        "passCount": 12,
+        "failCount": 0,
+        "refusals": 5
+      },
+      "caseIndex": [
+        {
+          "id": "S05-0",
+          "inputDigest": "019928904af1a56ed46c70de868af11511f6b3d86ca7c0f06aef8cc31d6e34a4",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S05-1",
+          "inputDigest": "e59aa2a0b4d65a688661f9e5be5ebfd90e7167ac57987aee08dafa58b63e9da2",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S05-2",
+          "inputDigest": "09710f914ce647d7860225427844104cb01f4c819b04c3894038b66870ed01f1",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S05-3",
+          "inputDigest": "4a8f7826344200684272fe20a4a347bfa2fe94131edd53f2bdd2858462816702",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S05-4",
+          "inputDigest": "2ddaa2039413acb5497cb1f2b6267c39d36d2218443fdc0559d5df9790911f57",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S05-5",
+          "inputDigest": "033b16f8bb4bd5cd5e3397f8b93679e5760c1d1e082388404a35b830ef3a66f9",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S05-6",
+          "inputDigest": "6303cdc28e450580f734e20bac0867d46a20cac200c3e616ed151fd6d90e5905",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S05-7",
+          "inputDigest": "c09cc68e7d9635fd23d1410f6568fd8a95b0bacd4cad9b9db0f8044dbada4cc2",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S05-8",
+          "inputDigest": "fe7f77a3bbde0ab85e380503be8ef2d0747192c1052d62f847184047c91489ae",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S05-9",
+          "inputDigest": "f02a0870bec3da180c0f093ffa7992a2a14d6b08ce86992bbd80dc4c44c1438d",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S05-10",
+          "inputDigest": "b55e5cc4b3657e118fbb2893ec262a1ae25f6726935045e329e47d2446f93080",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S05-11",
+          "inputDigest": "b83bfd769700c3eb14272b454022c1c089dbefa6da1ebcdc6aa2fbaa84d9e810",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S05-12",
+          "inputDigest": "35044f0b84f0cfb336d91918044aa63d2e20e38a0a32d977634a8681b1bb785f",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "S05-13",
+          "inputDigest": "c78497a5b538c5878e1a3b54bee4d2baefeecebec5907860539ca755b23db1dc",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "S05-14",
+          "inputDigest": "63b4728ab3f22ebb429d551be7b584df822c7b8af4625e3578d1f4b2ecd8e67f",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "S05-15",
+          "inputDigest": "61ded30da3e67b9c473c285d7bc035673a94dd38b991be0e01529f15aa35e060",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "S05-16",
+          "inputDigest": "a4f24ac0a183ef175027a3a458981b37025b820662a85449251433f986977c55",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 12,
+        "REFUSED_AS_EXPECTED": 5
+      }
+    },
+    {
+      "id": "S06",
+      "pr": 92,
+      "sha": "247952d9c9a382bc412243ace474f87587d21f06",
+      "path": "s06/result.json",
+      "hash": "0181120b63837014c2123b6defb0561d2a4f476bcaefc3f7f8d954445580b6a0",
+      "grade": "actual-isolated-branch",
+      "blob": "438d555033e5fc041bf061051ae897ae564303c5",
+      "sha256Verified": "0181120b63837014c2123b6defb0561d2a4f476bcaefc3f7f8d954445580b6a0",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": "08a00aaf03c1af549cb98a051705a03b119e2d3e",
+      "host": "3.12.16",
+      "summary": {
+        "passCount": 7,
+        "failCount": 0,
+        "refusals": 6
+      },
+      "caseIndex": [
+        {
+          "id": "extreme-year-and-century-runs",
+          "inputDigest": "c601adaf07127eb8981b3ccbed0822ec15f1dd684a4e9858eb5d0b9f90aec780",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "rotation-0001-01-01-3",
+          "inputDigest": "ccf911bd6db0edfbd87b8f500e489b5c3e65e13f3d95e0bc65e26c59a6f34808",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "rotation-0001-01-01-7",
+          "inputDigest": "dd1b36bcc1cf7814e18ee2edb66bdcf30cc1530b6ca678e0c64b896c4ebf336c",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "rotation-2000-02-29-3",
+          "inputDigest": "73e044e0ea89da845ad40d6de5febb1fb815046810ecfa2946b685fdd3663863",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "rotation-2000-02-29-7",
+          "inputDigest": "ee728ac96870d6553a106cccd746bd6bdd226d54197b6a299abfa55ba33ea49e",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "rotation-9999-12-31-3",
+          "inputDigest": "4ac2b89c39ef5c6ad92e9687648271e53ce9adb426c27c0aad331db3ea8c0e73",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "rotation-9999-12-31-7",
+          "inputDigest": "41af8f2fbb22800a4c361b734821be32794cf7f34fd16f8fcd0cf8eeeea70951",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "invalid-0000-01-01",
+          "inputDigest": "163c2f588f111b6d5afe9ce5df68db29f2ce7961fac0e6acf6b3bccab8ba96b0",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "invalid-1700-02-29",
+          "inputDigest": "fb4b67ec4651e72c26a32d76bf04758923cebd5b40eb4e125cd0433a2868dcd4",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "invalid-1800-02-29",
+          "inputDigest": "45b2d845eb1835e5ada1808836f938d489dce9b9256abf106184d4aafdfb74bd",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "invalid-2100-02-29",
+          "inputDigest": "49f3184fcb56c7f6fc0045cfc658ecca6455ec7a6e76290760dea070198d4550",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "invalid-9999-12-32",
+          "inputDigest": "6010221e836fb4db0b6c5de107de8c14a7e55106b61e845fbdbb53fbee472aed",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "invalid-2024-13-01",
+          "inputDigest": "6e4fa63c2b9dba7a50d66f4a8e888cb8ce3f63bcb93e74d2244e3331bfe145cc",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 7,
+        "REFUSED_AS_EXPECTED": 6
+      }
+    },
+    {
+      "id": "S07",
+      "pr": 101,
+      "sha": "c288b211bd2f056d5a625dcb81f35edaccdd1ad0",
+      "path": "s07/result.json",
+      "hash": "8d0ebc0d975b52842ab77732bfa69acf1bfb3c78bedd72a9cb49eca43e9c9f36",
+      "grade": "standalone-fixture",
+      "blob": "af72ed836e3a5dca30da7764695c74a15f9b6034",
+      "sha256Verified": "8d0ebc0d975b52842ab77732bfa69acf1bfb3c78bedd72a9cb49eca43e9c9f36",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": null,
+      "host": "3.12.16",
+      "summary": {
+        "passCount": 15,
+        "failCount": 0
+      },
+      "caseIndex": [
+        {
+          "id": "S07-wall-0",
+          "inputDigest": "0e5daffb04b6e9b80af3c624bc389ddfcfac7d0cf3d6c0febb56e4f573cdd0f2",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S07-wall-1",
+          "inputDigest": "2634c42d227a5e6bff290d6d12582697f0d47ec110d01c6e2d55862a0df27cd0",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S07-wall-2",
+          "inputDigest": "a56bdc39d0aa84ccc998e51de26ecf23ca22423c9176a001c2acbb34f35fbb92",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S07-wall-3",
+          "inputDigest": "9967db275dd13f659932f21dc5c8bfb7323515cab3fd1cf88af92a822073d53f",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S07-wall-4",
+          "inputDigest": "b41e8597c75ddb6e467d7ae4608d752b437647d4a45bfc910e9f03a55be39a20",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S07-wall-5",
+          "inputDigest": "29cf5e3328839ddf3dc2f2adf996d2ecfea16a2a2826a7bce4bbc16d6c500916",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S07-wall-6",
+          "inputDigest": "90e791468b727c494fc49505794572c2124c639c4ff16ab97079906dc73b4977",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S07-wall-7",
+          "inputDigest": "467e6cb401d51634b742a9bf55e8c434afee60c6261acb0db624a887a41093d2",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S07-wall-8",
+          "inputDigest": "1d99e8338713aabe46b599b3408ecac20263f75f3e98c460ef4a47b4543b5fb9",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S07-day-0",
+          "inputDigest": "e5ccb3c83e4e3b3e760c689e6e9cd7ae0a13a550dea56aac89cf2f6f489bab2b",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S07-day-1",
+          "inputDigest": "66edd5ddad30452390c8b9b226c827b2381397fdde379867fb77d3edf7650cfb",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S07-day-2",
+          "inputDigest": "25b8f44f9643b2932d8d8d2d68b5d2849ef15a75c397e4c02cb9b986f3576d2c",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S07-day-3",
+          "inputDigest": "839cad57679924cad4afd97a1d7f3ac99245693aef217b65378bc839764ebed9",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S07-day-4",
+          "inputDigest": "52a504b280bdc617d98335655bb68868f63c891c532bb9cbc65e7eeee6613602",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S07-day-5",
+          "inputDigest": "47e670c48aeb66a9e71e26b64c5af1394261ac9b0a2429382990353f3f2866fe",
+          "status": "PASS",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 15
+      }
+    },
+    {
+      "id": "S08",
+      "pr": 104,
+      "sha": "41f673f0ae50513e23b8bd7929ac8e3aa0293c69",
+      "path": "s08/result.json",
+      "hash": "21ab772e4beb8b9fa4cb1801e9031e1cc5ae396655586819e93d3fd8d331bf55",
+      "grade": "actual-isolated-unmerged",
+      "blob": "d1bef9ba6058c7a80087356c4d94462d1b184ff6",
+      "sha256Verified": "21ab772e4beb8b9fa4cb1801e9031e1cc5ae396655586819e93d3fd8d331bf55",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": "9f03f870f02a94baad9d2fe17551c56dd4c88e84",
+      "host": "3.12.16",
+      "summary": {
+        "passCount": 2,
+        "failCount": 0,
+        "refusals": 1
+      },
+      "caseIndex": [
+        {
+          "id": "BOM-CRLF-unicode",
+          "inputDigest": "e84abccfc3ab085bbd48b2efe0d446830a54cc7c3f3e7274556c7510c3f73ddc",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "no-final-CRLF",
+          "inputDigest": "8c7844ead056d969ce61f7d9d2c5e0322c714e6556faab87d18eea52e0c01b60",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "partial-prefix",
+          "inputDigest": "d61209f4003041e9fc291e6db4fb1b52eb0f7f091aa0265e1673a11233075aee",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 2,
+        "REFUSED_AS_EXPECTED": 1
+      }
+    },
+    {
+      "id": "S09",
+      "pr": 103,
+      "sha": "3ecc360727c7d16e1c94b5e7ec2ff34205260859",
+      "path": "s09/result.json",
+      "hash": "10906831ecb217829ed12c126dfb1a30bfe3140fd52ca4480b88e3ab5f7bff7e",
+      "grade": "actual-isolated",
+      "blob": "3f0887ce459bcbe3d757f442016cbde7100a7a52",
+      "sha256Verified": "10906831ecb217829ed12c126dfb1a30bfe3140fd52ca4480b88e3ab5f7bff7e",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+      "host": "3.12.16",
+      "summary": {
+        "passCount": 5,
+        "failCount": 0,
+        "refusals": 7
+      },
+      "caseIndex": [
+        {
+          "id": "typed-identity",
+          "inputDigest": "3445d6492c34fc1aa7d7de3d04b1761ff2bac8fe82154168a181d0599af05b2d",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "semantic-field-reorder",
+          "inputDigest": "a1dcebefebd16958587c51de70a11a00ac56aa19c3fe566c746838627495954f",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "zero-bool-text-distinct",
+          "inputDigest": "16b2479de4e5032706088a6748d518148a1e01580a4daa5fbdc3708a7affc53e",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "nullable-key",
+          "inputDigest": "25c8f59803af70c4bd29d121d15f8eaa3646b2112be032ac306bc5bc2db784c1",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "empty-string-is-value",
+          "inputDigest": "964416b0e335e06e4558955f4eb9f6c8c083d7c1737da3edde213938888c774d",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "duplicate-header",
+          "inputDigest": "890cab0bf97de1b8382dadee20b1810d2051350ad850d8f9e5135259b03fbbb9",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "missing-required-column",
+          "inputDigest": "2bf6ae4effc7e39a95bb85d0db557b0d76814b815758cccd0da184693462e734",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "extra-cell",
+          "inputDigest": "1f23fa8e6bb1219c16fb0ace873664e59aa1c59077832031d55e4ca5f40d821c",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "missing-cell",
+          "inputDigest": "0b0b660fd5a84e57939ddc86df58070aa76712ceb985cfbcb3232b9e1f2e4a4d",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "blank-header",
+          "inputDigest": "d51d21a5353091ff31e7134a2dba693543c76d769dbc5e88d5d7cb804c089ad5",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "mixed-numeric-sort-refusal",
+          "inputDigest": "943ff466360976c081227013c0ad3cbcca52c06cc6652bc886e248c760f8a284",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "unknown-field-refusal",
+          "inputDigest": "6cdccf1b937ed91bedea4f98eab080da8c7d56423d48ee3481f77bb912248966",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 5,
+        "REFUSED_AS_EXPECTED": 7
+      }
+    },
+    {
+      "id": "S10",
+      "pr": 112,
+      "sha": "acc5314740d3dad62ff2d00651a8486a373402bf",
+      "path": "s10/result.json",
+      "hash": "8858799164258bf92e0a5a6b9d3a63efba009ab7a52e7e651fc0514794d8f386",
+      "grade": "actual-isolated-unmerged",
+      "blob": "d1154baaa1e026acc33630349103e853924d92e1",
+      "sha256Verified": "8858799164258bf92e0a5a6b9d3a63efba009ab7a52e7e651fc0514794d8f386",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": "c82e38d9b5b976b38fca0665f783cb708780a651",
+      "host": "v24.24.0",
+      "summary": {
+        "pass": 8,
+        "fail": 0,
+        "caseCount": 8
+      },
+      "caseIndex": [
+        {
+          "id": "unicode-code-point-ascending",
+          "inputDigest": "d9b2945c254323802804d1b3e72716f78e021297fd108314dc39b887e6b1abbe",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "unicode-code-point-descending",
+          "inputDigest": "9b15e88abe6095b25bea64ec3ed5f33ab4520c86553529f91ce79c5bfad52610",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "normalization-distinct-exact",
+          "inputDigest": "891b2b18b61d892dc1723288702a411174de105fcb74633bc460ab26d41941c7",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "bidi-plaintext-preservation",
+          "inputDigest": "e049dabb4143a6894ad5eb68935e265cc3cf49153d5b68a02ac6e18f13010f77",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "ZWJ-grapheme-not-split",
+          "inputDigest": "efe9d2c7e8533d622689c461c7e8ede32a82cf0792be4ffa9a602fc9d48b7bfa",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "400-supplementary-codepoints-allowed",
+          "inputDigest": "1a82aa50113e17e492747209ac055656de8883dfd864f0ae1d13cbf91662b903",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "401-supplementary-codepoints-refused",
+          "inputDigest": "a458414a775032731ed30eea86f12983a4db33eac656457584e8db5999029e07",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "header-NEL-whitespace-refused",
+          "inputDigest": "9f9afc963a1e2c1c2943d0ca3db8f45036194a7ceda3c33eaed53a3613658f40",
+          "status": "PASS",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 8
+      }
+    },
+    {
+      "id": "S11",
+      "pr": 114,
+      "sha": "987f71cd1cf6782d6dd558f063ba8a778dd0625b",
+      "path": "s11/result.json",
+      "hash": "d8a2ebfde6e8ff582fe8d7b298445b2dd41e628c05ed131e072c95836df1f85b",
+      "grade": "standalone-fixture",
+      "blob": "98a8f55401d0bbe31db6a28578073a6e783c957e",
+      "sha256Verified": "d8a2ebfde6e8ff582fe8d7b298445b2dd41e628c05ed131e072c95836df1f85b",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": null,
+      "host": "3.12.16",
+      "summary": {
+        "passCount": 14,
+        "failCount": 0
+      },
+      "caseIndex": [
+        {
+          "id": "good",
+          "inputDigest": "6c5dd5a306633e0f25bfeeaf104ae96c11e3760c0e8fba9a4ce8167b558b7826",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "wrong-pin",
+          "inputDigest": "c00988521761a44d04e2a60ff1ee2d4a9f88dbd07ffe6976993254a01aeb7d10",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "short-hash",
+          "inputDigest": "51de8f4f6b85403e7898c72f8c453be350b379fc175d13453ff4826c6d686527",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "stale",
+          "inputDigest": "e6e9c6fe5fac30c588c09a2f49416b60891eee2a601e314ffa70675372ad6ff8",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "future",
+          "inputDigest": "3a07b06ddf73b54204c1f9dee95f9da4a247047e6ac75bbb99ae8cee2172fcfa",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "naive-time",
+          "inputDigest": "eddc61fefcfaeac0da6cde130ceb7b0801ca9cb015f4bf0c43fd44f0e764dddd",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "missing-counterevidence",
+          "inputDigest": "d445192ccdb6326027e647a655e8340a1708c43783eaf44294deb3b2e5a44d9d",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "duplicate",
+          "inputDigest": "0872af264fc0ecd6badb1cb2b15400a1b8c1c5f4f734d1ef67d6ecaa175c74ac",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "source-overclaim",
+          "inputDigest": "c88b1e3f7fa9f96920ff2f127904e5db1a604987f0164240e2d11b0612aa1603",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "source-fake-pass",
+          "inputDigest": "7057d7f3c2f449c68a6a177bb92df777401a2a79005600b5d7acf73ffb66e552",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "fixture-overclaim",
+          "inputDigest": "8a5704975de427b9a84838ee218f7efb46b0dec092d89af9896e1baff3349ec0",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "no-execution",
+          "inputDigest": "3560cd94c26f474bd1bc3832baeed2862f47e507bd76f9afb5aa3cc5e6e111c6",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "retained-negative",
+          "inputDigest": "b1d49cb0434786602379d1e9b26dbd2af2d5debd34e27b236264fe3a4fc3c6b2",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "source-only-honest",
+          "inputDigest": "d34dc5b38bb2e782b67d4cf5bf49fa1c94de68bfa549a36b30f284d19c30462f",
+          "status": "PASS",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 14
+      }
+    },
+    {
+      "id": "S12",
+      "pr": 117,
+      "sha": "77879d6f2a5cd415ecf4b7fce2bc3504fb82d86a",
+      "path": "s12/result.json",
+      "hash": "b2f4312625642aff414853653f8e421f0889b5f65df0ee1749471d92b6e09e0a",
+      "grade": "actual-isolated",
+      "blob": "c2f571ea207e2c0cd8def487d56ac51ff6089182",
+      "sha256Verified": "b2f4312625642aff414853653f8e421f0889b5f65df0ee1749471d92b6e09e0a",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+      "host": "3.12.16",
+      "summary": {
+        "passCount": 2,
+        "failCount": 0,
+        "refusals": 1
+      },
+      "caseIndex": [
+        {
+          "id": "S12-composition",
+          "inputDigest": "4fa977a54903c9525806aa4b217d263443dededc78cac410eebf633badfd3224",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S12-reordered",
+          "inputDigest": "688f4b6aa014817d1128ee715f0f3244db79b2091e4f5d8a8cfdef44681e0813",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S12-zero-denominator-refusal",
+          "inputDigest": "532b3e88117ffeabc2f303daa63a6fc49d5e9deab522e6bb92542b2cefb96a31",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 2,
+        "REFUSED_AS_EXPECTED": 1
+      }
+    },
+    {
+      "id": "S13",
+      "pr": 130,
+      "sha": "8d78daea8feb16f94cd1f9610f9f3c557fb70171",
+      "path": "s13/result.json",
+      "hash": "c20f5da1101cc64de6276b1aed996ca507f55d28698bb9e3c40e0c54e9b68485",
+      "grade": "actual-isolated-branch",
+      "blob": "011fff0537697cbb2f2f53479b302bd360c5ef74",
+      "sha256Verified": "c20f5da1101cc64de6276b1aed996ca507f55d28698bb9e3c40e0c54e9b68485",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": "34fd8bfae81ca0920e88520ea5771e2483c74c80",
+      "host": "3.12.16",
+      "summary": {
+        "passCount": 3,
+        "failCount": 0,
+        "refusals": 4
+      },
+      "caseIndex": [
+        {
+          "id": "table-order-and-text",
+          "inputDigest": "a55fb8d202ba4a6ce916008a57965fb1a612f2157c6d8f11b1f7a3167cb92b1e",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "ordered-slide-headings",
+          "inputDigest": "09715c9471f539a378c6a33db3a7288c2eb028ab1f8cefad59e948371cb20d06",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "outline-depth-order",
+          "inputDigest": "d060d71d87e1fd515d967d018492ac3e3672094ba1b7f7cc408a3e9c06d982e7",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "duplicate-headers",
+          "inputDigest": "e82b4415dba3a9675497f4b459ad87f3e9386ba7cc68ae482a137c7561cc25fd",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "truncated-row",
+          "inputDigest": "f068e38828e3cda5cca993e3211f6023b8012eaa5a2b877aa73e9f38dbd29335",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "empty-title",
+          "inputDigest": "a28146810062d51d38e237c240c6e8b418822088765c980790dc3016969c79f9",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "skipped-outline-depth",
+          "inputDigest": "09b66007e698311f657468c0e4764b54ab0faf4603c20d3165623ae21db20e20",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 3,
+        "REFUSED_AS_EXPECTED": 4
+      }
+    },
+    {
+      "id": "S14",
+      "pr": 128,
+      "sha": "ef95b819153c73a2d4806b938e400a71e5de5316",
+      "path": "s14/result.json",
+      "hash": "eb540c1e1d0d0c6bbafa8cc704ad01939b8475a29d495d05a5e4ca1fa7d3e206",
+      "grade": "standalone-fixture",
+      "blob": "95f667552b865706fc3ef76c207e38df8df32b69",
+      "sha256Verified": "eb540c1e1d0d0c6bbafa8cc704ad01939b8475a29d495d05a5e4ca1fa7d3e206",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": null,
+      "host": "3.12.16",
+      "summary": {
+        "passCount": 4,
+        "failCount": 0,
+        "refusals": 4
+      },
+      "caseIndex": [
+        {
+          "id": "S14-0",
+          "inputDigest": "3abafae4895c0bd02c77f587327cf12ffc3a89b45629374a184c76b9107b3916",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S14-1",
+          "inputDigest": "84e91d61667b6d82f41dcb0d84360c1ed1bcfb8c2e8dcff3015d6491152e40df",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S14-2",
+          "inputDigest": "c786724d4dcc0bde84f0ad4dbeb96cbe4b12d62109d56bb006ccd65a61ecc0be",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S14-3",
+          "inputDigest": "d5147dd27ccb8126d66b1ae186e9b44fd88949ea9f8b8e671ecbb1d514cf868a",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S14-refuse-0",
+          "inputDigest": "5a87314791ef9390bc8eb661d940d27432dcc3d161df4cb3ab3a7ce68b78d6a8",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "S14-refuse-1",
+          "inputDigest": "18173cfb60a6d4766505bed5600bff8f5bb9060896fbb85dd3cbb517e8c3af6d",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "S14-refuse-2",
+          "inputDigest": "5d93b793f06c82820b668b9f56ecaa3a3ad64665a4670c0ef030d51edefdc1dd",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "S14-refuse-3",
+          "inputDigest": "6d56d4d2edfb306899f3bdb1d7e0da5c415b32e5ec00eefe444d064fc4ec820c",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 4,
+        "REFUSED_AS_EXPECTED": 4
+      }
+    },
+    {
+      "id": "S15",
+      "pr": 132,
+      "sha": "529f8ef3e6171a71404a8e4c9ff10decc5d4c48c",
+      "path": "s15/result.json",
+      "hash": "aa01d58366311b5afa1da602f0d9736d4b19bef4977e01782d3e46843412e045",
+      "grade": "standalone-fixture",
+      "blob": "f8eef099c509d26e2bc226271e1a9a5c4c71c2c6",
+      "sha256Verified": "aa01d58366311b5afa1da602f0d9736d4b19bef4977e01782d3e46843412e045",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": null,
+      "host": "3.12.16",
+      "summary": {
+        "passCount": 5,
+        "failCount": 0,
+        "refusals": 4
+      },
+      "caseIndex": [
+        {
+          "id": "S15-0",
+          "inputDigest": "dc8ecbb937bf36a519ccccc4f2479c3e50fda6f0ea87022e5531249fc37c56d7",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S15-1",
+          "inputDigest": "c5978105fdc7805c3e308e279029975fc8204e028b11b2c34994b2b40b7a3f0d",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S15-2",
+          "inputDigest": "af1d9895a0bdc4f1eb9681f3a3e26a1a9e3338f840cffd6fbe542285c8f1919b",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S15-3",
+          "inputDigest": "c71515796aaff3478ecdac2b3815aeb3436018f5f215d7934d91563597ff8dd6",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S15-4",
+          "inputDigest": "6b708541a59dda135b57f89aa1c8f8f44b8bff46632b89669a06fc800470d027",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S15-refuse-0",
+          "inputDigest": "f44ee49886daf32e076bcaa77a46bc998b6c0a30d1d76d7ba140a50391b6b943",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "S15-refuse-1",
+          "inputDigest": "fee39ae95f1b871ea128f5d35a9a164052dc4fe185795ac9ddf3b0a201da037f",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "S15-refuse-2",
+          "inputDigest": "17a85240adfc476231f493582d72270a42e0aac67ea9e1d370745929c78ea0a1",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        },
+        {
+          "id": "S15-refuse-3",
+          "inputDigest": "96b3f6d27bbdd605170964bf119b87ff104dd38e533e42d489333d9801fb9e62",
+          "status": "REFUSED_AS_EXPECTED",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 5,
+        "REFUSED_AS_EXPECTED": 4
+      }
+    },
+    {
+      "id": "S16",
+      "pr": 134,
+      "sha": "f3a623866625fb8ce84ca51c4dada15a34a972d3",
+      "path": "s16/result.json",
+      "hash": "c19368612947bcc51d63ffec45eb2933baf7e63183f261a9c8bdc84a3d859741",
+      "grade": "static-reference",
+      "blob": "b21588dca7525b55beb05c17ebffbaa3efc5fb36",
+      "sha256Verified": "c19368612947bcc51d63ffec45eb2933baf7e63183f261a9c8bdc84a3d859741",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": "34fd8bfae81ca0920e88520ea5771e2483c74c80",
+      "host": "3.12.16",
+      "summary": {
+        "passCount": 8,
+        "failCount": 0,
+        "sourceObservations": {
+          "explicitBodyText": true,
+          "explicitBodyBackground": false,
+          "alternatingRowBackground": true,
+          "overflowWrap": true,
+          "reducedMotionRule": false,
+          "hasAnimationDeclaration": false
+        }
+      },
+      "caseIndex": [
+        {
+          "id": "S16-0",
+          "inputDigest": "a586c4561f0817068408a3c47dba87dd5aa38b124a380f8d734880fd8ec5acb1",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S16-1",
+          "inputDigest": "3f8fd59448e01dde295cdc3b55d98e9cefd9c72b5f17ec87bc7da7478165144f",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S16-2",
+          "inputDigest": "7a4dd8b711f2434a2992b5dcda6a6cbf4cf0745fcbbe45d6d04d317e74f42ffd",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S16-3",
+          "inputDigest": "d614e132aba5da752971df9184b673b4d2a796c643fbb8c77548728909a80327",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S16-4",
+          "inputDigest": "8f3a57bda6d8b38bc27535da073ada8da78092a93f8e9705ff6bef2ba6956c00",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S16-5",
+          "inputDigest": "2b81093035ebf205d30b0001c1982698e53ecc976a59fc0b702bcbe5b07ceb4c",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S16-6",
+          "inputDigest": "41ac3d13f1d7f35138657f7a8fac883c4583d962cd5e6546e9be1480aaff1287",
+          "status": "PASS",
+          "replay": false
+        },
+        {
+          "id": "S16-7",
+          "inputDigest": "89e20ba51521ac68284a01f608a9054d2e953129a166264765b88371dc982a8b",
+          "status": "PASS",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "PASS": 8
+      }
+    },
+    {
+      "id": "S17",
+      "pr": 142,
+      "sha": "f6f3a1661d060e1813c84e9f2e0b93ca5c71247b",
+      "path": "s17/result.json",
+      "hash": "fe052958aa6c4000c95cbb94c0af2e34e14becb5f437a21f9ff25253a05ddabc",
+      "grade": "render-not-run",
+      "blob": "ef223f045e757b87bd706153c8576406ce712f03",
+      "sha256Verified": "fe052958aa6c4000c95cbb94c0af2e34e14becb5f437a21f9ff25253a05ddabc",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": "34fd8bfae81ca0920e88520ea5771e2483c74c80",
+      "host": "3.12.16",
+      "summary": {
+        "renderBlocker": "installed chromium wrapper references missing /usr/lib/chromium/chromium; Playwright Chromium/Firefox/WebKit executables absent; no installs"
+      },
+      "caseIndex": [
+        {
+          "id": "S17-small-320-16",
+          "inputDigest": "39fb5f13ff5e95dba0eca68d82e21b1c8ea96aa28cc64811174534f87cee588e",
+          "status": "NOT_RUN",
+          "replay": false
+        },
+        {
+          "id": "S17-small-320-32",
+          "inputDigest": "d9e583a26c910b54979b717feb697ae39eb42c7dcdb7ddbace3d3e8e7d9edd87",
+          "status": "NOT_RUN",
+          "replay": false
+        },
+        {
+          "id": "S17-small-375-16",
+          "inputDigest": "4549a03de59513cdac980e918aa751739a0b3a6ea306b3e3a6475d741a2bdfc5",
+          "status": "NOT_RUN",
+          "replay": false
+        },
+        {
+          "id": "S17-small-375-32",
+          "inputDigest": "f29fc1c449701ae99b1107a9e95921b3750b501bb614ce1ab61e64365cd8a885",
+          "status": "NOT_RUN",
+          "replay": false
+        },
+        {
+          "id": "S17-small-768-16",
+          "inputDigest": "21d4a0018e12982359e99fbd9e5807bae882eeb67a951c3ce8808e8bec5017b6",
+          "status": "NOT_RUN",
+          "replay": false
+        },
+        {
+          "id": "S17-small-768-32",
+          "inputDigest": "5531c6548a4a569723b6a0423613c46c8f22a2226ef8c9fea33bc8fb43c83bf2",
+          "status": "NOT_RUN",
+          "replay": false
+        },
+        {
+          "id": "S17-wide-320-16",
+          "inputDigest": "9253dc17d918a84b7c20143f93bfccbd91914c74e25e322c83284420ba2bad28",
+          "status": "NOT_RUN",
+          "replay": false
+        },
+        {
+          "id": "S17-wide-320-32",
+          "inputDigest": "b5ffab34362175dae4fd8721ce7f0709be954a537e6cc1496da859c617a6430e",
+          "status": "NOT_RUN",
+          "replay": false
+        },
+        {
+          "id": "S17-wide-375-16",
+          "inputDigest": "ed09a682fffe1385dcb3930227045c195d1d50a1ad35edff79a1b0d0ab648547",
+          "status": "NOT_RUN",
+          "replay": false
+        },
+        {
+          "id": "S17-wide-375-32",
+          "inputDigest": "8a12de15b5f370894d9614a54507a3685a37d25fb92633351eda9b7d0925df85",
+          "status": "NOT_RUN",
+          "replay": false
+        },
+        {
+          "id": "S17-wide-768-16",
+          "inputDigest": "6a7ad0691c167529ade2c9877c2af242ab22e6750156e5eac02fdfd76d418a6b",
+          "status": "NOT_RUN",
+          "replay": false
+        },
+        {
+          "id": "S17-wide-768-32",
+          "inputDigest": "d6d5ab348a81b6f17e82f4a161d6bb31fb2fd93453a0d334da303d05734e2df2",
+          "status": "NOT_RUN",
+          "replay": false
+        }
+      ],
+      "countsByStatus": {
+        "NOT_RUN": 12
+      }
+    },
+    {
+      "id": "S18",
+      "pr": 143,
+      "sha": "32f420d1c117f891d0f1979aae20039216929473",
+      "path": "s18/result.json",
+      "hash": "71e96953d23d7fc4951217d328d3b62c31ad89b33b435e26c55815fde95f7440",
+      "grade": "actual-isolated-replay",
+      "blob": "ea75fb63ed0dbb27ad514ddc3151ab2aaf2fbf56",
+      "sha256Verified": "71e96953d23d7fc4951217d328d3b62c31ad89b33b435e26c55815fde95f7440",
+      "readback": "exact bytes; no source authenticity inference",
+      "target": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+      "host": "3.12.16",
+      "summary": {
+        "caseCount": 17,
+        "hostMatches": 17,
+        "hostMismatches": 0,
+        "s07": "NOT_RUN: reference timezone fixture lacks identified matching target; no browser or native MCP claim"
+      },
+      "caseIndex": [
+        {
+          "id": "S01-dynamic-range--10",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "S01-dynamic-range--16",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "S01-dynamic-range--20",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "S01-dynamic-range--22",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "S01-dynamic-range--23",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "S01-dynamic-range--24",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "S01-dynamic-range--25",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "S01-dynamic-range--26",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "S01-dynamic-range--28",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "unicode-code-point-ascending",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "unicode-code-point-descending",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "normalization-distinct-exact",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "bidi-plaintext-preservation",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "ZWJ-grapheme-not-split",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "400-supplementary-codepoints-allowed",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "401-supplementary-codepoints-refused",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        },
+        {
+          "id": "header-NEL-whitespace-refused",
+          "inputDigest": null,
+          "status": "REPLAY_MATCH",
+          "replay": true
+        }
+      ],
+      "countsByStatus": {
+        "REPLAY_MATCH": 17
+      }
+    },
+    {
+      "id": "S19",
+      "pr": 149,
+      "sha": "ca4be520c013ed754d55747d49c566cab61accce",
+      "path": "s19/Saffron-S19-precision-replay.zip.b64",
+      "hash": "125136e0185fce583c8ea9804af36e4f34a8abd05f9a3172e6e5619c376dc413",
+      "grade": "actual-isolated-retest-zip",
+      "blob": "f253a82ed1a29ec3f39815b8e77288c004ccd4a4",
+      "sha256Verified": "125136e0185fce583c8ea9804af36e4f34a8abd05f9a3172e6e5619c376dc413",
+      "readback": "exact bytes; no source authenticity inference",
+      "scope": "package byte/manifest readback only in this audit; S19 prior clean replay 9+9 separate",
+      "casesStatus": "replay not counted as new inputs",
+      "target": "76c23a96991d2fc15d270f525f07d394c73cea4b"
+    }
+  ]
+}
