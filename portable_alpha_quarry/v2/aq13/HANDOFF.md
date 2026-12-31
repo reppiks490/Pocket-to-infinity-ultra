@@ -1,0 +1,2 @@
+# AQ13-V2 handoff
+Claim issue #1 comment 8243513956. Base 69ca61a43e267439fd10e0c803a3908a2ca6eb5f. Scope: public-source schema adapter and safe sample statistics, not source acquisition/coverage. Seven actual CLI test methods, including exact decimal precision, duplicate equivalent timestamps, metadata conflict, mixed quality refusals, malformed and size/count bounds. Source ZIP created in memory because environment is read-only; clean remote archive members and execution verified in memory, not physical extraction. Integration lead next; no registry or deployment.
