@@ -1,5 +1,6 @@
 """Offline paired measurements. All changes are after minus before."""
 
+from decimal import Decimal
 import math
 import statistics
 import unicodedata
@@ -59,6 +60,11 @@ def _critical95(df):
     return (low + high) / 2
 
 
+def change(before, after):
+    """Subtract displayed decimal values before converting back to a float."""
+    return float(Decimal(str(after)) - Decimal(str(before)))
+
+
 def analyze(rows):
     """Describe independent matched pairs with a 95% t interval for mean change.
 
@@ -71,9 +77,9 @@ def analyze(rows):
     _validate(rows)
     before = [row["before"] for row in rows]
     after = [row["after"] for row in rows]
-    deltas = [a - b for a, b in zip(after, before)]
+    deltas = [change(b, a) for a, b in zip(after, before)]
     n = len(deltas)
-    mean = math.fsum(deltas) / n
+    mean = deltas[0] if min(deltas) == max(deltas) else math.fsum(deltas) / n
     sd = statistics.stdev(deltas)
     radius = _critical95(n - 1) * sd / math.sqrt(n)
     up = sum(d > 0 for d in deltas)

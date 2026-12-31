@@ -62,3 +62,11 @@ class Evidence(unittest.TestCase):
                 self.assertEqual(r['status'],'exact')
         self.assertEqual(self.check(quote='30/50',claim='60%',check_rate=True)['rate_status'],'unresolved')
         with self.assertRaises(ValueError):self.check(check_rate=1)
+
+    def test_no_partial_numeric_tokens_or_dates(self):
+        for source,quote in [('130 of 500','30 of 50'),('30 of 50,000','30 of 50'),
+                             ('3 / 5 / 2025','3 / 5'),('3 / 5 / 2025','3 / 5 / 2025'),
+                             ('−30 of 50','30 of 50')]:
+            self.sources[0]['pages'][0]['text'] = source
+            row = self.check(quote=quote,claim='60%',check_rate=True)
+            self.assertEqual(row['rate_status'],'unresolved')

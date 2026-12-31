@@ -5,6 +5,7 @@ from io import BytesIO
 from math import ceil, isfinite
 
 from xlsxwriter import Workbook
+from paired import change
 
 
 _NAVY = "#152747"
@@ -114,13 +115,13 @@ def _measurements(book, styles, rows, objective):
             if type(value) not in (int, float) or not -1e9 <= value <= 1e9:
                 raise ValueError("invalid paired measurement")
             sheet.write_number(r, column, value, styles["input"])
-        delta = pair["after"] - pair["before"]
+        delta = change(pair["before"], pair["after"])
         direction = "Increased" if delta > 0 else "Decreased" if delta < 0 else "Tie"
         i = r + 1
         # Validation alone can be bypassed by pasting, clearing or inserting errors.
         valid = (f'AND(COUNT(B{i}:C{i})=2,MIN(B{i}:C{i})>=-1E9,MAX(B{i}:C{i})<=1E9,'
                  f'LEN(TRIM(A{i}))>0)')
-        sheet.write_formula(r, 3, f'=IFERROR(IF({valid},C{i}-B{i},""),"")',
+        sheet.write_formula(r, 3, f'=IFERROR(IF({valid},ROUND(C{i}-B{i},14-INT(LOG10(MAX(ABS(C{i}),ABS(B{i}),1E-99)))),""),"")',
                             styles["number"], delta)
         sheet.write_formula(r, 4, f'=IF(ISNUMBER(D{i}),IF(D{i}>0,"Increased",'
                             f'IF(D{i}<0,"Decreased","Tie")),"Check pair")',
@@ -261,8 +262,11 @@ def _dashboard(book, styles, study):
     if "leave_one_out_mean_range" in stats:
         sheet.merge_range("A18:B18", "Mean change with one pair omitted", styles["header"])
         low, high = stats["leave_one_out_mean_range"]
-        metric_row(19, "Minimum", f"(SUM({changes})-MAX({changes}))/(B6-1)", low)
-        metric_row(20, "Maximum", f"(SUM({changes})-MIN({changes}))/(B6-1)", high)
+        # Drop the extreme before summing to preserve small remaining deltas.
+        for r, label, extreme, cached in [(19,"Minimum","MAX",low),(20,"Maximum","MIN",high)]:
+            index = f"MATCH({extreme}({changes}),{changes},0)"
+            formula = f"SUMPRODUCT(--(ROW({changes})-4<>{index}),{changes})/(B6-1)"
+            metric_row(r, label, formula, cached)
     sheet.conditional_format("B6:B20", {"type": "formula", "criteria": f"=$B$6<>{n}",
                                          "format": styles["warning"]})
     sheet.merge_range("A21:B21", "Reading the results", styles["header"])

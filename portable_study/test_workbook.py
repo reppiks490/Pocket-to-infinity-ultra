@@ -229,3 +229,19 @@ class WorkbookTests(unittest.TestCase):
         evidence = load_workbook(BytesIO(self.build(study)))["Evidence"]
         self.assertEqual(evidence["F5"].value, "exact")
         self.assertEqual(evidence["L5"].value, "mismatch")
+
+    def test_no_false_boundary_regression_or_sum_minus_max(self):
+        from study_model import assess
+        for changes in [[1.1,1.1],[1e9,1e-9,1e-9]]:
+            model=assess(dict(title='Study',unit='ms',question='Change?',metric='Time',
+                rows=[dict(id=str(i),before=int(len(changes)==2),after=x) for i,x in enumerate(changes)],
+                objective=dict(better='lower',min_gain=.1,max_regression=.1)))
+            blob = self.build(model)
+            cache = load_workbook(BytesIO(blob),data_only=True)
+            live = load_workbook(BytesIO(blob))
+            if len(changes)==2:
+                self.assertEqual(cache['Decision']['B10'].value,0)
+                self.assertEqual(cache['Pairs']['G5'].value,'Within limit')
+            else:
+                self.assertEqual(cache['Dashboard']['B19'].value,1e-9)
+                self.assertIn("SUMPRODUCT",live['Dashboard']['B19'].value)

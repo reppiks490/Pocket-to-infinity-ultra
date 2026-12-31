@@ -1,4 +1,5 @@
 """Single validated model for the brief, workbook, CI checks and diagrams."""
+from decimal import Decimal, InvalidOperation
 import csv
 import io
 import re
@@ -24,8 +25,10 @@ def read_run(raw):
                 r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[Ee][+-]?[0-9]+)?', value),
                 'Use decimal numbers in CSV value cells')
             number = float(value)
-            require(number != 0 or not re.search('[1-9]', value.lower().split('e')[0]),
-                    'CSV value underflows double precision')
+            try:
+                require(Decimal(value) == Decimal(str(number)), 'CSV number loses precision')
+            except InvalidOperation:
+                raise ValueError('Unsupported CSV exponent') from None
             out[key] = number
     except csv.Error:
         raise ValueError('Malformed CSV') from None
@@ -52,7 +55,7 @@ def evaluate(rows, stats, objective):
     sign = 1 if better == 'higher' else -1
     low, high = sorted(sign*x for x in stats['ci95'])
     exceptions = [r['id'] for r in rows
-                  if (r['after']-r['before'])*sign < -objective['max_regression']]
+                  if paired.change(r['before'],r['after'])*sign < -objective['max_regression']]
     if exceptions:
         verdict = 'regression'
     elif low >= objective['min_gain']:

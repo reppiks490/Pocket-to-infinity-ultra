@@ -58,3 +58,18 @@ class Model(unittest.TestCase):
                 self.run_study(dict(self.spec,**patch))
         del self.spec['objective']
         self.assertEqual(self.run_study(self.spec)['decision']['verdict'],'descriptive')
+
+    def test_decimal_thresholds_use_declared_values(self):
+        for before, after, better, verdict in [(1,1.1,'lower','misses_target'),(.2,.3,'higher','meets_target')]:
+            spec=dict(self.spec,objective=dict(better=better,min_gain=.1,max_regression=.1))
+            spec.pop('runs')
+            spec['rows'] = [dict(id=str(i),before=before,after=after) for i in range(10)]
+            result = self.run_study(spec)
+            self.assertEqual(result['decision']['verdict'],verdict)
+            self.assertEqual(result['stats']['mean_delta'],.1)
+
+    def test_reject_irrecoverable_csv_changes(self):
+        for value in ('100000000.000000001','2e9999999999999999999999'):
+            self.runs['before'] = 'id,value\ncold,' + value + '\nwarm,15'
+            with self.assertRaises(ValueError):
+                self.run_study(self.spec)

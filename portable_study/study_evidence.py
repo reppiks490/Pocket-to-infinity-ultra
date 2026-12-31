@@ -50,12 +50,16 @@ def mapped(page):
     return ''.join(chars), positions
 
 
-def check_rate(span, claim):
+def check_rate(page, start, end, claim):
     """One literal nonnegative count ratio and one percentage. Decimal half up."""
-    if span is None:
+    if start is None:
         return 'unresolved'
-    counts = re.findall(r'(?<![\w.,/+\-−])([0-9]{1,10})(?:\s*/\s*|\s+(?:out of|of)\s+)'
-                        r'([0-9]{1,10})(?![\w/]|[.,][0-9])', span)
+    # Match within the page context. An excerpt may clip the first or last digit.
+    ratios = re.finditer(r'(?<![\w.,/+\-−])([0-9]{1,10})(?:\s*/\s*|\s+(?:out of|of)\s+)'
+                        r'([0-9]{1,10})(?![\w/]|[.,][0-9])', page)
+    counts = [m.groups() for m in ratios if start <= m.start() and m.end() <= end
+              and not page[:m.start()].rstrip().endswith('/')
+              and not page[m.end():].lstrip().startswith('/')]
     rates = re.findall(r'(?<![\w.,/+\-−])([0-9]{1,3})(?:\.([0-9]{1,6}))?\s*%', claim)
     if len(counts) != 1 or len(rates) != 1 or claim.count('%') != 1:
         return 'unresolved'
@@ -125,6 +129,6 @@ def audit(sources, claims):
                 row.update(page=num, start=start, end=end, span_sha256=digest(span),
                            page_sha256=digest(raw), status='exact' if q == span else 'normalized')
         row['rate_status'] = ('unchecked' if not item.get('check_rate') else
-                              check_rate(span, item['claim']))
+                              check_rate(raw if span is not None else '', row['start'], row['end'], item['claim']))
         results.append(row)
     return results
