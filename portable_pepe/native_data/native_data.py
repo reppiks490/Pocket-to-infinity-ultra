@@ -1,9 +1,11 @@
-"""Sixty local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Sixty-two local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "weighted_trim.py": "b643b322ec9776f8dd20feb77873abca99253262e3501b3c2fb0e8d6932ae558",
+ "trim_csv.py": "feb5df5eee5d1b22b59ba705a4d607ee113eb4c2f35c8e9267c63d7d44a96c95",
  "rational_dot.py": "b305c0806021a2cdd4475d291d9ed995fb951d62b6ec14a6ffd93dc3b689b58b",
  "header_paths.py": "3d8a9b182db840bece2240f8c8b07a8a83847724746d896d8d59bd4dab0d9e3f",
  "schema_drift.py": "ca63076b3b09a6a0e0fe85d10c600b98fdab8ab2a2e96d3d9003de3be02bd4a9",
@@ -69,6 +71,8 @@ def verify_sources():
    raise ValueError("Reviewed source mismatch")
 verify_sources()
 sys.path.insert(0,str(HERE))
+from weighted_trim import evaluate as trim_eval
+from trim_csv import export as trim_export
 from rational_dot import rational_dot
 from header_paths import header_paths,restore_headers
 from schema_drift import compare
@@ -128,6 +132,10 @@ def literal_json_bytes(a):
  raw=a["json_text"].encode("utf-8","strict")
  if len(raw)>65536:raise ValueError("Literal JSON byte limit")
  return raw
+def weighted_trim(a):return trim_eval(literal_json_bytes(a))
+def weighted_trim_csv(a):
+ out=trim_export(literal_json_bytes(a))
+ return {"csv":out.decode("utf8"),"bytes":len(out),"sha256":hashlib.sha256(out).hexdigest(),"scope":"Exact generated typed receipt, not original row reconstruction."}
 def contrast_matrix(a):return contrast_eval(literal_json_bytes(a))
 def missing_mean(a):return mean_eval(literal_json_bytes(a))
 def civil_coverage(a):return civil_eval(literal_json_bytes(a))
@@ -292,6 +300,8 @@ OPS={
  "data.compact_civil_coverage_receipt":(compact_civil,"Validate and compact a literal civil date coverage receipt. Digest label is not authentication.",compact_json),
  "design.literal_rgba_png":(grid_png,"Encode supplied original bounded RGBA pixels as a lossless PNG returned as base64.",literal_json),
  "media.original_silent_pcm_wav":(silent_wav,"Generate bounded original silent PCM WAV returned as base64; no music or recordings.",literal_json),
+ "math.exact_weighted_trim":(weighted_trim,"Compute descriptive exact weighted tail trim and winsorized mean from supplied ordinary measurements.",literal_json),
+ "data.weighted_trim_csv_roundtrip":(weighted_trim_csv,"Return an inert typed CSV of exact weighted trim receipt after roundtrip validation.",literal_json),
  "math.rational_weighted_influence":(rational_weighted,"Exact weighted influence with explicit integer fractions or decimal strings, bounded scale.",literal_json),
  "project.civil_coverage_capacity":(civil_capacity,"Validated literal civil coverage worksheet, assignment-days and exact active-count statistics.",compact_json),
  "data.civil_coverage_csv_roundtrip":(civil_csv,"Produce bounded inert coverage CSV only after exact typed roundtrip validation.",compact_json),
@@ -327,7 +337,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"13.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"14.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
