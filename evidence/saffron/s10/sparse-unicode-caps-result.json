@@ -1,0 +1,189 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "roundtrip": true,
+        "text": {
+          "codepoints": 128,
+          "sha256": "bac987df81f6492dabb87e512a0996b9d3194813fd9a1cda352ef695f198af90",
+          "utf8_bytes": 512
+        }
+      },
+      "codepoints": 128,
+      "expected": {
+        "roundtrip": true,
+        "text": {
+          "codepoints": 128,
+          "sha256": "bac987df81f6492dabb87e512a0996b9d3194813fd9a1cda352ef695f198af90",
+          "utf8_bytes": 512
+        }
+      },
+      "id": "label-astral-at-cap",
+      "input_spec": {
+        "other": "plain",
+        "repeat": 128,
+        "suffix": "",
+        "target": "label",
+        "unit": "\ud83d\ude42"
+      },
+      "status": "PASS",
+      "utf8_bytes": 512
+    },
+    {
+      "actual": "Invalid field label",
+      "codepoints": 129,
+      "expected": "Invalid field label",
+      "id": "label-astral-over",
+      "input_spec": {
+        "other": "plain",
+        "repeat": 128,
+        "suffix": "a",
+        "target": "label",
+        "unit": "\ud83d\ude42"
+      },
+      "status": "EXPECTED_REFUSAL",
+      "utf8_bytes": 513
+    },
+    {
+      "actual": {
+        "roundtrip": true,
+        "text": {
+          "codepoints": 128,
+          "sha256": "cbd605a61fd23d3d7e46470bfffcb2178a70619c7c2ab294fcc320c2d0fc7e39",
+          "utf8_bytes": 192
+        }
+      },
+      "codepoints": 128,
+      "expected": {
+        "roundtrip": true,
+        "text": {
+          "codepoints": 128,
+          "sha256": "cbd605a61fd23d3d7e46470bfffcb2178a70619c7c2ab294fcc320c2d0fc7e39",
+          "utf8_bytes": 192
+        }
+      },
+      "id": "label-combining-at-cap",
+      "input_spec": {
+        "other": "plain",
+        "repeat": 64,
+        "suffix": "",
+        "target": "label",
+        "unit": "e\u0301"
+      },
+      "status": "PASS",
+      "utf8_bytes": 192
+    },
+    {
+      "actual": "Invalid field label",
+      "codepoints": 129,
+      "expected": "Invalid field label",
+      "id": "label-combining-over",
+      "input_spec": {
+        "other": "plain",
+        "repeat": 64,
+        "suffix": "a",
+        "target": "label",
+        "unit": "e\u0301"
+      },
+      "status": "EXPECTED_REFUSAL",
+      "utf8_bytes": 193
+    },
+    {
+      "actual": {
+        "roundtrip": true,
+        "text": {
+          "codepoints": 1024,
+          "sha256": "02123ba654b4a9108768d05de9950aed18b24299e6f0713ebee87ae0ae98c748",
+          "utf8_bytes": 4096
+        }
+      },
+      "codepoints": 1024,
+      "expected": {
+        "roundtrip": true,
+        "text": {
+          "codepoints": 1024,
+          "sha256": "02123ba654b4a9108768d05de9950aed18b24299e6f0713ebee87ae0ae98c748",
+          "utf8_bytes": 4096
+        }
+      },
+      "id": "value-astral-at-cap",
+      "input_spec": {
+        "other": "field",
+        "repeat": 1024,
+        "suffix": "",
+        "target": "value",
+        "unit": "\ud83d\ude42"
+      },
+      "status": "PASS",
+      "utf8_bytes": 4096
+    },
+    {
+      "actual": "Invalid scalar",
+      "codepoints": 1025,
+      "expected": "Invalid scalar",
+      "id": "value-astral-over",
+      "input_spec": {
+        "other": "field",
+        "repeat": 1024,
+        "suffix": "a",
+        "target": "value",
+        "unit": "\ud83d\ude42"
+      },
+      "status": "EXPECTED_REFUSAL",
+      "utf8_bytes": 4097
+    },
+    {
+      "actual": {
+        "roundtrip": true,
+        "text": {
+          "codepoints": 1024,
+          "sha256": "7cea2f6ac12b1b047f3dcb05b0f9232cdeb370aa41808fc35c28a18b7e6113ca",
+          "utf8_bytes": 1536
+        }
+      },
+      "codepoints": 1024,
+      "expected": {
+        "roundtrip": true,
+        "text": {
+          "codepoints": 1024,
+          "sha256": "7cea2f6ac12b1b047f3dcb05b0f9232cdeb370aa41808fc35c28a18b7e6113ca",
+          "utf8_bytes": 1536
+        }
+      },
+      "id": "value-combining-at-cap",
+      "input_spec": {
+        "other": "field",
+        "repeat": 512,
+        "suffix": "",
+        "target": "value",
+        "unit": "e\u0301"
+      },
+      "status": "PASS",
+      "utf8_bytes": 1536
+    },
+    {
+      "actual": "Invalid scalar",
+      "codepoints": 1025,
+      "expected": "Invalid scalar",
+      "id": "value-combining-over",
+      "input_spec": {
+        "other": "field",
+        "repeat": 512,
+        "suffix": "a",
+        "target": "value",
+        "unit": "e\u0301"
+      },
+      "status": "EXPECTED_REFUSAL",
+      "utf8_bytes": 1537
+    }
+  ],
+  "countercontrols": {
+    "byte_cap_instead_of_codepoints": "DETECTED",
+    "normalization_changes_preserved_codepoints": "DETECTED"
+  },
+  "python": "3.12.16",
+  "scope": "documented codepoint caps, not UTF-8 byte caps, original key/value identity; no host transport/native or grapheme segmentation tested",
+  "source_pin": "7aa683d8fed50d9669990d239289f984d73e3b51",
+  "source_sha256": "d2b6e130313ec05847423904a4595159134ccc8fe39a913afd55aeb73763a11d",
+  "unicode_version": "15.0.0"
+}
