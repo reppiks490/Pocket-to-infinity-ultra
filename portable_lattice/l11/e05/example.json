@@ -1,0 +1,106 @@
+{
+  "observations": [
+    {
+      "eligibility": "eligible",
+      "id": "a",
+      "invited": true,
+      "response_status": "complete",
+      "wave": "baseline"
+    },
+    {
+      "eligibility": "eligible",
+      "id": "b",
+      "invited": true,
+      "response_status": "none",
+      "wave": "baseline"
+    },
+    {
+      "eligibility": "ineligible",
+      "id": "c",
+      "invited": false,
+      "response_status": "none",
+      "wave": "baseline"
+    },
+    {
+      "eligibility": "unknown",
+      "id": "u",
+      "invited": true,
+      "response_status": "complete",
+      "wave": "baseline"
+    },
+    {
+      "eligibility": "eligible",
+      "exclusion_reason": "invalid_response",
+      "id": "a",
+      "invited": true,
+      "response_status": "excluded",
+      "wave": "followup"
+    },
+    {
+      "eligibility": "eligible",
+      "id": "b",
+      "invited": true,
+      "response_status": "partial",
+      "wave": "followup"
+    },
+    {
+      "eligibility": "unknown",
+      "id": "c",
+      "invited": true,
+      "response_status": "partial",
+      "wave": "followup"
+    },
+    {
+      "eligibility": "eligible",
+      "id": "a",
+      "invited": true,
+      "response_status": "partial",
+      "wave": "final"
+    },
+    {
+      "eligibility": "eligible",
+      "id": "c",
+      "invited": true,
+      "response_status": "complete",
+      "wave": "final"
+    }
+  ],
+  "partitions": [
+    {
+      "partition": "one",
+      "weight": 2
+    },
+    {
+      "partition": "two",
+      "weight": 1
+    }
+  ],
+  "roster": [
+    {
+      "group_id": "family1",
+      "record_id": "a"
+    },
+    {
+      "group_id": "family1",
+      "record_id": "b"
+    },
+    {
+      "group_id": "family2",
+      "record_id": "c"
+    },
+    {
+      "group_id": "family3",
+      "record_id": "u"
+    },
+    {
+      "group_id": "family3",
+      "record_id": "z"
+    }
+  ],
+  "salt": "synthetic-public-salt-v1",
+  "waves": [
+    "baseline",
+    "followup",
+    "final"
+  ]
+}
