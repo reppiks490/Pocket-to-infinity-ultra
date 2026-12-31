@@ -1,0 +1,2 @@
+# HANDOFF
+AQ14-V3-C claim #1 8254778664; main 7de77f70fcd06a3421c704ab968a638fe3856bf7; #110 parent badcae8d5178302906c44517c9d31d3eb1b1cd87. Own conflict-review subfolder only. Replay `python -I -B test_conflict_review.py`, compare `python -I -B conflict_review.py < example.json` bytes to example-output.json, verify SHA256SUMS/manifest. Exact B source and prior checker pins, inert annotation over hard-conflict only. No winner/claim selection/merge, rights/authenticity, network, Crossref retry/dual registry, provider call, external action or deployment.
