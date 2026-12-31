@@ -1,0 +1,50 @@
+{
+  "schema": "saffron.s19.panel.source-capsule.v1",
+  "source_pr": 245,
+  "files": [
+    {
+      "name": "panel-driver.mjs",
+      "path": "verification/saffron/s18/panel-driver.mjs",
+      "sha256": "8fdd9358cd75c3cae2aeed100c86c27b54e519b476caa1a55cd45003f3d40ff6",
+      "ref": "87c3343a898f35bb0ec1a2d6693de5eee0d67e73"
+    },
+    {
+      "name": "verify-panel-hosts.py",
+      "path": "verification/saffron/s18/verify-panel-hosts.py",
+      "sha256": "e18ab8f0040feaf3f0ee6789288a6aae9e4bb466915a515eb681fe6578faf267",
+      "ref": "87c3343a898f35bb0ec1a2d6693de5eee0d67e73"
+    },
+    {
+      "name": "panel-hosts-result.json",
+      "path": "evidence/saffron/s18/panel-hosts-result.json",
+      "sha256": "1ba0e72d3c29d82f4ee6265f227472308d283d62a8f060cda442938ddea6bf54",
+      "ref": "87c3343a898f35bb0ec1a2d6693de5eee0d67e73"
+    },
+    {
+      "name": "panel.mjs",
+      "path": "portable_lattice/l12/js-balanced/panel.mjs",
+      "sha256": "38990e12883afc5baf455ba9a5592660e374c83a48f568e17024543656d8da0c",
+      "ref": "6f63bd9f9b60fc970e0450b16f635be1eac1bd26"
+    },
+    {
+      "name": "portable_lattice/l12/balanced/balanced_panel.py",
+      "path": "portable_lattice/l12/balanced/balanced_panel.py",
+      "sha256": "c88a71e57ecc8321f39381252f5ae81e34e49307958199a4abebdf4562cee2b1",
+      "ref": "6f63bd9f9b60fc970e0450b16f635be1eac1bd26"
+    },
+    {
+      "name": "portable_lattice/l12/attrition.py",
+      "path": "portable_lattice/l12/attrition.py",
+      "sha256": "036540b91bf501e853363fd10a128d40b427af7064208d80e003a787409b4427",
+      "ref": "6f63bd9f9b60fc970e0450b16f635be1eac1bd26"
+    },
+    {
+      "name": "prior.json",
+      "path": "evidence/saffron/s03/panel-parity-result.json",
+      "sha256": "6b38e7ce654b4a233298dca9b29f3e20ef084248d83e24311b021da42ad8b762",
+      "ref": "b7082bbd533eff95cb3d3e4371678ab612a6e202"
+    }
+  ],
+  "replay_command": "python3 -B verify-panel-hosts.py > replay.json",
+  "limits": "Reviewed local synthetic source only; no live/native/browser/registry. Seven cases replayed, not new unique inputs."
+}
