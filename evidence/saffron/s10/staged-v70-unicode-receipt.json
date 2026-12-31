@@ -1,0 +1,59 @@
+{
+  "grade": "actual local Node execution of exact reviewed staged browser function slice, and Python direct source; no actual browser, installed host or deployment",
+  "patch_sha256": "d932cd32ee79db009df63ce4c8073833a943a35a7367a6e9276d51a3569c3175",
+  "slice_sha256": "6cedf21c299a7669f5228c34ba41699be3f62d2b0df2cea0cb24481805e6b1d5",
+  "native_sha256": "52fc08148fcca1fe0781ab932ed87ab58879754e44c5d693f681823f80c7768a",
+  "node": "v24.24.0",
+  "rows": [
+    {
+      "id": "distinct-NFC-NFD-and-scalar-order",
+      "input_bytes": 385,
+      "input_sha256": "9054f93e3caa630876c36f4ada037f21c6b25903ad149eaf7612f191e336108a",
+      "staged_source_accept": true,
+      "native_source_accept": true,
+      "exact_output_equal": true,
+      "output_sha256": "2f3cb78e0aff414f7ec121ef37d8a8016d9eb1a15cb4c072fdf9d99535e254c5",
+      "staged_refusal": null
+    },
+    {
+      "id": "UTF16-sort-not-scalar-sort",
+      "input_bytes": 385,
+      "input_sha256": "81500a5ea4db06712afd56289bf93e59d05ba2bdea144f5932453bc1805506a3",
+      "staged_source_accept": false,
+      "native_source_accept": false,
+      "exact_output_equal": null,
+      "output_sha256": null,
+      "staged_refusal": "Noncanonical ID list"
+    },
+    {
+      "id": "128-astral-codepoints",
+      "input_bytes": 876,
+      "input_sha256": "a3d2027d002c69a40cb37f6b60f9bf6ab8bf737ebaf2b2876b087575309dff26",
+      "staged_source_accept": true,
+      "native_source_accept": true,
+      "exact_output_equal": true,
+      "output_sha256": "c3929b6466936779a619c8f231a0e9c2e3320d3f5f973307305f68206c369fd9",
+      "staged_refusal": null
+    },
+    {
+      "id": "129-astral-codepoints",
+      "input_bytes": 880,
+      "input_sha256": "f7a362ecd647c0e64e4e5551b10e95c8638d6363c9c4709a8605b083d4a5ddfd",
+      "staged_source_accept": false,
+      "native_source_accept": false,
+      "exact_output_equal": null,
+      "output_sha256": null,
+      "staged_refusal": "Invalid ID list"
+    },
+    {
+      "id": "unpaired-surrogate",
+      "input_bytes": 370,
+      "input_sha256": "c733f5e9d0ff287b19bf933d5766e5e32b6eee67b06e359ddd8c8d176ef58e11",
+      "staged_source_accept": false,
+      "native_source_accept": false,
+      "exact_output_equal": null,
+      "output_sha256": null,
+      "staged_refusal": "Invalid Unicode scalar"
+    }
+  ]
+}
