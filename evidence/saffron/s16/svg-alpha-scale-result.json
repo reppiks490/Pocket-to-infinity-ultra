@@ -1,0 +1,93 @@
+{
+  "target_commit": "4aa3f1ef1ea696d11c7f8616511884bc26c152b8",
+  "artifact_sha256": "bd3c3ed79481e9c0aaf0782199c8e0441badd31856f738d4a53675c911d40c61",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "scope": "static declared sRGB compositing and conditional width-fit; no measured browser, rendering or WCAG certification; outline and median contrast not whole-chart accessibility",
+  "colors": {
+    "background": "#10172a",
+    "outline": "#4cc9f0",
+    "opacity": "8/25",
+    "composite": [
+      "176/5",
+      "1999/25",
+      "2634/25"
+    ]
+  },
+  "cases": [
+    {
+      "id": "translucent-fill-vs-bg",
+      "contrast": 2.0576222081516806,
+      "criterion": "3:1 illustrative non-text adjacency",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "opaque-outline-vs-bg",
+      "contrast": 9.269941989053907,
+      "criterion": "3:1 illustrative non-text adjacency",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "median-vs-composited-fill",
+      "contrast": 7.747871367702671,
+      "criterion": "3:1 illustrative non-text adjacency",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "outline-vs-composited-fill",
+      "contrast": 4.505172014730976,
+      "criterion": "3:1 illustrative non-text adjacency",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "conditional-fit-320",
+      "expected": {
+        "10": "10/3",
+        "11": "11/3",
+        "23": "23/3"
+      },
+      "actual": {
+        "10": "10/3",
+        "11": "11/3",
+        "23": "23/3"
+      },
+      "pass_": true
+    },
+    {
+      "id": "conditional-fit-375",
+      "expected": {
+        "10": "125/32",
+        "11": "275/64",
+        "23": "575/64"
+      },
+      "actual": {
+        "10": "125/32",
+        "11": "275/64",
+        "23": "575/64"
+      },
+      "pass_": true
+    },
+    {
+      "id": "conditional-fit-768",
+      "expected": {
+        "10": "8",
+        "11": "44/5",
+        "23": "92/5"
+      },
+      "actual": {
+        "10": "8",
+        "11": "44/5",
+        "23": "92/5"
+      },
+      "pass_": true
+    }
+  ],
+  "passed": 7
+}
