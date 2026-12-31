@@ -1,0 +1,129 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "h1_attrs": {},
+        "title_length": 240,
+        "title_preserved": true,
+        "viewport": "width=device-width, initial-scale=1",
+        "wrap_selectors": [
+          ".line",
+          "h2"
+        ]
+      },
+      "expected": {
+        "h1_attrs": {},
+        "title_length": 240,
+        "title_preserved": true,
+        "viewport": "width=device-width, initial-scale=1",
+        "wrap_selectors": [
+          ".line",
+          "h2"
+        ]
+      },
+      "id": "max-title",
+      "input": {
+        "receipt": {
+          "heading_locations": [
+            {
+              "heading": "Heading",
+              "line": 1,
+              "page": 1
+            }
+          ],
+          "pages": [
+            [
+              "Heading",
+              "Body"
+            ]
+          ],
+          "scope": "prewrapped logical lines; not physical print measurement",
+          "text": "Heading\nBody"
+        },
+        "title": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+      },
+      "status": "PASS_STATIC_INSPECTION"
+    },
+    {
+      "actual": {
+        "h1_attrs": {},
+        "title_length": 13,
+        "title_preserved": true,
+        "viewport": "width=device-width, initial-scale=1",
+        "wrap_selectors": [
+          ".line",
+          "h2"
+        ]
+      },
+      "expected": {
+        "h1_attrs": {},
+        "title_length": 13,
+        "title_preserved": true,
+        "viewport": "width=device-width, initial-scale=1",
+        "wrap_selectors": [
+          ".line",
+          "h2"
+        ]
+      },
+      "id": "short-title",
+      "input": {
+        "receipt": {
+          "heading_locations": [
+            {
+              "heading": "Heading",
+              "line": 1,
+              "page": 1
+            }
+          ],
+          "pages": [
+            [
+              "Heading",
+              "Body"
+            ]
+          ],
+          "scope": "prewrapped logical lines; not physical print measurement",
+          "text": "Heading\nBody"
+        },
+        "title": "Short heading"
+      },
+      "status": "PASS_STATIC_INSPECTION"
+    },
+    {
+      "actual": "invalid line",
+      "expected": "invalid line",
+      "id": "over-title",
+      "input": {
+        "receipt": {
+          "heading_locations": [
+            {
+              "heading": "Heading",
+              "line": 1,
+              "page": 1
+            }
+          ],
+          "pages": [
+            [
+              "Heading",
+              "Body"
+            ]
+          ],
+          "scope": "prewrapped logical lines; not physical print measurement",
+          "text": "Heading\nBody"
+        },
+        "title": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "countercontrol": "extra h1 wrap selector detected by static parser",
+  "finding": "candidate wraps logical lines and h2, but accepted 240-character unbroken h1 title has no explicit matching wrap selector or class; possible reflow gap, not measured overflow",
+  "python": "3.12.16",
+  "scope": "static HTML returned by exact candidate, no browser, layout, print or accessibility certification",
+  "source_pin": "f35f45745c40616c65f58fff4de926ed70dfdd2a",
+  "source_sha256": "ed41464827aba45e2e26fcd6fa929f705c29ec80e7e2ca5cc3568a810d67c7e0",
+  "viewport_measurements": {
+    "320px": "NOT_RUN",
+    "375px": "NOT_RUN",
+    "768px": "NOT_RUN"
+  }
+}
