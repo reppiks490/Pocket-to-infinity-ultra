@@ -1,0 +1,16 @@
+{
+  "key_fields": ["warehouse", "id"],
+  "before": [
+    {"warehouse":"A","id":1,"stock":0,"old":null},
+    {"warehouse":"A","id":2,"stock":5},
+    {"warehouse":"A","id":2,"stock":5},
+    {"warehouse":"A","id":2,"stock":6},
+    {"warehouse":"B","id":"gone","stock":1}
+  ],
+  "after": [
+    {"warehouse":"A","id":1,"stock":3,"new":null},
+    {"warehouse":"A","id":2,"stock":5},
+    {"warehouse":"A","id":2,"stock":7},
+    {"warehouse":"B","id":"new","stock":2}
+  ]
+}

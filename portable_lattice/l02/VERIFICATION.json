@@ -1,0 +1,68 @@
+{
+  "base_sha": "08d67290dc94f24588be48dc78b81c23e1026618",
+  "claim": "https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8243325298",
+  "commands": [
+    {
+      "command": "python3 -B test_multiset_delta.py",
+      "exit_code": 1,
+      "observed": "ModuleNotFoundError: No module named 'multiset_delta'",
+      "phase": "red"
+    },
+    {
+      "command": "python3 -B -m unittest -v test_multiset_delta",
+      "exit_code": 0,
+      "phase": "green",
+      "tests": 15,
+      "transcript": "test-transcript.txt"
+    },
+    {
+      "command": "python3 -I -B multiset_delta.py < example.json > example.expected.json",
+      "exit_code": 0
+    }
+  ],
+  "files": [
+    {
+      "path": "multiset_delta.py",
+      "sha256": "b63a26f8160254dd55408d6fcf61610be94532687bedf1f7d99405d670a4c347",
+      "size": 7866
+    },
+    {
+      "path": "test_multiset_delta.py",
+      "sha256": "270b0c80bbd4e235a2bf5fb3bc81cb5ec5dfaf76502ec74055f90548a4dd18aa",
+      "size": 7099
+    },
+    {
+      "path": "example.json",
+      "sha256": "8d55be3b2c6661a19ce6c7d17b5e197f76ec6fbeba079177fc69eeb28668e681",
+      "size": 466
+    },
+    {
+      "path": "example.expected.json",
+      "sha256": "28a9976c90b9874104adf56de0b9512d10445af8dd572a44f54e649674ce0758",
+      "size": 1651
+    },
+    {
+      "path": "README.md",
+      "sha256": "4a530dd8c945c4f7972da69a976d196f2d89d195bc7faaf8fcfbd2e5957091db",
+      "size": 4593
+    },
+    {
+      "path": "test-transcript.txt",
+      "sha256": "de981fcf960be3d2272641ad6efbb336a3b807ecfeb8856f9005946dcc4cd549",
+      "size": 1892
+    }
+  ],
+  "inputs": "synthetic",
+  "limitations": [
+    "no registry integration or live deployment",
+    "no duplicate group matching",
+    "finite binary floating values normalized after parsing",
+    "flat scalar records only"
+  ],
+  "mission": "L02",
+  "python": "3.12.16",
+  "schema": "pocket.lattice.verification.v1",
+  "scope": "standalone offline CLI and direct API only",
+  "source_origin": "original project-specific implementation; no external code or dependency",
+  "team": "Lattice"
+}
