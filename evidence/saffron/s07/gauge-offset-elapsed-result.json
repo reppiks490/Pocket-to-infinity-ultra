@@ -1,0 +1,197 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "observed_micrometres": 7,
+        "observed_seconds": 82800,
+        "status": "observed",
+        "window_seconds": 82800
+      },
+      "expected": {
+        "observed_micrometres": 7,
+        "observed_seconds": 82800,
+        "status": "observed",
+        "window_seconds": 82800
+      },
+      "explicit_offsets": [
+        "2026-03-08T00:00:00-06:00",
+        "2026-03-09T00:00:00-05:00"
+      ],
+      "id": "spring-day",
+      "input": {
+        "max_gap_seconds": 86400,
+        "samples": [
+          {
+            "cumulative_micrometres": 0,
+            "epoch": "E",
+            "second": 0
+          },
+          {
+            "cumulative_micrometres": 7,
+            "epoch": "E",
+            "second": 82800
+          }
+        ]
+      },
+      "status": "PASS",
+      "utc": [
+        "2026-03-08T06:00:00+00:00",
+        "2026-03-09T05:00:00+00:00"
+      ]
+    },
+    {
+      "actual": {
+        "observed_micrometres": 0,
+        "observed_seconds": 0,
+        "status": "gap",
+        "window_seconds": 90000
+      },
+      "expected": {
+        "observed_micrometres": 0,
+        "observed_seconds": 0,
+        "status": "gap",
+        "window_seconds": 90000
+      },
+      "explicit_offsets": [
+        "2026-11-01T00:00:00-05:00",
+        "2026-11-02T00:00:00-06:00"
+      ],
+      "id": "autumn-day",
+      "input": {
+        "max_gap_seconds": 86400,
+        "samples": [
+          {
+            "cumulative_micrometres": 0,
+            "epoch": "E",
+            "second": 0
+          },
+          {
+            "cumulative_micrometres": 7,
+            "epoch": "E",
+            "second": 90000
+          }
+        ]
+      },
+      "status": "PASS",
+      "utc": [
+        "2026-11-01T05:00:00+00:00",
+        "2026-11-02T06:00:00+00:00"
+      ]
+    },
+    {
+      "actual": {
+        "observed_micrometres": 7,
+        "observed_seconds": 3600,
+        "status": "observed",
+        "window_seconds": 3600
+      },
+      "expected": {
+        "observed_micrometres": 7,
+        "observed_seconds": 3600,
+        "status": "observed",
+        "window_seconds": 3600
+      },
+      "explicit_offsets": [
+        "2026-11-01T01:30:00-05:00",
+        "2026-11-01T01:30:00-06:00"
+      ],
+      "id": "fold-two-instants",
+      "input": {
+        "max_gap_seconds": 3600,
+        "samples": [
+          {
+            "cumulative_micrometres": 0,
+            "epoch": "E",
+            "second": 0
+          },
+          {
+            "cumulative_micrometres": 7,
+            "epoch": "E",
+            "second": 3600
+          }
+        ]
+      },
+      "status": "PASS",
+      "utc": [
+        "2026-11-01T06:30:00+00:00",
+        "2026-11-01T07:30:00+00:00"
+      ]
+    },
+    {
+      "actual": {
+        "observed_micrometres": 7,
+        "observed_seconds": 1,
+        "status": "observed",
+        "window_seconds": 1
+      },
+      "expected": {
+        "observed_micrometres": 7,
+        "observed_seconds": 1,
+        "status": "observed",
+        "window_seconds": 1
+      },
+      "explicit_offsets": [
+        "2026-03-08T01:59:59-06:00",
+        "2026-03-08T03:00:00-05:00"
+      ],
+      "id": "spring-cross-gap",
+      "input": {
+        "max_gap_seconds": 1,
+        "samples": [
+          {
+            "cumulative_micrometres": 0,
+            "epoch": "E",
+            "second": 0
+          },
+          {
+            "cumulative_micrometres": 7,
+            "epoch": "E",
+            "second": 1
+          }
+        ]
+      },
+      "status": "PASS",
+      "utc": [
+        "2026-03-08T07:59:59+00:00",
+        "2026-03-08T08:00:00+00:00"
+      ]
+    },
+    {
+      "actual": "ValueError",
+      "expected": "ValueError",
+      "explicit_offsets": [
+        "2026-11-01T01:30:00-05:00",
+        "2026-11-01T00:30:00-06:00"
+      ],
+      "id": "same-instant-different-offset",
+      "input": {
+        "max_gap_seconds": 3600,
+        "samples": [
+          {
+            "cumulative_micrometres": 0,
+            "epoch": "E",
+            "second": 0
+          },
+          {
+            "cumulative_micrometres": 7,
+            "epoch": "E",
+            "second": 0
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL",
+      "utc": [
+        "2026-11-01T06:30:00+00:00",
+        "2026-11-01T06:30:00+00:00"
+      ]
+    }
+  ],
+  "countercontrols": {
+    "fixed_86400_day": "DETECTED",
+    "fold_labels_same_instant": "DETECTED"
+  },
+  "python": "3.12.16",
+  "scope": "explicit fixed offsets supplied by fixture, Python conversion outside gauge; no IANA rules, native invocation, rainfall/hazard claim, or deployment tested",
+  "source_pin": "db0b6da960390bb640a1d09b0a73bb60f70e61ae",
+  "source_sha256": "260af19fc6e95e03296eed5a808b299b1c2261604b54449bec026386402d7ce5"
+}
