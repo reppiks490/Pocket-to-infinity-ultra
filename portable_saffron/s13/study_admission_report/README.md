@@ -1,0 +1,3 @@
+# Study admission diagnostic report
+Static HTML on exact #611 diagnostic, original caller IDs and explicit preflight states. Summary cards use union denominator, state table lists per-side counts, record table retains SHA and codepoint length (not raw supplied values). This is numeric eligibility only, not scientific evidence or native readiness. No active content or external links. Hashes do not anonymize low-entropy values.
+Run python3 -m unittest test_admission_report.py; python3 render_admission.py < example.json > example.html. Open the generated HTML locally. The static layout includes local table scrolling and readable labels; actual browser, accessibility, physical printing and installed host remain unverified.
