@@ -1,11 +1,7 @@
-# Pocket native data kit v2
+# Pocket native data kit v3
 
-Nine fixed local productivity and arithmetic methods, including the four v1 methods. This standard-library source kit requires an existing compatible Python 3.10+ runtime. No network, paid calls, automatic installation, arbitrary commands or provider actions.
+Fifteen fixed local productivity and arithmetic methods. Nine prior methods remain available, with six new methods: typed transpose, milestone date variance, exact unit allocation, first-occurrence citation ordering, supplied-observation degree-day aggregation, and prewrapped text pagination.
 
-Run from this directory:
-- `python -I -B native_data.py list`
-- `python -I -B verify_native_data.py` (original regression)
-- `python -I -B verify_extended.py` (five additions)
-- `python -I -B native_data.py mcp` (stdio, only within an authorized compatible local MCP client)
+Use existing Python 3.10+ and run the three verification scripts in this folder. For tool discovery: `python -I -B native_data.py list`. For a supported authorized local MCP host: `python -I -B native_data.py mcp`.
 
-The five additions cover positional table-column order, literal glossary indexing, silent storyboard cue mapping, and reversible line-ending split/restore. The four v1 methods remain unchanged in semantics and source. The pinned modules are direct local functions, not remote connectors; this is not proof of activation in a ChatGPT/Claude/Codex session or compatibility with a free account.
+No automatic installation, external API calls, credentials, arbitrary commands, or arbitrary tool dispatch. Local operation proof is not a claim of availability inside any free or paid AI account. Web v68 remains a separate published build.
