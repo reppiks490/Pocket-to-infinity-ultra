@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Materials scenario workbench</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;color:#17242e;background:#f7fafb;margin:0;line-height:1.5}main{max-width:64rem;margin:auto;padding:1rem}h1{line-height:1.2}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;background:white;padding:1rem;border:1px solid #b9c4ca;border-radius:10px}label{display:block;font-weight:600}input,button{font:inherit;min-height:44px;width:100%;padding:.6rem;border-radius:6px;border:1px solid #5b7180}button{background:#184b67;color:white;font-weight:600}button:disabled{background:#64747b;color:white}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #b54b00;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:.75rem;padding:1rem 0}.actions button{flex:1 1 10rem}.scroll{max-width:100%;overflow:auto;border:1px solid #b9c4ca}table{border-collapse:collapse;min-width:48rem;background:white}th,td{padding:.6rem;text-align:left;border:1px solid #b9c4ca}th{background:#e3edf3}caption{padding:.5rem;font-weight:bold}#status{min-height:2rem;font-weight:bold}small{display:block;color:#394c56} 
+</style></head><body><main><h1>Materials scenario workbench</h1><p>Compare ordinary materials costs. All amounts are integer cents. This tool uses no network and does not provide financial advice.</p>
+<form id="scenario-form">
+<div><label for="title">Scenario name</label><input id="title" value="Paper craft materials" maxlength="100" required></div>
+<div><label for="quantities">Quantity per batch</label><input id="quantities" value="10,20" inputmode="text" required><small>Comma-separated whole numbers, 1–100000.</small></div>
+<div><label for="costs">Unit cost (cents)</label><input id="costs" value="12,23" inputmode="text" required><small>Comma-separated whole numbers, 0–10000000.</small></div>
+<div><label for="batches">Batch counts</label><input id="batches" value="1,3" inputmode="text" required><small>Comma-separated whole numbers, 1–1000.</small></div>
+<div><label for="fixed">Fixed cost (cents)</label><input id="fixed" value="100" inputmode="numeric" required><small>One amount, applied once per scenario.</small></div>
+<div><button type="submit">Calculate scenarios</button><small>Maximum 500 scenarios, with exact integer-cents arithmetic.</small></div>
+</form><p id="status" role="status" aria-live="polite"></p>
+<div class="actions"><button id="download-json" type="button" disabled>Download JSON</button><button id="download-csv" type="button" disabled>Download CSV</button></div>
+<div id="result" class="scroll" tabindex="0" role="region" aria-label="Scenario results, scroll horizontally"></div>
+</main><script>/*MODEL*/</script><script>/*APP*/</script></body></html>

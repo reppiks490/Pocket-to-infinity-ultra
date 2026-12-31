@@ -1,0 +1,1 @@
+AQ15 V3-A accepted claim 8253244065; parent bf769bf7c35030866ecb4b83dafa7834d1ab763e. Additive v3 files only. Verify archive hash, extract on authorized writable host, node test_state.js, regenerate index.html via python -B build.py, browser only where authorized. No deployment or source authenticity claim. Worker physical extraction unverified.

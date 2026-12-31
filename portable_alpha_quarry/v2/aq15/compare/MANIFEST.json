@@ -1,0 +1,93 @@
+{
+  "inspected_main": "daefae5d82e2f06337748607a132e0c2f0482b16",
+  "limitations": [
+    "synthetic only",
+    "no actual browser/mobile interaction",
+    "no real Blob download",
+    "not integrated",
+    "Windows/macOS not verified"
+  ],
+  "mission": "AQ15-V2-compare",
+  "model_pin": {
+    "sha256": "571b8a3b030ad41d08d60018a26f90949f429b454694643ca1bf149d56e93503",
+    "source": "portable_alpha_quarry/v2/aq15/model.js"
+  },
+  "parent": "6b8dddaffe9a92812bd21b530ab2b3ce62797202",
+  "source_files": [
+    {
+      "path": "README.md",
+      "sha256": "43f013d6e092209cd9fdaa20233f465f2ca436aebe3124b7b498bdb0d44fc363",
+      "size_bytes": 5140
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "c7eb331aa8a4c3196b60be51f3c2766ba28c9cde0380a7d67ed9959ca75660bc",
+      "size_bytes": 1623
+    },
+    {
+      "path": "model_pinned.js",
+      "sha256": "571b8a3b030ad41d08d60018a26f90949f429b454694643ca1bf149d56e93503",
+      "size_bytes": 2415
+    },
+    {
+      "path": "compare.js",
+      "sha256": "b504d9ddd830c708e6b747d79f95a7cf540756f04f52a963659a650608ee9163",
+      "size_bytes": 3705
+    },
+    {
+      "path": "compare_cli.js",
+      "sha256": "745e0af88cb8aa13e558267e0705589cf86eff4d67f67d7d6c36a1a7f02edabf",
+      "size_bytes": 1607
+    },
+    {
+      "path": "ui.js",
+      "sha256": "b1d97bc23fb12a4cb8c3b8cea769281f0f4e66de2af94089de58ac3de050f9da",
+      "size_bytes": 2612
+    },
+    {
+      "path": "page.template.html",
+      "sha256": "49a5e5d597f2227279323e71133c8644fbb3308165a8e93f5f63ba18a1048a2a",
+      "size_bytes": 4766
+    },
+    {
+      "path": "build.py",
+      "sha256": "0c0d846137108e1c41c32c548cc0fd79b9243add2df7eaad1288d5764e5f8b3c",
+      "size_bytes": 722
+    },
+    {
+      "path": "index.html",
+      "sha256": "8e8f017f4c48549429f834d029c4ce52c5dbd7ee2a09f1eb28c7089fca12366d",
+      "size_bytes": 13527
+    },
+    {
+      "path": "test_compare.js",
+      "sha256": "4d065562adaeb25cba7286317a30160f761189f649eafc05504361a24cc65143",
+      "size_bytes": 5938
+    },
+    {
+      "path": "synthetic_pair.json",
+      "sha256": "65bce49ee653676c3e49eaad0e8a9d903e0a546f8eade847ae63a82c91264b55",
+      "size_bytes": 221
+    },
+    {
+      "path": "expected_comparison.json",
+      "sha256": "2e99f1fa54c660034e4fd77c5c39be0976100ecc886de9968cad58388b1d94af",
+      "size_bytes": 980
+    },
+    {
+      "path": "expected_comparison.csv",
+      "sha256": "e0774858b5457464da13184325a571fe37f35c815d657a81ffe74053d56415e5",
+      "size_bytes": 190
+    }
+  ],
+  "team": "Alpha-Quarry",
+  "tests": {
+    "build": "python3 -I -B build.py",
+    "command": "node test_compare.js",
+    "exact_grid_limit": 500,
+    "node": "24.24.0",
+    "oracle_pairs": 4,
+    "script_suites": 1,
+    "status": "passed_local"
+  }
+}
