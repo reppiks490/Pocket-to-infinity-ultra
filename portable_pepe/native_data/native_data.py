@@ -1,9 +1,11 @@
-"""Seventy-three local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Seventy-five local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "tag_coverage.py": "ef88dc7010841ca71734f9613b09f9a21e980d4288f01ea9b416314d77b19f06",
+ "tag_coverage_csv.py": "98cc871f69cc29e99a10b841c8d0a14b3a2712822d46d67d65588aa1b76e5083",
  "anchored_tag_index.py": "867817eba151d882fc1b96491f62c75a116d65a6eb42012cd6de40f957f017eb",
  "booklet_sheet_plan.py": "1b2ca8adf1c54b85adebe89cc75708f44cdb259cf3ea0d37426afb5291474c3b",
  "contributor_order_compare.py": "be1625ae2b2f1d912122c93205417b7e3cd1ebb30590c81a4c90a574c2fc0d59",
@@ -82,6 +84,8 @@ def verify_sources():
    raise ValueError("Reviewed source mismatch")
 verify_sources()
 sys.path.insert(0,str(HERE))
+from tag_coverage import cover as tag_cover
+from tag_coverage_csv import export_csv as tag_export, verify_csv as tag_verify
 from anchored_tag_index import index as tag_index
 from booklet_sheet_plan import plan as booklet_plan
 from contributor_order_compare import compare as abstract_order
@@ -149,6 +153,15 @@ from saffron_compact_coverage import compact as compact_eval
 from saffron_grid_png import encode as png_eval
 from saffron_silent_wav import encode as silence_eval
 from direct_adapters import rational_influence as rational_inf_eval, capacity_worksheet as capacity_eval, coverage_roundtrip_csv as coverage_csv_eval
+def bounded_coverage_result(r):
+ if len(emit(r).encode("utf8"))>524288:raise ValueError("Coverage result exceeds 512 KiB encoded JSON bound")
+ return r
+def tag_coverage(a):return bounded_coverage_result(tag_cover(a))
+def tag_coverage_csv(a):
+ out=tag_export(a);raw=out.encode("utf8")
+ if len(raw)>524288:raise ValueError("Coverage CSV exceeds 512 KiB")
+ if not tag_verify(a,out):raise ValueError("Coverage CSV cannot be verified")
+ return bounded_coverage_result({"csv":out,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"scope":"Verified inert summary, not original note reconstruction."})
 def literal_json_bytes(a):
  if set(a)!={"json_text"} or type(a["json_text"]) is not str:raise ValueError("Expected literal JSON text")
  raw=a["json_text"].encode("utf-8","strict")
@@ -352,6 +365,8 @@ OPS={
  "science.observed_interval_depth":(interval_depth,"Sum supplied nonoverlapping observed depth intervals, explicit mm/in units; no extrapolation or prediction.",obj({"start_second":{"type":"integer","minimum":0,"maximum":31536000},"end_second":{"type":"integer","minimum":1,"maximum":31536000},"series":{"type":"string","maxLength":48},"intervals":array(depth_interval,0,1024)})),
  "text.literal_anchored_tag_index":(tag_index,"Index caller-labeled literal source anchors and note-level cooccurrences; no fact, relationship or identity inference.",obj({"notes":array(anchored_note,1,64)})),
  "doc.logical_booklet_sheet_plan":(booklet_plan,"Create an original logical left-bound booklet placement plan with editable CSV and static HTML; no physical print settings.",obj({"title":{"type":"string","maxLength":120},"pages":{"type":"integer","minimum":1,"maximum":256}})),
+ "text.literal_tag_coverage":(tag_coverage,"Create a bounded coverage matrix of caller-supplied literal tag anchors; zero means no supplied anchor, not topic absence.",obj({"notes":array(anchored_note,1,64)})),
+ "data.literal_tag_coverage_csv":(tag_coverage_csv,"Generate and verify bounded inert long-form tag coverage CSV; refuse outputs exceeding 512 KiB rather than truncate.",obj({"notes":array(anchored_note,1,64)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -384,7 +399,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"17.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"18.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
