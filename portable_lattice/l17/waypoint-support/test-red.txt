@@ -1,0 +1,20 @@
+F
+======================================================================
+FAIL: test_equal_marginals_joint_changes (__main__.Support.test_equal_marginals_joint_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-f-20261231/portable_lattice/l17/waypoint-support/test_waypoints.py", line 64, in test_equal_marginals_joint_changes
+    x=self.check(bind(*sample()))['pairs'][0]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-f-20261231/portable_lattice/l17/waypoint-support/test_waypoints.py", line 48, in check
+    x=get(CLI,q);self.assertEqual(x['all_path_sha256'],q['all_path_sha256'])
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-f-20261231/portable_lattice/l17/waypoint-support/test_waypoints.py", line 14, in get
+    x=run(p,q);assert x.returncode==0 and not x.stderr,(x.returncode,x.stderr);return json.loads(x.stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2, b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-f-20261231/portable_lattice/l17/waypoint-support/waypoint_support.py': [Errno 2] No such file or directory\n")
+
+----------------------------------------------------------------------
+Ran 1 test in 0.378s
+
+FAILED (failures=1)
