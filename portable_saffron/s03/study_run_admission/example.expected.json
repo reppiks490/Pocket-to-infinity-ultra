@@ -1,0 +1,108 @@
+{
+  "rows": [
+    {
+      "after": {
+        "codepoints": 3,
+        "state": "valid",
+        "value_sha256": "14be4b45f18e0d8c67b4f719b5144eee88497e413709d11d85b096d8e2346310"
+      },
+      "before": {
+        "codepoints": 1,
+        "state": "valid",
+        "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "eligible": true,
+      "id": "A"
+    },
+    {
+      "after": {
+        "codepoints": 0,
+        "state": "empty",
+        "value_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "before": {
+        "codepoints": null,
+        "state": "reported_null",
+        "value_sha256": null
+      },
+      "eligible": false,
+      "id": "B"
+    },
+    {
+      "after": {
+        "codepoints": 1,
+        "state": "valid",
+        "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      "before": {
+        "codepoints": 18,
+        "state": "precision_loss",
+        "value_sha256": "d60da816c74ab046de71cce93c3d93e61c9f694fda842214531af08660fae358"
+      },
+      "eligible": false,
+      "id": "C"
+    },
+    {
+      "after": {
+        "codepoints": null,
+        "state": "not_supplied",
+        "value_sha256": null
+      },
+      "before": {
+        "codepoints": 1,
+        "state": "valid",
+        "value_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+      },
+      "eligible": false,
+      "id": "D"
+    },
+    {
+      "after": {
+        "codepoints": 1,
+        "state": "valid",
+        "value_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+      },
+      "before": {
+        "codepoints": null,
+        "state": "not_supplied",
+        "value_sha256": null
+      },
+      "eligible": false,
+      "id": "E"
+    }
+  ],
+  "schema": "study-admission-v1",
+  "scope": "Diagnostic only; exact caller IDs, no imputation or automatic import. Decimal display roundtrip, not exact binary representation.",
+  "summary": {
+    "after": {
+      "empty": 1,
+      "malformed": 0,
+      "missing_value": 0,
+      "not_supplied": 1,
+      "out_of_range": 0,
+      "precision_loss": 0,
+      "reported_null": 0,
+      "too_long": 0,
+      "valid": 3,
+      "whitespace": 0,
+      "wrong_type": 0
+    },
+    "all_ready": false,
+    "before": {
+      "empty": 0,
+      "malformed": 0,
+      "missing_value": 0,
+      "not_supplied": 1,
+      "out_of_range": 0,
+      "precision_loss": 1,
+      "reported_null": 1,
+      "too_long": 0,
+      "valid": 2,
+      "whitespace": 0,
+      "wrong_type": 0
+    },
+    "eligible_fraction": "1/5",
+    "eligible_pairs": 1,
+    "union_ids": 5
+  }
+}

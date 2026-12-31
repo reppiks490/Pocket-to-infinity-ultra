@@ -1,0 +1,26 @@
+{
+  "base": "e4f65bcca2fcf5bfb1add9b46f44df20507cdfdc",
+  "commands": [
+    "python3 -m unittest test_study_admission.py",
+    "python3 study_admission.py < example.json | cmp - example.expected.json"
+  ],
+  "grade": "actual isolated direct standalone",
+  "green": {
+    "example_replay_exact": true,
+    "max_records_per_side": 500,
+    "max_union_ids": 1000,
+    "methods": 3,
+    "refusals": 6,
+    "reverse_exact": true
+  },
+  "python": "3.12.16",
+  "red": "stub 2 errors, 6 missing refusals",
+  "sha256": {
+    "README.md": "389258322c16cf9f648ede8c60b3d33d5be5a2b22a3489d30e3759e3372f00fd",
+    "example.expected.json": "c6e00c82444e1c71f4d7e55e176094b2dc071179be4caf49df833821175bbe98",
+    "example.json": "0e6624aa34deb657b968aa24b06bf2cc160403f6cf36e470fd7e345c141cfecc",
+    "study_admission.py": "dd6d868df9968be2e4c0155089565efda4ffca70cd400d244f597cc567c37f6b",
+    "test_study_admission.py": "d714ff19673723b4af77b2a90ed6531c64ded52d318bf961e30460abca4d3258"
+  },
+  "source_context": "peer study_model.py uses displayed decimal roundtrip; diagnostic is independently authored, no importer or native claim"
+}
