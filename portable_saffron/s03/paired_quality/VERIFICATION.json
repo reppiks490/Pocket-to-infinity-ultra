@@ -1,0 +1,26 @@
+{
+  "scope": "actual isolated ordinary paired record quality; no identity matching or installed host",
+  "starting_commit": "5d8ab1cc7aaea49baebf9ce1e333da49d57e6b02",
+  "dependency_pr": 503,
+  "dependency_head": "7438574e4939e9854df49ec3ad59533bdc941d60",
+  "dependency_adopted_v15": true,
+  "commands": [
+    "python3 -B test_quality.py -v",
+    "python3 -B pair_quality.py < example.json"
+  ],
+  "python": "3.12.16",
+  "test_methods_passed": 3,
+  "max_pairs": 64,
+  "max_union_fields": 256,
+  "expected_refusals": 5,
+  "red_test": "stub failed missing fields assertion",
+  "example_repeat_exact": true,
+  "sha256": {
+    "pair_quality.py": "5241e2255797d77e71837ff9759bbb92b33b24762ef420776570c07213f8514d",
+    "literal_record_reconcile.py": "08e4c424b204e9cc8ed5d2dec7b703b62d16b35f763e0db35bb1158ad49b4828",
+    "test_quality.py": "0efb0422e4bfde1c1a1989240a75ed97971b1596593d5b15ca72a9b4fc5d4166",
+    "example.json": "d622c5b0efcfe0be4eefe702a72752d86cb5fe7d578ebdbb4bc1e35f02bd2544",
+    "example.expected.json": "60536b7363e20c235fa4a7cdeafa248e4210ca26904e0c2142c99141117128d5",
+    "README.md": "4c3e499fa91adee817cd0b0bd4eb38ae3e5f6c5e297ac287c0e50d0cfb6f2455"
+  }
+}
