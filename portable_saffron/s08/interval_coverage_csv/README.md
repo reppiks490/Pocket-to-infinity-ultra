@@ -1,0 +1,5 @@
+# Interval coverage typed CSV
+
+Export exact normalized relative interval coverage from user-supplied JSON, then restore the sorted original interval records. The table has a fixed 10-column schema, 17 metadata rows, chronological segments and original literals, exact converted mm and fractions. Nonheader cells are explicit s:/i:/b:/n:; UTF-8 CRLF, no formula evaluation. Zero, null and no row remain distinct. Metadata includes checksum of the canonical normalized full receipt. Import reconstructs sorted original intervals, re-derives the complete worksheet and insists on byte-identical canonical CSV; it does not accept arbitrary edits. Edit source JSON then export instead. Original raw input order is not preserved because the upstream ledger sorts by start/end/id. No timezone, real measurements or prediction.
+
+Python 3.12 standard library. Run `python3 interval_coverage_csv.py < example.json > out.csv`; `python3 interval_coverage_csv.py restore < out.csv`; `python3 -m unittest test_interval_csv.py`. Bounds: 1024 source intervals, 2049 segments, <=2067 rows including header, 1,000,000 characters. Exact #565 sources copied, no registry or installed host.
