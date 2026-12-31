@@ -6,7 +6,7 @@ remain accepted by old consumer. No native manifest inference or authority.
 import hashlib
 import json
 import re
-from route_wire_contract import check_wire
+from route_wire_contract import check_wire, MAX_WIRE_BYTES
 
 COMMIT=re.compile(r"[0-9a-f]{40}\Z")
 SAMPLE={"integer":1,"number":0.5,"string":"synthetic","boolean":True}
@@ -56,6 +56,19 @@ def _witness(source,destination,kind,field):
             obj[field]=0.5
         raw=json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False)
         src=check_wire(raw,source);dst=check_wire(raw,destination)
+        if src["reason"]=="INPUT_LIMIT":
+            # All required keys, the discriminating optional key (if any),
+            # shortest legal values and compact UTF-8 JSON delimiters form
+            # a lower bound for this flat schema. Null is four bytes; the
+            # shortest non-integer JSON number lexeme is three (e.g. 0.5).
+            # Do not fabricate a valid witness or infer a schema outside
+            # this model's wire limit.
+            minimum=len(raw.encode("utf-8"))
+            _require(minimum>MAX_WIRE_BYTES,"wire bound not independently established")
+            return {"kind":kind,"field_sha256":_field_digest(field),
+                    "status":"WIRE_UNREACHABLE","minimum_wire_bytes":minimum,
+                    "wire_limit_bytes":MAX_WIRE_BYTES,"source_status":"REFUSED",
+                    "source_reason":"INPUT_LIMIT","witness_sha256":None}
     _require(src["status"]=="SHAPE_CHECKED" and dst["status"]=="REFUSED","counterexample not independently established")
     return {"kind":kind,"field_sha256":_field_digest(field),
             "witness_sha256":src["wire_sha256"],"source_status":src["status"],
@@ -76,8 +89,11 @@ def _subset(source,destination):
             changes.append(("TYPE_NARROWED_OR_CHANGED",key))
     for key in sorted(destination.keys()-source.keys()):
         if destination[key]["required"]:changes.append(("REQUIRED_FIELD_ADDED",key))
-    issues=[_witness(source,destination,kind,field) for kind,field in changes]
-    return {"status":"INCOMPATIBLE" if issues else "SUBSET_CHECKED","breaking_count":len(issues),"issues":issues}
+    findings=[_witness(source,destination,kind,field) for kind,field in changes]
+    unreachable=[x for x in findings if x.get("status")=="WIRE_UNREACHABLE"]
+    issues=[x for x in findings if x.get("status")!="WIRE_UNREACHABLE"]
+    return {"status":"INCOMPATIBLE" if issues else "SUBSET_CHECKED","breaking_count":len(issues),"issues":issues,
+            "wire_unreachable_count":len(unreachable),"wire_unreachable_differences":unreachable}
 
 def compare(old,new,old_source,new_source):
     _source(old_source);_source(new_source)
