@@ -1,0 +1,146 @@
+{
+  "commit": "d83b2d5cfa0290192e9f01f77d5820ea4816b1af",
+  "positive": 36,
+  "refusals": 18,
+  "runtime": "3.12.16",
+  "source_pins": 26,
+  "fixtures": {
+    "scalar_values": 2048,
+    "matrix_dimension": 8,
+    "rate_samples": 512,
+    "definitions": 256,
+    "grid_cells": 4096,
+    "bins": 24,
+    "unicode_boundaries": 769
+  },
+  "results": [
+    {
+      "method": "data.scalar_runs_encode",
+      "transport": "cli",
+      "passes": 2,
+      "median_ms": 105.505,
+      "max_ms": 108.649
+    },
+    {
+      "method": "data.scalar_runs_encode",
+      "transport": "stdio",
+      "passes": 2,
+      "median_ms": 98.962,
+      "max_ms": 111.572
+    },
+    {
+      "method": "data.scalar_runs_decode",
+      "transport": "cli",
+      "passes": 2,
+      "median_ms": 93.153,
+      "max_ms": 102.586
+    },
+    {
+      "method": "data.scalar_runs_decode",
+      "transport": "stdio",
+      "passes": 2,
+      "median_ms": 80.703,
+      "max_ms": 105.158
+    },
+    {
+      "method": "math.rational_determinant",
+      "transport": "cli",
+      "passes": 2,
+      "median_ms": 110.654,
+      "max_ms": 123.078
+    },
+    {
+      "method": "math.rational_determinant",
+      "transport": "stdio",
+      "passes": 2,
+      "median_ms": 102.724,
+      "max_ms": 108.334
+    },
+    {
+      "method": "calendar.iso_week_convert",
+      "transport": "cli",
+      "passes": 2,
+      "median_ms": 96.017,
+      "max_ms": 103.366
+    },
+    {
+      "method": "calendar.iso_week_convert",
+      "transport": "stdio",
+      "passes": 2,
+      "median_ms": 82.8,
+      "max_ms": 98.185
+    },
+    {
+      "method": "science.observed_rate_integral",
+      "transport": "cli",
+      "passes": 2,
+      "median_ms": 124.832,
+      "max_ms": 125.094
+    },
+    {
+      "method": "science.observed_rate_integral",
+      "transport": "stdio",
+      "passes": 2,
+      "median_ms": 106.551,
+      "max_ms": 121.021
+    },
+    {
+      "method": "text.definition_variants",
+      "transport": "cli",
+      "passes": 2,
+      "median_ms": 170.932,
+      "max_ms": 226.92
+    },
+    {
+      "method": "text.definition_variants",
+      "transport": "stdio",
+      "passes": 2,
+      "median_ms": 83.186,
+      "max_ms": 98.733
+    },
+    {
+      "method": "data.literal_a1_range",
+      "transport": "cli",
+      "passes": 2,
+      "median_ms": 110.095,
+      "max_ms": 110.887
+    },
+    {
+      "method": "data.literal_a1_range",
+      "transport": "stdio",
+      "passes": 2,
+      "median_ms": 257.483,
+      "max_ms": 300.191
+    },
+    {
+      "method": "chart.integer_histogram_svg",
+      "transport": "cli",
+      "passes": 2,
+      "median_ms": 186.193,
+      "max_ms": 187.154
+    },
+    {
+      "method": "chart.integer_histogram_svg",
+      "transport": "stdio",
+      "passes": 2,
+      "median_ms": 164.118,
+      "max_ms": 198.209
+    },
+    {
+      "method": "text.unicode_offsets",
+      "transport": "cli",
+      "passes": 2,
+      "median_ms": 157.65,
+      "max_ms": 196.555
+    },
+    {
+      "method": "text.unicode_offsets",
+      "transport": "stdio",
+      "passes": 2,
+      "median_ms": 126.17,
+      "max_ms": 127.329
+    }
+  ],
+  "scope": "cold local process only, independent expected outputs; no model or installed-host benchmark",
+  "script": "import json,time,subprocess,sys,pathlib,statistics,datetime,xml.etree.ElementTree as ET\nfrom fractions import Fraction\np=pathlib.Path(__file__).with_name('native_data.py')\nbase=[sys.executable,'-I','-B',str(p)]\nruns=[{'value':i,'count':16} for i in range(128)]\nvalues=[i for i in range(128) for _ in range(16)]\nmatrix=[[[str(i+1),'2'] if i==j else ['0','1'] for j in range(8)] for i in range(8)]\nsamples=[{'second':i*2,'rate_ml_s':i} for i in range(512)]\nrecords=[{'term':f'T{i%32}','definition':f'D{i//32%2}','source_label':f'S{i}'} for i in range(256)]\ngrid=[[i*100+j for j in range(64)] for i in range(64)]\ntext='a😀é'*256\ntests=[\n ('data.scalar_runs_encode',{'values':values},lambda x:x=={'length':2048,'runs':runs},{'values':[{}]}),\n ('data.scalar_runs_decode',{'length':2048,'runs':runs},lambda x:x=={'values':values},{'length':0,'runs':runs}),\n ('math.rational_determinant',{'matrix':matrix},lambda x:Fraction(int(x['numerator']),int(x['denominator']))==Fraction(40320,256),{'matrix':[[['1','0']]]}),\n ('calendar.iso_week_convert',{'date':'2020-12-31'},lambda x:(x['iso_year'],x['iso_week'],x['iso_weekday'],x['week_start'],x['week_end'])==(2020,53,4,'2020-12-28','2021-01-03'),{'date':'2020-02-30'}),\n ('science.observed_rate_integral',{'max_gap_seconds':2,'samples':samples},lambda x:Fraction(x['volume_numerator'],x['denominator'])==511**2 and x['covered_seconds']==1022 and x['complete'],{'max_gap_seconds':0,'samples':samples}),\n ('text.definition_variants',{'records':records},lambda x:x['source_records']==256 and x['terms_with_literal_variants']==32 and all(y['literal_variant_count']==2 for y in x['terms']),{'records':records+[records[0]]}),\n ('data.literal_a1_range',{'rows':grid,'start':'B2','end':'BL63'},lambda x:x['rows']==[r[1:64] for r in grid[1:63]],{'rows':grid,'start':'B2','end':'A1'}),\n ('chart.integer_histogram_svg',{'title':'Original benchmark','minimum':0,'maximum':240,'bins':24,'values':list(range(-1,242))},lambda x:[b['count'] for b in x['bins']]==[10]*23+[11] and x['below']==x['above']==1 and ET.fromstring(x['svg']).tag.endswith('svg'),{'title':'X','minimum':0,'maximum':1,'bins':2,'values':[]}),\n ('text.unicode_offsets',{'text':text,'unit':'codepoint','offsets':list(range(len(text)+1))},lambda x:x['boundaries'][-1]=={'codepoint':768,'utf8_byte':1792,'utf16_unit':1024} and len(x['boundaries'])==769,{'text':'😀','unit':'utf8_byte','offsets':[1]})]\ndef call(name,a,mode):\n start=time.perf_counter()\n if mode=='cli':\n  r=subprocess.run(base+['call',name],input=json.dumps(a),capture_output=True,text=True,timeout=5);v=json.loads(r.stdout) if r.returncode==0 else None\n else:\n  req=[{'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-11-25'}},{'jsonrpc':'2.0','id':2,'method':'tools/call','params':{'name':name,'arguments':a}}]\n  r=subprocess.run(base+['mcp'],input=''.join(json.dumps(x)+'\\n' for x in req),capture_output=True,text=True,timeout=5,check=True)\n  v=json.loads(r.stdout.splitlines()[1]);v=json.loads(v['result']['content'][0]['text']) if 'result' in v else None\n return v,(time.perf_counter()-start)*1000\nout=[]\nfor name,a,check,bad in tests:\n for mode in ['cli','stdio']:\n  times=[]\n  for i in range(2):\n   v,t=call(name,a,mode);assert check(v),(name,v);times.append(t)\n  assert call(name,bad,mode)[0] is None\n  out.append({'method':name,'transport':mode,'passes':2,'median_ms':round(statistics.median(times),3),'max_ms':round(max(times),3)})\nprint(json.dumps({'commit':'d83b2d5cfa0290192e9f01f77d5820ea4816b1af','positive':36,'refusals':18,'runtime':sys.version.split()[0],'source_pins':26,'fixtures':{'scalar_values':2048,'matrix_dimension':8,'rate_samples':512,'definitions':256,'grid_cells':4096,'bins':24,'unicode_boundaries':769},'results':out,'scope':'cold local process only, independent expected outputs; no model or installed-host benchmark'},indent=2))\n"
+}
