@@ -18,6 +18,8 @@ TABLES = {"records": {"idx", "kind", "name"},
           "invoke_registry": {"idx", "kind", "name"},
           "ref_install": {"idx"}}
 VALID = "typeof(idx)='integer' AND idx>=0"
+MAX_SCHEMA_OBJECTS = 2048
+MAX_SCHEMA_BYTES = 1024 * 1024
 IDENTITY_CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 
 class AuditRefusal(ValueError):
@@ -60,6 +62,33 @@ def valid_identity(value):
                and IDENTITY_CONTROL.search(value) is None)
 
 
+def scoped_schema(db):
+    """Fingerprint exact stored DDL, not semantic equivalence or trust.
+
+    Include table-owned indexes and triggers, but not unrelated objects.
+    Never return SQL, object names, or execute DDL from the snapshot.
+    """
+    digest = hashlib.sha256()
+    count = size = 0
+    for row in db.execute("""
+        SELECT type,name,tbl_name,sql FROM main.sqlite_schema
+        WHERE tbl_name COLLATE BINARY IN ('records','invoke_registry','ref_install')
+          AND type IN ('table','index','trigger')
+        ORDER BY type COLLATE BINARY,name COLLATE BINARY,tbl_name COLLATE BINARY
+        LIMIT ?
+    """, (MAX_SCHEMA_OBJECTS + 1,)):
+        count += 1
+        require(count <= MAX_SCHEMA_OBJECTS, "schema object budget exceeded")
+        # SQLite's NULL SQL for automatic indexes remains a distinct value.
+        encoded = json.dumps(row,ensure_ascii=True,separators=(",", ":")).encode("ascii")
+        size += len(encoded)
+        require(size <= MAX_SCHEMA_BYTES, "schema byte budget exceeded")
+        digest.update(encoded + b"\n")
+    require(count >= len(TABLES), "required schema inventory missing")
+    return {"sha256":digest.hexdigest(),"objects":count,
+            "scope":"exact_table_owned_ddl_only","semantic_equivalence_verified":False}
+
+
 def audit(filename):
     path = Path(filename).absolute()
     try:
@@ -95,6 +124,7 @@ def audit(filename):
                   WHERE t.schema='main' AND t.type='table'
                   GROUP BY t.name,f.id
                 )""").fetchone()[0]
+            schema = scoped_schema(db)
             counts = {}
             for table in TABLES:
                 rows, distinct, invalid = db.execute(
@@ -177,6 +207,7 @@ def audit(filename):
                 "tables": counts, "relations": relations, "coverage": coverage, "name_resolution": name_resolution, "execution_verified": False,
                 "scope": "structural_snapshot_only",
                 "numeric_lookup": numeric_lookup,
+                "catalog_schema": schema,
                 "foreign_key_scope": {"declared_constraints": fk_constraints,
                                       "status": "checked" if fk_constraints else "none_declared"},
                 # Read-only SQLite integrity_check does not certify arbitrary CHECK constraints.

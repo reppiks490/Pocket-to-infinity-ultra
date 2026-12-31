@@ -26,7 +26,8 @@ def compare_compatibility(files):
     for path,receipt in zip(paths,observed["snapshots"]):
         stage={"sha256":receipt["sha256"],"bytes":receipt["bytes"],
                "records":receipt["records"],"structural_status":"UNVERIFIED",
-               "ambiguous_name_resolution":None,"numeric_lookup_limited":None}
+               "ambiguous_name_resolution":None,"numeric_lookup_limited":None,
+               "schema_sha256":None}
         try:
             result=structure.audit(path)
         except structure.AuditRefusal:
@@ -38,6 +39,7 @@ def compare_compatibility(files):
                               result["snapshot_bytes"]==receipt["bytes"],
                               "history and structural snapshots disagree")
             stage["structural_status"]=result["status"]
+            stage["schema_sha256"]=result["catalog_schema"]["sha256"]
             stage["ambiguous_name_resolution"]=any(result["name_resolution"].values())
             stage["numeric_lookup_limited"]=result["numeric_lookup"]["status"]!="within_limit"
             review|=(result["status"]!="CONSISTENT" or stage["ambiguous_name_resolution"]
@@ -48,8 +50,16 @@ def compare_compatibility(files):
                           "snapshot changed across combined compatibility checks")
     except (OSError,RuntimeError):
         raise structure.AuditRefusal("snapshot changed across combined compatibility checks") from None
+    schemas=[s["schema_sha256"] for s in stages]
+    changed=sum(a!=b for a,b in zip(schemas,schemas[1:]) if a is not None and b is not None)
+    schema_history={"scope":"exact_table_owned_ddl_only",
+                    "changed_observed_transitions":changed,
+                    "unverified_stages":sum(x is None for x in schemas),
+                    "endpoint_restored_after_observed_change":bool(changed and schemas[0] is not None and schemas[0]==schemas[-1]),
+                    "semantic_equivalence_verified":False}
+    review |= bool(changed or schema_history["unverified_stages"])
     return {"schema_version":1,"status":"REVIEW" if review else "OBSERVED_STRUCTURE_AND_HISTORY_CHECKED",
-            "stages":stages,"observed_history_status":observed["status"],
+            "stages":stages,"schema_history":schema_history,"observed_history_status":observed["status"],
             "observed_history_counts":observed["counts"],
             "scope":"supplied_observed_snapshots_only","chronology_authenticated":False,
             "execution_authorized":False,"cross_snapshot_invocation_authorized":False}
