@@ -1,0 +1,44 @@
+{
+  "base_sha": "b5a2ec877391b710e84a3487b6f91e3673b2d107",
+  "claim": "https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8244630719",
+  "commands": [
+    {
+      "command": "python3 -B -m unittest -v portable_lattice.l04.timeline.test_visibility_timeline",
+      "exit_code": 1,
+      "observed": "ModuleNotFoundError: No module named portable_lattice.l04.timeline.visibility_timeline",
+      "phase": "red"
+    },
+    {
+      "command": "python3 -B -m unittest -v portable_lattice.l04.timeline.test_visibility_timeline",
+      "exit_code": 0,
+      "phase": "green",
+      "tests": 16,
+      "transcript": "test-transcript.txt"
+    },
+    {
+      "command": "python3 -B -m portable_lattice.l04.timeline.visibility_timeline < portable_lattice/l04/timeline/example.json > portable_lattice/l04/timeline/example.expected.json",
+      "exit_code": 0
+    }
+  ],
+  "example_oracle_probe_count": 8,
+  "example_output": {
+    "path": "portable_lattice/l04/timeline/example.expected.json",
+    "sha256": "e2390c427b611327e24086d946c600691a80c2031a9608cd9b33e7955ac31fb6",
+    "size": 4196
+  },
+  "example_predecessor_verified": true,
+  "limitations": [
+    "identity timeline only",
+    "no source completeness or prediction",
+    "no integration/deployment"
+  ],
+  "manifest": {
+    "path": "portable_lattice/l04/timeline/MANIFEST.json",
+    "sha256": "36be4ccb589067098e19d69c288b312e169b441a34d850cf7fd2cf067ed5eeec",
+    "size": 1700
+  },
+  "mission": "L04-B",
+  "python": "3.12.16",
+  "schema": "pocket.lattice.verification.v1",
+  "scope": "standalone synthetic identity timeline, actual exact L04 oracle at every event/adjacent and window probe"
+}
