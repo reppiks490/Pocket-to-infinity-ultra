@@ -1,0 +1,471 @@
+{
+  "source_pin": "db0b6da960390bb640a1d09b0a73bb60f70e61ae",
+  "source_sha256": "f2ec22b330df16280b7e5209d97401e46155a6e2f77eaf69425d754d52f2178a",
+  "python": "3.12.16",
+  "cases": [
+    {
+      "id": "partial-chain",
+      "input": {
+        "rows": [
+          {
+            "A": null,
+            "B": false,
+            "Keep": -0.0
+          },
+          {
+            "B": 0,
+            "Keep": ""
+          },
+          {
+            "A": 0.0
+          },
+          {}
+        ],
+        "mapping": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "B": null,
+            "C": false,
+            "Keep": -0.0
+          },
+          {
+            "C": 0,
+            "Keep": ""
+          },
+          {
+            "B": 0.0
+          },
+          {}
+        ],
+        "inverse": [
+          [
+            "B",
+            "A"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ],
+        "renamed_cells": 4
+      },
+      "actual": {
+        "rows": [
+          {
+            "B": null,
+            "C": false,
+            "Keep": -0.0
+          },
+          {
+            "C": 0,
+            "Keep": ""
+          },
+          {
+            "B": 0.0
+          },
+          {}
+        ],
+        "inverse": [
+          [
+            "B",
+            "A"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ],
+        "renamed_cells": 4
+      },
+      "restored": [
+        {
+          "A": null,
+          "B": false,
+          "Keep": -0.0
+        },
+        {
+          "B": 0,
+          "Keep": ""
+        },
+        {
+          "A": 0.0
+        },
+        {}
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "chain-with-absent-middle",
+      "input": {
+        "rows": [
+          {
+            "A": true,
+            "Keep": 0
+          },
+          {
+            "Keep": null
+          }
+        ],
+        "mapping": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "B": true,
+            "Keep": 0
+          },
+          {
+            "Keep": null
+          }
+        ],
+        "inverse": [
+          [
+            "B",
+            "A"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ],
+        "renamed_cells": 1
+      },
+      "actual": {
+        "rows": [
+          {
+            "B": true,
+            "Keep": 0
+          },
+          {
+            "Keep": null
+          }
+        ],
+        "inverse": [
+          [
+            "B",
+            "A"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ],
+        "renamed_cells": 1
+      },
+      "restored": [
+        {
+          "A": true,
+          "Keep": 0
+        },
+        {
+          "Keep": null
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "identity-and-empty-source",
+      "input": {
+        "rows": [
+          {
+            "A": 0,
+            "B": false
+          },
+          {}
+        ],
+        "mapping": [
+          [
+            "A",
+            "A"
+          ],
+          [
+            "absent",
+            "C"
+          ]
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "A": 0,
+            "B": false
+          },
+          {}
+        ],
+        "inverse": [
+          [
+            "A",
+            "A"
+          ],
+          [
+            "C",
+            "absent"
+          ]
+        ],
+        "renamed_cells": 0
+      },
+      "actual": {
+        "rows": [
+          {
+            "A": 0,
+            "B": false
+          },
+          {}
+        ],
+        "inverse": [
+          [
+            "A",
+            "A"
+          ],
+          [
+            "C",
+            "absent"
+          ]
+        ],
+        "renamed_cells": 0
+      },
+      "restored": [
+        {
+          "A": 0,
+          "B": false
+        },
+        {}
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "nonadjacent-field-order",
+      "input": {
+        "rows": [
+          {
+            "Z": 0,
+            "A": false,
+            "Keep": null,
+            "B": -0.0
+          }
+        ],
+        "mapping": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "Z": 0,
+            "B": false,
+            "Keep": null,
+            "C": -0.0
+          }
+        ],
+        "inverse": [
+          [
+            "B",
+            "A"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ],
+        "renamed_cells": 2
+      },
+      "actual": {
+        "rows": [
+          {
+            "Z": 0,
+            "B": false,
+            "Keep": null,
+            "C": -0.0
+          }
+        ],
+        "inverse": [
+          [
+            "B",
+            "A"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ],
+        "renamed_cells": 2
+      },
+      "restored": [
+        {
+          "Z": 0,
+          "A": false,
+          "Keep": null,
+          "B": -0.0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "no-rows",
+      "input": {
+        "rows": [],
+        "mapping": [
+          [
+            "A",
+            "B"
+          ]
+        ]
+      },
+      "expected": {
+        "rows": [],
+        "inverse": [
+          [
+            "B",
+            "A"
+          ]
+        ],
+        "renamed_cells": 0
+      },
+      "actual": {
+        "rows": [],
+        "inverse": [
+          [
+            "B",
+            "A"
+          ]
+        ],
+        "renamed_cells": 0
+      },
+      "restored": [],
+      "status": "PASS"
+    },
+    {
+      "id": "collision-only-other-row",
+      "input": {
+        "rows": [
+          {
+            "A": 1
+          },
+          {
+            "B": null
+          }
+        ],
+        "mapping": [
+          [
+            "A",
+            "B"
+          ]
+        ]
+      },
+      "expected": "ValueError",
+      "actual": "ValueError",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "absent-source-target-occupied",
+      "input": {
+        "rows": [
+          {
+            "B": 0
+          }
+        ],
+        "mapping": [
+          [
+            "absent",
+            "B"
+          ]
+        ]
+      },
+      "expected": "ValueError",
+      "actual": "ValueError",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "chain-end-unmapped",
+      "input": {
+        "rows": [
+          {
+            "A": 1
+          },
+          {
+            "C": null
+          }
+        ],
+        "mapping": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ]
+      },
+      "expected": "ValueError",
+      "actual": "ValueError",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "extra-envelope-field",
+      "input": {
+        "rows": [],
+        "mapping": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "extra": null
+      },
+      "expected": "ValueError",
+      "actual": "ValueError",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "malformed-pair",
+      "input": {
+        "rows": [],
+        "mapping": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ]
+      },
+      "expected": "ValueError",
+      "actual": "ValueError",
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "positive_count": 5,
+  "refusal_count": 5,
+  "countercontrols": {
+    "typed_null_zero_and_signed_zero": "DETECTED",
+    "mapping_count_as_renamed_cells": "DETECTED"
+  },
+  "scope": "standalone literal record rename only; no native host, spreadsheets, files or production"
+}
