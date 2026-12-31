@@ -93,14 +93,27 @@ def compare_metadata(stages):
                         if x!=y:gap_field_ids[field].add(idx)
             last_seen[idx]=(stage,values)
         last_verified_stage=stage
+    # Consecutive verified route sets across unknown stages can prove an
+    # observed membership difference, but not when (or how often) it occurred.
+    gap_added=set();gap_removed=set();gap_membership_observations=0
+    previous_stage=-1;previous_rows=None
+    for stage,(_,rows) in enumerate(stages):
+        if rows is None:continue
+        if previous_rows is not None and stage>previous_stage+1:
+            new=rows.keys()-previous_rows.keys()
+            gone=previous_rows.keys()-rows.keys()
+            gap_added.update(new);gap_removed.update(gone)
+            gap_membership_observations+=bool(new or gone)
+        previous_stage,previous_rows=stage,rows
     first,last=stages[0][1],stages[-1][1]
+    membership_restored=sum((idx in first)==(idx in last) for idx in gap_added|gap_removed) if first is not None and last is not None else 0
     gap_restored=sum(idx in first and idx in last and first[idx]==last[idx]
                      for idx in gap_changed) if first is not None and last is not None else 0
     restored=sum(idx in first and idx in last and first[idx]==last[idx] for idx in changed) if first is not None and last is not None else 0
     unverified=sum(rows is None for _,rows in stages)
     invalid=sum(status in ("INVALID_OR_BOUNDED_METADATA","READ_REFUSED") for status,_ in stages)
     return {"scope":"four_explicit_stored_route_metadata_fields_only",
-            "status":"REVIEW" if transitions or gap_changed else "UNVERIFIED" if unverified else "OBSERVED_METADATA_UNCHANGED",
+            "status":"REVIEW" if transitions or gap_changed or gap_membership_observations else "UNVERIFIED" if unverified else "OBSERVED_METADATA_UNCHANGED",
             "stage_statuses":[status for status,_ in stages],
             "unverified_stages":unverified,"invalid_or_refused_stages":invalid,
             "changed_observed_transitions":transitions,"changed_distinct_ids":len(changed),
@@ -114,4 +127,10 @@ def compare_metadata(stages):
                 "field_changed_ids":{field:len(gap_field_ids[field]) for field in FIELDS},
                 "endpoint_restored_after_change_ids":gap_restored,
                 "counts_may_overlap":True,"intervening_values_inferred":False},
+            "nonadjacent_route_membership":{
+                "scope":"consecutive_verified_route_sets_across_unverified_stages",
+                "changed_observations":gap_membership_observations,
+                "added_route_ids":len(gap_added),"removed_route_ids":len(gap_removed),
+                "endpoint_restored_membership_ids":membership_restored,
+                "counts_may_overlap":True,"intervening_membership_inferred":False},
             "execution_authorized":False,"chronology_authenticated":False}
