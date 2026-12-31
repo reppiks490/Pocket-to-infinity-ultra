@@ -1,0 +1,526 @@
+{
+  "target_commit": "5281c5a12e0bdb9f7cf0f14b6123f32567d186c6",
+  "target_sha256": "3d8a9b182db840bece2240f8c8b07a8a83847724746d896d8d59bd4dab0d9e3f",
+  "unicode_version": "15.0.0",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "scope": "plain-text code point preservation, no grapheme rendering or bidirectional display proof",
+  "cases": [
+    {
+      "id": "literal",
+      "args": {
+        "headers": [
+          [
+            "\u00e9",
+            null,
+            "e\u0301",
+            null,
+            "",
+            null
+          ],
+          [
+            "\ud83d\udc69\u200d\ud83d\udd2c",
+            "\u6771\u4eac",
+            "\u05e9\u05dc\u05d5\u05dd",
+            "\u0645\u0631\u062d\u0628\u0627",
+            "a\u0301\u0327",
+            ""
+          ]
+        ],
+        "policy": "literal"
+      },
+      "expected": {
+        "columns": [
+          {
+            "id": "col_001",
+            "raw": [
+              "\u00e9",
+              "\ud83d\udc69\u200d\ud83d\udd2c"
+            ],
+            "effective": [
+              "\u00e9",
+              "\ud83d\udc69\u200d\ud83d\udd2c"
+            ]
+          },
+          {
+            "id": "col_002",
+            "raw": [
+              null,
+              "\u6771\u4eac"
+            ],
+            "effective": [
+              null,
+              "\u6771\u4eac"
+            ]
+          },
+          {
+            "id": "col_003",
+            "raw": [
+              "e\u0301",
+              "\u05e9\u05dc\u05d5\u05dd"
+            ],
+            "effective": [
+              "e\u0301",
+              "\u05e9\u05dc\u05d5\u05dd"
+            ]
+          },
+          {
+            "id": "col_004",
+            "raw": [
+              null,
+              "\u0645\u0631\u062d\u0628\u0627"
+            ],
+            "effective": [
+              null,
+              "\u0645\u0631\u062d\u0628\u0627"
+            ]
+          },
+          {
+            "id": "col_005",
+            "raw": [
+              "",
+              "a\u0301\u0327"
+            ],
+            "effective": [
+              "",
+              "a\u0301\u0327"
+            ]
+          },
+          {
+            "id": "col_006",
+            "raw": [
+              null,
+              ""
+            ],
+            "effective": [
+              null,
+              ""
+            ]
+          }
+        ],
+        "restored": {
+          "headers": [
+            [
+              "\u00e9",
+              null,
+              "e\u0301",
+              null,
+              "",
+              null
+            ],
+            [
+              "\ud83d\udc69\u200d\ud83d\udd2c",
+              "\u6771\u4eac",
+              "\u05e9\u05dc\u05d5\u05dd",
+              "\u0645\u0631\u062d\u0628\u0627",
+              "a\u0301\u0327",
+              ""
+            ]
+          ],
+          "policy": "literal"
+        }
+      },
+      "actual": {
+        "columns": [
+          {
+            "id": "col_001",
+            "raw": [
+              "\u00e9",
+              "\ud83d\udc69\u200d\ud83d\udd2c"
+            ],
+            "effective": [
+              "\u00e9",
+              "\ud83d\udc69\u200d\ud83d\udd2c"
+            ]
+          },
+          {
+            "id": "col_002",
+            "raw": [
+              null,
+              "\u6771\u4eac"
+            ],
+            "effective": [
+              null,
+              "\u6771\u4eac"
+            ]
+          },
+          {
+            "id": "col_003",
+            "raw": [
+              "e\u0301",
+              "\u05e9\u05dc\u05d5\u05dd"
+            ],
+            "effective": [
+              "e\u0301",
+              "\u05e9\u05dc\u05d5\u05dd"
+            ]
+          },
+          {
+            "id": "col_004",
+            "raw": [
+              null,
+              "\u0645\u0631\u062d\u0628\u0627"
+            ],
+            "effective": [
+              null,
+              "\u0645\u0631\u062d\u0628\u0627"
+            ]
+          },
+          {
+            "id": "col_005",
+            "raw": [
+              "",
+              "a\u0301\u0327"
+            ],
+            "effective": [
+              "",
+              "a\u0301\u0327"
+            ]
+          },
+          {
+            "id": "col_006",
+            "raw": [
+              null,
+              ""
+            ],
+            "effective": [
+              null,
+              ""
+            ]
+          }
+        ],
+        "restored": {
+          "headers": [
+            [
+              "\u00e9",
+              null,
+              "e\u0301",
+              null,
+              "",
+              null
+            ],
+            [
+              "\ud83d\udc69\u200d\ud83d\udd2c",
+              "\u6771\u4eac",
+              "\u05e9\u05dc\u05d5\u05dd",
+              "\u0645\u0631\u062d\u0628\u0627",
+              "a\u0301\u0327",
+              ""
+            ]
+          ],
+          "policy": "literal"
+        }
+      },
+      "pass_": true
+    },
+    {
+      "id": "carry_horizontal_missing",
+      "args": {
+        "headers": [
+          [
+            "\u00e9",
+            null,
+            "e\u0301",
+            null,
+            "",
+            null
+          ],
+          [
+            "\ud83d\udc69\u200d\ud83d\udd2c",
+            "\u6771\u4eac",
+            "\u05e9\u05dc\u05d5\u05dd",
+            "\u0645\u0631\u062d\u0628\u0627",
+            "a\u0301\u0327",
+            ""
+          ]
+        ],
+        "policy": "carry_horizontal_missing"
+      },
+      "expected": {
+        "columns": [
+          {
+            "id": "col_001",
+            "raw": [
+              "\u00e9",
+              "\ud83d\udc69\u200d\ud83d\udd2c"
+            ],
+            "effective": [
+              "\u00e9",
+              "\ud83d\udc69\u200d\ud83d\udd2c"
+            ]
+          },
+          {
+            "id": "col_002",
+            "raw": [
+              null,
+              "\u6771\u4eac"
+            ],
+            "effective": [
+              "\u00e9",
+              "\u6771\u4eac"
+            ]
+          },
+          {
+            "id": "col_003",
+            "raw": [
+              "e\u0301",
+              "\u05e9\u05dc\u05d5\u05dd"
+            ],
+            "effective": [
+              "e\u0301",
+              "\u05e9\u05dc\u05d5\u05dd"
+            ]
+          },
+          {
+            "id": "col_004",
+            "raw": [
+              null,
+              "\u0645\u0631\u062d\u0628\u0627"
+            ],
+            "effective": [
+              "e\u0301",
+              "\u0645\u0631\u062d\u0628\u0627"
+            ]
+          },
+          {
+            "id": "col_005",
+            "raw": [
+              "",
+              "a\u0301\u0327"
+            ],
+            "effective": [
+              "",
+              "a\u0301\u0327"
+            ]
+          },
+          {
+            "id": "col_006",
+            "raw": [
+              null,
+              ""
+            ],
+            "effective": [
+              "",
+              ""
+            ]
+          }
+        ],
+        "restored": {
+          "headers": [
+            [
+              "\u00e9",
+              null,
+              "e\u0301",
+              null,
+              "",
+              null
+            ],
+            [
+              "\ud83d\udc69\u200d\ud83d\udd2c",
+              "\u6771\u4eac",
+              "\u05e9\u05dc\u05d5\u05dd",
+              "\u0645\u0631\u062d\u0628\u0627",
+              "a\u0301\u0327",
+              ""
+            ]
+          ],
+          "policy": "carry_horizontal_missing"
+        }
+      },
+      "actual": {
+        "columns": [
+          {
+            "id": "col_001",
+            "raw": [
+              "\u00e9",
+              "\ud83d\udc69\u200d\ud83d\udd2c"
+            ],
+            "effective": [
+              "\u00e9",
+              "\ud83d\udc69\u200d\ud83d\udd2c"
+            ]
+          },
+          {
+            "id": "col_002",
+            "raw": [
+              null,
+              "\u6771\u4eac"
+            ],
+            "effective": [
+              "\u00e9",
+              "\u6771\u4eac"
+            ]
+          },
+          {
+            "id": "col_003",
+            "raw": [
+              "e\u0301",
+              "\u05e9\u05dc\u05d5\u05dd"
+            ],
+            "effective": [
+              "e\u0301",
+              "\u05e9\u05dc\u05d5\u05dd"
+            ]
+          },
+          {
+            "id": "col_004",
+            "raw": [
+              null,
+              "\u0645\u0631\u062d\u0628\u0627"
+            ],
+            "effective": [
+              "e\u0301",
+              "\u0645\u0631\u062d\u0628\u0627"
+            ]
+          },
+          {
+            "id": "col_005",
+            "raw": [
+              "",
+              "a\u0301\u0327"
+            ],
+            "effective": [
+              "",
+              "a\u0301\u0327"
+            ]
+          },
+          {
+            "id": "col_006",
+            "raw": [
+              null,
+              ""
+            ],
+            "effective": [
+              "",
+              ""
+            ]
+          }
+        ],
+        "restored": {
+          "headers": [
+            [
+              "\u00e9",
+              null,
+              "e\u0301",
+              null,
+              "",
+              null
+            ],
+            [
+              "\ud83d\udc69\u200d\ud83d\udd2c",
+              "\u6771\u4eac",
+              "\u05e9\u05dc\u05d5\u05dd",
+              "\u0645\u0631\u062d\u0628\u0627",
+              "a\u0301\u0327",
+              ""
+            ]
+          ],
+          "policy": "carry_horizontal_missing"
+        }
+      },
+      "pass_": true
+    },
+    {
+      "id": "astral-codepoint-bound-128",
+      "args": {
+        "headers": [
+          [
+            "\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4"
+          ]
+        ],
+        "policy": "literal"
+      },
+      "expected": {
+        "columns": [
+          {
+            "id": "col_001",
+            "raw": [
+              "\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4"
+            ],
+            "effective": [
+              "\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4"
+            ]
+          }
+        ],
+        "restored": {
+          "headers": [
+            [
+              "\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4"
+            ]
+          ],
+          "policy": "literal"
+        }
+      },
+      "actual": {
+        "columns": [
+          {
+            "id": "col_001",
+            "raw": [
+              "\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4"
+            ],
+            "effective": [
+              "\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4"
+            ]
+          }
+        ],
+        "restored": {
+          "headers": [
+            [
+              "\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4"
+            ]
+          ],
+          "policy": "literal"
+        }
+      },
+      "pass_": true
+    },
+    {
+      "id": "astral-codepoint-bound-129",
+      "args": {
+        "headers": [
+          [
+            "\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4"
+          ]
+        ],
+        "policy": "literal"
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    },
+    {
+      "id": "line-break",
+      "args": {
+        "headers": [
+          [
+            "a\nb"
+          ]
+        ],
+        "policy": "literal"
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    },
+    {
+      "id": "tab",
+      "args": {
+        "headers": [
+          [
+            "a\tb"
+          ]
+        ],
+        "policy": "literal"
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    },
+    {
+      "id": "normalized-effective-variant-refused",
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    }
+  ],
+  "passed": 7
+}
