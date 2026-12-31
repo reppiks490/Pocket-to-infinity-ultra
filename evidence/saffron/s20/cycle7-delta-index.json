@@ -1,0 +1,825 @@
+{
+  "cycle": 7,
+  "exact_nonreused_input_identity_duplicates": [],
+  "limits": "Eight exact receipt files and fifteen distinct source/artifact pins; shared sources explicitly associated with multiple receipts. No target invocation by index, no unique case aggregate, no native or deployed proof.",
+  "negative_control": "one changed receipt byte rejected",
+  "next": [
+    "S18: L06 JavaScript strata parity against PR270, then L15 and L17 bounded alternatives.",
+    "S13: retain independent manual hierarchy receipt, do not repeat.",
+    "S17: native/mobile rendering unavailable; no bypass.",
+    "S01\u2013S17: only new, ordinary source targets after ownership checks; no general registry execution."
+  ],
+  "not_run": [
+    {
+      "pr": 275,
+      "scope": "browser or screen-reader"
+    },
+    {
+      "pr": 275,
+      "scope": "native deployment"
+    },
+    {
+      "pr": 275,
+      "scope": "physical print"
+    },
+    {
+      "pr": 277,
+      "scope": "native browser"
+    },
+    {
+      "pr": 277,
+      "scope": "spreadsheet application"
+    },
+    {
+      "pr": 277,
+      "scope": "registry or deployment"
+    },
+    {
+      "pr": 278,
+      "scope": "browser"
+    },
+    {
+      "pr": 278,
+      "scope": "spreadsheet application"
+    },
+    {
+      "pr": 278,
+      "scope": "deployment"
+    }
+  ],
+  "observed_main": "675f8ad214ac46cb931caf59a9220f0fd55a2bc9",
+  "python": "3.12.16",
+  "receipts": [
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 2,
+        "PASS": 4
+      },
+      "cases": [
+        {
+          "id": "pooled-reversal-fixed-weights",
+          "input_sha256": "cb64752100c80e7073c2f20ac7f17064f01a89418e268d22c304406ed0bbb3bf",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "stratum-order-invariance",
+          "input_sha256": "0d49988bd2fffb8efb696f9510f9e1ad206eaf407fd8dc98ece80ac426f7f534",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "empty-zero-weight-does-not-poison",
+          "input_sha256": "d09e9bba5fe02b6f08bab0525d68d6f23b722443952b462c8bcf27be5ea0a51b",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "empty-positive-weight-unavailable",
+          "input_sha256": "d93081d540f31026e30d112270f80a342b1b8f7a55188e2a37a8fdcb5f396a9a",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "missing-weight-stratum",
+          "input_sha256": "a739b8a7d73dadb4ffb19dbfa1619aee9975ae36a0568cac74d2bfa65ef3d92d",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "zero-reference-total",
+          "input_sha256": "9e9a8d4d72d16c295f87230ee0a3e1d8db9c1b7cc91d03eba8d96cb7f00f4870",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "6bbedd9ef178f9800399fe78dc8eb6562ccc6511",
+      "host": {
+        "node": null,
+        "python": "3.12.16"
+      },
+      "limits": "Supplied synthetic snapshots only, not real missingness mechanism or causal effect.",
+      "merged_observed": false,
+      "mission": "S03",
+      "pr": 270,
+      "receipt_sha256": "a7c36f4f2690140f48dcc5915247c492423b3fd29b576a3257c3d0a41b726fef",
+      "source_pins": [
+        {
+          "bytes": 7642,
+          "path": "portable_lattice/l06/strata/stratum_audit.py",
+          "ref": "a4024b5a22f3b408e86e6ea65b172b8ba6fadd74",
+          "sha256": "511909ea692a150dc17f4e3fe62a58ad5c6de3c4efe2de55789bad51c61cade6",
+          "used_by": [
+            270
+          ]
+        },
+        {
+          "bytes": 6459,
+          "path": "portable_lattice/l06/missingness.py",
+          "ref": "a4024b5a22f3b408e86e6ea65b172b8ba6fadd74",
+          "sha256": "ab767b1a0ea1605628f94c576a640d07e498dcffb30c07e2f020a4b934b936a7",
+          "used_by": [
+            270
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 3,
+        "PASS": 3
+      },
+      "cases": [
+        {
+          "id": "mixed-dimension-signed-covariance",
+          "input_sha256": "5122773f11e6af23a88fad5b732b421c608536b00a7e414ad966b9d110961481",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "singular-perfect-negative-correlation",
+          "input_sha256": "619c995cd12814fb613259472e22d211cd34d0a1fcdec1aa9e6bb5d7adbd7b00",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "bridge-does-not-truncate-exact-variance",
+          "input_sha256": "69ba4e4303799b4d788ed1f6c55fa6abe50d6c76aac457902d9a65f4207c7697",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "wrong-sensitivity-dimension",
+          "input_sha256": "1b891d4d9f078b9f0b4f05c5b40668174755853ea15686bf8d2cac2e8eeef4de",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "numeric-correlation-for-zero-uncertainty",
+          "input_sha256": "93b686162034afb313de09f106fcec3ba457a5fbd1e0e49e39b3fdd7651aa404",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "asymmetric-correlation",
+          "input_sha256": "c137fb5e2d1edd0ed919ebfcdd338766dd22f115dc6a910379f9f728ce4097b7",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "781468559f6a7f530d53043f80cc0a9737f81366",
+      "host": {
+        "node": null,
+        "python": "3.12.16"
+      },
+      "limits": "Declared synthetic coherent dimensions and covariance only, no actual measurement, inference, unit conversion or downstream execution.",
+      "merged_observed": false,
+      "mission": "S04",
+      "pr": 271,
+      "receipt_sha256": "4858345447a373e9b0cf47af6479fb42c73076c025e8e7068251eaad467d08c9",
+      "source_pins": [
+        {
+          "bytes": 5570,
+          "path": "portable_alpha_quarry/v2/aq08/covariance_input/covariance_input.py",
+          "ref": "f8dded9dbf869d1a52f576d7aed6b15d4901edd5",
+          "sha256": "d960e153362e3a6402330aeffd395e30513373aaeba044fb5a7d7d94ab00f922",
+          "used_by": [
+            271,
+            272
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 1,
+        "PASS": 4
+      },
+      "cases": [
+        {
+          "id": "perfect-negative",
+          "input_sha256": "9f23c56e52fe0ae9abda50f56f69da421747a43b9448850167c436d2f076ff64",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "independent",
+          "input_sha256": "7cdc2e39c9137a6a65177a10b1d478add3f322992f8eba3453f4a0c5061ba3ed",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "perfect-positive",
+          "input_sha256": "0dda9d7732f704c21d82e6ca55b59af952bd242ad53fd9a496fc545188f0e1d4",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "equal-weight-perfect-negative-cancellation",
+          "input_sha256": "4998035672dfd3ef5bf862c8261366e163e4fe15efef0c4abc6e6ab4cc19454a",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "out-of-range-correlation",
+          "input_sha256": "19eb43de75fb06f1d301801707216d07734f31abcf52812eeb81adf52af69636",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "15b20ad80f9fc328cdc728741cb0c57f7cb960fd",
+      "host": {
+        "node": null,
+        "python": "3.12.16"
+      },
+      "limits": "Variance of a linear weighted combination with declared covariance, not sample weighted variance, quantiles, calibrated uncertainty or native/deployed.",
+      "merged_observed": false,
+      "mission": "S05",
+      "pr": 272,
+      "receipt_sha256": "fd95548b8b83a1afebabc69b0e10eeef9c759f539de4b1e5622c0316c1f0fb35",
+      "source_pins": [
+        {
+          "bytes": 5570,
+          "path": "portable_alpha_quarry/v2/aq08/covariance_input/covariance_input.py",
+          "ref": "f8dded9dbf869d1a52f576d7aed6b15d4901edd5",
+          "sha256": "d960e153362e3a6402330aeffd395e30513373aaeba044fb5a7d7d94ab00f922",
+          "used_by": [
+            271,
+            272
+          ]
+        },
+        {
+          "bytes": 4846,
+          "path": "portable_alpha_quarry/v2/aq08/multi_output/multi.py",
+          "ref": "f8dded9dbf869d1a52f576d7aed6b15d4901edd5",
+          "sha256": "bc7e8362fe44a926ffa254bcd31e8b75c20c7601b8f45696f59c91557712a547",
+          "used_by": [
+            272
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 3,
+        "PASS": 3
+      },
+      "cases": [
+        {
+          "id": "typed-key-and-unit-separation",
+          "input_sha256": "95093b27dd798c4c3abc55a01a6afecfc1b0f0aa75a8463de4915452ba2d1a0b",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "compound-key-order",
+          "input_sha256": "55687bb40098e4373a68e665c08f92d70223dcc445bfef85e44b0869a2eca857",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "literal-units-are-not-interchangeable",
+          "input_sha256": "93ecc57135816b2241c8f1532bfee19fa455d3e2f203b894f77cdf7d78f1891d",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "key-arity-mismatch",
+          "input_sha256": "cc9e40ac70eb1f94fa8ffff0df5d01e76721d8fe4e867b80f32f5cf471db92f7",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "float-key",
+          "input_sha256": "b44faea2f463262316e4fe5b6e010cb12a1d5a64ed2aea33c825541e99a596e3",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "absent-unit",
+          "input_sha256": "e27a88d7d7811135b30691d25a09dccc791287b3b28a78965e6c51ba25266eca",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "6a8e09c7a013ef71b4a79b0f1075bb28eea45b1d",
+      "host": {
+        "node": null,
+        "python": "3.12.16"
+      },
+      "limits": "Fictional quantity/amount identity, not actual finance, unit conversion, spreadsheet evaluation or deployment.",
+      "merged_observed": false,
+      "mission": "S09",
+      "pr": 273,
+      "receipt_sha256": "867cc664a5191acca6286769cb55c7f35bde3dcd334dce2046bdcdb3f6088fb0",
+      "source_pins": [
+        {
+          "bytes": 4379,
+          "path": "portable_alpha_quarry/v2/aq11/quantity_identity/quantity_identity.py",
+          "ref": "1f60ff080e8b5f41d3ca15b52eddca382c2dec83",
+          "sha256": "664fedcdbb41d8a412e1a3e784aed204a47f846fc0f74d70f2fe8fde61a2e05d",
+          "used_by": [
+            273
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 5,
+        "PASS": 2
+      },
+      "cases": [
+        {
+          "id": "cutoff-equal-missing-registered",
+          "input_sha256": "3a6ebc4fb5bfe6ad2f85b240b65e0bce14905a22cd4cdba07509685a5258b7cc",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "registered-before-update",
+          "input_sha256": "7ed36f71b936a3b148fd8680d4b04044719a1819598976653f6a19dfce679bae",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "one-microsecond-after-retrieval",
+          "input_sha256": "8538dab2c6e045a9274ee60395b14fdd31fac9813045dd7072eb49bfe7191f75",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "registered-before-created",
+          "input_sha256": "9664cbe70b39367f3f6b145dc3d83b7678bf38edaa2110ffb0c68da218bbbe63",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "attribute-doi-not-singleton",
+          "input_sha256": "f8cc9d10888cb2e93d38a38980d893a3b4ab283ce473ef28186e45a73906e9ec",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "not-public-findable",
+          "input_sha256": "0ba8d26561c21c34ccb2c601d4a29ad287bf94e23ef42013700296df6ab384a8",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "boolean-version",
+          "input_sha256": "b3e23d3d21be0d52742e50efa44a5c77936cc2d3b1621898830df5515f0dbe4b",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "0c7fa3f66cceb8c01a78c3cea303a983998d2ef1",
+      "host": {
+        "node": null,
+        "python": "3.12.16"
+      },
+      "limits": "Fictional DOI-shaped strings only. No network request, real DOI or actual scholarly record verification.",
+      "merged_observed": false,
+      "mission": "S11",
+      "pr": 274,
+      "receipt_sha256": "d4e0ad6bf0de7c1813be5745589ae0741cfa544c2d583c225829b8750b66b42a",
+      "source_pins": [
+        {
+          "bytes": 4517,
+          "path": "portable_alpha_quarry/v2/aq14/datacite/datacite_receipt.py",
+          "ref": "83303f4eb1a165170e43f4a54a59eb66f258da96",
+          "sha256": "dfd9787ee75f0a7ce8b405925463e7b4ffd63c6839aefcbd76410cc1c695c985",
+          "used_by": [
+            274
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 3,
+        "PASS": 1
+      },
+      "cases": [
+        {
+          "id": "depth4-return-and-literal-text",
+          "input_sha256": "905f5aa83e21b910a4b83114d88e65842db73f10513ed4342f109ad4858a2968",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "depth-five",
+          "input_sha256": "69cff4a3f04aad876609c994bcaf4dccc4929188f3c3612dbb8d899d0fdf9b92",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "skip-after-root",
+          "input_sha256": "a02882ca0be374205ec41aedf7e683359c7488005bbd9a96bbc68592304f427c",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "duplicate-anchor-distinct-title",
+          "input_sha256": "e5e1eec1f552c8460b979ec570d006820178891a60261c200b3480127b79f8bd",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "dec3680dfa583d00e5b1a4f5fc4d10093682d338",
+      "host": {
+        "node": null,
+        "python": "3.12.16"
+      },
+      "limits": null,
+      "merged_observed": false,
+      "mission": "S13",
+      "pr": 275,
+      "receipt_sha256": "0e81049b901b867529a48ec255f2f3a749231292402d3991274772810840fcb7",
+      "source_pins": [
+        {
+          "bytes": 5836,
+          "path": "portable_alpha_quarry/v2/aq12/manual.py",
+          "ref": "d8f2a7efdb018fd22e939f48a075817a200681e3",
+          "sha256": "043f03924c02fa280b9fcdc6560924974e931afba703f305cb19ebb8570b7b53",
+          "used_by": [
+            275
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 2,
+        "PASS": 4
+      },
+      "cases": [
+        {
+          "bundle_sha256": "e5776d2230306599aab630e96db44c5cddfe5cf17e76f48834ad117e4cf73305",
+          "id": "prior-csv-loss-input",
+          "input_sha256": "95f9e7c1d86d12a69206e244b70bdfb6d10d6777856881eaf3e15148c31005e9",
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "bundle_sha256": "882d2afd4bbadd6870434f1a2b163d2d0e0bd769a78a88a5ea36a0a996f6dcee",
+          "id": "utf8-limit-emoji",
+          "input_sha256": "79e383b1584c6f10587dc619de08fddb318987675705e0a655385848cecfe4b4",
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "bundle_sha256": "32ac7cacd2b6c4f9db892e540f4e2bcdd6c8733783d0409cd354197097d3ffe3",
+          "id": "dyadic-tags",
+          "input_sha256": "0b944daa9694861dd6ec74760bc8bbffae2c0d143e3f3bbf351f2caa636678d9",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "bundle_sha256": "ab9f6b096bcac36bce892d5bfd683d7304fffdeb1affc6b30ef0d0f5824675d0",
+          "id": "header-only",
+          "input_sha256": "d198c52f95aab2b4cdf70515351a4a886b2f6b4ea56e4cb3bb98d0edd5127b8f",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "bundle_sha256": "94c01232a3ccbef01af7b54371f57925f9a047c5edb244e354523fd37f55c865",
+          "id": "nondyadic-python-only",
+          "input_sha256": "c860e75c02393dd3a8bca9260adbbb402446eea0299fadc0816aa8a285eab949",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "bundle_sha256": "64926ca7799268a16a04e00f71f699f357242f3490a880dae8d5166d9ca2483c",
+          "id": "truncated-transport",
+          "input_sha256": "95f9e7c1d86d12a69206e244b70bdfb6d10d6777856881eaf3e15148c31005e9",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "differential",
+      "head": "4992e0fa9225e6fd25eff3e6a0360adc66f8d4ff",
+      "host": {
+        "node": "v24.24.0",
+        "python": "3.12.16"
+      },
+      "limits": null,
+      "merged_observed": false,
+      "mission": "S18",
+      "pr": 277,
+      "receipt_sha256": "88d7d575e033d049fe62bd065488eb1fc0d43453c47f5741ca800531ef061935",
+      "source_pins": [
+        {
+          "bytes": 6389,
+          "path": "portable_lattice/l14/inert_table.py",
+          "ref": "119965166434b73c7edef08391f89b32c80e68ad",
+          "sha256": "fcd500019cc63038ee7e2fde271a13311c788003423bee36e03b8b823dc91c2a",
+          "used_by": [
+            277,
+            278
+          ]
+        },
+        {
+          "bytes": 8097,
+          "path": "portable_lattice/l14/js-recovery/recovery.mjs",
+          "ref": "d77bcf066bb4c39182a9d4771095d412e5088d10",
+          "sha256": "1c5cc5be4b94c0125ad02c7455a0f610cdef43a5d495bf310b82f3fa6913b662",
+          "used_by": [
+            277,
+            278
+          ]
+        },
+        {
+          "bytes": 8648,
+          "path": "evidence/saffron/s08/typed-csv-boundary-result.json",
+          "ref": "7c6fa4a7aa712ce19a535906a4cb931c79c3a02c",
+          "sha256": "ebfbd2c78481272f3125d98708262df67fd8c24dda98b88b9bff88bb1bff8f08",
+          "used_by": [
+            277,
+            278
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "REPLAY_PASS": 1
+      },
+      "cases": [
+        {
+          "case_summary": {
+            "failed": 0,
+            "passed": 6,
+            "positive": 4,
+            "refusals": 2
+          },
+          "id": "PR277 sealed replay",
+          "reused": true,
+          "status": "REPLAY_PASS"
+        }
+      ],
+      "grade": "replay",
+      "head": "9a5c885e4b96afe1816226ec4d0209ef7558a499",
+      "host": {
+        "node": "v24.24.0",
+        "python": "3.12.16"
+      },
+      "limits": null,
+      "merged_observed": false,
+      "mission": "S19",
+      "pr": 278,
+      "receipt_sha256": "c99036c4b8efb78843f25e43e484953158f0f8207f14e28ecde6dde1239ea35d",
+      "source_pins": [
+        {
+          "bytes": 6389,
+          "path": "portable_lattice/l14/inert_table.py",
+          "ref": "119965166434b73c7edef08391f89b32c80e68ad",
+          "sha256": "fcd500019cc63038ee7e2fde271a13311c788003423bee36e03b8b823dc91c2a",
+          "used_by": [
+            277,
+            278
+          ]
+        },
+        {
+          "bytes": 8097,
+          "path": "portable_lattice/l14/js-recovery/recovery.mjs",
+          "ref": "d77bcf066bb4c39182a9d4771095d412e5088d10",
+          "sha256": "1c5cc5be4b94c0125ad02c7455a0f610cdef43a5d495bf310b82f3fa6913b662",
+          "used_by": [
+            277,
+            278
+          ]
+        },
+        {
+          "bytes": 8648,
+          "path": "evidence/saffron/s08/typed-csv-boundary-result.json",
+          "ref": "7c6fa4a7aa712ce19a535906a4cb931c79c3a02c",
+          "sha256": "ebfbd2c78481272f3125d98708262df67fd8c24dda98b88b9bff88bb1bff8f08",
+          "used_by": [
+            277,
+            278
+          ]
+        },
+        {
+          "bytes": 291,
+          "path": "verification/saffron/s18/recovery-driver.mjs",
+          "ref": "4992e0fa9225e6fd25eff3e6a0360adc66f8d4ff",
+          "sha256": "9b5425f861b4f815ba50ebf8d41513889e2f5621176228a880408e9c38a7925f",
+          "used_by": [
+            278
+          ]
+        },
+        {
+          "bytes": 4843,
+          "path": "verification/saffron/s18/verify-typed-recovery.py",
+          "ref": "4992e0fa9225e6fd25eff3e6a0360adc66f8d4ff",
+          "sha256": "6368c4ed1372b84def2e8f2b79b9fbe2c42c41bf02e50dba82ced2cce1e8afe6",
+          "used_by": [
+            278
+          ]
+        },
+        {
+          "bytes": 1863,
+          "path": "verification/saffron/s19/typed-recovery-manifest.json",
+          "ref": "9a5c885e4b96afe1816226ec4d0209ef7558a499",
+          "sha256": "e13488483d807362eccb412110ff0e271b614585fdc7153e16344d39956e0b5d",
+          "used_by": [
+            278
+          ]
+        },
+        {
+          "bytes": 12201,
+          "path": "evidence/saffron/s19/typed-recovery.zip.b64",
+          "ref": "9a5c885e4b96afe1816226ec4d0209ef7558a499",
+          "sha256": "3d8c024488a1f90d3c80781f6446a72d8bc3217e7fd95a9875ea52147d4c8835",
+          "used_by": [
+            278
+          ]
+        }
+      ],
+      "state_observed": "open"
+    }
+  ],
+  "reused_inputs": [
+    {
+      "basis": "prior exact table input",
+      "id": "prior-csv-loss-input",
+      "pr": 277
+    },
+    {
+      "basis": "prior exact table input",
+      "id": "utf8-limit-emoji",
+      "pr": 277
+    },
+    {
+      "basis": "byte-identical package replay",
+      "id": "all PR277 cases",
+      "pr": 278
+    }
+  ],
+  "unchanged": [
+    "S01",
+    "S02",
+    "S06",
+    "S07",
+    "S08",
+    "S10",
+    "S12",
+    "S14",
+    "S15",
+    "S16",
+    "S17"
+  ],
+  "verified_source_artifact_pins": [
+    {
+      "bytes": 7642,
+      "path": "portable_lattice/l06/strata/stratum_audit.py",
+      "ref": "a4024b5a22f3b408e86e6ea65b172b8ba6fadd74",
+      "sha256": "511909ea692a150dc17f4e3fe62a58ad5c6de3c4efe2de55789bad51c61cade6",
+      "used_by": [
+        270
+      ]
+    },
+    {
+      "bytes": 6459,
+      "path": "portable_lattice/l06/missingness.py",
+      "ref": "a4024b5a22f3b408e86e6ea65b172b8ba6fadd74",
+      "sha256": "ab767b1a0ea1605628f94c576a640d07e498dcffb30c07e2f020a4b934b936a7",
+      "used_by": [
+        270
+      ]
+    },
+    {
+      "bytes": 5570,
+      "path": "portable_alpha_quarry/v2/aq08/covariance_input/covariance_input.py",
+      "ref": "f8dded9dbf869d1a52f576d7aed6b15d4901edd5",
+      "sha256": "d960e153362e3a6402330aeffd395e30513373aaeba044fb5a7d7d94ab00f922",
+      "used_by": [
+        271,
+        272
+      ]
+    },
+    {
+      "bytes": 4846,
+      "path": "portable_alpha_quarry/v2/aq08/multi_output/multi.py",
+      "ref": "f8dded9dbf869d1a52f576d7aed6b15d4901edd5",
+      "sha256": "bc7e8362fe44a926ffa254bcd31e8b75c20c7601b8f45696f59c91557712a547",
+      "used_by": [
+        272
+      ]
+    },
+    {
+      "bytes": 4379,
+      "path": "portable_alpha_quarry/v2/aq11/quantity_identity/quantity_identity.py",
+      "ref": "1f60ff080e8b5f41d3ca15b52eddca382c2dec83",
+      "sha256": "664fedcdbb41d8a412e1a3e784aed204a47f846fc0f74d70f2fe8fde61a2e05d",
+      "used_by": [
+        273
+      ]
+    },
+    {
+      "bytes": 4517,
+      "path": "portable_alpha_quarry/v2/aq14/datacite/datacite_receipt.py",
+      "ref": "83303f4eb1a165170e43f4a54a59eb66f258da96",
+      "sha256": "dfd9787ee75f0a7ce8b405925463e7b4ffd63c6839aefcbd76410cc1c695c985",
+      "used_by": [
+        274
+      ]
+    },
+    {
+      "bytes": 5836,
+      "path": "portable_alpha_quarry/v2/aq12/manual.py",
+      "ref": "d8f2a7efdb018fd22e939f48a075817a200681e3",
+      "sha256": "043f03924c02fa280b9fcdc6560924974e931afba703f305cb19ebb8570b7b53",
+      "used_by": [
+        275
+      ]
+    },
+    {
+      "bytes": 6389,
+      "path": "portable_lattice/l14/inert_table.py",
+      "ref": "119965166434b73c7edef08391f89b32c80e68ad",
+      "sha256": "fcd500019cc63038ee7e2fde271a13311c788003423bee36e03b8b823dc91c2a",
+      "used_by": [
+        277,
+        278
+      ]
+    },
+    {
+      "bytes": 8097,
+      "path": "portable_lattice/l14/js-recovery/recovery.mjs",
+      "ref": "d77bcf066bb4c39182a9d4771095d412e5088d10",
+      "sha256": "1c5cc5be4b94c0125ad02c7455a0f610cdef43a5d495bf310b82f3fa6913b662",
+      "used_by": [
+        277,
+        278
+      ]
+    },
+    {
+      "bytes": 8648,
+      "path": "evidence/saffron/s08/typed-csv-boundary-result.json",
+      "ref": "7c6fa4a7aa712ce19a535906a4cb931c79c3a02c",
+      "sha256": "ebfbd2c78481272f3125d98708262df67fd8c24dda98b88b9bff88bb1bff8f08",
+      "used_by": [
+        277,
+        278
+      ]
+    },
+    {
+      "bytes": 291,
+      "path": "verification/saffron/s18/recovery-driver.mjs",
+      "ref": "4992e0fa9225e6fd25eff3e6a0360adc66f8d4ff",
+      "sha256": "9b5425f861b4f815ba50ebf8d41513889e2f5621176228a880408e9c38a7925f",
+      "used_by": [
+        278
+      ]
+    },
+    {
+      "bytes": 4843,
+      "path": "verification/saffron/s18/verify-typed-recovery.py",
+      "ref": "4992e0fa9225e6fd25eff3e6a0360adc66f8d4ff",
+      "sha256": "6368c4ed1372b84def2e8f2b79b9fbe2c42c41bf02e50dba82ced2cce1e8afe6",
+      "used_by": [
+        278
+      ]
+    },
+    {
+      "bytes": 33816,
+      "path": "evidence/saffron/s20/cycle6-delta-index.json",
+      "ref": "eb75d656308ee6d5da761bb53338fe94897e43ec",
+      "sha256": "7cf218b6c73731e642f34469a426ef8a98df29df366abdfb45edff8875f59636",
+      "used_by": []
+    },
+    {
+      "bytes": 1863,
+      "path": "verification/saffron/s19/typed-recovery-manifest.json",
+      "ref": "9a5c885e4b96afe1816226ec4d0209ef7558a499",
+      "sha256": "e13488483d807362eccb412110ff0e271b614585fdc7153e16344d39956e0b5d",
+      "used_by": [
+        278
+      ]
+    },
+    {
+      "bytes": 12201,
+      "path": "evidence/saffron/s19/typed-recovery.zip.b64",
+      "ref": "9a5c885e4b96afe1816226ec4d0209ef7558a499",
+      "sha256": "3d8c024488a1f90d3c80781f6446a72d8bc3217e7fd95a9875ea52147d4c8835",
+      "used_by": [
+        278
+      ]
+    }
+  ]
+}
