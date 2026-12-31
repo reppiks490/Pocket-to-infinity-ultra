@@ -1,0 +1,5 @@
+# Literal interval coverage workbook bundle
+
+Generate original, numbered literal XLSX parts from synthetic or user-supplied bounded relative interval JSON. The authoritative typed CSV is retained, alongside a manifest with exact byte hashes, row ranges and source digest. Every cell is literal text with preserved prefixes, not a calculated formula. At most 127 data rows plus repeated header per part; max 2066 data rows require 17 parts, last 34. No actual spreadsheet app verification, no weather prediction or installed host. No input archives; source JSON remains editable and CSV restoration validates canonical input.
+
+Python 3.12 standard library. Run `python3 interval_coverage_xlsx.py < example.json > example-workbooks.zip`, and `python3 -m unittest test_interval_xlsx.py`. The private generated example archive SHA is 3f92cea63144a61a19b102a4e8b71f4bb0caa221d983f7acc6472b74bf76ecdb. Manifest included; public source only. Exact #573 coverage dependencies and v15 literal XLSX source, no registry change.
