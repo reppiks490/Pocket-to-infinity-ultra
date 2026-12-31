@@ -1,0 +1,284 @@
+{
+  "target_commit": "b5a2ec877391b710e84a3487b6f91e3673b2d107",
+  "target_sha256": "ca63076b3b09a6a0e0fe85d10c600b98fdab8ab2a2e96d3d9003de3be02bd4a9",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "scope": "observed marginal schema drift, not cohort/joint pattern or migration safety; prior S03 receipt reused as evidence not new input",
+  "cases": [
+    {
+      "id": "MISSING-pairwise-identical-shape-diff",
+      "input": {
+        "before": [
+          {},
+          {
+            "b": false,
+            "c": ""
+          },
+          {
+            "a": 0,
+            "c": ""
+          },
+          {
+            "a": 0,
+            "b": false
+          }
+        ],
+        "after": [
+          {
+            "c": ""
+          },
+          {
+            "b": false
+          },
+          {
+            "a": 0
+          },
+          {
+            "a": 0,
+            "b": false,
+            "c": ""
+          }
+        ],
+        "prior": "S03 PR185; known changed 3-way patterns"
+      },
+      "input_sha256": "f911c8b4149a7bb19228652ee32fdccabd0238a7fb90da84cea7fdd33d26e0d7",
+      "expected": {
+        "rows_before": 4,
+        "rows_after": 4,
+        "fields": [
+          {
+            "field": "a",
+            "presence": "observed_on_both_sides",
+            "added": [],
+            "removed": [],
+            "absent": "unchanged",
+            "null": "unchanged",
+            "before_required": false,
+            "after_required": false
+          },
+          {
+            "field": "b",
+            "presence": "observed_on_both_sides",
+            "added": [],
+            "removed": [],
+            "absent": "unchanged",
+            "null": "unchanged",
+            "before_required": false,
+            "after_required": false
+          },
+          {
+            "field": "c",
+            "presence": "observed_on_both_sides",
+            "added": [],
+            "removed": [],
+            "absent": "unchanged",
+            "null": "unchanged",
+            "before_required": false,
+            "after_required": false
+          }
+        ]
+      },
+      "actual": {
+        "rows_before": 4,
+        "rows_after": 4,
+        "fields": [
+          {
+            "field": "a",
+            "presence": "observed_on_both_sides",
+            "added": [],
+            "removed": [],
+            "absent": "unchanged",
+            "null": "unchanged",
+            "before_required": false,
+            "after_required": false
+          },
+          {
+            "field": "b",
+            "presence": "observed_on_both_sides",
+            "added": [],
+            "removed": [],
+            "absent": "unchanged",
+            "null": "unchanged",
+            "before_required": false,
+            "after_required": false
+          },
+          {
+            "field": "c",
+            "presence": "observed_on_both_sides",
+            "added": [],
+            "removed": [],
+            "absent": "unchanged",
+            "null": "unchanged",
+            "before_required": false,
+            "after_required": false
+          }
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "id": "NULL-pairwise-identical-shape-diff",
+      "input": {
+        "before": [
+          {
+            "a": null,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": null,
+            "b": false,
+            "c": ""
+          },
+          {
+            "a": 0,
+            "b": null,
+            "c": ""
+          },
+          {
+            "a": 0,
+            "b": false,
+            "c": null
+          }
+        ],
+        "after": [
+          {
+            "a": null,
+            "b": null,
+            "c": ""
+          },
+          {
+            "a": null,
+            "b": false,
+            "c": null
+          },
+          {
+            "a": 0,
+            "b": null,
+            "c": null
+          },
+          {
+            "a": 0,
+            "b": false,
+            "c": ""
+          }
+        ],
+        "prior": "S03 PR185; known changed 3-way patterns"
+      },
+      "input_sha256": "94bb38f3609561e9dcbc11cde7ebf2480cf093866d12bc8eb7c9eb5ace3298d9",
+      "expected": {
+        "rows_before": 4,
+        "rows_after": 4,
+        "fields": [
+          {
+            "field": "a",
+            "presence": "observed_on_both_sides",
+            "added": [],
+            "removed": [],
+            "absent": "unchanged",
+            "null": "unchanged",
+            "before_required": true,
+            "after_required": true
+          },
+          {
+            "field": "b",
+            "presence": "observed_on_both_sides",
+            "added": [],
+            "removed": [],
+            "absent": "unchanged",
+            "null": "unchanged",
+            "before_required": true,
+            "after_required": true
+          },
+          {
+            "field": "c",
+            "presence": "observed_on_both_sides",
+            "added": [],
+            "removed": [],
+            "absent": "unchanged",
+            "null": "unchanged",
+            "before_required": true,
+            "after_required": true
+          }
+        ]
+      },
+      "actual": {
+        "rows_before": 4,
+        "rows_after": 4,
+        "fields": [
+          {
+            "field": "a",
+            "presence": "observed_on_both_sides",
+            "added": [],
+            "removed": [],
+            "absent": "unchanged",
+            "null": "unchanged",
+            "before_required": true,
+            "after_required": true
+          },
+          {
+            "field": "b",
+            "presence": "observed_on_both_sides",
+            "added": [],
+            "removed": [],
+            "absent": "unchanged",
+            "null": "unchanged",
+            "before_required": true,
+            "after_required": true
+          },
+          {
+            "field": "c",
+            "presence": "observed_on_both_sides",
+            "added": [],
+            "removed": [],
+            "absent": "unchanged",
+            "null": "unchanged",
+            "before_required": true,
+            "after_required": true
+          }
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "id": "small-proportion-drift",
+      "input": {
+        "generator": "one absent + 998/999 observed zero rows"
+      },
+      "input_sha256": "fee823651ddba6af91ffcb6a6043bf771038d77b67365fdbdda9f5e4a99ed703",
+      "expected": {
+        "rows_before": 999,
+        "rows_after": 1000,
+        "fields": [
+          {
+            "field": "x",
+            "presence": "observed_on_both_sides",
+            "added": [],
+            "removed": [],
+            "absent": "decreased",
+            "null": "unchanged",
+            "before_required": false,
+            "after_required": false
+          }
+        ]
+      },
+      "actual": {
+        "rows_before": 999,
+        "rows_after": 1000,
+        "fields": [
+          {
+            "field": "x",
+            "presence": "observed_on_both_sides",
+            "added": [],
+            "removed": [],
+            "absent": "decreased",
+            "null": "unchanged",
+            "before_required": false,
+            "after_required": false
+          }
+        ]
+      },
+      "pass_": true
+    }
+  ],
+  "passed": 3
+}
