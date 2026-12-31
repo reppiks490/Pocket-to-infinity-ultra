@@ -1,0 +1,68 @@
+{
+  "base_sha": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "claim": "https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8243496932",
+  "commands": [
+    {
+      "command": "python3 -B test_grid_coverage.py",
+      "exit_code": 1,
+      "observed": "ModuleNotFoundError: No module named 'grid_coverage'",
+      "phase": "red"
+    },
+    {
+      "command": "python3 -B -m unittest -v test_grid_coverage",
+      "exit_code": 0,
+      "phase": "green",
+      "tests": 16,
+      "transcript": "test-transcript.txt"
+    },
+    {
+      "command": "python3 -I -B grid_coverage.py < example.json > example.expected.json",
+      "exit_code": 0
+    }
+  ],
+  "files": [
+    {
+      "path": "grid_coverage.py",
+      "sha256": "eaabd97615949c59808ada2d2c5e8a46a05a9d7432e96376df65b6c9d4696868",
+      "size": 5739
+    },
+    {
+      "path": "test_grid_coverage.py",
+      "sha256": "958e47b99bf8dddbe21851aa9258319e21c7c48fd8856af9bdcbb1335c7e3fbf",
+      "size": 7433
+    },
+    {
+      "path": "example.json",
+      "sha256": "884d8392c24730a3f72bd551d6278d0f5679503b655df0487893ad0d577d49c4",
+      "size": 312
+    },
+    {
+      "path": "example.expected.json",
+      "sha256": "ed2893f5b4f330eeede52b5ac78a06df11a850c33ea8b6a5dd2997a72c300b4b",
+      "size": 961
+    },
+    {
+      "path": "README.md",
+      "sha256": "25870d08dddacfbf246beae3abb5a938987ae689ed074825725d35a053d0ff10",
+      "size": 4230
+    },
+    {
+      "path": "test-transcript.txt",
+      "sha256": "48d6ce308489d0221b7b6cbd244fe20d3c3e87c71b2c13b4f5961886d62ff544",
+      "size": 1797
+    }
+  ],
+  "inputs": "synthetic",
+  "limitations": [
+    "no provider coverage claim",
+    "strict UTC seconds only",
+    "no imputation or resampling",
+    "no registry integration or deployment"
+  ],
+  "mission": "L03",
+  "python": "3.12.16",
+  "schema": "pocket.lattice.verification.v1",
+  "scope": "standalone offline CLI and direct API only",
+  "source_origin": "original project-specific implementation; no external code or dependency",
+  "team": "Lattice"
+}
