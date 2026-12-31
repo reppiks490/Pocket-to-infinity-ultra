@@ -1,0 +1,570 @@
+{
+  "grade": "actual isolated differential",
+  "sources": [
+    {
+      "path": "portable_lattice/l14/inert_table.py",
+      "ref": "119965166434b73c7edef08391f89b32c80e68ad",
+      "sha256": "fcd500019cc63038ee7e2fde271a13311c788003423bee36e03b8b823dc91c2a"
+    },
+    {
+      "path": "portable_lattice/l14/js-recovery/recovery.mjs",
+      "ref": "d77bcf066bb4c39182a9d4771095d412e5088d10",
+      "sha256": "1c5cc5be4b94c0125ad02c7455a0f610cdef43a5d495bf310b82f3fa6913b662"
+    },
+    {
+      "path": "evidence/saffron/s08/typed-csv-boundary-result.json",
+      "ref": "7c6fa4a7aa712ce19a535906a4cb931c79c3a02c",
+      "sha256": "ebfbd2c78481272f3125d98708262df67fd8c24dda98b88b9bff88bb1bff8f08"
+    }
+  ],
+  "command": "python3 -B verify-typed-recovery.py > typed-recovery-result.json",
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "cases": [
+    {
+      "id": "prior-csv-loss-input",
+      "input": {
+        "headers": [
+          "item",
+          "notes",
+          "amount"
+        ],
+        "rows": [
+          [
+            "é",
+            "a,b; c\t d",
+            0
+          ],
+          [
+            "é",
+            "said \"yes\"\r\nnext",
+            null
+          ],
+          [
+            "🪴",
+            "",
+            7
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ]
+      },
+      "input_sha256": "95f9e7c1d86d12a69206e244b70bdfb6d10d6777856881eaf3e15148c31005e9",
+      "chunk_size": 2,
+      "bundle_sha256": "e5776d2230306599aab630e96db44c5cddfe5cf17e76f48834ad117e4cf73305",
+      "expected": {
+        "ok": true,
+        "value": {
+          "headers": [
+            "item",
+            "notes",
+            "amount"
+          ],
+          "rows": [
+            [
+              {
+                "type": "string",
+                "value": "é"
+              },
+              {
+                "type": "string",
+                "value": "a,b; c\t d"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "é"
+              },
+              {
+                "type": "string",
+                "value": "said \"yes\"\r\nnext"
+              },
+              {
+                "type": "null",
+                "value": null
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "🪴"
+              },
+              {
+                "type": "string",
+                "value": ""
+              },
+              {
+                "type": "integer",
+                "value": "7"
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "plain"
+              },
+              {
+                "type": "string",
+                "value": "line\nbreak"
+              },
+              {
+                "type": "string",
+                "value": ""
+              }
+            ]
+          ],
+          "table_sha256": "95f9e7c1d86d12a69206e244b70bdfb6d10d6777856881eaf3e15148c31005e9",
+          "header_sha256": "3249f2807b4e0b71c55338b923610e5457d56a61f40a1ec2a9776ef6a14b7522",
+          "manifest_verified": true
+        }
+      },
+      "actual": {
+        "ok": true,
+        "value": {
+          "headers": [
+            "item",
+            "notes",
+            "amount"
+          ],
+          "rows": [
+            [
+              {
+                "type": "string",
+                "value": "é"
+              },
+              {
+                "type": "string",
+                "value": "a,b; c\t d"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "é"
+              },
+              {
+                "type": "string",
+                "value": "said \"yes\"\r\nnext"
+              },
+              {
+                "type": "null",
+                "value": null
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "🪴"
+              },
+              {
+                "type": "string",
+                "value": ""
+              },
+              {
+                "type": "integer",
+                "value": "7"
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "plain"
+              },
+              {
+                "type": "string",
+                "value": "line\nbreak"
+              },
+              {
+                "type": "string",
+                "value": ""
+              }
+            ]
+          ],
+          "table_sha256": "95f9e7c1d86d12a69206e244b70bdfb6d10d6777856881eaf3e15148c31005e9",
+          "header_sha256": "3249f2807b4e0b71c55338b923610e5457d56a61f40a1ec2a9776ef6a14b7522",
+          "manifest_verified": true
+        }
+      },
+      "reused": true,
+      "status": "PASS"
+    },
+    {
+      "id": "utf8-limit-emoji",
+      "input": {
+        "headers": [
+          "label"
+        ],
+        "rows": [
+          [
+            "🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴"
+          ]
+        ]
+      },
+      "input_sha256": "79e383b1584c6f10587dc619de08fddb318987675705e0a655385848cecfe4b4",
+      "chunk_size": 1,
+      "bundle_sha256": "882d2afd4bbadd6870434f1a2b163d2d0e0bd769a78a88a5ea36a0a996f6dcee",
+      "expected": {
+        "ok": true,
+        "value": {
+          "headers": [
+            "label"
+          ],
+          "rows": [
+            [
+              {
+                "type": "string",
+                "value": "🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴"
+              }
+            ]
+          ],
+          "table_sha256": "79e383b1584c6f10587dc619de08fddb318987675705e0a655385848cecfe4b4",
+          "header_sha256": "d9ff09800e17936c2de8910ec5dabeb73f634725585275a8b17ca508f0675c21",
+          "manifest_verified": true
+        }
+      },
+      "actual": {
+        "ok": true,
+        "value": {
+          "headers": [
+            "label"
+          ],
+          "rows": [
+            [
+              {
+                "type": "string",
+                "value": "🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴🪴"
+              }
+            ]
+          ],
+          "table_sha256": "79e383b1584c6f10587dc619de08fddb318987675705e0a655385848cecfe4b4",
+          "header_sha256": "d9ff09800e17936c2de8910ec5dabeb73f634725585275a8b17ca508f0675c21",
+          "manifest_verified": true
+        }
+      },
+      "reused": true,
+      "status": "PASS"
+    },
+    {
+      "id": "dyadic-tags",
+      "input": {
+        "headers": [
+          "sample",
+          "value"
+        ],
+        "rows": [
+          [
+            "bool",
+            true
+          ],
+          [
+            "integer",
+            1
+          ],
+          [
+            "real",
+            1.0
+          ],
+          [
+            "negative-zero",
+            -0.0
+          ],
+          [
+            "fraction",
+            0.015625
+          ],
+          [
+            "big",
+            9007199254740993
+          ]
+        ]
+      },
+      "input_sha256": "0b944daa9694861dd6ec74760bc8bbffae2c0d143e3f3bbf351f2caa636678d9",
+      "chunk_size": 2,
+      "bundle_sha256": "32ac7cacd2b6c4f9db892e540f4e2bcdd6c8733783d0409cd354197097d3ffe3",
+      "expected": {
+        "ok": true,
+        "value": {
+          "headers": [
+            "sample",
+            "value"
+          ],
+          "rows": [
+            [
+              {
+                "type": "string",
+                "value": "bool"
+              },
+              {
+                "type": "boolean",
+                "value": true
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "integer"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "real"
+              },
+              {
+                "type": "real",
+                "value": "1.0"
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "negative-zero"
+              },
+              {
+                "type": "real",
+                "value": "-0.0"
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "fraction"
+              },
+              {
+                "type": "real",
+                "value": "0.015625"
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "big"
+              },
+              {
+                "type": "integer",
+                "value": "9007199254740993"
+              }
+            ]
+          ],
+          "table_sha256": "0b944daa9694861dd6ec74760bc8bbffae2c0d143e3f3bbf351f2caa636678d9",
+          "header_sha256": "8538a42e65153ee04978c25d7f117a6d0770c3490fbfe9ce2bc8a39e86c14c18",
+          "manifest_verified": true
+        }
+      },
+      "actual": {
+        "ok": true,
+        "value": {
+          "headers": [
+            "sample",
+            "value"
+          ],
+          "rows": [
+            [
+              {
+                "type": "string",
+                "value": "bool"
+              },
+              {
+                "type": "boolean",
+                "value": true
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "integer"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "real"
+              },
+              {
+                "type": "real",
+                "value": "1.0"
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "negative-zero"
+              },
+              {
+                "type": "real",
+                "value": "-0.0"
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "fraction"
+              },
+              {
+                "type": "real",
+                "value": "0.015625"
+              }
+            ],
+            [
+              {
+                "type": "string",
+                "value": "big"
+              },
+              {
+                "type": "integer",
+                "value": "9007199254740993"
+              }
+            ]
+          ],
+          "table_sha256": "0b944daa9694861dd6ec74760bc8bbffae2c0d143e3f3bbf351f2caa636678d9",
+          "header_sha256": "8538a42e65153ee04978c25d7f117a6d0770c3490fbfe9ce2bc8a39e86c14c18",
+          "manifest_verified": true
+        }
+      },
+      "reused": false,
+      "status": "PASS"
+    },
+    {
+      "id": "header-only",
+      "input": {
+        "headers": [
+          "empty"
+        ],
+        "rows": []
+      },
+      "input_sha256": "d198c52f95aab2b4cdf70515351a4a886b2f6b4ea56e4cb3bb98d0edd5127b8f",
+      "chunk_size": 2,
+      "bundle_sha256": "ab9f6b096bcac36bce892d5bfd683d7304fffdeb1affc6b30ef0d0f5824675d0",
+      "expected": {
+        "ok": true,
+        "value": {
+          "headers": [
+            "empty"
+          ],
+          "rows": [],
+          "table_sha256": "d198c52f95aab2b4cdf70515351a4a886b2f6b4ea56e4cb3bb98d0edd5127b8f",
+          "header_sha256": "6c7accfe4beda7ac50b2228fb8e847f3900c2ed65b1b8b729a5d5f88c753d066",
+          "manifest_verified": true
+        }
+      },
+      "actual": {
+        "ok": true,
+        "value": {
+          "headers": [
+            "empty"
+          ],
+          "rows": [],
+          "table_sha256": "d198c52f95aab2b4cdf70515351a4a886b2f6b4ea56e4cb3bb98d0edd5127b8f",
+          "header_sha256": "6c7accfe4beda7ac50b2228fb8e847f3900c2ed65b1b8b729a5d5f88c753d066",
+          "manifest_verified": true
+        }
+      },
+      "reused": false,
+      "status": "PASS"
+    },
+    {
+      "id": "nondyadic-python-only",
+      "input": {
+        "headers": [
+          "sample"
+        ],
+        "rows": [
+          [
+            0.1
+          ]
+        ]
+      },
+      "input_sha256": "c860e75c02393dd3a8bca9260adbbb402446eea0299fadc0816aa8a285eab949",
+      "chunk_size": 1,
+      "bundle_sha256": "94c01232a3ccbef01af7b54371f57925f9a047c5edb244e354523fd37f55c865",
+      "expected": {
+        "ok": false,
+        "error": "INVALID_INPUT"
+      },
+      "actual": {
+        "ok": false,
+        "error": "INVALID_INPUT"
+      },
+      "python_roundtrip": true,
+      "status": "EXPECTED_REFUSAL",
+      "scope": "documented JS subset, not a Python error"
+    },
+    {
+      "id": "truncated-transport",
+      "input": {
+        "headers": [
+          "item",
+          "notes",
+          "amount"
+        ],
+        "rows": [
+          [
+            "é",
+            "a,b; c\t d",
+            0
+          ],
+          [
+            "é",
+            "said \"yes\"\r\nnext",
+            null
+          ],
+          [
+            "🪴",
+            "",
+            7
+          ],
+          [
+            "plain",
+            "line\nbreak",
+            ""
+          ]
+        ]
+      },
+      "input_sha256": "95f9e7c1d86d12a69206e244b70bdfb6d10d6777856881eaf3e15148c31005e9",
+      "chunk_size": 2,
+      "mutation": "remove terminal newline without changing receipt",
+      "bundle_sha256": "64926ca7799268a16a04e00f71f699f357242f3490a880dae8d5166d9ca2483c",
+      "expected": {
+        "ok": false,
+        "error": "INVALID_INPUT"
+      },
+      "actual": {
+        "ok": false,
+        "error": "INVALID_INPUT"
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "positive": 4,
+    "refusals": 2
+  },
+  "negative_control": "changed expected real tag detected",
+  "not_run": [
+    "native browser",
+    "spreadsheet application",
+    "registry or deployment"
+  ]
+}
