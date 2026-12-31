@@ -1,0 +1,55 @@
+{
+  "inspected_main": "daefae5d82e2f06337748607a132e0c2f0482b16",
+  "limitations": [
+    "synthetic only",
+    "declared grid not authenticated",
+    "no source prices verification",
+    "not integrated",
+    "Windows/macOS not verified"
+  ],
+  "mission": "AQ02-V2-grid",
+  "parent": "dd7ebc036ee8b902fce408d5e39f7454b734aa24",
+  "source_files": [
+    {
+      "path": "README.md",
+      "sha256": "3dd4ac3d3077c6e2598a775869b08a9626cf7130e1240e54dafd7e059f0504e4",
+      "size_bytes": 4321
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "32a80ed89649cc41e60c7ce04d2d79b9ad94262b6fa2634056f48210cc95867e",
+      "size_bytes": 1391
+    },
+    {
+      "path": "price_grid.py",
+      "sha256": "2069702689791d9200027ee46cf9c4769a1cbf7b85a3bb61faf6915b125afb52",
+      "size_bytes": 7808
+    },
+    {
+      "path": "test_grid.py",
+      "sha256": "7604470a3d33603216b5304a38e6d7b9de145deb004eebfbf4d5c5d6f15e6cab",
+      "size_bytes": 5603
+    },
+    {
+      "path": "synthetic_grid.csv",
+      "sha256": "946d55d548f6e89c211743361e0703a3840d041b05c56e1edc88fa4eee46e2e1",
+      "size_bytes": 153
+    },
+    {
+      "path": "expected_grid.json",
+      "sha256": "a71966721b67c2b3a0ec5935f6c22c1a3cda02e5ee0bf63ce6533c6327985107",
+      "size_bytes": 2869
+    }
+  ],
+  "team": "Alpha-Quarry",
+  "tests": {
+    "command": "python3 -I -B test_grid.py -v",
+    "exact_row_limit": 10000,
+    "methods": 10,
+    "oracle_cells": 724,
+    "oracle_values": 181,
+    "python": "3.12.16",
+    "refusal_row_count": 10001,
+    "status": "passed_local"
+  }
+}
