@@ -1,0 +1,2 @@
+# Alpha-Quarry AQ13 fifth cycle
+Claim #1 8245758789; initial main 29d3c62e77c801692df01c6a90128938d8e7ed0e; PR #108 parent bbc856df033e7d40f5553767f5b842a7f6e2c8a9. Additive discharge_volume/ only. Prior three archives preserved. Original source/fixture/manifest and independent oracle; seven CLI methods with 12 analytic irregular-grid cases. No API calls; USGS gate unchanged. Synthetic explicitly modeled volume only, no actual hydrology or operational decision. Source ZIP verified after remote publication; physical extraction untested read-only. Integration lead review only.
