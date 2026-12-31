@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "case": "1000 g manually supplied as 1 kg",
+      "expected": [
+        "1",
+        2,
+        "1/5"
+      ],
+      "explicit_normalization": "1",
+      "result": {
+        "available": "1",
+        "pack_quantity": "6/5",
+        "pack_size": "3/5",
+        "packs": 2,
+        "remaining": "1/5",
+        "required": "2",
+        "rounding": "ceiling_whole_packs",
+        "shortfall": "1"
+      },
+      "unconverted": "unit_mismatch"
+    },
+    {
+      "case": "150 cm manually supplied as 1.5 m",
+      "expected": [
+        "1/2",
+        1,
+        "1/10"
+      ],
+      "explicit_normalization": "1.5",
+      "result": {
+        "available": "3/2",
+        "pack_quantity": "3/5",
+        "pack_size": "3/5",
+        "packs": 1,
+        "remaining": "1/10",
+        "required": "2",
+        "rounding": "ceiling_whole_packs",
+        "shortfall": "1/2"
+      },
+      "unconverted": "unit_mismatch"
+    },
+    {
+      "case": "2 min manually supplied as 120 s",
+      "expected": [
+        "0",
+        0,
+        "118"
+      ],
+      "explicit_normalization": "120",
+      "result": {
+        "available": "120",
+        "pack_quantity": "0",
+        "pack_size": "3/5",
+        "packs": 0,
+        "remaining": "118",
+        "required": "2",
+        "rounding": "ceiling_whole_packs",
+        "shortfall": "0"
+      },
+      "unconverted": "unit_mismatch"
+    }
+  ],
+  "incompatible_and_case_mismatch_blocked": true,
+  "non_ascii_label_refused": true,
+  "pack_sha256": "2544ae70829cc7c0a1c5a89bec803637ad3dfb02193335b938452226ce59752d",
+  "scope": "isolated literal unit boundary, explicit synthetic conversion supplied independently; no generic unit conversion or shopping",
+  "source_ref": "9a5d188163507aa76aafcc1f747fc31843293439",
+  "source_sha256": "b988e4d6ebbc6addf7eedb9ded005ea041c09611e733a3a25f778caed62f9e4c"
+}
