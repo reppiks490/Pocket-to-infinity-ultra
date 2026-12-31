@@ -351,18 +351,20 @@ each wave; frontier activation waves join Phase 1 queue.
   Aria/msp/biomcp, stars 1-4 enrichment, Composio/free keys,
   T-001 Releases pre-2027-01-01/02 expiry.
 
-## MCP wave 8 (2026-12-31) — PARTIAL, execution-risk stop
-- Lane A launch failed execution-risk check; stopped immediately, no
-  downloaded code executed further. Queue verified 2,498 (1,998 +
-  wave7 500), eligible 2,494, solo trio skipped-large. 1 clone landed
-  pre-stop (ravitemer/mcp-hub 937,326B quarantined, registry unflipped).
-- Safe lanes: stars 1-4 enrichment metadata-only sub-banded
-  created/pushed (ultra/mcp-wave8-enrichment.json, search-cap
-  truncation + 90-call cap); static text vet of wave7 68: 46
-  smoke-queue, 13 study-only, 3 no-server, 4 no-entry, 2 no-toolchain.
-- Records 19,129, invocable 2,345, disk ~52GiB free. Delta upload
-  60/370 NOT retried (approval expired, Dà tap/always-allow).
-- Resume on fresh explicit Dà approval: lane A downloads, solo
-  Aria/msp/biomcp (tarball/partial-clone), sandboxed smokes PASS-only
-  flips, single-writer register (backup, BEGIN IMMEDIATE, dedupe).
+## MCP wave 8 (2026-12-31, Da approved 04:01 CT explicitly)
+- Staged enrichment pushed b2231cb4. Lane A downloads **45/48,
+  0.781GB new** (9 study-only, 3 timeouts removed); solo trio:
+  msp-skills 1.177GB + biomcp 0.376GB downloaded_quarantined,
+  Aria-Icons deferred oversize (extracted 3.85GB > 2.5GB cap, removed).
+- Sandboxed offline smokes on wave7 46 queue: **PASS 13 / FAIL 33**,
+  flipped PASS-only, invocable **2,345 -> 2,358**; pocket invoke
+  samples verified. FAIL reasons honest in ultra/mcp-smoke-wave8.md
+  (key-required, build/alias, trading static, oversize monorepos,
+  disk-quota Errno 122 on parallel installs).
+- Registered single-writer **1,046** stars1-4 candidates
+  (idx 19130-20175, 0 dup, 44 study-only) + **47 download flips**:
+  Pocket **19,129 -> 20,175**, invocable **2,358**. Disk ~49GiB free.
   Detail ultra/mcp-wave8.md.
+- Next: download pool ~2,453, Aria oversize decision, smoke FAIL
+  retries, stars1-4 remainder/wave9, Composio/free keys, T-001
+  Releases pre-2027-01-01/02 expiry.

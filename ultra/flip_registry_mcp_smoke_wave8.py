@@ -58,7 +58,7 @@ for r in passed:
         "lockfile": str(ROOT / "activated" / slug / "requirements.lock.txt"),
         "wave": "MCP-SMOKE-WAVE8",
         "smoke_evidence": (r.get("smoke_output") or "")[:400]}])
-    blocker = ("Activated MCP smoke wave8 (Da fresh approval TBD on resume): "
+    blocker = ("Activated MCP smoke wave8 (Da approved 2026-12-31 04:01 CT): "
                "sandboxed offline initialize/tools-list PASS, scrubbed env, no keys, "
                "no real service calls in smoke. Run: pocket.py invoke "
                f"{idx} --run. Qualification: {r['qualification']}")

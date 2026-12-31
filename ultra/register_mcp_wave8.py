@@ -46,10 +46,10 @@ try:
     assert dup==0 and added==len(EN['candidates']), (added,dup,len(EN['candidates']))
     downloads={}
     for x in A['downloads']:
-        if x.get('path') and x['status']=='cloned_quarantined':
+        if x.get('path') and x['status'] in ('cloned_quarantined','already_present') and x.get('idx') is not None:
             downloads[x['idx']]=dict(repo=x['repo'],path=x['path'],bytes=int(x['size']),license=x.get('license'),study_only=bool(x.get('study_only')) or study(x.get('license')),lane='A')
     for x in C['entries']:
-        if x['status']=='downloaded_quarantined' and x.get('path'):
+        if x['status'] in ('downloaded_quarantined','already_present') and x.get('path') and x.get('idx') is not None:
             assert x['idx'] not in downloads, x
             downloads[x['idx']]=dict(repo=x['repo'],path=x['path'],bytes=int(x['actual_bytes']),license=x.get('license'),study_only=bool(x.get('study_only')) or study(x.get('license')),lane='C-solo')
     dl_upd=dl_study=0; skipped_invocable=[]
