@@ -134,3 +134,61 @@ def compare_metadata(stages):
                 "endpoint_restored_membership_ids":membership_restored,
                 "counts_may_overlap":True,"intervening_membership_inferred":False},
             "execution_authorized":False,"chronology_authenticated":False}
+
+
+def read_reference_membership(path,expected):
+    """Observe exact ordinary ref_install IDs, not installation state."""
+    _unchanged(path,expected)
+    try:
+        with closing(sqlite3.connect(path.as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
+            db.execute("PRAGMA trusted_schema=OFF")
+            db.execute("PRAGMA query_only=ON")
+            db.execute("PRAGMA temp_store=MEMORY")
+            db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,16*1024*1024)
+            budget=iter(range(1000))
+            db.set_progress_handler(lambda:next(budget,None) is None,50000)
+            if db.execute("SELECT type FROM pragma_table_list WHERE schema='main' AND name='ref_install'").fetchone()!=("table",):
+                return "STRUCTURE_UNVERIFIED",None
+            ordinary={r[1] for r in db.execute("PRAGMA main.table_xinfo(ref_install)") if r[6]==0}
+            if "idx" not in ordinary:return "MISSING_ORDINARY_FIELDS",None
+            ids=set()
+            for (idx,) in db.execute("SELECT idx FROM ref_install LIMIT ?",(MAX_ROWS+1,)):
+                if type(idx) is not int or idx<0 or idx in ids or len(ids)>=MAX_ROWS:
+                    return "INVALID_OR_BOUNDED_MEMBERSHIP",None
+                ids.add(idx)
+            return "OBSERVED",ids
+    except (sqlite3.Error,ValueError,UnicodeError,OSError,RuntimeError):
+        return "READ_REFUSED",None
+    finally:
+        _unchanged(path,expected)
+
+
+def compare_reference_membership(stages):
+    # Count transitions separately across unverified gaps; never infer
+    # membership during an unknown stage or interpret rows as installed.
+    added=set();removed=set();gap_added=set();gap_removed=set()
+    adjacent=nonadjacent=0;previous=None;previous_stage=-1
+    for stage,(_,ids) in enumerate(stages):
+        if ids is None:continue
+        if previous is not None:
+            new=ids-previous;gone=previous-ids
+            if stage==previous_stage+1:
+                adjacent+=bool(new or gone);added.update(new);removed.update(gone)
+            else:
+                nonadjacent+=bool(new or gone);gap_added.update(new);gap_removed.update(gone)
+        previous=ids;previous_stage=stage
+    first,last=stages[0][1],stages[-1][1]
+    touched=added|removed|gap_added|gap_removed
+    restored=sum((idx in first)==(idx in last) for idx in touched) if first is not None and last is not None else 0
+    unknown=sum(ids is None for _,ids in stages)
+    invalid=sum(status in ("INVALID_OR_BOUNDED_MEMBERSHIP","READ_REFUSED") for status,_ in stages)
+    return {"scope":"ordinary_stored_ref_install_membership_only",
+            "status":"REVIEW" if adjacent or nonadjacent else "UNVERIFIED" if unknown else "OBSERVED_MEMBERSHIP_UNCHANGED",
+            "stage_statuses":[status for status,_ in stages],
+            "unverified_stages":unknown,"invalid_or_refused_stages":invalid,
+            "changed_adjacent_observations":adjacent,"changed_nonadjacent_observations":nonadjacent,
+            "added_distinct_ids":len(added),"removed_distinct_ids":len(removed),
+            "nonadjacent_added_distinct_ids":len(gap_added),"nonadjacent_removed_distinct_ids":len(gap_removed),
+            "endpoint_restored_membership_ids":restored,"counts_may_overlap":True,
+            "intervening_membership_inferred":False,"chronology_authenticated":False,
+            "installation_verified":False,"execution_authorized":False}

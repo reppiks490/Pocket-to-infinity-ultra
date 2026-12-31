@@ -24,7 +24,9 @@ def compare_compatibility(files):
     observed=history.compare_history(paths)
     stages=[]
     route_stages=[]
+    reference_stages=[]
     route_rows=0
+    reference_rows=0
     review=observed["status"]!="OBSERVED_BINDINGS_CONTINUOUS"
     for path,receipt,before in zip(paths,observed["snapshots"],initial):
         stage={"sha256":receipt["sha256"],"bytes":receipt["bytes"],
@@ -38,6 +40,7 @@ def compare_compatibility(files):
             # budget are not permissions and cannot produce a passing stage.
             review=True
             route_stages.append(("STRUCTURE_UNVERIFIED",None))
+            reference_stages.append(("STRUCTURE_UNVERIFIED",None))
         else:
             structure.require(result["snapshot_sha256"]==receipt["sha256"] and
                               result["snapshot_bytes"]==receipt["bytes"],
@@ -53,6 +56,11 @@ def compare_compatibility(files):
                 route_rows+=len(metadata[1])
                 structure.require(route_rows<=history.MAX_HISTORY_RECORDS,"route metadata history row budget exceeded")
             route_stages.append(metadata)
+            reference=route.read_reference_membership(path,before)
+            if reference[1] is not None:
+                reference_rows+=len(reference[1])
+                structure.require(reference_rows<=history.MAX_HISTORY_RECORDS,"reference membership history row budget exceeded")
+            reference_stages.append(reference)
         stages.append(stage)
     try:
         structure.require(all(structure.snapshot(path)==before for path,before in zip(paths,initial)),
@@ -78,8 +86,10 @@ def compare_compatibility(files):
     # explicit unverified metadata status. Observed drift or invalid metadata
     # cannot produce a clean compatibility verdict.
     review |= bool(route_history["status"]=="REVIEW" or route_history["invalid_or_refused_stages"])
+    reference_history=route.compare_reference_membership(reference_stages)
+    review |= bool(reference_history["status"]=="REVIEW" or reference_history["invalid_or_refused_stages"])
     return {"schema_version":1,"status":"REVIEW" if review else "OBSERVED_STRUCTURE_AND_HISTORY_CHECKED",
-            "stages":stages,"schema_history":schema_history,"route_metadata_history":route_history,"observed_history_status":observed["status"],
+            "stages":stages,"schema_history":schema_history,"route_metadata_history":route_history,"reference_membership_history":reference_history,"observed_history_status":observed["status"],
             "observed_history_counts":observed["counts"],
             "scope":"supplied_observed_snapshots_only","chronology_authenticated":False,
             "execution_authorized":False,"cross_snapshot_invocation_authorized":False}
