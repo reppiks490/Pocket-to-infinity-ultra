@@ -1,0 +1,265 @@
+{
+  "policy_cases": [
+    {
+      "case": "plan",
+      "receipt": {
+        "epoch": 1,
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "mock_result_count": 0,
+        "mode": "plan",
+        "plan_sha256": "8dcc7a65e4e1d84d5e4d68878b11b373fa581e91238db9f9edef9532fe1ba8f0",
+        "reason": null,
+        "route_sha256": "899d11b617fa2b7bb5bf4ae97c6dbcb9d4fec46c1e9ac71a660c741ca70ee1f0",
+        "schema_sha256": "f7f5e8c0e700af24ff3787af3f0db4239146341cc8eab3e4d2c12486a5d97ef3",
+        "scope": "synthetic_fixture_only",
+        "snapshot_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "PLAN_ONLY",
+        "wire_sha256": "6aea6dfe6561984cdc5c54ead84d47d2cf29e48253ae282aef237404adad4661"
+      }
+    },
+    {
+      "case": "consume_synthetic",
+      "receipt": {
+        "epoch": 1,
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "mock_result_count": 1,
+        "mode": "plan",
+        "plan_sha256": "8dcc7a65e4e1d84d5e4d68878b11b373fa581e91238db9f9edef9532fe1ba8f0",
+        "reason": null,
+        "route_sha256": "899d11b617fa2b7bb5bf4ae97c6dbcb9d4fec46c1e9ac71a660c741ca70ee1f0",
+        "schema_sha256": "f7f5e8c0e700af24ff3787af3f0db4239146341cc8eab3e4d2c12486a5d97ef3",
+        "scope": "synthetic_fixture_only",
+        "snapshot_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "SYNTHETIC_READ_SHAPE_ONLY",
+        "wire_sha256": "6aea6dfe6561984cdc5c54ead84d47d2cf29e48253ae282aef237404adad4661"
+      }
+    },
+    {
+      "case": "replayed_plan",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "mock_result_count": 0,
+        "reason": "REPLAYED_PLAN",
+        "scope": "synthetic_fixture_only",
+        "status": "REFUSED"
+      }
+    },
+    {
+      "case": "blocked",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "mock_result_count": 0,
+        "reason": "ROUTE_STATE",
+        "scope": "synthetic_fixture_only",
+        "status": "REFUSED"
+      }
+    },
+    {
+      "case": "unverified",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "mock_result_count": 0,
+        "reason": "ROUTE_STATE",
+        "scope": "synthetic_fixture_only",
+        "status": "REFUSED"
+      }
+    },
+    {
+      "case": "quarantined",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "mock_result_count": 0,
+        "reason": "ROUTE_STATE",
+        "scope": "synthetic_fixture_only",
+        "status": "REFUSED"
+      }
+    },
+    {
+      "case": "missing_permission",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "mock_result_count": 0,
+        "reason": "MISSING_PERMISSION",
+        "scope": "synthetic_fixture_only",
+        "status": "REFUSED"
+      }
+    },
+    {
+      "case": "unknown_source",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "mock_result_count": 0,
+        "reason": "UNKNOWN_SOURCE",
+        "scope": "synthetic_fixture_only",
+        "status": "REFUSED"
+      }
+    },
+    {
+      "case": "ambiguous",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "mock_result_count": 0,
+        "reason": "AMBIGUOUS_ROUTE",
+        "scope": "synthetic_fixture_only",
+        "status": "REFUSED"
+      }
+    },
+    {
+      "case": "execute_denied",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "mock_result_count": 0,
+        "reason": "MODE_DENIED",
+        "scope": "synthetic_fixture_only",
+        "status": "REFUSED"
+      }
+    }
+  ],
+  "schema": "pocket.synthetic-wire-policy-matrix/1",
+  "wire_cases": [
+    {
+      "case": "safe_integer_unicode",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "reason": null,
+        "schema_sha256": "8ff4d034933733e0e4ee63b57e45bb190e583c02a19fddfb02f92fe1a81d1674",
+        "scope": "synthetic_flat_wire_shape_only",
+        "status": "SHAPE_CHECKED",
+        "wire_sha256": "71b08bf7fd0c2a02aa00678e9ba4b5328e4c03d541a9a5bde2abbe052f213ece"
+      }
+    },
+    {
+      "case": "unsafe_integer",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "reason": "UNSAFE_INTEGER",
+        "schema_sha256": "8ff4d034933733e0e4ee63b57e45bb190e583c02a19fddfb02f92fe1a81d1674",
+        "scope": "synthetic_flat_wire_shape_only",
+        "status": "REFUSED",
+        "wire_sha256": "167c2683178af1d89aa40499f969fcb8b846bb265118d914a9f1910eab8bd035"
+      }
+    },
+    {
+      "case": "float_integer_token",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "reason": "TYPE_MISMATCH",
+        "schema_sha256": "8ff4d034933733e0e4ee63b57e45bb190e583c02a19fddfb02f92fe1a81d1674",
+        "scope": "synthetic_flat_wire_shape_only",
+        "status": "REFUSED",
+        "wire_sha256": "2e35bd403c2e3ddf83504779b88b04c13086ccdb96701a113f2a03860e06d8e1"
+      }
+    },
+    {
+      "case": "boolean_integer_token",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "reason": "TYPE_MISMATCH",
+        "schema_sha256": "8ff4d034933733e0e4ee63b57e45bb190e583c02a19fddfb02f92fe1a81d1674",
+        "scope": "synthetic_flat_wire_shape_only",
+        "status": "REFUSED",
+        "wire_sha256": "6beb1720636ab901f6104653c91a04c752899cc00eabda998e842283f509f0ce"
+      }
+    },
+    {
+      "case": "missing_field",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "reason": "MISSING_FIELD",
+        "schema_sha256": "8ff4d034933733e0e4ee63b57e45bb190e583c02a19fddfb02f92fe1a81d1674",
+        "scope": "synthetic_flat_wire_shape_only",
+        "status": "REFUSED",
+        "wire_sha256": "6aea6dfe6561984cdc5c54ead84d47d2cf29e48253ae282aef237404adad4661"
+      }
+    },
+    {
+      "case": "extra_field",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "reason": "UNKNOWN_FIELD",
+        "schema_sha256": "8ff4d034933733e0e4ee63b57e45bb190e583c02a19fddfb02f92fe1a81d1674",
+        "scope": "synthetic_flat_wire_shape_only",
+        "status": "REFUSED",
+        "wire_sha256": "7d13a8eb30b15529d54d62da67ff0860e8041d28433b3ecf273f6dbc6cf17666"
+      }
+    },
+    {
+      "case": "null_forbidden",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "reason": "NULL_NOT_ALLOWED",
+        "schema_sha256": "8ff4d034933733e0e4ee63b57e45bb190e583c02a19fddfb02f92fe1a81d1674",
+        "scope": "synthetic_flat_wire_shape_only",
+        "status": "REFUSED",
+        "wire_sha256": "1b38510c5f5e472f5fde052dc5f76d11aac1667cce71e64d83b6014dd0867245"
+      }
+    },
+    {
+      "case": "null_allowed",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "reason": null,
+        "schema_sha256": "8ff4d034933733e0e4ee63b57e45bb190e583c02a19fddfb02f92fe1a81d1674",
+        "scope": "synthetic_flat_wire_shape_only",
+        "status": "SHAPE_CHECKED",
+        "wire_sha256": "7801b3b7e56a0398235f7e48a6a64291bd901f6416ccdac92640638b4e3e17f7"
+      }
+    },
+    {
+      "case": "duplicate_key",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "reason": "INVALID_JSON",
+        "schema_sha256": "8ff4d034933733e0e4ee63b57e45bb190e583c02a19fddfb02f92fe1a81d1674",
+        "scope": "synthetic_flat_wire_shape_only",
+        "status": "REFUSED",
+        "wire_sha256": "78c35adc120d9935f407be4bc00e29769da0c4614dd69a733aaade94926730f6"
+      }
+    },
+    {
+      "case": "overflow",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "reason": "INVALID_NUMBER",
+        "schema_sha256": "8ff4d034933733e0e4ee63b57e45bb190e583c02a19fddfb02f92fe1a81d1674",
+        "scope": "synthetic_flat_wire_shape_only",
+        "status": "REFUSED",
+        "wire_sha256": "b2ea151748bb1c285a4bd89951213f9cf87db3f3e2164deb349ef5bbc5fbcde5"
+      }
+    },
+    {
+      "case": "underflow",
+      "receipt": {
+        "execution_authorized": false,
+        "invocation_authorized": false,
+        "reason": "INVALID_NUMBER",
+        "schema_sha256": "8ff4d034933733e0e4ee63b57e45bb190e583c02a19fddfb02f92fe1a81d1674",
+        "scope": "synthetic_flat_wire_shape_only",
+        "status": "REFUSED",
+        "wire_sha256": "e565e855ce229c28f380d008b394d5a11428c048e83bdd1d0b582e1d514bc4f0"
+      }
+    }
+  ]
+}
