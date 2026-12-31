@@ -1,0 +1,68 @@
+{
+  "claim_comment": 8253991875,
+  "dependency": {
+    "git_blob": "a056da58b33ca8ba78f856244b30877be5b51a52",
+    "path": "portable_lattice/l08/crosswalk.py",
+    "remote_zip_sha256": "becb3e97706866644c23ca06058a9bffa77210a43aa712a3e5c65205b67f999b",
+    "sha256": "c59e0b6c08d0a091e56973577ba83f6c73815799a64ab385aa1d91d557259bee"
+  },
+  "exact_parent": "1751dab1aeda050b2432acd41f6d10a7ed5193a1",
+  "fixed_oracle_cases": 4,
+  "fixtures": {
+    "example.feasible.expected.json": "780aca302dc68d86cfe40878bca1a0bf4ffab91b01924c346ca85986f0f40082",
+    "example.feasible.json": "5e86158ea2f8fbc8ccac8e850704a0166409b9f7cd972e6897edc93d092e43ff",
+    "example.infeasible.expected.json": "d75f0a5100316af4c6fb3316010995c654cec5f14fdeb7d5d82c4e1d712fee14",
+    "example.infeasible.json": "6771e8ada838c4680434d79bf4b16eca38fcbf077c332e85d1e365cf91f31a7c"
+  },
+  "independent_exhaustive_constraints": 1512,
+  "independent_seeded_cases": 100,
+  "independent_total_oracle_cases": 1616,
+  "lexical_control": {
+    "620": "accepted",
+    "621": "refused",
+    "623": "refused",
+    "native_discrepancy": "documented existing native v6/v8 reverse refusal gap; no activation/change"
+  },
+  "limitations": [
+    "synthetic offline only",
+    "conditional feasibility not inferred true allocation",
+    "no joint marginal extrema guarantee",
+    "no native/browser/device/deploy"
+  ],
+  "new_cli_fixture_matches": 2,
+  "new_methods": 9,
+  "observed_main": "9bfa15b5c3aabdf958b511450f5e258c3fde8f4c",
+  "permutation_followups": 100,
+  "red_first": "9 initial tests missing source before implementation; structural collision test subsequently failed missing field before implementation",
+  "repeated_pinned_cli_fixture_matches": 1,
+  "repeated_pinned_methods": 12,
+  "runtime": "3.12.16",
+  "sample": {
+    "infeasible_fixture": "one compatible group and one target above sum upper; all witnesses withheld",
+    "sharp_intervals": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "target_totals": [
+      5,
+      4
+    ]
+  },
+  "schema": "L08-V3-B verification v1",
+  "source_sha256": "0385bfdbf03aa3c24993423b1d0f323fda0a81c5553d96aee1ce79eafad622c7",
+  "tamper_control": "known harmless synthetic altered dependency marker absent, same-byte pin before compile"
+}
