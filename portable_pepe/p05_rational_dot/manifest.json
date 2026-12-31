@@ -1,0 +1,29 @@
+{
+  "candidate_id": "math.rational_dot_exact",
+  "status": "candidate_review",
+  "description": "Compute exact reduced rational dot product for two explicit bounded equal-length lists of rational pairs; numeric data only.",
+  "input": {
+    "left": "1–32 [canonical numerator string, positive denominator string] pairs",
+    "right": "equal-length same syntax",
+    "max_magnitude": 1000000000
+  },
+  "output": {
+    "numerator": "canonical signed integer string",
+    "denominator": "canonical positive integer string",
+    "terms": "integer",
+    "scope": "EXACT_RATIONAL_DOT_PRODUCT"
+  },
+  "entrypoints": {
+    "python": "rational_dot.py:rational_dot",
+    "javascript": "rational-dot.mjs:rationalDot"
+  },
+  "verification": {
+    "positive": 204,
+    "refused": 15,
+    "independent_oracle": "common-denominator exact rational calculation",
+    "python": true,
+    "node": true
+  },
+  "native_registration": false,
+  "web_registration": false
+}
