@@ -1,0 +1,180 @@
+{
+  "expected_chunk_ids": [
+    "chunk-a",
+    "chunk-b"
+  ],
+  "operation": "merge",
+  "receipts": [
+    {
+      "chunk_id": "chunk-a",
+      "fields": [
+        {
+          "after": {
+            "absent": 0,
+            "null": 0,
+            "present": 2,
+            "required_observed": true,
+            "types": {
+              "boolean": 1,
+              "real": 1
+            }
+          },
+          "before": {
+            "absent": 0,
+            "null": 0,
+            "present": 1,
+            "required_observed": true,
+            "types": {
+              "integer": 1
+            }
+          },
+          "field": "a"
+        },
+        {
+          "after": {
+            "absent": 1,
+            "null": 0,
+            "present": 1,
+            "required_observed": false,
+            "types": {
+              "string": 1
+            }
+          },
+          "before": {
+            "absent": 1,
+            "null": 0,
+            "present": 0,
+            "required_observed": false,
+            "types": {}
+          },
+          "field": "new"
+        },
+        {
+          "after": {
+            "absent": 2,
+            "null": 0,
+            "present": 0,
+            "required_observed": false,
+            "types": {}
+          },
+          "before": {
+            "absent": 0,
+            "null": 0,
+            "present": 1,
+            "required_observed": true,
+            "types": {
+              "string": 1
+            }
+          },
+          "field": "secret"
+        },
+        {
+          "after": {
+            "absent": 2,
+            "null": 0,
+            "present": 0,
+            "required_observed": false,
+            "types": {}
+          },
+          "before": {
+            "absent": 0,
+            "null": 1,
+            "present": 1,
+            "required_observed": true,
+            "types": {}
+          },
+          "field": "v"
+        }
+      ],
+      "input_sha256": "49569178e215f11eb37b0a68cc24678863481a81998892d6a6a9109031e1a23b",
+      "receipt_sha256": "0fa9b504d695caa7522a27b5dbfa986d66b20c30c89c8ef743a810de85a45143",
+      "rows_after": 2,
+      "rows_before": 1,
+      "schema": "pocket.lattice.l01-b.chunk.v1"
+    },
+    {
+      "chunk_id": "chunk-b",
+      "fields": [
+        {
+          "after": {
+            "absent": 2,
+            "null": 0,
+            "present": 0,
+            "required_observed": false,
+            "types": {}
+          },
+          "before": {
+            "absent": 1,
+            "null": 1,
+            "present": 1,
+            "required_observed": false,
+            "types": {}
+          },
+          "field": "a"
+        },
+        {
+          "after": {
+            "absent": 2,
+            "null": 0,
+            "present": 0,
+            "required_observed": false,
+            "types": {}
+          },
+          "before": {
+            "absent": 1,
+            "null": 0,
+            "present": 1,
+            "required_observed": false,
+            "types": {
+              "boolean": 1
+            }
+          },
+          "field": "new"
+        },
+        {
+          "after": {
+            "absent": 2,
+            "null": 0,
+            "present": 0,
+            "required_observed": false,
+            "types": {}
+          },
+          "before": {
+            "absent": 1,
+            "null": 0,
+            "present": 1,
+            "required_observed": false,
+            "types": {
+              "string": 1
+            }
+          },
+          "field": "older"
+        },
+        {
+          "after": {
+            "absent": 1,
+            "null": 0,
+            "present": 1,
+            "required_observed": false,
+            "types": {
+              "integer": 1
+            }
+          },
+          "before": {
+            "absent": 2,
+            "null": 0,
+            "present": 0,
+            "required_observed": false,
+            "types": {}
+          },
+          "field": "only"
+        }
+      ],
+      "input_sha256": "a6236cb831590aebe5cb543e31a648bc4453bbc7dc74d54737e09619f9f9aa2f",
+      "receipt_sha256": "8d46173e5f1acc309ba9b6e9baee9f2618137f24f88462644e09d59be9745854",
+      "rows_after": 2,
+      "rows_before": 2,
+      "schema": "pocket.lattice.l01-b.chunk.v1"
+    }
+  ]
+}
