@@ -1,0 +1,169 @@
+{
+  "forecast.reconcile_hierarchy": {
+    "parents": [
+      -1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "forecasts": [
+      110,
+      70,
+      35,
+      39,
+      28
+    ],
+    "variances": [
+      4,
+      3,
+      1,
+      4,
+      2
+    ]
+  },
+  "forecast.online_ensemble": {
+    "actuals": [
+      12,
+      14,
+      18,
+      17,
+      14
+    ],
+    "predictions": [
+      [
+        11,
+        12,
+        10
+      ],
+      [
+        14,
+        12,
+        11
+      ],
+      [
+        17,
+        15,
+        12
+      ],
+      [
+        16,
+        17,
+        16
+      ],
+      [
+        18,
+        15,
+        14
+      ]
+    ],
+    "next": [
+      17,
+      16,
+      15
+    ],
+    "learning_rate": 2,
+    "loss_scale": 4
+  },
+  "forecast.local_level": {
+    "observations": [
+      12,
+      14,
+      18,
+      17,
+      14
+    ],
+    "initial_mean": 10,
+    "initial_variance": 2,
+    "process_variance": 0.7,
+    "measurement_variance": 2.5,
+    "horizon": 4
+  },
+  "forecast.seasonal_decompose": {
+    "values": [
+      13,
+      15,
+      11,
+      9,
+      15,
+      17,
+      13,
+      11,
+      17,
+      19,
+      15,
+      13
+    ],
+    "period": 4
+  },
+  "physics.beam_profile": {
+    "span_m": 4,
+    "point_load_n": 1500,
+    "load_position_m": 1.5,
+    "uniform_load_n_m": 300,
+    "elastic_modulus_pa": 200000000000,
+    "second_moment_m4": 8e-06,
+    "intervals": 8
+  },
+  "physics.vibration_response": {
+    "mass_kg": 2,
+    "stiffness_n_m": 800,
+    "damping_ns_m": 8,
+    "force_n": 20,
+    "frequencies_hz": [
+      0,
+      1,
+      2,
+      3,
+      3.2,
+      3.5,
+      4,
+      5,
+      7,
+      10
+    ]
+  },
+  "physics.wind_turbine_yield": {
+    "curve_speeds_m_s": [
+      3,
+      5,
+      8,
+      11,
+      14
+    ],
+    "curve_power_kw": [
+      0,
+      85,
+      350,
+      920,
+      1000
+    ],
+    "cutout_m_s": 25,
+    "speeds_m_s": [
+      0,
+      2,
+      5,
+      7,
+      11,
+      15,
+      28,
+      26,
+      12,
+      10,
+      9,
+      3
+    ],
+    "interval_hours": 0.5,
+    "loss_fraction": 0.1
+  },
+  "physics.fin_heat_transfer": {
+    "length_m": 0.05,
+    "width_m": 0.02,
+    "thickness_m": 0.002,
+    "conductivity_w_mk": 205,
+    "convection_w_m2k": 30,
+    "base_c": 90,
+    "ambient_c": 25,
+    "intervals": 8
+  }
+}
