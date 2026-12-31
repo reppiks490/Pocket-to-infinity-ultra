@@ -1,11 +1,13 @@
 """Literal discovery must mask numerically equal noninteger conflicts."""
 import pathlib
 import sqlite3
+import sys
 import tempfile
 import types
 import unittest
 from contextlib import closing
 from unittest.mock import patch
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 import pocket
 
 class SearchNumericStorage(unittest.TestCase):
