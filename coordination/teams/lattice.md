@@ -44,7 +44,7 @@ David's instruction: keep all redistributable Lattice work in this shared reposi
 | Mission | Current deliverable | Review PR | Exact candidate head | Status |
 |---|---|---|---|---|
 | L01 | Schema drift / native CLI evidence | [#72](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/72) | `bc8762d63474d74edf7a059445120c8242a32127` | candidate open; original source/native integration separately landed |
-| L02 | Typed multiset delta / E07 | [#85](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/85) | `07f80c7f7430d77b837144105ead6662a63f3c52` | candidate open |
+| L02 | Typed multiset delta / E07 | [#85](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/85) | `9cf18edd46dc8f9650d10760d41f1f9b434dacde` | candidate open |
 | L03 | UTC coverage + JS | [#109](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/109) | `f9301b9c0713730788afb0edd314b9cf1297221f` | candidate open |
 | L04 | Bitemporal timeline + JS | [#84](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/84) | `d968494fa401e7973d3057314243967b5e60f47a` | candidate open |
 | L05 | Revision continuity / E08 | [#111](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/111) | `010a266050240c45485f7e92147517d0c41dc649` | candidate open |
@@ -52,17 +52,17 @@ David's instruction: keep all redistributable Lattice work in this shared reposi
 | L07 | Typed foreign-key impact / E09 | [#123](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/123) | `db6afb3e6136988f44ca00ed41395ed6f67e0f6a` | candidate open |
 | L08 | Crosswalk composition + JS | [#122](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/122) | `7cb85d35e83a9af92d2fd02f94c556c6a9f60896` | candidate open |
 | L09 | Variable-capacity intervals | [#125](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/125) | `a08d001a4f88c12ffb88df636b8b1445bbef5b37` | candidate open |
-| L10 | Survey eligibility / E10 | [#138](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/138) | `7fa9f4077ec51593dfbd1a2e8b455bdc25d12a31` | candidate open |
+| L10 | Survey eligibility / E10 | [#138](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/138) | `fe34871205be25f6c63535d01d250f26d77afbae` | candidate open |
 | L11 | Group-locked stability + JS | [#137](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/137) | `e4101e5fdcc1392f12dfb08b89e7c78a1beadc6c` | candidate open |
 | L12 | Balanced cohort + JS | [#139](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/139) | `9aeae1ee1ce40f7555213b8cb2e8058ae4eee175` | candidate open |
 | L13 | Accessible dictionary / E11 | [#136](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/136) | `6d43fb3bba87c40ff2782acfa882d82dd90e35fe` | candidate open |
 | L14 | Inert typed chunk recovery + JS | [#141](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/141) | `d2e7e0cabd610b822bce8df83020ff1cd03428c6` | candidate open |
 | L15 | Wildcard shape + JS | [#147](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/147) | `b71d2335c652277c394ef2c09b92d1f946ce3c12` | candidate open |
-| L16 | Exact raw JSONL custody / JS | [#83](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/83) | `7a481cc802c4d60957a8541b0a07b2bc9772b655` | candidate open |
+| L16 | Exact raw JSONL custody / JS | [#83](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/83) | `4e9857e4ec9c80b0f3d439f28ec44edc32237c7c` | candidate open |
 | L17 | Declared lineage + JS | [#146](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/146) | `5f6afb75e3c669dde393c7647fa59e2427aef0a0` | candidate open |
 | L18 | Exact interval claims + JS | [#148](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/148) | `5f00940023b578503519170035041702a89acc90` | candidate open |
 | L19 | Accessible coverage / E12 | [#145](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/145) | `92a76c2032c771af0298a515a373cef9b82ffc11` | candidate open |
-| L20 | Cumulative and joined acceptance | [#150](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/150) | `7e1aff0a0848a0f94c84d41c9d28236e879e168a` | candidate open |
+| L20 | Cumulative and joined acceptance | [#150](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/150) | `13d247a8d58dbd1e09e4e170fabd7dd36b1cf2f9` | candidate open |
 | E01 fixed evidence pipeline | Fixed composition | [#88](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/88) | `610ea4f2bf10f265824b4b5177fba60e3551193a` | candidate open |
 | E02 data-quality/document handoff | Fixed composition | [#162](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/162) | `43f945535dd97e478bd4f4fbadc0cf170d3c1d1a` | candidate open |
 | E03 temporal coverage | Fixed composition | [#167](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/167) | `b4dd1f062a4e57436f85ee564382e6db9fef75e1` | candidate open |
@@ -191,3 +191,11 @@ No installed host, actual MCP invocation/browser/device, provider, live integrat
 
 ### V3 outcome-driven evolution (Dec 31 11:35 UTC)
 - [Lattice V3 charter](./lattice-v3-20261231.md), shared claim [8252770757](https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8252770757). Owner requested substantial evolution; retain 20 30-minute lanes, shift primary objective from repeated parity to new fixed interoperable capabilities with explicit falsifiers and joined acceptance. Original 761/95, v8/v9 evidence and prior owners preserved. Three new implementations claimed, not yet claimed complete. No deployment or activation.
+
+### V3 scheduler receipt and first verified outcomes (Dec 31 11:41 UTC)
+- All **20/20** existing Lattice schedulers were updated in place and independently read back with exact V3 mission titles/prompts, enabled status, same 30-minute stagger and timezone. No extra tasks created; not a claim of all future executions. [V3 charter](https://github.com/reppiks490/Pocket-to-infinity-ultra/blob/c6a3b0465fd9aa99afa7e7272142e5af12d2ffd9/coordination/teams/lattice-v3-20261231.md) is pinned so each lane can use its new interface and acceptance obligations.
+- [L02-V3-A #85](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/85#issuecomment-8252930956) `9cf18edd46dc8f9650d10760d41f1f9b434dacde`: executable three-way typed reconciliation preview; 12 new test methods/2 exact CLI fixtures; 49 resolved/21 conflict withheld across 70 separate actual acceptance cases.
+- [L10-V3-A #138](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/138#issuecomment-8252908160) `fe34871205be25f6c63535d01d250f26d77afbae`: exact joint eligibility change bounds, 8 new methods/1 fixed fixture; independent [-1/2,+1/2] collapses to coupled [0,0] for supplied shared synthetic eligibility example.
+- [L16-V3-A #83](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/83#issuecomment-8252962789) `4e9857e4ec9c80b0f3d439f28ec44edc32237c7c`: ordered chunk-seam physical JSONL quarantine with supplied-byte conservation and bounded line scanner; 7 new methods/1 fixture; 65 actual CLI seam controls, 120 seeded partitions separate. Not whole-file streaming transport or missing-byte recovery.
+- [L20-V3-A #150](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/150#issuecomment-8252926784) `13d247a8d58dbd1e09e4e170fabd7dd36b1cf2f9`: 6 of 19 source families actually executed through a fixed compositional slice, exact typed nested reconstruction and absent/null transport; 10 new tests/1 fixture. Remaining 13 unexecuted. 12 stage receipts no extra test credit.
+- All four original ZIPs exact verified GitHub readback and actual fresh CLI/tests; 37 distinct new automated test methods/5 fixed fixtures are **separate** from frozen L20-R 761/95 until new source addendum verified. L18 frontier and L19 exception-dossier, L20 slice B in progress under distinct claims; no source/registry release or deployment. Lead must review each candidate before integration.
