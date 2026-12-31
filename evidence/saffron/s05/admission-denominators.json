@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "actual": null,
+      "after": 0,
+      "all_ready": false,
+      "alternative_disconfirmed": false,
+      "before": 0,
+      "case": "empty",
+      "eligible": 0,
+      "expected": null,
+      "intersection_only_alternative": null,
+      "overlap": 0,
+      "union": 0
+    },
+    {
+      "actual": "1",
+      "after": 1,
+      "all_ready": false,
+      "alternative_disconfirmed": false,
+      "before": 1,
+      "case": "single",
+      "eligible": 1,
+      "expected": "1",
+      "intersection_only_alternative": "1",
+      "overlap": 1,
+      "union": 1
+    },
+    {
+      "actual": "1",
+      "after": 500,
+      "all_ready": true,
+      "alternative_disconfirmed": false,
+      "before": 500,
+      "case": "overlap",
+      "eligible": 500,
+      "expected": "1",
+      "intersection_only_alternative": "1",
+      "overlap": 500,
+      "union": 500
+    },
+    {
+      "actual": "1/2",
+      "after": 250,
+      "all_ready": false,
+      "alternative_disconfirmed": true,
+      "before": 500,
+      "case": "half-overlap",
+      "eligible": 250,
+      "expected": "1/2",
+      "intersection_only_alternative": "1",
+      "overlap": 250,
+      "union": 500
+    },
+    {
+      "actual": "1/3",
+      "after": 500,
+      "all_ready": false,
+      "alternative_disconfirmed": true,
+      "before": 500,
+      "case": "offset-overlap",
+      "eligible": 250,
+      "expected": "1/3",
+      "intersection_only_alternative": "1",
+      "overlap": 250,
+      "union": 750
+    },
+    {
+      "actual": "0",
+      "after": 500,
+      "all_ready": false,
+      "alternative_disconfirmed": true,
+      "before": 500,
+      "case": "disjoint",
+      "eligible": 0,
+      "expected": "0",
+      "intersection_only_alternative": null,
+      "overlap": 0,
+      "union": 1000
+    },
+    {
+      "actual": "499/500",
+      "after": 500,
+      "all_ready": false,
+      "alternative_disconfirmed": false,
+      "before": 500,
+      "case": "one-null",
+      "eligible": 499,
+      "expected": "499/500",
+      "intersection_only_alternative": "499/500",
+      "overlap": 500,
+      "union": 500
+    }
+  ],
+  "grade": "actual isolated exact denominators; caller-declared synthetic IDs, no inferential or host claim",
+  "source_sha256": "dd6d868df9968be2e4c0155089565efda4ffca70cd400d244f597cc567c37f6b"
+}
