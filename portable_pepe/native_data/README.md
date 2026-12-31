@@ -1,4 +1,4 @@
-# Pocket native data kit v12
+# Pocket native data kit v13
 
 ## Prior v3 baseline
 
@@ -43,3 +43,9 @@ Source PRs 386,388,390,397,398,406 and independent review PR411. All six source 
 57 fixed directly runnable local methods. Adds exact squared Euclidean norm diagnostics; typed civil-date coverage receipt validation and compact serialization; lossless PNG encoding from original explicit RGBA pixels (up to 32 × 32); original silent PCM WAV generation (up to 48,000 frames). PNG and silent WAV return bounded base64 bytes, SHA-256 and MIME type, not paths. Compact receipt source digest is a caller-provided label, not authentication. That operation accepts up to 524,288 UTF-8 input bytes inside the existing 1 MiB outer transport limit. All four source modules are byte-exact reviewed originals, with no dependency installation, network calls or subprocess execution in the gateway. All 53 earlier names preserved. The original 226 separate legacy descriptors have zero exact name overlap; this does not establish a unified installed runtime. Live Galaxy v69 remains unchanged (53 fixed kit methods, six on-device browser companions).
 
 Run all 12 verification suites. 318 positive checks and 207 expected refusals across local CLI and MCP stdio, including actual generated PNG chunk and pixel readback, silent WAV sample readback, and actual civil coverage → compact typed receipt. These tests do not establish installed-host activation or phone browser parity for the four additions.
+
+
+## Native v13
+60 fixed local methods; all 57 previous descriptors preserved. Three verified direct adapters add explicit rational weighted influence, civil-date coverage capacity worksheet, and an inert UTF-8 coverage CSV only after exact typed reconstruction. Exact source candidate PR469 and independent review PR473. The two previously integrated compactor and weighted cores remain byte-exact; two new pinned CSV modules and the direct adapter module are integrated. No subprocess calls, network, file input paths or generic dispatch in the runtime. Literal JSON inner bound 524,288 UTF-8 bytes for coverage and CSV, with a 1 MiB outer transport cap; CSV output cap 262,144 bytes. Civil date counts are not workday/staffing constraints or authenticated source truth. Explicit rational strings use bounded integer scaling, no arbitrary formulas. Existing 226 separate legacy descriptors have zero exact name overlaps, not a unified installed-host claim.
+
+Run all 13 verification suites. Actual CLI and MCP stdio results are identical for the new tools, including a generated civil coverage receipt composed into the worksheet and CSV, and a 260,883-byte Unicode CSV fixture. No on-device browser proof for these three additions. Public Galaxy v69 remains live; staged v70 is a separate v12 build awaiting approval.
