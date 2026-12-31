@@ -1,0 +1,2 @@
+# Alpha-Quarry AQ08 fifth cycle
+Claim #1 8245662184; main 29d3c62e77c801692df01c6a90128938d8e7ed0e; PR #116 parent 99c117f09a93c1301080a82daa9d0458890e7519. Additive covariance_input/ only, original three ZIPs unchanged. Exact synthetic covariance and validated downstream handoff with fail-closed precision boundary. Seven actual CLI methods. Remote archive replay separately recorded; physical extraction untested read-only. No inference or actual measurement/regulated use; integration lead review only.
