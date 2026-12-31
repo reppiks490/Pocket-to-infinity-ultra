@@ -24,3 +24,6 @@ From this directory, run `python -I -B verify_v4.py` along with the three prior 
 
 ## Native v8
 41 fixed local methods. Adds nine reviewed source operations: exact rational polynomial common factor; precedence-only business-day plan with CSV; literal rectangular paste preview and inverse; original silent clip/cue timing; exact record field rename; partial date claim comparison; observed gauge increments; two-revision literal anchors; static HTML from logical-page receipt. Actual CLI and stdio positives and refusals include inverse round trips and a pagination-to-HTML chain. No external provider availability, physical print certification, media processing, or installed-host activation. Existing web v68 and 226 separate legacy descriptors are unchanged; exact name overlap is zero.
+
+## Native v9
+44 fixed local methods. Adds reversible sparse scalar packing and restoration, preserving missing fields versus null/false/zero, and shared project workday intersection with editable CSV. Includes a static break-opportunity and viewport metadata correction for existing logical-page HTML; no measured layout claim. All eight earlier test suites replayed, plus v9's actual CLI and stdio tests (268 positive checks and 153 expected refusals across the nine suites). Source-only local runtime; no provider activation or Home Screen change.
