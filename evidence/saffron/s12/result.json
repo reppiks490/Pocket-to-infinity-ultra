@@ -1,0 +1,193 @@
+{
+  "base": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "targetBlob": "11c75c0eade0bfd8fb536732b2e9228624a47be2",
+  "scope": "ordinary table composition, not spreadsheet-parser or workbook-execution claim",
+  "python": "3.12.16",
+  "input": {
+    "headers": [
+      "group",
+      "quantity",
+      "unitPrice",
+      "packSize"
+    ],
+    "rows": [
+      [
+        "A",
+        3,
+        2.5,
+        1
+      ],
+      [
+        "B",
+        2,
+        1.25,
+        2
+      ],
+      [
+        "A",
+        null,
+        8,
+        1
+      ],
+      [
+        "A",
+        0,
+        2.5,
+        0
+      ],
+      [
+        "B",
+        4,
+        0.75,
+        0
+      ],
+      [
+        "A",
+        2,
+        -1.25,
+        2
+      ],
+      [
+        "B",
+        1,
+        0.125,
+        1
+      ]
+    ]
+  },
+  "passCount": 2,
+  "refusals": 1,
+  "failCount": 0,
+  "cases": [
+    {
+      "caseId": "S12-composition",
+      "expected": {
+        "amount": [
+          7.5,
+          2.5,
+          null,
+          0.0,
+          3.0,
+          -2.5,
+          0.125
+        ],
+        "perPack": [
+          7.5,
+          1.25,
+          null,
+          null,
+          null,
+          -1.25,
+          0.125
+        ],
+        "running": [
+          7.5,
+          2.5,
+          7.5,
+          7.5,
+          5.5,
+          5.0,
+          5.625
+        ]
+      },
+      "actual": {
+        "amount": [
+          7.5,
+          2.5,
+          null,
+          0.0,
+          3.0,
+          -2.5,
+          0.125
+        ],
+        "perPack": [
+          7.5,
+          1.25,
+          null,
+          null,
+          null,
+          -1.25,
+          0.125
+        ],
+        "running": [
+          7.5,
+          2.5,
+          7.5,
+          7.5,
+          5.5,
+          5.0,
+          5.625
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S12-reordered",
+      "expected": {
+        "amount": [
+          7.5,
+          2.5,
+          null,
+          0.0,
+          3.0,
+          -2.5,
+          0.125
+        ],
+        "perPack": [
+          7.5,
+          1.25,
+          null,
+          null,
+          null,
+          -1.25,
+          0.125
+        ],
+        "running": [
+          7.5,
+          2.5,
+          7.5,
+          7.5,
+          5.5,
+          5.0,
+          5.625
+        ]
+      },
+      "actual": {
+        "amount": [
+          7.5,
+          2.5,
+          null,
+          0.0,
+          3.0,
+          -2.5,
+          0.125
+        ],
+        "perPack": [
+          7.5,
+          1.25,
+          null,
+          null,
+          null,
+          -1.25,
+          0.125
+        ],
+        "running": [
+          7.5,
+          2.5,
+          7.5,
+          7.5,
+          5.5,
+          5.0,
+          5.625
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S12-zero-denominator-refusal",
+      "expected": "refused",
+      "actual": "refused",
+      "result": "REFUSED_AS_EXPECTED"
+    }
+  ]
+}
