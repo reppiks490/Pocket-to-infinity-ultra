@@ -1,0 +1,23 @@
+{
+  "scope": "actual isolated standard-library signed decimal row rounding; no spreadsheet or host",
+  "starting_commit": "27907047ccc6a853fd7f01fe7b9102b398b20759",
+  "commands": [
+    "python3 -B test_round.py -v",
+    "python3 -B round_rows.py < example.json"
+  ],
+  "python": "3.12.16",
+  "test_methods_passed": 4,
+  "independent_exhaustive_cases": 128,
+  "signed_tie_cases": 8,
+  "max_rows": 512,
+  "expected_refusal_cases": 7,
+  "red_test": "stub failed expected 'rounded_total_units' missing assertion",
+  "example_repeat_exact": true,
+  "sha256": {
+    "round_rows.py": "f8305ec7732e2bb3400d69f5869653213f1181f477f3eb075bece5ba084a9611",
+    "test_round.py": "a4040a12c56d97aa31c04dc4fc66659e06ca51293034c25fd5a4bc4382806170",
+    "example.json": "897461d9a97c4507bf61df8c2009c387aadf7694555e0db9d83a8bec2c913957",
+    "example.expected.json": "525c0186db5b926c51e6227fbeef48b5bbfc7e8d03a89e760d755f0d40b073db",
+    "README.md": "b72ff442803f668f188010ed1aa5a2392f9f5bccc1a974a1fac1a1fa3cb694cd"
+  }
+}
