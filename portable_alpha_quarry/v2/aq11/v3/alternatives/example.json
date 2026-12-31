@@ -1,0 +1,108 @@
+{
+  "operation": "compare_alternatives",
+  "baseline": {
+    "inventory": {
+      "rows": [
+        {
+          "key": [
+            "material"
+          ],
+          "unit": "pcs",
+          "quantity": "2",
+          "unit_price": "3",
+          "amount": "7"
+        },
+        {
+          "key": [
+            "material"
+          ],
+          "unit": "pcs",
+          "quantity": "2",
+          "unit_price": "3",
+          "amount": "5"
+        }
+      ],
+      "rounding": "half_even",
+      "amount_scale": 0,
+      "value_unit": "cents"
+    },
+    "controls": [
+      {
+        "key": [
+          "material"
+        ],
+        "unit": "pcs",
+        "total": "12"
+      }
+    ],
+    "round_at": "aggregate",
+    "aq10_link": {
+      "receipt": {
+        "assumptions": {
+          "title": "Synthetic example",
+          "quantities": [
+            2
+          ],
+          "unit_cost_cents": [
+            3
+          ],
+          "batches": [
+            2
+          ],
+          "fixed_cost_cents": 1
+        },
+        "rows": [
+          {
+            "scenario": 1,
+            "quantity_per_batch": 2,
+            "unit_cost_cents": 3,
+            "batches": 2,
+            "fixed_cost_cents": 1,
+            "total_units": 4,
+            "variable_cost_cents": 12,
+            "total_cost_cents": 13
+          }
+        ],
+        "scenario_count": 1,
+        "cost_unit": "integer cents"
+      },
+      "scenario": 1,
+      "key": [
+        "material"
+      ],
+      "unit": "pcs",
+      "component": "variable_cost_cents"
+    }
+  },
+  "baseline_sha256": "afa6c3931e5f4b94c90a20f89bc593659400275661cd22d8ede3ccdbb1e5418e",
+  "alternatives": [
+    {
+      "id": "both-a",
+      "index": 0,
+      "original_row_sha256": "ef001a9c55b963ba97b48d180cbc1ce9190a1618907a29321630a2ad252b95b2",
+      "original_amount": "7",
+      "new_amount": "6"
+    },
+    {
+      "id": "same-numeric-a",
+      "index": 0,
+      "original_row_sha256": "ef001a9c55b963ba97b48d180cbc1ce9190a1618907a29321630a2ad252b95b2",
+      "original_amount": "7",
+      "new_amount": "6.0"
+    },
+    {
+      "id": "wrong-a",
+      "index": 0,
+      "original_row_sha256": "ef001a9c55b963ba97b48d180cbc1ce9190a1618907a29321630a2ad252b95b2",
+      "original_amount": "7",
+      "new_amount": "8"
+    },
+    {
+      "id": "b",
+      "index": 1,
+      "original_row_sha256": "d576be2620e746c4cd1e8400aa2787741bd025393cfaf16beab149264f62b7dc",
+      "original_amount": "5",
+      "new_amount": "6"
+    }
+  ]
+}
