@@ -1,0 +1,223 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "allocations": [
+          1,
+          0,
+          0
+        ],
+        "method": "largest_remainder",
+        "tie_break": "input_order",
+        "total_units": 1,
+        "weight_sum": 3
+      },
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "id": "one-third-conservation",
+      "input": {
+        "units": 1,
+        "weights": [
+          1,
+          1,
+          1
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "allocations": [
+          2,
+          1
+        ],
+        "method": "largest_remainder",
+        "tie_break": "input_order",
+        "total_units": 3,
+        "weight_sum": 2
+      },
+      "expected": [
+        2,
+        1
+      ],
+      "id": "half-tie-input-order",
+      "input": {
+        "units": 3,
+        "weights": [
+          1,
+          1
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "allocations": [
+          0,
+          2,
+          4,
+          1
+        ],
+        "method": "largest_remainder",
+        "tie_break": "input_order",
+        "total_units": 7,
+        "weight_sum": 6
+      },
+      "expected": [
+        0,
+        2,
+        4,
+        1
+      ],
+      "id": "zero-weight-and-mixed-quota",
+      "input": {
+        "units": 7,
+        "weights": [
+          0,
+          2,
+          3,
+          1
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "allocations": [
+          0,
+          2,
+          4,
+          1
+        ],
+        "method": "largest_remainder",
+        "tie_break": "input_order",
+        "total_units": 7,
+        "weight_sum": 600
+      },
+      "expected": [
+        0,
+        2,
+        4,
+        1
+      ],
+      "id": "scale-invariance",
+      "input": {
+        "units": 7,
+        "weights": [
+          0,
+          200,
+          300,
+          100
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "allocations": [
+          0,
+          0,
+          0
+        ],
+        "method": "largest_remainder",
+        "tie_break": "input_order",
+        "total_units": 0,
+        "weight_sum": 3
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "id": "zero-units",
+      "input": {
+        "units": 0,
+        "weights": [
+          1,
+          0,
+          2
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "allocations": [
+          333333332,
+          333333334,
+          333333333
+        ],
+        "method": "largest_remainder",
+        "tie_break": "input_order",
+        "total_units": 999999999,
+        "weight_sum": 2999999996
+      },
+      "expected": [
+        333333332,
+        333333334,
+        333333333
+      ],
+      "id": "billion-unit-near-tie",
+      "input": {
+        "units": 999999999,
+        "weights": [
+          999999997,
+          1000000000,
+          999999999
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "all-zero-weight",
+      "input": {
+        "units": 10,
+        "weights": [
+          0,
+          0
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "negative-unit",
+      "input": {
+        "units": -1,
+        "weights": [
+          1
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "boolean-weight",
+      "input": {
+        "units": 1,
+        "weights": [
+          true
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "large_exact_quotas": [
+    "999999996000000003/2999999996",
+    "249999999750000000/749999999",
+    "999999998000000001/2999999996"
+  ],
+  "limits": "Nonnegative indivisible units only, not signed decimal mode, spreadsheet application, native or deployed.",
+  "negative_control": "Independent half-even rounds 1/3+1/3+1/3 to 0 rather than one indivisible unit",
+  "oracle": "Enumerated feasible small allocations and minimized exact squared quota deviations, lexicographically maximizing earlier allocation on ties; large case enumerates quota-adjacent candidates.",
+  "python": "3.12.16",
+  "source_pin": "cc78729e3a1dcd5bb3c5c6e78f1748e18c25dcb6",
+  "source_sha256": "0ad2072b83270b16a2ae2fa481dcccf7b18cbd8dbd53cab4fa5c68da3626c9d4"
+}
