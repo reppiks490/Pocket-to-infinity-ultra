@@ -1,0 +1,1065 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "actual_invalidated": false,
+        "affected": [
+          "combined",
+          "report-a"
+        ],
+        "combined_ancestors": [
+          "source-a"
+        ],
+        "execution": false,
+        "not_reached": [
+          "report-b",
+          "source-b"
+        ],
+        "weak_only": [
+          "report-b",
+          "source-b"
+        ]
+      },
+      "expected": {
+        "actual_invalidated": false,
+        "affected": [
+          "combined",
+          "report-a"
+        ],
+        "combined_ancestors": [
+          "source-a"
+        ],
+        "execution": false,
+        "not_reached": [
+          "report-b",
+          "source-b"
+        ],
+        "weak_only": [
+          "report-b",
+          "source-b"
+        ]
+      },
+      "id": "same-content-distinct-source-a",
+      "input": {
+        "changes": [
+          {
+            "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9",
+            "before_sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91",
+            "dataset_id": "source-a"
+          }
+        ],
+        "datasets": [
+          {
+            "dataset_id": "source-a",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "source-b",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-a",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-b",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "combined",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          }
+        ],
+        "steps": [
+          {
+            "inputs": [
+              "source-a"
+            ],
+            "outputs": [
+              "report-a"
+            ],
+            "step_id": "make-a"
+          },
+          {
+            "inputs": [
+              "source-b"
+            ],
+            "outputs": [
+              "report-b"
+            ],
+            "step_id": "make-b"
+          },
+          {
+            "inputs": [
+              "report-a",
+              "report-b"
+            ],
+            "outputs": [
+              "combined"
+            ],
+            "step_id": "combine"
+          }
+        ]
+      },
+      "input_sha256": "c479fd672b13df56950fd382cd117362c4c23d4b10cd8dda67574a545600d03a",
+      "node": {
+        "result": {
+          "actual_file_or_dataset_changed": false,
+          "actual_invalidation_verified": false,
+          "affected_dataset_ids": [
+            "combined",
+            "report-a"
+          ],
+          "affected_nonseed_dataset_ids": [
+            "combined",
+            "report-a"
+          ],
+          "combined_affected": [
+            {
+              "changed_ancestor_dataset_ids": [
+                "source-a"
+              ],
+              "dataset_id": "combined",
+              "multiple_changed_ancestors": false
+            },
+            {
+              "changed_ancestor_dataset_ids": [
+                "source-a"
+              ],
+              "dataset_id": "report-a",
+              "multiple_changed_ancestors": false
+            }
+          ],
+          "disconnected_dataset_ids": [],
+          "execution_performed": false,
+          "graph_claims_sha256": "39d9ec5b1ea9fc46b6d5bc5f3dadf6915b813d97f4cc6d3abad1662d6478550c",
+          "graph_counts": {
+            "cycle_witness_edges": 0,
+            "cyclic_components": 0,
+            "datasets": 5,
+            "declared_edges": 7,
+            "external_datasets": 2,
+            "external_producer_datasets": 0,
+            "generated_datasets": 3,
+            "known_edges": 7,
+            "missing_edges": 0,
+            "multiple_producer_datasets": 0,
+            "steps": 3,
+            "undeclared_producer_datasets": 0
+          },
+          "graph_integrity_valid": true,
+          "not_reached_nonseed_dataset_ids": [
+            "report-b",
+            "source-b"
+          ],
+          "per_change": [
+            {
+              "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9",
+              "before_sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91",
+              "downstream": [
+                {
+                  "dataset_id": "combined",
+                  "distance_edges": 4,
+                  "edge_roles": [
+                    "input",
+                    "output",
+                    "input",
+                    "output"
+                  ],
+                  "witness_nodes": [
+                    {
+                      "id": "source-a",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "make-a",
+                      "type": "step"
+                    },
+                    {
+                      "id": "report-a",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "combine",
+                      "type": "step"
+                    },
+                    {
+                      "id": "combined",
+                      "type": "dataset"
+                    }
+                  ]
+                },
+                {
+                  "dataset_id": "report-a",
+                  "distance_edges": 2,
+                  "edge_roles": [
+                    "input",
+                    "output"
+                  ],
+                  "witness_nodes": [
+                    {
+                      "id": "source-a",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "make-a",
+                      "type": "step"
+                    },
+                    {
+                      "id": "report-a",
+                      "type": "dataset"
+                    }
+                  ]
+                }
+              ],
+              "seed_dataset_id": "source-a"
+            }
+          ],
+          "schema": "pocket.lattice.l17-b.declared_lineage_impact.v1",
+          "scope": "supplied_valid_declared_metadata_only",
+          "seed_dataset_ids": [
+            "source-a"
+          ],
+          "source_completeness_verified": false,
+          "weakly_related_not_reached_dataset_ids": [
+            "report-b",
+            "source-b"
+          ],
+          "witness_nodes_total": 8
+        },
+        "status": "ok"
+      },
+      "parity": true,
+      "python": {
+        "result": {
+          "actual_file_or_dataset_changed": false,
+          "actual_invalidation_verified": false,
+          "affected_dataset_ids": [
+            "combined",
+            "report-a"
+          ],
+          "affected_nonseed_dataset_ids": [
+            "combined",
+            "report-a"
+          ],
+          "combined_affected": [
+            {
+              "changed_ancestor_dataset_ids": [
+                "source-a"
+              ],
+              "dataset_id": "combined",
+              "multiple_changed_ancestors": false
+            },
+            {
+              "changed_ancestor_dataset_ids": [
+                "source-a"
+              ],
+              "dataset_id": "report-a",
+              "multiple_changed_ancestors": false
+            }
+          ],
+          "disconnected_dataset_ids": [],
+          "execution_performed": false,
+          "graph_claims_sha256": "39d9ec5b1ea9fc46b6d5bc5f3dadf6915b813d97f4cc6d3abad1662d6478550c",
+          "graph_counts": {
+            "cycle_witness_edges": 0,
+            "cyclic_components": 0,
+            "datasets": 5,
+            "declared_edges": 7,
+            "external_datasets": 2,
+            "external_producer_datasets": 0,
+            "generated_datasets": 3,
+            "known_edges": 7,
+            "missing_edges": 0,
+            "multiple_producer_datasets": 0,
+            "steps": 3,
+            "undeclared_producer_datasets": 0
+          },
+          "graph_integrity_valid": true,
+          "not_reached_nonseed_dataset_ids": [
+            "report-b",
+            "source-b"
+          ],
+          "per_change": [
+            {
+              "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9",
+              "before_sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91",
+              "downstream": [
+                {
+                  "dataset_id": "combined",
+                  "distance_edges": 4,
+                  "edge_roles": [
+                    "input",
+                    "output",
+                    "input",
+                    "output"
+                  ],
+                  "witness_nodes": [
+                    {
+                      "id": "source-a",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "make-a",
+                      "type": "step"
+                    },
+                    {
+                      "id": "report-a",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "combine",
+                      "type": "step"
+                    },
+                    {
+                      "id": "combined",
+                      "type": "dataset"
+                    }
+                  ]
+                },
+                {
+                  "dataset_id": "report-a",
+                  "distance_edges": 2,
+                  "edge_roles": [
+                    "input",
+                    "output"
+                  ],
+                  "witness_nodes": [
+                    {
+                      "id": "source-a",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "make-a",
+                      "type": "step"
+                    },
+                    {
+                      "id": "report-a",
+                      "type": "dataset"
+                    }
+                  ]
+                }
+              ],
+              "seed_dataset_id": "source-a"
+            }
+          ],
+          "schema": "pocket.lattice.l17-b.declared_lineage_impact.v1",
+          "scope": "supplied_valid_declared_metadata_only",
+          "seed_dataset_ids": [
+            "source-a"
+          ],
+          "source_completeness_verified": false,
+          "weakly_related_not_reached_dataset_ids": [
+            "report-b",
+            "source-b"
+          ],
+          "witness_nodes_total": 8
+        },
+        "status": "ok"
+      },
+      "reused": true,
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "actual_invalidated": false,
+        "affected": [
+          "combined",
+          "report-a",
+          "report-b"
+        ],
+        "combined_ancestors": [
+          "source-a",
+          "source-b"
+        ],
+        "execution": false,
+        "not_reached": [],
+        "weak_only": []
+      },
+      "expected": {
+        "actual_invalidated": false,
+        "affected": [
+          "combined",
+          "report-a",
+          "report-b"
+        ],
+        "combined_ancestors": [
+          "source-a",
+          "source-b"
+        ],
+        "execution": false,
+        "not_reached": [],
+        "weak_only": []
+      },
+      "id": "both-content-equal-distinct-ids",
+      "input": {
+        "changes": [
+          {
+            "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9",
+            "before_sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91",
+            "dataset_id": "source-a"
+          },
+          {
+            "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9",
+            "before_sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91",
+            "dataset_id": "source-b"
+          }
+        ],
+        "datasets": [
+          {
+            "dataset_id": "source-a",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "source-b",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-a",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-b",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "combined",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          }
+        ],
+        "steps": [
+          {
+            "inputs": [
+              "source-a"
+            ],
+            "outputs": [
+              "report-a"
+            ],
+            "step_id": "make-a"
+          },
+          {
+            "inputs": [
+              "source-b"
+            ],
+            "outputs": [
+              "report-b"
+            ],
+            "step_id": "make-b"
+          },
+          {
+            "inputs": [
+              "report-a",
+              "report-b"
+            ],
+            "outputs": [
+              "combined"
+            ],
+            "step_id": "combine"
+          }
+        ]
+      },
+      "input_sha256": "607fc6978617b9a8fa53a7233397ddbd8d438ae71b73f698bf7d5c3660209185",
+      "node": {
+        "result": {
+          "actual_file_or_dataset_changed": false,
+          "actual_invalidation_verified": false,
+          "affected_dataset_ids": [
+            "combined",
+            "report-a",
+            "report-b"
+          ],
+          "affected_nonseed_dataset_ids": [
+            "combined",
+            "report-a",
+            "report-b"
+          ],
+          "combined_affected": [
+            {
+              "changed_ancestor_dataset_ids": [
+                "source-a",
+                "source-b"
+              ],
+              "dataset_id": "combined",
+              "multiple_changed_ancestors": true
+            },
+            {
+              "changed_ancestor_dataset_ids": [
+                "source-a"
+              ],
+              "dataset_id": "report-a",
+              "multiple_changed_ancestors": false
+            },
+            {
+              "changed_ancestor_dataset_ids": [
+                "source-b"
+              ],
+              "dataset_id": "report-b",
+              "multiple_changed_ancestors": false
+            }
+          ],
+          "disconnected_dataset_ids": [],
+          "execution_performed": false,
+          "graph_claims_sha256": "39d9ec5b1ea9fc46b6d5bc5f3dadf6915b813d97f4cc6d3abad1662d6478550c",
+          "graph_counts": {
+            "cycle_witness_edges": 0,
+            "cyclic_components": 0,
+            "datasets": 5,
+            "declared_edges": 7,
+            "external_datasets": 2,
+            "external_producer_datasets": 0,
+            "generated_datasets": 3,
+            "known_edges": 7,
+            "missing_edges": 0,
+            "multiple_producer_datasets": 0,
+            "steps": 3,
+            "undeclared_producer_datasets": 0
+          },
+          "graph_integrity_valid": true,
+          "not_reached_nonseed_dataset_ids": [],
+          "per_change": [
+            {
+              "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9",
+              "before_sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91",
+              "downstream": [
+                {
+                  "dataset_id": "combined",
+                  "distance_edges": 4,
+                  "edge_roles": [
+                    "input",
+                    "output",
+                    "input",
+                    "output"
+                  ],
+                  "witness_nodes": [
+                    {
+                      "id": "source-a",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "make-a",
+                      "type": "step"
+                    },
+                    {
+                      "id": "report-a",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "combine",
+                      "type": "step"
+                    },
+                    {
+                      "id": "combined",
+                      "type": "dataset"
+                    }
+                  ]
+                },
+                {
+                  "dataset_id": "report-a",
+                  "distance_edges": 2,
+                  "edge_roles": [
+                    "input",
+                    "output"
+                  ],
+                  "witness_nodes": [
+                    {
+                      "id": "source-a",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "make-a",
+                      "type": "step"
+                    },
+                    {
+                      "id": "report-a",
+                      "type": "dataset"
+                    }
+                  ]
+                }
+              ],
+              "seed_dataset_id": "source-a"
+            },
+            {
+              "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9",
+              "before_sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91",
+              "downstream": [
+                {
+                  "dataset_id": "combined",
+                  "distance_edges": 4,
+                  "edge_roles": [
+                    "input",
+                    "output",
+                    "input",
+                    "output"
+                  ],
+                  "witness_nodes": [
+                    {
+                      "id": "source-b",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "make-b",
+                      "type": "step"
+                    },
+                    {
+                      "id": "report-b",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "combine",
+                      "type": "step"
+                    },
+                    {
+                      "id": "combined",
+                      "type": "dataset"
+                    }
+                  ]
+                },
+                {
+                  "dataset_id": "report-b",
+                  "distance_edges": 2,
+                  "edge_roles": [
+                    "input",
+                    "output"
+                  ],
+                  "witness_nodes": [
+                    {
+                      "id": "source-b",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "make-b",
+                      "type": "step"
+                    },
+                    {
+                      "id": "report-b",
+                      "type": "dataset"
+                    }
+                  ]
+                }
+              ],
+              "seed_dataset_id": "source-b"
+            }
+          ],
+          "schema": "pocket.lattice.l17-b.declared_lineage_impact.v1",
+          "scope": "supplied_valid_declared_metadata_only",
+          "seed_dataset_ids": [
+            "source-a",
+            "source-b"
+          ],
+          "source_completeness_verified": false,
+          "weakly_related_not_reached_dataset_ids": [],
+          "witness_nodes_total": 16
+        },
+        "status": "ok"
+      },
+      "parity": true,
+      "python": {
+        "result": {
+          "actual_file_or_dataset_changed": false,
+          "actual_invalidation_verified": false,
+          "affected_dataset_ids": [
+            "combined",
+            "report-a",
+            "report-b"
+          ],
+          "affected_nonseed_dataset_ids": [
+            "combined",
+            "report-a",
+            "report-b"
+          ],
+          "combined_affected": [
+            {
+              "changed_ancestor_dataset_ids": [
+                "source-a",
+                "source-b"
+              ],
+              "dataset_id": "combined",
+              "multiple_changed_ancestors": true
+            },
+            {
+              "changed_ancestor_dataset_ids": [
+                "source-a"
+              ],
+              "dataset_id": "report-a",
+              "multiple_changed_ancestors": false
+            },
+            {
+              "changed_ancestor_dataset_ids": [
+                "source-b"
+              ],
+              "dataset_id": "report-b",
+              "multiple_changed_ancestors": false
+            }
+          ],
+          "disconnected_dataset_ids": [],
+          "execution_performed": false,
+          "graph_claims_sha256": "39d9ec5b1ea9fc46b6d5bc5f3dadf6915b813d97f4cc6d3abad1662d6478550c",
+          "graph_counts": {
+            "cycle_witness_edges": 0,
+            "cyclic_components": 0,
+            "datasets": 5,
+            "declared_edges": 7,
+            "external_datasets": 2,
+            "external_producer_datasets": 0,
+            "generated_datasets": 3,
+            "known_edges": 7,
+            "missing_edges": 0,
+            "multiple_producer_datasets": 0,
+            "steps": 3,
+            "undeclared_producer_datasets": 0
+          },
+          "graph_integrity_valid": true,
+          "not_reached_nonseed_dataset_ids": [],
+          "per_change": [
+            {
+              "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9",
+              "before_sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91",
+              "downstream": [
+                {
+                  "dataset_id": "combined",
+                  "distance_edges": 4,
+                  "edge_roles": [
+                    "input",
+                    "output",
+                    "input",
+                    "output"
+                  ],
+                  "witness_nodes": [
+                    {
+                      "id": "source-a",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "make-a",
+                      "type": "step"
+                    },
+                    {
+                      "id": "report-a",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "combine",
+                      "type": "step"
+                    },
+                    {
+                      "id": "combined",
+                      "type": "dataset"
+                    }
+                  ]
+                },
+                {
+                  "dataset_id": "report-a",
+                  "distance_edges": 2,
+                  "edge_roles": [
+                    "input",
+                    "output"
+                  ],
+                  "witness_nodes": [
+                    {
+                      "id": "source-a",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "make-a",
+                      "type": "step"
+                    },
+                    {
+                      "id": "report-a",
+                      "type": "dataset"
+                    }
+                  ]
+                }
+              ],
+              "seed_dataset_id": "source-a"
+            },
+            {
+              "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9",
+              "before_sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91",
+              "downstream": [
+                {
+                  "dataset_id": "combined",
+                  "distance_edges": 4,
+                  "edge_roles": [
+                    "input",
+                    "output",
+                    "input",
+                    "output"
+                  ],
+                  "witness_nodes": [
+                    {
+                      "id": "source-b",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "make-b",
+                      "type": "step"
+                    },
+                    {
+                      "id": "report-b",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "combine",
+                      "type": "step"
+                    },
+                    {
+                      "id": "combined",
+                      "type": "dataset"
+                    }
+                  ]
+                },
+                {
+                  "dataset_id": "report-b",
+                  "distance_edges": 2,
+                  "edge_roles": [
+                    "input",
+                    "output"
+                  ],
+                  "witness_nodes": [
+                    {
+                      "id": "source-b",
+                      "type": "dataset"
+                    },
+                    {
+                      "id": "make-b",
+                      "type": "step"
+                    },
+                    {
+                      "id": "report-b",
+                      "type": "dataset"
+                    }
+                  ]
+                }
+              ],
+              "seed_dataset_id": "source-b"
+            }
+          ],
+          "schema": "pocket.lattice.l17-b.declared_lineage_impact.v1",
+          "scope": "supplied_valid_declared_metadata_only",
+          "seed_dataset_ids": [
+            "source-a",
+            "source-b"
+          ],
+          "source_completeness_verified": false,
+          "weakly_related_not_reached_dataset_ids": [],
+          "witness_nodes_total": 16
+        },
+        "status": "ok"
+      },
+      "reused": true,
+      "status": "pass"
+    },
+    {
+      "actual": "invalid_input",
+      "expected": "invalid_input",
+      "id": "stale-prior-content-digest",
+      "input": {
+        "changes": [
+          {
+            "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9",
+            "before_sha256": "a03f2386ae06b21109577020844df367857b72c2fcce384c1896fed98a89c82b",
+            "dataset_id": "source-a"
+          }
+        ],
+        "datasets": [
+          {
+            "dataset_id": "source-a",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "source-b",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-a",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-b",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "combined",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          }
+        ],
+        "steps": [
+          {
+            "inputs": [
+              "source-a"
+            ],
+            "outputs": [
+              "report-a"
+            ],
+            "step_id": "make-a"
+          },
+          {
+            "inputs": [
+              "source-b"
+            ],
+            "outputs": [
+              "report-b"
+            ],
+            "step_id": "make-b"
+          },
+          {
+            "inputs": [
+              "report-a",
+              "report-b"
+            ],
+            "outputs": [
+              "combined"
+            ],
+            "step_id": "combine"
+          }
+        ]
+      },
+      "input_sha256": "50fb51124071fb0099651ad0c6cf66421c5cb5fa42adee1d65eafcf9f9da8636",
+      "node": {
+        "status": "invalid_input"
+      },
+      "parity": true,
+      "python": {
+        "status": "invalid_input"
+      },
+      "reused": true,
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid_graph",
+      "expected": "invalid_graph",
+      "id": "missing-source-declaration",
+      "input": {
+        "changes": [
+          {
+            "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9",
+            "before_sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91",
+            "dataset_id": "source-a"
+          }
+        ],
+        "datasets": [
+          {
+            "dataset_id": "source-a",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "source-b",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-a",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-b",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "combined",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          }
+        ],
+        "steps": [
+          {
+            "inputs": [
+              "source-a"
+            ],
+            "outputs": [
+              "report-a"
+            ],
+            "step_id": "make-a"
+          },
+          {
+            "inputs": [
+              "source-b"
+            ],
+            "outputs": [
+              "report-b"
+            ],
+            "step_id": "make-b"
+          },
+          {
+            "inputs": [
+              "report-a",
+              "report-b"
+            ],
+            "outputs": [
+              "combined"
+            ],
+            "step_id": "combine"
+          },
+          {
+            "inputs": [
+              "undeclared"
+            ],
+            "outputs": [],
+            "step_id": "phantom"
+          }
+        ]
+      },
+      "input_sha256": "890df25815453694f5503a909f5ebc364732813639e020af1bc31134be8c05b6",
+      "node": {
+        "status": "invalid_graph"
+      },
+      "parity": true,
+      "python": {
+        "status": "invalid_graph"
+      },
+      "reused": true,
+      "status": "refused_as_expected"
+    }
+  ],
+  "grade": "actual isolated",
+  "limitations": "Reused independent S11 identity oracle, full direct Python/Node result equality, no browser, graph execution, actual invalidation or native registration.",
+  "negative_control": {
+    "detected": true,
+    "wrong_sibling_included": "report-b"
+  },
+  "new_unique_cases": 0,
+  "runtime": {
+    "node": "v24.24.0",
+    "python": "3.12.16"
+  },
+  "sources": [
+    {
+      "path": "portable_lattice/l17/js-impact/lineage.mjs",
+      "ref": "16df6785e58a709d223b56620539167fe2841854",
+      "sha256": "306f64f407d8d22b4cf61fd13887022f9243869b7176ba32b460167b02d9dc97"
+    },
+    {
+      "path": "portable_lattice/l17/impact/lineage_impact.py",
+      "ref": "378fc74e173993bc54c6d17351f5d4e5d4f8d065",
+      "sha256": "f644742f2a0300cd4009fb9fd6148326689aaff7714f09ef7b24911cab0c6740"
+    },
+    {
+      "path": "portable_lattice/l17/provenance_dag.py",
+      "ref": "378fc74e173993bc54c6d17351f5d4e5d4f8d065",
+      "sha256": "ae966054e98e7fceaee2b89630af0ea2c84164eec0397fdefc7c7ad7778289a6"
+    },
+    {
+      "path": "evidence/saffron/s11/lineage-identity-result.json",
+      "ref": "95f555e605643ac58ed4497048c2310d12dc2508",
+      "sha256": "12145260cdd3290fdfdefd69594a98cee9bb7fa583b14a1a48e2ce6f08c78957"
+    }
+  ]
+}
