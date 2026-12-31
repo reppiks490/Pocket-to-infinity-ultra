@@ -1,0 +1,51 @@
+{
+  "baseline_main": "2e89624e4866a340f5280d220dfc602ffef7d58e",
+  "claim": "https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8253300534",
+  "dependency": {
+    "activation_guard": "literal fixed sibling, length+SHA before compile exact same bytes",
+    "blob": "a7d0f73e66c06206987357a5f4493b047e4a4299",
+    "path": "portable_lattice/l09/interval_ledger.py",
+    "sha256": "8df39a633a64d242854058cd0f004b2c0f708e3bd6f6c40b4a55ea3da1b98309",
+    "size": 6380,
+    "source_zip_sha256": "1a49f16ee44e2aca5912526292560c82b203e1bfe5e1e2a4d91d156b58484f69"
+  },
+  "files": {
+    "portable_lattice/l09/capacity-envelope/README.md": "a479cee05dde2f8637ee410c4729f409c52dd57ab3f859d0a5b20c7801c25d1f",
+    "portable_lattice/l09/capacity-envelope/envelope.py": "787855d000eb5aae2b61aef1f2a330a9ea8aa6397724c2bb4cf3898d1d9eeb89",
+    "portable_lattice/l09/capacity-envelope/example.expected.json": "12f5cc41437c77efc258c154a9437299926e015718f9bee2885c654368f488e8",
+    "portable_lattice/l09/capacity-envelope/example.json": "7b277be5092aa7247775146f1fd6b52cbe9a0d01deb2e722f72461e4c2b3a01f",
+    "portable_lattice/l09/capacity-envelope/test_envelope.py": "cd9ed5ae7eb1434cd7c1ebdd3cd24e597cf387b277f14c513f4d1875676a2d08",
+    "portable_lattice/l09/interval_ledger.py": "8df39a633a64d242854058cd0f004b2c0f708e3bd6f6c40b4a55ea3da1b98309"
+  },
+  "limitations": [
+    "synthetic supplied declared bounds only",
+    "unknown coverage separately excluded",
+    "sharp individual extrema under independent per-span bounds, not joint attainability",
+    "caller duration units not UTC seconds",
+    "no measurement/actual completeness/resource allocation/native runtime/deploy"
+  ],
+  "limits": {
+    "capacity_spans": 2000,
+    "demand_rows": 2000,
+    "max_weight_or_capacity": 2147483647,
+    "output_bytes": 8388608,
+    "raw_and_canonical_input_bytes": 1048576,
+    "signed_endpoint_max": 2147483647,
+    "signed_endpoint_min": -2147483648
+  },
+  "parent_pr125": "a08d001a4f88c12ffb88df636b8b1445bbef5b37",
+  "schema": "pocket.lattice.l09.capacity_envelope.source.v1",
+  "verification": {
+    "actual_cli_invalid_mutations": 14,
+    "actual_cli_transport_refusals": 5,
+    "actual_dependency_gate_controls": 4,
+    "actual_legacy_root_cli_projection": 1,
+    "exact_cli_fixture": 1,
+    "methods": 9,
+    "opposing_extrema_falsifier": true,
+    "positive_max_capacity_spans": 2000,
+    "positive_max_demand_rows": 2000,
+    "positive_max_raw_wire_bytes": 1048576,
+    "seeded_fraction_exhaustive_assignments": 120
+  }
+}
