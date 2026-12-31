@@ -1,0 +1,123 @@
+{
+  "target_commit": "daefae5d82e2f06337748607a132e0c2f0482b16",
+  "target_sha256": "fd00aca0246614c3470b5fbd2e352e7eed649ccc3edde78c13252dd27df277fb",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "scope": "fixed RTF text grammar only; not general document parser or rendered validation",
+  "cases": [
+    {
+      "id": "mixed-text",
+      "args": {
+        "recipient": "\u00c9va",
+        "sender": "\u6797",
+        "address": "10 Cedar Way\r\nSuite B",
+        "body": [
+          "R\u00e9sum\u00e9 {draft} \\ notes",
+          "e\u0301, \ud83d\udc69\u200d\ud83d\udd2c, \u6771\u4eac, \u05e9\u05dc\u05d5\u05dd",
+          "line one\r\nline two"
+        ]
+      },
+      "expected": {
+        "text": "10 Cedar Way\nSuite B\nDear \u00c9va,\nR\u00e9sum\u00e9 {draft} \\ notes\ne\u0301, \ud83d\udc69\u200d\ud83d\udd2c, \u6771\u4eac, \u05e9\u05dc\u05d5\u05dd\nline one\nline two\nSincerely,\n\u6797",
+        "filename": "letter.rtf",
+        "mime": "application/rtf",
+        "paragraphs": 3,
+        "recipient": "\u00c9va",
+        "integrity": true
+      },
+      "actual": {
+        "text": "10 Cedar Way\nSuite B\nDear \u00c9va,\nR\u00e9sum\u00e9 {draft} \\ notes\ne\u0301, \ud83d\udc69\u200d\ud83d\udd2c, \u6771\u4eac, \u05e9\u05dc\u05d5\u05dd\nline one\nline two\nSincerely,\n\u6797",
+        "filename": "letter.rtf",
+        "mime": "application/rtf",
+        "paragraphs": 3,
+        "recipient": "\u00c9va",
+        "integrity": true
+      },
+      "bytes": 296,
+      "artifact_sha256": "9e640a673cf3c3d15dedaccc01a78f7330db3d4b8f7ae8105c175c6a081c6c48",
+      "pass_": true
+    },
+    {
+      "id": "plain-letter",
+      "args": {
+        "recipient": "Reader",
+        "sender": "Writer",
+        "address": "",
+        "body": [
+          "First.",
+          "Second."
+        ]
+      },
+      "expected": {
+        "text": "Dear Reader,\nFirst.\nSecond.\nSincerely,\nWriter",
+        "filename": "letter.rtf",
+        "mime": "application/rtf",
+        "paragraphs": 2,
+        "recipient": "Reader",
+        "integrity": true
+      },
+      "actual": {
+        "text": "Dear Reader,\nFirst.\nSecond.\nSincerely,\nWriter",
+        "filename": "letter.rtf",
+        "mime": "application/rtf",
+        "paragraphs": 2,
+        "recipient": "Reader",
+        "integrity": true
+      },
+      "bytes": 115,
+      "artifact_sha256": "a69d98c82d92978fd622bba1d5c5176242e96515074d3e07da3f180af8b2ccde",
+      "pass_": true
+    },
+    {
+      "id": "truncated-envelope",
+      "scope": "restricted recognizer only",
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    },
+    {
+      "id": "truncated-unicode",
+      "scope": "restricted recognizer only",
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    },
+    {
+      "id": "unpaired-unit",
+      "scope": "restricted recognizer only",
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    },
+    {
+      "id": "blank-body",
+      "scope": "generator wrapper",
+      "args": {
+        "recipient": "A",
+        "sender": "B",
+        "address": "",
+        "body": [
+          " "
+        ]
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    },
+    {
+      "id": "recipient-newline",
+      "scope": "generator wrapper",
+      "args": {
+        "recipient": "A\nB",
+        "sender": "C",
+        "address": "",
+        "body": [
+          "Text"
+        ]
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    }
+  ],
+  "passed": 7
+}
