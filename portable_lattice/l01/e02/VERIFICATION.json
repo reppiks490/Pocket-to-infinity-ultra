@@ -1,0 +1,46 @@
+{
+  "base_sha": "daefae5d82e2f06337748607a132e0c2f0482b16",
+  "claim": "https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8244031983",
+  "commands": [
+    {
+      "command": "python3 -B -m unittest -v portable_lattice.l01.e02.test_quality_handoff",
+      "exit_code": 1,
+      "observed": "ModuleNotFoundError: No module named portable_lattice.l01.e02.quality_handoff",
+      "phase": "red"
+    },
+    {
+      "command": "python3 -B -m unittest -v portable_lattice.l01.e02.test_quality_handoff",
+      "exit_code": 0,
+      "phase": "green",
+      "tests": 11,
+      "transcript": "test-transcript.txt"
+    },
+    {
+      "command": "python3 -B -m portable_lattice.l01.e02.quality_handoff < portable_lattice/l01/e02/example.json > portable_lattice/l01/e02/example.expected.json",
+      "exit_code": 0
+    }
+  ],
+  "example_output": {
+    "path": "portable_lattice/l01/e02/example.expected.json",
+    "sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+    "size": 12535
+  },
+  "inputs": "synthetic",
+  "limitations": [
+    "no registry binding",
+    "no deployment",
+    "no source completeness or declared type validity",
+    "standalone source extraction"
+  ],
+  "manifest": {
+    "path": "portable_lattice/l01/e02/MANIFEST.json",
+    "sha256": "d748a651501035d44fca2b5b1f32522b50f54a7716b6f7231b5f697051b983b4",
+    "size": 2423
+  },
+  "mission": "E02",
+  "origin_zip_sha256": "795ad8e306314420bcdf122aa1f988ca008cf1360b34a767742daad5c772ba4f",
+  "python": "3.12.16",
+  "schema": "pocket.lattice.verification.v1",
+  "scope": "fixed offline pipeline executing five exact reviewed modules with seven stage receipts",
+  "team": "Lattice"
+}
