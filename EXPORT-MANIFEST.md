@@ -124,3 +124,15 @@ Invocable 2,310 (post-U4; U5 in flight). Archive body: 501/501 chunks linked in 
 - Delta 2026-12-30: 55MB, 2 chunks linked ACCESS.md, expire 2027-01-01 21:17-21:21 UTC, sha256 32e1c8ea...bca9.
 - Only-on-VM accounted: frontier/reference bytes post-snapshot (manifests in git), activated venvs (rebuildable pinned), catalog.sqlite current (in delta), snapshots/parts50 25G (same as linked chunks).
 - Excluded: secrets none; binary/large = archive links.
+
+## UPDATE 2026-12-30 full-delta entirety completion
+Owner order: every fucking thing, no remainder. Full-delta archive
+full-delta-20261230T214330Z: 20GB, 404/404 chunks linked in ACCESS.md,
+whole sha256 2274cd4eda06954f4d223e0e66b5eada3f0db1b43baf7905c53188004dc44292,
+zstd verified, catalog 16,400 records at snapshot (U5 flips after timestamp
+may add invocable flips; catalog copy is consistent backup).
+Scope: all post-Dec29-snapshot download bytes + whole small trees.
+Dec29 501 chunks + full-delta 404 chunks = entirety.
+Only-on-VM: activated venvs only (rebuildable from pins in archive).
+Local parts50 duplicate deleted (chunks live at ACCESS links).
+Links expire 2027-01-01/02 UTC; T-001 Releases move still required.
