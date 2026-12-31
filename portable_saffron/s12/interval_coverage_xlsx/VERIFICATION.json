@@ -1,0 +1,49 @@
+{
+  "source_refs": [
+    "125c6d1333069968f91c420767b32084056c4645",
+    "5d8ab1cc7aaea49baebf9ce1e333da49d57e6b02"
+  ],
+  "pins": [
+    {
+      "name": "interval_coverage_xlsx.py",
+      "sha256": "119566a63f57541035e196cb50609a804d268c682167520e3adb189269d612e5"
+    },
+    {
+      "name": "interval_coverage_csv.py",
+      "sha256": "8d08a703c30bea978f0d8bb143bf7ccdfca080f06c74763006508c9f16dcb224"
+    },
+    {
+      "name": "depth_coverage.py",
+      "sha256": "71a9a1ed3686c7e4332904eacac04a11abba0abf7813e590b7ad1490fbb6dd25"
+    },
+    {
+      "name": "interval_depth_ledger.py",
+      "sha256": "9c6132721778cf11f5620a1401d04a96a5f5ec1161b8b8aa154e818fad7c93c9"
+    },
+    {
+      "name": "literal_typed_xlsx.py",
+      "sha256": "e07fb6532ac83e4d7e55ab0712720123cab11009db8242392dca9d7b87130226"
+    },
+    {
+      "name": "test_interval_xlsx.py",
+      "sha256": "18c4672a2b8ab88b2be43c41a35561b0af958961fa5c0b40b89658dc6d23be1a"
+    },
+    {
+      "name": "example.json",
+      "sha256": "68bbb2f4bf1171fcd6662e3c526c87760073791a86a1fdde6d14eb30e0668e52"
+    },
+    {
+      "name": "example.manifest.json",
+      "sha256": "ee236f13306e63967d5166ad5f501d0b0896742727248ef5a4c4ddf6cf97898d"
+    }
+  ],
+  "runtime": "Python 3.12.16",
+  "red": "2 bad ZIP errors and 1 missing refusal failure from empty stub",
+  "green": "3 tests passed; 1-part worked example, 17 parts max with 34 last rows; every literal value and type grid compared to CSV independently, original sorted records restored, archive/member hashes and CRC verified, 3 invalid requests refused",
+  "example_zip_sha256": "3f92cea63144a61a19b102a4e8b71f4bb0caa221d983f7acc6472b74bf76ecdb",
+  "commands": [
+    "python3 -m unittest test_interval_xlsx.py",
+    "python3 interval_coverage_xlsx.py < example.json > example-workbooks.zip"
+  ],
+  "limitations": "Direct generated literal XLSX/XML readback only; actual spreadsheet app, physical clean machine, installed host and live data unverified."
+}
