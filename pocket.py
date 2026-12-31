@@ -2,6 +2,7 @@
 """Pocket ULTRA. Read-only catalog, approved smoke entrypoints and first-party offline calculations."""
 import argparse
 from collections import Counter
+from decimal import Decimal, InvalidOperation
 import json
 import math
 import os
@@ -150,7 +151,20 @@ def strict_bridge_json(data):
             data = data.decode("utf-8", errors="strict")
         except UnicodeError:
             raise Refusal("INVALID_RESPONSE", "Bridge response must be UTF-8.") from None
-    value = json.loads(data, object_pairs_hook=unique, parse_constant=constant)
+    def finite_decimal(raw):
+        # Validate the literal before binary float conversion can silently
+        # collapse a different value into an apparently matching receipt.
+        # This is decimal display-roundtrip identity, not exact binary math.
+        try:
+            number = float(raw)
+            if math.isfinite(number) and Decimal(raw) == Decimal(str(number)):
+                return number
+        except (InvalidOperation, ValueError, OverflowError):
+            pass
+        raise Refusal("INVALID_RESPONSE", "Bridge JSON number is nonfinite or loses decimal precision.", 4)
+
+    value = json.loads(data, object_pairs_hook=unique, parse_constant=constant,
+                       parse_float=finite_decimal)
     try:
         validate_bridge_data(value)
         json.dumps(value, allow_nan=False)
