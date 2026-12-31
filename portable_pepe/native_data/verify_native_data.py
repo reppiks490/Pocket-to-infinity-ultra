@@ -22,7 +22,7 @@ def local(p,i,name,args):
  return json.loads(r["result"]["content"][0]["text"])
 with tempfile.TemporaryDirectory() as work:
  names={x["name"] for x in json.loads(run("list").stdout)}
- assert names=={"math.rational_dot_exact","data.header_paths","data.restore_headers","data.observed_schema_drift"}
+ assert names=={"math.rational_dot_exact","data.header_paths","data.restore_headers","data.observed_schema_drift","data.reorder_columns","text.glossary_concordance","media.silent_shot_cues","text.split_line_endings","text.restore_line_endings"}
  positive=0;negative=0
  cases=[("math.rational_dot_exact",{"left":[["1","3"],["2","5"]],"right":[["3","4"],["5","2"]]}),
  ("data.header_paths",{"headers":[["é",None,"e\u0301","",None],["Q1","Q1","Q2","Q3","Q4"]],"policy":"carry_horizontal_missing"}),
@@ -63,4 +63,4 @@ with tempfile.TemporaryDirectory() as work:
   assert json.loads(p.stdout.readline())["error"]["code"]==-32700;negative+=1
   assert get_rpc(p,202,"unknown")["error"]["code"]==-32601;negative+=1
   p.stdin.close();assert p.wait(timeout=10)==0
- print(json.dumps({"four_fixed_native_methods":len(names),"cli_mcp_positive_cases":positive,"negative_cases":negative,"runtime":sys.version.split()[0],"no_dependencies":True}))
+ print(json.dumps({"fixed_native_methods":len(names),"cli_mcp_positive_cases":positive,"negative_cases":negative,"runtime":sys.version.split()[0],"no_dependencies":True}))
