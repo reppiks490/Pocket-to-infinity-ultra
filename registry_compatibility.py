@@ -25,6 +25,7 @@ def compare_compatibility(files):
     stages=[]
     route_stages=[]
     reference_stages=[]
+    reference_metadata_stages=[]
     route_rows=0
     reference_rows=0
     review=observed["status"]!="OBSERVED_BINDINGS_CONTINUOUS"
@@ -41,6 +42,7 @@ def compare_compatibility(files):
             review=True
             route_stages.append(("STRUCTURE_UNVERIFIED",None))
             reference_stages.append(("STRUCTURE_UNVERIFIED",None))
+            reference_metadata_stages.append(("STRUCTURE_UNVERIFIED",None))
         else:
             structure.require(result["snapshot_sha256"]==receipt["sha256"] and
                               result["snapshot_bytes"]==receipt["bytes"],
@@ -61,6 +63,7 @@ def compare_compatibility(files):
                 reference_rows+=len(reference[1])
                 structure.require(reference_rows<=history.MAX_HISTORY_RECORDS,"reference membership history row budget exceeded")
             reference_stages.append(reference)
+            reference_metadata_stages.append(route.read_reference_metadata(path,before))
         stages.append(stage)
     try:
         structure.require(all(structure.snapshot(path)==before for path,before in zip(paths,initial)),
@@ -88,8 +91,10 @@ def compare_compatibility(files):
     review |= bool(route_history["status"]=="REVIEW" or route_history["invalid_or_refused_stages"])
     reference_history=route.compare_reference_membership(reference_stages)
     review |= bool(reference_history["status"]=="REVIEW" or reference_history["invalid_or_refused_stages"])
+    reference_metadata_history=route.compare_reference_metadata(reference_metadata_stages)
+    review |= bool(reference_metadata_history["status"]=="REVIEW" or reference_metadata_history["invalid_or_refused_stages"])
     return {"schema_version":1,"status":"REVIEW" if review else "OBSERVED_STRUCTURE_AND_HISTORY_CHECKED",
-            "stages":stages,"schema_history":schema_history,"route_metadata_history":route_history,"reference_membership_history":reference_history,"observed_history_status":observed["status"],
+            "stages":stages,"schema_history":schema_history,"route_metadata_history":route_history,"reference_membership_history":reference_history,"reference_metadata_history":reference_metadata_history,"observed_history_status":observed["status"],
             "observed_history_counts":observed["counts"],
             "scope":"supplied_observed_snapshots_only","chronology_authenticated":False,
             "execution_authorized":False,"cross_snapshot_invocation_authorized":False}

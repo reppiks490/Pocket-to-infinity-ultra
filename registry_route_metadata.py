@@ -10,6 +10,7 @@ import sqlite3
 import registry_audit as structure
 
 FIELDS=("invoke_status","installed_path","entrypoint","blocker")
+REFERENCE_FIELDS=("class","installed_status")
 MAX_ROWS=100_000
 MAX_FIELD_BYTES=4096
 MAX_TOTAL_BYTES=16*1024*1024
@@ -21,6 +22,20 @@ def _unchanged(path,expected):
         raise structure.AuditRefusal("snapshot changed across metadata read") from None
 
 def read_route_metadata(path,expected):
+    return _read_metadata(path,expected,reference=False)
+
+
+def read_reference_metadata(path,expected):
+    # These are stored strings only, never proof of installation or license.
+    return _read_metadata(path,expected,reference=True)
+
+
+def _read_metadata(path,expected,*,reference):
+    # Fixed first-party identifiers; no SQL constructed from catalog data.
+    table,fields,pragma,query = (("ref_install",REFERENCE_FIELDS,
+        "PRAGMA main.table_xinfo(ref_install)","SELECT idx,class,installed_status FROM ref_install LIMIT ?")
+        if reference else ("invoke_registry",FIELDS,
+        "PRAGMA main.table_xinfo(invoke_registry)","SELECT idx,invoke_status,installed_path,entrypoint,blocker FROM invoke_registry LIMIT ?"))
     _unchanged(path,expected)
     try:
         with closing(sqlite3.connect(path.as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
@@ -30,14 +45,14 @@ def read_route_metadata(path,expected):
             db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,16*1024*1024)
             budget=iter(range(1000))
             db.set_progress_handler(lambda:next(budget,None) is None,50000)
-            if db.execute("SELECT type FROM pragma_table_list WHERE schema='main' AND name='invoke_registry'").fetchone()!=("table",):
+            if db.execute("SELECT type FROM pragma_table_list WHERE schema='main' AND name=?",(table,)).fetchone()!=("table",):
                 return "STRUCTURE_UNVERIFIED",None
-            ordinary={r[1] for r in db.execute("PRAGMA main.table_xinfo(invoke_registry)") if r[6]==0}
-            if not {"idx",*FIELDS}<=ordinary:
+            ordinary={r[1] for r in db.execute(pragma) if r[6]==0}
+            if not {"idx",*fields}<=ordinary:
                 return "MISSING_ORDINARY_FIELDS",None
             rows={};total=0
             # Fixed reviewed identifiers only; no dynamic SQL from snapshot.
-            for idx,*values in db.execute("SELECT idx,invoke_status,installed_path,entrypoint,blocker FROM invoke_registry LIMIT ?",(MAX_ROWS+1,)):
+            for idx,*values in db.execute(query,(MAX_ROWS+1,)):
                 if type(idx) is not int or idx<0 or idx in rows or len(rows)>=MAX_ROWS:
                     return "INVALID_OR_BOUNDED_METADATA",None
                 digests=[]
@@ -57,8 +72,8 @@ def read_route_metadata(path,expected):
     finally:
         _unchanged(path,expected)
 
-def compare_metadata(stages):
-    field_ids={field:set() for field in FIELDS}
+def compare_metadata(stages,*,fields=FIELDS,scope="four_explicit_stored_route_metadata_fields_only"):
+    field_ids={field:set() for field in fields}
     changed=set();added=set();removed=set();transitions=0
     for (_,a),(_,b) in zip(stages,stages[1:]):
         if a is None or b is None:continue
@@ -68,7 +83,7 @@ def compare_metadata(stages):
         for idx in a.keys()&b.keys():
             if a[idx]!=b[idx]:
                 touched=True;changed.add(idx)
-                for field,x,y in zip(FIELDS,a[idx],b[idx]):
+                for field,x,y in zip(fields,a[idx],b[idx]):
                     if x!=y:field_ids[field].add(idx)
         transitions+=bool(new or gone or touched)
     # A verified route may disappear from a verified copy or be hidden by
@@ -78,7 +93,7 @@ def compare_metadata(stages):
     last_verified_stage=-1
     gap_changed=set()
     gap_after_absence=set()
-    gap_field_ids={field:set() for field in FIELDS}
+    gap_field_ids={field:set() for field in fields}
     for stage,(_,rows) in enumerate(stages):
         if rows is None:
             continue
@@ -89,7 +104,7 @@ def compare_metadata(stages):
                     gap_changed.add(idx)
                     if previous_stage<last_verified_stage:
                         gap_after_absence.add(idx)
-                    for field,x,y in zip(FIELDS,previous_values,values):
+                    for field,x,y in zip(fields,previous_values,values):
                         if x!=y:gap_field_ids[field].add(idx)
             last_seen[idx]=(stage,values)
         last_verified_stage=stage
@@ -112,19 +127,19 @@ def compare_metadata(stages):
     restored=sum(idx in first and idx in last and first[idx]==last[idx] for idx in changed) if first is not None and last is not None else 0
     unverified=sum(rows is None for _,rows in stages)
     invalid=sum(status in ("INVALID_OR_BOUNDED_METADATA","READ_REFUSED") for status,_ in stages)
-    return {"scope":"four_explicit_stored_route_metadata_fields_only",
+    return {"scope":scope,
             "status":"REVIEW" if transitions or gap_changed or gap_membership_observations else "UNVERIFIED" if unverified else "OBSERVED_METADATA_UNCHANGED",
             "stage_statuses":[status for status,_ in stages],
             "unverified_stages":unverified,"invalid_or_refused_stages":invalid,
             "changed_observed_transitions":transitions,"changed_distinct_ids":len(changed),
             "added_route_ids":len(added),"removed_route_ids":len(removed),
-            "field_changed_ids":{field:len(field_ids[field]) for field in FIELDS},
+            "field_changed_ids":{field:len(field_ids[field]) for field in fields},
             "endpoint_restored_after_change_ids":restored,"counts_may_overlap":True,
             "nonadjacent_metadata":{
                 "scope":"consecutive_observations_of_id_across_one_or_more_intervening_stages",
                 "changed_distinct_ids":len(gap_changed),
                 "after_verified_absence_changed_ids":len(gap_after_absence),
-                "field_changed_ids":{field:len(gap_field_ids[field]) for field in FIELDS},
+                "field_changed_ids":{field:len(gap_field_ids[field]) for field in fields},
                 "endpoint_restored_after_change_ids":gap_restored,
                 "counts_may_overlap":True,"intervening_values_inferred":False},
             "nonadjacent_route_membership":{
@@ -192,3 +207,10 @@ def compare_reference_membership(stages):
             "endpoint_restored_membership_ids":restored,"counts_may_overlap":True,
             "intervening_membership_inferred":False,"chronology_authenticated":False,
             "installation_verified":False,"execution_authorized":False}
+
+
+
+def compare_reference_metadata(stages):
+    result=compare_metadata(stages,fields=REFERENCE_FIELDS,scope="two_explicit_stored_reference_metadata_fields_only")
+    result["installation_verified"]=False
+    return result
