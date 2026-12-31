@@ -1,0 +1,403 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "heading_locations": [
+          {
+            "heading": "Caf\u00e9",
+            "line": 1,
+            "page": 1
+          },
+          {
+            "heading": "Notes",
+            "line": 1,
+            "page": 2
+          }
+        ],
+        "pages": [
+          [
+            "Caf\u00e9",
+            "|Item|Qty|",
+            "|A|0|"
+          ],
+          [
+            "Notes",
+            "\u00e9",
+            "\ud83d\udc69\u200d\ud83d\udcbb"
+          ]
+        ],
+        "scope": "prewrapped logical lines; not physical print measurement",
+        "text": "Caf\u00e9\n|Item|Qty|\n|A|0|\fNotes\n\u00e9\n\ud83d\udc69\u200d\ud83d\udcbb"
+      },
+      "expected": {
+        "heading_locations": [
+          {
+            "heading": "Caf\u00e9",
+            "line": 1,
+            "page": 1
+          },
+          {
+            "heading": "Notes",
+            "line": 1,
+            "page": 2
+          }
+        ],
+        "pages": [
+          [
+            "Caf\u00e9",
+            "|Item|Qty|",
+            "|A|0|"
+          ],
+          [
+            "Notes",
+            "\u00e9",
+            "\ud83d\udc69\u200d\ud83d\udcbb"
+          ]
+        ],
+        "scope": "prewrapped logical lines; not physical print measurement",
+        "text": "Caf\u00e9\n|Item|Qty|\n|A|0|\fNotes\n\u00e9\n\ud83d\udc69\u200d\ud83d\udcbb"
+      },
+      "id": "one-slot-orphan-control",
+      "input": {
+        "lines_per_page": 4,
+        "sections": [
+          {
+            "heading": "Caf\u00e9",
+            "lines": [
+              "|Item|Qty|",
+              "|A|0|"
+            ]
+          },
+          {
+            "heading": "Notes",
+            "lines": [
+              "\u00e9",
+              "\ud83d\udc69\u200d\ud83d\udcbb"
+            ]
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "heading_locations": [
+          {
+            "heading": "A",
+            "line": 1,
+            "page": 1
+          },
+          {
+            "heading": "B",
+            "line": 3,
+            "page": 1
+          }
+        ],
+        "pages": [
+          [
+            "A",
+            "a",
+            "B",
+            "b"
+          ]
+        ],
+        "scope": "prewrapped logical lines; not physical print measurement",
+        "text": "A\na\nB\nb"
+      },
+      "expected": {
+        "heading_locations": [
+          {
+            "heading": "A",
+            "line": 1,
+            "page": 1
+          },
+          {
+            "heading": "B",
+            "line": 3,
+            "page": 1
+          }
+        ],
+        "pages": [
+          [
+            "A",
+            "a",
+            "B",
+            "b"
+          ]
+        ],
+        "scope": "prewrapped logical lines; not physical print measurement",
+        "text": "A\na\nB\nb"
+      },
+      "id": "exactly-two-slots",
+      "input": {
+        "lines_per_page": 4,
+        "sections": [
+          {
+            "heading": "A",
+            "lines": [
+              "a"
+            ]
+          },
+          {
+            "heading": "B",
+            "lines": [
+              "b"
+            ]
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "heading_locations": [
+          {
+            "heading": "A",
+            "line": 1,
+            "page": 1
+          },
+          {
+            "heading": "B",
+            "line": 1,
+            "page": 3
+          }
+        ],
+        "pages": [
+          [
+            "A",
+            "a"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "B",
+            ""
+          ],
+          [
+            "e"
+          ]
+        ],
+        "scope": "prewrapped logical lines; not physical print measurement",
+        "text": "A\na\fb\nc\fB\n\fe"
+      },
+      "expected": {
+        "heading_locations": [
+          {
+            "heading": "A",
+            "line": 1,
+            "page": 1
+          },
+          {
+            "heading": "B",
+            "line": 1,
+            "page": 3
+          }
+        ],
+        "pages": [
+          [
+            "A",
+            "a"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "B",
+            ""
+          ],
+          [
+            "e"
+          ]
+        ],
+        "scope": "prewrapped logical lines; not physical print measurement",
+        "text": "A\na\fb\nc\fB\n\fe"
+      },
+      "id": "minimum-capacity-and-continuation",
+      "input": {
+        "lines_per_page": 2,
+        "sections": [
+          {
+            "heading": "A",
+            "lines": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "heading": "B",
+            "lines": [
+              "",
+              "e"
+            ]
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "heading_locations": [
+          {
+            "heading": "\u540c",
+            "line": 1,
+            "page": 1
+          },
+          {
+            "heading": "\u540c",
+            "line": 1,
+            "page": 2
+          }
+        ],
+        "pages": [
+          [
+            "\u540c",
+            "x"
+          ],
+          [
+            "\u540c",
+            "y"
+          ]
+        ],
+        "scope": "prewrapped logical lines; not physical print measurement",
+        "text": "\u540c\nx\f\u540c\ny"
+      },
+      "expected": {
+        "heading_locations": [
+          {
+            "heading": "\u540c",
+            "line": 1,
+            "page": 1
+          },
+          {
+            "heading": "\u540c",
+            "line": 1,
+            "page": 2
+          }
+        ],
+        "pages": [
+          [
+            "\u540c",
+            "x"
+          ],
+          [
+            "\u540c",
+            "y"
+          ]
+        ],
+        "scope": "prewrapped logical lines; not physical print measurement",
+        "text": "\u540c\nx\f\u540c\ny"
+      },
+      "id": "duplicate-heading-literal-locations",
+      "input": {
+        "lines_per_page": 3,
+        "sections": [
+          {
+            "heading": "\u540c",
+            "lines": [
+              "x"
+            ]
+          },
+          {
+            "heading": "\u540c",
+            "lines": [
+              "y"
+            ]
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "capacity-one",
+      "input": {
+        "lines_per_page": 1,
+        "sections": [
+          {
+            "heading": "A",
+            "lines": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "heading-without-body",
+      "input": {
+        "lines_per_page": 3,
+        "sections": [
+          {
+            "heading": "A",
+            "lines": []
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "embedded-form-feed",
+      "input": {
+        "lines_per_page": 3,
+        "sections": [
+          {
+            "heading": "A",
+            "lines": [
+              "x\fy"
+            ]
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "embedded-line-separator",
+      "input": {
+        "lines_per_page": 3,
+        "sections": [
+          {
+            "heading": "A",
+            "lines": [
+              "x\u2028y"
+            ]
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "blank-heading",
+      "input": {
+        "lines_per_page": 3,
+        "sections": [
+          {
+            "heading": " ",
+            "lines": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "limits": "Logical prewrapped lines only; heading plus blank first body is literal contract, not graphical widow/orphan prevention or physical print measurement.",
+  "negative_control": "Naive fixed-size chunking leaves Notes at bottom of first page.",
+  "python": "3.12.16",
+  "source_pin": "cc78729e3a1dcd5bb3c5c6e78f1748e18c25dcb6",
+  "source_sha256": "26a6d7d8cc439fb61af884e40de259979eaaff0e88020770d06407c52ae8d94d"
+}
