@@ -1,0 +1,3 @@
+# AQ08 V3-A handoff
+
+Claim #1 8253105191, parent f8dded9dbf869d1a52f576d7aed6b15d4901edd5, inspected main 2e89624e4866a340f5280d220dfc602ffef7d58e. Existing PR #116; only additive v3/ paths. Standard library. Original AQ08 producer source copied unchanged for fixed workflow; no generic dispatch. Six actual CLI methods, 30 distinct seeded algebra oracle cases; exact example, negative/refusal and boundary checks. Physical extraction test remains for integration lead. AQ16 handoff schema aq08.two-measurement-contrast.v1; original multi-output receipt in matrix_receipt. No production integration or claim of statistical coverage.
