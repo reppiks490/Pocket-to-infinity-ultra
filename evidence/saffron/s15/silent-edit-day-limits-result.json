@@ -1,0 +1,339 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "captioned_ms": 2,
+        "cues": [
+          {
+            "clip_id": "A",
+            "cue_id": "Q",
+            "end_ms": 43200000,
+            "source_end_ms": 43200000,
+            "source_start_ms": 43199999,
+            "start_ms": 43199999,
+            "text": "Original silence marker Q"
+          },
+          {
+            "clip_id": "B",
+            "cue_id": "Q",
+            "end_ms": 86400000,
+            "source_end_ms": 43200000,
+            "source_start_ms": 43199999,
+            "start_ms": 86399999,
+            "text": "Original silence marker Q"
+          }
+        ],
+        "duration_ms": 86400000,
+        "uncovered_ms": 86399998
+      },
+      "expected": {
+        "captioned_ms": 2,
+        "cues": [
+          {
+            "clip_id": "A",
+            "cue_id": "Q",
+            "end_ms": 43200000,
+            "source_end_ms": 43200000,
+            "source_start_ms": 43199999,
+            "start_ms": 43199999,
+            "text": "Original silence marker Q"
+          },
+          {
+            "clip_id": "B",
+            "cue_id": "Q",
+            "end_ms": 86400000,
+            "source_end_ms": 43200000,
+            "source_start_ms": 43199999,
+            "start_ms": 86399999,
+            "text": "Original silence marker Q"
+          }
+        ],
+        "duration_ms": 86400000,
+        "uncovered_ms": 86399998
+      },
+      "id": "repeat-half-day",
+      "input": {
+        "clips": [
+          {
+            "end_ms": 43200000,
+            "id": "A",
+            "start_ms": 0
+          },
+          {
+            "end_ms": 43200000,
+            "id": "B",
+            "start_ms": 0
+          }
+        ],
+        "cues": [
+          {
+            "end_ms": 43200001,
+            "id": "Q",
+            "start_ms": 43199999,
+            "text": "Original silence marker Q"
+          }
+        ]
+      },
+      "status": "PASS",
+      "timeline": [
+        {
+          "edit_end_ms": 43200000,
+          "edit_start_ms": 0,
+          "id": "A",
+          "source_end_ms": 43200000,
+          "source_start_ms": 0
+        },
+        {
+          "edit_end_ms": 86400000,
+          "edit_start_ms": 43200000,
+          "id": "B",
+          "source_end_ms": 43200000,
+          "source_start_ms": 0
+        }
+      ]
+    },
+    {
+      "actual": {
+        "captioned_ms": 2,
+        "cues": [
+          {
+            "clip_id": "A",
+            "cue_id": "R",
+            "end_ms": 1,
+            "source_end_ms": 86400000,
+            "source_start_ms": 86399999,
+            "start_ms": 0,
+            "text": "Original silence marker R"
+          },
+          {
+            "clip_id": "B",
+            "cue_id": "Q",
+            "end_ms": 2,
+            "source_end_ms": 1,
+            "source_start_ms": 0,
+            "start_ms": 1,
+            "text": "Original silence marker Q"
+          }
+        ],
+        "duration_ms": 2,
+        "uncovered_ms": 0
+      },
+      "expected": {
+        "captioned_ms": 2,
+        "cues": [
+          {
+            "clip_id": "A",
+            "cue_id": "R",
+            "end_ms": 1,
+            "source_end_ms": 86400000,
+            "source_start_ms": 86399999,
+            "start_ms": 0,
+            "text": "Original silence marker R"
+          },
+          {
+            "clip_id": "B",
+            "cue_id": "Q",
+            "end_ms": 2,
+            "source_end_ms": 1,
+            "source_start_ms": 0,
+            "start_ms": 1,
+            "text": "Original silence marker Q"
+          }
+        ],
+        "duration_ms": 2,
+        "uncovered_ms": 0
+      },
+      "id": "edge-reorder",
+      "input": {
+        "clips": [
+          {
+            "end_ms": 86400000,
+            "id": "A",
+            "start_ms": 86399999
+          },
+          {
+            "end_ms": 1,
+            "id": "B",
+            "start_ms": 0
+          }
+        ],
+        "cues": [
+          {
+            "end_ms": 1,
+            "id": "Q",
+            "start_ms": 0,
+            "text": "Original silence marker Q"
+          },
+          {
+            "end_ms": 86400000,
+            "id": "R",
+            "start_ms": 86399999,
+            "text": "Original silence marker R"
+          }
+        ]
+      },
+      "status": "PASS",
+      "timeline": [
+        {
+          "edit_end_ms": 1,
+          "edit_start_ms": 0,
+          "id": "A",
+          "source_end_ms": 86400000,
+          "source_start_ms": 86399999
+        },
+        {
+          "edit_end_ms": 2,
+          "edit_start_ms": 1,
+          "id": "B",
+          "source_end_ms": 1,
+          "source_start_ms": 0
+        }
+      ]
+    },
+    {
+      "actual": {
+        "captioned_ms": 0,
+        "cues": [],
+        "duration_ms": 86400000,
+        "uncovered_ms": 86400000
+      },
+      "expected": {
+        "captioned_ms": 0,
+        "cues": [],
+        "duration_ms": 86400000,
+        "uncovered_ms": 86400000
+      },
+      "id": "full-day-no-cues",
+      "input": {
+        "clips": [
+          {
+            "end_ms": 86400000,
+            "id": "A",
+            "start_ms": 0
+          }
+        ],
+        "cues": []
+      },
+      "status": "PASS",
+      "timeline": [
+        {
+          "edit_end_ms": 86400000,
+          "edit_start_ms": 0,
+          "id": "A",
+          "source_end_ms": 86400000,
+          "source_start_ms": 0
+        }
+      ]
+    },
+    {
+      "actual": {
+        "captioned_ms": 0,
+        "cues": [],
+        "duration_ms": 1,
+        "uncovered_ms": 1
+      },
+      "expected": {
+        "captioned_ms": 0,
+        "cues": [],
+        "duration_ms": 1,
+        "uncovered_ms": 1
+      },
+      "id": "last-millisecond-half-open",
+      "input": {
+        "clips": [
+          {
+            "end_ms": 86399999,
+            "id": "A",
+            "start_ms": 86399998
+          }
+        ],
+        "cues": [
+          {
+            "end_ms": 86400000,
+            "id": "Q",
+            "start_ms": 86399999,
+            "text": "Original silence marker Q"
+          }
+        ]
+      },
+      "status": "PASS",
+      "timeline": [
+        {
+          "edit_end_ms": 1,
+          "edit_start_ms": 0,
+          "id": "A",
+          "source_end_ms": 86399999,
+          "source_start_ms": 86399998
+        }
+      ]
+    },
+    {
+      "actual": "clip limit",
+      "expected": "clip limit",
+      "id": "duration-one-over",
+      "input": {
+        "clips": [
+          {
+            "end_ms": 43200000,
+            "id": "A",
+            "start_ms": 0
+          },
+          {
+            "end_ms": 43200001,
+            "id": "B",
+            "start_ms": 0
+          }
+        ],
+        "cues": []
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "invalid span",
+      "expected": "invalid span",
+      "id": "source-end-one-over",
+      "input": {
+        "clips": [
+          {
+            "end_ms": 86400001,
+            "id": "A",
+            "start_ms": 86399999
+          }
+        ],
+        "cues": []
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "invalid span",
+      "expected": "invalid span",
+      "id": "cue-end-one-over",
+      "input": {
+        "clips": [
+          {
+            "end_ms": 1,
+            "id": "A",
+            "start_ms": 0
+          }
+        ],
+        "cues": [
+          {
+            "end_ms": 86400001,
+            "id": "Q",
+            "start_ms": 86399999,
+            "text": "Original silence marker Q"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "countercontrols": {
+    "deduplicate_repeated_cue": "DETECTED",
+    "inclusive_end": "DETECTED"
+  },
+  "python": "3.12.16",
+  "scope": "original silent metadata only, no audio generation, decoding, playback or native host",
+  "source_pin": "db0b6da960390bb640a1d09b0a73bb60f70e61ae",
+  "source_sha256": "8e0c1221522b62e8d092d556620c3e040088f593d910910ceca8855548890ea6"
+}
