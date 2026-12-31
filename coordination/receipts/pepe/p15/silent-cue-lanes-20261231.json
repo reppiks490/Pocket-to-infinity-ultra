@@ -1,0 +1,21 @@
+{
+  "mission": "P15",
+  "base": "0b9c8e9812fb633757e8c05cf937e5d1f28be0bf",
+  "status": "candidate_pending_independent_review",
+  "operation": "media.silent_cue_lanes",
+  "native_inventory_pin": "505245e02cac6c63a8cb5629fd44a637975507a8",
+  "contract": "Original silent metadata only, half-open frame intervals, deterministic minimal non-overlapping lanes and editable timing CSV. Original cue text retained only in JSON.",
+  "command": "python -m unittest -v test_silent_cue_lanes.py",
+  "tests": {
+    "suites": 3,
+    "independent_peak_lane_cases": 192,
+    "determinism_and_csv_roundtrip": 192,
+    "limit_cases": 2,
+    "refusals": 12
+  },
+  "sha256": {
+    "silent_cue_lanes.py": "9ce23e8f2b80b513095eab9a839c3e77736d17aad9517f768d37e8c1bbc42695",
+    "test_silent_cue_lanes.py": "5bba540582b937ad41e315393ad1d914f15168852c7249e4204beb62934f695b"
+  },
+  "limits": "No music, audio, video reconstruction, actual visual rendering or gateway integration."
+}
