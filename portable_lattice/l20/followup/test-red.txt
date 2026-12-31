@@ -1,0 +1,19 @@
+test_followup (unittest.loader._FailedTest.test_followup) ... ERROR
+
+======================================================================
+ERROR: test_followup (unittest.loader._FailedTest.test_followup)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_followup
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l20-b-20261231/portable_lattice/l20/followup/test_followup.py", line 12, in <module>
+    import verify_supplement as subject
+ModuleNotFoundError: No module named 'verify_supplement'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
