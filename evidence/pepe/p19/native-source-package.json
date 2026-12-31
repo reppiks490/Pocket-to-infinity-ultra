@@ -1,0 +1,27 @@
+{
+  "source_commit": "a95d82db1019157b0c17f49c13caba6b03be8b21",
+  "zip_sha256": "2112652b0b64d900d8bc0db481e71f2618a0b3493c25c45cd114dfe80ef23dcc",
+  "bytes": 23239,
+  "members": [
+    "README.md",
+    "SHA256SUMS",
+    "VERIFICATION.json",
+    "header_paths.py",
+    "native_data.py",
+    "rational_dot.py",
+    "schema_drift.py",
+    "verify_native_data.py"
+  ],
+  "identical_rebuilds": 2,
+  "exact_readbacks": 8,
+  "verified_source_checksums": 5,
+  "clean_extract_execution": {
+    "four_fixed_native_methods": 4,
+    "cli_mcp_positive_cases": 104,
+    "negative_cases": 11,
+    "runtime": "3.12.16",
+    "no_dependencies": true
+  },
+  "script": "import hashlib,json,pathlib,subprocess,tempfile,sys,zipfile\np=pathlib.Path(__file__).parent\nnames=sorted([\"README.md\",\"SHA256SUMS\",\"VERIFICATION.json\",\"native_data.py\",\"verify_native_data.py\",\"rational_dot.py\",\"header_paths.py\",\"schema_drift.py\"])\ndef sha(b):return hashlib.sha256(b).hexdigest()\nwith tempfile.TemporaryDirectory(prefix=\"Pocket source \") as td:\n    root=pathlib.Path(td)\n    archives=[root/\"one.zip\",root/\"two.zip\"]\n    for dst in archives:\n        with zipfile.ZipFile(dst,\"w\",compression=zipfile.ZIP_STORED) as z:\n            for n in names:\n                info=zipfile.ZipInfo(n,(2020,1,1,0,0,0));info.create_system=3;info.external_attr=0o100644<<16\n                z.writestr(info,(p/n).read_bytes())\n    assert archives[0].read_bytes()==archives[1].read_bytes()\n    fresh=root/\"clean é space\";fresh.mkdir()\n    with zipfile.ZipFile(archives[0]) as z:\n        assert z.namelist()==names and z.testzip() is None\n        for n in names:\n            data=z.read(n);assert data==(p/n).read_bytes();(fresh/n).write_bytes(data)\n    for line in (fresh/\"SHA256SUMS\").read_text().splitlines():\n        h,n=line.split(\"  \");assert sha((fresh/n).read_bytes())==h\n    result=subprocess.run([sys.executable,\"-I\",\"-B\",str(fresh/\"verify_native_data.py\")],cwd=root,capture_output=True,text=True,timeout=30,check=True)\n    assert json.loads(result.stdout)[\"four_fixed_native_methods\"]==4\n    print(json.dumps({\"zip_sha256\":sha(archives[0].read_bytes()),\"bytes\":archives[0].stat().st_size,\"members\":names,\"identical_rebuilds\":2,\"exact_readbacks\":len(names),\"verified_source_checksums\":5,\"clean_extract_execution\":json.loads(result.stdout)},indent=2))\n",
+  "scope": "Source-only fixed native kit packaged twice identical; actual clean extraction in Unicode/space path; local only, no private archive or host installation. ZIP not published; reproducible source and script."
+}
