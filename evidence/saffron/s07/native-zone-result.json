@@ -1,0 +1,203 @@
+{
+  "target_commit": "b5a2ec877391b710e84a3487b6f91e3673b2d107",
+  "target_sha256": "6cb155ee9953ec26da74b5a1a9dd177ab102f6eb9782db747cade99afcf4c362",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "iana_version": "# version 2026c",
+  "zone_hashes": {
+    "UTC": "8b85846791ab2c8a5463c83a5be3c043e2570d7448434d41398969ed47e3e6f2",
+    "Australia/Sydney": "42c3857585b16db2f8ffd47ba19faa60f473340de8d4fe9320ea7be861605906",
+    "Europe/London": "c85495070dca42687df6a1c3ee780a27cbcb82f1844750ea6f642833a44d29b4",
+    "Europe/Paris": "ab77a1488a2dd4667a4f23072236e0d2845fe208405eec1b4834985629ba7af8",
+    "Asia/Kolkata": "e90c341036cb7203200e293cb3b513267e104a39a594f35e195254e6bc0a17cf"
+  },
+  "scope": "actual isolated conversion using installed IANA data, not native registration, calendar access, or future zone certainty",
+  "cases": [
+    {
+      "id": "sydney-fold-0",
+      "args": {
+        "local": "2024-04-07T02:30:00",
+        "source_zone": "Australia/Sydney",
+        "target_zone": "UTC",
+        "fold": 0
+      },
+      "expected": {
+        "source": "2024-04-07T02:30:00+11:00",
+        "source_fold": 0,
+        "utc": "2024-04-06T15:30:00+00:00",
+        "target": "2024-04-06T15:30:00+00:00",
+        "target_fold": 0,
+        "ambiguous_source": true
+      },
+      "actual": {
+        "source": "2024-04-07T02:30:00+11:00",
+        "source_fold": 0,
+        "utc": "2024-04-06T15:30:00+00:00",
+        "target": "2024-04-06T15:30:00+00:00",
+        "target_fold": 0,
+        "ambiguous_source": true
+      },
+      "pass_": true
+    },
+    {
+      "id": "sydney-fold-1",
+      "args": {
+        "local": "2024-04-07T02:30:00",
+        "source_zone": "Australia/Sydney",
+        "target_zone": "UTC",
+        "fold": 1
+      },
+      "expected": {
+        "source": "2024-04-07T02:30:00+10:00",
+        "source_fold": 1,
+        "utc": "2024-04-06T16:30:00+00:00",
+        "target": "2024-04-06T16:30:00+00:00",
+        "target_fold": 0,
+        "ambiguous_source": true
+      },
+      "actual": {
+        "source": "2024-04-07T02:30:00+10:00",
+        "source_fold": 1,
+        "utc": "2024-04-06T16:30:00+00:00",
+        "target": "2024-04-06T16:30:00+00:00",
+        "target_fold": 0,
+        "ambiguous_source": true
+      },
+      "pass_": true
+    },
+    {
+      "id": "sydney-ambiguous-unspecified",
+      "args": {
+        "local": "2024-04-07T02:30:00",
+        "source_zone": "Australia/Sydney",
+        "target_zone": "UTC"
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    },
+    {
+      "id": "sydney-spring-gap-0",
+      "args": {
+        "local": "2024-10-06T02:30:00",
+        "source_zone": "Australia/Sydney",
+        "target_zone": "UTC",
+        "fold": 0
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    },
+    {
+      "id": "sydney-spring-gap-1",
+      "args": {
+        "local": "2024-10-06T02:30:00",
+        "source_zone": "Australia/Sydney",
+        "target_zone": "UTC",
+        "fold": 1
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    },
+    {
+      "id": "sydney-spring-gap-None",
+      "args": {
+        "local": "2024-10-06T02:30:00",
+        "source_zone": "Australia/Sydney",
+        "target_zone": "UTC"
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    },
+    {
+      "id": "london-to-paris-fold-0",
+      "args": {
+        "local": "2024-10-27T01:30:00",
+        "source_zone": "Europe/London",
+        "target_zone": "Europe/Paris",
+        "fold": 0
+      },
+      "expected": {
+        "source": "2024-10-27T01:30:00+01:00",
+        "source_fold": 0,
+        "utc": "2024-10-27T00:30:00+00:00",
+        "target": "2024-10-27T02:30:00+02:00",
+        "target_fold": 0,
+        "ambiguous_source": true
+      },
+      "actual": {
+        "source": "2024-10-27T01:30:00+01:00",
+        "source_fold": 0,
+        "utc": "2024-10-27T00:30:00+00:00",
+        "target": "2024-10-27T02:30:00+02:00",
+        "target_fold": 0,
+        "ambiguous_source": true
+      },
+      "pass_": true
+    },
+    {
+      "id": "london-to-paris-fold-1",
+      "args": {
+        "local": "2024-10-27T01:30:00",
+        "source_zone": "Europe/London",
+        "target_zone": "Europe/Paris",
+        "fold": 1
+      },
+      "expected": {
+        "source": "2024-10-27T01:30:00+00:00",
+        "source_fold": 1,
+        "utc": "2024-10-27T01:30:00+00:00",
+        "target": "2024-10-27T02:30:00+01:00",
+        "target_fold": 1,
+        "ambiguous_source": true
+      },
+      "actual": {
+        "source": "2024-10-27T01:30:00+00:00",
+        "source_fold": 1,
+        "utc": "2024-10-27T01:30:00+00:00",
+        "target": "2024-10-27T02:30:00+01:00",
+        "target_fold": 1,
+        "ambiguous_source": true
+      },
+      "pass_": true
+    },
+    {
+      "id": "half-hour-source-cross-midnight",
+      "args": {
+        "local": "2024-07-01T00:15:00",
+        "source_zone": "Asia/Kolkata",
+        "target_zone": "Australia/Sydney"
+      },
+      "expected": {
+        "source": "2024-07-01T00:15:00+05:30",
+        "source_fold": 0,
+        "utc": "2024-06-30T18:45:00+00:00",
+        "target": "2024-07-01T04:45:00+10:00",
+        "target_fold": 0,
+        "ambiguous_source": false
+      },
+      "actual": {
+        "source": "2024-07-01T00:15:00+05:30",
+        "source_fold": 0,
+        "utc": "2024-06-30T18:45:00+00:00",
+        "target": "2024-07-01T04:45:00+10:00",
+        "target_fold": 0,
+        "ambiguous_source": false
+      },
+      "pass_": true
+    },
+    {
+      "id": "utc-boundary-underflow",
+      "args": {
+        "local": "1970-01-01T00:00:00",
+        "source_zone": "Asia/Kolkata",
+        "target_zone": "UTC"
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    }
+  ],
+  "passed": 10
+}
