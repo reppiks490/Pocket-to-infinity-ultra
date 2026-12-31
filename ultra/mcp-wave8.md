@@ -24,9 +24,13 @@ partials removed on stop. Records 19,129, invocable 2,345, disk
 ## Safe lanes completed
 
 - Lane B stars 1–4 enrichment (metadata only, sub-banded by
-  created year/half + pushed>=2025-12-30 in query): see
-  ultra/mcp-wave8-enrichment.json. Search-cap truncation applies
-  (halves still >1,000 for stars 3/2/1 2026; 90-call cap).
+  created year/half + pushed>=2025-12-30 in query): 90 paced calls,
+  7,723 enriched, 1,264 in manifest, **1,046 candidates**
+  (44 study-only; MIT 798, Apache-2.0 191; stars {'4': 361, '3': 371, '2': 314}),
+  61 already registered, 137 no-license, 16 x402, 4 farm.
+  Hard stop at 90-call cap before s2:pre2024 / stars:1 (not reached);
+  2026 halves for stars 4/3/2 still >1,000 total = search-cap
+  truncated. Detail ultra/mcp-wave8-enrichment.json + candidate parts.
   Candidates NOT registered yet (single-writer register runs with
   downloads on approved resume, dedupe in BEGIN IMMEDIATE txn).
 - Lane D static vet (text only, nothing executed) of wave7 68:
