@@ -1,0 +1,64 @@
+{
+  "inspected_main": "b5a2ec877391b710e84a3487b6f91e3673b2d107",
+  "limitations": [
+    "synthetic only",
+    "not chart origin or source setting verification",
+    "no real market data",
+    "not integrated",
+    "Windows/macOS not verified"
+  ],
+  "mission": "AQ02-V2-reversal-shape",
+  "parent": "e937b7412a9ddf1b3b29833845cc88afd59c55eb",
+  "parser_pin": {
+    "sha256": "7bed662bf213713ad81393cc87f10bf79e31b85ab4931162e03295288d421d93",
+    "source_commit": "dd7ebc036ee8b902fce408d5e39f7454b734aa24"
+  },
+  "source_files": [
+    {
+      "path": "README.md",
+      "sha256": "61704ea4595777371c19aed65ab072f57124e82bc87e817eeaefd55bb99c1b66",
+      "size_bytes": 5166
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "bf2d9418e636cd29e02b776b54f8c25df2faaff018aaece2d2dc9de75e6d31ef",
+      "size_bytes": 1582
+    },
+    {
+      "path": "reversal_shape.py",
+      "sha256": "141860c470c1ff44656c00aefc0611f6f50be7f2ba55eb54e82ad1dd1b3b0a4a",
+      "size_bytes": 5791
+    },
+    {
+      "path": "chart_pinned.py",
+      "sha256": "7bed662bf213713ad81393cc87f10bf79e31b85ab4931162e03295288d421d93",
+      "size_bytes": 8721
+    },
+    {
+      "path": "test_reversal.py",
+      "sha256": "7bb55b8105eb045d22b3c0a03fb892eb6af661c930bdb169212ca8cc2060dc87",
+      "size_bytes": 7004
+    },
+    {
+      "path": "synthetic_reversal.csv",
+      "sha256": "7147942298296a7954653724ec7cd4a9aaf5141f41328ec7a2ca335f0dde5e1b",
+      "size_bytes": 95
+    },
+    {
+      "path": "expected_reversal.json",
+      "sha256": "6c91bb64aaeb7310e9e4873fe5cde47d4bec31a8265a3d7895b38971a0b4b896",
+      "size_bytes": 1383
+    }
+  ],
+  "team": "Alpha-Quarry",
+  "tests": {
+    "command": "python3 -I -B test_reversal.py -v",
+    "exact_row_limit": 10000,
+    "independent_signed_legs": 101,
+    "methods": 13,
+    "python": "3.12.16",
+    "refusal_row_count": 10001,
+    "status": "passed_local",
+    "threshold_oracle_configurations": 4
+  }
+}

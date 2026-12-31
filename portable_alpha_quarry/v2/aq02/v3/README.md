@@ -1,0 +1,21 @@
+# AQ02 V3-A · Synthetic chart-export lineage reconciliation
+
+Offline fixed CLI for synthetic chart export comparison. Extends AQ02 V2 without changing prior files. It runs three exact, reviewed original Alpha-owned code modules included alongside it: AQ02 chart structural/column audit, AQ03 raw-byte and logical CSV custody, and AQ04 exact UTC coarsening. A SHA-256 pin for each is checked before imports. No networking, credentials, live prices, generic dispatch, trading, registry or deployment.
+
+## Run (Python 3.12.16 tested)
+
+```
+python -B chart_lineage.py < example.json
+python -B test_lineage.py
+sha256sum -c SHA256SUMS
+```
+
+Input is one JSON object with schema `AQ02-V3-lineage-1` and an array of at most 12 exports. Each has exact fields `id, context, kind, timestamp_unit, interval_seconds, window_start, window_end, csv`. The CSV is the exact decoded UTF-8 text, including its line endings; no file or URL ingestion. IDs unique; context means a caller-declared identical synthetic symbol, observation definition, chart construction, interval alignment and count semantics. The system does not establish these from source files. Valid kinds: time, tick, range, heikin_ashi, brick. Time resolution must be 1 or 60 seconds; other kinds must use null interval and are always quarantined. Timestamp unit explicitly seconds, milliseconds or offset-aware ISO. Window start/end are strict UTC seconds ending Z, half-open; time intervals are epoch-aligned and within the supplied window. Each time export window max 10,000 intervals, each CSV max 1 MiB and 10,000 rows, total JSON 8 MiB and up to 10,000 minute comparisons.
+
+CSV header must identify one time/timestamp and open/high/low/close. Optional observation_count is a nonnegative integer of 1–15 digits or blank, never inferred from volume. Every exported OHLC must satisfy high/low bounds. Shape evidence and known profile/footprint columns are from AQ02: distinguish absent columns from present blank cells; no profile/footprint ladder reconstruction. Declared time files with a fixed-brick or Heikin-Ashi structural candidate, including supplied raw-reference columns, are conservatively quarantined; coincidentally similar genuine bars can therefore be withheld. Negative-price and fractional-price synthetic inputs supported. No genuine chart origin or vendor/tape claim.
+
+Typed handoff: AQ03 custody receives the exact UTF-8 input bytes and exact OHLC headers; a full EOF/byte-count/digest receipt is required, and the raw CSV remains unmodified. Duplicate timestamps are reconciled only in the same context and identical interval. Exact OHLC agreement and no conflicting known counts allow one observation; known-vs-unknown count is never promoted to known; full identical and nonconflicting duplicate counts distinguished. Disagreeing OHLC or known counts withhold the entire slot, with file ID and logical row witnesses. AQ04 receives five fixed typed requests for the 60 complete conflict-free 1-second samples for each eligible minute (open:first, high:max, low:min, close:last, observation_count:sum with null-safe acceptance); no coarsening when missing or conflicting slots. The CLI exposes AQ04 output as exact rationals (integer or numerator/denominator strings), plus nullable count. Two-minute boundary, exact fraction, custody and input/refusal tests exercise the actual executable. No other team's code is used.
+
+Result schema AQ02-V3-lineage-receipt-1: one per-export receipt, same-resolution duplicate and conflict witnesses, and minute comparisons with statuses match, ohlc_match_count_unavailable, mismatch, fine_conflict, fine_incomplete, coarse_conflict, coarse_missing. The computed minute may exist without a separately supplied coarse minute; never means that a real price, count or vendor record has been recovered. No finer reconstruction. Refusals are stable JSON error codes and exit 2. Context declarations are not authenticated. All data in example.json and tests fictional.
+
+**Scope limits:** no session profile calculation, delta derivation, actual tick tape or market dataset, no range/HA/brick conversion. Quarantine, blank-vs-absent evidence, genuine-time comparison and typed lineage only. Local standalone module, no actual browser, Windows or host registry integration claim.

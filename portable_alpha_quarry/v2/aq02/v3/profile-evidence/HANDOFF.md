@@ -1,0 +1,2 @@
+# HANDOFF
+AQ02-V3-C claim #1 8254078840; observed main 9bfa15b5c3aabdf958b511450f5e258c3fde8f4c, #96 parent 72a9e81d4b3b397368791086c122ee91b9f83c36. Own profile-evidence subfolder only. Run `python -B test_profile_evidence.py`; compare `python -B profile_evidence.py < example.json` exact bytes to example-output.json; verify manifest and SHA256SUMS. V3 A/B chart source and ZIPs preserved; no OHLC reconstruction, actual market/tape/vendor, bid/ask inference, strategy, credentials, private inputs, registry, merge or deploy.
