@@ -1,0 +1,49 @@
+{
+  "node": "v24.24.0",
+  "pins": {
+    "round_rows.py": "f8305ec7732e2bb3400d69f5869653213f1181f477f3eb075bece5ba084a9611",
+    "signed_csv.py": "0e8e8d7e4d3968a6fbb66942f7a926bb0abd99bdd580b08253fbc0c4c644211e",
+    "unit_round.py": "9bd50aa79f2043951b298959de77b9c9a4e15508b4bd3171fd189c2f59e0691a"
+  },
+  "python": "3.12.16",
+  "results": [
+    {
+      "altered_row_detected": true,
+      "case": "positive_max",
+      "csv_bytes": 90047,
+      "csv_sha256": "e40871630df6055d1e1c1213da032b712a55093694bdf30d6577692747eef3de",
+      "exact_bigint_sum": true,
+      "input_sha256": "a548b47062d8510e8fb1a0e9876533e8b5e981c84d15916dda6e0187e25b8bc5",
+      "max_allocated_digits": 19,
+      "number_conversion_loss_rows": 5,
+      "rows": 512,
+      "target_units": "511999999999999999995"
+    },
+    {
+      "altered_row_detected": true,
+      "case": "negative_max",
+      "csv_bytes": 93620,
+      "csv_sha256": "b4118aa22e3ad53e8238738be9b73193044f5aa363e82fe35cdf57819ef34f6b",
+      "exact_bigint_sum": true,
+      "input_sha256": "f5ca1db01b5bd243b3cd0bbc77a9e7b3bc7098953168f2655cfa7c2e76923a07",
+      "max_allocated_digits": 19,
+      "number_conversion_loss_rows": 5,
+      "rows": 512,
+      "target_units": "-511999999999999999995"
+    },
+    {
+      "altered_row_detected": true,
+      "case": "cancel_max",
+      "csv_bytes": 91561,
+      "csv_sha256": "42a742c9e98eb1b169fae3ba60456166371233e2f6ec7b2e029c5c65a9c84804",
+      "exact_bigint_sum": true,
+      "input_sha256": "17b10bd957a5c90b449f21f5e8258582a8571df6a2356b86c6d80cadcfc7a65b",
+      "max_allocated_digits": 19,
+      "number_conversion_loss_rows": 0,
+      "rows": 512,
+      "target_units": "1"
+    }
+  ],
+  "scope": "actual isolated typed CSV and independent Node BigInt total; no spreadsheet app or product JS host",
+  "source_ref": "ab02dd407602014bbbbaa413e18e802ff59d1fa4"
+}
