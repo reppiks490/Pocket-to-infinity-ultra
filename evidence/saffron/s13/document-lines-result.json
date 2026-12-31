@@ -1,0 +1,237 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "changed": true,
+        "normalized_lf": "# Caf\u00e9\n\n| Item | Qty |\n| A | 0 |\n| B | \u00e9 |\n## Notes\n\ud83d\udc69\u200d\ud83d\udcbb\n",
+        "rows": [
+          {
+            "ending": "CRLF",
+            "text": "# Caf\u00e9"
+          },
+          {
+            "ending": "CRLF",
+            "text": ""
+          },
+          {
+            "ending": "CR",
+            "text": "| Item | Qty |"
+          },
+          {
+            "ending": "LF",
+            "text": "| A | 0 |"
+          },
+          {
+            "ending": "NEL",
+            "text": "| B | \u00e9 |"
+          },
+          {
+            "ending": "LS",
+            "text": "## Notes"
+          },
+          {
+            "ending": "PS",
+            "text": "\ud83d\udc69\u200d\ud83d\udcbb"
+          },
+          {
+            "ending": "NONE",
+            "text": ""
+          }
+        ]
+      },
+      "expected": {
+        "changed": true,
+        "normalized_lf": "# Caf\u00e9\n\n| Item | Qty |\n| A | 0 |\n| B | \u00e9 |\n## Notes\n\ud83d\udc69\u200d\ud83d\udcbb\n",
+        "rows": [
+          {
+            "ending": "CRLF",
+            "text": "# Caf\u00e9"
+          },
+          {
+            "ending": "CRLF",
+            "text": ""
+          },
+          {
+            "ending": "CR",
+            "text": "| Item | Qty |"
+          },
+          {
+            "ending": "LF",
+            "text": "| A | 0 |"
+          },
+          {
+            "ending": "NEL",
+            "text": "| B | \u00e9 |"
+          },
+          {
+            "ending": "LS",
+            "text": "## Notes"
+          },
+          {
+            "ending": "PS",
+            "text": "\ud83d\udc69\u200d\ud83d\udcbb"
+          },
+          {
+            "ending": "NONE",
+            "text": ""
+          }
+        ]
+      },
+      "id": "mixed-report-order",
+      "input": "# Caf\u00e9\r\n\r\n| Item | Qty |\r| A | 0 |\n| B | \u00e9 |\u0085## Notes\u2028\ud83d\udc69\u200d\ud83d\udcbb\u2029",
+      "restored_sha256": "ac9a2b9c6160c1994752f6a33541d629fd6832ec8d4c85e31e18f4a0b9f7c900",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "changed": false,
+        "normalized_lf": "",
+        "rows": [
+          {
+            "ending": "NONE",
+            "text": ""
+          }
+        ]
+      },
+      "expected": {
+        "changed": false,
+        "normalized_lf": "",
+        "rows": [
+          {
+            "ending": "NONE",
+            "text": ""
+          }
+        ]
+      },
+      "id": "empty",
+      "input": "",
+      "restored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "changed": false,
+        "normalized_lf": "A\u000bB\fC\tD\n",
+        "rows": [
+          {
+            "ending": "LF",
+            "text": "A\u000bB\fC\tD"
+          },
+          {
+            "ending": "NONE",
+            "text": ""
+          }
+        ]
+      },
+      "expected": {
+        "changed": false,
+        "normalized_lf": "A\u000bB\fC\tD\n",
+        "rows": [
+          {
+            "ending": "LF",
+            "text": "A\u000bB\fC\tD"
+          },
+          {
+            "ending": "NONE",
+            "text": ""
+          }
+        ]
+      },
+      "id": "preserve-literal-vt-ff-and-tab",
+      "input": "A\u000bB\fC\tD\n",
+      "restored_sha256": "aa05d12ef0e03ccc52981f9e0a3f83ff96f180a2d38a0815aaa3ef68158065e0",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "changed": true,
+        "normalized_lf": "A\n\nB",
+        "rows": [
+          {
+            "ending": "CR",
+            "text": "A"
+          },
+          {
+            "ending": "CRLF",
+            "text": ""
+          },
+          {
+            "ending": "NONE",
+            "text": "B"
+          }
+        ]
+      },
+      "expected": {
+        "changed": true,
+        "normalized_lf": "A\n\nB",
+        "rows": [
+          {
+            "ending": "CR",
+            "text": "A"
+          },
+          {
+            "ending": "CRLF",
+            "text": ""
+          },
+          {
+            "ending": "NONE",
+            "text": "B"
+          }
+        ]
+      },
+      "id": "distinguish-crlf-from-separate-breaks",
+      "input": "A\r\r\nB",
+      "restored_sha256": "1b94cb453db893e555d0ac10ecf83db397e6b872052f897027ab2b2920ad9086",
+      "status": "PASS"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "ambiguous-adjacent-crlf",
+      "input": [
+        {
+          "ending": "CR",
+          "text": "A"
+        },
+        {
+          "ending": "LF",
+          "text": ""
+        },
+        {
+          "ending": "NONE",
+          "text": "B"
+        }
+      ],
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "missing-terminal-row",
+      "input": [
+        {
+          "ending": "LF",
+          "text": "A"
+        }
+      ],
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "embedded-break-in-row",
+      "input": [
+        {
+          "ending": "NONE",
+          "text": "A\u2028B"
+        }
+      ],
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "counterfactual": "splitlines loses the final empty row and normalized text does not reconstruct original bytes",
+  "limits": "Plain text only. No document application, actual table render, active content or native host.",
+  "python": "3.12.16",
+  "source_pin": "9541837aa0df97372796ea3f4789e0850783899a",
+  "source_sha256": "47816096b328703383d405cb406b8b85daffc8f379aabe5056165d21ed3645e0"
+}
