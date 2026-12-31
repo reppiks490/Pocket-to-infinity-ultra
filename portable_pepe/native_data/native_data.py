@@ -1,4 +1,4 @@
-"""Fifty-seven local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Sixty local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, base64, hashlib, json, pathlib, sys
@@ -57,6 +57,9 @@ PINS = {
  "saffron_compact_coverage.py": "52fc08148fcca1fe0781ab932ed87ab58879754e44c5d693f681823f80c7768a",
  "saffron_grid_png.py": "dc5a4e6060512109d13022c7efc6cff128912c450ced39db13704d83563009c6",
  "saffron_silent_wav.py": "80360105b4b966d639e127b25331c065cfd605f3ea5e51e898bae09591b34424",
+ "direct_adapters.py": "5d813dbfa710098ec40480f93bf57906cba7f5d727e3e3e45dd84526b81e3743",
+ "saffron_coverage_csv.py": "4de3fbb380b93dc8efb27ed762ff0064a803e5902c3f6607262f6f1450d63e60",
+ "saffron_coverage_import.py": "b4676e9505881e87c060fb2d32f4a9fc516a2f6f971c3197d33531e1de18bf23",
 }
 MAX = 1_048_576
 def verify_sources():
@@ -119,6 +122,7 @@ from saffron_norm_diagnostic import evaluate as norm_eval
 from saffron_compact_coverage import compact as compact_eval
 from saffron_grid_png import encode as png_eval
 from saffron_silent_wav import encode as silence_eval
+from direct_adapters import rational_influence as rational_inf_eval, capacity_worksheet as capacity_eval, coverage_roundtrip_csv as coverage_csv_eval
 def literal_json_bytes(a):
  if set(a)!={"json_text"} or type(a["json_text"]) is not str:raise ValueError("Expected literal JSON text")
  raw=a["json_text"].encode("utf-8","strict")
@@ -134,16 +138,23 @@ def rgba_audit(a):return rgba_audit_eval(literal_json_bytes(a))
 def cue_cov(a):return cue_cov_eval(literal_json_bytes(a))
 def rate_dur(a):return rate_dur_eval(literal_json_bytes(a))
 def norm_diagnostic(a):return norm_eval(literal_json_bytes(a))
-def compact_civil(a):
+def wide_literal_json_bytes(a):
  if set(a)!={"json_text"} or type(a["json_text"]) is not str:raise ValueError("Expected literal JSON text")
  raw=a["json_text"].encode("utf-8","strict")
  if len(raw)>524288:raise ValueError("Literal JSON byte limit")
- out=compact_eval(raw)
+ return raw
+def compact_civil(a):
+ out=compact_eval(wide_literal_json_bytes(a))
  return {"compact_json":out.decode("utf-8"),"bytes":len(out),"sha256":hashlib.sha256(out).hexdigest(),"scope":"Structural verification only; source digest label is not authentication."}
 def binary_result(out,mime):
  return {"mime_type":mime,"bytes":len(out),"sha256":hashlib.sha256(out).hexdigest(),"base64":base64.b64encode(out).decode("ascii")}
 def grid_png(a):return binary_result(png_eval(literal_json_bytes(a)),"image/png")
 def silent_wav(a):return binary_result(silence_eval(literal_json_bytes(a)),"audio/wav")
+def rational_weighted(a):return rational_inf_eval(literal_json_bytes(a))
+def civil_capacity(a):return capacity_eval(wide_literal_json_bytes(a))
+def civil_csv(a):
+ out=coverage_csv_eval(wide_literal_json_bytes(a))
+ return {"csv":out.decode("utf-8"),"bytes":len(out),"sha256":hashlib.sha256(out).hexdigest(),"scope":"Verified typed roundtrip, source digest label is not authentication."}
 def grid_observations(a):
  if set(a)!={"start","end","step_seconds","observations"}:raise ValueError("Invalid grid")
  return grid_coverage(**a)
@@ -281,6 +292,9 @@ OPS={
  "data.compact_civil_coverage_receipt":(compact_civil,"Validate and compact a literal civil date coverage receipt. Digest label is not authentication.",compact_json),
  "design.literal_rgba_png":(grid_png,"Encode supplied original bounded RGBA pixels as a lossless PNG returned as base64.",literal_json),
  "media.original_silent_pcm_wav":(silent_wav,"Generate bounded original silent PCM WAV returned as base64; no music or recordings.",literal_json),
+ "math.rational_weighted_influence":(rational_weighted,"Exact weighted influence with explicit integer fractions or decimal strings, bounded scale.",literal_json),
+ "project.civil_coverage_capacity":(civil_capacity,"Validated literal civil coverage worksheet, assignment-days and exact active-count statistics.",compact_json),
+ "data.civil_coverage_csv_roundtrip":(civil_csv,"Produce bounded inert coverage CSV only after exact typed roundtrip validation.",compact_json),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -313,7 +327,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"12.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"13.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
