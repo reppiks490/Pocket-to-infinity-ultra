@@ -1,0 +1,357 @@
+{
+  "grade": "actual isolated",
+  "source": {
+    "path": "portable_alpha_quarry/v2/aq13/discharge_volume/discharge_volume.py",
+    "ref": "8e2d48777381fa5dc2c4cf44fe44969db477a299",
+    "sha256": "74214ee758bf518cf1b700dc30998a4596afde52842f2ba95115a10de48eaab4"
+  },
+  "python": "3.12.16",
+  "command": "python3 -B verify-explicit-offset-gaps.py > explicit-offset-gaps-result.json",
+  "cases": [
+    {
+      "id": "same-wall-time-distinct-explicit-offsets",
+      "input": {
+        "model": "linear_between_adjacent_accepted_samples",
+        "max_gap_seconds": 3600,
+        "collection": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "m3/s",
+                "time": "2026-11-01T01:30:00-06:00",
+                "value": "3",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "m3/s",
+                "time": "2026-11-01T01:30:00-05:00",
+                "value": "1",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "included": "3600/1",
+        "omitted": "0/1",
+        "volume": "7200/1",
+        "intervals": [
+          [
+            "2026-11-01T06:30:00.000000Z",
+            "2026-11-01T07:30:00.000000Z",
+            "3600/1",
+            "included"
+          ]
+        ],
+        "row_reasons": {
+          "accepted": 2
+        }
+      },
+      "actual": {
+        "included": "3600/1",
+        "omitted": "0/1",
+        "volume": "7200/1",
+        "intervals": [
+          [
+            "2026-11-01T06:30:00.000000Z",
+            "2026-11-01T07:30:00.000000Z",
+            "3600/1",
+            "included"
+          ]
+        ],
+        "row_reasons": {
+          "accepted": 2
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "gap-one-second-below",
+      "input": {
+        "model": "linear_between_adjacent_accepted_samples",
+        "max_gap_seconds": 3599,
+        "collection": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "m3/s",
+                "time": "2026-11-01T01:30:00-06:00",
+                "value": "3",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "m3/s",
+                "time": "2026-11-01T01:30:00-05:00",
+                "value": "1",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "included": "0/1",
+        "omitted": "3600/1",
+        "volume": null,
+        "intervals": [
+          [
+            "2026-11-01T06:30:00.000000Z",
+            "2026-11-01T07:30:00.000000Z",
+            "3600/1",
+            "gap_exceeds_limit"
+          ]
+        ],
+        "row_reasons": {
+          "accepted": 2
+        }
+      },
+      "actual": {
+        "included": "0/1",
+        "omitted": "3600/1",
+        "volume": null,
+        "intervals": [
+          [
+            "2026-11-01T06:30:00.000000Z",
+            "2026-11-01T07:30:00.000000Z",
+            "3600/1",
+            "gap_exceeds_limit"
+          ]
+        ],
+        "row_reasons": {
+          "accepted": 2
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "gap-one-microsecond-over",
+      "input": {
+        "model": "linear_between_adjacent_accepted_samples",
+        "max_gap_seconds": 3600,
+        "collection": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "m3/s",
+                "time": "2026-11-01T01:30:00-05:00",
+                "value": "1",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "m3/s",
+                "time": "2026-11-01T01:30:00.000001-06:00",
+                "value": "3",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "included": "0/1",
+        "omitted": "3600000001/1000000",
+        "volume": null,
+        "intervals": [
+          [
+            "2026-11-01T06:30:00.000000Z",
+            "2026-11-01T07:30:00.000001Z",
+            "3600000001/1000000",
+            "gap_exceeds_limit"
+          ]
+        ],
+        "row_reasons": {
+          "accepted": 2
+        }
+      },
+      "actual": {
+        "included": "0/1",
+        "omitted": "3600000001/1000000",
+        "volume": null,
+        "intervals": [
+          [
+            "2026-11-01T06:30:00.000000Z",
+            "2026-11-01T07:30:00.000001Z",
+            "3600000001/1000000",
+            "gap_exceeds_limit"
+          ]
+        ],
+        "row_reasons": {
+          "accepted": 2
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "cross-date-offset-equivalent-duplicate",
+      "input": {
+        "model": "linear_between_adjacent_accepted_samples",
+        "max_gap_seconds": 1,
+        "collection": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "m3/s",
+                "time": "2026-01-02T00:00:00+14:00",
+                "value": "1",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "m3/s",
+                "time": "2026-01-01T10:00:00Z",
+                "value": "2",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "m3/s",
+                "time": "2026-01-01T10:00:01Z",
+                "value": "0",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "included": "0/1",
+        "omitted": "1/1",
+        "volume": null,
+        "intervals": [
+          [
+            "2026-01-01T10:00:00.000000Z",
+            "2026-01-01T10:00:01.000000Z",
+            "1/1",
+            "rejected_endpoint"
+          ]
+        ],
+        "row_reasons": {
+          "duplicate_timestamp": 2,
+          "accepted": 1
+        }
+      },
+      "actual": {
+        "included": "0/1",
+        "omitted": "1/1",
+        "volume": null,
+        "intervals": [
+          [
+            "2026-01-01T10:00:00.000000Z",
+            "2026-01-01T10:00:01.000000Z",
+            "1/1",
+            "rejected_endpoint"
+          ]
+        ],
+        "row_reasons": {
+          "duplicate_timestamp": 2,
+          "accepted": 1
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "offset-outside-14-hour-limit",
+      "input": {
+        "model": "linear_between_adjacent_accepted_samples",
+        "max_gap_seconds": 1,
+        "collection": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "m3/s",
+                "time": "2026-01-02T00:00:00+14:01",
+                "value": "1",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            }
+          ]
+        }
+      },
+      "expected": "invalid_time",
+      "actual": "invalid_time",
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "positive": 4,
+    "refusals": 1
+  },
+  "negative_control": "wall-time subtraction would wrongly report zero",
+  "limits": "Fixed explicit UTC offsets only; does not authenticate a named zone, DST law, IANA data, actual measurements or deployment."
+}
