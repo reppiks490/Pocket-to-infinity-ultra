@@ -1,0 +1,109 @@
+{
+  "base": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "targetCommit": "9f03f870f02a94baad9d2fe17551c56dd4c88e84",
+  "targetBlob": "d627da542843e8cf42e9805be3da34584a3da497",
+  "python": "3.12.16",
+  "passCount": 2,
+  "refusals": 1,
+  "failCount": 0,
+  "naiveSplitNegativeControlDetected": true,
+  "cases": [
+    {
+      "caseId": "BOM-CRLF-unicode",
+      "inputHex": "efbbbf6c6162656c2c7175616e746974792c6e6f74650d0a636166c3a92c302c2261222262220d0ae99baa2c2c226c696e65310d0a6c696e6532220d0a65cc812c202c0d0a6c6173742c342e32352c226c69746572616c0a6c696e65220d0a616273656e742c330d0a",
+      "expected": {
+        "status": "complete",
+        "rows": 5,
+        "width_mismatch": 1,
+        "numeric_cells": 4,
+        "missing": 2,
+        "nonfinite": 0,
+        "invalid_numeric": 0,
+        "chunks": 3,
+        "physical_lines_read": 8,
+        "bytes_read": 105
+      },
+      "actual": {
+        "status": "complete",
+        "rows": 5,
+        "width_mismatch": 1,
+        "numeric_cells": 4,
+        "missing": 2,
+        "nonfinite": 0,
+        "invalid_numeric": 0,
+        "chunks": 3,
+        "physical_lines_read": 8,
+        "bytes_read": 105
+      },
+      "expectedChunkHashes": [
+        "b72b93b5580db4031cfc2e2c7f05e4a1d85dcd0b5fd8aeae8f0ab3671bdbc865",
+        "80f10c0ce550393bffa0853e221a504526acc98e46c77f882b00367fd167d3e2",
+        "677ce3440771dcf64946e53f676043bf0c7b8def143d899175d3577be47746f8"
+      ],
+      "actualChunkHashes": [
+        "b72b93b5580db4031cfc2e2c7f05e4a1d85dcd0b5fd8aeae8f0ab3671bdbc865",
+        "80f10c0ce550393bffa0853e221a504526acc98e46c77f882b00367fd167d3e2",
+        "677ce3440771dcf64946e53f676043bf0c7b8def143d899175d3577be47746f8"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "no-final-CRLF",
+      "inputHex": "efbbbf6c6162656c2c7175616e746974792c6e6f74650d0a636166c3a92c302c2261222262220d0ae99baa2c2c226c696e65310d0a6c696e6532220d0a65cc812c202c0d0a6c6173742c342e32352c226c69746572616c0a6c696e65220d0a616273656e742c33",
+      "expected": {
+        "status": "complete",
+        "rows": 5,
+        "width_mismatch": 1,
+        "numeric_cells": 4,
+        "missing": 2,
+        "nonfinite": 0,
+        "invalid_numeric": 0,
+        "chunks": 3,
+        "physical_lines_read": 8,
+        "bytes_read": 103
+      },
+      "actual": {
+        "status": "complete",
+        "rows": 5,
+        "width_mismatch": 1,
+        "numeric_cells": 4,
+        "missing": 2,
+        "nonfinite": 0,
+        "invalid_numeric": 0,
+        "chunks": 3,
+        "physical_lines_read": 8,
+        "bytes_read": 103
+      },
+      "expectedChunkHashes": [
+        "b72b93b5580db4031cfc2e2c7f05e4a1d85dcd0b5fd8aeae8f0ab3671bdbc865",
+        "80f10c0ce550393bffa0853e221a504526acc98e46c77f882b00367fd167d3e2",
+        "677ce3440771dcf64946e53f676043bf0c7b8def143d899175d3577be47746f8"
+      ],
+      "actualChunkHashes": [
+        "b72b93b5580db4031cfc2e2c7f05e4a1d85dcd0b5fd8aeae8f0ab3671bdbc865",
+        "80f10c0ce550393bffa0853e221a504526acc98e46c77f882b00367fd167d3e2",
+        "677ce3440771dcf64946e53f676043bf0c7b8def143d899175d3577be47746f8"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "partial-prefix",
+      "inputHex": "6c6162656c2c7175616e746974790d0a76616c69642c320d0a22756e7465726d696e617465640d0a782c33",
+      "expected": {
+        "status": "partial",
+        "reason": "csv_parse",
+        "rows": 1,
+        "parse_anomalies": 1,
+        "bytes_read": 43
+      },
+      "actual": {
+        "status": "partial",
+        "reason": "csv_parse",
+        "rows": 1,
+        "parse_anomalies": 1,
+        "bytes_read": 43
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    }
+  ]
+}
