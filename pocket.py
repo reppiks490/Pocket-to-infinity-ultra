@@ -329,7 +329,8 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
           i.* FROM records r LEFT JOIN
             (SELECT 1 AS _present,* FROM invoke_registry) i
             ON i.idx=r.idx OR i.name COLLATE BINARY=r.name
-          WHERE r.name COLLATE BINARY=? AND r.kind COLLATE BINARY IN ('local','remote')""", (route,))
+          WHERE typeof(r.name)='text' AND typeof(r.kind)='text'
+          AND r.name COLLATE BINARY=? AND r.kind COLLATE BINARY IN ('local','remote')""", (route,))
         if not matches or any(row["_name_count"] != 1 for row in matches):
             raise Refusal("NOT_FOUND", "Select an exact bound route from the catalog.")
         base = matches[0]
