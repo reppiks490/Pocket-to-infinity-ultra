@@ -1,0 +1,722 @@
+{
+  "target_commit": "ccdb5406ccb59adf057a08ba66aa5d405e586bcd",
+  "target_sha256": "17befe9c78164ecf503754e338e14773c7a9e47cc73f547c67422643416038c3",
+  "dependency_sha256": "04ce1ba4d5ec6043aa5c82aa81e2fced4d2171c93873438e58ebe828b9dd125d",
+  "python": "3.12.16",
+  "unicode_version": "15.0.0",
+  "cases": [
+    {
+      "id": "literal-combining-zwj-variation-rtl-keys",
+      "args": {
+        "before": [
+          {
+            "items": [
+              {
+                "\u00e9": null,
+                "e\u0301": null,
+                "\ud83d\udc69\u200d\ud83d\udd2c": null,
+                "\ud83d\udc69\ud83d\udd2c": null,
+                "\u05e9\u05dc\u05d5\u05dd": null,
+                "\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd": null,
+                "\u2600": null,
+                "\u2600\ufe0f": null
+              },
+              {
+                "\u00e9": 0,
+                "e\u0301": 0,
+                "\ud83d\udc69\u200d\ud83d\udd2c": 0,
+                "\ud83d\udc69\ud83d\udd2c": 0
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "e\u0301": false
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "items": [
+              {
+                "\u00e9": 0,
+                "e\u0301": false,
+                "\ud83d\udc69\u200d\ud83d\udd2c": null,
+                "\u2600\ufe0f": "x"
+              }
+            ]
+          }
+        ],
+        "mode": "documents"
+      },
+      "expected": [
+        {
+          "key": "\u00e9",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "integer": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "e\u0301",
+          "before": [
+            3,
+            2,
+            {
+              "null": 1,
+              "integer": 1,
+              "boolean": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "boolean": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "\ud83d\udc69\u200d\ud83d\udd2c",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "\ud83d\udc69\ud83d\udd2c",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u05e9\u05dc\u05d5\u05dd",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u2600",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u2600\ufe0f",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "string": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        }
+      ],
+      "actual": [
+        {
+          "key": "\u00e9",
+          "before": [
+            2,
+            1,
+            {
+              "integer": 1,
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "integer": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "e\u0301",
+          "before": [
+            3,
+            2,
+            {
+              "boolean": 1,
+              "integer": 1,
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "boolean": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "\ud83d\udc69\u200d\ud83d\udd2c",
+          "before": [
+            2,
+            1,
+            {
+              "integer": 1,
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "\ud83d\udc69\ud83d\udd2c",
+          "before": [
+            2,
+            1,
+            {
+              "integer": 1,
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u05e9\u05dc\u05d5\u05dd",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u2600",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u2600\ufe0f",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "string": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        }
+      ],
+      "pass_": true
+    },
+    {
+      "id": "array-reorder-preserves-literal-path-counts",
+      "args": {
+        "before": [
+          {
+            "items": [
+              {
+                "\u00e9": 0,
+                "e\u0301": 0,
+                "\ud83d\udc69\u200d\ud83d\udd2c": 0,
+                "\ud83d\udc69\ud83d\udd2c": 0
+              },
+              {
+                "\u00e9": null,
+                "e\u0301": null,
+                "\ud83d\udc69\u200d\ud83d\udd2c": null,
+                "\ud83d\udc69\ud83d\udd2c": null,
+                "\u05e9\u05dc\u05d5\u05dd": null,
+                "\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd": null,
+                "\u2600": null,
+                "\u2600\ufe0f": null
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "e\u0301": false
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "items": [
+              {
+                "\u00e9": 0,
+                "e\u0301": false,
+                "\ud83d\udc69\u200d\ud83d\udd2c": null,
+                "\u2600\ufe0f": "x"
+              }
+            ]
+          }
+        ],
+        "mode": "documents"
+      },
+      "expected": [
+        {
+          "key": "\u00e9",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "integer": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "e\u0301",
+          "before": [
+            3,
+            2,
+            {
+              "null": 1,
+              "integer": 1,
+              "boolean": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "boolean": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "\ud83d\udc69\u200d\ud83d\udd2c",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "\ud83d\udc69\ud83d\udd2c",
+          "before": [
+            2,
+            1,
+            {
+              "null": 1,
+              "integer": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u05e9\u05dc\u05d5\u05dd",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u2600",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u2600\ufe0f",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "string": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        }
+      ],
+      "actual": [
+        {
+          "key": "\u00e9",
+          "before": [
+            2,
+            1,
+            {
+              "integer": 1,
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "integer": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "e\u0301",
+          "before": [
+            3,
+            2,
+            {
+              "boolean": 1,
+              "integer": 1,
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "boolean": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "\ud83d\udc69\u200d\ud83d\udd2c",
+          "before": [
+            2,
+            1,
+            {
+              "integer": 1,
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        },
+        {
+          "key": "\ud83d\udc69\ud83d\udd2c",
+          "before": [
+            2,
+            1,
+            {
+              "integer": 1,
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u05e9\u05dc\u05d5\u05dd",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u2600",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            0,
+            0,
+            {}
+          ],
+          "change": "removed"
+        },
+        {
+          "key": "\u2600\ufe0f",
+          "before": [
+            1,
+            1,
+            {
+              "null": 1
+            }
+          ],
+          "after": [
+            1,
+            1,
+            {
+              "string": 1
+            }
+          ],
+          "change": "observed_on_both_sides"
+        }
+      ],
+      "pass_": true
+    },
+    {
+      "id": "literal-key-128-bytes",
+      "args": {
+        "before": {
+          "items": [
+            {
+              "\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4": null
+            }
+          ]
+        },
+        "after": {},
+        "mode": "value"
+      },
+      "expected": "accepted",
+      "actual": "accepted",
+      "pass_": true
+    },
+    {
+      "id": "literal-key-132-bytes",
+      "args": {
+        "before": {
+          "items": [
+            {
+              "\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4\ud83e\udeb4": null
+            }
+          ]
+        },
+        "after": {},
+        "mode": "value"
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    },
+    {
+      "id": "exact-duplicate-escape-refused",
+      "args": {
+        "utf8": "{\"before\":{\"\\u00e9\":1,\"\\u00e9\":2},\"after\":null,\"mode\":\"value\"}"
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    }
+  ],
+  "passed": 5,
+  "scope": "Actual isolated typed wildcard-path Unicode identity checks, no glyph/grapheme segmentation, visual bidi, normalization or scalar meaning claim. NFC-normalizing keys would collapse distinct records."
+}
