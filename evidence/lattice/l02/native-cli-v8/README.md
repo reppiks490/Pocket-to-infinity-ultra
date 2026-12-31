@@ -1,0 +1,12 @@
+# L02-J native v8 continuity evidence only
+
+Claim #1 8250410744. Exact landed #340 main db0b6da960390bb640a1d09b0a73bb60f70e61ae; wrapper Git blob cce25a34dc29b97a8abab03416de867aa5f4c27e SHA256 7d50e2088968ca4f8ce60fbf106c1310b5164509962e5b50a40c65fb16d9a3a2. Exact current producer head b2b3b7c99edfa1a0af6669df800170613142dc6e. Prior evidence archive exact immutable Git blob a41103cfba62408756a4dc19a460773be2e10bbc, SHA256 ef158740d91992993744fbb4ba4df24d5577a7d1f53589e1cea282936863cf79 independently matched remote readback and CRC. Preserved exact prior harness and receipt bytes from that archive. Source and test archive provenance in VERIFICATION.json.
+
+Static audit before execution: 29 unchanged v7 local import Git blobs matched exact v8 immutable directory and earlier fully reviewed source; full changed wrapper and all nine new local imported files inspected as data. Imports standard library and fixed local modules; initializers constants/functions only, guarded CLI entrypoint. Independently verified 40 exact Git blobs and 38 literal dependency pins, checked SHA256SUMS for imported closure and wrapper. Unrelated smoke/list/MCP handlers never executed, smoke scripts deliberately excluded from runtime closure. No installations, network, credentials, trading or host activation. Prior and current producer module bytes identical, original source not mutated.
+
+Adaptation only: updated exact wrapper/main/producer pin metadata, source verification for 38 literal imports and checked checksum subset (for L05 historical harness checksum coverage previously included non-imported smoke files). Prior case generator and actual fixed request loops unchanged, independently AST compared; no changes to case set or assignments. Literal fixed native CLI call data.keyed_multiset_delta and exact direct original producer CLI only.
+
+Actual result: 187 exact historical paired requests, 163 accepted oracle matches, 24 shared generic refusals, 0 native-only cap refusal. Complete per-case raw request, canonical semantic output, exit statuses and raw stdout/stderr hashes match v5 exactly. Zero new methods credited; this requalifies the same supplied synthetic cases for changed wrapper, not all v8 methods or native/live/host behavior.
+
+From this evidence directory: python -I -B verify.py | cmp - receipt.json
+Then compare parsed prior-receipt.json and receipt.json cases arrays exactly. No GitHub writes by this evidence build.
