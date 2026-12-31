@@ -1,0 +1,75 @@
+{
+  "suite": "Saffron S01 closed-form / boundary controls",
+  "targetCommit": "11d38a9568b4a4f63df75a8af23bee67620e5c3e",
+  "targetBlob": "369bba14304d8bc855f05873cfcbda8d44cb818f",
+  "nodeVersion": "v24.24.0",
+  "cases": 16,
+  "pass": 16,
+  "fail": 0,
+  "checks": [
+    {
+      "name": "linear ramp n=1024 offset=0 slope=1 rate=0.000001",
+      "result": "PASS"
+    },
+    {
+      "name": "linear ramp n=1024 offset=900000 slope=9.5367431640625e-7 rate=100000000",
+      "result": "PASS"
+    },
+    {
+      "name": "linear ramp n=1024 offset=-900000 slope=-9.5367431640625e-7 rate=4",
+      "result": "PASS"
+    },
+    {
+      "name": "linear ramp n=1024 offset=0 slope=-0.25 rate=8",
+      "result": "PASS"
+    },
+    {
+      "name": "odd sample count n=1023: exact number of blocks and pairs",
+      "result": "PASS"
+    },
+    {
+      "name": "maximum-length constant values: all deviations zero",
+      "result": "PASS"
+    },
+    {
+      "name": "one exact dyadic alternating component at large offset",
+      "result": "PASS"
+    },
+    {
+      "name": "three-axis all equal norm: earliest peak index and closed-form RMS",
+      "result": "PASS"
+    },
+    {
+      "name": "both endpoints and signed zero: equal maxima first index",
+      "result": "PASS"
+    },
+    {
+      "name": "non-finite input",
+      "result": "PASS"
+    },
+    {
+      "name": "null input",
+      "result": "PASS"
+    },
+    {
+      "name": "below rate bound",
+      "result": "PASS"
+    },
+    {
+      "name": "above rate bound",
+      "result": "PASS"
+    },
+    {
+      "name": "above length bound",
+      "result": "PASS"
+    },
+    {
+      "name": "misaligned axes",
+      "result": "PASS"
+    },
+    {
+      "name": "unrecognized route",
+      "result": "PASS"
+    }
+  ]
+}
