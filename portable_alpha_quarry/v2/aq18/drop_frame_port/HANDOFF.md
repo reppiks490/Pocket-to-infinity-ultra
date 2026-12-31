@@ -1,0 +1,2 @@
+# AQ18 V2 third-cycle handoff
+Claim 8244738745, observed main b5a2ec877391b710e84a3487b6f91e3673b2d107; existing PR #129 parent b4ee8301e6e8411f515020319d27868c8d2932e2. Only drop_frame_port/ added, original prior ports remain unchanged. Pinned own Python source, source notes and sample, independent JS and CLI, test script, example output, manifest and checksums. Actual CLI comparison and oracle tests; browser execution not attempted. Next independent lead review and allowed host acceptance; no registry/merge/deploy.
