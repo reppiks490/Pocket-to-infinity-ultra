@@ -71,7 +71,7 @@ def compare_compatibility(files):
     # Legacy identity-only schemas keep the structural result, with a separate
     # explicit unverified metadata status. Observed drift or invalid metadata
     # cannot produce a clean compatibility verdict.
-    review |= bool(route_history["changed_observed_transitions"] or route_history["invalid_or_refused_stages"])
+    review |= bool(route_history["status"]=="REVIEW" or route_history["invalid_or_refused_stages"])
     return {"schema_version":1,"status":"REVIEW" if review else "OBSERVED_STRUCTURE_AND_HISTORY_CHECKED",
             "stages":stages,"schema_history":schema_history,"route_metadata_history":route_history,"observed_history_status":observed["status"],
             "observed_history_counts":observed["counts"],

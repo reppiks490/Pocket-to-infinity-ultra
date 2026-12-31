@@ -71,16 +71,47 @@ def compare_metadata(stages):
                 for field,x,y in zip(FIELDS,a[idx],b[idx]):
                     if x!=y:field_ids[field].add(idx)
         transitions+=bool(new or gone or touched)
+    # A verified route may disappear from a verified copy or be hidden by
+    # an unverified stage. Compare consecutive observations of each ID
+    # separately from the original adjacent-stage transition counters.
+    last_seen={}
+    last_verified_stage=-1
+    gap_changed=set()
+    gap_after_absence=set()
+    gap_field_ids={field:set() for field in FIELDS}
+    for stage,(_,rows) in enumerate(stages):
+        if rows is None:
+            continue
+        for idx,values in rows.items():
+            if idx in last_seen:
+                previous_stage,previous_values=last_seen[idx]
+                if previous_stage<stage-1 and previous_values!=values:
+                    gap_changed.add(idx)
+                    if previous_stage<last_verified_stage:
+                        gap_after_absence.add(idx)
+                    for field,x,y in zip(FIELDS,previous_values,values):
+                        if x!=y:gap_field_ids[field].add(idx)
+            last_seen[idx]=(stage,values)
+        last_verified_stage=stage
     first,last=stages[0][1],stages[-1][1]
+    gap_restored=sum(idx in first and idx in last and first[idx]==last[idx]
+                     for idx in gap_changed) if first is not None and last is not None else 0
     restored=sum(idx in first and idx in last and first[idx]==last[idx] for idx in changed) if first is not None and last is not None else 0
     unverified=sum(rows is None for _,rows in stages)
     invalid=sum(status in ("INVALID_OR_BOUNDED_METADATA","READ_REFUSED") for status,_ in stages)
     return {"scope":"four_explicit_stored_route_metadata_fields_only",
-            "status":"REVIEW" if transitions else "UNVERIFIED" if unverified else "OBSERVED_METADATA_UNCHANGED",
+            "status":"REVIEW" if transitions or gap_changed else "UNVERIFIED" if unverified else "OBSERVED_METADATA_UNCHANGED",
             "stage_statuses":[status for status,_ in stages],
             "unverified_stages":unverified,"invalid_or_refused_stages":invalid,
             "changed_observed_transitions":transitions,"changed_distinct_ids":len(changed),
             "added_route_ids":len(added),"removed_route_ids":len(removed),
             "field_changed_ids":{field:len(field_ids[field]) for field in FIELDS},
             "endpoint_restored_after_change_ids":restored,"counts_may_overlap":True,
+            "nonadjacent_metadata":{
+                "scope":"consecutive_observations_of_id_across_one_or_more_intervening_stages",
+                "changed_distinct_ids":len(gap_changed),
+                "after_verified_absence_changed_ids":len(gap_after_absence),
+                "field_changed_ids":{field:len(gap_field_ids[field]) for field in FIELDS},
+                "endpoint_restored_after_change_ids":gap_restored,
+                "counts_may_overlap":True,"intervening_values_inferred":False},
             "execution_authorized":False,"chronology_authenticated":False}
