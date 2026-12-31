@@ -431,3 +431,9 @@ No installed host, actual MCP invocation/browser/device, provider, live integrat
 ### 15:03 UTC exact paired grid model support
 - [L03-G #109](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/109#issuecomment-8257491454) `a4e1a01504b23fc9978b751dce9dfaa6ea5f4a1a`: actual D/B per explicit same grid/roster, exact occupied-set and shared labeled-tuple support; identical set support1 but shared labels0; full6×12 bound and 20 independent controls, 8/1 fresh remote.
 - **104 V3 published/remote-replayed, 1,186 distinct new methods/158 fixed CLI fixtures; cumulative 1,947/253.** L05-F/L06-G/L07-F scoped publication/replay underway; L08-F/L09-G newly claimed, L10 next scope; L12/L14 queued. Five exact holds unchanged; no main/adoption/host/registry/deployment claim.
+
+
+### 15:04 UTC observed paired and higher-order support
+- [L06-G #124](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/124#issuecomment-8257523124) `274d666299b00acdb317308bed61b6a348e27932`: actual B snapshot support fixed; caller explicit partial same-stratum pairs, paired overlap and unpaired gains/losses separate, exact 3×3 field transitions, 10/1.
+- [L07-F #123](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/123#issuecomment-8257532973) `26bc5ca85ba575c33bc16d68fd4bf6453e904bd3`: actual E all group pair nominations, exact higher-order membership masks, identical positive pair overlaps yet all-group candidate support0→1, actual blocked retained, 11/2.
+- **106 V3 published/remote-replayed, 1,207 distinct new methods/161 fixed CLI fixtures; cumulative 1,968/256.** L05-F branch published, exact replay pending. L08-F/L09-G/L10-E local scoped, L12/L14 proposed. Five exact held writes unchanged incl #136; no approval bypass. Independent admission unchanged and live/host/registry/deployment unproven.
