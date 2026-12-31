@@ -1,0 +1,1 @@
+Compare partial publication-date claims grouped by exact caller-supplied identity and event label, retaining source and stated precision. Inclusive Gregorian date intervals; overlap is only a possible intersection, never a verified date. No identifier parsing, external calls or source truth inference. Maximum 1024 claims and 1 MiB output. Run python -B verify.py.
