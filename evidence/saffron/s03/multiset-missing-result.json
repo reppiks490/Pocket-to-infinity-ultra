@@ -1,0 +1,518 @@
+{
+  "grade": "actual isolated",
+  "source": {
+    "path": "portable_pepe/native_data/multiset_delta.py",
+    "ref": "daaab1b702d461363525f704d2b4dc624ab259f4",
+    "sha256": "b63a26f8160254dd55408d6fcf61610be94532687bedf1f7d99405d670a4c347"
+  },
+  "python": "3.12.16",
+  "command": "python3 -B verify-multiset-missing.py > multiset-missing-result.json",
+  "cases": [
+    {
+      "id": "missing-null-blank-zero",
+      "input": {
+        "before": [
+          {
+            "id": "absent"
+          },
+          {
+            "id": "null",
+            "v": null
+          },
+          {
+            "id": "blank",
+            "v": ""
+          },
+          {
+            "id": "zero",
+            "v": 0
+          },
+          {
+            "id": "duplicate",
+            "v": null
+          },
+          {
+            "id": "duplicate",
+            "v": 0
+          },
+          {
+            "id": "stable",
+            "v": false
+          }
+        ],
+        "after": [
+          {
+            "id": "absent",
+            "v": null
+          },
+          {
+            "id": "null"
+          },
+          {
+            "id": "blank",
+            "v": 0
+          },
+          {
+            "id": "zero",
+            "v": ""
+          },
+          {
+            "id": "duplicate",
+            "v": null
+          },
+          {
+            "id": "duplicate",
+            "v": ""
+          },
+          {
+            "id": "stable",
+            "v": false
+          }
+        ],
+        "key_fields": [
+          "id"
+        ]
+      },
+      "expected": {
+        "counts": {
+          "rows_before": 7,
+          "rows_after": 7,
+          "unchanged_rows": 2,
+          "removed_rows": 5,
+          "added_rows": 5,
+          "duplicate_key_groups": 1,
+          "unique_changed_groups": 4
+        },
+        "groups": {
+          "absent": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": false,
+                "after_present": true,
+                "after_value": null
+              }
+            ],
+            "unchanged_count": 0
+          },
+          "null": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": true,
+                "after_present": false,
+                "before_value": null
+              }
+            ],
+            "unchanged_count": 0
+          },
+          "blank": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": true,
+                "after_present": true,
+                "before_value": "",
+                "after_value": 0
+              }
+            ],
+            "unchanged_count": 0
+          },
+          "zero": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": true,
+                "after_present": true,
+                "before_value": 0,
+                "after_value": ""
+              }
+            ],
+            "unchanged_count": 0
+          },
+          "duplicate": {
+            "status": "duplicate_delta",
+            "changes": [],
+            "unchanged_count": 1
+          },
+          "stable": {
+            "status": "unique_unchanged",
+            "changes": [],
+            "unchanged_count": 1
+          }
+        }
+      },
+      "actual": {
+        "counts": {
+          "rows_before": 7,
+          "rows_after": 7,
+          "unchanged_rows": 2,
+          "removed_rows": 5,
+          "added_rows": 5,
+          "duplicate_key_groups": 1,
+          "unique_changed_groups": 4
+        },
+        "groups": {
+          "absent": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": false,
+                "after_present": true,
+                "after_value": null
+              }
+            ],
+            "unchanged_count": 0
+          },
+          "blank": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": true,
+                "after_present": true,
+                "before_value": "",
+                "after_value": 0
+              }
+            ],
+            "unchanged_count": 0
+          },
+          "duplicate": {
+            "status": "duplicate_delta",
+            "changes": [],
+            "unchanged_count": 1
+          },
+          "null": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": true,
+                "after_present": false,
+                "before_value": null
+              }
+            ],
+            "unchanged_count": 0
+          },
+          "stable": {
+            "status": "unique_unchanged",
+            "changes": [],
+            "unchanged_count": 1
+          },
+          "zero": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": true,
+                "after_present": true,
+                "before_value": 0,
+                "after_value": ""
+              }
+            ],
+            "unchanged_count": 0
+          }
+        }
+      },
+      "duplicate_residuals": {
+        "before": [
+          {
+            "row": {
+              "id": "duplicate",
+              "v": 0
+            },
+            "count": 1
+          }
+        ],
+        "after": [
+          {
+            "row": {
+              "id": "duplicate",
+              "v": ""
+            },
+            "count": 1
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "reversed-order",
+      "input": {
+        "before": [
+          {
+            "id": "stable",
+            "v": false
+          },
+          {
+            "id": "duplicate",
+            "v": 0
+          },
+          {
+            "id": "duplicate",
+            "v": null
+          },
+          {
+            "id": "zero",
+            "v": 0
+          },
+          {
+            "id": "blank",
+            "v": ""
+          },
+          {
+            "id": "null",
+            "v": null
+          },
+          {
+            "id": "absent"
+          }
+        ],
+        "after": [
+          {
+            "id": "stable",
+            "v": false
+          },
+          {
+            "id": "duplicate",
+            "v": ""
+          },
+          {
+            "id": "duplicate",
+            "v": null
+          },
+          {
+            "id": "zero",
+            "v": ""
+          },
+          {
+            "id": "blank",
+            "v": 0
+          },
+          {
+            "id": "null"
+          },
+          {
+            "id": "absent",
+            "v": null
+          }
+        ],
+        "key_fields": [
+          "id"
+        ]
+      },
+      "expected": {
+        "counts": {
+          "rows_before": 7,
+          "rows_after": 7,
+          "unchanged_rows": 2,
+          "removed_rows": 5,
+          "added_rows": 5,
+          "duplicate_key_groups": 1,
+          "unique_changed_groups": 4
+        },
+        "groups": {
+          "absent": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": false,
+                "after_present": true,
+                "after_value": null
+              }
+            ],
+            "unchanged_count": 0
+          },
+          "null": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": true,
+                "after_present": false,
+                "before_value": null
+              }
+            ],
+            "unchanged_count": 0
+          },
+          "blank": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": true,
+                "after_present": true,
+                "before_value": "",
+                "after_value": 0
+              }
+            ],
+            "unchanged_count": 0
+          },
+          "zero": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": true,
+                "after_present": true,
+                "before_value": 0,
+                "after_value": ""
+              }
+            ],
+            "unchanged_count": 0
+          },
+          "duplicate": {
+            "status": "duplicate_delta",
+            "changes": [],
+            "unchanged_count": 1
+          },
+          "stable": {
+            "status": "unique_unchanged",
+            "changes": [],
+            "unchanged_count": 1
+          }
+        }
+      },
+      "actual": {
+        "counts": {
+          "rows_before": 7,
+          "rows_after": 7,
+          "unchanged_rows": 2,
+          "removed_rows": 5,
+          "added_rows": 5,
+          "duplicate_key_groups": 1,
+          "unique_changed_groups": 4
+        },
+        "groups": {
+          "absent": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": false,
+                "after_present": true,
+                "after_value": null
+              }
+            ],
+            "unchanged_count": 0
+          },
+          "blank": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": true,
+                "after_present": true,
+                "before_value": "",
+                "after_value": 0
+              }
+            ],
+            "unchanged_count": 0
+          },
+          "duplicate": {
+            "status": "duplicate_delta",
+            "changes": [],
+            "unchanged_count": 1
+          },
+          "null": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": true,
+                "after_present": false,
+                "before_value": null
+              }
+            ],
+            "unchanged_count": 0
+          },
+          "stable": {
+            "status": "unique_unchanged",
+            "changes": [],
+            "unchanged_count": 1
+          },
+          "zero": {
+            "status": "unique_changed",
+            "changes": [
+              {
+                "field": "v",
+                "before_present": true,
+                "after_present": true,
+                "before_value": 0,
+                "after_value": ""
+              }
+            ],
+            "unchanged_count": 0
+          }
+        }
+      },
+      "duplicate_residuals": {
+        "before": [
+          {
+            "row": {
+              "id": "duplicate",
+              "v": 0
+            },
+            "count": 1
+          }
+        ],
+        "after": [
+          {
+            "row": {
+              "id": "duplicate",
+              "v": ""
+            },
+            "count": 1
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "missing-key",
+      "input": {
+        "before": [
+          {}
+        ],
+        "after": [],
+        "key_fields": [
+          "id"
+        ]
+      },
+      "expected": "key field is missing or null",
+      "actual": "key field is missing or null",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "null-key",
+      "input": {
+        "before": [
+          {
+            "id": null
+          }
+        ],
+        "after": [],
+        "key_fields": [
+          "id"
+        ]
+      },
+      "expected": "key field is missing or null",
+      "actual": "key field is missing or null",
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "positive": 2,
+    "refusals": 2
+  },
+  "negative_control": "wrong absent/null equivalence detected",
+  "limits": "Synthetic keyed snapshots only; field-level changes only for unique groups, no duplicate alignment, imputation or deployment."
+}
