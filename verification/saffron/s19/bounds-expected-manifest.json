@@ -1,0 +1,50 @@
+{
+  "schema": "saffron.s19.bounds.source-capsule.v1",
+  "source_pr": 267,
+  "files": [
+    {
+      "name": "bounds-driver.mjs",
+      "path": "verification/saffron/s18/bounds-driver.mjs",
+      "sha256": "737cebc777e7ec6e17343908ef257871724852f39ff49144be4bc826f59e24c4",
+      "ref": "c67cd4db9ee679ed5d8fbb17026452063f92584b"
+    },
+    {
+      "name": "verify-bounds-hosts.py",
+      "path": "verification/saffron/s18/verify-bounds-hosts.py",
+      "sha256": "70296465b76602f3181ca46f9e7df959ca66196690f59812e54e77c0ed566774",
+      "ref": "c67cd4db9ee679ed5d8fbb17026452063f92584b"
+    },
+    {
+      "name": "bounds-hosts-result.json",
+      "path": "evidence/saffron/s18/bounds-hosts-result.json",
+      "sha256": "53120fdfcd28ccc5a6b737bffa2f78862004028f12c57ec9a915bf98d5e6709b",
+      "ref": "c67cd4db9ee679ed5d8fbb17026452063f92584b"
+    },
+    {
+      "name": "closed_bounds.mjs",
+      "path": "portable_lattice/l18/js-intervals/closed_bounds.mjs",
+      "sha256": "ad5bd680f93db7a8b4b5b5cebcbe682e7949c9772e8b1eee204675297f7c3337",
+      "ref": "e0b61d03884c03fd2033ed3bf553f82cbbb8f292"
+    },
+    {
+      "name": "portable_lattice/l18/intervals/bounds_audit.py",
+      "path": "portable_lattice/l18/intervals/bounds_audit.py",
+      "sha256": "2d2b5c13d83fc82d2ff1873639a2c9ed9ee9f6c1decb132b9fb154911e3e1cf8",
+      "ref": "e0b61d03884c03fd2033ed3bf553f82cbbb8f292"
+    },
+    {
+      "name": "portable_lattice/l18/reconcile.py",
+      "path": "portable_lattice/l18/reconcile.py",
+      "sha256": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8",
+      "ref": "e0b61d03884c03fd2033ed3bf553f82cbbb8f292"
+    },
+    {
+      "name": "prior.json",
+      "path": "evidence/saffron/s04/unit-bounds-result.json",
+      "sha256": "32f335aadc698885b255019ea2be2bd7520f3512d1dcfe5a46d6cef4917447ed",
+      "ref": "368a96987721bc9ab6a5853f8de2f39022dd20d9"
+    }
+  ],
+  "replay_command": "python3 -B verify-bounds-hosts.py > replay.json",
+  "limits": "Reviewed local synthetic source only, seven paired replay cases and bridge NOT_RUN; no new unique cases, live/native/browser/registry."
+}
