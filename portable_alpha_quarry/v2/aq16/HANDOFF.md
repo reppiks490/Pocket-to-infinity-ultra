@@ -1,0 +1,1 @@
+AQ16-V2; starting main 69ca61a43e267439fd10e0c803a3908a2ca6eb5f. Claim #1 comment 8243572911. Original standalone precomputed variance report; no AQ08 recalculation or registry. Next: shared lead review and integration. Physical extraction and browser accessibility not verified.
