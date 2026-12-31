@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "id": "short-observed-long-null",
+      "input_sha256": "8e183beb2cce5c5f024a4e6013c10f5ba0ff82265dd7e4544b6b06569e434597",
+      "known_depth_mm": "2",
+      "observed_row_fraction": "1/2",
+      "result_sha256": "f4598e1f552401e8e0170020cea595a960bd7416a06baab08d0d9490b9751340",
+      "time_coverage": {
+        "observed": "1/100",
+        "reported_null": "99/100",
+        "unsampled_gap": "0"
+      }
+    },
+    {
+      "id": "long-observed-short-null",
+      "input_sha256": "5fce553e91842fc9b6c41d5126d9501714ca7aabeda6caf01743ffc482e1e413",
+      "known_depth_mm": "0",
+      "observed_row_fraction": "1/2",
+      "result_sha256": "2597565f0b91666a49f8d4a44f88c4cf3c9b57bb263e257bfebc7ae2ced57a4b",
+      "time_coverage": {
+        "observed": "99/100",
+        "reported_null": "1/100",
+        "unsampled_gap": "0"
+      }
+    },
+    {
+      "id": "short-observed-unsampled-gap",
+      "input_sha256": "4ec625406920d9a984cff4c265bd25a3f5ac065e0a313c9c9d28275aee646da6",
+      "known_depth_mm": "0",
+      "observed_row_fraction": "1",
+      "result_sha256": "e88c4531459675230c7966780cc5711a994501a6433302eef6fa5aa7f7911801",
+      "time_coverage": {
+        "observed": "1/100",
+        "reported_null": "0",
+        "unsampled_gap": "99/100"
+      }
+    },
+    {
+      "id": "all-unsampled",
+      "input_sha256": "4fc39b022c3d14b32b0e9816ec91181369127ef298c5db9243550646866eb7d4",
+      "known_depth_mm": null,
+      "observed_row_fraction": null,
+      "result_sha256": "d5cf97704810a2ccd74dbab34f278cc717732edb96fc69112c4587c3551bda01",
+      "time_coverage": {
+        "observed": "0",
+        "reported_null": "0",
+        "unsampled_gap": "1"
+      }
+    }
+  ],
+  "runtime": "3.12.16",
+  "scope": "Duration weighting, not volume rate or inference. Observed row fraction is a separate denominator; no silent imputation.",
+  "source_head": "a228b1c2c4773d7a4f41a071c894120309feae8f",
+  "source_pr": 565
+}
