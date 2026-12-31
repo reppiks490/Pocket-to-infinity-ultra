@@ -22,13 +22,12 @@ def total(v):
 # Two more reviewed T113 numeric-only methods; no live observations or control.
 def allan(a):
  fields(a,('values','sampleRate'));x=seq(a['values'],-1e6,1e6);rate=number(a['sampleRate'],1e-6,1e8)
- prefix=[0.]
- for v in x:prefix.append(prefix[-1]+(v-x[0]))
  levels=[];m=1
  while 2*m<=len(x):
   n=len(x)-2*m+1
-  d=total(((prefix[i+2*m]-2*prefix[i+m]+prefix[i])/m)**2 for i in range(n))
-  levels.append(dict(blockSamples=m,tauSeconds=m/rate,pairs=n,deviation=math.sqrt(d/(2*n))))
+  # Sum paired signed values without first losing residuals in a large prefix.
+  differences=[math.fsum(v for j in range(m) for v in (x[i+m+j],-x[i+j]))/m for i in range(n)]
+  levels.append(dict(blockSamples=m,tauSeconds=m/rate,pairs=n,deviation=math.hypot(*differences)/math.sqrt(2*n)))
   m*=2
  return dict(levels=levels)
 
