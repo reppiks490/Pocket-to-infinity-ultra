@@ -1,0 +1,3 @@
+# Roadmap observation coverage report
+Static HTML report on exact #626 diagnostic. Cards preserve task coverage, full and matched planned effort, reported effort; tables include all six explicit states, owner-label groups, and modeled task dates/waits with caller-reported values. Model dates and lower bound are not actual completion or guaranteed forecast. Original JSON and CSV are authoritative. Labels are escaped literal text; no active content, calendar or external action.
+Run python3 -m unittest test_roadmap_report.py; python3 render_roadmap.py < example.json > example.html. Open locally. Actual browser viewport, accessibility, physical printing and installed host are unverified.

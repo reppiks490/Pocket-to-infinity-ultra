@@ -1,0 +1,29 @@
+{
+  "base": "c394f19650776551bfb53dfd4f9033202a6bc549",
+  "commands": [
+    "python3 -m unittest test_roadmap_report.py",
+    "python3 render_roadmap.py < example.json | cmp - example.html"
+  ],
+  "grade": "actual isolated HTML source output; not rendered",
+  "green": {
+    "exact_htmlparser_grids": true,
+    "example_replay_exact": true,
+    "max_groups": 40,
+    "max_tasks": 40,
+    "methods": 3,
+    "refusals": 2,
+    "states": 6
+  },
+  "python": "3.12.16",
+  "red": "stub 2 missing table errors, 1 missing refusal",
+  "sha256": {
+    "README.md": "20f2faa1de20b03702c0803e43df8a2a77322943ef30049eeae1ec52383db42c",
+    "example.html": "86a2686732a7c265ac53551578048b34cdab96bbe64bfc9f35fe3d1ae24a5420",
+    "example.json": "64485d88a875b5e4ad4d24899fa587430c2aacff46425703a745715d59459435",
+    "render_roadmap.py": "aa28d6aed40f459a816d3ff28da92406daa4fb029d9cd1062c606803a6860b5c",
+    "roadmap.py": "52892678a7896403e8239cd9942dd83c19b0cabf93a78ba0c787201d5836d9d4",
+    "roadmap_observation.py": "bdaca2cf7c902d1601dafd4c8abea093085a4745c38ddd54c399de84bd315979",
+    "test_roadmap_report.py": "608e913cc620a26a8f8182b584482f7be69a717aceb9341fe0c13fd24cf11c90"
+  },
+  "source_pr": 626
+}
