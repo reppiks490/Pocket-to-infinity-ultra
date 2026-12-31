@@ -1,0 +1,279 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "cooling_numerator": 4001,
+        "days": [
+          {
+            "cooling_numerator": 0,
+            "date": "2028-02-28",
+            "heating_numerator": 1000
+          },
+          {
+            "cooling_numerator": 1,
+            "date": "2028-02-29",
+            "heating_numerator": 0
+          },
+          {
+            "cooling_numerator": 0,
+            "date": "2028-03-01",
+            "heating_numerator": 0
+          },
+          {
+            "cooling_numerator": 4000,
+            "date": "2028-03-03",
+            "heating_numerator": 0
+          }
+        ],
+        "denominator": 2000,
+        "heating_numerator": 1000,
+        "method": "daily min/max midpoint; supplied dates only",
+        "observed_days": 4,
+        "unit": "Celsius degree-days"
+      },
+      "expected": {
+        "cooling_numerator": 4001,
+        "days": [
+          {
+            "cooling_numerator": 0,
+            "date": "2028-02-28",
+            "heating_numerator": 1000
+          },
+          {
+            "cooling_numerator": 1,
+            "date": "2028-02-29",
+            "heating_numerator": 0
+          },
+          {
+            "cooling_numerator": 0,
+            "date": "2028-03-01",
+            "heating_numerator": 0
+          },
+          {
+            "cooling_numerator": 4000,
+            "date": "2028-03-03",
+            "heating_numerator": 0
+          }
+        ],
+        "denominator": 2000,
+        "heating_numerator": 1000,
+        "method": "daily min/max midpoint; supplied dates only",
+        "observed_days": 4,
+        "unit": "Celsius degree-days"
+      },
+      "id": "half-millicelsius-and-supplied-days",
+      "input": {
+        "base_millicelsius": 18000,
+        "days": [
+          {
+            "date": "2028-02-28",
+            "max_millicelsius": 18000,
+            "min_millicelsius": 17000
+          },
+          {
+            "date": "2028-02-29",
+            "max_millicelsius": 18001,
+            "min_millicelsius": 18000
+          },
+          {
+            "date": "2028-03-01",
+            "max_millicelsius": 18000,
+            "min_millicelsius": 18000
+          },
+          {
+            "date": "2028-03-03",
+            "max_millicelsius": 21000,
+            "min_millicelsius": 19000
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "cooling_numerator": 4001,
+        "days": [
+          {
+            "cooling_numerator": 0,
+            "date": "2028-02-28",
+            "heating_numerator": 1000
+          },
+          {
+            "cooling_numerator": 1,
+            "date": "2028-02-29",
+            "heating_numerator": 0
+          },
+          {
+            "cooling_numerator": 0,
+            "date": "2028-03-01",
+            "heating_numerator": 0
+          },
+          {
+            "cooling_numerator": 4000,
+            "date": "2028-03-03",
+            "heating_numerator": 0
+          }
+        ],
+        "denominator": 2000,
+        "heating_numerator": 1000,
+        "method": "daily min/max midpoint; supplied dates only",
+        "observed_days": 4,
+        "unit": "Celsius degree-days"
+      },
+      "expected": {
+        "cooling_numerator": 4001,
+        "days": [
+          {
+            "cooling_numerator": 0,
+            "date": "2028-02-28",
+            "heating_numerator": 1000
+          },
+          {
+            "cooling_numerator": 1,
+            "date": "2028-02-29",
+            "heating_numerator": 0
+          },
+          {
+            "cooling_numerator": 0,
+            "date": "2028-03-01",
+            "heating_numerator": 0
+          },
+          {
+            "cooling_numerator": 4000,
+            "date": "2028-03-03",
+            "heating_numerator": 0
+          }
+        ],
+        "denominator": 2000,
+        "heating_numerator": 1000,
+        "method": "daily min/max midpoint; supplied dates only",
+        "observed_days": 4,
+        "unit": "Celsius degree-days"
+      },
+      "id": "common-temperature-offset",
+      "input": {
+        "base_millicelsius": 0,
+        "days": [
+          {
+            "date": "2028-02-28",
+            "max_millicelsius": 0,
+            "min_millicelsius": -1000
+          },
+          {
+            "date": "2028-02-29",
+            "max_millicelsius": 1,
+            "min_millicelsius": 0
+          },
+          {
+            "date": "2028-03-01",
+            "max_millicelsius": 0,
+            "min_millicelsius": 0
+          },
+          {
+            "date": "2028-03-03",
+            "max_millicelsius": 3000,
+            "min_millicelsius": 1000
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "cooling_numerator": 0,
+        "days": [
+          {
+            "cooling_numerator": 0,
+            "date": "2028-01-01",
+            "heating_numerator": 400000
+          }
+        ],
+        "denominator": 2000,
+        "heating_numerator": 400000,
+        "method": "daily min/max midpoint; supplied dates only",
+        "observed_days": 1,
+        "unit": "Celsius degree-days"
+      },
+      "expected": {
+        "cooling_numerator": 0,
+        "days": [
+          {
+            "cooling_numerator": 0,
+            "date": "2028-01-01",
+            "heating_numerator": 400000
+          }
+        ],
+        "denominator": 2000,
+        "heating_numerator": 400000,
+        "method": "daily min/max midpoint; supplied dates only",
+        "observed_days": 1,
+        "unit": "Celsius degree-days"
+      },
+      "id": "exact-unit-bound",
+      "input": {
+        "base_millicelsius": 100000,
+        "days": [
+          {
+            "date": "2028-01-01",
+            "max_millicelsius": -100000,
+            "min_millicelsius": -100000
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "reversed-min-max",
+      "input": {
+        "base_millicelsius": 0,
+        "days": [
+          {
+            "date": "2028-01-01",
+            "max_millicelsius": 0,
+            "min_millicelsius": 1
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "temperature-range",
+      "input": {
+        "base_millicelsius": 0,
+        "days": [
+          {
+            "date": "2028-01-01",
+            "max_millicelsius": 0,
+            "min_millicelsius": -100001
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "ambiguous-fractional-input",
+      "input": {
+        "base_millicelsius": 0,
+        "days": [
+          {
+            "date": "2028-01-01",
+            "max_millicelsius": 0.5,
+            "min_millicelsius": 0
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "limits": "Supplied daily min/max midpoint, not full-day temperature integral, real weather, or native/deployed.",
+  "negative_control": "Premature integer midpoint loses 1/2000 Celsius degree-day; applying +32 to differences is wrong.",
+  "python": "3.12.16",
+  "source_pin": "cc78729e3a1dcd5bb3c5c6e78f1748e18c25dcb6",
+  "source_sha256": "705e5a97e9581c885d9ba2f44b35ed8f142151c89d1a0723adeeb2ee4d2b16cb"
+}
