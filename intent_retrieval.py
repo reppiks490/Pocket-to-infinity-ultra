@@ -3,8 +3,12 @@
 Not a catalog reader, resolver, execution planner, permission or route.
 Normalization affects search only; never changes stored identity.
 """
+import hashlib
+import json
 import re
 import unicodedata
+from dataclasses import dataclass
+from types import MappingProxyType
 
 MAX_DESCRIPTORS=1000
 MAX_FIELD_BYTES=4096
@@ -30,19 +34,39 @@ def norm(value):
 def tokens(value):
     return frozenset(TOKENS.findall(norm(value)))
 
-def rank(query,descriptors,*,k=10):
+
+MAX_INDEX_MEMBERSHIPS=100_000
+
+@dataclass(frozen=True)
+class _Descriptor:
+    idx: int
+    name: str
+    aliases: tuple
+    description: str
+    state: str
+    normalized_name: str
+    normalized_aliases: frozenset
+    name_tokens: frozenset
+    alias_tokens: tuple
+    descriptive_tokens: frozenset
+    all_tokens: frozenset
+
+
+def _query(query,k):
     checked(query)
     q=tokens(query)
     if not query.strip() or not q or len(q)>128:
         raise ValueError("bounded nonempty intent tokens required")
     if type(k) is not int or not 1<=k<=100:
         raise ValueError("bounded positive result limit required")
+    return q,norm(query)
+
+
+def _compile(descriptors):
     if type(descriptors) not in (list,tuple) or len(descriptors)>MAX_DESCRIPTORS:
         raise ValueError("bounded descriptor list required")
     seen=set()
-    candidates=[]
     total=0
-    nq=norm(query)
     for row in descriptors:
         if type(row) is not dict or set(row)!={"id","name","aliases","description","state"}:
             raise ValueError("descriptor shape invalid")
@@ -56,19 +80,25 @@ def rank(query,descriptors,*,k=10):
         total+=sum(checked(value) for value in (name,description,state,*aliases))
         if total>MAX_TOTAL_BYTES or not name.strip() or state not in STATES:
             raise ValueError("descriptor budget or state invalid")
-        normalized_name=norm(name)
-        normalized_aliases={norm(a) for a in aliases}
+        aliases=tuple(aliases)
         nt=tokens(name)
-        at=[tokens(a) for a in aliases]
-        dt=tokens(description)
-        if query==name: score,reason=0,"exact_name"
-        elif nq==normalized_name: score,reason=1,"normalized_name"
-        elif nq in normalized_aliases: score,reason=2,"explicit_alias"
-        elif q<=nt: score,reason=3,"name_tokens"
-        elif any(q<=a for a in at): score,reason=4,"alias_tokens"
-        elif q<=(nt|dt): score,reason=5,"name_and_description_tokens"
+        at=tuple(tokens(a) for a in aliases)
+        dt=nt|tokens(description)
+        yield _Descriptor(idx,name,aliases,description,state,norm(name),frozenset(norm(a) for a in aliases),
+                          nt,at,dt,dt.union(*at))
+
+
+def _rank(query,q,nq,rows,k):
+    candidates=[]
+    for row in rows:
+        if query==row.name: score,reason=0,"exact_name"
+        elif nq==row.normalized_name: score,reason=1,"normalized_name"
+        elif nq in row.normalized_aliases: score,reason=2,"explicit_alias"
+        elif q<=row.name_tokens: score,reason=3,"name_tokens"
+        elif any(q<=a for a in row.alias_tokens): score,reason=4,"alias_tokens"
+        elif q<=row.descriptive_tokens: score,reason=5,"name_and_description_tokens"
         else: continue
-        candidates.append({"id":idx,"score":score,"reason":reason,"declared_state":state})
+        candidates.append({"id":row.idx,"score":score,"reason":reason,"declared_state":row.state})
     candidates.sort(key=lambda c:(c["score"],c["id"]))
     ties=sum(c["score"]==candidates[0]["score"] for c in candidates) if candidates else 0
     status=("NO_MATCH" if not candidates else "AMBIGUOUS" if ties>1 else
@@ -77,3 +107,46 @@ def rank(query,descriptors,*,k=10):
             "suggested_id":candidates[0]["id"] if status=="DISCOVERY_ONLY" else None,
             "best_ties":ties,"candidates":candidates[:k],"invocation_authorized":False,
             "scope":"advisory_supplied_descriptors_only"}
+
+
+def rank(query,descriptors,*,k=10):
+    q,nq=_query(query,k)
+    return _rank(query,q,nq,_compile(descriptors),k)
+
+
+@dataclass(frozen=True)
+class PreparedIntentIndex:
+    """Immutable advisory snapshot cache. Caller must re-prepare changed data."""
+    _rows: tuple
+    _postings: MappingProxyType
+    snapshot_sha256: str
+
+    def rank(self,query,*,k=10):
+        q,nq=_query(query,k)
+        # Every scoring tier requires all query tokens to occur somewhere in
+        # that descriptor. Intersect postings only to shortlist; run the same
+        # scoring and abstention logic over all shortlisted candidates.
+        posting_lists=[self._postings.get(token,frozenset()) for token in q]
+        posting_lists.sort(key=len)
+        hits=set(posting_lists[0])
+        for posting in posting_lists[1:]:
+            hits.intersection_update(posting)
+            if not hits: break
+        return _rank(query,q,nq,(self._rows[i] for i in hits),k)
+
+
+def prepare(descriptors):
+    rows=tuple(sorted(_compile(descriptors),key=lambda r:r.idx))
+    postings={}
+    memberships=0
+    for i,row in enumerate(rows):
+        memberships+=len(row.all_tokens)
+        if memberships>MAX_INDEX_MEMBERSHIPS:
+            raise ValueError("bounded index token memberships exceeded")
+        for token in row.all_tokens:
+            postings.setdefault(token,set()).add(i)
+    canonical=[{"id":r.idx,"name":r.name,"aliases":sorted(r.aliases),
+                "description":r.description,"state":r.state} for r in rows]
+    payload=json.dumps(canonical,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8")
+    return PreparedIntentIndex(rows,MappingProxyType({k:frozenset(v) for k,v in postings.items()}),
+                               hashlib.sha256(payload).hexdigest())
