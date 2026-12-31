@@ -1,0 +1,37 @@
+{
+  "source_ref": "bd4f09f78e762ee46e3c1f030d00e9ba7be13562",
+  "pins": [
+    {
+      "name": "booklet_coverage_csv.py",
+      "sha256": "2a831fc5c7751b6f038f1286a12499335b354948b0f57474b27d490cef1e813e"
+    },
+    {
+      "name": "booklet_coverage.py",
+      "sha256": "7690794923dbd9edb9f7c30b40864e7f3a41bd608778f0e7451a51dc27d7dcb1"
+    },
+    {
+      "name": "booklet_sheet_plan.py",
+      "sha256": "1b2ca8adf1c54b85adebe89cc75708f44cdb259cf3ea0d37426afb5291474c3b"
+    },
+    {
+      "name": "test_booklet_csv.py",
+      "sha256": "95e7b94994868555d97f7c0a72243ecb6889b616eef15cdf00108b3a04685b6d"
+    },
+    {
+      "name": "example.json",
+      "sha256": "b08cf8bd329dce7fe593fc0389f6b81f6892301647d9c9304d946bfa2d680508"
+    },
+    {
+      "name": "example.csv",
+      "sha256": "1ffb8a9ee9926933e8dabe7a4f20b4e38eb4c856c8716f39f69a8ee63cd5b8b9"
+    }
+  ],
+  "runtime": "Python 3.12.16",
+  "red": "3 failed assertions from empty stub",
+  "green": "3 methods; mixed original/slot states, formula-looking Unicode title, max256 pages and slots, empty record set, reversed input exact, four refusals, exact repeated export",
+  "commands": [
+    "python3 -m unittest test_booklet_csv.py",
+    "python3 booklet_coverage_csv.py < example.json"
+  ],
+  "scope": "Summary only; canonical full JSON authoritative. No physical printing, actual spreadsheet app or installed host."
+}
