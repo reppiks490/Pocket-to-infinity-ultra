@@ -1,0 +1,2 @@
+# HANDOFF
+AQ16-V3-C claim #1 8254905645. Own #120 parent f3866b28fbfd4be0ce839299e93aa1bcc4d1101f; main observed 68e2d01c6b83d4d72a7ea6c371ce943fd99c47b9. Additive episode-dashboard/ only; prior A/B untouched. Use python -B test_dashboard.py -v; python -B dashboard.py < example.json and compare with example-output.json. Extract example HTML/SVG/text fields and compare standalone files. Verify manifest and SHA256SUMS. Reviewed fixed dependency source preserved exactly in isolated pinned04/ and pinned13/. Synthetic only. Shared lead integration review; no merge/deploy.
