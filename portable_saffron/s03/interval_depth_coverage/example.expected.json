@@ -1,0 +1,95 @@
+{
+  "coverage": {
+    "observed": "5/12",
+    "reported_null": "1/6",
+    "unsampled_gap": "5/12"
+  },
+  "ledger": {
+    "complete": false,
+    "gap_seconds": 5,
+    "intervals": [
+      {
+        "depth": "0",
+        "depth_mm": "0",
+        "end": 3,
+        "id": "A",
+        "series": "Synthetic",
+        "start": 1,
+        "unit": "mm"
+      },
+      {
+        "depth": null,
+        "depth_mm": null,
+        "end": 5,
+        "id": "B",
+        "series": "Synthetic",
+        "start": 3,
+        "unit": "mm"
+      },
+      {
+        "depth": "0.125",
+        "depth_mm": "127/40",
+        "end": 10,
+        "id": "C",
+        "series": "Synthetic",
+        "start": 7,
+        "unit": "in"
+      }
+    ],
+    "known_depth_mm": "127/40",
+    "note": "Sum only supplied nonoverlapping interval accumulations. No extrapolation or weather prediction; null is not zero.",
+    "null_seconds": 2,
+    "observed_seconds": 5,
+    "series": "Synthetic",
+    "window": [
+      0,
+      12
+    ],
+    "zero_intervals": 1
+  },
+  "note": "Supplied half-open interval coverage only. Observed zero is not a missing value; no interpolation or extrapolation.",
+  "seconds": {
+    "observed_positive": 3,
+    "observed_zero": 2,
+    "reported_null": 2,
+    "unsampled_gap": 5
+  },
+  "segments": [
+    {
+      "end": 1,
+      "interval_id": null,
+      "start": 0,
+      "status": "unsampled_gap"
+    },
+    {
+      "end": 3,
+      "interval_id": "A",
+      "start": 1,
+      "status": "observed_zero"
+    },
+    {
+      "end": 5,
+      "interval_id": "B",
+      "start": 3,
+      "status": "reported_null"
+    },
+    {
+      "end": 7,
+      "interval_id": null,
+      "start": 5,
+      "status": "unsampled_gap"
+    },
+    {
+      "end": 10,
+      "interval_id": "C",
+      "start": 7,
+      "status": "observed_positive"
+    },
+    {
+      "end": 12,
+      "interval_id": null,
+      "start": 10,
+      "status": "unsampled_gap"
+    }
+  ]
+}
