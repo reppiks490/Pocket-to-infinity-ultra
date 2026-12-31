@@ -1,0 +1,102 @@
+{
+  "commit": "cc78729e3a1dcd5bb3c5c6e78f1748e18c25dcb6",
+  "positive": 36,
+  "refusals": 12,
+  "runtime": "3.12.16",
+  "fixtures": {
+    "table_cells": 2500,
+    "milestones": 128,
+    "weight_buckets": 128,
+    "references": 128,
+    "observations": 30,
+    "pages": 25
+  },
+  "results": [
+    {
+      "method": "data.typed_transpose",
+      "transport": "cli",
+      "passes": 3,
+      "median_ms": 81.688,
+      "max_ms": 99.672
+    },
+    {
+      "method": "project.milestone_variance",
+      "transport": "cli",
+      "passes": 3,
+      "median_ms": 74.498,
+      "max_ms": 95.051
+    },
+    {
+      "method": "math.integer_apportion",
+      "transport": "cli",
+      "passes": 3,
+      "median_ms": 68.652,
+      "max_ms": 84.999
+    },
+    {
+      "method": "research.citation_order",
+      "transport": "cli",
+      "passes": 3,
+      "median_ms": 59.102,
+      "max_ms": 59.313
+    },
+    {
+      "method": "science.degree_days",
+      "transport": "cli",
+      "passes": 3,
+      "median_ms": 59.465,
+      "max_ms": 60.016
+    },
+    {
+      "method": "doc.plain_pages",
+      "transport": "cli",
+      "passes": 3,
+      "median_ms": 58.395,
+      "max_ms": 66.753
+    },
+    {
+      "method": "data.typed_transpose",
+      "transport": "mcp",
+      "passes": 3,
+      "median_ms": 64.495,
+      "max_ms": 70.699
+    },
+    {
+      "method": "project.milestone_variance",
+      "transport": "mcp",
+      "passes": 3,
+      "median_ms": 67.68,
+      "max_ms": 78.728
+    },
+    {
+      "method": "math.integer_apportion",
+      "transport": "mcp",
+      "passes": 3,
+      "median_ms": 67.781,
+      "max_ms": 68.67
+    },
+    {
+      "method": "research.citation_order",
+      "transport": "mcp",
+      "passes": 3,
+      "median_ms": 71.907,
+      "max_ms": 80.947
+    },
+    {
+      "method": "science.degree_days",
+      "transport": "mcp",
+      "passes": 3,
+      "median_ms": 67.076,
+      "max_ms": 77.151
+    },
+    {
+      "method": "doc.plain_pages",
+      "transport": "mcp",
+      "passes": 3,
+      "median_ms": 66.543,
+      "max_ms": 124.799
+    }
+  ],
+  "script": "import json,pathlib,subprocess,sys,time,statistics,datetime\np=pathlib.Path(__file__).with_name(\"native_data.py\")\nbase=[sys.executable,\"-I\",\"-B\",str(p)]\nrows=[[i*100+j for j in range(25)] for i in range(100)]\nmilestones=[{\"id\":str(i),\"baseline\":\"2000-02-28\",\"revised\":\"2000-03-01\"} for i in range(128)]\nrecords=[{\"id\":str(i),\"title\":\"Original record \"+str(i),\"year\":None} for i in range(128)]\nids=[str(i) for i in reversed(range(128))]\ndays=[{\"date\":f\"2024-04-{i:02d}\",\"min_millicelsius\":16000,\"max_millicelsius\":18000} for i in range(1,31)]\nsections=[{\"heading\":f\"Section {i}\",\"lines\":[\"α\",\"e\\u0301\",\"\"]} for i in range(25)]\npages=[[s[\"heading\"],*s[\"lines\"]] for s in sections]\ncases=[\n (\"data.typed_transpose\",{\"row_count\":100,\"column_count\":25,\"rows\":rows},{\"row_count\":25,\"column_count\":100,\"rows\":[[i*100+j for i in range(100)] for j in range(25)]}),\n (\"project.milestone_variance\",{\"milestones\":milestones},{\"milestones\":[{**x,\"calendar_day_variance\":2,\"status\":\"later\"} for x in milestones],\"counts\":{\"later\":128,\"earlier\":0,\"unchanged\":0,\"unplanned\":0,\"unscheduled\":0},\"unit\":\"calendar days\",\"comparable\":128}),\n (\"math.integer_apportion\",{\"units\":1000,\"weights\":[1]*128},{\"allocations\":[8]*104+[7]*24,\"total_units\":1000,\"weight_sum\":128,\"method\":\"largest_remainder\",\"tie_break\":\"input_order\"}),\n (\"research.citation_order\",{\"records\":records,\"sections\":[{\"label\":\"one\",\"citations\":ids}]},{\"sections\":[{\"label\":\"one\",\"citations\":[{\"id\":i,\"number\":n} for n,i in enumerate(ids,1)]}],\"bibliography\":[{**records[int(i)],\"number\":n} for n,i in enumerate(ids,1)],\"uncited_ids\":[],\"authority\":\"caller supplied; not externally verified\"}),\n (\"science.degree_days\",{\"base_millicelsius\":18000,\"days\":days},{\"days\":[{\"date\":d[\"date\"],\"heating_numerator\":2000,\"cooling_numerator\":0} for d in days],\"observed_days\":30,\"heating_numerator\":60000,\"cooling_numerator\":0,\"denominator\":2000,\"unit\":\"Celsius degree-days\",\"method\":\"daily min/max midpoint; supplied dates only\"}),\n (\"doc.plain_pages\",{\"lines_per_page\":4,\"sections\":sections},{\"pages\":pages,\"heading_locations\":[{\"heading\":s[\"heading\"],\"page\":i,\"line\":1} for i,s in enumerate(sections,1)],\"text\":\"\\f\".join(\"\\n\".join(p) for p in pages),\"scope\":\"prewrapped logical lines; not physical print measurement\"})]\nbad=[(cases[0][0],{\"row_count\":0,\"column_count\":129,\"rows\":[]}),(cases[1][0],{\"milestones\":[{\"id\":\"x\",\"baseline\":\"1900-02-29\",\"revised\":None}]}),(cases[2][0],{\"units\":10,\"weights\":[0,0]}),(cases[3][0],{\"records\":records,\"sections\":[{\"label\":\"x\",\"citations\":[\"absent\"]}]}),(cases[4][0],{\"base_millicelsius\":18000,\"days\":days+[days[-1]]}),(cases[5][0],{\"lines_per_page\":4,\"sections\":[{\"heading\":\"x\",\"lines\":[\"a\\f\"]}]})]\ndef run(mode,n,a):\n    t=time.perf_counter_ns()\n    if mode==\"cli\":\n        r=subprocess.run(base+[\"call\",n],input=json.dumps(a),encoding=\"utf-8\",capture_output=True,timeout=5)\n        value=json.loads(r.stdout) if r.returncode==0 else None\n    else:\n        req=[{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"P03\",\"version\":\"3\"}}},{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":n,\"arguments\":a}}]\n        r=subprocess.run(base+[\"mcp\"],input=\"\".join(json.dumps(q)+\"\\n\" for q in req),encoding=\"utf-8\",capture_output=True,timeout=5,check=True)\n        replies=list(map(json.loads,r.stdout.splitlines()));assert len(replies)==3 and len(replies[1][\"result\"][\"tools\"])==15\n        value=json.loads(replies[2][\"result\"][\"content\"][0][\"text\"]) if \"result\" in replies[2] else None\n    return value,(time.perf_counter_ns()-t)/1e6\nout=[]\nfor mode in [\"cli\",\"mcp\"]:\n    for n,a,expected in cases:\n        times=[]\n        for _ in range(3):\n            value,t=run(mode,n,a);assert json.dumps(value,sort_keys=True)==json.dumps(expected,sort_keys=True),n;times.append(t)\n        out.append({\"method\":n,\"transport\":mode,\"passes\":3,\"median_ms\":round(statistics.median(times),3),\"max_ms\":round(max(times),3)})\n    for n,a in bad:assert run(mode,n,a)[0] is None\nprint(json.dumps({\"commit\":\"cc78729e3a1dcd5bb3c5c6e78f1748e18c25dcb6\",\"positive\":36,\"refusals\":12,\"runtime\":sys.version.split()[0],\"fixtures\":{\"table_cells\":2500,\"milestones\":128,\"weight_buckets\":128,\"references\":128,\"observations\":30,\"pages\":25},\"results\":out},indent=2))\n",
+  "scope": "Six newly admitted methods; exact 20 source file readbacks, 17 source checksums; actual local fresh-process tests only."
+}
