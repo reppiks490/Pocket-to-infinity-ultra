@@ -1,0 +1,68 @@
+{
+  "source_commit": "a95d82db1019157b0c17f49c13caba6b03be8b21",
+  "runtime": "3.12.16",
+  "positive": 40,
+  "refused": 8,
+  "results": [
+    {
+      "method": "math.rational_dot_exact",
+      "transport": "cli",
+      "passes": 5,
+      "median_ms": 78.74,
+      "max_ms": 93.962
+    },
+    {
+      "method": "data.header_paths",
+      "transport": "cli",
+      "passes": 5,
+      "median_ms": 76.13,
+      "max_ms": 108.998
+    },
+    {
+      "method": "data.restore_headers",
+      "transport": "cli",
+      "passes": 5,
+      "median_ms": 48.333,
+      "max_ms": 64.642
+    },
+    {
+      "method": "data.observed_schema_drift",
+      "transport": "cli",
+      "passes": 5,
+      "median_ms": 41.6,
+      "max_ms": 46.183
+    },
+    {
+      "method": "math.rational_dot_exact",
+      "transport": "mcp",
+      "passes": 5,
+      "median_ms": 40.504,
+      "max_ms": 43.738
+    },
+    {
+      "method": "data.header_paths",
+      "transport": "mcp",
+      "passes": 5,
+      "median_ms": 45.928,
+      "max_ms": 48.961
+    },
+    {
+      "method": "data.restore_headers",
+      "transport": "mcp",
+      "passes": 5,
+      "median_ms": 61.532,
+      "max_ms": 79.076
+    },
+    {
+      "method": "data.observed_schema_drift",
+      "transport": "mcp",
+      "passes": 5,
+      "median_ms": 45.86,
+      "max_ms": 56.124
+    }
+  ],
+  "scope": "Fresh process, fixed known tools, exact independent expected results; not live host activation or model performance.",
+  "reproduce": "Place benchmark script beside exact four native_data source files from source_commit; run python -I -B bench.py.",
+  "script": "import json, pathlib, subprocess, sys, time, statistics, hashlib\np=pathlib.Path(__file__).parent\nbase=[sys.executable,\"-I\",\"-B\",str(p/\"native_data.py\")]\nheader={\"headers\":[[\"Cafe\\u0301\",None,\"Café\"],[\"x\",\"\",None]],\"policy\":\"carry_horizontal_missing\"}\nmapped={\"policy\":\"carry_horizontal_missing\",\"header_rows\":2,\"column_count\":3,\"columns\":[{\"id\":\"col_001\",\"raw\":[\"Cafe\\u0301\",\"x\"],\"effective\":[\"Cafe\\u0301\",\"x\"]},{\"id\":\"col_002\",\"raw\":[None,\"\"],\"effective\":[\"Cafe\\u0301\",\"\"]},{\"id\":\"col_003\",\"raw\":[\"Café\",None],\"effective\":[\"Café\",\"\"]}]}\nschema={\"before\":[{\"x\":None},{\"x\":False},{}],\"after\":[{\"x\":0},{\"x\":1},{\"x\":2}]}\nexpected_schema={\"schema\":\"pocket.lattice.l01.observed_schema_drift.v1\",\"observation_only\":True,\"rows_before\":3,\"rows_after\":3,\"comparison_available\":True,\"fields\":[{\"field\":\"x\",\"before\":{\"present\":2,\"absent\":1,\"null\":1,\"types\":{\"boolean\":1},\"required_observed\":False},\"after\":{\"present\":3,\"absent\":0,\"null\":0,\"types\":{\"integer\":3},\"required_observed\":True},\"presence_change\":\"observed_on_both_sides\",\"types_added\":[\"integer\"],\"types_removed\":[\"boolean\"],\"absent_rate_change\":\"decreased\",\"null_rate_change\":\"decreased\"}]}\ncases=[(\"math.rational_dot_exact\",{\"left\":[[\"1\",\"3\"],[\"-1\",\"7\"]],\"right\":[[\"5\",\"2\"],[\"7\",\"3\"]]},{\"numerator\":\"1\",\"denominator\":\"2\",\"terms\":2,\"scope\":\"EXACT_RATIONAL_DOT_PRODUCT\"}),(\"data.header_paths\",header,mapped),(\"data.restore_headers\",mapped,header),(\"data.observed_schema_drift\",schema,expected_schema)]\nbad=[(cases[0][0],{\"left\":[[\"1\",\"0\"]],\"right\":[[\"1\",\"1\"]]}),(cases[1][0],{\"headers\":[[\"a\"],[\"x\",\"y\"]],\"policy\":\"literal\"}),(cases[2][0],{**mapped,\"column_count\":4}),(cases[3][0],{\"before\":[{\"x\":[]}],\"after\":[]})]\ndef run(mode, name, args):\n    start=time.perf_counter_ns()\n    if mode==\"cli\":\n        r=subprocess.run(base+[\"call\",name],input=json.dumps(args),encoding=\"utf-8\",capture_output=True,timeout=5)\n        out=json.loads(r.stdout) if r.returncode==0 else None\n    else:\n        reqs=[{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\"}},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":name,\"arguments\":args}}]\n        r=subprocess.run(base+[\"mcp\"],input=\"\".join(json.dumps(q)+\"\\n\" for q in reqs),encoding=\"utf-8\",capture_output=True,timeout=5,check=True)\n        replies=list(map(json.loads,r.stdout.splitlines()))\n        assert len(replies)==3 and replies[0][\"result\"][\"protocolVersion\"]==\"2025-11-25\"\n        assert {i[\"name\"] for i in replies[1][\"result\"][\"tools\"]}=={i[0] for i in cases}\n        out=json.loads(replies[2][\"result\"][\"content\"][0][\"text\"]) if \"result\" in replies[2] else None\n    return out,(time.perf_counter_ns()-start)/1e6\nresults=[]\nfor mode in [\"cli\",\"mcp\"]:\n    for name,args,expected in cases:\n        times=[]\n        for _ in range(5):\n            actual,ms=run(mode,name,args)\n            assert actual==expected,(name,actual,expected)\n            times.append(ms)\n        results.append({\"method\":name,\"transport\":mode,\"passes\":5,\"median_ms\":round(statistics.median(times),3),\"max_ms\":round(max(times),3)})\n    for name,args in bad:\n        actual,_=run(mode,name,args)\n        assert actual is None,name\nprint(json.dumps({\"source_commit\":\"a95d82db1019157b0c17f49c13caba6b03be8b21\",\"runtime\":sys.version.split()[0],\"positive\":40,\"refused\":8,\"results\":results,\"scope\":\"Fresh process, fixed known tools, exact independent expected results; not live host activation or model performance.\"},indent=2))\n",
+  "limit": "No comparison to hosted route: these exact four are not established as hosted v68; no host activation."
+}
