@@ -1,0 +1,15 @@
+test_linked_overlap_extension (__main__.Tests.test_linked_overlap_extension) ... FAIL
+
+======================================================================
+FAIL: test_linked_overlap_extension (__main__.Tests.test_linked_overlap_extension)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l05/cross-anchor-window-coherence/test_coherence.py", line 43, in test_linked_overlap_extension
+    q=example();r=self.good(q);self.assertEqual(r['classification'],'linked_overlap');self.assertEqual(r['overlap']['coordinate_count'],1);self.assertEqual(r['overlap']['equal_entry_count'],1);self.assertEqual(r['geometry'],'later_extends')
+                  ^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l05/cross-anchor-window-coherence/test_coherence.py", line 39, in good
+    p=call(P/'coherence.py',q);self.assertEqual((p.returncode,p.stderr),(0,b''));return json.loads(p.stdout)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[220 chars]y\n") != (0, b'')
+
+Expected success; actual exit2 (entrypoint absent).
