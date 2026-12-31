@@ -1,0 +1,472 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "last": "2024-02-29",
+        "project_workdays": 2,
+        "rows": [
+          [
+            "A",
+            1,
+            [],
+            "2024-02-28",
+            0
+          ],
+          [
+            "B",
+            1,
+            [
+              "A"
+            ],
+            "2024-02-29",
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "last": "2024-02-29",
+        "project_workdays": 2,
+        "rows": [
+          [
+            "A",
+            1,
+            [],
+            "2024-02-28",
+            0
+          ],
+          [
+            "B",
+            1,
+            [
+              "A"
+            ],
+            "2024-02-29",
+            0
+          ]
+        ]
+      },
+      "id": "typed-schema-baseline",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A",
+            "predecessors": []
+          },
+          {
+            "days": 1,
+            "id": "B",
+            "predecessors": [
+              "A"
+            ]
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "last": "2024-02-29",
+        "project_workdays": 2,
+        "rows": [
+          [
+            "A",
+            1,
+            [],
+            "2024-02-28",
+            0
+          ],
+          [
+            "B",
+            1,
+            [
+              "A"
+            ],
+            "2024-02-29",
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "last": "2024-02-29",
+        "project_workdays": 2,
+        "rows": [
+          [
+            "A",
+            1,
+            [],
+            "2024-02-28",
+            0
+          ],
+          [
+            "B",
+            1,
+            [
+              "A"
+            ],
+            "2024-02-29",
+            0
+          ]
+        ]
+      },
+      "id": "reordered-object-keys",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A",
+            "predecessors": []
+          },
+          {
+            "days": 1,
+            "id": "B",
+            "predecessors": [
+              "A"
+            ]
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": "invalid plan",
+      "expected": "invalid plan",
+      "id": "extra-root-field",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "notes": "",
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A",
+            "predecessors": []
+          },
+          {
+            "days": 1,
+            "id": "B",
+            "predecessors": [
+              "A"
+            ]
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid plan",
+      "expected": "invalid plan",
+      "id": "missing-holidays",
+      "input": {
+        "end": "2024-03-05",
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A",
+            "predecessors": []
+          },
+          {
+            "days": 1,
+            "id": "B",
+            "predecessors": [
+              "A"
+            ]
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid task",
+      "expected": "invalid task",
+      "id": "extra-task-field",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A",
+            "notes": "",
+            "predecessors": []
+          },
+          {
+            "days": 1,
+            "id": "B",
+            "predecessors": [
+              "A"
+            ]
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid task",
+      "expected": "invalid task",
+      "id": "missing-predecessors",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A"
+          },
+          {
+            "days": 1,
+            "id": "B",
+            "predecessors": [
+              "A"
+            ]
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid duration",
+      "expected": "invalid duration",
+      "id": "nullable-duration",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": null,
+            "id": "A",
+            "predecessors": []
+          },
+          {
+            "days": 1,
+            "id": "B",
+            "predecessors": [
+              "A"
+            ]
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid duration",
+      "expected": "invalid duration",
+      "id": "boolean-duration",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": true,
+            "id": "A",
+            "predecessors": []
+          },
+          {
+            "days": 1,
+            "id": "B",
+            "predecessors": [
+              "A"
+            ]
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid duration",
+      "expected": "invalid duration",
+      "id": "string-duration",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": "1",
+            "id": "A",
+            "predecessors": []
+          },
+          {
+            "days": 1,
+            "id": "B",
+            "predecessors": [
+              "A"
+            ]
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid predecessor list",
+      "expected": "invalid predecessor list",
+      "id": "duplicate-predecessor",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A",
+            "predecessors": []
+          },
+          {
+            "days": 1,
+            "id": "B",
+            "predecessors": [
+              "A",
+              "A"
+            ]
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid predecessor list",
+      "expected": "invalid predecessor list",
+      "id": "nullable-predecessors",
+      "input": {
+        "end": "2024-03-05",
+        "holidays": [
+          "2024-03-01"
+        ],
+        "start": "2024-02-28",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A",
+            "predecessors": null
+          },
+          {
+            "days": 1,
+            "id": "B",
+            "predecessors": [
+              "A"
+            ]
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "status": "refused_as_expected"
+    }
+  ],
+  "grade": "actual isolated",
+  "limitations": "Exact supplied Python object schema, no JSON transport lexical or duplicate-object-key claim; no actual scheduling, calendar writes, resource guarantees or native deployment.",
+  "negative_control": {
+    "detected": true,
+    "observed": "invalid duration",
+    "wrong_bool_coercion": 1
+  },
+  "runtime": "3.12.16",
+  "source_commit": "985b44ab54d5df85b2e2cb5daa979f5ab4a6652f",
+  "source_path": "portable_pepe/p06/business_day_plan/business_day_plan.py",
+  "source_sha256": "7ae53b0ae490f05b843deb6023115f988a7e3138eac60c57d2eaf3163eae1940"
+}
