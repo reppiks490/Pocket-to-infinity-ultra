@@ -1,0 +1,413 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "comparable": 3,
+        "counts": {
+          "earlier": 1,
+          "later": 1,
+          "unchanged": 1,
+          "unplanned": 1,
+          "unscheduled": 1
+        },
+        "milestones": [
+          {
+            "baseline": "2028-02-29",
+            "calendar_day_variance": 0,
+            "id": "same",
+            "revised": "2028-02-29",
+            "status": "unchanged"
+          },
+          {
+            "baseline": "2028-02-28",
+            "calendar_day_variance": 2,
+            "id": "later",
+            "revised": "2028-03-01",
+            "status": "later"
+          },
+          {
+            "baseline": "2027-01-01",
+            "calendar_day_variance": -1,
+            "id": "earlier",
+            "revised": "2026-12-31",
+            "status": "earlier"
+          },
+          {
+            "baseline": null,
+            "calendar_day_variance": null,
+            "id": "new",
+            "revised": "2028-02-29",
+            "status": "unplanned"
+          },
+          {
+            "baseline": "2028-02-29",
+            "calendar_day_variance": null,
+            "id": "removed",
+            "revised": null,
+            "status": "unscheduled"
+          }
+        ],
+        "unit": "calendar days"
+      },
+      "expected": {
+        "comparable": 3,
+        "counts": {
+          "earlier": 1,
+          "later": 1,
+          "unchanged": 1,
+          "unplanned": 1,
+          "unscheduled": 1
+        },
+        "milestones": [
+          {
+            "baseline": "2028-02-29",
+            "calendar_day_variance": 0,
+            "id": "same",
+            "revised": "2028-02-29",
+            "status": "unchanged"
+          },
+          {
+            "baseline": "2028-02-28",
+            "calendar_day_variance": 2,
+            "id": "later",
+            "revised": "2028-03-01",
+            "status": "later"
+          },
+          {
+            "baseline": "2027-01-01",
+            "calendar_day_variance": -1,
+            "id": "earlier",
+            "revised": "2026-12-31",
+            "status": "earlier"
+          },
+          {
+            "baseline": null,
+            "calendar_day_variance": null,
+            "id": "new",
+            "revised": "2028-02-29",
+            "status": "unplanned"
+          },
+          {
+            "baseline": "2028-02-29",
+            "calendar_day_variance": null,
+            "id": "removed",
+            "revised": null,
+            "status": "unscheduled"
+          }
+        ],
+        "unit": "calendar days"
+      },
+      "id": "five-disjoint-states",
+      "input": {
+        "milestones": [
+          {
+            "baseline": "2028-02-29",
+            "id": "same",
+            "revised": "2028-02-29"
+          },
+          {
+            "baseline": "2028-02-28",
+            "id": "later",
+            "revised": "2028-03-01"
+          },
+          {
+            "baseline": "2027-01-01",
+            "id": "earlier",
+            "revised": "2026-12-31"
+          },
+          {
+            "baseline": null,
+            "id": "new",
+            "revised": "2028-02-29"
+          },
+          {
+            "baseline": "2028-02-29",
+            "id": "removed",
+            "revised": null
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "comparable": 3,
+        "counts": {
+          "earlier": 1,
+          "later": 1,
+          "unchanged": 1,
+          "unplanned": 1,
+          "unscheduled": 1
+        },
+        "milestones": [
+          {
+            "baseline": "2028-02-29",
+            "calendar_day_variance": null,
+            "id": "removed",
+            "revised": null,
+            "status": "unscheduled"
+          },
+          {
+            "baseline": null,
+            "calendar_day_variance": null,
+            "id": "new",
+            "revised": "2028-02-29",
+            "status": "unplanned"
+          },
+          {
+            "baseline": "2027-01-01",
+            "calendar_day_variance": -1,
+            "id": "earlier",
+            "revised": "2026-12-31",
+            "status": "earlier"
+          },
+          {
+            "baseline": "2028-02-28",
+            "calendar_day_variance": 2,
+            "id": "later",
+            "revised": "2028-03-01",
+            "status": "later"
+          },
+          {
+            "baseline": "2028-02-29",
+            "calendar_day_variance": 0,
+            "id": "same",
+            "revised": "2028-02-29",
+            "status": "unchanged"
+          }
+        ],
+        "unit": "calendar days"
+      },
+      "expected": {
+        "comparable": 3,
+        "counts": {
+          "earlier": 1,
+          "later": 1,
+          "unchanged": 1,
+          "unplanned": 1,
+          "unscheduled": 1
+        },
+        "milestones": [
+          {
+            "baseline": "2028-02-29",
+            "calendar_day_variance": null,
+            "id": "removed",
+            "revised": null,
+            "status": "unscheduled"
+          },
+          {
+            "baseline": null,
+            "calendar_day_variance": null,
+            "id": "new",
+            "revised": "2028-02-29",
+            "status": "unplanned"
+          },
+          {
+            "baseline": "2027-01-01",
+            "calendar_day_variance": -1,
+            "id": "earlier",
+            "revised": "2026-12-31",
+            "status": "earlier"
+          },
+          {
+            "baseline": "2028-02-28",
+            "calendar_day_variance": 2,
+            "id": "later",
+            "revised": "2028-03-01",
+            "status": "later"
+          },
+          {
+            "baseline": "2028-02-29",
+            "calendar_day_variance": 0,
+            "id": "same",
+            "revised": "2028-02-29",
+            "status": "unchanged"
+          }
+        ],
+        "unit": "calendar days"
+      },
+      "id": "permuted-row-order",
+      "input": {
+        "milestones": [
+          {
+            "baseline": "2028-02-29",
+            "id": "removed",
+            "revised": null
+          },
+          {
+            "baseline": null,
+            "id": "new",
+            "revised": "2028-02-29"
+          },
+          {
+            "baseline": "2027-01-01",
+            "id": "earlier",
+            "revised": "2026-12-31"
+          },
+          {
+            "baseline": "2028-02-28",
+            "id": "later",
+            "revised": "2028-03-01"
+          },
+          {
+            "baseline": "2028-02-29",
+            "id": "same",
+            "revised": "2028-02-29"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "comparable": 0,
+        "counts": {
+          "earlier": 0,
+          "later": 0,
+          "unchanged": 0,
+          "unplanned": 1,
+          "unscheduled": 1
+        },
+        "milestones": [
+          {
+            "baseline": null,
+            "calendar_day_variance": null,
+            "id": "new",
+            "revised": "2028-02-29",
+            "status": "unplanned"
+          },
+          {
+            "baseline": "2028-02-29",
+            "calendar_day_variance": null,
+            "id": "removed",
+            "revised": null,
+            "status": "unscheduled"
+          }
+        ],
+        "unit": "calendar days"
+      },
+      "expected": {
+        "comparable": 0,
+        "counts": {
+          "earlier": 0,
+          "later": 0,
+          "unchanged": 0,
+          "unplanned": 1,
+          "unscheduled": 1
+        },
+        "milestones": [
+          {
+            "baseline": null,
+            "calendar_day_variance": null,
+            "id": "new",
+            "revised": "2028-02-29",
+            "status": "unplanned"
+          },
+          {
+            "baseline": "2028-02-29",
+            "calendar_day_variance": null,
+            "id": "removed",
+            "revised": null,
+            "status": "unscheduled"
+          }
+        ],
+        "unit": "calendar days"
+      },
+      "id": "only-incomparable",
+      "input": {
+        "milestones": [
+          {
+            "baseline": null,
+            "id": "new",
+            "revised": "2028-02-29"
+          },
+          {
+            "baseline": "2028-02-29",
+            "id": "removed",
+            "revised": null
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "both-null",
+      "input": {
+        "milestones": [
+          {
+            "baseline": null,
+            "id": "missing",
+            "revised": null
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "blank-is-not-null",
+      "input": {
+        "milestones": [
+          {
+            "baseline": "",
+            "id": "blank",
+            "revised": "2028-02-29"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "numeric-zero-is-not-date",
+      "input": {
+        "milestones": [
+          {
+            "baseline": 0,
+            "id": "zero",
+            "revised": "2028-02-29"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "missing-field",
+      "input": {
+        "milestones": [
+          {
+            "id": "absent",
+            "revised": "2028-02-29"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "malformed-date",
+      "input": {
+        "milestones": [
+          {
+            "baseline": "2027-02-29",
+            "id": "bad",
+            "revised": "2027-03-01"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "counterfactual": "Treating both unavailable variances as numeric zero creates artificial mean 1/5 instead of comparable mean 1/3.",
+  "limits": "Synthetic fictional project dates; source reports counts and day variance, not a mean or operational project outcome.",
+  "python": "3.12.16",
+  "source_pin": "cc78729e3a1dcd5bb3c5c6e78f1748e18c25dcb6",
+  "source_sha256": "3a62a3cec1f6092e6516c878a6820803adc842dde5fc1d4bfdbaae60dd34380f"
+}
