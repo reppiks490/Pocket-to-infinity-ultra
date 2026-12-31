@@ -1,0 +1,31 @@
+{
+  "scope": "actual isolated generated workbook XML and ZIP; no physical spreadsheet",
+  "starting_commit": "5d8ab1cc7aaea49baebf9ce1e333da49d57e6b02",
+  "dependency_prs": [
+    554,
+    550,
+    495
+  ],
+  "commands": [
+    "python3 -B test_quality_xlsx.py -v",
+    "python3 -B quality_xlsx.py < example.json > quality-workbooks.zip"
+  ],
+  "python": "3.12.16",
+  "test_methods_passed": 3,
+  "exact_workbook_reconstructions": 2,
+  "expected_refusals": 2,
+  "red_test": "stub failed zip assertion; copied SHA typo refused, corrected to exact reviewed pin",
+  "example_repeat_exact": true,
+  "example_generated_zip_sha256": "70e1649110f6afc029933581c238e69eaffab63cbb0f7f2a54c8d7e109c8ae41",
+  "sha256": {
+    "quality_xlsx.py": "90ec69b6389666d6e7646e6a27a58a0e2f3669754945ace8cbe6863662528271",
+    "quality_csv.py": "bad8ef5cb111a08bad8ba1f6a0457913481ca0f728f8cf162ccfc4bcbc3e09fe",
+    "pair_quality.py": "5241e2255797d77e71837ff9759bbb92b33b24762ef420776570c07213f8514d",
+    "literal_record_reconcile.py": "08e4c424b204e9cc8ed5d2dec7b703b62d16b35f763e0db35bb1158ad49b4828",
+    "literal_typed_xlsx.py": "e07fb6532ac83e4d7e55ab0712720123cab11009db8242392dca9d7b87130226",
+    "test_quality_xlsx.py": "1cade6242574d9b6da14c8864f61bc3775f69aec27b45ab13ad678ef6176555e",
+    "example.json": "d622c5b0efcfe0be4eefe702a72752d86cb5fe7d578ebdbb4bc1e35f02bd2544",
+    "example.manifest.json": "99f0ade5e5cb1e26c269371bf07b944bb09b7a98cefdeffc40e773269d01e4b7",
+    "README.md": "e03b55288e46595ed39a84c268d2fe6db0479f9b30f32dd40a4515803e97e432"
+  }
+}
