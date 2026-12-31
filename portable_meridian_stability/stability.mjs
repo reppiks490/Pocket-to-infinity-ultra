@@ -6,9 +6,17 @@ export function meridianSensorCompute(route,a,need=(ok)=>{if(!ok)throw Error('In
   const sum=a=>a.reduce((s,v)=>s+v,0);
  const fields=route==='sensor.allan'?['sampleRate','values']:route==='sensor.triaxial'?['x','y','z']:[];need(fields.length>0&&a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).sort().join(',')===fields.join(','));
  if(route==='sensor.allan'){
-  const x=seq(a.values,-1e6,1e6),rate=num(a.sampleRate,1e-6,1e8),prefix=[0],levels=[];
-  for(const v of x)prefix.push(prefix.at(-1)+(v-x[0]));
-  for(let m=1;m*2<=x.length;m*=2){const n=x.length-2*m+1;let d=0;for(let i=0;i<n;i++)d+=((prefix[i+2*m]-2*prefix[i+m]+prefix[i])/m)**2;levels.push({blockSamples:m,tauSeconds:m/rate,pairs:n,deviation:Math.sqrt(d/(2*n))});}
+  const x=seq(a.values,-1e6,1e6),rate=num(a.sampleRate,1e-6,1e8),levels=[];
+  for(let m=1;m*2<=x.length;m*=2){
+   const n=x.length-2*m+1,differences=[];
+   for(let i=0;i<n;i++){
+    let s=0,c=0;
+    // Compensated signed sample summation avoids common-prefix cancellation.
+    for(let j=0;j<m;j++)for(const v of [x[i+m+j],-x[i+j]]){const next=s+v;c+=Math.abs(s)>=Math.abs(v)?(s-next)+v:(v-next)+s;s=next;}
+    differences.push((s+c)/m);
+   }
+   levels.push({blockSamples:m,tauSeconds:m/rate,pairs:n,deviation:Math.hypot(...differences)/Math.sqrt(2*n)});
+  }
   return {levels};
  }
  if(route==='sensor.triaxial'){
