@@ -1,0 +1,2 @@
+# AQ06 handoff
+Claim issue #1 comment 8243339519, base 08d67290dc94f24588be48dc78b81c23e1026618. Standalone adapter only; no registry, runtime, network requests or deployment. Seven test methods passed via actual CLI source subprocess (-I -B -c, exact source) on Python 3.12.16. Read-only sandbox prevented disk extraction; ZIP members tested/read back in memory, no bypass, physical clean extraction test remains for integration lead. See manifest for file hash/size. Next owner: shared integration lead to review and decide integration; do not infer full RIS/CSL compliance.
