@@ -1,0 +1,104 @@
+{
+  "archive_bytes": 14999,
+  "archive_sha256": "4091376a288a9c72427169241d3d14feb19c0f32fab3012cd00afc9e628d56b7",
+  "byte_identical": true,
+  "cases": [
+    {
+      "id": "raw-literal-unit-separation",
+      "reused": true,
+      "status": "PASS"
+    },
+    {
+      "id": "exact-affine-conversion-then-compare",
+      "reused": true,
+      "status": "PASS"
+    },
+    {
+      "id": "rounding-would-hide-length-gap",
+      "reused": true,
+      "status": "PASS"
+    },
+    {
+      "id": "32-decimal-place-touch",
+      "reused": true,
+      "status": "PASS"
+    },
+    {
+      "id": "32-decimal-place-gap",
+      "reused": true,
+      "status": "PASS"
+    },
+    {
+      "id": "same-source-ambiguous",
+      "reused": true,
+      "status": "PASS"
+    },
+    {
+      "id": "inverted-interval",
+      "reused": true,
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "limits": "All seven are replays; no new unique inputs, native registry or deployment.",
+  "manifest": {
+    "files": [
+      {
+        "name": "bounds-driver.mjs",
+        "path": "verification/saffron/s18/bounds-driver.mjs",
+        "ref": "c67cd4db9ee679ed5d8fbb17026452063f92584b",
+        "sha256": "737cebc777e7ec6e17343908ef257871724852f39ff49144be4bc826f59e24c4"
+      },
+      {
+        "name": "verify-bounds-hosts.py",
+        "path": "verification/saffron/s18/verify-bounds-hosts.py",
+        "ref": "c67cd4db9ee679ed5d8fbb17026452063f92584b",
+        "sha256": "70296465b76602f3181ca46f9e7df959ca66196690f59812e54e77c0ed566774"
+      },
+      {
+        "name": "bounds-hosts-result.json",
+        "path": "evidence/saffron/s18/bounds-hosts-result.json",
+        "ref": "c67cd4db9ee679ed5d8fbb17026452063f92584b",
+        "sha256": "53120fdfcd28ccc5a6b737bffa2f78862004028f12c57ec9a915bf98d5e6709b"
+      },
+      {
+        "name": "closed_bounds.mjs",
+        "path": "portable_lattice/l18/js-intervals/closed_bounds.mjs",
+        "ref": "e0b61d03884c03fd2033ed3bf553f82cbbb8f292",
+        "sha256": "ad5bd680f93db7a8b4b5b5cebcbe682e7949c9772e8b1eee204675297f7c3337"
+      },
+      {
+        "name": "portable_lattice/l18/intervals/bounds_audit.py",
+        "path": "portable_lattice/l18/intervals/bounds_audit.py",
+        "ref": "e0b61d03884c03fd2033ed3bf553f82cbbb8f292",
+        "sha256": "2d2b5c13d83fc82d2ff1873639a2c9ed9ee9f6c1decb132b9fb154911e3e1cf8"
+      },
+      {
+        "name": "portable_lattice/l18/reconcile.py",
+        "path": "portable_lattice/l18/reconcile.py",
+        "ref": "e0b61d03884c03fd2033ed3bf553f82cbbb8f292",
+        "sha256": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8"
+      },
+      {
+        "name": "prior.json",
+        "path": "evidence/saffron/s04/unit-bounds-result.json",
+        "ref": "368a96987721bc9ab6a5853f8de2f39022dd20d9",
+        "sha256": "32f335aadc698885b255019ea2be2bd7520f3512d1dcfe5a46d6cef4917447ed"
+      }
+    ],
+    "limits": "Reviewed local synthetic source only, seven paired replay cases and bridge NOT_RUN; no new unique cases, live/native/browser/registry.",
+    "replay_command": "python3 -B verify-bounds-hosts.py > replay.json",
+    "schema": "saffron.s19.bounds.source-capsule.v1",
+    "source_pr": 267
+  },
+  "members": 8,
+  "negative_control": "changed archive byte detected",
+  "not_run": [
+    {
+      "id": "nonterminating-decimal-handoff-refusal",
+      "reason": "Saffron bridge outside both interval targets",
+      "status": "NOT_RUN"
+    }
+  ],
+  "python": "3.12.16",
+  "replay_sha256": "53120fdfcd28ccc5a6b737bffa2f78862004028f12c57ec9a915bf98d5e6709b"
+}
