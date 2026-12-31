@@ -1,4 +1,4 @@
-# Pocket native data kit v13
+# Pocket native data kit v19
 
 ## Prior v3 baseline
 
@@ -69,3 +69,6 @@ Source PRs 522,533; separate reference replay PR575 (same Dot, not an external r
 ## Native v18
 75 fixed local tools; all 73 prior descriptors preserved. Two byte-exact Saffron modules extend supplied literal anchored tags to a count matrix and inert long-form CSV. Reuse the exact previously reviewed anchor validator. Candidate sources PR583/585 and review PR587; clean v17 proof PR593. New result guard refuses encoded JSON over 512 KiB and raw CSV above 512 KiB; no truncation. The source-only Unicode maximum produced 1,237,373 bytes, explicitly refused at the gateway. Smaller full 64 by 64 ASCII matrix remains supported. No inference or claims about real identities, truth or topic absence. No live external services or installs. 
 Run all 18 verification suites. Public v72 retains 60 local kit methods and nine browser tools separately; v18 is not yet a public app upgrade.
+
+## Native v19 — merged recovery
+80 fixed methods. All 75 v18 tool descriptors retained exactly. The T-419 Codex recovery adds paired measurement analysis, literal page evidence with original offsets, owner-constrained workday planning with editable SVG and draw.io XML, and combined HTML/Markdown study reports from supplied ordinary data. Logical booklet coverage adds separate original-page, null, empty, whitespace and padding counts. T-419 exact source head a1dfd23c780a5466ac1da5a3cae25593745f75d1, booklet source PR598 and review PR602. No shared unreviewed dispatcher, binary archive, office package installs, remote provider activation, arbitrary execution, external action, physical print, or financial/safety recommendation. Word and Excel study exports are not included; the preexisting literal XLSX tool remains. Source tests and all 19 transport suites are provided. Run the four T-419 source tests from this directory using existing Python, and use `python -I -B native_data.py list` for discovery.

@@ -1,0 +1,116 @@
+{
+  "title": "Search latency after the index change",
+  "question": "Did the new index cut latency by at least 10 ms on average without slowing any query by more than 5 ms?",
+  "metric": "Query latency",
+  "unit": "ms",
+  "objective": {
+    "better": "lower",
+    "min_gain": 10,
+    "max_regression": 5
+  },
+  "runs": {
+    "before": "id,value\nbrowse,128\nprefix,144\nshort,97\nlong,180\nmulti,167\nfacet,149\nmiss,92\nunicode,175\nfuzzy,214\nfilter,156\nsort,181\njoined,194\n",
+    "after": "id,value\nfacet,128\nbrowse,107\nlong,152\nmiss,74\nunicode,149\nshort,79\nfuzzy,226\njoined,168\nprefix,119\nmulti,144\nfilter,133\nsort,153\n"
+  },
+  "sources": [
+    {
+      "id": "bench",
+      "title": "Synthetic performance protocol",
+      "pages": [
+        {
+          "page": 1,
+          "text": "Each query uses the median of five warm runs. Test fixtures are held in memory."
+        },
+        {
+          "page": 2,
+          "text": "The search index was rebuilt once before each series. Twelve cases were paired by query ID."
+        }
+      ]
+    },
+    {
+      "id": "criteria",
+      "title": "Synthetic review criteria",
+      "pages": [
+        {
+          "page": 4,
+          "text": "Hold for review when any query slows down by more than 5 ms.\nRepeat the complete benchmark after every fix."
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "protocol",
+      "source_id": "bench",
+      "page": 1,
+      "claim": "Measurements are medians.",
+      "quote": "median of five warm runs"
+    },
+    {
+      "id": "review",
+      "source_id": "criteria",
+      "claim": "Slower outliers need review.",
+      "quote": "Hold for review when any query slows down by more than 5 ms. Repeat the complete benchmark after every fix."
+    }
+  ],
+  "plan": {
+    "start": "2026-05-01",
+    "holidays": [
+      "2026-05-04"
+    ],
+    "tasks": [
+      {
+        "id": "isolate",
+        "owner": "Engineering",
+        "title": "Reproduce the fuzzy query regression",
+        "days": 2,
+        "depends": []
+      },
+      {
+        "id": "inspect",
+        "owner": "QA",
+        "title": "Review test fixtures and query coverage",
+        "days": 1,
+        "depends": []
+      },
+      {
+        "id": "fix",
+        "owner": "Engineering",
+        "title": "Tune index and prepare a patch",
+        "days": 2,
+        "depends": [
+          "isolate"
+        ]
+      },
+      {
+        "id": "retest",
+        "owner": "QA",
+        "title": "Repeat the paired benchmarks",
+        "days": 2,
+        "depends": [
+          "fix",
+          "inspect"
+        ]
+      },
+      {
+        "id": "notes",
+        "owner": "QA",
+        "title": "Prepare the change summary",
+        "days": 1,
+        "depends": [
+          "fix"
+        ]
+      },
+      {
+        "id": "review",
+        "owner": "Product",
+        "title": "Review the release decision",
+        "days": 1,
+        "depends": [
+          "notes",
+          "retest"
+        ]
+      }
+    ]
+  }
+}
