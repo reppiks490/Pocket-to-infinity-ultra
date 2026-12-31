@@ -1,0 +1,97 @@
+{
+  "archive_bytes": 15520,
+  "archive_sha256": "8421fe4254814a1f42e33e811fee818dbf0b55ef3f9ebcbbf0d85a10d3b1c8c6",
+  "byte_identical": true,
+  "cases": [
+    {
+      "id": "even-absent-record",
+      "reused": true,
+      "status": "PASS"
+    },
+    {
+      "id": "even-explicit-missing",
+      "reused": true,
+      "status": "PASS"
+    },
+    {
+      "id": "odd-absent-record",
+      "reused": true,
+      "status": "PASS"
+    },
+    {
+      "id": "odd-explicit-missing",
+      "reused": true,
+      "status": "PASS"
+    },
+    {
+      "id": "null-eligibility-refused",
+      "reused": true,
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "unicode-code-point-order",
+      "reused": true,
+      "status": "PASS"
+    },
+    {
+      "id": "empty-declared-roster",
+      "reused": true,
+      "status": "PASS"
+    }
+  ],
+  "limits": "All seven are replays; no new unique inputs, native registry or deployment.",
+  "manifest": {
+    "files": [
+      {
+        "name": "panel-driver.mjs",
+        "path": "verification/saffron/s18/panel-driver.mjs",
+        "ref": "87c3343a898f35bb0ec1a2d6693de5eee0d67e73",
+        "sha256": "8fdd9358cd75c3cae2aeed100c86c27b54e519b476caa1a55cd45003f3d40ff6"
+      },
+      {
+        "name": "verify-panel-hosts.py",
+        "path": "verification/saffron/s18/verify-panel-hosts.py",
+        "ref": "87c3343a898f35bb0ec1a2d6693de5eee0d67e73",
+        "sha256": "e18ab8f0040feaf3f0ee6789288a6aae9e4bb466915a515eb681fe6578faf267"
+      },
+      {
+        "name": "panel-hosts-result.json",
+        "path": "evidence/saffron/s18/panel-hosts-result.json",
+        "ref": "87c3343a898f35bb0ec1a2d6693de5eee0d67e73",
+        "sha256": "1ba0e72d3c29d82f4ee6265f227472308d283d62a8f060cda442938ddea6bf54"
+      },
+      {
+        "name": "panel.mjs",
+        "path": "portable_lattice/l12/js-balanced/panel.mjs",
+        "ref": "6f63bd9f9b60fc970e0450b16f635be1eac1bd26",
+        "sha256": "38990e12883afc5baf455ba9a5592660e374c83a48f568e17024543656d8da0c"
+      },
+      {
+        "name": "portable_lattice/l12/balanced/balanced_panel.py",
+        "path": "portable_lattice/l12/balanced/balanced_panel.py",
+        "ref": "6f63bd9f9b60fc970e0450b16f635be1eac1bd26",
+        "sha256": "c88a71e57ecc8321f39381252f5ae81e34e49307958199a4abebdf4562cee2b1"
+      },
+      {
+        "name": "portable_lattice/l12/attrition.py",
+        "path": "portable_lattice/l12/attrition.py",
+        "ref": "6f63bd9f9b60fc970e0450b16f635be1eac1bd26",
+        "sha256": "036540b91bf501e853363fd10a128d40b427af7064208d80e003a787409b4427"
+      },
+      {
+        "name": "prior.json",
+        "path": "evidence/saffron/s03/panel-parity-result.json",
+        "ref": "b7082bbd533eff95cb3d3e4371678ab612a6e202",
+        "sha256": "6b38e7ce654b4a233298dca9b29f3e20ef084248d83e24311b021da42ad8b762"
+      }
+    ],
+    "limits": "Reviewed local synthetic source only; no live/native/browser/registry. Seven cases replayed, not new unique inputs.",
+    "replay_command": "python3 -B verify-panel-hosts.py > replay.json",
+    "schema": "saffron.s19.panel.source-capsule.v1",
+    "source_pr": 245
+  },
+  "members": 8,
+  "negative_control": "changed archive byte detected",
+  "python": "3.12.16",
+  "replay_sha256": "1ba0e72d3c29d82f4ee6265f227472308d283d62a8f060cda442938ddea6bf54"
+}
