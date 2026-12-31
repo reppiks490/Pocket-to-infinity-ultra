@@ -1,0 +1,49 @@
+{
+  "source_refs": [
+    "ef38b048d70986ef08f4cf0d95c67af469131bcf",
+    "5d8ab1cc7aaea49baebf9ce1e333da49d57e6b02"
+  ],
+  "pins": [
+    {
+      "name": "tag_coverage_xlsx.py",
+      "sha256": "e71e0d355e792e12c02fd2148cb477b367488ee0409291cbfb4b8c9e25aadd4a"
+    },
+    {
+      "name": "tag_coverage_csv.py",
+      "sha256": "98cc871f69cc29e99a10b841c8d0a14b3a2712822d46d67d65588aa1b76e5083"
+    },
+    {
+      "name": "tag_coverage.py",
+      "sha256": "ef88dc7010841ca71734f9613b09f9a21e980d4288f01ea9b416314d77b19f06"
+    },
+    {
+      "name": "anchored_tag_index.py",
+      "sha256": "867817eba151d882fc1b96491f62c75a116d65a6eb42012cd6de40f957f017eb"
+    },
+    {
+      "name": "literal_typed_xlsx.py",
+      "sha256": "e07fb6532ac83e4d7e55ab0712720123cab11009db8242392dca9d7b87130226"
+    },
+    {
+      "name": "test_tag_xlsx.py",
+      "sha256": "56d852c2c7042bee08c9246bf55aab5a733e374d293c72c9e7787745af0eb7a8"
+    },
+    {
+      "name": "example.json",
+      "sha256": "5b2cd460e646ecf18af364e2dfd5782b4a2a4a10fb748f1087990142ebad755c"
+    },
+    {
+      "name": "example.manifest.json",
+      "sha256": "986d7ea22fe4100e76c9fec0b3191547b457854da6fba8100ac11554d7736289"
+    }
+  ],
+  "runtime": "Python 3.12.16",
+  "red": "2 bad ZIP errors and 1 refusal failure from empty stub",
+  "green": "3 methods; worked sample with Unicode/formula-looking literal, maximum 34 parts/final43, entire exact value+type XML grid independently compared, CSV verification, deterministic archive, per-part SHA/CRC, 3 refusals including Excel escape ambiguity",
+  "example_zip_sha256": "bd4c7fdf0eb67ddc8ed9abc83dde77615a39c5e552f8cd8cafce49090f239414",
+  "commands": [
+    "python3 -m unittest test_tag_xlsx.py",
+    "python3 tag_coverage_xlsx.py < example.json > example-workbooks.zip"
+  ],
+  "limitations": "Direct isolated XML/ZIP readback, not actual spreadsheet app or installed host."
+}
