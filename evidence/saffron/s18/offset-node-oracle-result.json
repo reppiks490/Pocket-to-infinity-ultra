@@ -1,0 +1,59 @@
+{
+  "prior_receipt_sha256": "16850e2c3c10ec65dd8260a71d2dc3925e1045ee2bf312267f8865e355663047",
+  "prior_receipt_ref": "0e645f039d63727c7dd20ee8a56c3c0b8469f157",
+  "node": "v24.24.0",
+  "cases": [
+    {
+      "id": "spring-day",
+      "explicit_offsets": [
+        "2026-03-08T00:00:00-06:00",
+        "2026-03-09T00:00:00-05:00"
+      ],
+      "expected_elapsed_seconds": 82800,
+      "actual_elapsed_seconds": 82800,
+      "status": "REPLAY_PASS"
+    },
+    {
+      "id": "autumn-day",
+      "explicit_offsets": [
+        "2026-11-01T00:00:00-05:00",
+        "2026-11-02T00:00:00-06:00"
+      ],
+      "expected_elapsed_seconds": 90000,
+      "actual_elapsed_seconds": 90000,
+      "status": "REPLAY_PASS"
+    },
+    {
+      "id": "fold-two-instants",
+      "explicit_offsets": [
+        "2026-11-01T01:30:00-05:00",
+        "2026-11-01T01:30:00-06:00"
+      ],
+      "expected_elapsed_seconds": 3600,
+      "actual_elapsed_seconds": 3600,
+      "status": "REPLAY_PASS"
+    },
+    {
+      "id": "spring-cross-gap",
+      "explicit_offsets": [
+        "2026-03-08T01:59:59-06:00",
+        "2026-03-08T03:00:00-05:00"
+      ],
+      "expected_elapsed_seconds": 1,
+      "actual_elapsed_seconds": 1,
+      "status": "REPLAY_PASS"
+    },
+    {
+      "id": "same-instant-different-offset",
+      "explicit_offsets": [
+        "2026-11-01T01:30:00-05:00",
+        "2026-11-01T00:30:00-06:00"
+      ],
+      "expected_elapsed_seconds": 0,
+      "actual_elapsed_seconds": 0,
+      "status": "REPLAY_PASS"
+    }
+  ],
+  "countercontrol": "fixed-day assumption detected",
+  "scope": "Independent Node Date.parse oracle compared to Python explicit-offset elapsed inputs in S07; not ECMAScript implementation of gauge, native host or browser execution; existing vectors, no new cases"
+}
