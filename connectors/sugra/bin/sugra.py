@@ -39,6 +39,34 @@ def verify_response_identity(response, expected_url):
     if type(actual) is not str or actual != expected_url:
         raise ResponseRefused("RESPONSE_TARGET_CHANGED")
 
+def declared_length(response):
+    """Conservative Content-Length receipt; no extra reads or inferred EOF."""
+    lengths = response.headers.get_all("Content-Length", [])
+    if not lengths:
+        return None
+    if (len(lengths) != 1 or type(lengths[0]) is not str
+            or response.headers.get_all("Transfer-Encoding", [])):
+        raise ResponseRefused("INVALID_RESPONSE")
+    token = lengths[0].strip(" \t")
+    if re.fullmatch(r"[0-9]{1,20}", token) is None:
+        raise ResponseRefused("INVALID_RESPONSE")
+    return int(token)
+
+
+def verify_declared_length(response, expected, *, consumed=False):
+    if declared_length(response) != expected:
+        raise ResponseRefused("INVALID_RESPONSE")
+    if expected is None:
+        # Legacy/lengthless responses remain adapter-owned; do not claim a
+        # verified body byte count or independently read the transport.
+        return
+    remaining = getattr(response, "length", None)
+    if type(remaining) is not int or not 0 <= remaining <= expected:
+        raise ResponseRefused("INVALID_RESPONSE")
+    if remaining != (0 if consumed else expected):
+        raise ResponseRefused("INCOMPLETE_RESPONSE" if consumed else "INVALID_RESPONSE")
+
+
 def encode_response(value):
     # The adapter already owns the read; bound our additional serialization
     # work and require ordinary JSON values, never coerced object keys.
@@ -142,8 +170,11 @@ def fetch(path, auth):
         payload = None
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
             verify_response_identity(r, BASE + path)
+            length = declared_length(r)
+            verify_declared_length(r, length)
             candidate = encode_response(read_json_response(r))
             verify_response_identity(r, BASE + path)
+            verify_declared_length(r, length, consumed=True)
             # A context manager may suppress an exception from the final
             # identity check. Only commit the output after that check passes.
             payload = candidate
