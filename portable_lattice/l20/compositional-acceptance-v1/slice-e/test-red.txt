@@ -1,0 +1,28 @@
+F
+======================================================================
+FAIL: test_joined_actual_three_families (__main__.SliceE.test_joined_actual_three_families)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-e-20261231/portable_lattice/l20/compositional-acceptance-v1/slice-e/test_slice_e.py", line 34, in test_joined_actual_three_families
+    q=bind(sample());r=self.ok(q)
+                       ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-e-20261231/portable_lattice/l20/compositional-acceptance-v1/slice-e/test_slice_e.py", line 30, in ok
+    p=call(CLI,q);self.assertEqual((p.returncode,p.stderr),(0,b''),p.stderr);return json.loads(p.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[225 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: c'
+-  b"an't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-e-2026"
+-  b"1231/portable_lattice/l20/compositional-acceptance-v1/slice-e/slice_e.py': ["
+-  b'Errno 2] No such file or directory\n') : b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-e-20261231/portable_lattice/l20/compositional-acceptance-v1/slice-e/slice_e.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.181s
+
+FAILED (failures=1)
