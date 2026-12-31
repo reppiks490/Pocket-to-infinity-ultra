@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_redundancy_and_joint_failure (__main__.Cores.test_redundancy_and_joint_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "portable_lattice/l02/constraint-cores/test_cores.py", line 79, in test_redundancy_and_joint_failure
+    x=self.check(q);self.assertEqual([a['constraint_ordinals'] for a in x['minimal_infeasible_sets']],[[0,1]])
+      ^^^^^^^^^^^^^
+  File "portable_lattice/l02/constraint-cores/test_cores.py", line 64, in check
+    self.assertTrue(p.stdout,'missing constraint diagnostic receipt');out=json.loads(p.stdout);n,counts,mins,maxs=oracle(q)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'' is not true : missing constraint diagnostic receipt
+
+----------------------------------------------------------------------
+Ran 1 test in 0.172s
+
+FAILED (failures=1)
