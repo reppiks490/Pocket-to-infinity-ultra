@@ -1,0 +1,374 @@
+{
+  "target_commit": "378fc74e173993bc54c6d17351f5d4e5d4f8d065",
+  "target_sha256": "f644742f2a0300cd4009fb9fd6148326689aaff7714f09ef7b24911cab0c6740",
+  "dependency_sha256": "ae966054e98e7fceaee2b89630af0ea2c84164eec0397fdefc7c7ad7778289a6",
+  "python": "3.12.16",
+  "cases": [
+    {
+      "id": "same-content-distinct-source-a",
+      "args": {
+        "datasets": [
+          {
+            "dataset_id": "source-a",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "source-b",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-a",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-b",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "combined",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          }
+        ],
+        "steps": [
+          {
+            "step_id": "make-a",
+            "inputs": [
+              "source-a"
+            ],
+            "outputs": [
+              "report-a"
+            ]
+          },
+          {
+            "step_id": "make-b",
+            "inputs": [
+              "source-b"
+            ],
+            "outputs": [
+              "report-b"
+            ]
+          },
+          {
+            "step_id": "combine",
+            "inputs": [
+              "report-a",
+              "report-b"
+            ],
+            "outputs": [
+              "combined"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "dataset_id": "source-a",
+            "before_sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91",
+            "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9"
+          }
+        ]
+      },
+      "expected": {
+        "affected": [
+          "combined",
+          "report-a"
+        ],
+        "not_reached": [
+          "report-b",
+          "source-b"
+        ],
+        "weak_only": [
+          "report-b",
+          "source-b"
+        ],
+        "combined_ancestors": [
+          "source-a"
+        ],
+        "execution": false,
+        "actual_invalidated": false
+      },
+      "actual": {
+        "affected": [
+          "combined",
+          "report-a"
+        ],
+        "not_reached": [
+          "report-b",
+          "source-b"
+        ],
+        "weak_only": [
+          "report-b",
+          "source-b"
+        ],
+        "combined_ancestors": [
+          "source-a"
+        ],
+        "execution": false,
+        "actual_invalidated": false
+      },
+      "pass_": true
+    },
+    {
+      "id": "both-content-equal-distinct-ids",
+      "args": {
+        "datasets": [
+          {
+            "dataset_id": "source-a",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "source-b",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-a",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-b",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "combined",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          }
+        ],
+        "steps": [
+          {
+            "step_id": "make-a",
+            "inputs": [
+              "source-a"
+            ],
+            "outputs": [
+              "report-a"
+            ]
+          },
+          {
+            "step_id": "make-b",
+            "inputs": [
+              "source-b"
+            ],
+            "outputs": [
+              "report-b"
+            ]
+          },
+          {
+            "step_id": "combine",
+            "inputs": [
+              "report-a",
+              "report-b"
+            ],
+            "outputs": [
+              "combined"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "dataset_id": "source-a",
+            "before_sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91",
+            "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9"
+          },
+          {
+            "dataset_id": "source-b",
+            "before_sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91",
+            "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9"
+          }
+        ]
+      },
+      "expected": {
+        "affected": [
+          "combined",
+          "report-a",
+          "report-b"
+        ],
+        "not_reached": [],
+        "weak_only": [],
+        "combined_ancestors": [
+          "source-a",
+          "source-b"
+        ],
+        "execution": false,
+        "actual_invalidated": false
+      },
+      "actual": {
+        "affected": [
+          "combined",
+          "report-a",
+          "report-b"
+        ],
+        "not_reached": [],
+        "weak_only": [],
+        "combined_ancestors": [
+          "source-a",
+          "source-b"
+        ],
+        "execution": false,
+        "actual_invalidated": false
+      },
+      "pass_": true
+    },
+    {
+      "id": "stale-prior-content-digest",
+      "args": {
+        "datasets": [
+          {
+            "dataset_id": "source-a",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "source-b",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-a",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-b",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "combined",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          }
+        ],
+        "steps": [
+          {
+            "step_id": "make-a",
+            "inputs": [
+              "source-a"
+            ],
+            "outputs": [
+              "report-a"
+            ]
+          },
+          {
+            "step_id": "make-b",
+            "inputs": [
+              "source-b"
+            ],
+            "outputs": [
+              "report-b"
+            ]
+          },
+          {
+            "step_id": "combine",
+            "inputs": [
+              "report-a",
+              "report-b"
+            ],
+            "outputs": [
+              "combined"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "dataset_id": "source-a",
+            "before_sha256": "a03f2386ae06b21109577020844df367857b72c2fcce384c1896fed98a89c82b",
+            "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9"
+          }
+        ]
+      },
+      "expected": "invalid_input",
+      "actual": "invalid_input",
+      "pass_": true
+    },
+    {
+      "id": "missing-source-declaration",
+      "args": {
+        "datasets": [
+          {
+            "dataset_id": "source-a",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "source-b",
+            "kind": "external",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-a",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "report-b",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          },
+          {
+            "dataset_id": "combined",
+            "kind": "generated",
+            "sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91"
+          }
+        ],
+        "steps": [
+          {
+            "step_id": "make-a",
+            "inputs": [
+              "source-a"
+            ],
+            "outputs": [
+              "report-a"
+            ]
+          },
+          {
+            "step_id": "make-b",
+            "inputs": [
+              "source-b"
+            ],
+            "outputs": [
+              "report-b"
+            ]
+          },
+          {
+            "step_id": "combine",
+            "inputs": [
+              "report-a",
+              "report-b"
+            ],
+            "outputs": [
+              "combined"
+            ]
+          },
+          {
+            "step_id": "phantom",
+            "inputs": [
+              "undeclared"
+            ],
+            "outputs": []
+          }
+        ],
+        "changes": [
+          {
+            "dataset_id": "source-a",
+            "before_sha256": "7df199b0779a961a68497aa893b98b10deafcab548bd5795c9f153bef714bd91",
+            "after_sha256": "7b28fd220b3a8ad73577854695e5e3ca4599274f2f321892cc8d1a8cc65495a9"
+          }
+        ]
+      },
+      "expected": "invalid_graph",
+      "actual": "invalid_graph",
+      "pass_": true
+    }
+  ],
+  "passed": 4,
+  "scope": "Actual isolated declared metadata only. Equal content bytes do not establish source identity or invalidate all same-digest nodes. No files changed, external sources read, workflow executed or authenticity inferred."
+}
