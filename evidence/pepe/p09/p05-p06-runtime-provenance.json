@@ -1,0 +1,49 @@
+{
+  "base": "61f4d7647e95531742b02afe20cd54f161b6f595",
+  "reviewed": [
+    {
+      "pr": 318,
+      "head": "2bb0f119125219a26419f7e49f5da961e38da339",
+      "path": "portable_pepe/p05/rational_polynomial_gcd/rational_polynomial_gcd.py",
+      "blob": "dd13628f0d40fe261d81ee829cfe8f04279d27a1",
+      "imports": [
+        "from fractions import Fraction",
+        "import re"
+      ]
+    },
+    {
+      "pr": 320,
+      "head": "985b44ab54d5df85b2e2cb5daa979f5ab4a6652f",
+      "path": "portable_pepe/p06/business_day_plan/business_day_plan.py",
+      "blob": "f8f76247186a68b2934b2b2d8ec9ed5b5898d72a",
+      "imports": [
+        "import csv, datetime as dt, io, re"
+      ]
+    }
+  ],
+  "runtime_observed_in_prior_native_tests": "CPython 3.12.16",
+  "dependencies": {
+    "P05": [
+      "fractions",
+      "re"
+    ],
+    "P06": [
+      "csv",
+      "datetime",
+      "io",
+      "re"
+    ],
+    "external_packages_required": 0,
+    "qualification": "Static direct import inventory; candidates still require independent verification and fixed gateway admission."
+  },
+  "documentation": [
+    "https://docs.python.org/3.12/license.html",
+    "https://docs.python.org/3.12/library/fractions.html",
+    "https://docs.python.org/3.12/library/datetime.html",
+    "https://docs.python.org/3.12/library/csv.html",
+    "https://docs.python.org/3.12/library/io.html",
+    "https://docs.python.org/3.12/library/re.html"
+  ],
+  "license_scope": "Python runtime has PSF license and additional third-party notices. No Python source or runtime is vendored by these candidates; existing standard-library use only. Repository root LICENSE could not be retrieved at base; no blanket redistributable-license assertion. User-authorized public repository work is separate from broad third-party reuse rights.",
+  "scope": "Provenance only; no installations, external invocation, or new native tool claim."
+}
