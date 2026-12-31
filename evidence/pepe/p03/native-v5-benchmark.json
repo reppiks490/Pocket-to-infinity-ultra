@@ -1,0 +1,60 @@
+{
+  "source": "daaab1b702d461363525f704d2b4dc624ab259f4",
+  "positive": 12,
+  "refusals": 6,
+  "source_pins": 30,
+  "runtime": "3.12.16",
+  "fixtures": {
+    "rows_per_snapshot": 512,
+    "parent_rows": 1001,
+    "child_rows": 1003,
+    "events": 900,
+    "explicit_sequence_window": 1000
+  },
+  "results": [
+    {
+      "method": "data.keyed_multiset_delta",
+      "transport": "cli",
+      "passes": 2,
+      "median_ms": 134.576,
+      "max_ms": 180.707
+    },
+    {
+      "method": "data.keyed_multiset_delta",
+      "transport": "stdio",
+      "passes": 2,
+      "median_ms": 91.776,
+      "max_ms": 93.626
+    },
+    {
+      "method": "data.foreign_key_audit",
+      "transport": "cli",
+      "passes": 2,
+      "median_ms": 138.638,
+      "max_ms": 150.822
+    },
+    {
+      "method": "data.foreign_key_audit",
+      "transport": "stdio",
+      "passes": 2,
+      "median_ms": 107.212,
+      "max_ms": 110.33
+    },
+    {
+      "method": "data.revision_sequence_audit",
+      "transport": "cli",
+      "passes": 2,
+      "median_ms": 75.82,
+      "max_ms": 82.211
+    },
+    {
+      "method": "data.revision_sequence_audit",
+      "transport": "stdio",
+      "passes": 2,
+      "median_ms": 116.806,
+      "max_ms": 122.158
+    }
+  ],
+  "scope": "cold local process, no installed host or model performance claim",
+  "script": "import json,subprocess,time,sys,pathlib,statistics\np=pathlib.Path(__file__).with_name(\"native_data.py\")\nbase=[sys.executable,\"-I\",\"-B\",str(p)]\na=[{\"id\":i,\"v\":i} for i in range(512)]\nb=[{\"id\":i,\"v\":i} for i in range(256)]+[{\"id\":i,\"v\":i+1} for i in range(256,512)]\nparent=[{\"k\":i} for i in range(1000)]+[{\"k\":0}]\nchild=[{\"x\":i} for i in range(1001)]+[{\"x\":None},{}]\nevents=[{\"entity_id\":\"test\",\"sequence\":i,\"revision_id\":str(i),\"payload_sha256\":\"a\"*64} for i in range(1,1001) if i%10]\ntests=[\n (\"data.keyed_multiset_delta\",{\"before\":a,\"after\":b,\"key_fields\":[\"id\"]},lambda x:(x[\"unchanged_rows\"],x[\"removed_rows\"],x[\"added_rows\"],x[\"unique_changed_groups\"])==(256,256,256,256),{\"before\":[{\"id\":None}],\"after\":[],\"key_fields\":[\"id\"]}),\n (\"data.foreign_key_audit\",{\"parents\":parent,\"children\":child,\"parent_keys\":[\"k\"],\"child_keys\":[\"x\"]},lambda x:x[\"counts\"][\"children\"]=={\"input\":1003,\"valid\":999,\"ambiguous\":1,\"orphan\":1,\"absent\":1,\"null\":1} and x[\"duplicate_parent_groups\"]==[{\"group_id\":0,\"parent_indices\":[0,1000]}],{\"parents\":[],\"children\":[],\"parent_keys\":[\"k\"],\"child_keys\":[\"x\",\"y\"]}),\n (\"data.revision_sequence_audit\",{\"events\":events,\"windows\":[{\"entity_id\":\"test\",\"start\":1,\"end\":1000}]},lambda x:x[\"entities\"][0][\"missing_ranges\"]==[[i,i] for i in range(10,1001,10)] and x[\"counts\"][\"repeated_digest\"]==800,{\"events\":events,\"windows\":[{\"entity_id\":\"test\",\"start\":2,\"end\":1000}]})\n]\ndef call(n,a,mode):\n start=time.perf_counter()\n if mode==\"cli\":\n  r=subprocess.run(base+[\"call\",n],input=json.dumps(a),text=True,capture_output=True,timeout=10);v=json.loads(r.stdout) if r.returncode==0 else None\n else:\n  q=[{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\"}},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":n,\"arguments\":a}}]\n  r=subprocess.run(base+[\"mcp\"],input=\"\".join(json.dumps(x)+\"\\n\" for x in q),text=True,capture_output=True,timeout=10,check=True)\n  z=json.loads(r.stdout.splitlines()[1]);v=json.loads(z[\"result\"][\"content\"][0][\"text\"]) if \"result\" in z else None\n return v,(time.perf_counter()-start)*1000\nout=[]\nfor n,a,check,bad in tests:\n for mode in [\"cli\",\"stdio\"]:\n  times=[]\n  for _ in range(2):\n   v,t=call(n,a,mode);assert check(v),n;times.append(t)\n  assert call(n,bad,mode)[0] is None\n  out.append({\"method\":n,\"transport\":mode,\"passes\":2,\"median_ms\":round(statistics.median(times),3),\"max_ms\":round(max(times),3)})\nprint(json.dumps({\"source\":\"daaab1b702d461363525f704d2b4dc624ab259f4\",\"positive\":12,\"refusals\":6,\"source_pins\":30,\"runtime\":sys.version.split()[0],\"fixtures\":{\"rows_per_snapshot\":512,\"parent_rows\":1001,\"child_rows\":1003,\"events\":900,\"explicit_sequence_window\":1000},\"results\":out,\"scope\":\"cold local process, no installed host or model performance claim\"}))\n"
+}
