@@ -1,0 +1,80 @@
+{
+  "source_commit": "bf769bf7c35030866ecb4b83dafa7834d1ab763e",
+  "source_path": "portable_alpha_quarry/v2/aq15/coarsening_ui/template.html",
+  "source_sha256": "823dc892eba3ee911d733daa320de8a0ecdd819cc67eaea1f048cdd25556d400",
+  "python": "3.12.16",
+  "checks": [
+    "*{box-sizing:border-box}",
+    "main{max-width:80rem;margin:auto;padding:1rem}",
+    "textarea{width:100%",
+    "button{min-height:44px",
+    "button:focus-visible,textarea:focus-visible,[tabindex]:focus-visible",
+    "outline:3px solid",
+    "outline-offset:3px",
+    ".actions{display:flex;flex-wrap:wrap",
+    ".scroll{overflow-x:auto;max-width:100%}",
+    "white-space:nowrap",
+    "@media(max-width:36rem){main{padding:.6rem}button{width:100%}section,form{padding:.75rem}}",
+    "tabindex=\"0\"",
+    "aria-live=\"polite\"",
+    "for=\"request\""
+  ],
+  "conditional_layout": [
+    {
+      "width": 320,
+      "assumed_rem": 16,
+      "mobile_rule": true,
+      "form_content_width": 274.8,
+      "full_width_buttons": true,
+      "button_min_css_px": 44,
+      "expected_horizontal_scroll_owner": "preview region, not guaranteed page width"
+    },
+    {
+      "width": 320,
+      "assumed_rem": 32,
+      "mobile_rule": true,
+      "form_content_width": 231.6,
+      "full_width_buttons": true,
+      "button_min_css_px": 44,
+      "expected_horizontal_scroll_owner": "preview region, not guaranteed page width"
+    },
+    {
+      "width": 375,
+      "assumed_rem": 16,
+      "mobile_rule": true,
+      "form_content_width": 329.8,
+      "full_width_buttons": true,
+      "button_min_css_px": 44,
+      "expected_horizontal_scroll_owner": "preview region, not guaranteed page width"
+    },
+    {
+      "width": 375,
+      "assumed_rem": 32,
+      "mobile_rule": true,
+      "form_content_width": 286.6,
+      "full_width_buttons": true,
+      "button_min_css_px": 44,
+      "expected_horizontal_scroll_owner": "preview region, not guaranteed page width"
+    },
+    {
+      "width": 768,
+      "assumed_rem": 16,
+      "mobile_rule": false,
+      "form_content_width": 702,
+      "full_width_buttons": false,
+      "button_min_css_px": 44,
+      "expected_horizontal_scroll_owner": "preview region, not guaranteed page width"
+    },
+    {
+      "width": 768,
+      "assumed_rem": 32,
+      "mobile_rule": true,
+      "form_content_width": 679.6,
+      "full_width_buttons": true,
+      "button_min_css_px": 44,
+      "expected_horizontal_scroll_owner": "preview region, not guaranteed page width"
+    }
+  ],
+  "negative_control": "768px at 32px initial rem cannot use 16px breakpoint assumption",
+  "limitations": "Static expected layout only, no computed bounds or rendering. Button width outside narrow rule, keyboard tab order, actual scroll/focus visibility, touch target spacing and text zoom not measured; reduced-motion not present in stylesheet, no animation seen. CSS media query rem assumes initial font setting, not author-set root font. Template only (not running generated app)."
+}
