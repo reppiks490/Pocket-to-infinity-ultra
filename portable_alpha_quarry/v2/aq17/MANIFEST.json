@@ -1,0 +1,54 @@
+{
+  "base": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "limitations": [
+    "synthetic metadata only",
+    "no actual media or playback verification",
+    "no timecode labels/drop-frame",
+    "not integrated",
+    "Windows/macOS not verified"
+  ],
+  "mission": "AQ17-V2",
+  "source_files": [
+    {
+      "path": "README.md",
+      "sha256": "94b8f60ed6367c152ad35d4d6d8df8fe308ab705c017894a8005d14bdd210238",
+      "size_bytes": 5303
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "009bc9192b60cfdc19c3315f1dfec703fe0eb45a167faa36555d8f8ae0e4c09d",
+      "size_bytes": 1598
+    },
+    {
+      "path": "media_timing.py",
+      "sha256": "e5903684e0fc25c7fe8b2cbcc3076216cc2240eb260fb3d3472448b55aa11ac2",
+      "size_bytes": 6820
+    },
+    {
+      "path": "test_timing.py",
+      "sha256": "8774bac21f7aea1e6b3a2f7d22c840acecc3fb903db579cce2d53df9f5ac0544",
+      "size_bytes": 6051
+    },
+    {
+      "path": "synthetic_timeline.json",
+      "sha256": "e88d057ebeae77620f56b19b857721197ae6774f145493c9a053ce6caa194b1b",
+      "size_bytes": 238
+    },
+    {
+      "path": "expected_timeline.json",
+      "sha256": "85b6739f64307b1d155b947f8b494d93f5de44f8cb3ded2acaa497804c146b17",
+      "size_bytes": 2537
+    }
+  ],
+  "team": "Alpha-Quarry",
+  "tests": {
+    "arithmetic_limit_prime_denominators": 360,
+    "command": "python3 -I -B test_timing.py -v",
+    "exact_row_limit": 500,
+    "methods": 13,
+    "oracle_endpoint_count": 242,
+    "python": "3.12.16",
+    "refusal_row_count": 501,
+    "status": "passed_local"
+  }
+}
