@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_joint_margins_hide_impossible_middle (__main__.Prospective.test_joint_margins_hide_impossible_middle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "portable_lattice/l08/prospective-mass/test_prospective.py", line 76, in test_joint_margins_hide_impossible_middle
+    x=self.check(sample());self.assertEqual([r['target_masses'] for r in x['conditioned']['joint_projected_totals']],[[0,2],[2,0]])
+      ^^^^^^^^^^^^^^^^^^^^
+  File "portable_lattice/l08/prospective-mass/test_prospective.py", line 56, in check
+    p=run(CLI,q);self.assertEqual((p.returncode,p.stderr),(0,b''),p.stderr);self.assertTrue(p.stdout,'missing prospective mass receipt')
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'' is not true : missing prospective mass receipt
+
+----------------------------------------------------------------------
+Ran 1 test in 0.657s
+
+FAILED (failures=1)
