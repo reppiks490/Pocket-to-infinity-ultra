@@ -1,0 +1,64 @@
+{
+  "core_source_sha256": "b643b322ec9776f8dd20feb77873abca99253262e3501b3c2fb0e8d6932ae558",
+  "dimension": "temperature_absolute",
+  "input_sha256": "4942c12029464dd21604e2c82135329334bb01f97806272ab6f2f753eaf260f2",
+  "limitations": "Exact supplied units only; no implicit unit inference, rounding, hazardous use, forecast or sampling inference. Converted tokens must fit the pinned worksheet bounds.",
+  "normalized_input_sha256": "e911375d0b92ab25ac2a7784059d06be76c4600eefb60817305ef34e9911ad78",
+  "normalized_observations": [
+    {
+      "input_unit": "C",
+      "input_value": "0",
+      "normalized_value": "0",
+      "weight": "1"
+    },
+    {
+      "input_unit": "F",
+      "input_value": "50",
+      "normalized_value": "10",
+      "weight": "2"
+    },
+    {
+      "input_unit": "K",
+      "input_value": "373.15",
+      "normalized_value": "100",
+      "weight": "1"
+    }
+  ],
+  "output_unit": "C",
+  "schema": "saffron-unit-trim-v1",
+  "worksheet": {
+    "bins": [
+      {
+        "retained_weight": "0",
+        "value": "0",
+        "weight": "1"
+      },
+      {
+        "retained_weight": "2",
+        "value": "10",
+        "weight": "2"
+      },
+      {
+        "retained_weight": "0",
+        "value": "100",
+        "weight": "1"
+      }
+    ],
+    "convention": "frequency mass: remove exact mass from each tail, including partial bins; winsorized mean clamps all original values to first/last strictly retained bin; median is lower inverse CDF. Descriptive only, not a sampling confidence interval.",
+    "distinct_positive_values": 3,
+    "input_sha256": "e911375d0b92ab25ac2a7784059d06be76c4600eefb60817305ef34e9911ad78",
+    "mean": "30",
+    "median": "10",
+    "observations": 3,
+    "retained_max": "10",
+    "retained_min": "10",
+    "retained_weight": "2",
+    "schema": "saffron-weighted-trim-v1",
+    "total_weight": "4",
+    "trim_each_tail": "1/4",
+    "trimmed_mean": "10",
+    "trimmed_weight_each_tail": "1",
+    "winsorized_mean": "10",
+    "zero_weight_rows": 0
+  }
+}
