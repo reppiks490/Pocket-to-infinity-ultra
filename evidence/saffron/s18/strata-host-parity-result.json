@@ -1,0 +1,3467 @@
+Warning: truncated output (original token count: 25385)
+Total output lines: 3527
+
+{
+  "grade": "actual isolated differential",
+  "sources": [
+    {
+      "path": "portable_lattice/l06/js-strata/stratum_audit.mjs",
+      "ref": "a4024b5a22f3b408e86e6ea65b172b8ba6fadd74",
+      "sha256": "aafb7c8a437dbdfaa8676302c093fa639fc3f5b224b834c6976a6c0ac12f54ab"
+    },
+    {
+      "path": "portable_lattice/l06/strata/stratum_audit.py",
+      "ref": "a4024b5a22f3b408e86e6ea65b172b8ba6fadd74",
+      "sha256": "511909ea692a150dc17f4e3fe62a58ad5c6de3c4efe2de55789bad51c61cade6"
+    },
+    {
+      "path": "portable_lattice/l06/missingness.py",
+      "ref": "a4024b5a22f3b408e86e6ea65b172b8ba6fadd74",
+      "sha256": "ab767b1a0ea1605628f94c576a640d07e498dcffb30c07e2f020a4b934b936a7"
+    },
+    {
+      "path": "evidence/saffron/s03/stratum-reversal-result.json",
+      "ref": "6bbedd9ef178f9800399fe78dc8eb6562ccc6511",
+      "sha256": "a7c36f4f2690140f48dcc5915247c492423b3fd29b576a3257c3d0a41b726fef"
+    }
+  ],
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "command": "python3 -B verify-strata-host-parity.py > strata-host-parity-result.json",
+  "cases": [
+    {
+      "id": "pooled-reversal-fixed-weights",
+      "input": {
+        "after": [
+          {
+            "rows": [
+              {
+                "x": null
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {},
+              {
+                "x": ""
+              },
+              {
+                "x": 0
+              },
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          }
+        ],
+        "before": [
+          {
+            "rows": [
+              {},
+              {},
+              {
+                "x": null
+              },
+              {
+                "x": 0
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          }
+        ],
+        "columns": [
+          "x"
+        ],
+        "weights": [
+          {
+            "stratum_id": "A",
+            "weight": 1
+          },
+          {
+            "stratum_id": "B",
+            "weight": 1
+          }
+        ]
+      },
+      "input_sha256": "cb64752100c80e7073c2f20ac7f17064f01a89418e268d22c304406ed0bbb3bf",
+      "expected": {
+        "absent": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 4,
+              "numerator": 1
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": false
+        },
+        "null": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "direction": "unchanged"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 2,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "direction": "increased"
+          },
+          "true_reversal": false
+        },
+        "observed": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "increased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": true
+        },
+        "unobserved": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "direction": "increased"
+          },
+          "true_reversal": true
+        }
+      },
+      "python_actual": {
+        "ok": true,
+        "value": {
+          "schema": "pocket.lattice.l06-b.stratum_standardized_missingness.v1",
+          "scope": "supplied_synthetic_snapshots_only",
+          "observation_only": true,
+          "causal_effect_verified": false,
+          "source_completeness_verified": false,
+          "statistical_significance_verified": false,
+          "rows_before": 5,
+          "rows_after": 5,
+          "reference_total_weight": 2,
+          "standardization_available": true,
+          "unavailable_positive_weight_strata": [],
+          "zero_weight_strata": [],
+          "strata": [
+            {
+              "stratum_id": "A",
+              "weight": 1,
+              "before": {
+                "rows": 4,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 4,
+                    "absent": 2,
+                    "null": 1,
+                    "observed": 1,
+                    "unobserved": 3
+                  }
+                ],
+                "source_report_sha256": "18131f3ce65d80b2d65fa74232fd6f8f80e1241e8544b243a85b7dd8f3197707"
+              },
+              "after": {
+                "rows": 1,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 1,
+                    "absent": 0,
+                    "null": 1,
+                    "observed": 0,
+                    "unobserved": 1
+                  }
+                ],
+                "source_report_sha256": "5d32b95f30e1ef4a23fac1ab9d17ec13174459d98e9f188f9902fc03b9c70ace"
+              }
+            },
+            {
+              "stratum_id": "B",
+              "weight": 1,
+              "before": {
+                "rows": 1,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 1,
+                    "absent": 0,
+                    "null": 0,
+                    "observed": 1,
+                    "unobserved": 0
+                  }
+                ],
+                "source_report_sha256": "0aa23ae5d6a07e210b3388a1fb9872e91f3775192d7e31dd1f938a2c347a512f"
+              },
+              "after": {
+                "rows": 4,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 4,
+                    "absent": 1,
+                    "null": 0,
+                    "observed": 3,
+                    "unobserved": 1
+                  }
+                ],
+                "source_report_sha256": "e80c86c4bcd0d624c6fd09c61c0c6fb04ef5393f500797dc97a60e1ddbeccb6f"
+              }
+            }
+          ],
+          "columns": [
+            {
+              "column": "x",
+              "pooled_counts": {
+                "before": {
+                  "denominator": 5,
+                  "absent": 2,
+                  "null": 1,
+                  "observed": 2,
+                  "unobserved": 3
+                },
+                "after": {
+                  "denominator": 5,
+                  "absent": 1,
+                  "null": 1,
+                  "observed": 3,
+                  "unobserved": 2
+                }
+              },
+              "metrics": {
+                "absent": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 2,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 1,
+                      "denominator": 5
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "before": {
+                      "numerator": 1,
+                      "denominator": 4
+                    },
+                    "after": {
+                      "numerator": 1,
+                      "denominator": 8
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": false
+                },
+                "null": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 1,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 1,
+                      "denominator": 5
+                    },
+                    "direction": "unchanged"
+                  },
+                  "standardized": {
+                    "before": {
+                      "numerator": 1,
+                      "denominator": 8
+                    },
+                    "after": {
+                      "numerator": 1,
+                      "denominator": 2
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": false
+                },
+                "observed": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 2,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 3,
+                      "denominator": 5
+                    },
+                    "direction": "increased"
+                  },
+                  "standardized": {
+                    "before": {
+                      "numerator": 5,
+                      "denominator": 8
+                    },
+                    "after": {
+                      "numerator": 3,
+                      "denominator": 8
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": true
+                },
+                "unobserved": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 3,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 2,
+                      "denominator": 5
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "before": {
+                      "numerator": 3,
+                      "denominator": 8
+                    },
+                    "after": {
+                      "numerator": 5,
+                      "denominator": 8
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": true
+                }
+              }
+            }
+          ],
+          "conservation": {
+            "pooled_column_counts": true,
+            "stratum_rows": true,
+            "reference_weight_total": true,
+            "standardized_rate_partition": true
+          }
+        }
+      },
+      "javascript_actual": {
+        "ok": true,
+        "value": {
+          "causal_effect_verified": false,
+          "columns": [
+            {
+              "column": "x",
+              "metrics": {
+                "absent": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 4,
+                      "numerator": 1
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": false
+                },
+                "null": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "direction": "unchanged"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 2,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 1
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": false
+                },
+                "observed": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "increased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 3
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 5
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": true
+                },
+                "unobserved": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 5
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 3
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": true
+                }
+              },
+              "pooled_counts": {
+                "after": {
+                  "absent": 1,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 3,
+                  "unobserved": 2
+                },
+                "before": {
+                  "absent": 2,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 2,
+                  "unobserved": 3
+                }
+              }
+            }
+          ],
+          "conservation": {
+            "pooled_column_counts": true,
+            "reference_weight_total": true,
+            "standardized_rate_partition": true,
+            "stratum_rows": true
+          },
+          "observation_only": true,
+          "reference_total_weight": 2,
+          "rows_after": 5,
+          "rows_before": 5,
+          "schema": "pocket.lattice.l06-b.stratum_standardized_missingness.v1",
+          "scope": "supplied_synthetic_snapshots_only",
+          "source_completeness_verified": false,
+          "standardization_available": true,
+          "statistical_significance_verified": false,
+          "strata": [
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 1,
+                    "observed": 0,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 1
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 2,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 1,
+                    "observed": 1,
+                    "unobserved": 3
+                  }
+                ],
+                "rows": 4
+              },
+              "stratum_id": "A",
+              "weight": 1
+            },
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 1,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 0,
+                    "observed": 3,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 4
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 0,
+                    "observed": 1,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 1
+              },
+              "stratum_id": "B",
+              "weight": 1
+            }
+          ],
+          "unavailable_positive_weight_strata": [],
+          "zero_weight_strata": []
+        }
+      },
+      "actual": {
+        "ok": true,
+        "value": {
+          "causal_effect_verified": false,
+          "columns": [
+            {
+              "column": "x",
+              "metrics": {
+                "absent": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 4,
+                      "numerator": 1
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": false
+                },
+                "null": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "direction": "unchanged"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 2,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 1
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": false
+                },
+                "observed": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "increased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 3
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 5
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": true
+                },
+                "unobserved": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 5
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 3
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": true
+                }
+              },
+              "pooled_counts": {
+                "after": {
+                  "absent": 1,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 3,
+                  "unobserved": 2
+                },
+                "before": {
+                  "absent": 2,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 2,
+                  "unobserved": 3
+                }
+              }
+            }
+          ],
+          "conservation": {
+            "pooled_column_counts": true,
+            "reference_weight_total": true,
+            "standardized_rate_partition": true,
+            "stratum_rows": true
+          },
+          "observation_only": true,
+          "reference_total_weight": 2,
+          "rows_after": 5,
+          "rows_before": 5,
+          "schema": "pocket.lattice.l06-b.stratum_standardized_missingness.v1",
+          "scope": "supplied_synthetic_snapshots_only",
+          "source_completeness_verified": false,
+          "standardization_available": true,
+          "statistical_significance_verified": false,
+          "strata": [
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 1,
+                    "observed": 0,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 1
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 2,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 1,
+                    "observed": 1,
+                    "unobserved": 3
+                  }
+                ],
+                "rows": 4
+              },
+              "stratum_id": "A",
+              "weight": 1
+            },
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 1,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 0,
+                    "observed": 3,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 4
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 0,
+                    "observed": 1,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 1
+              },
+              "stratum_id": "B",
+              "weight": 1
+            }
+          ],
+          "unavailable_positive_weight_strata": [],
+          "zero_weight_strata": []
+        }
+      },
+      "status": "PASS",
+      "reused": true
+    },
+    {
+      "id": "stratum-order-invariance",
+      "input": {
+        "after": [
+          {
+            "rows": [
+              {},
+              {
+                "x": ""
+              },
+              {
+                "x": 0
+              },
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          },
+          {
+            "rows": [
+              {
+                "x": null
+              }
+            ],
+            "stratum_id": "A"
+          }
+        ],
+        "before": [
+          {
+            "rows": [
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          },
+          {
+            "rows": [
+              {},
+              {},
+              {
+                "x": null
+              },
+              {
+                "x": 0
+              }
+            ],
+            "stratum_id": "A"
+          }
+        ],
+        "columns": [
+          "x"
+        ],
+        "weights": [
+          {
+            "stratum_id": "B",
+            "weight": 1
+          },
+          {
+            "stratum_id": "A",
+            "weight": 1
+          }
+        ]
+      },
+      "input_sha256": "0d49988bd2fffb8efb696f9510f9e1ad206eaf407fd8dc98ece80ac426f7f534",
+      "expected": {
+        "absent": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 4,
+              "numerator": 1
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": false
+        },
+        "null": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "direction": "unchanged"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 2,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "direction": "increased"
+          },
+          "true_reversal": false
+        },
+        "observed": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "increased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": true
+        },
+        "unobserved": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "direction": "increased"
+          },
+          "true_reversal": true
+        }
+      },
+      "python_actual": {
+        "ok": true,
+        "value": {
+          "schema": "pocket.lattice.l06-b.stratum_standardized_missingness.v1",
+          "scope": "supplied_synthetic_snapshots_only",
+          "observation_only": true,
+          "causal_effect_verified": false,
+          "source_completeness_verified": false,
+          "statistical_significance_verified": false,
+          "rows_before": 5,
+          "rows_after": 5,
+          "reference_total_weight": 2,
+          "standardization_available": true,
+          "unavailable_positive_weight_strata": [],
+          "zero_weight_strata": [],
+          "strata": [
+            {
+              "stratum_id": "A",
+              "weight": 1,
+              "before": {
+                "rows": 4,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 4,
+                    "absent": 2,
+                    "null": 1,
+                    "observed": 1,
+                    "unobserved": 3
+                  }
+                ],
+                "source_report_sha256": "18131f3ce65d80b2d65fa74232fd6f8f80e1241e8544b243a85b7dd8f3197707"
+              },
+              "after": {
+                "rows": 1,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 1,
+                    "absent": 0,
+                    "null": 1,
+                    "observed": 0,
+                    "unobserved": 1
+                  }
+                ],
+                "source_report_sha256": "5d32b95f30e1ef4a23fac1ab9d17ec13174459d98e9f188f9902fc03b9c70ace"
+              }
+            },
+            {
+              "stratum_id": "B",
+              "weight": 1,
+              "before": {
+                "rows": 1,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 1,
+                    "absent": 0,
+                    "null": 0,
+                    "observed": 1,
+                    "unobserved": 0
+                  }
+                ],
+                "source_report_sha256": "0aa23ae5d6a07e210b3388a1fb9872e91f3775192d7e31dd1f938a2c347a512f"
+              },
+              "after": {
+                "rows": 4,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 4,
+                    "absent": 1,
+                    "null": 0,
+                    "observed": 3,
+                    "unobserved": 1
+                  }
+                ],
+                "source_report_sha256": "e80c86c4bcd0d624c6fd09c61c0c6fb04ef5393f500797dc97a60e1ddbeccb6f"
+              }
+            }
+          ],
+          "columns": [
+            {
+              "column": "x",
+              "pooled_counts": {
+                "before": {
+                  "denominator": 5,
+                  "absent": 2,
+                  "null": 1,
+                  "observed": 2,
+                  "unobserved": 3
+                },
+                "after": {
+                  "denominator": 5,
+                  "absent": 1,
+                  "null": 1,
+                  "observed": 3,
+                  "unobserved": 2
+                }
+              },
+              "metrics": {
+                "absent": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 2,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 1,
+                      "denominator": 5
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "before": {
+                      "numerator": 1,
+                      "denominator": 4
+                    },
+                    "after": {
+                      "numerator": 1,
+                      "denominator": 8
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": false
+                },
+                "null": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 1,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 1,
+                      "denominator": 5
+                    },
+                    "direction": "unchanged"
+                  },
+                  "standardized": {
+                    "before": {
+                      "numerator": 1,
+                      "denominator": 8
+                    },
+                    "after": {
+                      "numerator": 1,
+                      "denominator": 2
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": false
+                },
+                "observed": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 2,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 3,
+                      "denominator": 5
+                    },
+                    "direction": "increased"
+                  },
+                  "standardized": {
+                    "before": {
+                      "numerator": 5,
+                      "denominator": 8
+                    },
+                    "after": {
+                      "numerator": 3,
+                      "denominator": 8
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": true
+                },
+                "unobserved": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 3,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 2,
+                      "denominator": 5
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "before": {
+                      "numerator": 3,
+                      "denominator": 8
+                    },
+                    "after": {
+                      "numerator": 5,
+                      "denominator": 8
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": true
+                }
+              }
+            }
+          ],
+          "conservation": {
+            "pooled_column_counts": true,
+            "stratum_rows": true,
+            "reference_weight_total": true,
+            "standardized_rate_partition": true
+          }
+        }
+      },
+      "javascript_actual": {
+        "ok": true,
+        "value": {
+          "causal_effect_verified": false,
+          "columns": [
+            {
+              "column": "x",
+              "metrics": {
+                "absent": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 4,
+                      "numerator": 1
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": false
+                },
+                "null": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "direction": "unchanged"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 2,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 1
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": false
+                },
+                "observed": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "increased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 3
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 5
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": true
+                },
+                "unobserved": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 5
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 3
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": true
+                }
+              },
+              "pooled_counts": {
+                "after": {
+                  "absent": 1,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 3,
+                  "unobserved": 2
+                },
+                "before": {
+                  "absent": 2,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 2,
+                  "unobserved": 3
+                }
+              }
+            }
+          ],
+          "conservation": {
+            "pooled_column_counts": true,
+            "reference_weight_total": true,
+            "standardized_rate_partition": true,
+            "stratum_rows": true
+          },
+          "observation_only": true,
+          "reference_total_weight": 2,
+          "rows_after": 5,
+          "rows_before": 5,
+          "schema": "pocket.lattice.l06-b.stratum_standardized_missingness.v1",
+          "scope": "supplied_synthetic_snapshots_only",
+          "source_completeness_verified": false,
+          "standardization_available": true,
+          "statistical_significance_verified": false,
+          "strata": [
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 1,
+                    "observed": 0,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 1
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 2,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 1,
+                    "observed": 1,
+                    "unobserved": 3
+                  }
+                ],
+                "rows": 4
+              },
+              "stratum_id": "A",
+              "weight": 1
+            },
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 1,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 0,
+                    "observed": 3,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 4
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 0,
+                    "observed": 1,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 1
+              },
+              "stratum_id": "B",
+              "weight": 1
+            }
+          ],
+          "unavailable_positive_weight_strata": [],
+          "zero_weight_strata": []
+        }
+      },
+      "actual": {
+        "ok": true,
+        "value": {
+          "causal_effect_verified": false,
+          "columns": [
+            {
+              "column": "x",
+              "metrics": {
+                "absent": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 4,
+                      "numerator": 1
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": false
+                },
+                "null": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "direction": "unchanged"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 2,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 1
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": false
+                },
+                "observed": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "increased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 3
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 5
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": true
+                },
+                "unobserved": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 5
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 3
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": true
+                }
+              },
+              "pooled_counts": {
+                "after": {
+                  "absent": 1,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 3,
+                  "unobserved": 2
+                },
+                "before": {
+                  "absent": 2,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 2,
+                  "unobserved": 3
+                }
+              }
+            }
+          ],
+          "conservation": {
+            "pooled_column_counts": true,
+            "reference_weight_total": true,
+            "standardized_rate_partition": true,
+            "stratum_rows": true
+          },
+          "observation_only": true,
+          "reference_total_weight": 2,
+          "rows_after": 5,
+          "rows_before": 5,
+          "schema": "pocket.lattice.l06-b.stratum_standardized_missingness.v1",
+          "scope": "supplied_synthetic_snapshots_only",
+          "source_completeness_verified": false,
+          "standardization_available": true,
+          "statistical_significance_verified": false,
+          "strata": [
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 1,
+                    "observed": 0,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 1
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 2,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 1,
+                    "observed": 1,
+                    "unobserved": 3
+                  }
+                ],
+                "rows": 4
+              },
+              "stratum_id": "A",
+              "weight": 1
+            },
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 1,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 0,
+                    "observed": 3,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 4
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 0,
+                    "observed": 1,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 1
+              },
+              "stratum_id": "B",
+              "weight": 1
+            }
+          ],
+          "unavailable_positive_weight_strata": [],
+          "zero_weight_strata": []
+        }
+      },
+      "status": "PASS",
+      "reused": true
+    },
+    {
+      "id": "empty-zero-weight-does-not-poison",
+      "input": {
+        "after": [
+          {
+            "rows": [
+              {
+                "x": null
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {},
+              {
+                "x": ""
+              },
+              {
+                "x": 0
+              },
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          },
+          {
+            "rows": [],
+            "stratum_id": "C"
+          }
+        ],
+        "before": [
+          {
+            "rows": [
+              {},
+              {},
+              {
+                "x": null
+              },
+              {
+                "x": 0
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          },
+          {
+            "rows": [],
+            "stratum_id": "C"
+          }
+        ],
+        "columns": [
+          "x"
+        ],
+        "weights": [
+          {
+            "stratum_id": "A",
+            "weight": 1
+          },
+          {
+            "stratum_id": "B",
+            "weight": 1
+          },
+          {
+            "stratum_id": "C",
+            "weight": 0
+          }
+        ]
+      },
+      "input_sha256": "d09e9bba5fe02b6f08bab0525d68d6f23b722443952b462c8bcf27be5ea0a51b",
+      "expected": {
+        "absent": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 4,
+              "numerator": 1
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": false
+      …385 tokens truncated…ardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "direction": "increased"
+          },
+          "true_reversal": true
+        }
+      },
+      "python_actual": {
+        "ok": true,
+        "value": {
+          "schema": "pocket.lattice.l06-b.stratum_standardized_missingness.v1",
+          "scope": "supplied_synthetic_snapshots_only",
+          "observation_only": true,
+          "causal_effect_verified": false,
+          "source_completeness_verified": false,
+          "statistical_significance_verified": false,
+          "rows_before": 5,
+          "rows_after": 5,
+          "reference_total_weight": 2,
+          "standardization_available": true,
+          "unavailable_positive_weight_strata": [],
+          "zero_weight_strata": [
+            "C"
+          ],
+          "strata": [
+            {
+              "stratum_id": "A",
+              "weight": 1,
+              "before": {
+                "rows": 4,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 4,
+                    "absent": 2,
+                    "null": 1,
+                    "observed": 1,
+                    "unobserved": 3
+                  }
+                ],
+                "source_report_sha256": "18131f3ce65d80b2d65fa74232fd6f8f80e1241e8544b243a85b7dd8f3197707"
+              },
+              "after": {
+                "rows": 1,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 1,
+                    "absent": 0,
+                    "null": 1,
+                    "observed": 0,
+                    "unobserved": 1
+                  }
+                ],
+                "source_report_sha256": "5d32b95f30e1ef4a23fac1ab9d17ec13174459d98e9f188f9902fc03b9c70ace"
+              }
+            },
+            {
+              "stratum_id": "B",
+              "weight": 1,
+              "before": {
+                "rows": 1,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 1,
+                    "absent": 0,
+                    "null": 0,
+                    "observed": 1,
+                    "unobserved": 0
+                  }
+                ],
+                "source_report_sha256": "0aa23ae5d6a07e210b3388a1fb9872e91f3775192d7e31dd1f938a2c347a512f"
+              },
+              "after": {
+                "rows": 4,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 4,
+                    "absent": 1,
+                    "null": 0,
+                    "observed": 3,
+                    "unobserved": 1
+                  }
+                ],
+                "source_report_sha256": "e80c86c4bcd0d624c6fd09c61c0c6fb04ef5393f500797dc97a60e1ddbeccb6f"
+              }
+            },
+            {
+              "stratum_id": "C",
+              "weight": 0,
+              "before": {
+                "rows": 0,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 0,
+                    "absent": 0,
+                    "null": 0,
+                    "observed": 0,
+                    "unobserved": 0
+                  }
+                ],
+                "source_report_sha256": "cfc0589c70c8519ff91b5b43e6e41e5ae39134ce46d12412fac786ddd6095f06"
+              },
+              "after": {
+                "rows": 0,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 0,
+                    "absent": 0,
+                    "null": 0,
+                    "observed": 0,
+                    "unobserved": 0
+                  }
+                ],
+                "source_report_sha256": "cfc0589c70c8519ff91b5b43e6e41e5ae39134ce46d12412fac786ddd6095f06"
+              }
+            }
+          ],
+          "columns": [
+            {
+              "column": "x",
+              "pooled_counts": {
+                "before": {
+                  "denominator": 5,
+                  "absent": 2,
+                  "null": 1,
+                  "observed": 2,
+                  "unobserved": 3
+                },
+                "after": {
+                  "denominator": 5,
+                  "absent": 1,
+                  "null": 1,
+                  "observed": 3,
+                  "unobserved": 2
+                }
+              },
+              "metrics": {
+                "absent": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 2,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 1,
+                      "denominator": 5
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "before": {
+                      "numerator": 1,
+                      "denominator": 4
+                    },
+                    "after": {
+                      "numerator": 1,
+                      "denominator": 8
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": false
+                },
+                "null": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 1,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 1,
+                      "denominator": 5
+                    },
+                    "direction": "unchanged"
+                  },
+                  "standardized": {
+                    "before": {
+                      "numerator": 1,
+                      "denominator": 8
+                    },
+                    "after": {
+                      "numerator": 1,
+                      "denominator": 2
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": false
+                },
+                "observed": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 2,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 3,
+                      "denominator": 5
+                    },
+                    "direction": "increased"
+                  },
+                  "standardized": {
+                    "before": {
+                      "numerator": 5,
+                      "denominator": 8
+                    },
+                    "after": {
+                      "numerator": 3,
+                      "denominator": 8
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": true
+                },
+                "unobserved": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 3,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 2,
+                      "denominator": 5
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "before": {
+                      "numerator": 3,
+                      "denominator": 8
+                    },
+                    "after": {
+                      "numerator": 5,
+                      "denominator": 8
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": true
+                }
+              }
+            }
+          ],
+          "conservation": {
+            "pooled_column_counts": true,
+            "stratum_rows": true,
+            "reference_weight_total": true,
+            "standardized_rate_partition": true
+          }
+        }
+      },
+      "javascript_actual": {
+        "ok": true,
+        "value": {
+          "causal_effect_verified": false,
+          "columns": [
+            {
+              "column": "x",
+              "metrics": {
+                "absent": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 4,
+                      "numerator": 1
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": false
+                },
+                "null": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "direction": "unchanged"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 2,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 1
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": false
+                },
+                "observed": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "increased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 3
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 5
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": true
+                },
+                "unobserved": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 5
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 3
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": true
+                }
+              },
+              "pooled_counts": {
+                "after": {
+                  "absent": 1,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 3,
+                  "unobserved": 2
+                },
+                "before": {
+                  "absent": 2,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 2,
+                  "unobserved": 3
+                }
+              }
+            }
+          ],
+          "conservation": {
+            "pooled_column_counts": true,
+            "reference_weight_total": true,
+            "standardized_rate_partition": true,
+            "stratum_rows": true
+          },
+          "observation_only": true,
+          "reference_total_weight": 2,
+          "rows_after": 5,
+          "rows_before": 5,
+          "schema": "pocket.lattice.l06-b.stratum_standardized_missingness.v1",
+          "scope": "supplied_synthetic_snapshots_only",
+          "source_completeness_verified": false,
+          "standardization_available": true,
+          "statistical_significance_verified": false,
+          "strata": [
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 1,
+                    "observed": 0,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 1
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 2,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 1,
+                    "observed": 1,
+                    "unobserved": 3
+                  }
+                ],
+                "rows": 4
+              },
+              "stratum_id": "A",
+              "weight": 1
+            },
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 1,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 0,
+                    "observed": 3,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 4
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 0,
+                    "observed": 1,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 1
+              },
+              "stratum_id": "B",
+              "weight": 1
+            },
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 0,
+                    "null": 0,
+                    "observed": 0,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 0
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 0,
+                    "null": 0,
+                    "observed": 0,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 0
+              },
+              "stratum_id": "C",
+              "weight": 0
+            }
+          ],
+          "unavailable_positive_weight_strata": [],
+          "zero_weight_strata": [
+            "C"
+          ]
+        }
+      },
+      "actual": {
+        "ok": true,
+        "value": {
+          "causal_effect_verified": false,
+          "columns": [
+            {
+              "column": "x",
+              "metrics": {
+                "absent": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 4,
+                      "numerator": 1
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": false
+                },
+                "null": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "direction": "unchanged"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 2,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 1
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": false
+                },
+                "observed": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "increased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 3
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 5
+                    },
+                    "direction": "decreased"
+                  },
+                  "true_reversal": true
+                },
+                "unobserved": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": {
+                      "denominator": 8,
+                      "numerator": 5
+                    },
+                    "before": {
+                      "denominator": 8,
+                      "numerator": 3
+                    },
+                    "direction": "increased"
+                  },
+                  "true_reversal": true
+                }
+              },
+              "pooled_counts": {
+                "after": {
+                  "absent": 1,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 3,
+                  "unobserved": 2
+                },
+                "before": {
+                  "absent": 2,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 2,
+                  "unobserved": 3
+                }
+              }
+            }
+          ],
+          "conservation": {
+            "pooled_column_counts": true,
+            "reference_weight_total": true,
+            "standardized_rate_partition": true,
+            "stratum_rows": true
+          },
+          "observation_only": true,
+          "reference_total_weight": 2,
+          "rows_after": 5,
+          "rows_before": 5,
+          "schema": "pocket.lattice.l06-b.stratum_standardized_missingness.v1",
+          "scope": "supplied_synthetic_snapshots_only",
+          "source_completeness_verified": false,
+          "standardization_available": true,
+          "statistical_significance_verified": false,
+          "strata": [
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 1,
+                    "observed": 0,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 1
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 2,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 1,
+                    "observed": 1,
+                    "unobserved": 3
+                  }
+                ],
+                "rows": 4
+              },
+              "stratum_id": "A",
+              "weight": 1
+            },
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 1,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 0,
+                    "observed": 3,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 4
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 0,
+                    "observed": 1,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 1
+              },
+              "stratum_id": "B",
+              "weight": 1
+            },
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 0,
+                    "null": 0,
+                    "observed": 0,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 0
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 0,
+                    "null": 0,
+                    "observed": 0,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 0
+              },
+              "stratum_id": "C",
+              "weight": 0
+            }
+          ],
+          "unavailable_positive_weight_strata": [],
+          "zero_weight_strata": [
+            "C"
+          ]
+        }
+      },
+      "status": "PASS",
+      "reused": true
+    },
+    {
+      "id": "empty-positive-weight-unavailable",
+      "input": {
+        "after": [
+          {
+            "rows": [
+              {
+                "x": null
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {},
+              {
+                "x": ""
+              },
+              {
+                "x": 0
+              },
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          },
+          {
+            "rows": [],
+            "stratum_id": "C"
+          }
+        ],
+        "before": [
+          {
+            "rows": [
+              {},
+              {},
+              {
+                "x": null
+              },
+              {
+                "x": 0
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          },
+          {
+            "rows": [],
+            "stratum_id": "C"
+          }
+        ],
+        "columns": [
+          "x"
+        ],
+        "weights": [
+          {
+            "stratum_id": "A",
+            "weight": 1
+          },
+          {
+            "stratum_id": "B",
+            "weight": 1
+          },
+          {
+            "stratum_id": "C",
+            "weight": 1
+          }
+        ]
+      },
+      "input_sha256": "d93081d540f31026e30d112270f80a342b1b8f7a55188e2a37a8fdcb5f396a9a",
+      "expected": {
+        "absent": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": null,
+            "before": null,
+            "direction": "unavailable"
+          },
+          "true_reversal": null
+        },
+        "null": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "direction": "unchanged"
+          },
+          "standardized": {
+            "after": null,
+            "before": null,
+            "direction": "unavailable"
+          },
+          "true_reversal": null
+        },
+        "observed": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "increased"
+          },
+          "standardized": {
+            "after": null,
+            "before": null,
+            "direction": "unavailable"
+          },
+          "true_reversal": null
+        },
+        "unobserved": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": null,
+            "before": null,
+            "direction": "unavailable"
+          },
+          "true_reversal": null
+        }
+      },
+      "python_actual": {
+        "ok": true,
+        "value": {
+          "schema": "pocket.lattice.l06-b.stratum_standardized_missingness.v1",
+          "scope": "supplied_synthetic_snapshots_only",
+          "observation_only": true,
+          "causal_effect_verified": false,
+          "source_completeness_verified": false,
+          "statistical_significance_verified": false,
+          "rows_before": 5,
+          "rows_after": 5,
+          "reference_total_weight": 3,
+          "standardization_available": false,
+          "unavailable_positive_weight_strata": [
+            {
+              "stratum_id": "C",
+              "before_empty": true,
+              "after_empty": true
+            }
+          ],
+          "zero_weight_strata": [],
+          "strata": [
+            {
+              "stratum_id": "A",
+              "weight": 1,
+              "before": {
+                "rows": 4,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 4,
+                    "absent": 2,
+                    "null": 1,
+                    "observed": 1,
+                    "unobserved": 3
+                  }
+                ],
+                "source_report_sha256": "18131f3ce65d80b2d65fa74232fd6f8f80e1241e8544b243a85b7dd8f3197707"
+              },
+              "after": {
+                "rows": 1,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 1,
+                    "absent": 0,
+                    "null": 1,
+                    "observed": 0,
+                    "unobserved": 1
+                  }
+                ],
+                "source_report_sha256": "5d32b95f30e1ef4a23fac1ab9d17ec13174459d98e9f188f9902fc03b9c70ace"
+              }
+            },
+            {
+              "stratum_id": "B",
+              "weight": 1,
+              "before": {
+                "rows": 1,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 1,
+                    "absent": 0,
+                    "null": 0,
+                    "observed": 1,
+                    "unobserved": 0
+                  }
+                ],
+                "source_report_sha256": "0aa23ae5d6a07e210b3388a1fb9872e91f3775192d7e31dd1f938a2c347a512f"
+              },
+              "after": {
+                "rows": 4,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 4,
+                    "absent": 1,
+                    "null": 0,
+                    "observed": 3,
+                    "unobserved": 1
+                  }
+                ],
+                "source_report_sha256": "e80c86c4bcd0d624c6fd09c61c0c6fb04ef5393f500797dc97a60e1ddbeccb6f"
+              }
+            },
+            {
+              "stratum_id": "C",
+              "weight": 1,
+              "before": {
+                "rows": 0,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 0,
+                    "absent": 0,
+                    "null": 0,
+                    "observed": 0,
+                    "unobserved": 0
+                  }
+                ],
+                "source_report_sha256": "cfc0589c70c8519ff91b5b43e6e41e5ae39134ce46d12412fac786ddd6095f06"
+              },
+              "after": {
+                "rows": 0,
+                "column_counts": [
+                  {
+                    "column": "x",
+                    "denominator": 0,
+                    "absent": 0,
+                    "null": 0,
+                    "observed": 0,
+                    "unobserved": 0
+                  }
+                ],
+                "source_report_sha256": "cfc0589c70c8519ff91b5b43e6e41e5ae39134ce46d12412fac786ddd6095f06"
+              }
+            }
+          ],
+          "columns": [
+            {
+              "column": "x",
+              "pooled_counts": {
+                "before": {
+                  "denominator": 5,
+                  "absent": 2,
+                  "null": 1,
+                  "observed": 2,
+                  "unobserved": 3
+                },
+                "after": {
+                  "denominator": 5,
+                  "absent": 1,
+                  "null": 1,
+                  "observed": 3,
+                  "unobserved": 2
+                }
+              },
+              "metrics": {
+                "absent": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 2,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 1,
+                      "denominator": 5
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "before": null,
+                    "after": null,
+                    "direction": "unavailable"
+                  },
+                  "true_reversal": null
+                },
+                "null": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 1,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 1,
+                      "denominator": 5
+                    },
+                    "direction": "unchanged"
+                  },
+                  "standardized": {
+                    "before": null,
+                    "after": null,
+                    "direction": "unavailable"
+                  },
+                  "true_reversal": null
+                },
+                "observed": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 2,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 3,
+                      "denominator": 5
+                    },
+                    "direction": "increased"
+                  },
+                  "standardized": {
+                    "before": null,
+                    "after": null,
+                    "direction": "unavailable"
+                  },
+                  "true_reversal": null
+                },
+                "unobserved": {
+                  "pooled": {
+                    "before": {
+                      "numerator": 3,
+                      "denominator": 5
+                    },
+                    "after": {
+                      "numerator": 2,
+                      "denominator": 5
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "before": null,
+                    "after": null,
+                    "direction": "unavailable"
+                  },
+                  "true_reversal": null
+                }
+              }
+            }
+          ],
+          "conservation": {
+            "pooled_column_counts": true,
+            "stratum_rows": true,
+            "reference_weight_total": true
+          }
+        }
+      },
+      "javascript_actual": {
+        "ok": true,
+        "value": {
+          "causal_effect_verified": false,
+          "columns": [
+            {
+              "column": "x",
+              "metrics": {
+                "absent": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": null,
+                    "before": null,
+                    "direction": "unavailable"
+                  },
+                  "true_reversal": null
+                },
+                "null": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "direction": "unchanged"
+                  },
+                  "standardized": {
+                    "after": null,
+                    "before": null,
+                    "direction": "unavailable"
+                  },
+                  "true_reversal": null
+                },
+                "observed": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "increased"
+                  },
+                  "standardized": {
+                    "after": null,
+                    "before": null,
+                    "direction": "unavailable"
+                  },
+                  "true_reversal": null
+                },
+                "unobserved": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": null,
+                    "before": null,
+                    "direction": "unavailable"
+                  },
+                  "true_reversal": null
+                }
+              },
+              "pooled_counts": {
+                "after": {
+                  "absent": 1,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 3,
+                  "unobserved": 2
+                },
+                "before": {
+                  "absent": 2,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 2,
+                  "unobserved": 3
+                }
+              }
+            }
+          ],
+          "conservation": {
+            "pooled_column_counts": true,
+            "reference_weight_total": true,
+            "stratum_rows": true
+          },
+          "observation_only": true,
+          "reference_total_weight": 3,
+          "rows_after": 5,
+          "rows_before": 5,
+          "schema": "pocket.lattice.l06-b.stratum_standardized_missingness.v1",
+          "scope": "supplied_synthetic_snapshots_only",
+          "source_completeness_verified": false,
+          "standardization_available": false,
+          "statistical_significance_verified": false,
+          "strata": [
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 1,
+                    "observed": 0,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 1
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 2,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 1,
+                    "observed": 1,
+                    "unobserved": 3
+                  }
+                ],
+                "rows": 4
+              },
+              "stratum_id": "A",
+              "weight": 1
+            },
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 1,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 0,
+                    "observed": 3,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 4
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 0,
+                    "observed": 1,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 1
+              },
+              "stratum_id": "B",
+              "weight": 1
+            },
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 0,
+                    "null": 0,
+                    "observed": 0,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 0
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 0,
+                    "null": 0,
+                    "observed": 0,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 0
+              },
+              "stratum_id": "C",
+              "weight": 1
+            }
+          ],
+          "unavailable_positive_weight_strata": [
+            {
+              "after_empty": true,
+              "before_empty": true,
+              "stratum_id": "C"
+            }
+          ],
+          "zero_weight_strata": []
+        }
+      },
+      "actual": {
+        "ok": true,
+        "value": {
+          "causal_effect_verified": false,
+          "columns": [
+            {
+              "column": "x",
+              "metrics": {
+                "absent": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": null,
+                    "before": null,
+                    "direction": "unavailable"
+                  },
+                  "true_reversal": null
+                },
+                "null": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 1
+                    },
+                    "direction": "unchanged"
+                  },
+                  "standardized": {
+                    "after": null,
+                    "before": null,
+                    "direction": "unavailable"
+                  },
+                  "true_reversal": null
+                },
+                "observed": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "direction": "increased"
+                  },
+                  "standardized": {
+                    "after": null,
+                    "before": null,
+                    "direction": "unavailable"
+                  },
+                  "true_reversal": null
+                },
+                "unobserved": {
+                  "pooled": {
+                    "after": {
+                      "denominator": 5,
+                      "numerator": 2
+                    },
+                    "before": {
+                      "denominator": 5,
+                      "numerator": 3
+                    },
+                    "direction": "decreased"
+                  },
+                  "standardized": {
+                    "after": null,
+                    "before": null,
+                    "direction": "unavailable"
+                  },
+                  "true_reversal": null
+                }
+              },
+              "pooled_counts": {
+                "after": {
+                  "absent": 1,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 3,
+                  "unobserved": 2
+                },
+                "before": {
+                  "absent": 2,
+                  "denominator": 5,
+                  "null": 1,
+                  "observed": 2,
+                  "unobserved": 3
+                }
+              }
+            }
+          ],
+          "conservation": {
+            "pooled_column_counts": true,
+            "reference_weight_total": true,
+            "stratum_rows": true
+          },
+          "observation_only": true,
+          "reference_total_weight": 3,
+          "rows_after": 5,
+          "rows_before": 5,
+          "schema": "pocket.lattice.l06-b.stratum_standardized_missingness.v1",
+          "scope": "supplied_synthetic_snapshots_only",
+          "source_completeness_verified": false,
+          "standardization_available": false,
+          "statistical_significance_verified": false,
+          "strata": [
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 1,
+                    "observed": 0,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 1
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 2,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 1,
+                    "observed": 1,
+                    "unobserved": 3
+                  }
+                ],
+                "rows": 4
+              },
+              "stratum_id": "A",
+              "weight": 1
+            },
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 1,
+                    "column": "x",
+                    "denominator": 4,
+                    "null": 0,
+                    "observed": 3,
+                    "unobserved": 1
+                  }
+                ],
+                "rows": 4
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 1,
+                    "null": 0,
+                    "observed": 1,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 1
+              },
+              "stratum_id": "B",
+              "weight": 1
+            },
+            {
+              "after": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 0,
+                    "null": 0,
+                    "observed": 0,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 0
+              },
+              "before": {
+                "column_counts": [
+                  {
+                    "absent": 0,
+                    "column": "x",
+                    "denominator": 0,
+                    "null": 0,
+                    "observed": 0,
+                    "unobserved": 0
+                  }
+                ],
+                "rows": 0
+              },
+              "stratum_id": "C",
+              "weight": 1
+            }
+          ],
+          "unavailable_positive_weight_strata": [
+            {
+              "after_empty": true,
+              "before_empty": true,
+              "stratum_id": "C"
+            }
+          ],
+          "zero_weight_strata": []
+        }
+      },
+      "status": "PASS",
+      "reused": true
+    },
+    {
+      "id": "missing-weight-stratum",
+      "input": {
+        "after": [
+          {
+            "rows": [
+              {
+                "x": null
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {},
+              {
+                "x": ""
+              },
+              {
+                "x": 0
+              },
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          }
+        ],
+        "before": [
+          {
+            "rows": [
+              {},
+              {},
+              {
+                "x": null
+              },
+              {
+                "x": 0
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          }
+        ],
+        "columns": [
+          "x"
+        ],
+        "weights": [
+          {
+            "stratum_id": "A",
+            "weight": 1
+          }
+        ]
+      },
+      "input_sha256": "a739b8a7d73dadb4ffb19dbfa1619aee9975ae36a0568cac74d2bfa65ef3d92d",
+      "expected": "refusal",
+      "python_actual": {
+        "ok": false,
+        "reason": "refusal"
+      },
+      "javascript_actual": {
+        "ok": false,
+        "reason": "refusal"
+      },
+      "actual": {
+        "ok": false,
+        "reason": "refusal"
+      },
+      "status": "EXPECTED_REFUSAL",
+      "reused": true
+    },
+    {
+      "id": "zero-reference-total",
+      "input": {
+        "after": [
+          {
+            "rows": [
+              {
+                "x": null
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {},
+              {
+                "x": ""
+              },
+              {
+                "x": 0
+              },
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          }
+        ],
+        "before": [
+          {
+            "rows": [
+              {},
+              {},
+              {
+                "x": null
+              },
+              {
+                "x": 0
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          }
+        ],
+        "columns": [
+          "x"
+        ],
+        "weights": [
+          {
+            "stratum_id": "A",
+            "weight": 0
+          },
+          {
+            "stratum_id": "B",
+            "weight": 0
+          }
+        ]
+      },
+      "input_sha256": "9e9a8d4d72d16c295f87230ee0a3e1d8db9c1b7cc91d03eba8d96cb7f00f4870",
+      "expected": "refusal",
+      "python_actual": {
+        "ok": false,
+        "reason": "refusal"
+      },
+      "javascript_actual": {
+        "ok": false,
+        "reason": "refusal"
+      },
+      "actual": {
+        "ok": false,
+        "reason": "refusal"
+      },
+      "status": "EXPECTED_REFUSAL",
+      "reused": true
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "positive": 4,
+    "refusals": 2
+  },
+  "negative_control": "changed expected reversal detected",
+  "limits": "Exact projection after dropping Python-only source_report_sha256 fields. Six prior cases reused, no causal interpretation, source completeness, statistical significance, browser or deployment."
+}
