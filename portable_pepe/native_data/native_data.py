@@ -1,4 +1,4 @@
-"""Forty-one local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Forty-four local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, hashlib, json, pathlib, sys
@@ -41,7 +41,9 @@ PINS = {
  "date_claim_compare.py": "d656f4d5c1cc3443adeced5f284f962520140868bf01f053d60f6d96fc7120f1",
  "gauge_intervals.py": "260af19fc6e95e03296eed5a808b299b1c2261604b54449bec026386402d7ce5",
  "revision_anchors.py": "a684b51cafc36fe3625da2f04214640d6d8216c7ae7e18e51c6275d98324acc4",
- "logical_pages_html.py": "796004edb282b33cee6aedd9c39c089aebc7c9a609d5af4ba53a51506d50c3c4",
+ "logical_pages_html.py": "ed41464827aba45e2e26fcd6fa929f705c29ec80e7e2ca5cc3568a810d67c7e0",
+ "sparse_records.py": "d2b6e130313ec05847423904a4595159134ccc8fe39a913afd55aeb73763a11d",
+ "shared_workdays.py": "f9f470fb119b205738c8d88010888cc6e2c121597f614eba892b41fffb7f2966",
 }
 MAX = 1_048_576
 def verify_sources():
@@ -89,6 +91,8 @@ from date_claim_compare import reconcile as date_claims
 from gauge_intervals import audit as gauge_audit
 from revision_anchors import reconcile as anchor_reconcile
 from logical_pages_html import render as page_html
+from sparse_records import encode as sparse_pack,decode as sparse_restore
+from shared_workdays import compare as shared_days
 def grid_observations(a):
  if set(a)!={"start","end","step_seconds","observations"}:raise ValueError("Invalid grid")
  return grid_coverage(**a)
@@ -208,6 +212,9 @@ OPS={
  "science.gauge_increment_ledger":(gauge_audit,"Measure supplied cumulative gauge increments only within valid same-epoch observations.",obj({"samples":array(obj({"second":{"type":"integer","minimum":0,"maximum":315360000},"epoch":{"type":"string","maxLength":64},"cumulative_micrometres":{"type":["integer","null"],"minimum":0,"maximum":1000000000}}),2,4096),"max_gap_seconds":{"type":"integer","minimum":1,"maximum":86400}})),
  "text.revision_anchors":(anchor_reconcile,"Compare exact prior-revision anchors with supplied current text, retaining ambiguity.",obj({"previous":{"type":"string","maxLength":262144},"current":{"type":"string","maxLength":262144},"previous_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"anchors":array(obj({"id":{"type":"string","maxLength":64},"start":{"type":"integer","minimum":0},"end":{"type":"integer","minimum":1},"quote":{"type":"string","maxLength":4096}}),0,256)})),
  "doc.logical_pages_html":(page_html,"Render internally consistent logical pagination receipt as static editable HTML; physical fit unverified.",obj({"title":{"type":"string","maxLength":240},"receipt":{"type":"object","description":"Exact output from doc.plain_pages"}})),
+ "data.sparse_records_pack":(sparse_pack,"Pack supplied scalar records into ordered fields and explicit presence masks.",obj({"columns":array({"type":"string","maxLength":128},1,64),"rows":array({"type":"object","maxProperties":64,"additionalProperties":{"type":["string","number","boolean","null"]}},0,256)})),
+ "data.sparse_records_restore":(sparse_restore,"Restore supplied sparse records without turning absent fields into nulls.",obj({"columns":array({"type":"string","maxLength":128},1,64),"records":array(obj({"present":{"type":"string","maxLength":64,"pattern":"^[01]+$"},"values":array(scalar,0,64)}),0,256)})),
+ "calendar.shared_project_days":(shared_days,"Compare explicit abstract project calendars and return shared workdays and an editable CSV.",obj({"start":business_date,"end":business_date,"calendars":array(obj({"id":{"type":"string","maxLength":48,"pattern":"^[A-Za-z][A-Za-z0-9_-]*$"},"weekdays":array({"type":"integer","minimum":1,"maximum":7},0,7),"open":array(business_date,0,366),"closed":array(business_date,0,366)}),2,16)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -240,7 +247,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"8.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"9.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
