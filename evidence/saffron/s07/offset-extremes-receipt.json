@@ -1,0 +1,75 @@
+{
+  "grade": "actual isolated explicit-offset CLI, no IANA rules or native system",
+  "positive": [
+    {
+      "case": "opposite_14h",
+      "input_sha256": "1a99ef4c72d2b66243131b2d88fa9a83a118dbc360fb34a3c3638c541c75ca80",
+      "intersection": {
+        "end": "2024-01-01T00:00:01Z",
+        "start": "2024-01-01T00:00:00Z"
+      },
+      "seconds": 1
+    },
+    {
+      "case": "lower_boundary",
+      "input_sha256": "0420937fcd0c696853821b0107deca071dfb98b97c2da26fa57faf294f737c26",
+      "intersection": {
+        "end": "0001-01-01T00:00:01Z",
+        "start": "0001-01-01T00:00:00Z"
+      },
+      "seconds": 1
+    },
+    {
+      "case": "upper_boundary",
+      "input_sha256": "c0507ae21e180349410ea76a99e573de37a073bdcbe41a9fb7de8eb12bffe2d3",
+      "intersection": {
+        "end": "9999-12-31T23:59:59Z",
+        "start": "9999-12-31T23:59:58Z"
+      },
+      "seconds": 1
+    },
+    {
+      "case": "century_leap",
+      "input_sha256": "a3a607c033868fefaec111c4e8ed83c30a5ceee820bb0cfe3ed762acae69303b",
+      "intersection": {
+        "end": "2000-02-29T12:00:01Z",
+        "start": "2000-02-29T12:00:00Z"
+      },
+      "seconds": 1
+    }
+  ],
+  "refusals": [
+    {
+      "case": "lower_utc_overflow",
+      "input_sha256": "71f396a63871e137823a24b1b90efd9acc5d4967e308b0f54a834b0534d7e3fa",
+      "refused": true
+    },
+    {
+      "case": "upper_utc_overflow",
+      "input_sha256": "e41c93e1f831ef451c63f5b6901adbb74ee500e8eab2e43913ffcfdd69639be2",
+      "refused": true
+    },
+    {
+      "case": "invalid_minute",
+      "input_sha256": "6b50ba90cf5721340409c498affcd55db0539e792f5bd32da23ffdbe1d5c6d45",
+      "refused": true
+    },
+    {
+      "case": "leap_second",
+      "input_sha256": "f11549677732f2d456d5d7f1f17cd70aeb15cea62a46a423c303ca04475f07dc",
+      "refused": true
+    },
+    {
+      "case": "fractional_second",
+      "input_sha256": "30a4922dea3ee090443d1d0164e816bfdf1af2373faf287fd14830af95c22115",
+      "refused": true
+    },
+    {
+      "case": "nonleap_century",
+      "input_sha256": "50663cf8207d2eda76d198831fbe0466ae8ed98c1d670910ef5ce479c9396a34",
+      "refused": true
+    }
+  ],
+  "source_sha256": "2926d420930fd9ed6955da26a06f6088217645243c4d580e57287292c076a381",
+  "wrong_inclusive_seconds_count_rejected": true
+}
