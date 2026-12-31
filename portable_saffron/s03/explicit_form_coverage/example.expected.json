@@ -1,0 +1,176 @@
+{
+  "fields": {
+    "approved": {
+      "not_applicable": 1,
+      "optional": 1,
+      "required": 2,
+      "required_fraction": "1/2",
+      "required_valid": 1,
+      "states": {
+        "absent": 2,
+        "blank": 0,
+        "invalid": 0,
+        "null": 0,
+        "valid": 2
+      },
+      "type": "boolean",
+      "unexpected_nonblank": 1
+    },
+    "count": {
+      "not_applicable": 1,
+      "optional": 1,
+      "required": 2,
+      "required_fraction": "1/2",
+      "required_valid": 1,
+      "states": {
+        "absent": 1,
+        "blank": 0,
+        "invalid": 1,
+        "null": 1,
+        "valid": 1
+      },
+      "type": "integer",
+      "unexpected_nonblank": 0
+    },
+    "note": {
+      "not_applicable": 1,
+      "optional": 2,
+      "required": 1,
+      "required_fraction": "0",
+      "required_valid": 0,
+      "states": {
+        "absent": 1,
+        "blank": 2,
+        "invalid": 0,
+        "null": 1,
+        "valid": 0
+      },
+      "type": "text",
+      "unexpected_nonblank": 0
+    }
+  },
+  "rows": [
+    {
+      "cells": [
+        {
+          "field": "approved",
+          "role": "required",
+          "state": "valid",
+          "unexpected_nonblank": false,
+          "value": false
+        },
+        {
+          "field": "count",
+          "role": "required",
+          "state": "valid",
+          "unexpected_nonblank": false,
+          "value": 0
+        },
+        {
+          "field": "note",
+          "role": "optional",
+          "state": "blank",
+          "unexpected_nonblank": false,
+          "value": ""
+        }
+      ],
+      "id": "a",
+      "required": 2,
+      "required_fraction": "1",
+      "required_valid": 2
+    },
+    {
+      "cells": [
+        {
+          "field": "approved",
+          "role": "not_applicable",
+          "state": "valid",
+          "unexpected_nonblank": true,
+          "value": true
+        },
+        {
+          "field": "count",
+          "role": "required",
+          "state": "null",
+          "unexpected_nonblank": false,
+          "value": null
+        },
+        {
+          "field": "note",
+          "role": "required",
+          "state": "blank",
+          "unexpected_nonblank": false,
+          "value": " "
+        }
+      ],
+      "id": "b",
+      "required": 2,
+      "required_fraction": "0",
+      "required_valid": 0
+    },
+    {
+      "cells": [
+        {
+          "field": "approved",
+          "role": "required",
+          "state": "absent",
+          "unexpected_nonblank": false
+        },
+        {
+          "field": "count",
+          "role": "optional",
+          "state": "invalid",
+          "unexpected_nonblank": false,
+          "value": "0"
+        },
+        {
+          "field": "note",
+          "role": "not_applicable",
+          "state": "null",
+          "unexpected_nonblank": false,
+          "value": null
+        }
+      ],
+      "id": "c",
+      "required": 1,
+      "required_fraction": "0",
+      "required_valid": 0
+    },
+    {
+      "cells": [
+        {
+          "field": "approved",
+          "role": "optional",
+          "state": "absent",
+          "unexpected_nonblank": false
+        },
+        {
+          "field": "count",
+          "role": "not_applicable",
+          "state": "absent",
+          "unexpected_nonblank": false
+        },
+        {
+          "field": "note",
+          "role": "optional",
+          "state": "absent",
+          "unexpected_nonblank": false
+        }
+      ],
+      "id": "d",
+      "required": 0,
+      "required_fraction": null,
+      "required_valid": 0
+    }
+  ],
+  "summary": {
+    "complete_required_rows": 1,
+    "not_applicable": 3,
+    "optional": 4,
+    "required": 5,
+    "required_fraction": "2/5",
+    "required_valid": 2,
+    "rows_with_required": 3,
+    "unexpected_nonblank": 1
+  }
+}
