@@ -91,6 +91,90 @@ def compare(before_file,after_file):
             "cross_snapshot_invocation_authorized":False}
 
 
+MAX_HISTORY_SNAPSHOTS = 8
+MAX_HISTORY_RECORDS = 200_000
+MAX_HISTORY_BYTES = 1024 * 1024 * 1024
+
+
+def compare_history(files):
+    """Compare the supplied order, not an authenticated history.
+
+    A clean endpoints-only comparison cannot see intermediate disappearances
+    or reassignments. Bind every observed stage, count distinct affected IDs,
+    and never infer continuous authority or unobserved events.
+    """
+    require(type(files) in (tuple,list) and 2 <= len(files) <= MAX_HISTORY_SNAPSHOTS,
+            "history requires two to eight explicitly ordered copies")
+    checks = []
+    receipts = []
+    physical = set()
+    first = {}
+    last = {}
+    previous = {}
+    reappeared = set()
+    reused = set()
+    reassigned = set()
+    changed = set()
+    removed = set()
+    ambiguous_snapshots = 0
+    empty_snapshots = 0
+    total_records = 0
+    total_bytes = 0
+    for stage,filename in enumerate(files):
+        try:
+            path = Path(filename).absolute()
+            expected = snapshot(path)
+        except (OSError,ValueError,TypeError,RuntimeError):
+            raise AuditRefusal("history snapshot unavailable or malformed") from None
+        require(expected[:2] not in physical, "history requires distinct physical copies")
+        require(total_bytes + expected[2] <= MAX_HISTORY_BYTES, "history byte budget exceeded")
+        receipt,current,names,observed,path = read_copy(path)
+        require(observed == expected, "history snapshot changed before read")
+        total_bytes += receipt["bytes"]
+        total_records += receipt["records"]
+        require(total_records <= MAX_HISTORY_RECORDS, "history record budget exceeded")
+        physical.add(observed[:2])
+        receipts.append(receipt)
+        checks.append((path,observed))
+        ambiguous_snapshots += any(len(ids)>1 for ids in names.values())
+        empty_snapshots += not current
+        if stage == 0:
+            first = current.copy()
+        else:
+            removed.update(previous.keys()-current.keys())
+        for idx,identity in current.items():
+            if idx in last:
+                if idx not in previous:
+                    reappeared.add(idx)
+                    if last[idx] != identity:
+                        reused.add(idx)
+                elif previous[idx] != identity:
+                    reassigned.add(idx)
+                if last[idx] != identity:
+                    changed.add(idx)
+            last[idx] = identity
+        previous = current
+    try:
+        require(all(snapshot(path)==expected for path,expected in checks),
+                "snapshot changed across history comparison")
+    except (OSError,RuntimeError):
+        raise AuditRefusal("snapshot changed across history comparison") from None
+    restored = sum(idx in previous and previous[idx]==first[idx] for idx in changed if idx in first)
+    counts = {"reappeared_ids":len(reappeared),
+              "reappeared_with_changed_identity_ids":len(reused),
+              "adjacent_reassigned_ids":len(reassigned),
+              "removed_at_any_observed_transition_ids":len(removed),
+              "endpoint_restored_after_change_ids":restored,
+              "ambiguous_snapshots":ambiguous_snapshots,
+              "empty_snapshots":empty_snapshots}
+    review = bool(removed or changed or ambiguous_snapshots or empty_snapshots)
+    return {"schema_version":1,"snapshots":receipts,"counts":counts,
+            "status":"REVIEW" if review else "OBSERVED_BINDINGS_CONTINUOUS",
+            "scope":"stored_record_identity_in_supplied_order_only",
+            "counts_may_overlap":True,"chronology_authenticated":False,
+            "cross_snapshot_invocation_authorized":False}
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("before",type=Path)
