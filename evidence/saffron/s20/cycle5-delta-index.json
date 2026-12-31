@@ -1,0 +1,701 @@
+{
+  "cycle": 5,
+  "exact_nonreused_input_identity_duplicates": [],
+  "limits": "Eight exact receipt files and 13 source/artifact entries checked. No target execution by index, no unique-case aggregate or inference of native or deployed readiness. Static checks, reused differential and package replay remain distinct.",
+  "negative_control": "changed receipt byte detected",
+  "next": [
+    "S18 exact L18 closed-bounds JS parity",
+    "S18 exact L14 typed recovery JS parity",
+    "S04/S06 new P08 degree day source review",
+    "S13 P13 logical page layout",
+    "S17 authorized rendered mobile acceptance remains unavailable"
+  ],
+  "not_eligible_for_input_dedup": [
+    {
+      "grade": "static",
+      "id": "exact-original-blob",
+      "pr": 239
+    },
+    {
+      "grade": "static",
+      "id": "exact-wrapper-blob",
+      "pr": 239
+    },
+    {
+      "grade": "static",
+      "id": "declared-original-pin",
+      "pr": 239
+    },
+    {
+      "grade": "static",
+      "id": "literal-identical-to-original",
+      "pr": 239
+    },
+    {
+      "grade": "static",
+      "id": "declared-hash-original",
+      "pr": 239
+    },
+    {
+      "grade": "static",
+      "id": "declared-hash-literal",
+      "pr": 239
+    },
+    {
+      "grade": "static",
+      "id": "negative-changed-byte-digest",
+      "pr": 239
+    },
+    {
+      "grade": "static",
+      "id": "text",
+      "pr": 243
+    },
+    {
+      "grade": "static",
+      "id": "marker",
+      "pr": 243
+    },
+    {
+      "grade": "static",
+      "id": "marker-border",
+      "pr": 243
+    },
+    {
+      "grade": "static",
+      "id": "dashed-reference",
+      "pr": 243
+    },
+    {
+      "grade": "static",
+      "id": "grid",
+      "pr": 243
+    },
+    {
+      "grade": "static",
+      "id": "table-border",
+      "pr": 243
+    },
+    {
+      "grade": "replay",
+      "id": "even-absent-record",
+      "pr": 246
+    },
+    {
+      "grade": "replay",
+      "id": "even-explicit-missing",
+      "pr": 246
+    },
+    {
+      "grade": "replay",
+      "id": "odd-absent-record",
+      "pr": 246
+    },
+    {
+      "grade": "replay",
+      "id": "odd-explicit-missing",
+      "pr": 246
+    },
+    {
+      "grade": "replay",
+      "id": "null-eligibility-refused",
+      "pr": 246
+    },
+    {
+      "grade": "replay",
+      "id": "unicode-code-point-order",
+      "pr": 246
+    },
+    {
+      "grade": "replay",
+      "id": "empty-declared-roster",
+      "pr": 246
+    }
+  ],
+  "observed_main": "cc78729e3a1dcd5bb3c5c6e78f1748e18c25dcb6",
+  "python": "3.12.16",
+  "receipts": [
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 2,
+        "PASS": 3
+      },
+      "cases": [
+        {
+          "id": "coarsen-100-to-200",
+          "input_sha256": "6904abbf9ca9fbbef0f5b5f9c11bad39adb494c261008fb3d6e5076421b7dd37",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "direct-100-to-400",
+          "input_sha256": "06f4c8a506c28e54b073c218e7e6e1dadfdb3d89a35284a4b4049d702abb31be",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "staged-200-to-400",
+          "input_sha256": "50f5fe4dfc142a6fc45bb7ae75ce8d06f61232eed5d4b12cf80203ae5134685b",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "wrong-total-duration-denominator",
+          "input_sha256": "e04dd9b58086ce23d12e214422cfefac9f4fb0a43c3200611bae6414ade9df5f",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "self-consistent-but-wrong-summary",
+          "input_sha256": "1166de46940512f17af3cb16b91af576fed0b86f0b0b47aabf7e828a33b1ce6f",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "ed16ac8d603139d736cc34566162189c7e8c8298",
+      "merged_observed": false,
+      "mission": "S05",
+      "pr": 233,
+      "receipt_sha256": "31eff1254138cbfb9ca86cfe723f6825578a9b72a2113112b991c02aacb596ce",
+      "state_observed": "open",
+      "target": [
+        {
+          "path": "portable_alpha_quarry/v2/aq04/duration_rollup/duration_rollup.py",
+          "ref": "4e04b28b5c34d14d2d0516b074f6c08001ece295",
+          "sha256": "66308ce994be005adc0ad15c64e7278d9ff2176902dea78cf800fe7d0dc4a1ac"
+        }
+      ]
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 2,
+        "PASS": 3
+      },
+      "cases": [
+        {
+          "id": "canonical-forms-and-offsets",
+          "input_sha256": "9485c17869d6e1119fac9ec8ebee61c26d3ef0b7a510feeedc84c4dc95343442",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "mixed-script-zwj-codepoint-spans",
+          "input_sha256": "98616cca8d724bee8c0fd58f51131d3b226fcaea3d2a1709697603ee687ad94b",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "nonoverlapping-literal",
+          "input_sha256": "1aad6a3f3349ab918bdf137fe17818898f35f4f23b99bca964ff0005f13c84b9",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "duplicate-exact-term",
+          "input_sha256": "7475909928b690aef0c2f5310dd0a8587c999e0653934d648499eba10360894b",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "lone-surrogate",
+          "input_sha256": "c608928260be9365236fd998d2f069fa0b13ea576c05e22ceef4dd2b58c54b10",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "96e602ee73cdfd93ea52965e15cd35f1c43c4e03",
+      "merged_observed": false,
+      "mission": "S10",
+      "pr": 237,
+      "receipt_sha256": "69206c9e1904ee6e8b7939197ef69f66042512674d5321959b843a953fe185ec",
+      "state_observed": "open",
+      "target": [
+        {
+          "path": "portable_pepe/native_data/glossary_index.py",
+          "ref": "29d3c62e77c801692df01c6a90128938d8e7ed0e",
+          "sha256": "b2eaae8f0a17ec5579f503c392a3ba4ba58d18ec7820ac908dd6e406b1f8b879"
+        }
+      ]
+    },
+    {
+      "case_counts": {
+        "STATIC_PASS": 7
+      },
+      "cases": [
+        {
+          "id": "exact-original-blob",
+          "input_sha256": null,
+          "reused": false,
+          "status": "STATIC_PASS"
+        },
+        {
+          "id": "exact-wrapper-blob",
+          "input_sha256": null,
+          "reused": false,
+          "status": "STATIC_PASS"
+        },
+        {
+          "id": "declared-original-pin",
+          "input_sha256": null,
+          "reused": false,
+          "status": "STATIC_PASS"
+        },
+        {
+          "id": "literal-identical-to-original",
+          "input_sha256": null,
+          "reused": false,
+          "status": "STATIC_PASS"
+        },
+        {
+          "id": "declared-hash-original",
+          "input_sha256": null,
+          "reused": false,
+          "status": "STATIC_PASS"
+        },
+        {
+          "id": "declared-hash-literal",
+          "input_sha256": null,
+          "reused": false,
+          "status": "STATIC_PASS"
+        },
+        {
+          "id": "negative-changed-byte-digest",
+          "input_sha256": null,
+          "reused": false,
+          "status": "STATIC_PASS"
+        }
+      ],
+      "grade": "static",
+      "head": "d3c24475473ded5d01dcb5f6765f33e4aa08cfb3",
+      "merged_observed": false,
+      "mission": "S11",
+      "pr": 239,
+      "receipt_sha256": "62466d5d16354772580038d4cd088cc70f5f8bfdf52e420b6adca65f1ea67759",
+      "state_observed": "open",
+      "target": [
+        {
+          "path": "portable_alpha_quarry/v2/aq03/byte_custody/byte_custody.py",
+          "ref": "450c151c712df380ad640618a919c1db3fe321cf",
+          "sha256": "40fd76151d3d89ed7b2367b3504d8b8efe23baaf659f52eaf58b80729aaf6a9a"
+        },
+        {
+          "path": "portable_alpha_quarry/v2/aq03/csvqa.py",
+          "ref": "9f03f870f02a94baad9d2fe17551c56dd4c88e84",
+          "sha256": "2201696447b9d0ebb255f3c72ca5aaf0168bb1c7906937836d389c01d8689e14"
+        }
+      ]
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 3,
+        "PASS": 4
+      },
+      "cases": [
+        {
+          "id": "mixed-report-order",
+          "input_sha256": "c4573cb8b46ec0645bb3b440807f8fb75a37985ec8ebb4b0e60768513e778c3a",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "empty",
+          "input_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "preserve-literal-vt-ff-and-tab",
+          "input_sha256": "f180d752729a32136d0f30f876c561beebc8272b694e11c5df0d56462ff55c63",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "distinguish-crlf-from-separate-breaks",
+          "input_sha256": "645e10da03f790800d49bc8218bb54d5bdd715f1e18eca6368f370fedca6e48a",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "ambiguous-adjacent-crlf",
+          "input_sha256": "0c8309bf697ace38c6dadff5d3b2c04d1f1302a76e0f5b2e21ab6520bfd4e20b",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "missing-terminal-row",
+          "input_sha256": "aa198249b8a9a3a9282f611d64a02848c8ce8470db3e1d0754b2df06dfeeb4a6",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "embedded-break-in-row",
+          "input_sha256": "898943b33363df4dd353e7ba159538812db6cbee81229cfb4a6175609101d216",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "a30238921b68028fceaa4a706e7dc0b2fe750a31",
+      "merged_observed": false,
+      "mission": "S13",
+      "pr": 240,
+      "receipt_sha256": "cffce6cbf83f16e9a50f14ff106f2a66b9356cb0390ef089f7a13352d743f1f2",
+      "state_observed": "open",
+      "target": [
+        {
+          "path": "portable_pepe/native_data/line_endings.py",
+          "ref": "9541837aa0df97372796ea3f4789e0850783899a",
+          "sha256": "47816096b328703383d405cb406b8b85daffc8f379aabe5056165d21ed3645e0"
+        }
+      ]
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 3,
+        "NOT_RUN": 1,
+        "PASS": 2
+      },
+      "cases": [
+        {
+          "id": "half-open-cue-conservation",
+          "input_sha256": "7beb1660bb996599d56e965f4c6270ba069594500b2adafb4cec3bc14679e4a5",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "silent-unlabelled-duration",
+          "input_sha256": "03e61a3253344b39af9a56fd58da99197338c72d5f8b0752ad0671551f94fc40",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "overlap-one-ms",
+          "input_sha256": "7ab09d4f9d8c10a81a90638a0739e71fb2979d975036ad78b02add7cf200af71",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "cue-past-pcm-end",
+          "input_sha256": "0d15305bed0cf888383c3af276f150668b9bb4c7e8022611f4f81366ac9c37b1",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "gap-one-ms",
+          "input_sha256": "b0c5735ef50be18849154fe1eb30719afffc76fca62348b727b448e8f098295f",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "fractional-ms-one-frame",
+          "input_sha256": null,
+          "reused": false,
+          "status": "NOT_RUN"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "a7374453f98572351b078a749ca86ba2fd556273",
+      "merged_observed": false,
+      "mission": "S15",
+      "pr": 241,
+      "receipt_sha256": "4ef73b68743089b39c1883c216b3276fdd9a9f9ca43ea95b65ab9c617682ed0c",
+      "state_observed": "open",
+      "target": [
+        {
+          "path": "portable_pepe/native_data/shot_cues.py",
+          "ref": "abc96d85a318e0cec086116454d2eec997a0b8d4",
+          "sha256": "72fce49ba328bf9b477de98b39ef724485dfc80dcf1863a16ee7e7e37af10510"
+        }
+      ]
+    },
+    {
+      "case_counts": {
+        "STATIC_PASS": 6
+      },
+      "cases": [
+        {
+          "id": "text",
+          "input_sha256": null,
+          "reused": false,
+          "status": "STATIC_PASS"
+        },
+        {
+          "id": "marker",
+          "input_sha256": null,
+          "reused": false,
+          "status": "STATIC_PASS"
+        },
+        {
+          "id": "marker-border",
+          "input_sha256": null,
+          "reused": false,
+          "status": "STATIC_PASS"
+        },
+        {
+          "id": "dashed-reference",
+          "input_sha256": null,
+          "reused": false,
+          "status": "STATIC_PASS"
+        },
+        {
+          "id": "grid",
+          "input_sha256": null,
+          "reused": false,
+          "status": "STATIC_PASS"
+        },
+        {
+          "id": "table-border",
+          "input_sha256": null,
+          "reused": false,
+          "status": "STATIC_PASS"
+        }
+      ],
+      "grade": "static",
+      "head": "9326fd31c5b2152656b17b55e018dd21644f4a39",
+      "merged_observed": false,
+      "mission": "S16",
+      "pr": 243,
+      "receipt_sha256": "6841f3b61e52b997f05252413d2244712dea2093a0f6bcef8553afa80de7a0f1",
+      "state_observed": "open",
+      "target": [
+        {
+          "path": "portable_alpha_quarry/v2/aq16/calibration/sample-output.html",
+          "ref": "300f23890226745487e84fbe8cdf1cd8a8d4e66a",
+          "sha256": "cde95affacc631321a262df8bfa8010258ced01e489dbd882648204792622707"
+        }
+      ]
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 1,
+        "PASS": 6
+      },
+      "cases": [
+        {
+          "id": "even-absent-record",
+          "input_sha256": "1ca745de3d6a14566d546366cd888b4ccc3e605438a97335d615754ed03cc3d5",
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "id": "even-explicit-missing",
+          "input_sha256": "6e5d0d66d17494aa4b24877eac2c5d6642c2706b1f21bcd204b01f1397653557",
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "id": "odd-absent-record",
+          "input_sha256": "a4c1893075c5d2319959d83199ecf1badb6b2db18c52e24ef5d2bfb393c404b1",
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "id": "odd-explicit-missing",
+          "input_sha256": "ad69b96a9c9b6018a37a4b5cbd39095cf118823baa39b40f983a8568b8044c80",
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "id": "null-eligibility-refused",
+          "input_sha256": "bead3d90c61563ba9d41655b9a1eb2c73ea142f6cfa82d258bac45446c9a396e",
+          "reused": true,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "unicode-code-point-order",
+          "input_sha256": "c4f10967c708e978ce866274a903fbe0558d392b3ae9acb27f4eb5c1c612eeac",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "empty-declared-roster",
+          "input_sha256": "687152aec6867abec17416d0dfe07fa00b754a3fca154a47399606275df2d786",
+          "reused": false,
+          "status": "PASS"
+        }
+      ],
+      "grade": "differential",
+      "head": "87c3343a898f35bb0ec1a2d6693de5eee0d67e73",
+      "merged_observed": false,
+      "mission": "S18",
+      "pr": 245,
+      "receipt_sha256": "1ba0e72d3c29d82f4ee6265f227472308d283d62a8f060cda442938ddea6bf54",
+      "state_observed": "open",
+      "target": [
+        {
+          "path": "portable_lattice/l12/js-balanced/panel.mjs",
+          "ref": "6f63bd9f9b60fc970e0450b16f635be1eac1bd26",
+          "sha256": "38990e12883afc5baf455ba9a5592660e374c83a48f568e17024543656d8da0c"
+        },
+        {
+          "path": "portable_lattice/l12/balanced/balanced_panel.py",
+          "ref": "6f63bd9f9b60fc970e0450b16f635be1eac1bd26",
+          "sha256": "c88a71e57ecc8321f39381252f5ae81e34e49307958199a4abebdf4562cee2b1"
+        },
+        {
+          "path": "portable_lattice/l12/attrition.py",
+          "ref": "6f63bd9f9b60fc970e0450b16f635be1eac1bd26",
+          "sha256": "036540b91bf501e853363fd10a128d40b427af7064208d80e003a787409b4427"
+        },
+        {
+          "path": "evidence/saffron/s03/panel-parity-result.json",
+          "ref": "b7082bbd533eff95cb3d3e4371678ab612a6e202",
+          "sha256": "6b38e7ce654b4a233298dca9b29f3e20ef084248d83e24311b021da42ad8b762"
+        }
+      ]
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 1,
+        "PASS": 6
+      },
+      "cases": [
+        {
+          "id": "even-absent-record",
+          "input_sha256": null,
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "id": "even-explicit-missing",
+          "input_sha256": null,
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "id": "odd-absent-record",
+          "input_sha256": null,
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "id": "odd-explicit-missing",
+          "input_sha256": null,
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "id": "null-eligibility-refused",
+          "input_sha256": null,
+          "reused": true,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "unicode-code-point-order",
+          "input_sha256": null,
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "id": "empty-declared-roster",
+          "input_sha256": null,
+          "reused": true,
+          "status": "PASS"
+        }
+      ],
+      "grade": "replay",
+      "head": "887a13d8446bbcd7164189e9785890281ceb4de8",
+      "merged_observed": false,
+      "mission": "S19",
+      "pr": 246,
+      "receipt_sha256": "47a6364e094cf96072406b42877ee5129645ee4b95bbe19860e0074e91b9c01b",
+      "state_observed": "open",
+      "target": []
+    }
+  ],
+  "unchanged": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S12",
+    "S14",
+    "S17"
+  ],
+  "verified_source_artifact_pins": [
+    {
+      "bytes": 4672,
+      "path": "portable_alpha_quarry/v2/aq04/duration_rollup/duration_rollup.py",
+      "ref": "4e04b28b5c34d14d2d0516b074f6c08001ece295",
+      "sha256": "66308ce994be005adc0ad15c64e7278d9ff2176902dea78cf800fe7d0dc4a1ac"
+    },
+    {
+      "bytes": 2195,
+      "path": "portable_pepe/native_data/glossary_index.py",
+      "ref": "29d3c62e77c801692df01c6a90128938d8e7ed0e",
+      "sha256": "b2eaae8f0a17ec5579f503c392a3ba4ba58d18ec7820ac908dd6e406b1f8b879"
+    },
+    {
+      "bytes": 8752,
+      "path": "portable_alpha_quarry/v2/aq03/byte_custody/byte_custody.py",
+      "ref": "450c151c712df380ad640618a919c1db3fe321cf",
+      "sha256": "40fd76151d3d89ed7b2367b3504d8b8efe23baaf659f52eaf58b80729aaf6a9a"
+    },
+    {
+      "bytes": 4892,
+      "path": "portable_alpha_quarry/v2/aq03/csvqa.py",
+      "ref": "9f03f870f02a94baad9d2fe17551c56dd4c88e84",
+      "sha256": "2201696447b9d0ebb255f3c72ca5aaf0168bb1c7906937836d389c01d8689e14"
+    },
+    {
+      "bytes": 2236,
+      "path": "portable_pepe/native_data/line_endings.py",
+      "ref": "9541837aa0df97372796ea3f4789e0850783899a",
+      "sha256": "47816096b328703383d405cb406b8b85daffc8f379aabe5056165d21ed3645e0"
+    },
+    {
+      "bytes": 2401,
+      "path": "portable_pepe/native_data/shot_cues.py",
+      "ref": "abc96d85a318e0cec086116454d2eec997a0b8d4",
+      "sha256": "72fce49ba328bf9b477de98b39ef724485dfc80dcf1863a16ee7e7e37af10510"
+    },
+    {
+      "bytes": 6966,
+      "path": "portable_alpha_quarry/v2/aq16/calibration/sample-output.html",
+      "ref": "300f23890226745487e84fbe8cdf1cd8a8d4e66a",
+      "sha256": "cde95affacc631321a262df8bfa8010258ced01e489dbd882648204792622707"
+    },
+    {
+      "bytes": 8411,
+      "path": "portable_lattice/l12/js-balanced/panel.mjs",
+      "ref": "6f63bd9f9b60fc970e0450b16f635be1eac1bd26",
+      "sha256": "38990e12883afc5baf455ba9a5592660e374c83a48f568e17024543656d8da0c"
+    },
+    {
+      "bytes": 10419,
+      "path": "portable_lattice/l12/balanced/balanced_panel.py",
+      "ref": "6f63bd9f9b60fc970e0450b16f635be1eac1bd26",
+      "sha256": "c88a71e57ecc8321f39381252f5ae81e34e49307958199a4abebdf4562cee2b1"
+    },
+    {
+      "bytes": 4857,
+      "path": "portable_lattice/l12/attrition.py",
+      "ref": "6f63bd9f9b60fc970e0450b16f635be1eac1bd26",
+      "sha256": "036540b91bf501e853363fd10a128d40b427af7064208d80e003a787409b4427"
+    },
+    {
+      "bytes": 11642,
+      "path": "evidence/saffron/s03/panel-parity-result.json",
+      "ref": "b7082bbd533eff95cb3d3e4371678ab612a6e202",
+      "sha256": "6b38e7ce654b4a233298dca9b29f3e20ef084248d83e24311b021da42ad8b762"
+    },
+    {
+      "bytes": 27891,
+      "path": "evidence/saffron/s20/cycle4-delta-index.json",
+      "ref": "ee9ab538e6f785b0f03e5f077ab704aa3d2d38fb",
+      "sha256": "dae0fa728739bb2462ee2e5ae2ec7691ecd7f4aca8e3777196cd5990ae6c413d"
+    },
+    {
+      "bytes": 15520,
+      "path": "evidence/saffron/s19/panel-source.zip.b64",
+      "ref": "887a13d8446bbcd7164189e9785890281ceb4de8",
+      "sha256": "8421fe4254814a1f42e33e811fee818dbf0b55ef3f9ebcbbf0d85a10d3b1c8c6"
+    }
+  ]
+}
