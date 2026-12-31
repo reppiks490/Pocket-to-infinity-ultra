@@ -1,0 +1,486 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "counts": {
+          "comparable_groups": 1,
+          "groups": 1,
+          "input_claims": 2,
+          "unique_claims": 2
+        },
+        "disagreement": false,
+        "window": [
+          "0001-01-01T00:00:00Z",
+          "0001-01-02T00:00:00Z"
+        ]
+      },
+      "expected": {
+        "counts": {
+          "comparable_groups": 1,
+          "groups": 1,
+          "input_claims": 2,
+          "unique_claims": 2
+        },
+        "disagreement": false,
+        "window": [
+          "0001-01-01T00:00:00Z",
+          "0001-01-02T00:00:00Z"
+        ]
+      },
+      "id": "early-year",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "0001-01-02T00:00:00Z",
+            "window_start": "0001-01-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "0001-01-02T00:00:00Z",
+            "window_start": "0001-01-01T00:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "counts": {
+          "comparable_groups": 1,
+          "groups": 1,
+          "input_claims": 2,
+          "unique_claims": 2
+        },
+        "disagreement": false,
+        "window": [
+          "1600-02-29T00:00:00Z",
+          "1600-03-01T00:00:00Z"
+        ]
+      },
+      "expected": {
+        "counts": {
+          "comparable_groups": 1,
+          "groups": 1,
+          "input_claims": 2,
+          "unique_claims": 2
+        },
+        "disagreement": false,
+        "window": [
+          "1600-02-29T00:00:00Z",
+          "1600-03-01T00:00:00Z"
+        ]
+      },
+      "id": "400-year-leap",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "1600-03-01T00:00:00Z",
+            "window_start": "1600-02-29T00:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "1600-03-01T00:00:00Z",
+            "window_start": "1600-02-29T00:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "pass"
+    },
+    {
+      "actual": "invalid_timestamp",
+      "expected": "invalid_timestamp",
+      "id": "nonleap-century",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "1700-03-01T00:00:00Z",
+            "window_start": "1700-02-29T00:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "1700-03-01T00:00:00Z",
+            "window_start": "1700-02-29T00:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid_timestamp",
+      "expected": "invalid_timestamp",
+      "id": "1900-nonleap",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "1900-03-01T00:00:00Z",
+            "window_start": "1900-02-29T00:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "1900-03-01T00:00:00Z",
+            "window_start": "1900-02-29T00:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": {
+        "counts": {
+          "comparable_groups": 1,
+          "groups": 1,
+          "input_claims": 2,
+          "unique_claims": 2
+        },
+        "disagreement": false,
+        "window": [
+          "2000-02-29T00:00:00Z",
+          "2000-03-01T00:00:00Z"
+        ]
+      },
+      "expected": {
+        "counts": {
+          "comparable_groups": 1,
+          "groups": 1,
+          "input_claims": 2,
+          "unique_claims": 2
+        },
+        "disagreement": false,
+        "window": [
+          "2000-02-29T00:00:00Z",
+          "2000-03-01T00:00:00Z"
+        ]
+      },
+      "id": "2000-leap",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2000-03-01T00:00:00Z",
+            "window_start": "2000-02-29T00:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2000-03-01T00:00:00Z",
+            "window_start": "2000-02-29T00:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "pass"
+    },
+    {
+      "actual": "invalid_timestamp",
+      "expected": "invalid_timestamp",
+      "id": "2100-nonleap",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2100-03-01T00:00:00Z",
+            "window_start": "2100-02-29T00:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2100-03-01T00:00:00Z",
+            "window_start": "2100-02-29T00:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": {
+        "counts": {
+          "comparable_groups": 1,
+          "groups": 1,
+          "input_claims": 2,
+          "unique_claims": 2
+        },
+        "disagreement": false,
+        "window": [
+          "2400-02-29T00:00:00Z",
+          "2400-03-01T00:00:00Z"
+        ]
+      },
+      "expected": {
+        "counts": {
+          "comparable_groups": 1,
+          "groups": 1,
+          "input_claims": 2,
+          "unique_claims": 2
+        },
+        "disagreement": false,
+        "window": [
+          "2400-02-29T00:00:00Z",
+          "2400-03-01T00:00:00Z"
+        ]
+      },
+      "id": "2400-leap",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2400-03-01T00:00:00Z",
+            "window_start": "2400-02-29T00:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2400-03-01T00:00:00Z",
+            "window_start": "2400-02-29T00:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "counts": {
+          "comparable_groups": 1,
+          "groups": 1,
+          "input_claims": 2,
+          "unique_claims": 2
+        },
+        "disagreement": false,
+        "window": [
+          "9999-12-30T00:00:00Z",
+          "9999-12-31T00:00:00Z"
+        ]
+      },
+      "expected": {
+        "counts": {
+          "comparable_groups": 1,
+          "groups": 1,
+          "input_claims": 2,
+          "unique_claims": 2
+        },
+        "disagreement": false,
+        "window": [
+          "9999-12-30T00:00:00Z",
+          "9999-12-31T00:00:00Z"
+        ]
+      },
+      "id": "last-year",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "9999-12-31T00:00:00Z",
+            "window_start": "9999-12-30T00:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "9999-12-31T00:00:00Z",
+            "window_start": "9999-12-30T00:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "pass"
+    },
+    {
+      "actual": "invalid_timestamp",
+      "expected": "invalid_timestamp",
+      "id": "zero-year",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "0001-01-01T00:00:00Z",
+            "window_start": "0000-12-31T00:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "0001-01-01T00:00:00Z",
+            "window_start": "0000-12-31T00:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid_timestamp",
+      "expected": "invalid_timestamp",
+      "id": "month-end",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2024-05-01T00:00:00Z",
+            "window_start": "2024-04-31T00:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2024-05-01T00:00:00Z",
+            "window_start": "2024-04-31T00:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid_window",
+      "expected": "invalid_window",
+      "id": "equal",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2024-02-29T00:00:00Z",
+            "window_start": "2024-02-29T00:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2024-02-29T00:00:00Z",
+            "window_start": "2024-02-29T00:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid_window",
+      "expected": "invalid_window",
+      "id": "reversed",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2024-02-29T00:00:00Z",
+            "window_start": "2024-03-01T00:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2024-02-29T00:00:00Z",
+            "window_start": "2024-03-01T00:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    }
+  ],
+  "grade": "actual isolated",
+  "limitations": "Strict UTC-midnight window admission only; no date arithmetic output, timezone/offset, native invocation, deployment or source authenticity.",
+  "negative_control": {
+    "detected": [
+      "nonleap-century",
+      "1900-nonleap",
+      "2100-nonleap"
+    ],
+    "wrong_rule": "divisible by 4 alone"
+  },
+  "runtime": "3.12.16",
+  "source_commit": "d96e8ebdf084be8aaf87b2188ba7153c61dd2775",
+  "source_path": "portable_pepe/native_data/reconcile.py",
+  "source_sha256": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8"
+}
