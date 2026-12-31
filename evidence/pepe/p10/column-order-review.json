@@ -1,0 +1,16 @@
+{
+  "source_pr": 208,
+  "source_head": "36ab10fd9e1c04e8a3b5ade9fed0b5331030b442",
+  "source_sha256": "2c0f0b943398fe84d2c56123bae88be3df39efab2dfdc8db8b965b2e7d0783e0",
+  "original_test_sha256": "0d75213a0fe0209451b4149316314637a7a000c61272d632d62c5d25fa902600",
+  "original_replay": {
+    "positive": 240,
+    "refused": 8
+  },
+  "independent": {
+    "positive": 5,
+    "refused": 8,
+    "script": "import json, pathlib, subprocess, sys, math\np=pathlib.Path(__file__).with_name(\"column_order.py\")\ndef cli(raw):\n    return subprocess.run([sys.executable,\"-I\",\"-B\",str(p)],input=raw,encoding=\"utf-8\",capture_output=True,timeout=5)\ndef check(x):\n    r=cli(json.dumps(x));assert r.returncode==0,r.stderr\n    return json.loads(r.stdout)\norder=list(range(63,-1,-1))\nrow=[None,False,0,0.0,-0.0,\"e\\u0301\",\"é\",\"😀\",\"z\"*4096]+list(range(55))\nx={\"rows\":[row],\"order\":order}\na=check(x);assert a[\"rows\"]==[row[::-1]] and a[\"inverse_order\"]==order\nb=check({\"rows\":a[\"rows\"],\"order\":a[\"inverse_order\"]})\nassert json.dumps(b[\"rows\"])==json.dumps(x[\"rows\"])\nassert math.copysign(1,b[\"rows\"][0][4])==-1\nx={\"rows\":[[i,i+1] for i in range(256)],\"order\":[1,0]}\na=check(x);assert a[\"rows\"]==[[i+1,i] for i in range(256)]\nassert check({\"rows\":[],\"order\":[0]})=={\"rows\":[],\"inverse_order\":[0]}\nassert check({\"rows\":[[\"😀\"*1024]],\"order\":[0]})[\"rows\"]==[[\"😀\"*1024]]\nbad=[json.dumps({\"rows\":[[1]*65],\"order\":list(range(65))}),json.dumps({\"rows\":[[0]]*257,\"order\":[0]}),json.dumps({\"rows\":[[\"😀\"*1025]],\"order\":[0]}),'{\"rows\":[],\"rows\":[],\"order\":[0]}','{\"rows\":[[1e999]],\"order\":[0]}','{\"rows\":[[NaN]],\"order\":[0]}','{\"rows\":[],\"order\":[0],\"extra\":0}',\" \"*1048577]\nfor r in bad:assert cli(r).returncode==2\nprint(json.dumps({\"positive\":5,\"refused\":len(bad),\"scope\":\"64/65 columns,256/257 rows,UTF8 bytes,negative zero,typed exact inverse,duplicate fields,nonfinite,oversize\"}))\n"
+  },
+  "scope": "Native CLI source candidate reviewed; not new MCP route, host activation, or site deployment."
+}
