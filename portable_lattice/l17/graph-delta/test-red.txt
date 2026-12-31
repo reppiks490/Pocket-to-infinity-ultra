@@ -1,0 +1,77 @@
+FFEE
+======================================================================
+ERROR: test_cycle_refused (__main__.Test.test_cycle_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-a-20261231/portable_lattice/l17/graph-delta/test_graph_delta.py", line 78, in test_cycle_refused
+    r=fixture();r["after"]["steps"][0]["inputs"]=["out"];self.reject(r,code="INVALID_GRAPH")
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-a-20261231/portable_lattice/l17/graph-delta/test_graph_delta.py", line 36, in reject
+    q=call(r,raw);self.assertEqual(q.returncode,2);self.assertEqual(q.stdout,b"");self.assertEqual(json.loads(q.stderr)["error"],code)
+                                                                                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_unknown_target_refused (__main__.Test.test_unknown_target_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-a-20261231/portable_lattice/l17/graph-delta/test_graph_delta.py", line 84, in test_unknown_target_refused
+    r=fixture();r["targets"].append(n("dataset","notfound"));self.reject(r)
+                                                             ^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-a-20261231/portable_lattice/l17/graph-delta/test_graph_delta.py", line 36, in reject
+    q=call(r,raw);self.assertEqual(q.returncode,2);self.assertEqual(q.stdout,b"");self.assertEqual(json.loads(q.stderr)["error"],code)
+                                                                                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_diamond_and_rewired_unchanged_digest (__main__.Test.test_diamond_and_rewired_unchanged_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-a-20261231/portable_lattice/l17/graph-delta/test_graph_delta.py", line 56, in test_diamond_and_rewired_unchanged_digest
+    x=self.check(fixture());out=next(t for t in x["targets"] if t["target"]==n("dataset","out"))
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-a-20261231/portable_lattice/l17/graph-delta/test_graph_delta.py", line 38, in check
+    x=self.ok(r);B,be=graph(r["before"]);A,ae=graph(r["after"])
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-a-20261231/portable_lattice/l17/graph-delta/test_graph_delta.py", line 34, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-a-20261231/portable_lattice/l17/graph-delta/graph_delta.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_typed_node_collision (__main__.Test.test_typed_node_collision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-a-20261231/portable_lattice/l17/graph-delta/test_graph_delta.py", line 62, in test_typed_node_collision
+    x=self.check(fixture());a=next(t for t in x["targets"] if t["target"]==n("dataset","same"));b=next(t for t in x["targets"] if t["target"]==n("step","same"))
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-a-20261231/portable_lattice/l17/graph-delta/test_graph_delta.py", line 38, in check
+    x=self.ok(r);B,be=graph(r["before"]);A,ae=graph(r["after"])
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-a-20261231/portable_lattice/l17/graph-delta/test_graph_delta.py", line 34, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-a-20261231/portable_lattice/l17/graph-delta/graph_delta.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.097s
+
+FAILED (failures=2, errors=2)
