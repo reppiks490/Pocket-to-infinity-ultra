@@ -1,0 +1,294 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "created": "2025-12-31T23:59:59.000000Z",
+        "dataset_content_version": "not_collected",
+        "doi": "10.999999999/saffron-fixture",
+        "doi_existence_verified": false,
+        "historical_availability_verified": false,
+        "linked_dataset_rights": "unknown",
+        "metadata_version": 2,
+        "missing_optional_fields": [
+          "registered"
+        ],
+        "record_type": "dois",
+        "registered": null,
+        "resource_type_general": "Dataset",
+        "retrieved_at": "2026-01-01T00:00:00.000001Z",
+        "source": "DataCite Public REST API singleton (caller asserted)",
+        "source_url": "https://api.datacite.org/dois/10.999999999/saffron-fixture",
+        "state": "findable",
+        "status": "receipt_consistent",
+        "transport_authenticated": false,
+        "updated": "2026-01-01T00:00:00.000001Z"
+      },
+      "expected": {
+        "created": "2025-12-31T23:59:59.000000Z",
+        "dataset_content_version": "not_collected",
+        "doi": "10.999999999/saffron-fixture",
+        "doi_existence_verified": false,
+        "historical_availability_verified": false,
+        "linked_dataset_rights": "unknown",
+        "metadata_version": 2,
+        "missing_optional_fields": [
+          "registered"
+        ],
+        "record_type": "dois",
+        "registered": null,
+        "resource_type_general": "Dataset",
+        "retrieved_at": "2026-01-01T00:00:00.000001Z",
+        "source": "DataCite Public REST API singleton (caller asserted)",
+        "source_url": "https://api.datacite.org/dois/10.999999999/saffron-fixture",
+        "state": "findable",
+        "status": "receipt_consistent",
+        "transport_authenticated": false,
+        "updated": "2026-01-01T00:00:00.000001Z"
+      },
+      "id": "cutoff-equal-missing-registered",
+      "input": {
+        "content_type": "application/vnd.api+json",
+        "expected_doi": "10.999999999/SAFFRON-FIXTURE",
+        "http_status": 200,
+        "request_url": "https://api.datacite.org/dois/10.999999999/saffron-fixture",
+        "response": {
+          "data": {
+            "attributes": {
+              "created": "2025-12-31T23:59:59Z",
+              "doi": "10.999999999/SAFFRON-FIXTURE",
+              "metadataVersion": 2,
+              "state": "findable",
+              "types": {
+                "resourceTypeGeneral": "Dataset"
+              },
+              "updated": "2026-01-01T00:00:00.000001Z"
+            },
+            "id": "10.999999999/saffron-fixture",
+            "type": "dois"
+          }
+        },
+        "retrieved_at": "2026-01-01T00:00:00.000001Z"
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "created": "2025-12-31T23:59:59.000000Z",
+        "dataset_content_version": "not_collected",
+        "doi": "10.999999999/saffron-fixture",
+        "doi_existence_verified": false,
+        "historical_availability_verified": false,
+        "linked_dataset_rights": "unknown",
+        "metadata_version": 2,
+        "missing_optional_fields": [],
+        "record_type": "dois",
+        "registered": "2026-01-01T00:00:00.000000Z",
+        "resource_type_general": "Dataset",
+        "retrieved_at": "2026-01-01T00:00:00.000001Z",
+        "source": "DataCite Public REST API singleton (caller asserted)",
+        "source_url": "https://api.datacite.org/dois/10.999999999/saffron-fixture",
+        "state": "findable",
+        "status": "receipt_consistent",
+        "transport_authenticated": false,
+        "updated": "2026-01-01T00:00:00.000001Z"
+      },
+      "expected": {
+        "created": "2025-12-31T23:59:59.000000Z",
+        "dataset_content_version": "not_collected",
+        "doi": "10.999999999/saffron-fixture",
+        "doi_existence_verified": false,
+        "historical_availability_verified": false,
+        "linked_dataset_rights": "unknown",
+        "metadata_version": 2,
+        "missing_optional_fields": [],
+        "record_type": "dois",
+        "registered": "2026-01-01T00:00:00.000000Z",
+        "resource_type_general": "Dataset",
+        "retrieved_at": "2026-01-01T00:00:00.000001Z",
+        "source": "DataCite Public REST API singleton (caller asserted)",
+        "source_url": "https://api.datacite.org/dois/10.999999999/saffron-fixture",
+        "state": "findable",
+        "status": "receipt_consistent",
+        "transport_authenticated": false,
+        "updated": "2026-01-01T00:00:00.000001Z"
+      },
+      "id": "registered-before-update",
+      "input": {
+        "content_type": "application/vnd.api+json",
+        "expected_doi": "10.999999999/SAFFRON-FIXTURE",
+        "http_status": 200,
+        "request_url": "https://api.datacite.org/dois/10.999999999/saffron-fixture",
+        "response": {
+          "data": {
+            "attributes": {
+              "created": "2025-12-31T23:59:59Z",
+              "doi": "10.999999999/SAFFRON-FIXTURE",
+              "metadataVersion": 2,
+              "registered": "2026-01-01T00:00:00Z",
+              "state": "findable",
+              "types": {
+                "resourceTypeGeneral": "Dataset"
+              },
+              "updated": "2026-01-01T00:00:00.000001Z"
+            },
+            "id": "10.999999999/saffron-fixture",
+            "type": "dois"
+          }
+        },
+        "retrieved_at": "2026-01-01T00:00:00.000001Z"
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "metadata_after_retrieval",
+      "expected": "metadata_after_retrieval",
+      "id": "one-microsecond-after-retrieval",
+      "input": {
+        "content_type": "application/vnd.api+json",
+        "expected_doi": "10.999999999/SAFFRON-FIXTURE",
+        "http_status": 200,
+        "request_url": "https://api.datacite.org/dois/10.999999999/saffron-fixture",
+        "response": {
+          "data": {
+            "attributes": {
+              "created": "2025-12-31T23:59:59Z",
+              "doi": "10.999999999/SAFFRON-FIXTURE",
+              "metadataVersion": 2,
+              "state": "findable",
+              "types": {
+                "resourceTypeGeneral": "Dataset"
+              },
+              "updated": "2026-01-01T00:00:00.000002Z"
+            },
+            "id": "10.999999999/saffron-fixture",
+            "type": "dois"
+          }
+        },
+        "retrieved_at": "2026-01-01T00:00:00.000001Z"
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "metadata_chronology",
+      "expected": "metadata_chronology",
+      "id": "registered-before-created",
+      "input": {
+        "content_type": "application/vnd.api+json",
+        "expected_doi": "10.999999999/SAFFRON-FIXTURE",
+        "http_status": 200,
+        "request_url": "https://api.datacite.org/dois/10.999999999/saffron-fixture",
+        "response": {
+          "data": {
+            "attributes": {
+              "created": "2025-12-31T23:59:59Z",
+              "doi": "10.999999999/SAFFRON-FIXTURE",
+              "metadataVersion": 2,
+              "registered": "2025-12-31T23:59:58.999999Z",
+              "state": "findable",
+              "types": {
+                "resourceTypeGeneral": "Dataset"
+              },
+              "updated": "2026-01-01T00:00:00.000001Z"
+            },
+            "id": "10.999999999/saffron-fixture",
+            "type": "dois"
+          }
+        },
+        "retrieved_at": "2026-01-01T00:00:00.000001Z"
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "attribute_doi_mismatch",
+      "expected": "attribute_doi_mismatch",
+      "id": "attribute-doi-not-singleton",
+      "input": {
+        "content_type": "application/vnd.api+json",
+        "expected_doi": "10.999999999/SAFFRON-FIXTURE",
+        "http_status": 200,
+        "request_url": "https://api.datacite.org/dois/10.999999999/saffron-fixture",
+        "response": {
+          "data": {
+            "attributes": {
+              "created": "2025-12-31T23:59:59Z",
+              "doi": "10.999999999/other-fixture",
+              "metadataVersion": 2,
+              "state": "findable",
+              "types": {
+                "resourceTypeGeneral": "Dataset"
+              },
+              "updated": "2026-01-01T00:00:00.000001Z"
+            },
+            "id": "10.999999999/saffron-fixture",
+            "type": "dois"
+          }
+        },
+        "retrieved_at": "2026-01-01T00:00:00.000001Z"
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "public_findable_state_required",
+      "expected": "public_findable_state_required",
+      "id": "not-public-findable",
+      "input": {
+        "content_type": "application/vnd.api+json",
+        "expected_doi": "10.999999999/SAFFRON-FIXTURE",
+        "http_status": 200,
+        "request_url": "https://api.datacite.org/dois/10.999999999/saffron-fixture",
+        "response": {
+          "data": {
+            "attributes": {
+              "created": "2025-12-31T23:59:59Z",
+              "doi": "10.999999999/SAFFRON-FIXTURE",
+              "metadataVersion": 2,
+              "state": "draft",
+              "types": {
+                "resourceTypeGeneral": "Dataset"
+              },
+              "updated": "2026-01-01T00:00:00.000001Z"
+            },
+            "id": "10.999999999/saffron-fixture",
+            "type": "dois"
+          }
+        },
+        "retrieved_at": "2026-01-01T00:00:00.000001Z"
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "metadata_version",
+      "expected": "metadata_version",
+      "id": "boolean-version",
+      "input": {
+        "content_type": "application/vnd.api+json",
+        "expected_doi": "10.999999999/SAFFRON-FIXTURE",
+        "http_status": 200,
+        "request_url": "https://api.datacite.org/dois/10.999999999/saffron-fixture",
+        "response": {
+          "data": {
+            "attributes": {
+              "created": "2025-12-31T23:59:59Z",
+              "doi": "10.999999999/SAFFRON-FIXTURE",
+              "metadataVersion": true,
+              "state": "findable",
+              "types": {
+                "resourceTypeGeneral": "Dataset"
+              },
+              "updated": "2026-01-01T00:00:00.000001Z"
+            },
+            "id": "10.999999999/saffron-fixture",
+            "type": "dois"
+          }
+        },
+        "retrieved_at": "2026-01-01T00:00:00.000001Z"
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "counterfactual": "A consistent caller-asserted record does not authenticate transport, DOI existence, historical availability or dataset rights.",
+  "limits": "Fictional DOI-shaped strings only. No network request, real DOI or actual scholarly record verification.",
+  "python": "3.12.16",
+  "source_pin": "83303f4eb1a165170e43f4a54a59eb66f258da96",
+  "source_sha256": "dfd9787ee75f0a7ce8b405925463e7b4ffd63c6839aefcbd76410cc1c695c985"
+}
