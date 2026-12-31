@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "compact_bytes": 258306,
+      "csv_sha256": "148d7d6cff23f6c0462286b7e1833fc09402cf59076563595021f55bc4af3f3e",
+      "emoji_per_id": 109,
+      "gate_output_bytes": 260883,
+      "gate_returncode": 0,
+      "input_sha256": "41bc1ed811e06d114cb021550fe84be77a9a11ed91568a2d89dfbaa1a0bb6d25",
+      "label_codepoints": 113,
+      "label_utf8_bytes": 440,
+      "original_bytes": 768144,
+      "original_sha256": "f283f4b7f05b5bb4f1b312cb60af7cff3ab5f1abd1ef8daf3294128ceade8b0b",
+      "raw_export_bytes": 260883,
+      "restored_sha256": "f283f4b7f05b5bb4f1b312cb60af7cff3ab5f1abd1ef8daf3294128ceade8b0b"
+    },
+    {
+      "compact_bytes": 260610,
+      "emoji_per_id": 110,
+      "gate_output_bytes": 0,
+      "gate_returncode": 2,
+      "input_sha256": "e538f1f4de13330dd4ea4e364d3dcc8484c899812cbb7c6a5609c164c32789f4",
+      "label_codepoints": 114,
+      "label_utf8_bytes": 444,
+      "original_bytes": 775056,
+      "original_sha256": "05a1adbd5f2e6ce75dd824154310810e49edd70b82a4907b3c48f0cd3deb5adc",
+      "raw_export_bytes": 263187,
+      "reason": "Invalid input: CSV exceeds 262144 bytes; use compact JSON or reduce source scope"
+    },
+    {
+      "emoji_per_id": 111,
+      "gate_output_bytes": 0,
+      "gate_returncode": 2,
+      "input_sha256": "ebc30c4146f8f5a0c25e4a82948a49d63b130a6a143a13d1c4d6e5a6f4a5532a",
+      "label_codepoints": 115,
+      "label_utf8_bytes": 448,
+      "original_bytes": 781968,
+      "original_sha256": "c632931e5c6f59663d7596c0c1c12352de84840258c586a8cfbba4365e618d41",
+      "reason": "Invalid input: Invalid input: compact output exceeds 262144 bytes"
+    }
+  ],
+  "grade": "actual isolated direct source CLI composition",
+  "limitations": "Literal source code points and UTF-8 bytes, not grapheme counts; no native Pocket invocation or deployment.",
+  "pins": {
+    "compact_coverage.py": "52fc08148fcca1fe0781ab932ed87ab58879754e44c5d693f681823f80c7768a",
+    "coverage.py": "d476233348d4c4e22bbf628dd996d4a884751cba8e8a9da0412c630af6b5bc0d",
+    "coverage_csv.py": "4de3fbb380b93dc8efb27ed762ff0064a803e5902c3f6607262f6f1450d63e60",
+    "coverage_import.py": "b4676e9505881e87c060fb2d32f4a9fc516a2f6f971c3197d33531e1de18bf23",
+    "roundtrip_csv.py": "cbad26bf0afb3bb79f74c80837a465c630eabff7e81bc59e7022e53434aabb5b"
+  },
+  "schema": "saffron-v3-actual-unicode-roundtrip-gate-v1",
+  "source_refs": {
+    "coverage.py": "68e2d01c6b83d4d72a7ea6c371ce943fd99c47b9",
+    "gate_and_siblings": "169f3338f1ac5a9965ef81076cc6bb799591fd3a"
+  }
+}
