@@ -1,0 +1,351 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "absent": 1,
+        "blank": 1,
+        "mean": "2",
+        "null": 1,
+        "observed": 3,
+        "other": 2,
+        "sum": "6"
+      },
+      "expected": {
+        "absent": 1,
+        "blank": 1,
+        "mean": "2",
+        "null": 1,
+        "observed": 3,
+        "other": 2,
+        "sum": "6"
+      },
+      "id": "mixed-observation",
+      "input": {
+        "columns": [
+          "x"
+        ],
+        "rows": [
+          {},
+          {
+            "x": null
+          },
+          {
+            "x": ""
+          },
+          {
+            "x": false
+          },
+          {
+            "x": "0"
+          },
+          {
+            "x": 0
+          },
+          {
+            "x": 6
+          },
+          {
+            "x": -0.0
+          }
+        ]
+      },
+      "packed": {
+        "columns": [
+          "x"
+        ],
+        "records": [
+          {
+            "present": "0",
+            "values": []
+          },
+          {
+            "present": "1",
+            "values": [
+              null
+            ]
+          },
+          {
+            "present": "1",
+            "values": [
+              ""
+            ]
+          },
+          {
+            "present": "1",
+            "values": [
+              false
+            ]
+          },
+          {
+            "present": "1",
+            "values": [
+              "0"
+            ]
+          },
+          {
+            "present": "1",
+            "values": [
+              0
+            ]
+          },
+          {
+            "present": "1",
+            "values": [
+              6
+            ]
+          },
+          {
+            "present": "1",
+            "values": [
+              -0.0
+            ]
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "absent": 1,
+        "blank": 1,
+        "mean": null,
+        "null": 1,
+        "observed": 0,
+        "other": 1,
+        "sum": "0"
+      },
+      "expected": {
+        "absent": 1,
+        "blank": 1,
+        "mean": null,
+        "null": 1,
+        "observed": 0,
+        "other": 1,
+        "sum": "0"
+      },
+      "id": "no-numeric",
+      "input": {
+        "columns": [
+          "x"
+        ],
+        "rows": [
+          {},
+          {
+            "x": null
+          },
+          {
+            "x": ""
+          },
+          {
+            "x": true
+          }
+        ]
+      },
+      "packed": {
+        "columns": [
+          "x"
+        ],
+        "records": [
+          {
+            "present": "0",
+            "values": []
+          },
+          {
+            "present": "1",
+            "values": [
+              null
+            ]
+          },
+          {
+            "present": "1",
+            "values": [
+              ""
+            ]
+          },
+          {
+            "present": "1",
+            "values": [
+              true
+            ]
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "absent": 1,
+        "blank": 0,
+        "mean": "0",
+        "null": 0,
+        "observed": 2,
+        "other": 0,
+        "sum": "0"
+      },
+      "expected": {
+        "absent": 1,
+        "blank": 0,
+        "mean": "0",
+        "null": 0,
+        "observed": 2,
+        "other": 0,
+        "sum": "0"
+      },
+      "id": "zero-only",
+      "input": {
+        "columns": [
+          "x"
+        ],
+        "rows": [
+          {},
+          {
+            "x": 0
+          },
+          {
+            "x": 0.0
+          }
+        ]
+      },
+      "packed": {
+        "columns": [
+          "x"
+        ],
+        "records": [
+          {
+            "present": "0",
+            "values": []
+          },
+          {
+            "present": "1",
+            "values": [
+              0
+            ]
+          },
+          {
+            "present": "1",
+            "values": [
+              0.0
+            ]
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "absent": 0,
+        "blank": 0,
+        "mean": "0",
+        "null": 1,
+        "observed": 3,
+        "other": 0,
+        "sum": "0"
+      },
+      "expected": {
+        "absent": 0,
+        "blank": 0,
+        "mean": "0",
+        "null": 1,
+        "observed": 3,
+        "other": 0,
+        "sum": "0"
+      },
+      "id": "signed-sum",
+      "input": {
+        "columns": [
+          "x"
+        ],
+        "rows": [
+          {
+            "x": -3
+          },
+          {
+            "x": 0.5
+          },
+          {
+            "x": null
+          },
+          {
+            "x": 2.5
+          }
+        ]
+      },
+      "packed": {
+        "columns": [
+          "x"
+        ],
+        "records": [
+          {
+            "present": "1",
+            "values": [
+              -3
+            ]
+          },
+          {
+            "present": "1",
+            "values": [
+              0.5
+            ]
+          },
+          {
+            "present": "1",
+            "values": [
+              null
+            ]
+          },
+          {
+            "present": "1",
+            "values": [
+              2.5
+            ]
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "Invalid compact value count",
+      "expected": "Invalid compact value count",
+      "id": "absent-mask-with-null",
+      "input": {
+        "columns": [
+          "x"
+        ],
+        "records": [
+          {
+            "present": "0",
+            "values": [
+              null
+            ]
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "Invalid compact value count",
+      "expected": "Invalid compact value count",
+      "id": "present-mask-with-no-value",
+      "input": {
+        "columns": [
+          "x"
+        ],
+        "records": [
+          {
+            "present": "1",
+            "values": []
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "countercontrols": {
+    "all_rows_denominator": "DETECTED",
+    "no_observation_as_zero_mean": "DETECTED"
+  },
+  "python": "3.12.16",
+  "scope": "fixture-owned descriptive summary after exact sparse roundtrip; product codec does not calculate statistics; repeat malformed mask controls were producer cases; no native invocation",
+  "source_pin": "64cee0bbf864a68bc83098841e2e5c7b6b606d55",
+  "source_sha256": "d2b6e130313ec05847423904a4595159134ccc8fe39a913afd55aeb73763a11d"
+}
