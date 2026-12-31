@@ -1,0 +1,1 @@
+Original #121 cue/frame and drop-frame archives preserved. Parent 59751186ece5a3084fb81cda3314be32c80d35bb; current main b5a2ec877391b710e84a3487b6f91e3673b2d107; claim #1 comment 8244704893. Separate synthetic edit metadata scope; integration lead should physically extract and test. AQ20 layer2 unchanged; later additive revision needed. No media, registry/deploy.
