@@ -235,7 +235,8 @@ def mcp_call(tool, arguments):
         if not isinstance(msg, dict) or msg.get("jsonrpc") != "2.0":
             raise Refusal("INVALID_RESPONSE", "Bridge stdout contained an invalid JSON-RPC frame.", 4)
         if "id" not in msg:
-            if not isinstance(msg.get("method"), str) or "result" in msg or "error" in msg:
+            if (not isinstance(msg.get("method"), str) or "result" in msg or "error" in msg
+                    or ("params" in msg and not isinstance(msg["params"], (dict, list)))):
                 raise Refusal("INVALID_RESPONSE", "Bridge notification is not a valid protocol frame.", 4)
             continue
         response_id = msg["id"]
