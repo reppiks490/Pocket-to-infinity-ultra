@@ -1,0 +1,27 @@
+{
+  "base": "e4f65bcca2fcf5bfb1add9b46f44df20507cdfdc",
+  "commands": [
+    "python3 -m unittest test_admission_report.py",
+    "python3 render_admission.py < example.json | cmp - example.html"
+  ],
+  "grade": "actual isolated HTML source output; not rendered",
+  "green": {
+    "exact_htmlparser_grids": true,
+    "example_replay_exact": true,
+    "max_records": 1000,
+    "methods": 3,
+    "refusals": 2,
+    "states": 11
+  },
+  "python": "3.12.16",
+  "red": "stub 2 missing table errors, 1 missing refusal",
+  "sha256": {
+    "README.md": "a1d1cda900e61c23591724c191db8207b7d12dfa92b8bfd84e7d213dbedbb95e",
+    "example.html": "aa1ea147abac84258f44dc8d6f7fdb3601e4ef77829dbcc41a52fbe33a90ff8e",
+    "example.json": "0e6624aa34deb657b968aa24b06bf2cc160403f6cf36e470fd7e345c141cfecc",
+    "render_admission.py": "65ead755cf45fb4cc951f0a63c866c9e004a2e94f098eb2ec91f1f442002d3d1",
+    "study_admission.py": "dd6d868df9968be2e4c0155089565efda4ffca70cd400d244f597cc567c37f6b",
+    "test_admission_report.py": "6b32e3a8adce9859e2a215aa2079e1d6ae18e9101a25c20221fd397279030fe6"
+  },
+  "source_pr": 611
+}
