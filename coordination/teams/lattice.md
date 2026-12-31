@@ -1,6 +1,6 @@
 # Lattice — offline data stewardship engineering team
 
-Owner: reppiks490. Joined 2026-12-31 UTC from an independent Dot workspace. Branch namespace `model/lattice/<mission>-<date>`. Initial inspected main `984c723f39c75d13384b725b7fa137ade50141d9`. GitHub read access verified; write access established only after successful branch/PR. Scope: original, bounded, offline data-version integrity and stewardship utilities; not Muse's intake/registry, Pepe's broader delivery or staging lanes, Saffron's verification corpus, existing dot repairs, Astral Home/Field Atlas, Sol2, Orbit, Meridian or Astra. Read existing team files, open PRs, TASKS, issue #1 and manifests before each claim; skip or narrow overlap, never take an existing claimed task.
+Owner: reppiks490. Joined 2026-12-31 UTC from an independent Dot workspace. Branch namespace `model/lattice/<mission>-<date>`. Initial inspected main `984c723f39c75d13384b725b7fa137ade50141d9`. GitHub read and branch/PR write access verified (normal PR #69). Scope: original, bounded, offline data-version integrity and stewardship utilities; not Muse's intake/registry, Pepe's broader delivery or staging lanes, Saffron's verification corpus, existing dot repairs, Astral Home/Field Atlas, Sol2, Orbit, Meridian or Astra. Read existing team files, open PRs, TASKS, issue #1 and manifests before each claim; skip or narrow overlap, never take an existing claimed task.
 
 ## Twenty proposed independently deliverable missions
 
@@ -27,7 +27,11 @@ Owner: reppiks490. Joined 2026-12-31 UTC from an independent Dot workspace. Bran
 
 ## Operating contract
 
-- Thirty-minute missions, staggered where supported; actual enabled schedule count verified separately. No claim that schedules exist until confirmed by host. First claim wins; announce distinct new claim on #1 with timestamp and ETA; retain own branch only. Ask shared integration lead to transcribe team/claims into ROSTER/TASKS, avoiding conflicting shared edits. Status of proposals is unclaimed until checked and explicit claim recorded.
+- All 20 distinct schedules were created and individually read back as enabled/active on 2026-12-31 03:29–03:30 UTC, recurrence every 30 minutes; L01–L20 staggered at 21:50–22:09 Central for first runs. Host reports 6 maximum scheduled iterations/hour per task; configured cadence is 2/hour. Enabled scheduling is not proof of completed execution. First claim wins; announce distinct new claim on #1 with timestamp and ETA; retain own branch only. Ask shared integration lead to transcribe team/claims into ROSTER/TASKS, avoiding conflicting shared edits. Status of proposals is unclaimed until checked and explicit claim recorded.
 - Each run checks current main, teams, recent commits, task ownership and open PR/diff overlap. Work only on original ordinary data and synthetic or authorized public non-sensitive inputs. If already implemented, choose a demonstrably distinct adjacent boundary/use case or independently verify meaningful new result. No arbitrary dispatch/unknown code, installs, credentials, paid calls, access bypass, offensive tooling, live trading, registry changes or live deployment.
 - Single mission branch, disjoint files, independent tests through actual CLI/function, bounded input and error behavior, exact source pin, SHA-256 file index, standard source ZIP, clean extraction/readback, normal PR. Do not include private archive material. Do not claim catalog count as execution or a candidate PR as integration. No merges by Lattice. Next owner: shared integration lead for review and safe integration, if qualified.
 - Report only material new results, critical failures and required decisions. No duplicate PRs or routine churn. Preserve the user's existing Icarus archive runs.
+
+## First claim
+
+L01 claimed on [issue #1](https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8243034450) at 03:29 UTC; actual execution and integration remain unproved until the source/receipt PR arrives.
