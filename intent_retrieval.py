@@ -16,6 +16,15 @@ MAX_ALIASES=16
 MAX_TOTAL_BYTES=2*1024*1024
 TOKENS=re.compile(r"[^\W_]+",re.UNICODE)
 STATES={"declared","unverified","blocked","quarantined","unknown"}
+# A bounded, explicit review set, not a universal Unicode safety policy.
+# Preserve original identity and ordinary joiners/variation selectors.
+DISPLAY_REVIEW_CONTROLS=frozenset(
+    "\u061c\u200b\u200e\u200f\u2060\ufeff"
+    "\u202a\u202b\u202c\u202d\u202e"
+    "\u2066\u2067\u2068\u2069"
+)
+def display_risk(value):
+    return any(ch in DISPLAY_REVIEW_CONTROLS for ch in value)
 
 def checked(value):
     if not isinstance(value,str) or len(value)>MAX_FIELD_BYTES:
@@ -50,6 +59,7 @@ class _Descriptor:
     alias_tokens: tuple
     descriptive_tokens: frozenset
     all_tokens: frozenset
+    display_review: bool
 
 
 def _query(query,k):
@@ -85,11 +95,13 @@ def _compile(descriptors):
         at=tuple(tokens(a) for a in aliases)
         dt=nt|tokens(description)
         yield _Descriptor(idx,name,aliases,description,state,norm(name),frozenset(norm(a) for a in aliases),
-                          nt,at,dt,dt.union(*at))
+                          nt,at,dt,dt.union(*at),
+                          any(display_risk(x) for x in (name,description,*aliases)))
 
 
 def _rank(query,q,nq,rows,k):
     candidates=[]
+    risky=set()
     for row in rows:
         if query==row.name: score,reason=0,"exact_name"
         elif nq==row.normalized_name: score,reason=1,"normalized_name"
@@ -99,14 +111,25 @@ def _rank(query,q,nq,rows,k):
         elif q<=row.descriptive_tokens: score,reason=5,"name_and_description_tokens"
         else: continue
         candidates.append({"id":row.idx,"score":score,"reason":reason,"declared_state":row.state})
+        if row.display_review:risky.add(row.idx)
     candidates.sort(key=lambda c:(c["score"],c["id"]))
     ties=sum(c["score"]==candidates[0]["score"] for c in candidates) if candidates else 0
     status=("NO_MATCH" if not candidates else "AMBIGUOUS" if ties>1 else
             "DISCOVERY_ONLY" if candidates[0]["declared_state"]=="declared" else "REVIEW_REQUIRED")
-    return {"status":status,
+    # Preserve blocked/ambiguous precedence. Never strip or silently repair
+    # display controls; retain ranked candidates for explicit human review.
+    query_risk=display_risk(query)
+    top_risk=bool(candidates and candidates[0]["id"] in risky)
+    review_reason=None
+    if status in ("DISCOVERY_ONLY","NO_MATCH") and (query_risk or top_risk):
+        status="DISPLAY_REVIEW_REQUIRED"
+        review_reason="DISPLAY_CONTROL_IN_QUERY" if query_risk else "DISPLAY_CONTROL_IN_TOP_DESCRIPTOR"
+    result={"status":status,
             "suggested_id":candidates[0]["id"] if status=="DISCOVERY_ONLY" else None,
             "best_ties":ties,"candidates":candidates[:k],"invocation_authorized":False,
             "scope":"advisory_supplied_descriptors_only"}
+    if review_reason is not None:result["review_reason"]=review_reason
+    return result
 
 
 def rank(query,descriptors,*,k=10):
