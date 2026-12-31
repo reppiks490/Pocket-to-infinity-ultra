@@ -1,0 +1,575 @@
+{
+  "target_commit": "9b149743f23c4f3b5a78b646783e7e6950af853c",
+  "target_sha256": "c88a71e57ecc8321f39381252f5ae81e34e49307958199a4abebdf4562cee2b1",
+  "dependency_sha256": "036540b91bf501e853363fd10a128d40b427af7064208d80e003a787409b4427",
+  "python": "3.12.16",
+  "cases": [
+    {
+      "id": "even-absent-record",
+      "args": {
+        "roster": [
+          "p0",
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "waves": [
+          "a",
+          "b",
+          "c"
+        ],
+        "selected_waves": [
+          "a",
+          "b",
+          "c"
+        ],
+        "records": [
+          {
+            "id": "p1",
+            "wave": "b",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p1",
+            "wave": "c",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p2",
+            "wave": "a",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p2",
+            "wave": "c",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p3",
+            "wave": "a",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p3",
+            "wave": "b",
+            "eligible": true,
+            "observed": true
+          }
+        ]
+      },
+      "expected": {
+        "balanced": 0,
+        "eligible": 0,
+        "wave_observed": [
+          2,
+          2,
+          2
+        ],
+        "wave_denominators": [
+          2,
+          2,
+          2
+        ],
+        "pair_observed": [
+          1,
+          1,
+          1
+        ],
+        "pair_eligible": [
+          1,
+          1,
+          1
+        ],
+        "never": 1,
+        "balanced_over_known_eligible": null,
+        "balanced_over_roster": "0"
+      },
+      "actual": {
+        "balanced": 0,
+        "eligible": 0,
+        "wave_observed": [
+          2,
+          2,
+          2
+        ],
+        "wave_denominators": [
+          2,
+          2,
+          2
+        ],
+        "pair_observed": [
+          1,
+          1,
+          1
+        ],
+        "pair_eligible": [
+          1,
+          1,
+          1
+        ],
+        "never": 1,
+        "balanced_over_known_eligible": null,
+        "balanced_over_roster": "0"
+      },
+      "pass_": true,
+      "reuses_parity_pattern": "S03 PR185, new panel records and target"
+    },
+    {
+      "id": "even-explicit-missing",
+      "args": {
+        "roster": [
+          "p0",
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "waves": [
+          "a",
+          "b",
+          "c"
+        ],
+        "selected_waves": [
+          "a",
+          "b",
+          "c"
+        ],
+        "records": [
+          {
+            "id": "p0",
+            "wave": "a",
+            "eligible": true,
+            "observed": false
+          },
+          {
+            "id": "p0",
+            "wave": "b",
+            "eligible": true,
+            "observed": false
+          },
+          {
+            "id": "p0",
+            "wave": "c",
+            "eligible": true,
+            "observed": false
+          },
+          {
+            "id": "p1",
+            "wave": "a",
+            "eligible": true,
+            "observed": false
+          },
+          {
+            "id": "p1",
+            "wave": "b",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p1",
+            "wave": "c",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p2",
+            "wave": "a",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p2",
+            "wave": "b",
+            "eligible": true,
+            "observed": false
+          },
+          {
+            "id": "p2",
+            "wave": "c",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p3",
+            "wave": "a",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p3",
+            "wave": "b",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p3",
+            "wave": "c",
+            "eligible": true,
+            "observed": false
+          }
+        ]
+      },
+      "expected": {
+        "balanced": 0,
+        "eligible": 4,
+        "wave_observed": [
+          2,
+          2,
+          2
+        ],
+        "wave_denominators": [
+          4,
+          4,
+          4
+        ],
+        "pair_observed": [
+          1,
+          1,
+          1
+        ],
+        "pair_eligible": [
+          4,
+          4,
+          4
+        ],
+        "never": 0,
+        "balanced_over_known_eligible": "0",
+        "balanced_over_roster": "0"
+      },
+      "actual": {
+        "balanced": 0,
+        "eligible": 4,
+        "wave_observed": [
+          2,
+          2,
+          2
+        ],
+        "wave_denominators": [
+          4,
+          4,
+          4
+        ],
+        "pair_observed": [
+          1,
+          1,
+          1
+        ],
+        "pair_eligible": [
+          4,
+          4,
+          4
+        ],
+        "never": 0,
+        "balanced_over_known_eligible": "0",
+        "balanced_over_roster": "0"
+      },
+      "pass_": true,
+      "reuses_parity_pattern": "S03 PR185, new panel records and target"
+    },
+    {
+      "id": "odd-absent-record",
+      "args": {
+        "roster": [
+          "p0",
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "waves": [
+          "a",
+          "b",
+          "c"
+        ],
+        "selected_waves": [
+          "a",
+          "b",
+          "c"
+        ],
+        "records": [
+          {
+            "id": "p0",
+            "wave": "c",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p1",
+            "wave": "b",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p2",
+            "wave": "a",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p3",
+            "wave": "a",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p3",
+            "wave": "b",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p3",
+            "wave": "c",
+            "eligible": true,
+            "observed": true
+          }
+        ]
+      },
+      "expected": {
+        "balanced": 1,
+        "eligible": 1,
+        "wave_observed": [
+          2,
+          2,
+          2
+        ],
+        "wave_denominators": [
+          2,
+          2,
+          2
+        ],
+        "pair_observed": [
+          1,
+          1,
+          1
+        ],
+        "pair_eligible": [
+          1,
+          1,
+          1
+        ],
+        "never": 0,
+        "balanced_over_known_eligible": "1",
+        "balanced_over_roster": "1/4"
+      },
+      "actual": {
+        "balanced": 1,
+        "eligible": 1,
+        "wave_observed": [
+          2,
+          2,
+          2
+        ],
+        "wave_denominators": [
+          2,
+          2,
+          2
+        ],
+        "pair_observed": [
+          1,
+          1,
+          1
+        ],
+        "pair_eligible": [
+          1,
+          1,
+          1
+        ],
+        "never": 0,
+        "balanced_over_known_eligible": "1",
+        "balanced_over_roster": "1/4"
+      },
+      "pass_": true,
+      "reuses_parity_pattern": "S03 PR185, new panel records and target"
+    },
+    {
+      "id": "odd-explicit-missing",
+      "args": {
+        "roster": [
+          "p0",
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "waves": [
+          "a",
+          "b",
+          "c"
+        ],
+        "selected_waves": [
+          "a",
+          "b",
+          "c"
+        ],
+        "records": [
+          {
+            "id": "p0",
+            "wave": "a",
+            "eligible": true,
+            "observed": false
+          },
+          {
+            "id": "p0",
+            "wave": "b",
+            "eligible": true,
+            "observed": false
+          },
+          {
+            "id": "p0",
+            "wave": "c",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p1",
+            "wave": "a",
+            "eligible": true,
+            "observed": false
+          },
+          {
+            "id": "p1",
+            "wave": "b",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p1",
+            "wave": "c",
+            "eligible": true,
+            "observed": false
+          },
+          {
+            "id": "p2",
+            "wave": "a",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p2",
+            "wave": "b",
+            "eligible": true,
+            "observed": false
+          },
+          {
+            "id": "p2",
+            "wave": "c",
+            "eligible": true,
+            "observed": false
+          },
+          {
+            "id": "p3",
+            "wave": "a",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p3",
+            "wave": "b",
+            "eligible": true,
+            "observed": true
+          },
+          {
+            "id": "p3",
+            "wave": "c",
+            "eligible": true,
+            "observed": true
+          }
+        ]
+      },
+      "expected": {
+        "balanced": 1,
+        "eligible": 4,
+        "wave_observed": [
+          2,
+          2,
+          2
+        ],
+        "wave_denominators": [
+          4,
+          4,
+          4
+        ],
+        "pair_observed": [
+          1,
+          1,
+          1
+        ],
+        "pair_eligible": [
+          4,
+          4,
+          4
+        ],
+        "never": 0,
+        "balanced_over_known_eligible": "1/4",
+        "balanced_over_roster": "1/4"
+      },
+      "actual": {
+        "balanced": 1,
+        "eligible": 4,
+        "wave_observed": [
+          2,
+          2,
+          2
+        ],
+        "wave_denominators": [
+          4,
+          4,
+          4
+        ],
+        "pair_observed": [
+          1,
+          1,
+          1
+        ],
+        "pair_eligible": [
+          4,
+          4,
+          4
+        ],
+        "never": 0,
+        "balanced_over_known_eligible": "1/4",
+        "balanced_over_roster": "1/4"
+      },
+      "pass_": true,
+      "reuses_parity_pattern": "S03 PR185, new panel records and target"
+    },
+    {
+      "id": "null-eligibility-refused",
+      "args": {
+        "roster": [
+          "p0",
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "waves": [
+          "a",
+          "b",
+          "c"
+        ],
+        "selected_waves": [
+          "a",
+          "b",
+          "c"
+        ],
+        "records": [
+          {
+            "id": "p0",
+            "wave": "a",
+            "eligible": null,
+            "observed": true
+          }
+        ]
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    }
+  ],
+  "passed": 5,
+  "scope": "Synthetic parity patterns reused; distinct balanced-panel transformations. No inference of dropout or missingness mechanism.",
+  "negative_control": "Identical per-wave and pair counts do not imply same all-wave cohort; absent eligibility cannot be inserted into known-eligible denominator."
+}
