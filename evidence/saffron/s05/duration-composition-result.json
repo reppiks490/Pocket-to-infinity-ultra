@@ -1,0 +1,550 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "bins": [
+          {
+            "covered_duration_mean": "1/100",
+            "covered_seconds": 100,
+            "duration_seconds": 200,
+            "end": "2026-01-01T00:03:20Z",
+            "interval_count": 2,
+            "start": "2026-01-01T00:00:00Z",
+            "uncovered_seconds": 100,
+            "value_seconds": "1"
+          },
+          {
+            "covered_duration_mean": "3/70",
+            "covered_seconds": 7,
+            "duration_seconds": 200,
+            "end": "2026-01-01T00:06:40Z",
+            "interval_count": 2,
+            "start": "2026-01-01T00:03:20Z",
+            "uncovered_seconds": 193,
+            "value_seconds": "3/10"
+          }
+        ],
+        "coverage_policy": "report",
+        "summary": {
+          "checks": {
+            "covered_seconds_exact": true,
+            "duration_partition_exact": true,
+            "interval_count_exact": true,
+            "no_overcoverage": true,
+            "value_seconds_exact": true
+          },
+          "covered_duration_mean": "13/1070",
+          "covered_seconds": 107,
+          "duration_seconds": 400,
+          "interval_count": 4,
+          "uncovered_seconds": 293,
+          "value_seconds": "13/10"
+        },
+        "target_seconds": 200,
+        "value_semantics": "constant"
+      },
+      "expected": {
+        "bins": [
+          {
+            "covered_duration_mean": "1/100",
+            "covered_seconds": 100,
+            "duration_seconds": 200,
+            "end": "2026-01-01T00:03:20Z",
+            "interval_count": 2,
+            "start": "2026-01-01T00:00:00Z",
+            "uncovered_seconds": 100,
+            "value_seconds": "1"
+          },
+          {
+            "covered_duration_mean": "3/70",
+            "covered_seconds": 7,
+            "duration_seconds": 200,
+            "end": "2026-01-01T00:06:40Z",
+            "interval_count": 2,
+            "start": "2026-01-01T00:03:20Z",
+            "uncovered_seconds": 193,
+            "value_seconds": "3/10"
+          }
+        ],
+        "coverage_policy": "report",
+        "summary": {
+          "checks": {
+            "covered_seconds_exact": true,
+            "duration_partition_exact": true,
+            "interval_count_exact": true,
+            "no_overcoverage": true,
+            "value_seconds_exact": true
+          },
+          "covered_duration_mean": "13/1070",
+          "covered_seconds": 107,
+          "duration_seconds": 400,
+          "interval_count": 4,
+          "uncovered_seconds": 293,
+          "value_seconds": "13/10"
+        },
+        "target_seconds": 200,
+        "value_semantics": "constant"
+      },
+      "id": "coarsen-100-to-200",
+      "input": {
+        "report": {
+          "bins": [
+            {
+              "covered_duration_mean": "1000000000000000000000000000000",
+              "covered_seconds": 1,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:01:40Z",
+              "interval_count": 1,
+              "start": "2026-01-01T00:00:00Z",
+              "uncovered_seconds": 99,
+              "value_seconds": "1000000000000000000000000000000"
+            },
+            {
+              "covered_duration_mean": "-10101010101010101010101010101",
+              "covered_seconds": 99,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:03:20Z",
+              "interval_count": 1,
+              "start": "2026-01-01T00:01:40Z",
+              "uncovered_seconds": 1,
+              "value_seconds": "-999999999999999999999999999999"
+            },
+            {
+              "covered_duration_mean": null,
+              "covered_seconds": 0,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:05:00Z",
+              "interval_count": 0,
+              "start": "2026-01-01T00:03:20Z",
+              "uncovered_seconds": 100,
+              "value_seconds": "0"
+            },
+            {
+              "covered_duration_mean": "3/70",
+              "covered_seconds": 7,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:06:40Z",
+              "interval_count": 2,
+              "start": "2026-01-01T00:05:00Z",
+              "uncovered_seconds": 93,
+              "value_seconds": "3/10"
+            }
+          ],
+          "coverage_policy": "report",
+          "summary": {
+            "checks": {
+              "covered_seconds_exact": true,
+              "duration_partition_exact": true,
+              "interval_count_exact": true,
+              "no_overcoverage": true,
+              "value_seconds_exact": true
+            },
+            "covered_duration_mean": "13/1070",
+            "covered_seconds": 107,
+            "duration_seconds": 400,
+            "interval_count": 4,
+            "uncovered_seconds": 293,
+            "value_seconds": "13/10"
+          },
+          "target_seconds": 100,
+          "value_semantics": "constant"
+        },
+        "target_seconds": 200
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "bins": [
+          {
+            "covered_duration_mean": "13/1070",
+            "covered_seconds": 107,
+            "duration_seconds": 400,
+            "end": "2026-01-01T00:06:40Z",
+            "interval_count": 4,
+            "start": "2026-01-01T00:00:00Z",
+            "uncovered_seconds": 293,
+            "value_seconds": "13/10"
+          }
+        ],
+        "coverage_policy": "report",
+        "summary": {
+          "checks": {
+            "covered_seconds_exact": true,
+            "duration_partition_exact": true,
+            "interval_count_exact": true,
+            "no_overcoverage": true,
+            "value_seconds_exact": true
+          },
+          "covered_duration_mean": "13/1070",
+          "covered_seconds": 107,
+          "duration_seconds": 400,
+          "interval_count": 4,
+          "uncovered_seconds": 293,
+          "value_seconds": "13/10"
+        },
+        "target_seconds": 400,
+        "value_semantics": "constant"
+      },
+      "expected": {
+        "bins": [
+          {
+            "covered_duration_mean": "13/1070",
+            "covered_seconds": 107,
+            "duration_seconds": 400,
+            "end": "2026-01-01T00:06:40Z",
+            "interval_count": 4,
+            "start": "2026-01-01T00:00:00Z",
+            "uncovered_seconds": 293,
+            "value_seconds": "13/10"
+          }
+        ],
+        "coverage_policy": "report",
+        "summary": {
+          "checks": {
+            "covered_seconds_exact": true,
+            "duration_partition_exact": true,
+            "interval_count_exact": true,
+            "no_overcoverage": true,
+            "value_seconds_exact": true
+          },
+          "covered_duration_mean": "13/1070",
+          "covered_seconds": 107,
+          "duration_seconds": 400,
+          "interval_count": 4,
+          "uncovered_seconds": 293,
+          "value_seconds": "13/10"
+        },
+        "target_seconds": 400,
+        "value_semantics": "constant"
+      },
+      "id": "direct-100-to-400",
+      "input": {
+        "report": {
+          "bins": [
+            {
+              "covered_duration_mean": "1000000000000000000000000000000",
+              "covered_seconds": 1,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:01:40Z",
+              "interval_count": 1,
+              "start": "2026-01-01T00:00:00Z",
+              "uncovered_seconds": 99,
+              "value_seconds": "1000000000000000000000000000000"
+            },
+            {
+              "covered_duration_mean": "-10101010101010101010101010101",
+              "covered_seconds": 99,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:03:20Z",
+              "interval_count": 1,
+              "start": "2026-01-01T00:01:40Z",
+              "uncovered_seconds": 1,
+              "value_seconds": "-999999999999999999999999999999"
+            },
+            {
+              "covered_duration_mean": null,
+              "covered_seconds": 0,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:05:00Z",
+              "interval_count": 0,
+              "start": "2026-01-01T00:03:20Z",
+              "uncovered_seconds": 100,
+              "value_seconds": "0"
+            },
+            {
+              "covered_duration_mean": "3/70",
+              "covered_seconds": 7,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:06:40Z",
+              "interval_count": 2,
+              "start": "2026-01-01T00:05:00Z",
+              "uncovered_seconds": 93,
+              "value_seconds": "3/10"
+            }
+          ],
+          "coverage_policy": "report",
+          "summary": {
+            "checks": {
+              "covered_seconds_exact": true,
+              "duration_partition_exact": true,
+              "interval_count_exact": true,
+              "no_overcoverage": true,
+              "value_seconds_exact": true
+            },
+            "covered_duration_mean": "13/1070",
+            "covered_seconds": 107,
+            "duration_seconds": 400,
+            "interval_count": 4,
+            "uncovered_seconds": 293,
+            "value_seconds": "13/10"
+          },
+          "target_seconds": 100,
+          "value_semantics": "constant"
+        },
+        "target_seconds": 400
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "bins": [
+          {
+            "covered_duration_mean": "13/1070",
+            "covered_seconds": 107,
+            "duration_seconds": 400,
+            "end": "2026-01-01T00:06:40Z",
+            "interval_count": 4,
+            "start": "2026-01-01T00:00:00Z",
+            "uncovered_seconds": 293,
+            "value_seconds": "13/10"
+          }
+        ],
+        "coverage_policy": "report",
+        "summary": {
+          "checks": {
+            "covered_seconds_exact": true,
+            "duration_partition_exact": true,
+            "interval_count_exact": true,
+            "no_overcoverage": true,
+            "value_seconds_exact": true
+          },
+          "covered_duration_mean": "13/1070",
+          "covered_seconds": 107,
+          "duration_seconds": 400,
+          "interval_count": 4,
+          "uncovered_seconds": 293,
+          "value_seconds": "13/10"
+        },
+        "target_seconds": 400,
+        "value_semantics": "constant"
+      },
+      "expected": {
+        "bins": [
+          {
+            "covered_duration_mean": "13/1070",
+            "covered_seconds": 107,
+            "duration_seconds": 400,
+            "end": "2026-01-01T00:06:40Z",
+            "interval_count": 4,
+            "start": "2026-01-01T00:00:00Z",
+            "uncovered_seconds": 293,
+            "value_seconds": "13/10"
+          }
+        ],
+        "coverage_policy": "report",
+        "summary": {
+          "checks": {
+            "covered_seconds_exact": true,
+            "duration_partition_exact": true,
+            "interval_count_exact": true,
+            "no_overcoverage": true,
+            "value_seconds_exact": true
+          },
+          "covered_duration_mean": "13/1070",
+          "covered_seconds": 107,
+          "duration_seconds": 400,
+          "interval_count": 4,
+          "uncovered_seconds": 293,
+          "value_seconds": "13/10"
+        },
+        "target_seconds": 400,
+        "value_semantics": "constant"
+      },
+      "id": "staged-200-to-400",
+      "input": {
+        "report": {
+          "bins": [
+            {
+              "covered_duration_mean": "1/100",
+              "covered_seconds": 100,
+              "duration_seconds": 200,
+              "end": "2026-01-01T00:03:20Z",
+              "interval_count": 2,
+              "start": "2026-01-01T00:00:00Z",
+              "uncovered_seconds": 100,
+              "value_seconds": "1"
+            },
+            {
+              "covered_duration_mean": "3/70",
+              "covered_seconds": 7,
+              "duration_seconds": 200,
+              "end": "2026-01-01T00:06:40Z",
+              "interval_count": 2,
+              "start": "2026-01-01T00:03:20Z",
+              "uncovered_seconds": 193,
+              "value_seconds": "3/10"
+            }
+          ],
+          "coverage_policy": "report",
+          "summary": {
+            "checks": {
+              "covered_seconds_exact": true,
+              "duration_partition_exact": true,
+              "interval_count_exact": true,
+              "no_overcoverage": true,
+              "value_seconds_exact": true
+            },
+            "covered_duration_mean": "13/1070",
+            "covered_seconds": 107,
+            "duration_seconds": 400,
+            "interval_count": 4,
+            "uncovered_seconds": 293,
+            "value_seconds": "13/10"
+          },
+          "target_seconds": 200,
+          "value_semantics": "constant"
+        },
+        "target_seconds": 400
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "mean_inconsistent",
+      "expected": "mean_inconsistent",
+      "id": "wrong-total-duration-denominator",
+      "input": {
+        "report": {
+          "bins": [
+            {
+              "covered_duration_mean": "10000000000000000000000000000",
+              "covered_seconds": 1,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:01:40Z",
+              "interval_count": 1,
+              "start": "2026-01-01T00:00:00Z",
+              "uncovered_seconds": 99,
+              "value_seconds": "1000000000000000000000000000000"
+            },
+            {
+              "covered_duration_mean": "-10101010101010101010101010101",
+              "covered_seconds": 99,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:03:20Z",
+              "interval_count": 1,
+              "start": "2026-01-01T00:01:40Z",
+              "uncovered_seconds": 1,
+              "value_seconds": "-999999999999999999999999999999"
+            },
+            {
+              "covered_duration_mean": null,
+              "covered_seconds": 0,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:05:00Z",
+              "interval_count": 0,
+              "start": "2026-01-01T00:03:20Z",
+              "uncovered_seconds": 100,
+              "value_seconds": "0"
+            },
+            {
+              "covered_duration_mean": "3/70",
+              "covered_seconds": 7,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:06:40Z",
+              "interval_count": 2,
+              "start": "2026-01-01T00:05:00Z",
+              "uncovered_seconds": 93,
+              "value_seconds": "3/10"
+            }
+          ],
+          "coverage_policy": "report",
+          "summary": {
+            "checks": {
+              "covered_seconds_exact": true,
+              "duration_partition_exact": true,
+              "interval_count_exact": true,
+              "no_overcoverage": true,
+              "value_seconds_exact": true
+            },
+            "covered_duration_mean": "13/1070",
+            "covered_seconds": 107,
+            "duration_seconds": 400,
+            "interval_count": 4,
+            "uncovered_seconds": 293,
+            "value_seconds": "13/10"
+          },
+          "target_seconds": 100,
+          "value_semantics": "constant"
+        },
+        "target_seconds": 400
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "summary_inconsistent",
+      "expected": "summary_inconsistent",
+      "id": "self-consistent-but-wrong-summary",
+      "input": {
+        "report": {
+          "bins": [
+            {
+              "covered_duration_mean": "1000000000000000000000000000000",
+              "covered_seconds": 1,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:01:40Z",
+              "interval_count": 1,
+              "start": "2026-01-01T00:00:00Z",
+              "uncovered_seconds": 99,
+              "value_seconds": "1000000000000000000000000000000"
+            },
+            {
+              "covered_duration_mean": "-10101010101010101010101010101",
+              "covered_seconds": 99,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:03:20Z",
+              "interval_count": 1,
+              "start": "2026-01-01T00:01:40Z",
+              "uncovered_seconds": 1,
+              "value_seconds": "-999999999999999999999999999999"
+            },
+            {
+              "covered_duration_mean": null,
+              "covered_seconds": 0,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:05:00Z",
+              "interval_count": 0,
+              "start": "2026-01-01T00:03:20Z",
+              "uncovered_seconds": 100,
+              "value_seconds": "0"
+            },
+            {
+              "covered_duration_mean": "3/70",
+              "covered_seconds": 7,
+              "duration_seconds": 100,
+              "end": "2026-01-01T00:06:40Z",
+              "interval_count": 2,
+              "start": "2026-01-01T00:05:00Z",
+              "uncovered_seconds": 93,
+              "value_seconds": "3/10"
+            }
+          ],
+          "coverage_policy": "report",
+          "summary": {
+            "checks": {
+              "covered_seconds_exact": true,
+              "duration_partition_exact": true,
+              "interval_count_exact": true,
+              "no_overcoverage": true,
+              "value_seconds_exact": true
+            },
+            "covered_duration_mean": "0",
+            "covered_seconds": 107,
+            "duration_seconds": 400,
+            "interval_count": 4,
+            "uncovered_seconds": 293,
+            "value_seconds": "0"
+          },
+          "target_seconds": 100,
+          "value_semantics": "constant"
+        },
+        "target_seconds": 400
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "counterfactual_wrong_total_duration_mean": "13/4000",
+  "environment": "3.12.16",
+  "limitations": "Synthetic known-support receipt composition; not raw reconstruction, runtime registration, or a weighted variance/quantile test.",
+  "source_pin": "4e04b28b5c34d14d2d0516b074f6c08001ece295",
+  "source_sha256": "66308ce994be005adc0ad15c64e7278d9ff2176902dea78cf800fe7d0dc4a1ac"
+}
