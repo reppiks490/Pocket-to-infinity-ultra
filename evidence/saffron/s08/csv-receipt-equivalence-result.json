@@ -1,0 +1,209 @@
+{
+  "grade": "actual isolated",
+  "sources": [
+    {
+      "path": "portable_alpha_quarry/v2/aq03/csvqa.py",
+      "ref": "9f03f870f02a94baad9d2fe17551c56dd4c88e84",
+      "sha256": "2201696447b9d0ebb255f3c72ca5aaf0168bb1c7906937836d389c01d8689e14"
+    },
+    {
+      "path": "portable_alpha_quarry/v2/aq03/receipt_audit/receipt_audit.py",
+      "ref": "450c151c712df380ad640618a919c1db3fe321cf",
+      "sha256": "2d00fb69b5d44b3cee4d202bcbc6a482725160a5ad967836efd3cef1b06343d9"
+    }
+  ],
+  "python": "3.12.16",
+  "command": "python3 -B verify-csv-receipt-equivalence.py > csv-receipt-equivalence-result.json",
+  "cases": [
+    {
+      "id": "logical-equal-byte-distinct",
+      "input": {
+        "left_csv": "item,notes,amount\n\"é\",\"alpha\r\nbeta\",0\n\"é\",\"comma,quote \"\"ok\"\"\",\n",
+        "right_csv": "﻿\"item\",\"notes\",\"amount\"\r\n\"é\",\"alpha\r\nbeta\",\"0\"\r\n\"é\",\"comma,quote \"\"ok\"\"\",\"\"\r\n",
+        "left_numeric": [
+          "amount"
+        ],
+        "right_numeric": [
+          "amount"
+        ],
+        "left_chunk_rows": 1,
+        "right_chunk_rows": 1
+      },
+      "expected": {
+        "status": "complete_equal",
+        "matching_claimed_prefix_chunks": 2,
+        "matching_claimed_prefix_rows": 2,
+        "mismatched_chunk_indexes": [],
+        "ambiguous_length_indexes": [],
+        "summary_difference_fields": [
+          "bytes_read"
+        ],
+        "raw_byte_authenticity_verified": false,
+        "automatic_resume_supported": false,
+        "numeric_column_identity_verified": false
+      },
+      "actual": {
+        "status": "complete_equal",
+        "matching_claimed_prefix_chunks": 2,
+        "matching_claimed_prefix_rows": 2,
+        "mismatched_chunk_indexes": [],
+        "ambiguous_length_indexes": [],
+        "summary_difference_fields": [
+          "bytes_read"
+        ],
+        "raw_byte_authenticity_verified": false,
+        "automatic_resume_supported": false,
+        "numeric_column_identity_verified": false
+      },
+      "left_bytes_sha256": "7ca65cc77dc74efaf2541449fcaf9292594e709be663d9b0ea9d144f76d47812",
+      "right_bytes_sha256": "0faecc0f083160ed83595ebf4fa3114152ee3972b1ffb4b292283eabb0c675b7",
+      "left_receipt_sha256": "9af0cfde13b04d5f3be06b5604affd17ca94a067190bcd7093fa88ceb7e7017e",
+      "right_receipt_sha256": "57a1d3e9dd9f84d4eccc52a38e2174c6a3ed1099b0e7616ef28d55c7af1e25e8",
+      "status": "PASS"
+    },
+    {
+      "id": "embedded-newline-is-cell-data",
+      "input": {
+        "left_csv": "﻿\"item\",\"notes\",\"amount\"\r\n\"é\",\"alpha\r\nbeta\",\"0\"\r\n\"é\",\"comma,quote \"\"ok\"\"\",\"\"\r\n",
+        "right_csv": "﻿\"item\",\"notes\",\"amount\"\r\n\"é\",\"alpha\nbeta\",\"0\"\r\n\"é\",\"comma,quote \"\"ok\"\"\",\"\"\r\n",
+        "left_numeric": [
+          "amount"
+        ],
+        "right_numeric": [
+          "amount"
+        ],
+        "left_chunk_rows": 1,
+        "right_chunk_rows": 1
+      },
+      "expected": {
+        "status": "complete_changed",
+        "matching_claimed_prefix_chunks": 0,
+        "matching_claimed_prefix_rows": 0,
+        "mismatched_chunk_indexes": [
+          1
+        ],
+        "ambiguous_length_indexes": [],
+        "summary_difference_fields": [
+          "bytes_read"
+        ],
+        "raw_byte_authenticity_verified": false,
+        "automatic_resume_supported": false,
+        "numeric_column_identity_verified": false
+      },
+      "actual": {
+        "status": "complete_changed",
+        "matching_claimed_prefix_chunks": 0,
+        "matching_claimed_prefix_rows": 0,
+        "mismatched_chunk_indexes": [
+          1
+        ],
+        "ambiguous_length_indexes": [],
+        "summary_difference_fields": [
+          "bytes_read"
+        ],
+        "raw_byte_authenticity_verified": false,
+        "automatic_resume_supported": false,
+        "numeric_column_identity_verified": false
+      },
+      "left_bytes_sha256": "0faecc0f083160ed83595ebf4fa3114152ee3972b1ffb4b292283eabb0c675b7",
+      "right_bytes_sha256": "f4d3a9d00ecd74d769863b518abc7ffafd5250569301a0d767b03b371283081b",
+      "left_receipt_sha256": "57a1d3e9dd9f84d4eccc52a38e2174c6a3ed1099b0e7616ef28d55c7af1e25e8",
+      "right_receipt_sha256": "d7f55f0612bcb67ce6fa4f6a6b8c6db4d4afea69f822734f85829b3897071ba2",
+      "status": "PASS"
+    },
+    {
+      "id": "numeric-policy-not-identity",
+      "input": {
+        "left_csv": "item,notes,amount\n\"é\",\"alpha\r\nbeta\",0\n\"é\",\"comma,quote \"\"ok\"\"\",\n",
+        "right_csv": "item,notes,amount\n\"é\",\"alpha\r\nbeta\",0\n\"é\",\"comma,quote \"\"ok\"\"\",\n",
+        "left_numeric": [
+          "amount"
+        ],
+        "right_numeric": [],
+        "left_chunk_rows": 1,
+        "right_chunk_rows": 1
+      },
+      "expected": {
+        "status": "complete_equal",
+        "matching_claimed_prefix_chunks": 2,
+        "matching_claimed_prefix_rows": 2,
+        "mismatched_chunk_indexes": [],
+        "ambiguous_length_indexes": [],
+        "summary_difference_fields": [
+          "numeric_cells",
+          "missing"
+        ],
+        "raw_byte_authenticity_verified": false,
+        "automatic_resume_supported": false,
+        "numeric_column_identity_verified": false
+      },
+      "actual": {
+        "status": "complete_equal",
+        "matching_claimed_prefix_chunks": 2,
+        "matching_claimed_prefix_rows": 2,
+        "mismatched_chunk_indexes": [],
+        "ambiguous_length_indexes": [],
+        "summary_difference_fields": [
+          "numeric_cells",
+          "missing"
+        ],
+        "raw_byte_authenticity_verified": false,
+        "automatic_resume_supported": false,
+        "numeric_column_identity_verified": false
+      },
+      "left_bytes_sha256": "7ca65cc77dc74efaf2541449fcaf9292594e709be663d9b0ea9d144f76d47812",
+      "right_bytes_sha256": "7ca65cc77dc74efaf2541449fcaf9292594e709be663d9b0ea9d144f76d47812",
+      "left_receipt_sha256": "9af0cfde13b04d5f3be06b5604affd17ca94a067190bcd7093fa88ceb7e7017e",
+      "right_receipt_sha256": "0738173be2794c076cc32a476688555362c2c5b886257e917a4f4ae50c6aaf2b",
+      "status": "PASS"
+    },
+    {
+      "id": "different-partition-not-comparable",
+      "input": {
+        "left_csv": "item,notes,amount\n\"é\",\"alpha\r\nbeta\",0\n\"é\",\"comma,quote \"\"ok\"\"\",\n",
+        "right_csv": "item,notes,amount\n\"é\",\"alpha\r\nbeta\",0\n\"é\",\"comma,quote \"\"ok\"\"\",\n",
+        "left_numeric": [
+          "amount"
+        ],
+        "right_numeric": [
+          "amount"
+        ],
+        "left_chunk_rows": 1,
+        "right_chunk_rows": 2
+      },
+      "expected": {
+        "status": "partition_changed",
+        "matching_claimed_prefix_chunks": 0,
+        "matching_claimed_prefix_rows": 0,
+        "mismatched_chunk_indexes": [],
+        "ambiguous_length_indexes": [],
+        "summary_difference_fields": [],
+        "raw_byte_authenticity_verified": false,
+        "automatic_resume_supported": false,
+        "numeric_column_identity_verified": false
+      },
+      "actual": {
+        "status": "partition_changed",
+        "matching_claimed_prefix_chunks": 0,
+        "matching_claimed_prefix_rows": 0,
+        "mismatched_chunk_indexes": [],
+        "ambiguous_length_indexes": [],
+        "summary_difference_fields": [],
+        "raw_byte_authenticity_verified": false,
+        "automatic_resume_supported": false,
+        "numeric_column_identity_verified": false
+      },
+      "left_bytes_sha256": "7ca65cc77dc74efaf2541449fcaf9292594e709be663d9b0ea9d144f76d47812",
+      "right_bytes_sha256": "7ca65cc77dc74efaf2541449fcaf9292594e709be663d9b0ea9d144f76d47812",
+      "left_receipt_sha256": "9af0cfde13b04d5f3be06b5604affd17ca94a067190bcd7093fa88ceb7e7017e",
+      "right_receipt_sha256": "5d72c199bff1a3aa5cbe897ff16a6c28cfa06b775e1e5f5c3a89a1a013d895a7",
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0
+  },
+  "negative_control": "raw byte digest differs despite complete logical equality; embedded newline normalization changes logical receipt",
+  "limits": "Synthetic inert logical records, no formulas or spreadsheet app, no raw byte authenticity, numeric-column policy identity or automatic resume verified."
+}
