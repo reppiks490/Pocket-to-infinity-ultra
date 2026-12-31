@@ -1,0 +1,57 @@
+{
+  "cases": [
+    {
+      "case": "shared_12_digit_denominator",
+      "raw_direct_accepted": true,
+      "raw_refusal": null,
+      "retained_direct_accepted": true,
+      "retained_refusal": null,
+      "retained_weight_tokens": [
+        "1/1999999999978",
+        "1/1999999999978"
+      ],
+      "source_input_sha256": "3a10600077f176568c2b41259cb0fcff34ae810ed0ccff2e89b6ccc6ef489023",
+      "standalone_exact_mean": "5",
+      "standalone_exact_trimmed_mean": "5"
+    },
+    {
+      "case": "retained_token_exceeds_18_digits",
+      "raw_direct_accepted": true,
+      "raw_refusal": null,
+      "retained_direct_accepted": false,
+      "retained_refusal": "expected bounded decimal or numerator/denominator string",
+      "retained_weight_tokens": [
+        "999999999935/999999999926000000000693",
+        "999999999935/999999999926000000000693"
+      ],
+      "source_input_sha256": "f513baec9641d603aeb3f18f1317497412c9397ffc388bf7550a526c42775a84",
+      "standalone_exact_mean": "5",
+      "standalone_exact_trimmed_mean": "5"
+    },
+    {
+      "case": "raw_common_denominator_exceeds_18_digits",
+      "raw_direct_accepted": false,
+      "raw_refusal": "common denominator exceeds 18 digits",
+      "retained_direct_accepted": false,
+      "retained_refusal": "common denominator exceeds 18 digits",
+      "retained_weight_tokens": [
+        "1",
+        "1"
+      ],
+      "source_input_sha256": "f57810f7d45cc1345c526d531b20f3d906ac2cb337f2cbeceb658abe51111573",
+      "standalone_exact_mean": "999999999963/999999999926000000000693",
+      "standalone_exact_trimmed_mean": "999999999963/999999999926000000000693"
+    }
+  ],
+  "native_ref": "505245e02cac6c63a8cb5629fd44a637975507a8",
+  "pins": {
+    "direct_adapters.py": "5d813dbfa710098ec40480f93bf57906cba7f5d727e3e3e45dd84526b81e3743",
+    "saffron_compact_coverage.py": "52fc08148fcca1fe0781ab932ed87ab58879754e44c5d693f681823f80c7768a",
+    "saffron_coverage_csv.py": "4de3fbb380b93dc8efb27ed762ff0064a803e5902c3f6607262f6f1450d63e60",
+    "saffron_coverage_import.py": "b4676e9505881e87c060fb2d32f4a9fc516a2f6f971c3197d33531e1de18bf23",
+    "saffron_weighted_influence.py": "b7f9c193a74eb99290777cb8b8fe5030c0b9d8e784fb8869b4e7ba6352adeea4"
+  },
+  "python": "3.12.16",
+  "scope": "actual isolated exact source; documented compatibility limit, not defect or native gateway proof",
+  "source_ref": "02f23f7e109950669111fbde9fbd56d924f94438"
+}
