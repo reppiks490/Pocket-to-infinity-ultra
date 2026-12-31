@@ -40,11 +40,32 @@ def compare(baseline,receipts,*,artifact_mode):
         raise ValueError("artifact scope conflicts with reference receipt")
     if type(receipts) not in (list,tuple) or len(receipts)>MAX_RECEIPTS:
         raise ValueError("bounded synthetic receipts required")
+    # Resolve contradictory valid labels before counting any match. A
+    # singleton first-wins pass can count a conflict solely by arrival order.
+    # One run label must bind all fields (even in semantic mode); group labels
+    # may vary only in run ID and, under semantic scope, artifact bytes.
+    checked=[valid(row) for row in receipts]
+    common=(*BIND,"platform","runtime","status","count","result_sha256","refusal_code")
+    run_keys=(*common,"receipt_group","artifact_sha256")
+    group_keys=common if artifact_mode=="semantic" else (*common,"artifact_sha256")
+    run_claims={};group_claims={};run_conflicts=set();group_conflicts=set()
+    def track(row):
+        for label,keys,claims,conflicts in (
+            ("run_id",run_keys,run_claims,run_conflicts),
+            ("receipt_group",group_keys,group_claims,group_conflicts)):
+            key=row[label];claim=tuple(row[field] for field in keys)
+            if key in claims and claims[key]!=claim:conflicts.add(key)
+            else:claims[key]=claim
+    track(baseline)
+    for row,ok in zip(receipts,checked):
+        if ok:track(row)
     run_ids={baseline["run_id"]};groups={baseline["receipt_group"]}
     outcomes=[];matched=0
-    for index,row in enumerate(receipts):
+    for index,(row,ok) in enumerate(zip(receipts,checked)):
         reason=None;status="REFUSED"
-        if not valid(row):reason="INVALID_RECEIPT"
+        if not ok:reason="INVALID_RECEIPT"
+        elif row["run_id"] in run_conflicts:reason="CONFLICTING_RUN_LABEL"
+        elif row["receipt_group"] in group_conflicts:reason="CONFLICTING_GROUP_LABEL"
         elif row["run_id"] in run_ids:reason="DUPLICATE_RUN_ID"
         else:
             run_ids.add(row["run_id"])
@@ -65,4 +86,5 @@ def compare(baseline,receipts,*,artifact_mode):
     return {"scope":"supplied_synthetic_receipt_labels_only","artifact_mode":artifact_mode,
             "comparisons":outcomes,"submitted_receipt_rows":len(receipts),
             "matching_distinct_group_labels":matched,
+            "conflicting_run_labels":len(run_conflicts),"conflicting_group_labels":len(group_conflicts),
             "independent_executions_verified":None,"execution_authorized":False,"invocation_authorized":False}

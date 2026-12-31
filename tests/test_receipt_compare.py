@@ -51,7 +51,7 @@ class ReceiptCompare(unittest.TestCase):
     def test_duplicate_run_or_group_cannot_inflate_count(self):
         r=self.check([row(run_id="3"*32,receipt_group="4"*64),row(run_id="3"*32,receipt_group="5"*64),
                       row(run_id="6"*32,receipt_group="4"*64),row(run_id="7"*32,receipt_group=BASE["receipt_group"])])
-        self.assertEqual([x["reason"] for x in r["comparisons"]],[None,"DUPLICATE_RUN_ID","REPEATED_GROUP_LABEL","REPEATED_GROUP_LABEL"])
+        self.assertEqual([x["reason"] for x in r["comparisons"]],["CONFLICTING_RUN_LABEL","CONFLICTING_RUN_LABEL",None,"REPEATED_GROUP_LABEL"])
         self.assertEqual(r["matching_distinct_group_labels"],1)
     def test_platform_and_runtime_scopes_not_mixed(self):
         self.assertEqual(self.one({"platform":"windows"})["reason"],"PLATFORM_MISMATCH")
