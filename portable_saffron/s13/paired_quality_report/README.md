@@ -1,0 +1,4 @@
+# Static paired record quality report
+Run `python3 -B render_quality.py < example.json > report.html`; open the static report. Two clear coverage cards, typed left/right counts, comparison status counts, both-present/observed denominators, exact agreement fraction (No comparison when zero denominator), input and canonical full-detail SHA. No selection of conflict winners, matching inference, imputation, or aggregate score. Full pair detail JSON remains authoritative; use pair_quality.py for raw alternatives.
+
+Standard-library-only, exact pinned #550/#503. Tests `python3 -B test_quality_report.py -v`. Four source-level exact HTML checks incl maximum64 pairs/256 fields, Unicode/CRLF literal labels and empty union, no external content/active script. Amber conflict counts are explicitly labeled. Responsive card CSS and labeled local scroll table are static declarations; actual viewport, keyboard, printing, accessibility certification and installed host not measured.
