@@ -1,0 +1,307 @@
+{
+  "source_commit": "e130e65125ef5354dd0a926957f8e89e8e8628b4",
+  "source_sha256": "69caf3afc9a1f9d3a0055797ef1fc76c8c265ed446baf470afc44f7fda2dd11b",
+  "artifact_sha256": {
+    "example.html": "3b117ba99b2e2674f68652a6ae7ecc42c90e7b88c8bcf57dbe6c9a85406aefdf",
+    "example.txt": "b1839dc3f34971af869a374ff3426861b35c5ba80aece5779557c574127156dd",
+    "example.expected.json": "5e8668c1461e8cef5101b468ee7a89e0631a0023c8442977c92559ab043f198e"
+  },
+  "python": "3.12.16",
+  "heading_order": [
+    [
+      "h1",
+      "Synthetic <script> & charts"
+    ],
+    [
+      "h2",
+      "UTC grid observations"
+    ],
+    [
+      "h2",
+      "Declared duration and capacity"
+    ]
+  ],
+  "tables": [
+    {
+      "caption": "Exact UTC observation counts",
+      "rows": [
+        [
+          "Measure",
+          "Grid points"
+        ],
+        [
+          "Expected",
+          "3"
+        ],
+        [
+          "Union",
+          "2"
+        ],
+        [
+          "Common",
+          "1"
+        ],
+        [
+          "Uncovered",
+          "1"
+        ]
+      ],
+      "matched_text_block": true
+    },
+    {
+      "caption": "Per-source counts (duplicates and off-grid/outside are observations)",
+      "rows": [
+        [
+          "Source",
+          "Observed",
+          "Missing",
+          "Exclusive",
+          "Duplicates",
+          "Off-grid",
+          "Outside"
+        ],
+        [
+          "\"<img onerror=x>\"",
+          "2",
+          "1",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "\"B\"",
+          "1",
+          "2",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "matched_text_block": true
+    },
+    {
+      "caption": "Pairwise intersection",
+      "rows": [
+        [
+          "Left source",
+          "Right source",
+          "Grid points"
+        ],
+        [
+          "\"<img onerror=x>\"",
+          "\"B\"",
+          "1"
+        ]
+      ],
+      "matched_text_block": true
+    },
+    {
+      "caption": "Source multiplicity",
+      "rows": [
+        [
+          "Distinct source count",
+          "Grid points"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "1"
+        ]
+      ],
+      "matched_text_block": true
+    },
+    {
+      "caption": "All-source observation gaps",
+      "rows": [
+        [
+          "Start UTC",
+          "End UTC",
+          "Missing grid points"
+        ],
+        [
+          "2026-01-01T00:00:20Z",
+          "2026-01-01T00:00:30Z",
+          "1"
+        ]
+      ],
+      "matched_text_block": true
+    },
+    {
+      "caption": "Declared load duration",
+      "rows": [
+        [
+          "State",
+          "Duration (tick)"
+        ],
+        [
+          "Over",
+          "2"
+        ],
+        [
+          "At",
+          "1"
+        ],
+        [
+          "Under",
+          "1"
+        ],
+        [
+          "Window",
+          "4"
+        ],
+        [
+          "Idle",
+          "1"
+        ],
+        [
+          "Empty",
+          "1"
+        ],
+        [
+          "Zero weight only",
+          "0"
+        ]
+      ],
+      "matched_text_block": true
+    },
+    {
+      "caption": "Declared demand and capacity unit-time",
+      "rows": [
+        [
+          "Measure",
+          "toy-unit \u00d7 tick"
+        ],
+        [
+          "Capacity",
+          "8"
+        ],
+        [
+          "Demand inside",
+          "8"
+        ],
+        [
+          "Demand outside",
+          "0"
+        ],
+        [
+          "Demand raw",
+          "8"
+        ],
+        [
+          "Overload",
+          "2"
+        ],
+        [
+          "Unused capacity",
+          "2"
+        ]
+      ],
+      "matched_text_block": true
+    },
+    {
+      "caption": "Declared capacity and peak",
+      "rows": [
+        [
+          "Measure",
+          "toy-unit"
+        ],
+        [
+          "Declared capacity",
+          "2"
+        ],
+        [
+          "Peak supplied load",
+          "3"
+        ]
+      ],
+      "matched_text_block": true
+    }
+  ],
+  "svg_geometry": [
+    {
+      "title": "UTC grid point counts",
+      "labels": [
+        "Expected",
+        "3 / 3",
+        "Union",
+        "2 / 3",
+        "Common",
+        "1 / 3",
+        "Uncovered",
+        "1 / 3"
+      ],
+      "bar_widths": [
+        295,
+        196,
+        98,
+        98
+      ],
+      "expected": [
+        [
+          "Expected",
+          3,
+          3
+        ],
+        [
+          "Union",
+          2,
+          3
+        ],
+        [
+          "Common",
+          1,
+          3
+        ],
+        [
+          "Uncovered",
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "title": "Declared load duration",
+      "labels": [
+        "Over",
+        "2 / 4",
+        "At",
+        "1 / 4",
+        "Under",
+        "1 / 4"
+      ],
+      "bar_widths": [
+        147,
+        73,
+        73
+      ],
+      "expected": [
+        [
+          "Over",
+          2,
+          4
+        ],
+        [
+          "At",
+          1,
+          4
+        ],
+        [
+          "Under",
+          1,
+          4
+        ]
+      ]
+    }
+  ],
+  "negative_control": "Truncated plaintext loses final table block; detected.",
+  "scope": "Actual independent static extraction of checked-in sample outputs, not repeat rendering or browser/accessibility certification. No source dependency executed."
+}
