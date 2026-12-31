@@ -1,0 +1,2 @@
+# Handoff
+AQ03-V2 byte custody increment, issue #1 claim 8244450728. Parent #91 head 768c8e2af05d89dfc20d2bbcb48ac98678327ee1; inspected main b5a2ec877391b710e84a3487b6f91e3673b2d107. New byte_custody directory only; preserve original source and receipt audit. Verify SHA256SUMS and run README tests; EXAMPLES.json contains only synthetic fixture bytes encoded as base64, explicit args, outputs and exit statuses. Recheck exact remote bytes. No integration, registry or deployment.
