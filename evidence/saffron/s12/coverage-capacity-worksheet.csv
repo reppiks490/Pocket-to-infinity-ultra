@@ -1,0 +1,10 @@
+metric,value,definition
+horizon_days,6,sum segment days
+covered_days,4,sum days with active IDs
+overlap_days,1,sum days with two or more IDs
+uncovered_days,2,horizon minus covered
+assignment_days,5,sum segment days times active ID count
+mean_active_all_days,5/6,assignment days divided by horizon days
+mean_active_covered_days,5/4,assignment days divided by covered days; blank if zero
+assignment_days_a,3,sum days active for ID
+assignment_days_b,2,sum days active for ID
