@@ -1,0 +1,2 @@
+# Handoff
+AQ07 V3-C claim #1 8254667668. Main 68e2d01c6b83d4d72a7ea6c371ce943fd99c47b9; #118 exact parent aabe4cb05093862c64021d0a4ce6c8f5084a6681. Prior V3-A/B unchanged. Fixed own B source copy heldout_pinned.py SHA c9f10464dff26a00c48260ace364f295ae3eddc5f7bc18a708cdea38700475c4; runtime original B once, profile reweight only. Clean extract and run README commands, compare sample output. Typed receipt not general claim about profile likelihood or alternative policies. No registry/deploy.
