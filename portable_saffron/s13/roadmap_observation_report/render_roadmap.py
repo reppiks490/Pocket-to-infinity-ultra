@@ -1,0 +1,21 @@
+"""Static roadmap observation report; no actual calendar or measured completion."""
+import hashlib,html,json,sys
+from pathlib import Path
+from roadmap_observation import observe,STATES
+PIN="bdaca2cf7c902d1601dafd4c8abea093085a4745c38ddd54c399de84bd315979"
+def render(a):
+    if hashlib.sha256(Path(__file__).with_name("roadmap_observation.py").read_bytes()).hexdigest()!=PIN:raise ValueError("observation source mismatch")
+    r=observe(a);s=r["summary"]
+    digest=hashlib.sha256(json.dumps(r,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+    def esc(v):return html.escape("—" if v is None else str(v),quote=True)
+    def table(id,title,headers,rows):
+        body=[]
+        for row in rows:
+            body.append("<tr>"+"".join('<td'+(' class="'+v+'"' if type(v) is str and v in STATES else '')+'>'+esc(v)+'</td>' for v in row)+"</tr>")
+        return '<section><h2>'+esc(title)+'</h2><div class="scroll"><table id="'+id+'"><thead><tr>'+''.join('<th scope="col">'+esc(h)+'</th>' for h in headers)+'</tr></thead><tbody>'+''.join(body)+'</tbody></table></div></section>'
+    cards=[("Task coverage",s["coverage_fraction"]),("All planned days",s["planned_days_all"]),("Matched planned days",s["planned_days_matched"]),("Reported effort days",s["reported_days"])]
+    keys=["id","title","owner","planned_start","planned_finish","planned_days","model_wait_days","state","reported_days","variance_days"]
+    fields=["tasks","observed_tasks","coverage_fraction","planned_days_all","planned_days_matched","reported_days","variance_days"]
+    groups=[[g["owner_key"],*[g["summary"][k] for k in fields]] for g in r["owner_groups"]]
+    return '<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roadmap observation coverage</title><style>body{margin:0;background:#eef3f7;color:#172537;font:16px/1.5 system-ui,sans-serif}main{max-width:76rem;margin:auto;padding:1rem}header,article,section{background:#fff;border:1px solid #b6c3d0;border-radius:.5rem;padding:1rem;margin-bottom:1rem}h1{margin:.1rem 0;font-size:1.8rem;overflow-wrap:anywhere;white-space:pre-wrap}h2{font-size:1.15rem;margin:0 0 .5rem}article h2{font-size:1rem}strong{font-size:1.25rem}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.6rem}.scroll{overflow:auto}table{border-collapse:collapse;min-width:44rem;width:100%;table-layout:auto}th,td{text-align:left;padding:.5rem;border-bottom:1px solid #ccd4dd;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}th{background:#dbe6f0}code{overflow-wrap:anywhere;color:#174770}.warning,.not_supplied,.missing_value,.reported_null,.invalid{color:#80500e;font-weight:bold}.recorded_zero,.recorded_positive{color:#145d41;font-weight:bold}.not_ready{color:#495c6d;font-weight:bold}</style><main><header><h1>Roadmap observation coverage</h1><p class="warning">Modeled dates and caller-reported effort, not actual completion. Missing reports are not zero.</p><p>Canonical diagnostic SHA-256: <code>'+digest+'</code></p><p>Modeled plan SHA-256: <code>'+esc(r["modeled_plan_sha256"])+'</code></p></header><div class="cards">'+''.join('<article><h2>'+esc(k)+'</h2><strong>'+esc(v)+'</strong></article>' for k,v in cards)+'</div><p>Matched observed effort variance: <strong>'+esc(s["variance_days"])+'</strong>. Model workdays '+esc(r["modeled_workdays"])+'; modeled lower bound '+esc(r["modeled_lower_bound_days"])+'. No elapsed-time or optimization claim.</p>'+table("states","Report state counts",["State","Tasks"],[[k,s["states"][k]] for k in STATES])+table("groups","Planning label groups",["Owner key","Tasks","Observed","Coverage","All planned","Matched planned","Reported","Variance"],groups)+table("tasks","Modeled task and effort observations",["ID","Title","Owner","Model start","Model finish","Planned days","Model wait","State","Reported days","Variance"],[[t[k] for k in keys] for t in r["tasks"]])+'<p>Original diagnostic JSON and typed CSV remain authoritative. No live calendar, actual completion, browser viewport or installed host verified.</p></main></html>\n'
+if __name__=="__main__":sys.stdout.buffer.write(render(json.load(sys.stdin)).encode("utf-8"))
