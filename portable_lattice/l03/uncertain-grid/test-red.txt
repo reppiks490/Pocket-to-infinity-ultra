@@ -1,0 +1,73 @@
+FFFE
+======================================================================
+ERROR: test_zero_width_rejected (__main__.Test.test_zero_width_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-a-20261231/portable_lattice/l03/uncertain-grid/test_uncertain_grid.py", line 47, in test_zero_width_rejected
+    def test_zero_width_rejected(self):self.reject(request([(2,2)]))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-a-20261231/portable_lattice/l03/uncertain-grid/test_uncertain_grid.py", line 27, in reject
+    q=call(r,raw);self.assertEqual(q.returncode,2,q.stderr.decode());self.assertEqual(q.stdout,b"");self.assertEqual(json.loads(q.stderr)["error"],"INVALID_INPUT")
+                                                                                                                     ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_hall_bottleneck (__main__.Test.test_hall_bottleneck)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-a-20261231/portable_lattice/l03/uncertain-grid/test_uncertain_grid.py", line 41, in test_hall_bottleneck
+    def test_hall_bottleneck(self):self.assert_oracle([(0,1),(0,1),(0,1),(1,4)],4,1)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-a-20261231/portable_lattice/l03/uncertain-grid/test_uncertain_grid.py", line 29, in assert_oracle
+    x=self.run_ok(request(ranges,n,step));edges,k,statuses=oracle(ranges,n,step)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-a-20261231/portable_lattice/l03/uncertain-grid/test_uncertain_grid.py", line 25, in run_ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-a-20261231/portable_lattice/l03/uncertain-grid/uncertain_grid.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_multiple_optima (__main__.Test.test_multiple_optima)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-a-20261231/portable_lattice/l03/uncertain-grid/test_uncertain_grid.py", line 42, in test_multiple_optima
+    def test_multiple_optima(self):self.assert_oracle([(0,3)],4,1)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-a-20261231/portable_lattice/l03/uncertain-grid/test_uncertain_grid.py", line 29, in assert_oracle
+    x=self.run_ok(request(ranges,n,step));edges,k,statuses=oracle(ranges,n,step)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-a-20261231/portable_lattice/l03/uncertain-grid/test_uncertain_grid.py", line 25, in run_ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-a-20261231/portable_lattice/l03/uncertain-grid/uncertain_grid.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_excluded_endpoint (__main__.Test.test_excluded_endpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-a-20261231/portable_lattice/l03/uncertain-grid/test_uncertain_grid.py", line 43, in test_excluded_endpoint
+    def test_excluded_endpoint(self):self.assert_oracle([(0,2),(2,4),(4,6)],4,2)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-a-20261231/portable_lattice/l03/uncertain-grid/test_uncertain_grid.py", line 29, in assert_oracle
+    x=self.run_ok(request(ranges,n,step));edges,k,statuses=oracle(ranges,n,step)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-a-20261231/portable_lattice/l03/uncertain-grid/test_uncertain_grid.py", line 25, in run_ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-a-20261231/portable_lattice/l03/uncertain-grid/uncertain_grid.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.090s
+
+FAILED (failures=3, errors=1)
