@@ -1,0 +1,403 @@
+{
+  "cases": [
+    {
+      "actual": [
+        {
+          "event": "online",
+          "identity": "A",
+          "missing_date_count": 0,
+          "possible_intersection": [
+            "2026-02-10",
+            "2026-02-10"
+          ],
+          "sources": [
+            "a",
+            "b"
+          ],
+          "state": "overlap",
+          "verified_publication_date": null
+        },
+        {
+          "event": "print",
+          "identity": "A",
+          "missing_date_count": 0,
+          "possible_intersection": [
+            "2026-03-01",
+            "2026-03-31"
+          ],
+          "sources": [
+            "b"
+          ],
+          "state": "single_dated_claim",
+          "verified_publication_date": null
+        },
+        {
+          "event": "online",
+          "identity": "B",
+          "missing_date_count": 1,
+          "possible_intersection": null,
+          "sources": [
+            "b"
+          ],
+          "state": "no_dated_claims",
+          "verified_publication_date": null
+        },
+        {
+          "event": "print",
+          "identity": "B",
+          "missing_date_count": 1,
+          "possible_intersection": null,
+          "sources": [
+            "b"
+          ],
+          "state": "no_dated_claims",
+          "verified_publication_date": null
+        }
+      ],
+      "expected": [
+        {
+          "event": "online",
+          "identity": "A",
+          "missing_date_count": 0,
+          "possible_intersection": [
+            "2026-02-10",
+            "2026-02-10"
+          ],
+          "sources": [
+            "a",
+            "b"
+          ],
+          "state": "overlap",
+          "verified_publication_date": null
+        },
+        {
+          "event": "print",
+          "identity": "A",
+          "missing_date_count": 0,
+          "possible_intersection": [
+            "2026-03-01",
+            "2026-03-31"
+          ],
+          "sources": [
+            "b"
+          ],
+          "state": "single_dated_claim",
+          "verified_publication_date": null
+        },
+        {
+          "event": "online",
+          "identity": "B",
+          "missing_date_count": 1,
+          "possible_intersection": null,
+          "sources": [
+            "b"
+          ],
+          "state": "no_dated_claims",
+          "verified_publication_date": null
+        },
+        {
+          "event": "print",
+          "identity": "B",
+          "missing_date_count": 1,
+          "possible_intersection": null,
+          "sources": [
+            "b"
+          ],
+          "state": "no_dated_claims",
+          "verified_publication_date": null
+        }
+      ],
+      "id": "source-event-identity",
+      "input": {
+        "claims": [
+          {
+            "date": "2026-02",
+            "event": "online",
+            "identity": "A",
+            "source": "b"
+          },
+          {
+            "date": "2026-03",
+            "event": "print",
+            "identity": "A",
+            "source": "b"
+          },
+          {
+            "date": "2026-02-10",
+            "event": "online",
+            "identity": "A",
+            "source": "a"
+          },
+          {
+            "date": null,
+            "event": "online",
+            "identity": "B",
+            "source": "b"
+          },
+          {
+            "date": null,
+            "event": "print",
+            "identity": "B",
+            "source": "b"
+          }
+        ]
+      },
+      "literal_date_retained": true,
+      "order_independent": true,
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "event": "print",
+          "identity": "C",
+          "missing_date_count": 1,
+          "possible_intersection": null,
+          "sources": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "state": "disjoint",
+          "verified_publication_date": null
+        }
+      ],
+      "expected": [
+        {
+          "event": "print",
+          "identity": "C",
+          "missing_date_count": 1,
+          "possible_intersection": null,
+          "sources": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "state": "disjoint",
+          "verified_publication_date": null
+        }
+      ],
+      "id": "majority-not-truth",
+      "input": {
+        "claims": [
+          {
+            "date": "2026-02-10",
+            "event": "print",
+            "identity": "C",
+            "source": "a"
+          },
+          {
+            "date": "2026-02-10",
+            "event": "print",
+            "identity": "C",
+            "source": "b"
+          },
+          {
+            "date": "2026-02-11",
+            "event": "print",
+            "identity": "C",
+            "source": "c"
+          },
+          {
+            "date": null,
+            "event": "print",
+            "identity": "C",
+            "source": "d"
+          }
+        ]
+      },
+      "literal_date_retained": true,
+      "order_independent": true,
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "event": "print",
+          "identity": "X",
+          "missing_date_count": 1,
+          "possible_intersection": [
+            "2026-01-01",
+            "2026-12-31"
+          ],
+          "sources": [
+            "Source",
+            "source",
+            "source "
+          ],
+          "state": "same_interval",
+          "verified_publication_date": null
+        }
+      ],
+      "expected": [
+        {
+          "event": "print",
+          "identity": "X",
+          "missing_date_count": 1,
+          "possible_intersection": [
+            "2026-01-01",
+            "2026-12-31"
+          ],
+          "sources": [
+            "Source",
+            "source",
+            "source "
+          ],
+          "state": "same_interval",
+          "verified_publication_date": null
+        }
+      ],
+      "id": "literal-source-labels",
+      "input": {
+        "claims": [
+          {
+            "date": "2026",
+            "event": "print",
+            "identity": "X",
+            "source": "Source"
+          },
+          {
+            "date": "2026",
+            "event": "print",
+            "identity": "X",
+            "source": "source"
+          },
+          {
+            "date": null,
+            "event": "print",
+            "identity": "X",
+            "source": "source "
+          }
+        ]
+      },
+      "literal_date_retained": true,
+      "order_independent": true,
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "event": "print",
+          "identity": "D",
+          "missing_date_count": 1,
+          "possible_intersection": [
+            "2026-02-01",
+            "2026-02-28"
+          ],
+          "sources": [
+            "a",
+            "b"
+          ],
+          "state": "single_dated_claim",
+          "verified_publication_date": null
+        }
+      ],
+      "expected": [
+        {
+          "event": "print",
+          "identity": "D",
+          "missing_date_count": 1,
+          "possible_intersection": [
+            "2026-02-01",
+            "2026-02-28"
+          ],
+          "sources": [
+            "a",
+            "b"
+          ],
+          "state": "single_dated_claim",
+          "verified_publication_date": null
+        }
+      ],
+      "id": "missing-not-vote",
+      "input": {
+        "claims": [
+          {
+            "date": "2026-02",
+            "event": "print",
+            "identity": "D",
+            "source": "a"
+          },
+          {
+            "date": null,
+            "event": "print",
+            "identity": "D",
+            "source": "b"
+          }
+        ]
+      },
+      "literal_date_retained": true,
+      "order_independent": true,
+      "status": "PASS"
+    },
+    {
+      "actual": "duplicate source claim",
+      "expected": "duplicate source claim",
+      "id": "duplicate-null-and-dated",
+      "input": {
+        "claims": [
+          {
+            "date": null,
+            "event": "online",
+            "identity": "A",
+            "source": "s"
+          },
+          {
+            "date": "2026",
+            "event": "online",
+            "identity": "A",
+            "source": "s"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "duplicate source claim",
+      "expected": "duplicate source claim",
+      "id": "duplicate-different-precision",
+      "input": {
+        "claims": [
+          {
+            "date": "2026",
+            "event": "online",
+            "identity": "A",
+            "source": "s"
+          },
+          {
+            "date": "2026-02",
+            "event": "online",
+            "identity": "A",
+            "source": "s"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "invalid claim",
+      "expected": "invalid claim",
+      "id": "missing-date-field",
+      "input": {
+        "claims": [
+          {
+            "event": "online",
+            "identity": "A",
+            "source": "s"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "countercontrols": {
+    "majority_as_verified_date": "DETECTED",
+    "normalize_source_labels": "DETECTED"
+  },
+  "python": "3.12.16",
+  "scope": "supplied metadata only, no actual publication truth, freshness or external source authentication",
+  "source_pin": "db0b6da960390bb640a1d09b0a73bb60f70e61ae",
+  "source_sha256": "d656f4d5c1cc3443adeced5f284f962520140868bf01f053d60f6d96fc7120f1"
+}
