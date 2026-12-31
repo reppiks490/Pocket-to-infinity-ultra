@@ -1,9 +1,18 @@
-"""Seventy-five local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Eighty local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "booklet_coverage.py": "7690794923dbd9edb9f7c30b40864e7f3a41bd608778f0e7451a51dc27d7dcb1",
+ "contracts.py": "3032f3aae52274a16af1a14d2009f7df6a144a9f7e77ffa30b8523f4c5bac1ac",
+ "paired.py": "b109113263ba8f47fa1e96142ce0a98a070d2984037b218f66ca3aaf04f1f6ff",
+ "roadmap.py": "52892678a7896403e8239cd9942dd83c19b0cabf93a78ba0c787201d5836d9d4",
+ "study_evidence.py": "f686be0f34fa3fbc8d6c4a559a783e3eb735712e8d8ed71be92bd8edcbf49f9d",
+ "study_model.py": "f2abfd354fa2ed2219eb2c2c552777f39f554655fda882ae27745ea8a7e6814a",
+ "deliver.py": "1e6abfe8482592252f8fad945273d20d2debaa92bc8ea2dedbf542ff20ff8fc5",
+ "report.css": "218d386611e81a4c24be8d6b7244d6f34f3edde4db530c8e413d5541c4913cd3",
+
  "tag_coverage.py": "ef88dc7010841ca71734f9613b09f9a21e980d4288f01ea9b416314d77b19f06",
  "tag_coverage_csv.py": "98cc871f69cc29e99a10b841c8d0a14b3a2712822d46d67d65588aa1b76e5083",
  "anchored_tag_index.py": "867817eba151d882fc1b96491f62c75a116d65a6eb42012cd6de40f957f017eb",
@@ -84,6 +93,13 @@ def verify_sources():
    raise ValueError("Reviewed source mismatch")
 verify_sources()
 sys.path.insert(0,str(HERE))
+from booklet_coverage import cover as booklet_cover
+from paired import analyze as paired_analyze
+from roadmap import schedule as owner_schedule, gantt as owner_gantt, drawio as owner_drawio
+from study_evidence import audit as study_audit
+from study_model import assess as study_assess
+from deliver import html as study_html, review as study_review
+from contracts import SPEC as study_spec, PAIR as study_pair, EVIDENCE as study_evidence_schema, PLAN as study_plan_schema, obj as study_obj
 from tag_coverage import cover as tag_cover
 from tag_coverage_csv import export_csv as tag_export, verify_csv as tag_verify
 from anchored_tag_index import index as tag_index
@@ -156,6 +172,19 @@ from direct_adapters import rational_influence as rational_inf_eval, capacity_wo
 def bounded_coverage_result(r):
  if len(emit(r).encode("utf8"))>524288:raise ValueError("Coverage result exceeds 512 KiB encoded JSON bound")
  return r
+def study_pairs(a):
+ if set(a)!={"rows"}:raise ValueError("Expected matched rows")
+ return bounded_coverage_result(paired_analyze(a["rows"]))
+def study_literal_evidence(a):
+ if set(a)!={"sources","claims"}:raise ValueError("Expected supplied pages and claims")
+ return bounded_coverage_result({"evidence":study_audit(a["sources"],a["claims"]),"scope":"Literal supplied-source checks only; source authority and interpretation not verified."})
+def study_owner_schedule(a):
+ plan=owner_schedule(a)
+ return bounded_coverage_result({"schedule":plan,"svg":owner_gantt(plan).decode("utf8"),"drawio":owner_drawio(plan).decode("utf8"),"scope":"One owner per workday; feasible heuristic, not guaranteed optimal or external calendar action."})
+def study_assess_report(a):
+ model=study_assess(a)
+ return bounded_coverage_result({"study":model,"html":study_html(model).decode("utf8"),"review_markdown":study_review(model).decode("utf8"),"scope":"Descriptive supplied synthetic or ordinary data only; not an automatic release, financial, medical or safety decision."})
+def booklet_coverage(a):return bounded_coverage_result(booklet_cover(a))
 def tag_coverage(a):return bounded_coverage_result(tag_cover(a))
 def tag_coverage_csv(a):
  out=tag_export(a);raw=out.encode("utf8")
@@ -367,6 +396,11 @@ OPS={
  "doc.logical_booklet_sheet_plan":(booklet_plan,"Create an original logical left-bound booklet placement plan with editable CSV and static HTML; no physical print settings.",obj({"title":{"type":"string","maxLength":120},"pages":{"type":"integer","minimum":1,"maximum":256}})),
  "text.literal_tag_coverage":(tag_coverage,"Create a bounded coverage matrix of caller-supplied literal tag anchors; zero means no supplied anchor, not topic absence.",obj({"notes":array(anchored_note,1,64)})),
  "data.literal_tag_coverage_csv":(tag_coverage_csv,"Generate and verify bounded inert long-form tag coverage CSV; refuse outputs exceeding 512 KiB rather than truncate.",obj({"notes":array(anchored_note,1,64)})),
+ "study.paired_measurements":(study_pairs,"Compare supplied matched ordinary measurements; descriptive paired statistics, exact sign probability, sensitivity and explicit assumptions.",study_obj({"rows":array(study_pair,2,500)})),
+ "study.literal_page_evidence":(study_literal_evidence,"Match caller-supplied quotations to pages and locate ambiguity and literal ratios; no verification of source authority.",study_obj(study_evidence_schema)),
+ "study.owner_workday_schedule":(study_owner_schedule,"Plan supplied ordinary project tasks with owner availability and holidays, generating a static SVG and editable draw.io XML.",study_plan_schema),
+ "study.assess_report":(study_assess_report,"Build a static offline matched-study HTML and Markdown review, with optional supplied citations and owner-constrained plan; no autonomous decisions.",study_spec),
+ "doc.logical_booklet_coverage":(booklet_coverage,"Annotate a logical booklet sheet plan with exact supplied text digests, missing, null, empty, whitespace and original-page coverage; not physical PDF or print.",obj({"title":{"type":"string","maxLength":120},"pages":{"type":"integer","minimum":1,"maximum":256},"records":array(obj({"page":{"type":"integer","minimum":1,"maximum":256},"text":{"type":["string","null"],"maxLength":8192},"sha256":{"type":["string","null"],"maxLength":64}}),0,256)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -399,7 +433,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"18.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"19.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
