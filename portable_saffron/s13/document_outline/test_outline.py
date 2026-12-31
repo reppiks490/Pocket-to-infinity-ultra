@@ -29,4 +29,12 @@ class Outline(unittest.TestCase):
         self.assertEqual(out["headings"][1]["line"],2)
     def test_overlimit(self):
         self.assertEqual(run(b"x"*262145)[0],2)
+    def test_empty_atx_forms(self):
+        status,out=run(b"# Root\n##\n# ###\n## #\n# \t\n")
+        self.assertEqual(status,0)
+        self.assertEqual([(h["line"],h["title"]) for h in out["headings"]],[(1,"Root"),(2,""),(3,""),(4,""),(5,"")])
+        self.assertEqual([x["line"] for x in out["findings"] if x["kind"]=="empty_title"],[2,3,4,5])
+    def test_atx_boundary_controls(self):
+        _,out=run(b"# Report ###\n## A#\n# # #\n#tag\n####### seven\n    # indent\n")
+        self.assertEqual([(h["line"],h["title"]) for h in out["headings"]],[(1,"Report"),(2,"A#"),(3,"#")])
 if __name__=="__main__": unittest.main()
