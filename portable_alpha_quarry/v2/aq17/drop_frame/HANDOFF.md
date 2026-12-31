@@ -1,0 +1,1 @@
+Original #121 head 7dae83d04c38d288acd86cb617f20e3f352362e1 unchanged. Main snapshot daefae5d82e2f06337748607a132e0c2f0482b16, claim #1 comment 8244141854. Additive drop_frame/ only. Integration lead should physically extract and run exact test_drop_frame.py. AQ20 frozen release requires additive revision. No registry or deployment.

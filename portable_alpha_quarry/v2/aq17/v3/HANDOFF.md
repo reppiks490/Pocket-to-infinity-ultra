@@ -1,0 +1,2 @@
+# HANDOFF
+AQ17-V3-A claim #1 8253268278, exact observed main 2e89624e4866a340f5280d220dfc602ffef7d58e, #121 parent f0a800b810d76a3c60316023706f80b21db4860b. Own additive V3 path only. Read README contract and pins. Run `python -B test_clock_sync.py`; compare `python -B clock_sync.py < example.json` bytes to example-output.json. Verify manifest and SHA256SUMS. All inputs synthetic capture/annotation metadata; no actual media, resampling, external actions, registry, merge, or deployment. No overlapping Pepe caption selection or AQ04 measurement support.

@@ -1,0 +1,156 @@
+{
+  "events": [
+    {
+      "clock_id": "a",
+      "event_id": "x",
+      "local_tick": 5
+    },
+    {
+      "clock_id": "b",
+      "event_id": "y",
+      "local_tick": 6
+    },
+    {
+      "clock_id": "a",
+      "event_id": "boundary",
+      "local_tick": 4
+    },
+    {
+      "clock_id": "b",
+      "event_id": "early",
+      "local_tick": 3
+    },
+    {
+      "clock_id": "a",
+      "event_id": "ended",
+      "local_tick": 7
+    }
+  ],
+  "model": {
+    "clocks": [
+      {
+        "epochs": [
+          {
+            "anchors": [
+              {
+                "local": 0,
+                "reference": 0
+              },
+              {
+                "local": 4,
+                "reference": 4
+              }
+            ],
+            "id": "first"
+          },
+          {
+            "anchors": [
+              {
+                "local": 4,
+                "reference": 4
+              },
+              {
+                "local": 8,
+                "reference": 10
+              }
+            ],
+            "id": "second"
+          }
+        ],
+        "id": "a",
+        "segments": [
+          {
+            "end": 7,
+            "id": "s0",
+            "start": 2
+          }
+        ],
+        "timebase": "1/1000"
+      },
+      {
+        "epochs": [
+          {
+            "anchors": [
+              {
+                "local": 0,
+                "reference": 0
+              },
+              {
+                "local": 20,
+                "reference": 20
+              }
+            ],
+            "id": "whole"
+          }
+        ],
+        "id": "b",
+        "segments": [
+          {
+            "end": 9,
+            "id": "s0",
+            "start": 3
+          }
+        ],
+        "timebase": "1/1000"
+      }
+    ],
+    "reference_timebase": "1/1000",
+    "rounding": "nearest_even",
+    "window_end": 20,
+    "window_start": 0
+  },
+  "pairs": [
+    {
+      "expected_offset_ticks": "1/4",
+      "id": "p",
+      "left": {
+        "clock_id": "a",
+        "event_id": "x"
+      },
+      "right": {
+        "clock_id": "b",
+        "event_id": "y"
+      },
+      "tolerance_ticks": "1/4"
+    },
+    {
+      "expected_offset_ticks": "0",
+      "id": "q",
+      "left": {
+        "clock_id": "a",
+        "event_id": "boundary"
+      },
+      "right": {
+        "clock_id": "b",
+        "event_id": "early"
+      },
+      "tolerance_ticks": "0"
+    },
+    {
+      "expected_offset_ticks": "0",
+      "id": "r",
+      "left": {
+        "clock_id": "a",
+        "event_id": "ended"
+      },
+      "right": {
+        "clock_id": "b",
+        "event_id": "y"
+      },
+      "tolerance_ticks": "0"
+    },
+    {
+      "expected_offset_ticks": "0",
+      "id": "s",
+      "left": {
+        "clock_id": "a",
+        "event_id": "missing"
+      },
+      "right": {
+        "clock_id": "b",
+        "event_id": "y"
+      },
+      "tolerance_ticks": "0"
+    }
+  ]
+}
