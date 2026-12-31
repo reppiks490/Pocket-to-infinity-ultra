@@ -1,4 +1,4 @@
-"""Thirty-two local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Forty-one local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, hashlib, json, pathlib, sys
@@ -33,6 +33,15 @@ PINS = {
  "grid_coverage.py": "eaabd97615949c59808ada2d2c5e8a46a05a9d7432e96376df65b6c9d4696868",
  "interval_ledger.py": "8df39a633a64d242854058cd0f004b2c0f708e3bd6f6c40b4a55ea3da1b98309",
  "coverage_report.py": "7bdf83d6b2791b66cba602c417b8636384bf003c0ecfb3c5dcd7edd4d794cced",
+ "rational_polynomial_gcd.py": "62f9c2a9c0d42ce58b15306191a1f4280c45d60c7fad625cdbe7cfc6a13835ae",
+ "business_day_plan.py": "7ae53b0ae490f05b843deb6023115f988a7e3138eac60c57d2eaf3163eae1940",
+ "literal_paste_preview.py": "fc8ee2ec525b1f6cd744a5701b8735536af39463fa60b808a1fc53345679dc22",
+ "silent_edit_cues.py": "8e0c1221522b62e8d092d556620c3e040088f593d910910ceca8855548890ea6",
+ "rename_fields.py": "f2ec22b330df16280b7e5209d97401e46155a6e2f77eaf69425d754d52f2178a",
+ "date_claim_compare.py": "d656f4d5c1cc3443adeced5f284f962520140868bf01f053d60f6d96fc7120f1",
+ "gauge_intervals.py": "260af19fc6e95e03296eed5a808b299b1c2261604b54449bec026386402d7ce5",
+ "revision_anchors.py": "a684b51cafc36fe3625da2f04214640d6d8216c7ae7e18e51c6275d98324acc4",
+ "logical_pages_html.py": "796004edb282b33cee6aedd9c39c089aebc7c9a609d5af4ba53a51506d50c3c4",
 }
 MAX = 1_048_576
 def verify_sources():
@@ -71,6 +80,15 @@ from crosswalk import audit as crosswalk_audit
 from grid_coverage import coverage as grid_coverage
 from interval_ledger import analyze as interval_analysis
 from coverage_report import render as coverage_report
+from rational_polynomial_gcd import gcd_exact as polynomial_gcd
+from business_day_plan import plan as business_plan
+from literal_paste_preview import preview as paste_preview
+from silent_edit_cues import remap as silent_remap
+from rename_fields import rename as field_rename
+from date_claim_compare import reconcile as date_claims
+from gauge_intervals import audit as gauge_audit
+from revision_anchors import reconcile as anchor_reconcile
+from logical_pages_html import render as page_html
 def grid_observations(a):
  if set(a)!={"start","end","step_seconds","observations"}:raise ValueError("Invalid grid")
  return grid_coverage(**a)
@@ -142,6 +160,12 @@ plain_section=obj({"heading":{"type":"string","maxLength":240},"lines":array({"t
 utc_second={"type":"string","maxLength":20,"pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
 endpoint={"type":"integer","minimum":-2147483648,"maximum":2147483647}
 receipt={"type":"object","description":"Exact unmodified receipt from the corresponding fixed local coverage operation."}
+rational_coeff=array({"type":"string","maxLength":9},2,2)
+field_label={"type":"string","maxLength":256}
+bounded_grid=array(array(scalar,1,128),1,256)
+business_date={"type":"string","maxLength":10}
+business_task=obj({"id":{"type":"string","maxLength":48},"days":{"type":"integer","minimum":1,"maximum":3660},"predecessors":array({"type":"string","maxLength":48},0,128)})
+cut=obj({"id":{"type":"string","maxLength":64},"start_ms":{"type":"integer","minimum":0,"maximum":86400000},"end_ms":{"type":"integer","minimum":0,"maximum":86400000}})
 OPS={
  "math.rational_dot_exact":(rational_dot,"Compute an exact bounded fraction dot product.",obj({"left":array(fraction,1,32),"right":array(fraction,1,32)})),
  "data.header_paths":(header_paths,"Preserve literal multi-row header paths and explicit horizontal carry.",obj({"headers":array(array(label,1,64),1,4),"policy":policy})),
@@ -175,6 +199,15 @@ OPS={
  "data.utc_grid_coverage":(grid_observations,"Count supplied UTC observations on an explicit half-open second grid; distinguish missing, duplicate, off-grid and outside.",obj({"start":utc_second,"end":utc_second,"step_seconds":{"type":"integer","minimum":1,"maximum":31622400},"observations":array(utc_second,0,20000)})),
  "data.interval_coverage_ledger":(interval_observations,"Compute exact gap, union and overlap from supplied integer intervals, without external monitoring.",obj({"window":array(endpoint,2,2),"intervals":array(obj({"id":{"type":"string","maxLength":128},"start":endpoint,"end":endpoint}),0,2000)})),
  "doc.coverage_report":(render_coverage,"Reconcile exact UTC grid and interval receipts, then return static HTML and text with hashes. No external completeness claim.",obj({"grid":receipt,"interval":receipt})),
+ "math.rational_polynomial_gcd":(polynomial_gcd,"Find exact rational polynomial common factor and quotient witnesses (ascending coefficients).",obj({"left":array(rational_coeff,1,9),"right":array(rational_coeff,1,9)})),
+ "project.business_day_plan":(business_plan,"Plan precedence-only tasks on supplied working dates and return editable CSV.",obj({"start":business_date,"end":business_date,"workweek":array({"type":"integer","minimum":1,"maximum":7},1,7),"holidays":array(business_date,0,3660),"tasks":array(business_task,1,128)})),
+ "data.literal_paste_preview":(paste_preview,"Preview literal grid replacement after exact expected-cell match; return inverse.",obj({"rows":bounded_grid,"anchor":{"type":"string","maxLength":5},"expected":bounded_grid,"replacement":bounded_grid})),
+ "media.silent_edit_cues":(silent_remap,"Map supplied silent cue metadata through explicitly selected reordered source clips.",obj({"clips":array(cut,1,128),"cues":array(obj({**cut["properties"],"text":{"type":"string","maxLength":1024}}),0,512)})),
+ "data.rename_fields_exact":(field_rename,"Simultaneously rename literal scalar fields with inverse mapping; no overwrite.",obj({"rows":array(row,0,1000),"mapping":array(array(field_label,2,2),1,128)})),
+ "research.publication_date_claim_compare":(date_claims,"Compare literal partial date claims by supplied identity/event and preserve uncertainty.",obj({"claims":array(obj({"identity":field_label,"event":field_label,"source":field_label,"date":{"type":["string","null"],"maxLength":10}}),1,1024)})),
+ "science.gauge_increment_ledger":(gauge_audit,"Measure supplied cumulative gauge increments only within valid same-epoch observations.",obj({"samples":array(obj({"second":{"type":"integer","minimum":0,"maximum":315360000},"epoch":{"type":"string","maxLength":64},"cumulative_micrometres":{"type":["integer","null"],"minimum":0,"maximum":1000000000}}),2,4096),"max_gap_seconds":{"type":"integer","minimum":1,"maximum":86400}})),
+ "text.revision_anchors":(anchor_reconcile,"Compare exact prior-revision anchors with supplied current text, retaining ambiguity.",obj({"previous":{"type":"string","maxLength":262144},"current":{"type":"string","maxLength":262144},"previous_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"anchors":array(obj({"id":{"type":"string","maxLength":64},"start":{"type":"integer","minimum":0},"end":{"type":"integer","minimum":1},"quote":{"type":"string","maxLength":4096}}),0,256)})),
+ "doc.logical_pages_html":(page_html,"Render internally consistent logical pagination receipt as static editable HTML; physical fit unverified.",obj({"title":{"type":"string","maxLength":240},"receipt":{"type":"object","description":"Exact output from doc.plain_pages"}})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -207,7 +240,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"7.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"8.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
