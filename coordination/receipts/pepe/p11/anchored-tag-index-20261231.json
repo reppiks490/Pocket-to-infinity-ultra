@@ -1,0 +1,20 @@
+{
+  "mission": "P11",
+  "base": "34d67eeaaba99c89ee174082793cb55ec413f62e",
+  "status": "candidate_pending_independent_review",
+  "operation": "text.anchored_tag_index",
+  "native_inventory_pin": "34d67eeaaba99c89ee174082793cb55ec413f62e",
+  "contract": "Caller supplied topic labels, exact note digest and quote offsets; count distinct note-level cooccurrences, exact source labels, untagged notes; no inferred facts or relationships.",
+  "command": "python -m unittest -v test_anchored_tag_index.py",
+  "tests": {
+    "suites": 3,
+    "independent_note_set_comparisons": 128,
+    "controls": "duplicate tag distinct anchors, Unicode offset, untagged",
+    "refusals": 9
+  },
+  "sha256": {
+    "anchored_tag_index.py": "867817eba151d882fc1b96491f62c75a116d65a6eb42012cd6de40f957f017eb",
+    "test_anchored_tag_index.py": "08f6d80a2c4d92af7180d72fba484f4a1024eaebd34dfc4f1e17ce6eace8c7c4"
+  },
+  "limits": "Synthetic literal notes only. Digest does not establish source truth. No personal profiling, external extraction, or gateway integration."
+}
