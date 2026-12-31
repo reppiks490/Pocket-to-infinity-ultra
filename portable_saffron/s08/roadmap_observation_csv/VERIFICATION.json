@@ -1,0 +1,30 @@
+{
+  "base": "c394f19650776551bfb53dfd4f9033202a6bc549",
+  "commands": [
+    "python3 -m unittest test_roadmap_csv.py",
+    "python3 roadmap_csv.py < example.json | cmp - example.csv"
+  ],
+  "grade": "actual isolated direct standalone",
+  "green": {
+    "columns": 14,
+    "example_replay_exact": true,
+    "group_rows_per_owner": 13,
+    "max_data_rows": 579,
+    "meta_rows": 19,
+    "methods": 3,
+    "refusals": 5,
+    "reverse_exact": true
+  },
+  "python": "3.12.16",
+  "red": "stub 3 failures",
+  "sha256": {
+    "README.md": "d2605c5c927e47b462037e795d19440db7d0216e878e252fc14c48986c99ea15",
+    "example.csv": "9f93771e7bba9de6ffaa056aa99a19fad11e8c6ee7247671da1d75daa7afc9e5",
+    "example.json": "64485d88a875b5e4ad4d24899fa587430c2aacff46425703a745715d59459435",
+    "roadmap.py": "52892678a7896403e8239cd9942dd83c19b0cabf93a78ba0c787201d5836d9d4",
+    "roadmap_csv.py": "97bd419493ab8f5943647d84634e371915c40cfd1204a1fd791f4338fb66a034",
+    "roadmap_observation.py": "bdaca2cf7c902d1601dafd4c8abea093085a4745c38ddd54c399de84bd315979",
+    "test_roadmap_csv.py": "ffb05fe0cb9790a838238d70a18d9fae644aa21d7d310c67efd5db3c1af8934d"
+  },
+  "source_pr": 626
+}
