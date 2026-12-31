@@ -58,22 +58,22 @@ def build(target):
 
 Open **sample/report.html** in a browser. All sample data is synthetic.
 The other editable files are next to the report. From this folder, run
-\`python3 -I -B pocket.py study demo --lite --out quick.zip\` for a new copy.
+`python3 -I -B pocket.py study demo --lite --out quick.zip` for a new copy.
 For native Word and Excel support, see portable_study/requirements.txt.
 
 Start at [the study guide](portable_study/README.md). See portable_study/PROVENANCE.md
 for dependencies, license references, independent verification, and outstanding
 host checks. See portable_study/MEASUREMENTS.md for comparative results.
 
-Initial branch point \`{START}\`
-Integrated main \`{BASE}\`
-Source revision \`{head}\`
-Example ZIP SHA-256 \`{sha256(sample).hexdigest()}\`
+Initial branch point `{START}`
+Integrated main `{BASE}`
+Source revision `{head}`
+Example ZIP SHA-256 `{sha256(sample).hexdigest()}`
 
 CHANGED-FILES.txt and COMMITS.txt describe this PR through the source
 revision. The release ZIP itself and later handoff links are delivered in
 subsequent commits to avoid a self-referential checksum. SHA256SUMS covers
-all other members. From this folder run \`sha256sum -c SHA256SUMS\`.
+all other members. From this folder run `sha256sum -c SHA256SUMS`.
 
 For integration, review PR #61 and bring in the portable_study directory and
 the small pocket.py entrypoint change. This package contains the complete
