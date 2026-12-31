@@ -1,0 +1,54 @@
+{
+  "source_commit": "a95d82db1019157b0c17f49c13caba6b03be8b21",
+  "bridge_sha256": "462e7feb6dc6a3a49d74699e90920bd5d15892d4c66efe5e75178d80fbadbfab",
+  "official_spec": [
+    "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports",
+    "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle",
+    "https://modelcontextprotocol.io/specification/2025-11-25/server/tools"
+  ],
+  "actual": [
+    {
+      "version": "2025-11-25",
+      "negotiated": true,
+      "initialized_notification": true,
+      "ping": true,
+      "list_four": true,
+      "actual_rational_dot": "3/2",
+      "invalid_empty_input_refused": true,
+      "clean_eof": true
+    },
+    {
+      "version": "2025-06-18",
+      "negotiated": true,
+      "initialized_notification": true,
+      "ping": true,
+      "list_four": true,
+      "actual_rational_dot": "3/2",
+      "invalid_empty_input_refused": true,
+      "clean_eof": true
+    },
+    {
+      "version": "2025-03-26",
+      "negotiated": true,
+      "initialized_notification": true,
+      "ping": true,
+      "list_four": true,
+      "actual_rational_dot": "3/2",
+      "invalid_empty_input_refused": true,
+      "clean_eof": true
+    },
+    {
+      "version": "2024-11-05",
+      "negotiated": true,
+      "initialized_notification": true,
+      "ping": true,
+      "list_four": true,
+      "actual_rational_dot": "3/2",
+      "invalid_empty_input_refused": true,
+      "clean_eof": true
+    }
+  ],
+  "scope": "Local controlled client, actual sequential stdio lifecycle. Not full specification conformance or activation inside ChatGPT, Claude or Codex; no remote transport support.",
+  "reproduce": "Place script alongside exact four source files and run Python isolated mode.",
+  "script": "import json,pathlib,subprocess,sys,selectors\np=pathlib.Path(__file__).with_name(\"native_data.py\")\nruns=[]\nfor version in (\"2025-11-25\",\"2025-06-18\",\"2025-03-26\",\"2024-11-05\"):\n    with subprocess.Popen([sys.executable,\"-I\",\"-B\",str(p),\"mcp\"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding=\"utf-8\") as proc:\n        def send(v):\n            proc.stdin.write(json.dumps({\"jsonrpc\":\"2.0\",**v})+\"\\n\");proc.stdin.flush()\n        def read():\n            with selectors.DefaultSelector() as sel:\n                sel.register(proc.stdout,selectors.EVENT_READ)\n                assert sel.select(5),\"response timeout\"\n                return json.loads(proc.stdout.readline())\n        def ask(i,method,params=None):\n            q={\"id\":i,\"method\":method}\n            if params is not None:q[\"params\"]=params\n            send(q);r=read();assert r[\"id\"]==i and r[\"jsonrpc\"]==\"2.0\"\n            return r\n        init=ask(1,\"initialize\",{\"protocolVersion\":version,\"capabilities\":{},\"clientInfo\":{\"name\":\"Pocket-local-check\",\"version\":\"1\"}})\n        assert init[\"result\"][\"protocolVersion\"]==version and init[\"result\"][\"capabilities\"]=={\"tools\":{}}\n        send({\"method\":\"notifications/initialized\"})\n        assert ask(2,\"ping\")[\"result\"]=={}\n        names=[i[\"name\"] for i in ask(3,\"tools/list\")[\"result\"][\"tools\"]]\n        assert set(names)=={\"math.rational_dot_exact\",\"data.header_paths\",\"data.restore_headers\",\"data.observed_schema_drift\"}\n        ans=ask(4,\"tools/call\",{\"name\":\"math.rational_dot_exact\",\"arguments\":{\"left\":[[\"2\",\"3\"]],\"right\":[[\"9\",\"4\"]]}})\n        assert json.loads(ans[\"result\"][\"content\"][0][\"text\"])=={\"numerator\":\"3\",\"denominator\":\"2\",\"terms\":1,\"scope\":\"EXACT_RATIONAL_DOT_PRODUCT\"}\n        refusal=ask(5,\"tools/call\",{\"name\":\"math.rational_dot_exact\",\"arguments\":{\"left\":[],\"right\":[]}})\n        assert refusal[\"error\"][\"code\"]==-32602\n        proc.stdin.close();assert proc.wait(timeout=5)==0\n        assert proc.stdout.read()==\"\" and proc.stderr.read()==\"\"\n        runs.append({\"version\":version,\"initialization\":True,\"notification_no_response\":True,\"ping\":True,\"list\":4,\"real_output\":\"3/2\",\"refused_empty_input\":True,\"clean_eof\":True})\nprint(json.dumps(runs,indent=2))\n"
+}
