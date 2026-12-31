@@ -1,0 +1,104 @@
+{
+  "source_commit": "300f23890226745487e84fbe8cdf1cd8a8d4e66a",
+  "source_path": "portable_alpha_quarry/v2/aq16/sample.html",
+  "source_sha256": "b8b2d2f08e4d830f25134ec7d960690005903689674d6eee16dc410a55c42b0d",
+  "python": "3.12.16",
+  "pairs": [
+    {
+      "id": "body-text",
+      "foreground": "111111",
+      "background": "ffffff",
+      "threshold": 4.5,
+      "ratio": 18.883061,
+      "expected": "meets numerical threshold",
+      "actual": "meets numerical threshold",
+      "source": "color:#111;background:#fff"
+    },
+    {
+      "id": "solid-bar",
+      "foreground": "245b7a",
+      "background": "ffffff",
+      "threshold": 3,
+      "ratio": 7.362025,
+      "expected": "meets numerical threshold",
+      "actual": "meets numerical threshold",
+      "source": "fill=\"#245b7a\""
+    },
+    {
+      "id": "negative-hatch",
+      "foreground": "1b1b1b",
+      "background": "ffffff",
+      "threshold": 3,
+      "ratio": 17.224383,
+      "expected": "meets numerical threshold",
+      "actual": "meets numerical threshold",
+      "source": "stroke=\"#1b1b1b\""
+    },
+    {
+      "id": "zero-marker",
+      "foreground": "222222",
+      "background": "ffffff",
+      "threshold": 3,
+      "ratio": 15.909984,
+      "expected": "meets numerical threshold",
+      "actual": "meets numerical threshold",
+      "source": "fill=\"#222\""
+    },
+    {
+      "id": "table-border",
+      "foreground": "444444",
+      "background": "ffffff",
+      "threshold": 3,
+      "ratio": 9.739769,
+      "expected": "meets numerical threshold",
+      "actual": "meets numerical threshold",
+      "source": "border:1px solid #444"
+    }
+  ],
+  "negative_control": "white/white and #777 on white fail text threshold",
+  "conditional_scaling": [
+    {
+      "viewport": 320,
+      "assumed_rem": 16,
+      "svg_width_upper_bound": 288,
+      "svg_12unit_label_px_upper_bound": 5.4,
+      "svg_13unit_label_px_upper_bound": 5.85
+    },
+    {
+      "viewport": 320,
+      "assumed_rem": 32,
+      "svg_width_upper_bound": 256,
+      "svg_12unit_label_px_upper_bound": 4.8,
+      "svg_13unit_label_px_upper_bound": 5.2
+    },
+    {
+      "viewport": 375,
+      "assumed_rem": 16,
+      "svg_width_upper_bound": 343,
+      "svg_12unit_label_px_upper_bound": 6.43125,
+      "svg_13unit_label_px_upper_bound": 6.9671875
+    },
+    {
+      "viewport": 375,
+      "assumed_rem": 32,
+      "svg_width_upper_bound": 311,
+      "svg_12unit_label_px_upper_bound": 5.83125,
+      "svg_13unit_label_px_upper_bound": 6.3171875
+    },
+    {
+      "viewport": 768,
+      "assumed_rem": 16,
+      "svg_width_upper_bound": 640,
+      "svg_12unit_label_px_upper_bound": 12.0,
+      "svg_13unit_label_px_upper_bound": 13.0
+    },
+    {
+      "viewport": 768,
+      "assumed_rem": 32,
+      "svg_width_upper_bound": 640,
+      "svg_12unit_label_px_upper_bound": 12.0,
+      "svg_13unit_label_px_upper_bound": 13.0
+    }
+  ],
+  "limitations": "Static declared colors only; no pixel sampling, font rendering, zoom, user stylesheet, screen reader or WCAG conformance. 3:1 is numerical graphical contrast comparison, not full necessity determination. SVG text can shrink; table provides exact text alternative."
+}
