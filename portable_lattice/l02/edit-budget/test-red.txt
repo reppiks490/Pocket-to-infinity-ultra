@@ -1,0 +1,20 @@
+F
+======================================================================
+FAIL: test_individual_pairs_but_not_triple (__main__.Budget.test_individual_pairs_but_not_triple)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l02-v3-h-20261231/portable_lattice/l02/edit-budget/test_edit_budget.py", line 89, in test_individual_pairs_but_not_triple
+    x=self.check(q);self.assertEqual(x['global']['joint_budget_count'],0);self.assertEqual(x['global']['individual_budget_counts'],[5,5,5])
+      ^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l02-v3-h-20261231/portable_lattice/l02/edit-budget/test_edit_budget.py", line 77, in check
+    x=get(CLI,q);self.assertEqual(x['obstruction_sha256'],q['obstruction_sha256']);self.assertEqual(x['budgets_sha256'],sha(q['budgets']))
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l02-v3-h-20261231/portable_lattice/l02/edit-budget/test_edit_budget.py", line 17, in get
+    p=run(path,v);assert p.returncode==0 and not p.stderr,(p.returncode,p.stderr);return json.loads(p.stdout)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2, b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l02-v3-h-20261231/portable_lattice/l02/edit-budget/edit_budget.py': [Errno 2] No such file or directory\n")
+
+----------------------------------------------------------------------
+Ran 1 test in 0.515s
+
+FAILED (failures=1)
