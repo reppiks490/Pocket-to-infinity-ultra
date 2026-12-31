@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_same_topology_different_joint_motif (__main__.Test.test_same_topology_different_joint_motif)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l12/paired-trajectory-motifs/test_motifs.py", line 45, in test_same_topology_different_joint_motif
+    x,y=self.check(a),self.check(b);self.assertEqual(x["distribution"][0]["both_count"],0);self.assertEqual(y["distribution"][0]["both_count"],1);self.assertNotIn("PRIVATE_",json.dumps(y))
+        ^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l12/paired-trajectory-motifs/test_motifs.py", line 33, in check
+    p=call(P/"paired_motifs.py",r);self.assertEqual(p.returncode,0,p.stderr);x=json.loads(p.stdout)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"python: can't open file '<extracted-root>/portable_lattice/l12/paired-trajectory-motifs/paired_motifs.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 2.346s
+
+FAILED (failures=1)
