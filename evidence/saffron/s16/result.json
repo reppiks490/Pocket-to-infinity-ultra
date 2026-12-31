@@ -1,0 +1,94 @@
+{
+  "base": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "targetCommit": "34fd8bfae81ca0920e88520ea5771e2483c74c80",
+  "targetBlob": "74b01e5ee8423569306ef7664be66ecccd016dad",
+  "python": "3.12.16",
+  "criterion": "WCAG 2.2 SC 1.4.3 normal text AA 4.5:1, unrounded",
+  "reference": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+  "cases": [
+    {
+      "caseId": "S16-0",
+      "foreground": "#000000",
+      "background": "#ffffff",
+      "ratio": 21.0,
+      "expectedNormalTextAA": true,
+      "actualNormalTextAA": true,
+      "result": "PASS"
+    },
+    {
+      "caseId": "S16-1",
+      "foreground": "#ffffff",
+      "background": "#ffffff",
+      "ratio": 1.0,
+      "expectedNormalTextAA": false,
+      "actualNormalTextAA": false,
+      "result": "PASS"
+    },
+    {
+      "caseId": "S16-2",
+      "foreground": "#777777",
+      "background": "#ffffff",
+      "ratio": 4.478089453577215,
+      "expectedNormalTextAA": false,
+      "actualNormalTextAA": false,
+      "result": "PASS"
+    },
+    {
+      "caseId": "S16-3",
+      "foreground": "#767676",
+      "background": "#ffffff",
+      "ratio": 4.542224959605253,
+      "expectedNormalTextAA": true,
+      "actualNormalTextAA": true,
+      "result": "PASS"
+    },
+    {
+      "caseId": "S16-4",
+      "foreground": "#1f3449",
+      "background": "#ffffff",
+      "ratio": 12.76079332743475,
+      "expectedNormalTextAA": true,
+      "actualNormalTextAA": true,
+      "result": "PASS"
+    },
+    {
+      "caseId": "S16-5",
+      "foreground": "#146b62",
+      "background": "#ffffff",
+      "ratio": 6.345962106888724,
+      "expectedNormalTextAA": true,
+      "actualNormalTextAA": true,
+      "result": "PASS"
+    },
+    {
+      "caseId": "S16-6",
+      "foreground": "#1f3449",
+      "background": "#f2f6f8",
+      "ratio": 11.735808830677854,
+      "expectedNormalTextAA": true,
+      "actualNormalTextAA": true,
+      "result": "PASS"
+    },
+    {
+      "caseId": "S16-7",
+      "foreground": "#146b62",
+      "background": "#f2f6f8",
+      "ratio": 5.836235743514164,
+      "expectedNormalTextAA": true,
+      "actualNormalTextAA": true,
+      "result": "PASS"
+    }
+  ],
+  "passCount": 8,
+  "failCount": 0,
+  "sourceObservations": {
+    "explicitBodyText": true,
+    "explicitBodyBackground": false,
+    "alternatingRowBackground": true,
+    "overflowWrap": true,
+    "reducedMotionRule": false,
+    "hasAnimationDeclaration": false
+  },
+  "limitations": "White background is hypothetical; body background unspecified. Static generated CSS only; no rendered contrast, zoom, focus, accessible names or accessibility conformance claimed.",
+  "roundingCountercontrol": true
+}
