@@ -1,0 +1,48 @@
+{
+  "native_version": "3.0.0",
+  "native_source": "cc78729e3a1dcd5bb3c5c6e78f1748e18c25dcb6",
+  "host": "VS Code Copilot supported local stdio connection",
+  "official_source": "https://code.visualstudio.com/docs/agent-customization/mcp-servers",
+  "source_page_date": "2026-12-15",
+  "scope": "Documented host capability only; existing host access, permissions, runtime and owner trust required. No account or install performed.",
+  "safe_fixed_command": [
+    "<existing approved Python executable>",
+    "-I",
+    "-B",
+    "<verified Pocket source>/native/portable_pepe/native_data/native_data.py",
+    "mcp"
+  ],
+  "preflight": [
+    "Verify source checksums and existing Python 3.10+ runtime",
+    "Run the bundled verification in an isolated approved local environment",
+    "Review the exact stdio command and use the host's normal trust/approval prompts"
+  ],
+  "first_call": {
+    "name": "math.rational_dot_exact",
+    "arguments": {
+      "left": [
+        [
+          "2",
+          "3"
+        ]
+      ],
+      "right": [
+        [
+          "9",
+          "4"
+        ]
+      ]
+    },
+    "expected": {
+      "numerator": "3",
+      "denominator": "2",
+      "terms": 1,
+      "scope": "EXACT_RATIONAL_DOT_PRODUCT"
+    }
+  },
+  "actual_evidence": "The fixed local stdio kit passed direct transport testing in PR242, but not from an installed VS Code session.",
+  "status": "documented compatibility; installed-host activation unverified",
+  "limits": [
+    "Do not infer free-tier compatibility, bypass usage limits, auto-install tools, change settings or expose a remote server."
+  ]
+}
