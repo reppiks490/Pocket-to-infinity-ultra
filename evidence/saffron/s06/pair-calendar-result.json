@@ -1,0 +1,710 @@
+{
+  "grade": "actual isolated",
+  "source": {
+    "path": "portable_alpha_quarry/v2/aq13/noaa_tide_pair/tide_pair.py",
+    "ref": "8e2d48777381fa5dc2c4cf44fe44969db477a299",
+    "sha256": "c09236b9e60ee30bb054bdb683db9097648a264ce62d5b663685fb31ea893797"
+  },
+  "python": "3.12.16",
+  "command": "python3 -B verify-pair-calendar.py > pair-calendar-result.json",
+  "cases": [
+    {
+      "id": "nonleap-century",
+      "input": {
+        "observed": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "1900-02-28 23:54",
+            "window_end": "1900-03-01 00:06",
+            "product": "water_level"
+          },
+          "response": {
+            "data": [
+              {
+                "t": "1900-03-01 00:06",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              },
+              {
+                "t": "1900-03-01 00:00",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              },
+              {
+                "t": "1900-02-28 23:54",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              }
+            ]
+          }
+        },
+        "predicted": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "1900-02-28 23:54",
+            "window_end": "1900-03-01 00:06",
+            "product": "predictions"
+          },
+          "response": {
+            "predictions": [
+              {
+                "t": "1900-03-01 00:06",
+                "v": "1"
+              },
+              {
+                "t": "1900-03-01 00:00",
+                "v": "1"
+              },
+              {
+                "t": "1900-02-28 23:54",
+                "v": "1"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "start": "1900-02-28T23:54Z",
+        "end_exclusive": "1900-03-01T00:06Z",
+        "matches": [
+          "1900-02-28T23:54Z",
+          "1900-03-01T00:00Z"
+        ],
+        "observed_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "predicted_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "matched": 2,
+        "bias": "0/1",
+        "mae": "0/1"
+      },
+      "actual": {
+        "start": "1900-02-28T23:54Z",
+        "end_exclusive": "1900-03-01T00:06Z",
+        "matches": [
+          "1900-02-28T23:54Z",
+          "1900-03-01T00:00Z"
+        ],
+        "observed_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "predicted_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "matched": 2,
+        "bias": "0/1",
+        "mae": "0/1"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "leap-century-enter",
+      "input": {
+        "observed": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "2000-02-28 23:54",
+            "window_end": "2000-02-29 00:06",
+            "product": "water_level"
+          },
+          "response": {
+            "data": [
+              {
+                "t": "2000-02-29 00:06",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              },
+              {
+                "t": "2000-02-29 00:00",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              },
+              {
+                "t": "2000-02-28 23:54",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              }
+            ]
+          }
+        },
+        "predicted": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "2000-02-28 23:54",
+            "window_end": "2000-02-29 00:06",
+            "product": "predictions"
+          },
+          "response": {
+            "predictions": [
+              {
+                "t": "2000-02-29 00:06",
+                "v": "1"
+              },
+              {
+                "t": "2000-02-29 00:00",
+                "v": "1"
+              },
+              {
+                "t": "2000-02-28 23:54",
+                "v": "1"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "start": "2000-02-28T23:54Z",
+        "end_exclusive": "2000-02-29T00:06Z",
+        "matches": [
+          "2000-02-28T23:54Z",
+          "2000-02-29T00:00Z"
+        ],
+        "observed_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "predicted_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "matched": 2,
+        "bias": "0/1",
+        "mae": "0/1"
+      },
+      "actual": {
+        "start": "2000-02-28T23:54Z",
+        "end_exclusive": "2000-02-29T00:06Z",
+        "matches": [
+          "2000-02-28T23:54Z",
+          "2000-02-29T00:00Z"
+        ],
+        "observed_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "predicted_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "matched": 2,
+        "bias": "0/1",
+        "mae": "0/1"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "leap-century-exit",
+      "input": {
+        "observed": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "2000-02-29 23:54",
+            "window_end": "2000-03-01 00:06",
+            "product": "water_level"
+          },
+          "response": {
+            "data": [
+              {
+                "t": "2000-03-01 00:06",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              },
+              {
+                "t": "2000-03-01 00:00",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              },
+              {
+                "t": "2000-02-29 23:54",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              }
+            ]
+          }
+        },
+        "predicted": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "2000-02-29 23:54",
+            "window_end": "2000-03-01 00:06",
+            "product": "predictions"
+          },
+          "response": {
+            "predictions": [
+              {
+                "t": "2000-03-01 00:06",
+                "v": "1"
+              },
+              {
+                "t": "2000-03-01 00:00",
+                "v": "1"
+              },
+              {
+                "t": "2000-02-29 23:54",
+                "v": "1"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "start": "2000-02-29T23:54Z",
+        "end_exclusive": "2000-03-01T00:06Z",
+        "matches": [
+          "2000-02-29T23:54Z",
+          "2000-03-01T00:00Z"
+        ],
+        "observed_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "predicted_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "matched": 2,
+        "bias": "0/1",
+        "mae": "0/1"
+      },
+      "actual": {
+        "start": "2000-02-29T23:54Z",
+        "end_exclusive": "2000-03-01T00:06Z",
+        "matches": [
+          "2000-02-29T23:54Z",
+          "2000-03-01T00:00Z"
+        ],
+        "observed_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "predicted_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "matched": 2,
+        "bias": "0/1",
+        "mae": "0/1"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "nonleap-2100",
+      "input": {
+        "observed": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "2100-02-28 23:54",
+            "window_end": "2100-03-01 00:06",
+            "product": "water_level"
+          },
+          "response": {
+            "data": [
+              {
+                "t": "2100-03-01 00:06",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              },
+              {
+                "t": "2100-03-01 00:00",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              },
+              {
+                "t": "2100-02-28 23:54",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              }
+            ]
+          }
+        },
+        "predicted": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "2100-02-28 23:54",
+            "window_end": "2100-03-01 00:06",
+            "product": "predictions"
+          },
+          "response": {
+            "predictions": [
+              {
+                "t": "2100-03-01 00:06",
+                "v": "1"
+              },
+              {
+                "t": "2100-03-01 00:00",
+                "v": "1"
+              },
+              {
+                "t": "2100-02-28 23:54",
+                "v": "1"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "start": "2100-02-28T23:54Z",
+        "end_exclusive": "2100-03-01T00:06Z",
+        "matches": [
+          "2100-02-28T23:54Z",
+          "2100-03-01T00:00Z"
+        ],
+        "observed_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "predicted_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "matched": 2,
+        "bias": "0/1",
+        "mae": "0/1"
+      },
+      "actual": {
+        "start": "2100-02-28T23:54Z",
+        "end_exclusive": "2100-03-01T00:06Z",
+        "matches": [
+          "2100-02-28T23:54Z",
+          "2100-03-01T00:00Z"
+        ],
+        "observed_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "predicted_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "matched": 2,
+        "bias": "0/1",
+        "mae": "0/1"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "proleptic-lower",
+      "input": {
+        "observed": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "0001-01-01 00:00",
+            "window_end": "0001-01-01 00:12",
+            "product": "water_level"
+          },
+          "response": {
+            "data": [
+              {
+                "t": "0001-01-01 00:12",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              },
+              {
+                "t": "0001-01-01 00:06",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              },
+              {
+                "t": "0001-01-01 00:00",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              }
+            ]
+          }
+        },
+        "predicted": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "0001-01-01 00:00",
+            "window_end": "0001-01-01 00:12",
+            "product": "predictions"
+          },
+          "response": {
+            "predictions": [
+              {
+                "t": "0001-01-01 00:12",
+                "v": "1"
+              },
+              {
+                "t": "0001-01-01 00:06",
+                "v": "1"
+              },
+              {
+                "t": "0001-01-01 00:00",
+                "v": "1"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "start": "0001-01-01T00:00Z",
+        "end_exclusive": "0001-01-01T00:12Z",
+        "matches": [
+          "0001-01-01T00:00Z",
+          "0001-01-01T00:06Z"
+        ],
+        "observed_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "predicted_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "matched": 2,
+        "bias": "0/1",
+        "mae": "0/1"
+      },
+      "actual": {
+        "start": "0001-01-01T00:00Z",
+        "end_exclusive": "0001-01-01T00:12Z",
+        "matches": [
+          "0001-01-01T00:00Z",
+          "0001-01-01T00:06Z"
+        ],
+        "observed_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "predicted_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "matched": 2,
+        "bias": "0/1",
+        "mae": "0/1"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "upper-year-boundary",
+      "input": {
+        "observed": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "9999-12-31 23:42",
+            "window_end": "9999-12-31 23:54",
+            "product": "water_level"
+          },
+          "response": {
+            "data": [
+              {
+                "t": "9999-12-31 23:54",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              },
+              {
+                "t": "9999-12-31 23:48",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              },
+              {
+                "t": "9999-12-31 23:42",
+                "v": "1",
+                "q": "v",
+                "s": "0",
+                "f": "0,0,0,0"
+              }
+            ]
+          }
+        },
+        "predicted": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "9999-12-31 23:42",
+            "window_end": "9999-12-31 23:54",
+            "product": "predictions"
+          },
+          "response": {
+            "predictions": [
+              {
+                "t": "9999-12-31 23:54",
+                "v": "1"
+              },
+              {
+                "t": "9999-12-31 23:48",
+                "v": "1"
+              },
+              {
+                "t": "9999-12-31 23:42",
+                "v": "1"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "start": "9999-12-31T23:42Z",
+        "end_exclusive": "9999-12-31T23:54Z",
+        "matches": [
+          "9999-12-31T23:42Z",
+          "9999-12-31T23:48Z"
+        ],
+        "observed_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "predicted_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "matched": 2,
+        "bias": "0/1",
+        "mae": "0/1"
+      },
+      "actual": {
+        "start": "9999-12-31T23:42Z",
+        "end_exclusive": "9999-12-31T23:54Z",
+        "matches": [
+          "9999-12-31T23:42Z",
+          "9999-12-31T23:48Z"
+        ],
+        "observed_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "predicted_reasons": {
+          "outside_or_off_grid": 1
+        },
+        "matched": 2,
+        "bias": "0/1",
+        "mae": "0/1"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "invalid-1900",
+      "input": {
+        "observed": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "1900-02-29 00:00",
+            "window_end": "1900-02-29 00:06",
+            "product": "water_level"
+          },
+          "response": {
+            "data": []
+          }
+        },
+        "predicted": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "1900-02-29 00:00",
+            "window_end": "1900-02-29 00:06",
+            "product": "predictions"
+          },
+          "response": {
+            "predictions": []
+          }
+        }
+      },
+      "expected": "invalid_time",
+      "actual": "invalid_time",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "invalid-2100",
+      "input": {
+        "observed": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "2100-02-29 00:00",
+            "window_end": "2100-02-29 00:06",
+            "product": "water_level"
+          },
+          "response": {
+            "data": []
+          }
+        },
+        "predicted": {
+          "context": {
+            "station": "0000000",
+            "datum": "MLLW",
+            "units": "metric",
+            "time_zone": "gmt",
+            "window_start": "2100-02-29 00:00",
+            "window_end": "2100-02-29 00:06",
+            "product": "predictions"
+          },
+          "response": {
+            "predictions": []
+          }
+        }
+      },
+      "expected": "invalid_time",
+      "actual": "invalid_time",
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "positive": 6,
+    "refusals": 2
+  },
+  "negative_control": "incorrect inclusive end would create third pair",
+  "limits": "Synthetic fixed GMT civil-date labels; no actual NOAA data, historical coverage, local zone, DST, navigation or deployment."
+}
