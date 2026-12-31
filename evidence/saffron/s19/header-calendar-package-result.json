@@ -1,0 +1,42 @@
+{
+  "bytes": 16071,
+  "sha256": "739627e77a7c221a54dde2c84da991016fa5a46e40d006ee1e6d43e4e889983c",
+  "members": 12,
+  "crc_ok": true,
+  "all_hashes_match": true,
+  "altered_bytes_negative_control": true,
+  "replays": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "unicode-header.py"
+      ],
+      "reference": "unicode-header-result.json",
+      "passed": 7,
+      "sha256": "a078c887e38661674a2cea362ad84a3dbdd72d6e1b0a254f95c5d55304516f64",
+      "byte_identical": true
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "excel-boundaries.py"
+      ],
+      "reference": "excel-boundaries-result.json",
+      "passed": 8,
+      "sha256": "0ba217bba90949b82d881d9fe1024606e6eba7c747ed16b444f519e41828beb8",
+      "byte_identical": true
+    },
+    {
+      "command": [
+        "node",
+        "header-calendar-parity.mjs"
+      ],
+      "reference": "header-calendar-parity-result.json",
+      "passed": 15,
+      "sha256": "fa61fe9edad1304115d73cb4d20d9ba0568991a45a8354fdb3fe5a144824c58f",
+      "byte_identical": true
+    }
+  ]
+}
