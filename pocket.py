@@ -152,7 +152,8 @@ def registry_search(a):
     prefix = q[1:]
     # Rank distinct valid IDs, then inspect every matching identity for
     # those IDs. Conflicts may explain a hit but cannot supply a chosen
-    # identity or multiply results.
+    # identity or multiply results. Count equal INTEGER/REAL rows before
+    # admitting only singleton INTEGER metadata; keep the selected integer ID.
     sql = """WITH selected AS (
                  SELECT r.idx,min(CASE WHEN r.name COLLATE BINARY=? THEN 0
                              WHEN typeof(r.name)='text' AND r.name COLLATE NOCASE=?
@@ -171,32 +172,32 @@ def registry_search(a):
     sql += """ GROUP BY r.idx ORDER BY rank,r.idx LIMIT ?
              ), r AS (
                  SELECT idx,count(*) n,
-                        CASE WHEN count(*)=1 THEN max(pocket_identity_valid(kind) AND pocket_identity_valid(name)) END AS valid,
-                        CASE WHEN count(*)=1 THEN max(kind) END AS kind,
-                        CASE WHEN count(*)=1 THEN max(name) END AS name,
-                        CASE WHEN count(*)=1 THEN max(description) END AS description,
-                        CASE WHEN count(*)=1 THEN max(origin) END AS origin,
-                        CASE WHEN count(*)=1 THEN max(url) END AS url,
-                        CASE WHEN count(*)=1 THEN max(status) END AS status
-                 FROM records WHERE typeof(idx)='integer' AND idx>=0
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(pocket_identity_valid(kind) AND pocket_identity_valid(name)) END AS valid,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(kind) END AS kind,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(name) END AS name,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(description) END AS description,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(origin) END AS origin,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(url) END AS url,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(status) END AS status
+                 FROM records WHERE typeof(idx) IN ('integer','real') AND idx>=0
                    AND idx IN (SELECT idx FROM selected) GROUP BY idx
              ), f AS (
                  SELECT idx,count(*) n,
-                        CASE WHEN count(*)=1 THEN max(class) END AS ref_class,
-                        CASE WHEN count(*)=1 THEN max(installed_status) END AS installed_status
-                 FROM ref_install WHERE typeof(idx)='integer' AND idx>=0
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(class) END AS ref_class,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(installed_status) END AS installed_status
+                 FROM ref_install WHERE typeof(idx) IN ('integer','real') AND idx>=0
                    AND idx IN (SELECT idx FROM selected WHERE typeof(idx)='integer' AND idx>=0) GROUP BY idx
              ), i AS (
                  SELECT idx,count(*) n,
-                        CASE WHEN count(*)=1 THEN max(kind) END AS kind,
-                        CASE WHEN count(*)=1 THEN max(name) END AS name,
-                        CASE WHEN count(*)=1 THEN max(invoke_status) END AS invoke_status,
-                        CASE WHEN count(*)=1 THEN max(installed_path) END AS installed_path,
-                        CASE WHEN count(*)=1 THEN max(blocker) END AS blocker
-                 FROM invoke_registry WHERE typeof(idx)='integer' AND idx>=0
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(kind) END AS kind,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(name) END AS name,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(invoke_status) END AS invoke_status,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(installed_path) END AS installed_path,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(blocker) END AS blocker
+                 FROM invoke_registry WHERE typeof(idx) IN ('integer','real') AND idx>=0
                    AND idx IN (SELECT idx FROM selected WHERE typeof(idx)='integer' AND idx>=0) GROUP BY idx
              )
-             SELECT r.idx,CASE WHEN r.valid=1 THEN r.kind END AS kind,CASE WHEN r.valid=1 THEN r.name END AS name,CASE WHEN r.valid=1 THEN r.description END AS description,CASE WHEN r.valid=1 THEN r.origin END AS origin,CASE WHEN r.valid=1 THEN r.url END AS url,CASE WHEN r.valid=1 THEN r.status END AS status,
+             SELECT s.idx,CASE WHEN r.valid=1 THEN r.kind END AS kind,CASE WHEN r.valid=1 THEN r.name END AS name,CASE WHEN r.valid=1 THEN r.description END AS description,CASE WHEN r.valid=1 THEN r.origin END AS origin,CASE WHEN r.valid=1 THEN r.url END AS url,CASE WHEN r.valid=1 THEN r.status END AS status,
                     CASE WHEN r.valid=1 THEN f.ref_class END AS ref_class,
                     CASE WHEN r.valid=1 THEN f.installed_status END AS installed_status,
                     CASE WHEN r.valid=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN i.invoke_status END AS invoke_status,
@@ -206,7 +207,7 @@ def registry_search(a):
                     r.valid AS record_identity_valid,r.n AS record_match_count,coalesce(f.n,0) AS ref_match_count,coalesce(i.n,0) AS invoke_match_count
              FROM selected s JOIN r ON r.idx=s.idx
              LEFT JOIN f ON f.idx=r.idx LEFT JOIN i ON i.idx=r.idx
-             ORDER BY s.rank,r.idx"""
+             ORDER BY s.rank,s.idx"""
     try:
         result = rows(sql, [*args, a.limit], required_tables=("records", "invoke_registry", "ref_install"))
     except (sqlite3.Error, UnicodeError):
