@@ -1,0 +1,27 @@
+{
+  "base": "a69a052c56a2da9a85c72471021450df5ee041dd",
+  "commands": [
+    "python3 -m unittest test_unit_report.py",
+    "python3 render_unit_coverage.py < example.json | cmp - example.html"
+  ],
+  "grade": "actual isolated HTML source output; not rendered",
+  "green": {
+    "exact_htmlparser_grids": true,
+    "example_replay_exact": true,
+    "max_pairs": 500,
+    "methods": 3,
+    "refusals": 2
+  },
+  "python": "3.12.16",
+  "red": "stub 2 missing table errors, 1 missing refusal",
+  "sha256": {
+    "README.md": "0c1e7e2a16b912d51f55c1d213452bae9122ffe27e163e0905bb0b703098ecb3",
+    "example.html": "ff0f6122c8adb73dc111c8ccd60fbbc38c143a2335b86c3af61648173740ac0a",
+    "example.json": "f861d18f360ddaec84da33c2c7f843c7948f12c59587ee35c893e1084e29ed7c",
+    "pair_units.py": "ebb91daca6398d2748a7aabb7df6f28976de344d6135ebdabb12e985b03040a4",
+    "render_unit_coverage.py": "94651ae10ba660dce3fed8f109e910144557d17e3d67d367f0dfc19b6f468bcf",
+    "test_unit_report.py": "949dd29628a6c9800abf647e45d4b307d12e5c167e04a70d095a87ac8ff4965c",
+    "unit_coverage.py": "dd9a14e7188488ed21c6034a0943d8782f8ec028bdc2ff384474daeddc8dfe93"
+  },
+  "source_pr": 640
+}
