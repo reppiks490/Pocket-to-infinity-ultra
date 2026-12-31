@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_equal_counts_different_sets (__main__.Test.test_equal_counts_different_sets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l12/equality-model-overlap/test_overlap.py", line 39, in test_equal_counts_different_sets
+    r=bind(p,a,b);x=self.check(r);self.assertEqual(x["left_admissible"],15);self.assertEqual(x["right_admissible"],15);self.assertEqual(x["completion_partition"]["both"]["completions"],9);self.assertEqual(x["completion_partition"]["left_only"]["completions"],6);self.assertEqual(x["completion_partition"]["right_only"]["completions"],6);self.assertEqual(x["completion_partition"]["neither"]["completions"],6)
+                    ^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l12/equality-model-overlap/test_overlap.py", line 34, in check
+    q=call(P/"equality_model_overlap.py",r);self.assertEqual(q.returncode,0,q.stderr);x=json.loads(q.stdout);self.assertEqual({k:v["completions"] for k,v in x["completion_partition"].items()},exhaustive(r))
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"python: can't open file '<extracted-root>/portable_lattice/l12/equality-model-overlap/equality_model_overlap.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 1.994s
+
+FAILED (failures=1)
