@@ -1,0 +1,20 @@
+{
+  "mission": "P08",
+  "base": "34d67eeaaba99c89ee174082793cb55ec413f62e",
+  "status": "candidate_pending_independent_review",
+  "operation": "science.interval_depth_ledger",
+  "native_inventory_pin": "34d67eeaaba99c89ee174082793cb55ec413f62e",
+  "contract": "One explicitly supplied synthetic series, nonoverlapping half-open accumulation intervals, exact inch/mm conversion, known zero vs null and unsampled elapsed gaps. No interpolation.",
+  "command": "python -m unittest -v test_interval_depth_ledger.py",
+  "tests": {
+    "suites": 3,
+    "independent_discrete_coverage_cases": 192,
+    "hand_controls": 3,
+    "refusals": 12
+  },
+  "sha256": {
+    "interval_depth_ledger.py": "9c6132721778cf11f5620a1401d04a96a5f5ec1161b8b8aa154e818fad7c93c9",
+    "test_interval_depth_ledger.py": "67aaa35348589ada4837d748e97969a1c385d2020d8481c7d83796a8e92a9317"
+  },
+  "limits": "Ordinary arithmetic on synthetic data only; no live weather, actual environmental assessment, location tracking, emergency or provider connection."
+}
