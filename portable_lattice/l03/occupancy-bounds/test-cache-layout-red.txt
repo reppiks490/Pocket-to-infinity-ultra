@@ -1,0 +1,15 @@
+................F
+======================================================================
+FAIL: test_verified_root_ignores_benign_cache (__main__.Test.test_verified_root_ignores_benign_cache)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/test_occupancy.py", line 84, in test_verified_root_ignores_benign_cache
+    self.assertEqual(q.returncode,0,q.stderr.decode());self.assertNotIn(b"BENIGN_CACHE_MARKER",q.stdout+q.stderr);self.assertEqual(json.loads(q.stdout)["conditional_distinct_occupancy_bounds"],[1,1])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : {"error":"DEPENDENCY_MISMATCH"}
+
+
+----------------------------------------------------------------------
+Ran 17 tests in 16.453s
+
+FAILED (failures=1)
