@@ -1,0 +1,93 @@
+Sensitivity dossier
+Two separate supplied-input hypothetical sensitivity models. No combined score, common population, actual eligibility or retention inference, probability, or source-completeness claim.
+Survey — Synthetic survey threshold
+dimension: survey_joint_threshold_assignments
+source_binding_sha256: 0743214b959bdd0e25dd45295fead38d329db96ad727a4590c8c1c4acd6fd76b
+request_sha256: ee5f4f741f4b427599bf7a8bfe61924ac110806999cb2103f06682a18af7765d
+receipt_sha256: b445739c2b053c9e2b3d303bf0f9b5bac1132aec427cf4ff52c50b20db18dd3b
+Counts are hypothetical eligibility assignments; each constraint is restricted to both-defined rates, not a population estimate.
+Survey hypothetical assignment accounting
+Measure	Exact count or status
+Metric	eligible_complete
+Classification	infeasible
+Total assignments	2
+Both denominators defined	2
+Either denominator undefined	0
+Before denominator undefined	0
+After denominator undefined	0
+Both denominators undefined	0
+Joint satisfying	0
+Defined nonsatisfying	2
+Each constraint individually attainable but jointly impossible	Yes
+Rate scope	Both denominators positive; undefined assignments are not failed thresholds
+Individual constraints are not their conjunction
+Target	Operator	Exact threshold	Satisfying defined assignments
+before_rate	==	0	1
+after_rate	==	1/2	1
+Panel — Synthetic panel equality
+dimension: panel_retention_completion_support
+source_binding_sha256: 23af9cb316acb5571c4936314390e1f146018220d5014b87ce75af5a20978434
+request_sha256: a142bcf9f2870f1446ba3c4091431c6c7542089649078caca7f4af2d99e2733d
+receipt_sha256: 364b254598f95509c8cd2be25248ae3cc9f98392d0f99e3e5cd5b49ac92e41f3
+Independent and explicitly equality-coupled selected-cell completions; count/fraction/ratio bounds are hypothetical, not actual retention.
+Panel hypothetical completion accounting
+Measure	Exact count
+Explicit baseline roster	3
+Unreported selected cells	2
+Independent completions	9
+Equality-coupled completions	5
+Excluded completions	4
+w1 / repeat
+Measure	Independent model	Explicit equality model
+Observed count bounds	2 to 2	2 to 2
+Fixed roster fraction bounds	2/3 to 2/3	2/3 to 2/3
+Eligible count bounds	3 to 3	3 to 3
+Eligible-conditioned ratio bounds	2/3 to 2/3	2/3 to 2/3
+Undefined eligible ratio possible	No	No
+Joint (observed, eligible) support	(2, 3)	(2, 3)
+Joint pairs excluded by equality	Not applicable	None
+w1 / by_horizon
+Measure	Independent model	Explicit equality model
+Observed count bounds	2 to 2	2 to 2
+Fixed roster fraction bounds	2/3 to 2/3	2/3 to 2/3
+Eligible count bounds	3 to 3	3 to 3
+Eligible-conditioned ratio bounds	2/3 to 2/3	2/3 to 2/3
+Undefined eligible ratio possible	No	No
+Joint (observed, eligible) support	(2, 3)	(2, 3)
+Joint pairs excluded by equality	Not applicable	None
+w1 / continuous
+Measure	Independent model	Explicit equality model
+Observed count bounds	2 to 2	2 to 2
+Fixed roster fraction bounds	2/3 to 2/3	2/3 to 2/3
+Eligible count bounds	3 to 3	3 to 3
+Eligible-conditioned ratio bounds	2/3 to 2/3	2/3 to 2/3
+Undefined eligible ratio possible	No	No
+Joint (observed, eligible) support	(2, 3)	(2, 3)
+Joint pairs excluded by equality	Not applicable	None
+w2 / repeat
+Measure	Independent model	Explicit equality model
+Observed count bounds	0 to 2	0 to 2
+Fixed roster fraction bounds	0 to 2/3	0 to 2/3
+Eligible count bounds	1 to 3	1 to 3
+Eligible-conditioned ratio bounds	0 to 2/3	0 to 2/3
+Undefined eligible ratio possible	No	No
+Joint (observed, eligible) support	(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)	(0, 1), (0, 3), (1, 3), (2, 3)
+Joint pairs excluded by equality	Not applicable	(0, 2), (1, 2)
+w2 / by_horizon
+Measure	Independent model	Explicit equality model
+Observed count bounds	2 to 3	2 to 3
+Fixed roster fraction bounds	2/3 to 1	2/3 to 1
+Eligible count bounds	3 to 3	3 to 3
+Eligible-conditioned ratio bounds	2/3 to 1	2/3 to 1
+Undefined eligible ratio possible	No	No
+Joint (observed, eligible) support	(2, 3), (3, 3)	(2, 3), (3, 3)
+Joint pairs excluded by equality	Not applicable	None
+w2 / continuous
+Measure	Independent model	Explicit equality model
+Observed count bounds	0 to 1	0 to 1
+Fixed roster fraction bounds	0 to 1/3	0 to 1/3
+Eligible count bounds	1 to 3	1 to 3
+Eligible-conditioned ratio bounds	0 to 1/2	0 to 1/3
+Undefined eligible ratio possible	No	No
+Joint (observed, eligible) support	(0, 1), (0, 2), (0, 3), (1, 2), (1, 3)	(0, 1), (0, 3), (1, 3)
+Joint pairs excluded by equality	Not applicable	(0, 2), (1, 2)
