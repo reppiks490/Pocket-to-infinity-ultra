@@ -1,0 +1,16 @@
+# Static source review and exact changed-wrapper scope
+
+Read all eight complete Python files as text via immutable repository Git blobs at main 29d3c62e77c801692df01c6a90128938d8e7ed0e (#223 native data kit v2) before any execution. Independently checked bytes, Git blob SHA-1 and SHA-256, then parsed the wrapper's literal PINS via AST literal evaluation (not importing/executing the wrapper) and verified all seven imported source hashes. Also read checked-in SHA256SUMS, verified its Git blob and matched all eight source hashes. The other two test programs listed in SHA256SUMS were not imported, downloaded, reviewed or executed. Exact #72 parent 36343da22e40c3eb5b13bd2c89aeeb21576b4e20 contains original schema_drift.py blob 637cd53be2955e5653a6d3f0901ca27e882a9da5 (6188 bytes), byte-identical to original checked L20 schema and new native schema copy.
+
+- native_data.py: 7538 bytes, new SHA 2e10ccc69f43622a1c5cfe3570a8cf6f2ce154a43c14f005f9e507b557cb2079, Git blob dd5f2b54e6e7e407ff044f8be0285d70040aab40. Stdlib argparse/hashlib/json/pathlib/sys; verifies fixed local import SHA pins before static imports, bounded stdin, duplicate JSON keys/nonfinite constants refused, fixed operation table. No network, subprocess, installer, dynamic imports, host calls or capability grants. Alternative list and MCP stdio branches exist but are not invoked. The earlier #198 wrapper was 5478 bytes, SHA 462e7feb6dc6a3a49d74699e90920bd5d15892d4c66efe5e75178d80fbadbfab. Old receipts do not establish new wrapper behavior.
+- schema_drift.py: unchanged reviewed L01 json/math/sys/Counter module, bounded scalar shape/rate-count report, no original values emitted, no external operations; main guarded.
+- rational_dot.py: unchanged bounded exact fractions/regex, no I/O or external calls.
+- header_paths.py: unchanged bounded literal header mapping/restoration, no workbook/formula execution, I/O or host use.
+- column_order.py: new imported stdlib json/math/sys; bounded scalar rectangular table and explicit permutation/inverse, only local data, standalone main guarded.
+- glossary_index.py: new imported stdlib json/sys; bounded literal text concordance with output match-count cap and no path access, standalone main guarded.
+- shot_cues.py: new imported stdlib json/sys; bounded supplied text and integer shot/cue intersection arithmetic, no audio/media generation or file I/O at import, standalone main guarded.
+- line_endings.py: new imported stdlib json/re/sys; literal regex line-break split/restoration with bounded text/rows, no external operations at import, standalone main guarded.
+
+Complete code review found only fixed bounded local stdlib behavior for the selected call. No unrelated imported operation was invoked. The harness checks all eight exact source hashes, copies bytes to exclusive regular files in a fresh isolated temp folder and checks separate original schema bytes before importing reviewed original L01. Only literal python -I -B native_data.py call data.observed_schema_drift is invoked with synthetic input, stripped environment and timeout. No source activation, MCP server or list command, registration, arbitrary dispatch, installs, provider calls or host changes.
+
+This is a narrowly scoped, reviewed-source synthetic regression witness, not certification of all branches or repository security.
