@@ -1,0 +1,38 @@
+{
+  "checked_utc": "2026-12-31T00:53:00Z",
+  "baseline": "d4f7ae8495db038f62fd7f9804e0cccf256a6aeb",
+  "route": "pypi.version",
+  "input": {
+    "package": "pypdf",
+    "version": "5.1.0"
+  },
+  "source": "https://pypi.org/pypi/pypdf/5.1.0/json",
+  "status": "EXECUTED",
+  "grade": "observed_public_rest",
+  "input_sha256": "a1651f507a6e586c76632fb426e18d2195af2affe347820aae771942d9147a1f",
+  "result_sha256": "f5e1c0063de3ca903f80b56c81424d38e4321a8c667368b0b8205376b01bcb62",
+  "metadata": {
+    "name": "pypdf",
+    "version": "5.1.0",
+    "requires_python": ">=3.8",
+    "base_dependency": "typing_extensions>=4.0; python_version < \"3.11\"",
+    "declared_license": null,
+    "declared_license_expression": null
+  },
+  "license": {
+    "repo": "py-pdf/pypdf",
+    "ref": "5.1.0",
+    "path": "LICENSE",
+    "blob": "ab327d0312875458ba74983867f1b2622b6de39d",
+    "observed": "BSD 3-clause terms, source and binary notice retention, nonendorsement, disclaimer"
+  },
+  "negative": {
+    "input": {
+      "package": "pypdf",
+      "version": 5.1
+    },
+    "status": "REFUSED",
+    "attempted": false
+  },
+  "decision": "Metadata only. Potential independent reader for generated known-bounded PDF, no installation or parsing arbitrary archives, no executable capability claim."
+}
