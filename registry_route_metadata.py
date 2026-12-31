@@ -121,15 +121,16 @@ def compare_metadata(stages,*,fields=FIELDS,scope="four_explicit_stored_route_me
             gap_membership_observations+=bool(new or gone)
         previous_stage,previous_rows=stage,rows
     first,last=stages[0][1],stages[-1][1]
-    membership_restored=sum((idx in first)==(idx in last) for idx in gap_added|gap_removed) if first is not None and last is not None else 0
+    membership_restored=sum((idx in first)==(idx in last) for idx in gap_added|gap_removed) if first is not None and last is not None else None
     gap_restored=sum(idx in first and idx in last and first[idx]==last[idx]
-                     for idx in gap_changed) if first is not None and last is not None else 0
-    restored=sum(idx in first and idx in last and first[idx]==last[idx] for idx in changed) if first is not None and last is not None else 0
+                     for idx in gap_changed) if first is not None and last is not None else None
+    restored=sum(idx in first and idx in last and first[idx]==last[idx] for idx in changed) if first is not None and last is not None else None
     unverified=sum(rows is None for _,rows in stages)
     invalid=sum(status in ("INVALID_OR_BOUNDED_METADATA","READ_REFUSED") for status,_ in stages)
     return {"scope":scope,
             "status":"REVIEW" if transitions or gap_changed or gap_membership_observations else "UNVERIFIED" if unverified else "OBSERVED_METADATA_UNCHANGED",
             "stage_statuses":[status for status,_ in stages],
+            "endpoint_observation_status":"OBSERVED" if first is not None and last is not None else "UNVERIFIED",
             "unverified_stages":unverified,"invalid_or_refused_stages":invalid,
             "changed_observed_transitions":transitions,"changed_distinct_ids":len(changed),
             "added_route_ids":len(added),"removed_route_ids":len(removed),
@@ -194,12 +195,13 @@ def compare_reference_membership(stages):
         previous=ids;previous_stage=stage
     first,last=stages[0][1],stages[-1][1]
     touched=added|removed|gap_added|gap_removed
-    restored=sum((idx in first)==(idx in last) for idx in touched) if first is not None and last is not None else 0
+    restored=sum((idx in first)==(idx in last) for idx in touched) if first is not None and last is not None else None
     unknown=sum(ids is None for _,ids in stages)
     invalid=sum(status in ("INVALID_OR_BOUNDED_MEMBERSHIP","READ_REFUSED") for status,_ in stages)
     return {"scope":"ordinary_stored_ref_install_membership_only",
             "status":"REVIEW" if adjacent or nonadjacent else "UNVERIFIED" if unknown else "OBSERVED_MEMBERSHIP_UNCHANGED",
             "stage_statuses":[status for status,_ in stages],
+            "endpoint_observation_status":"OBSERVED" if first is not None and last is not None else "UNVERIFIED",
             "unverified_stages":unknown,"invalid_or_refused_stages":invalid,
             "changed_adjacent_observations":adjacent,"changed_nonadjacent_observations":nonadjacent,
             "added_distinct_ids":len(added),"removed_distinct_ids":len(removed),
