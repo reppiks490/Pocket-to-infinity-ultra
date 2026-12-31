@@ -1,0 +1,99 @@
+{
+  "grade": "actual local Node execution of exact reviewed staged browser function slice, and Python direct source; no actual browser, installed host or deployment",
+  "patch_sha256": "d932cd32ee79db009df63ce4c8073833a943a35a7367a6e9276d51a3569c3175",
+  "slice_sha256": "6cedf21c299a7669f5228c34ba41699be3f62d2b0df2cea0cb24481805e6b1d5",
+  "native_sha256": "52fc08148fcca1fe0781ab932ed87ab58879754e44c5d693f681823f80c7768a",
+  "node": "v24.24.0",
+  "rows": [
+    {
+      "id": "max129",
+      "input_bytes": 16686,
+      "input_sha256": "536d682ac10b4940e963eef5e2ee721db32a023fafabdd5fa5afeab1f29c442e",
+      "staged_source_accept": true,
+      "native_source_accept": true,
+      "exact_output_equal": true,
+      "output_sha256": "f7aba1334218d808ec9457b29f6ee188a607803e003223a830f6a855c31a1949",
+      "staged_refusal": null
+    },
+    {
+      "id": "scalar-order",
+      "input_bytes": 558,
+      "input_sha256": "34dfed7c1887bd5e00f2d6e6d1714f1b920132c10aaf269014283b29e429ecec",
+      "staged_source_accept": true,
+      "native_source_accept": true,
+      "exact_output_equal": true,
+      "output_sha256": "5af82b77ce4fd2149e22ceaf49f3e63661e5ce076b8c80a5a38010183906d3be",
+      "staged_refusal": null
+    },
+    {
+      "id": "zero-coverage",
+      "input_bytes": 362,
+      "input_sha256": "101d215ec0e23127b39c96e1b9c0537e3252dd0a2021b60e6f003d3b28117315",
+      "staged_source_accept": true,
+      "native_source_accept": true,
+      "exact_output_equal": true,
+      "output_sha256": "cf889c567c1abc780021232da5ac0162566c1c86f9a18a2723ec682b70f8d7ba",
+      "staged_refusal": null
+    },
+    {
+      "id": "exact-browser-input-limit",
+      "input_bytes": 524288,
+      "input_sha256": "8a79ba898a1a05efcb8a02193bd86e67b0e13644654f2d445e565403918f6932",
+      "staged_source_accept": true,
+      "native_source_accept": true,
+      "exact_output_equal": true,
+      "output_sha256": "5af82b77ce4fd2149e22ceaf49f3e63661e5ce076b8c80a5a38010183906d3be",
+      "staged_refusal": null
+    },
+    {
+      "id": "one-byte-over-browser-limit",
+      "input_bytes": 524289,
+      "input_sha256": "2a305794645ca00785f87c8a1547750cbb5d3268c19907eddcef67ec63e8d312",
+      "staged_source_accept": false,
+      "native_source_accept": true,
+      "exact_output_equal": null,
+      "output_sha256": null,
+      "staged_refusal": "Literal JSON byte limit"
+    },
+    {
+      "id": "reappearing-id",
+      "input_bytes": 488,
+      "input_sha256": "40157f7e0d35d61d3e0206cd80d931219943a18825d3392e2087a1c636e8fd25",
+      "staged_source_accept": false,
+      "native_source_accept": false,
+      "exact_output_equal": null,
+      "output_sha256": null,
+      "staged_refusal": "Span ID reappears"
+    },
+    {
+      "id": "65-ids",
+      "input_bytes": 4519,
+      "input_sha256": "0154dfda2168489e30a5f86cf76b4cb4468bfb5c6c1c0bc758c0d678013463cf",
+      "staged_source_accept": false,
+      "native_source_accept": false,
+      "exact_output_equal": null,
+      "output_sha256": null,
+      "staged_refusal": "Too many span IDs"
+    },
+    {
+      "id": "boolean-days",
+      "input_bytes": 561,
+      "input_sha256": "318f51f8228dc6867a6979a8472feb41aef21c8dc3c31eef2b9bf877d372dc35",
+      "staged_source_accept": false,
+      "native_source_accept": false,
+      "exact_output_equal": null,
+      "output_sha256": null,
+      "staged_refusal": "Invalid day count"
+    },
+    {
+      "id": "duplicate-key",
+      "input_bytes": 567,
+      "input_sha256": "c33596f24036c17dde2def4d0c12866711543012cda008fa513eb97b4dcdf2ee",
+      "staged_source_accept": false,
+      "native_source_accept": false,
+      "exact_output_equal": null,
+      "output_sha256": null,
+      "staged_refusal": "Duplicate JSON field"
+    }
+  ]
+}
