@@ -1,0 +1,74 @@
+{
+  "claim_comment": 8254749387,
+  "dependencies": {
+    "a": {
+      "git_blob": "14f54844d19fbba41163be81b6d7ed04dec6a15e",
+      "path": "portable_lattice/l14/range-proof/range_proof.py",
+      "sha256": "aa6fd0b080ced116b0ab4888ba92546d1581566d9eaf326be8e339f90697b114"
+    },
+    "b": {
+      "git_blob": "f4738b855535ee4cedabb9aaf1bcb6693f5df456",
+      "path": "portable_lattice/l14/multi-range-proof/multi_range.py",
+      "remote_zip_sha256": "c6d160f7199a41242a5db1ed580d75841461cd548e556ce833a76e8789d7082b",
+      "sha256": "95fa929a0c64867fbe11ec35fd4ad1eeb345ffd253e1c43c950b64c4ac267181"
+    },
+    "inert": {
+      "git_blob": "ec16d060cfd33ae388249123348f5fa673381732",
+      "path": "portable_lattice/l14/inert_table.py",
+      "sha256": "fcd500019cc63038ee7e2fde271a13311c788003423bee36e03b8b823dc91c2a"
+    }
+  },
+  "exact_parent": "ccc6b0dc495a14b42e481a8771bd803223cf65e9",
+  "fixed_oracle_pairs": 4,
+  "fixtures": {
+    "example.empty.expected.json": "ad0f3fa8b903a2dcd7ef08af8bbacb6a7979a3df909df811a4695912bd58dbda",
+    "example.empty.json": "3497a57225c07d91bd9adffa860542ca8d1021f9019ad21cabedc83dd35bbecc",
+    "example.overlap.expected.json": "4f974253b3a1e7ce85100c7cd7bb333906ffed8443036b1d17e13dd8579d9941",
+    "example.overlap.json": "c82bc2d079f3a740004fc79e37504b71cb3f5efa4807897aad6d3acdec3b69b8"
+  },
+  "independent_exhaustive_subset_pairs": 1245,
+  "independent_seeded_pairs": 100,
+  "independent_total_pairs": 1349,
+  "limitations": [
+    "synthetic offline only",
+    "caller root not authenticity or confidentiality",
+    "no full bundle/hidden row access",
+    "no native/spreadsheet/deployment"
+  ],
+  "new_cli_fixture_matches": 2,
+  "new_methods": 10,
+  "observed_main": "68e2d01c6b83d4d72a7ea6c371ce943fd99c47b9",
+  "proof_only_control": "B.prove and A._prepare deliberately blocked in test; union verifies without full bundle",
+  "red_first": "9 methods missing source before implementation; union receipt hash test red before fields; final 10 pass",
+  "repeated_a_fixture_matches": 3,
+  "repeated_a_methods": 9,
+  "repeated_b_fixture_matches": 2,
+  "repeated_b_methods": 8,
+  "repeated_root_fixture_matches": 2,
+  "repeated_root_methods": 11,
+  "runtime": "3.12.16",
+  "sample": {
+    "left_rows": 5,
+    "left_siblings": 3,
+    "overlap": 2,
+    "right_rows": 4,
+    "right_siblings": 3,
+    "root_sha256": "da13402471e0e3775a0bb6d54a52c40f0c80029c61c9075dc73651edce5d3ff9",
+    "row_count": 9,
+    "union_ranges": [
+      [
+        1,
+        5
+      ],
+      [
+        6,
+        9
+      ]
+    ],
+    "union_rows": 7,
+    "union_siblings": 2
+  },
+  "schema": "L14-V3-C verification v1",
+  "source_sha256": "7294c070bfcc9fafb4c08d25f3d4bcc3e82e7e5cb33b773dbf4becfd5d03bd74",
+  "tamper_control": "three known harmless modified dependency fixtures refused before activation; marker absent"
+}
