@@ -1,0 +1,126 @@
+{
+  "source_commit": "e130e65125ef5354dd0a926957f8e89e8e8628b4",
+  "source_path": "portable_lattice/l19/comparative/example.html",
+  "source_sha256": "3b117ba99b2e2674f68652a6ae7ecc42c90e7b88c8bcf57dbe6c9a85406aefdf",
+  "python": "3.12.16",
+  "pairs": [
+    {
+      "id": "body-dark-on-white",
+      "foreground": "102235",
+      "background": "ffffff",
+      "threshold": 4.5,
+      "ratio": 16.125922,
+      "expected_meets_numeric_threshold": true,
+      "actual": true
+    },
+    {
+      "id": "body-dark-on-section",
+      "foreground": "102235",
+      "background": "f5f9fc",
+      "threshold": 4.5,
+      "ratio": 15.233946,
+      "expected_meets_numeric_threshold": true,
+      "actual": true
+    },
+    {
+      "id": "white-table-heading",
+      "foreground": "ffffff",
+      "background": "193e58",
+      "threshold": 4.5,
+      "ratio": 11.222142,
+      "expected_meets_numeric_threshold": true,
+      "actual": true
+    },
+    {
+      "id": "filled-chart-bar-track",
+      "foreground": "164d6c",
+      "background": "dbe7ee",
+      "threshold": 3,
+      "ratio": 7.212583,
+      "expected_meets_numeric_threshold": true,
+      "actual": true
+    },
+    {
+      "id": "track-white-alone",
+      "foreground": "dbe7ee",
+      "background": "ffffff",
+      "threshold": 3,
+      "ratio": 1.25922,
+      "expected_meets_numeric_threshold": false,
+      "actual": false
+    },
+    {
+      "id": "track-outline-track",
+      "foreground": "294963",
+      "background": "dbe7ee",
+      "threshold": 3,
+      "ratio": 7.48696,
+      "expected_meets_numeric_threshold": true,
+      "actual": true
+    },
+    {
+      "id": "track-outline-white",
+      "foreground": "294963",
+      "background": "ffffff",
+      "threshold": 3,
+      "ratio": 9.427731,
+      "expected_meets_numeric_threshold": true,
+      "actual": true
+    },
+    {
+      "id": "table-outline-white",
+      "foreground": "405b70",
+      "background": "ffffff",
+      "threshold": 3,
+      "ratio": 7.122501,
+      "expected_meets_numeric_threshold": true,
+      "actual": true
+    }
+  ],
+  "conditional_layout": [
+    {
+      "viewport": 320,
+      "assumed_rem": 16,
+      "svg_content_width_upper_bound": 252,
+      "label_16_px_upper_bound": 6.0179,
+      "value_15_px_upper_bound": 5.6418
+    },
+    {
+      "viewport": 320,
+      "assumed_rem": 32,
+      "svg_content_width_upper_bound": 188,
+      "label_16_px_upper_bound": 4.4896,
+      "value_15_px_upper_bound": 4.209
+    },
+    {
+      "viewport": 375,
+      "assumed_rem": 16,
+      "svg_content_width_upper_bound": 307,
+      "label_16_px_upper_bound": 7.3313,
+      "value_15_px_upper_bound": 6.8731
+    },
+    {
+      "viewport": 375,
+      "assumed_rem": 32,
+      "svg_content_width_upper_bound": 243,
+      "label_16_px_upper_bound": 5.803,
+      "value_15_px_upper_bound": 5.4403
+    },
+    {
+      "viewport": 768,
+      "assumed_rem": 16,
+      "svg_content_width_upper_bound": 685.92,
+      "label_16_px_upper_bound": 16.3802,
+      "value_15_px_upper_bound": 15.3564
+    },
+    {
+      "viewport": 768,
+      "assumed_rem": 32,
+      "svg_content_width_upper_bound": 636,
+      "label_16_px_upper_bound": 15.1881,
+      "value_15_px_upper_bound": 14.2388
+    }
+  ],
+  "negative_control": "Track fill against white alone numerically below 3:1, outline adjacent pairs above threshold. #777 vs white below 4.5.",
+  "scope": "Declared sRGB pairs; WCAG-style numerical criteria 4.5 normal text, 3 graphical adjacency where required. No rendered contrast or conformance finding. SVG source scaling conditional, not measured; table alternatives exist. No animation declaration observed; reduced-motion behavior not tested."
+}
