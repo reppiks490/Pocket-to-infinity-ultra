@@ -1,0 +1,137 @@
+{
+  "scope": "Original bounded offline source review only. No third-party content, arbitrary files, music, media decoding of external input, or installed host activation.",
+  "reviews": [
+    {
+      "pr": 404,
+      "head": "332f6090cac0d4300730f02610a1e06e10336707",
+      "files": [
+        {
+          "path": "portable_saffron/s01/norm_diagnostic/README.md",
+          "sha": "414ca231476ba12e05b1e627ff1b7288832d8943"
+        },
+        {
+          "path": "portable_saffron/s01/norm_diagnostic/example-output.json",
+          "sha": "2f0ab254aff1fcc45e6b5fd8d469105a29a965b2"
+        },
+        {
+          "path": "portable_saffron/s01/norm_diagnostic/example.json",
+          "sha": "6280cab8b5fc9eee06cf0af451cf675db073326d"
+        },
+        {
+          "path": "portable_saffron/s01/norm_diagnostic/norm_diagnostic.py",
+          "sha": "407b93c160beb333db7ffdbf3a9b0b8ab1814b83"
+        },
+        {
+          "path": "portable_saffron/s01/norm_diagnostic/test_norm.py",
+          "sha": "2c3f676725e0cba17540b07a009febed76e34482"
+        }
+      ],
+      "oracle": "Independent Decimal exact squared norm and Fraction binary error",
+      "unit_test_methods": 8,
+      "example_exact": true,
+      "reference_cases": 160,
+      "status": "source-qualified"
+    },
+    {
+      "pr": 413,
+      "head": "ef7f3d794722d998fb80e139a94f5b82e3cbae4d",
+      "files": [
+        {
+          "path": "portable_saffron/s09/compact_coverage/README.md",
+          "sha": "c9252063105f9d8f6627aeae0c4bdfda9b4f1cb2"
+        },
+        {
+          "path": "portable_saffron/s09/compact_coverage/compact_coverage.py",
+          "sha": "cae5c91322cc5b1e3ed52238384cb7dfb33bfb5f"
+        },
+        {
+          "path": "portable_saffron/s09/compact_coverage/example-input.json",
+          "sha": "f86f0052cea771c5f60adc3a5f41667bb06a59aa"
+        },
+        {
+          "path": "portable_saffron/s09/compact_coverage/example-output.json",
+          "sha": "792d0dff22bdb3f25c10cde91521b2aa38608c8f"
+        },
+        {
+          "path": "portable_saffron/s09/compact_coverage/test_compactor.py",
+          "sha": "5213e650a1c4ca23ae79b731e2eaa80d3963e50c"
+        }
+      ],
+      "oracle": "Independent discrete civil-date enumeration to canonical segments; compact roundtrip, input digest label not source authentication",
+      "unit_test_methods": 8,
+      "example_exact": true,
+      "reference_cases": 160,
+      "status": "source-qualified"
+    },
+    {
+      "pr": 416,
+      "head": "83756cc758a80a5ff9895c649ac47529ddeb171f",
+      "files": [
+        {
+          "path": "portable_saffron/s14/grid_png/README.md",
+          "sha": "129a71616869f84a6e50f6bab7c6597d4011f782"
+        },
+        {
+          "path": "portable_saffron/s14/grid_png/example-input.json",
+          "sha": "9a935305bf7a069af5ae10da471b33db46b2c967"
+        },
+        {
+          "path": "portable_saffron/s14/grid_png/example-output.json",
+          "sha": "f4c1be9e0d55a51b73bff57c823827265a79acec"
+        },
+        {
+          "path": "portable_saffron/s14/grid_png/grid_png.py",
+          "sha": "7c0ba2ae6bdbc3caab6c12cc6d6205ee1860d899"
+        },
+        {
+          "path": "portable_saffron/s14/grid_png/test_png.py",
+          "sha": "f91e5b2e43fbad84ad77bf06e6a3dc9bba7c6726"
+        }
+      ],
+      "oracle": "Independent structure, CRC, decompression and byte-for-byte synthetic RGBA roundtrip",
+      "unit_test_methods": 8,
+      "example_exact": true,
+      "reference_cases": 160,
+      "status": "source-qualified"
+    },
+    {
+      "pr": 417,
+      "head": "8b5b541eea7948d92fa506618998dec87896f8c9",
+      "files": [
+        {
+          "path": "portable_saffron/s15/silent_wav/README.md",
+          "sha": "8c180b2a0688083f9c9ab01a2e8449a28fa3877f"
+        },
+        {
+          "path": "portable_saffron/s15/silent_wav/example-input.json",
+          "sha": "c32fb5134c47d922e249db3695c0b76c054959f6"
+        },
+        {
+          "path": "portable_saffron/s15/silent_wav/example-output.json",
+          "sha": "53842c2e855c400008d15d1278d8dbab6df929e9"
+        },
+        {
+          "path": "portable_saffron/s15/silent_wav/silent_wav.py",
+          "sha": "a2ec515687fded2f6652ccb7cae68835bf51b3be"
+        },
+        {
+          "path": "portable_saffron/s15/silent_wav/test_wav.py",
+          "sha": "b4b03c558769bb5ecd78596bc717a46258e11fe5"
+        }
+      ],
+      "oracle": "Independent PCM reader parameters, sample bytes, padding and RIFF/data sizes; silence only",
+      "unit_test_methods": 8,
+      "example_exact": true,
+      "reference_cases": 160,
+      "status": "source-qualified"
+    }
+  ],
+  "counts": {
+    "files": 20,
+    "unit_test_methods": 32,
+    "reference_cases": 640,
+    "examples": 4
+  },
+  "seed": 811,
+  "limitations": "Binary artifact routes are source-only; native registration would need explicitly bounded base64 output and matching output limits; compact source permits up to 1 MiB input and needs separate gateway cap. Do not infer source truth from digest labels."
+}
