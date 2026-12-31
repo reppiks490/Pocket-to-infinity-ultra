@@ -1,0 +1,285 @@
+{
+  "target_commit": "e5588e07c2838c4b045576570edfe668764bc54b",
+  "target_sha256": "850a4eaaf25da4d72f170e8d3b27f2bedb417d9815836a2e4879f577338488fe",
+  "dependency_sha256": "fcd500019cc63038ee7e2fde271a13311c788003423bee36e03b8b823dc91c2a",
+  "python": "3.12.16",
+  "cases": [
+    {
+      "id": "partition-1",
+      "args": {
+        "table": {
+          "headers": [
+            "item",
+            "notes",
+            "amount"
+          ],
+          "rows": [
+            [
+              "e\u0301",
+              "a,b; c\t d",
+              0
+            ],
+            [
+              "\u00e9",
+              "said \"yes\"\r\nnext",
+              null
+            ],
+            [
+              "\ud83e\udeb4",
+              "",
+              7
+            ],
+            [
+              "plain",
+              "line\nbreak",
+              ""
+            ]
+          ]
+        },
+        "max_chunk_rows": 1
+      },
+      "expected": {
+        "offsets": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "hash": "95f9e7c1d86d12a69206e244b70bdfb6d10d6777856881eaf3e15148c31005e9",
+        "recovered_exact": true,
+        "oracle_exact": true
+      },
+      "actual": {
+        "offsets": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "hash": "95f9e7c1d86d12a69206e244b70bdfb6d10d6777856881eaf3e15148c31005e9",
+        "recovered_exact": true,
+        "oracle_exact": true
+      },
+      "transport_bytes": 368,
+      "transport_digests": [
+        "03bbb4b99d498a8cda1b90d70b8523931b1bc96cc88c5e43b65cd3b2965356d3",
+        "773b46c4a6ab448dfadaa010e305173c858b2f5efb3df119c1b9860717876245",
+        "ac2a2c40afe9b0c1a26837456f070ccd6d3021666525f02843dc672653b8235a",
+        "84a3cfd79fe7fc8b44d451b1dcc2f06edbe57a4fe09a43942f10ceb3d75fe45f"
+      ],
+      "pass_": true,
+      "prior_input_reused": "S08 PR192"
+    },
+    {
+      "id": "partition-2",
+      "args": {
+        "table": {
+          "headers": [
+            "item",
+            "notes",
+            "amount"
+          ],
+          "rows": [
+            [
+              "e\u0301",
+              "a,b; c\t d",
+              0
+            ],
+            [
+              "\u00e9",
+              "said \"yes\"\r\nnext",
+              null
+            ],
+            [
+              "\ud83e\udeb4",
+              "",
+              7
+            ],
+            [
+              "plain",
+              "line\nbreak",
+              ""
+            ]
+          ]
+        },
+        "max_chunk_rows": 2
+      },
+      "expected": {
+        "offsets": [
+          0,
+          2
+        ],
+        "counts": [
+          2,
+          2
+        ],
+        "hash": "95f9e7c1d86d12a69206e244b70bdfb6d10d6777856881eaf3e15148c31005e9",
+        "recovered_exact": true,
+        "oracle_exact": true
+      },
+      "actual": {
+        "offsets": [
+          0,
+          2
+        ],
+        "counts": [
+          2,
+          2
+        ],
+        "hash": "95f9e7c1d86d12a69206e244b70bdfb6d10d6777856881eaf3e15148c31005e9",
+        "recovered_exact": true,
+        "oracle_exact": true
+      },
+      "transport_bytes": 280,
+      "transport_digests": [
+        "4ee318ec253f1261cca2198a8bbe3e68d800da4f1df2460322e9462b03a6783c",
+        "8b2d2f7bd26150eca8b1d280ba95e7e9123d3a46affdb113756e6909f1c29c64"
+      ],
+      "pass_": true,
+      "prior_input_reused": "S08 PR192"
+    },
+    {
+      "id": "partition-4",
+      "args": {
+        "table": {
+          "headers": [
+            "item",
+            "notes",
+            "amount"
+          ],
+          "rows": [
+            [
+              "e\u0301",
+              "a,b; c\t d",
+              0
+            ],
+            [
+              "\u00e9",
+              "said \"yes\"\r\nnext",
+              null
+            ],
+            [
+              "\ud83e\udeb4",
+              "",
+              7
+            ],
+            [
+              "plain",
+              "line\nbreak",
+              ""
+            ]
+          ]
+        },
+        "max_chunk_rows": 4
+      },
+      "expected": {
+        "offsets": [
+          0
+        ],
+        "counts": [
+          4
+        ],
+        "hash": "95f9e7c1d86d12a69206e244b70bdfb6d10d6777856881eaf3e15148c31005e9",
+        "recovered_exact": true,
+        "oracle_exact": true
+      },
+      "actual": {
+        "offsets": [
+          0
+        ],
+        "counts": [
+          4
+        ],
+        "hash": "95f9e7c1d86d12a69206e244b70bdfb6d10d6777856881eaf3e15148c31005e9",
+        "recovered_exact": true,
+        "oracle_exact": true
+      },
+      "transport_bytes": 236,
+      "transport_digests": [
+        "95c17031ecc97925eed6d54474b19bd8660514197effbe520e4dfcd8bc5898e2"
+      ],
+      "pass_": true,
+      "prior_input_reused": "S08 PR192"
+    },
+    {
+      "id": "row-order-digest-distinction",
+      "args": {
+        "table": {
+          "headers": [
+            "item",
+            "notes",
+            "amount"
+          ],
+          "rows": [
+            [
+              "plain",
+              "line\nbreak",
+              ""
+            ],
+            [
+              "\ud83e\udeb4",
+              "",
+              7
+            ],
+            [
+              "\u00e9",
+              "said \"yes\"\r\nnext",
+              null
+            ],
+            [
+              "e\u0301",
+              "a,b; c\t d",
+              0
+            ]
+          ]
+        },
+        "max_chunk_rows": 2
+      },
+      "actual": {
+        "changed_hash": true,
+        "exact": true
+      },
+      "expected": {
+        "changed_hash": true,
+        "exact": true
+      },
+      "pass_": true
+    },
+    {
+      "id": "absent-cell-not-empty",
+      "args": {
+        "table": {
+          "headers": [
+            "item",
+            "notes",
+            "amount"
+          ],
+          "rows": [
+            [
+              "e\u0301",
+              "a,b; c\t d"
+            ]
+          ]
+        },
+        "max_chunk_rows": 1
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    }
+  ],
+  "passed": 5,
+  "scope": "Actual isolated partition invariance; exact prior table reused on new target, no spreadsheet execution, no authenticity claim."
+}
