@@ -1,10 +1,10 @@
-# Pocket native data kit v5
+# Pocket native data kit v6
 
 ## Prior v3 baseline
 
 Fifteen fixed local productivity and arithmetic methods. Nine prior methods remain available, with six new methods: typed transpose, milestone date variance, exact unit allocation, first-occurrence citation ordering, supplied-observation degree-day aggregation, and prewrapped text pagination.
 
-Use existing Python 3.10+ and run all five verification scripts in this folder. For tool discovery: `python -I -B native_data.py list`. For a supported authorized local MCP host: `python -I -B native_data.py mcp`.
+Use existing Python 3.10+ and run all six verification scripts in this folder. For tool discovery: `python -I -B native_data.py list`. For a supported authorized local MCP host: `python -I -B native_data.py mcp`.
 
 No automatic installation, external API calls, credentials, arbitrary commands, or arbitrary tool dispatch. Local operation proof is not a claim of availability inside any free or paid AI account. Web v68 remains a separate published build.
 
@@ -15,3 +15,6 @@ From this directory, run `python -I -B verify_v4.py` along with the three prior 
 
 ## Native v5
 27 fixed methods; adds reviewed Lattice L02 exact keyed multiset delta, L05 revision observation audit, and L07 typed foreign-key audit. All three sources are byte-exact from their pinned GitHub revisions and local standard library only. No external systems, actual repository revision tracking, or arbitrary provider invocation. The input limit remains 1 MiB at this native interface, which can be narrower than individual source CLIs. Prior 24 tools are preserved.
+
+## Native v6
+29 fixed local methods. Adds independently reviewed L18 exact supplied-measurement claim reconciliation, and L08 explicit category mapping audit. L08 normalizes signed real zero and has a portable safe-integer gateway restriction; do not assume it shares signed-zero semantics with L02/L07. No inferred mappings, certified source truth, external connectors, or external host activation. L19 coverage report remains a separately reviewed candidate pending compatible receipt sources.
