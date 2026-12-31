@@ -1,9 +1,12 @@
-"""Eighty local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Eighty-two local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "study_admission.py": "dd6d868df9968be2e4c0155089565efda4ffca70cd400d244f597cc567c37f6b",
+ "admission_csv.py": "2aefa734f47e6e076bee32bd1b5471458e0fa6f61b580b36e066bc1651dd7fdf",
+
  "booklet_coverage.py": "7690794923dbd9edb9f7c30b40864e7f3a41bd608778f0e7451a51dc27d7dcb1",
  "contracts.py": "3032f3aae52274a16af1a14d2009f7df6a144a9f7e77ffa30b8523f4c5bac1ac",
  "paired.py": "b109113263ba8f47fa1e96142ce0a98a070d2984037b218f66ca3aaf04f1f6ff",
@@ -93,6 +96,8 @@ def verify_sources():
    raise ValueError("Reviewed source mismatch")
 verify_sources()
 sys.path.insert(0,str(HERE))
+from study_admission import inspect_runs as admission_inspect
+from admission_csv import export_csv as admission_export, verify_csv as admission_verify
 from booklet_coverage import cover as booklet_cover
 from paired import analyze as paired_analyze
 from roadmap import schedule as owner_schedule, gantt as owner_gantt, drawio as owner_drawio
@@ -172,6 +177,12 @@ from direct_adapters import rational_influence as rational_inf_eval, capacity_wo
 def bounded_coverage_result(r):
  if len(emit(r).encode("utf8"))>524288:raise ValueError("Coverage result exceeds 512 KiB encoded JSON bound")
  return r
+def study_admission(a):return bounded_coverage_result(admission_inspect(a))
+def study_admission_csv(a):
+ out=admission_export(a);raw=out.encode("utf8")
+ if len(raw)>524288:raise ValueError("Admission CSV exceeds 512 KiB")
+ if not admission_verify(a,out):raise ValueError("Admission CSV not exact")
+ return bounded_coverage_result({"csv":out,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"scope":"Verified inert typed summary; no raw values, source authenticity, imputation or import."})
 def study_pairs(a):
  if set(a)!={"rows"}:raise ValueError("Expected matched rows")
  return bounded_coverage_result(paired_analyze(a["rows"]))
@@ -401,6 +412,8 @@ OPS={
  "study.owner_workday_schedule":(study_owner_schedule,"Plan supplied ordinary project tasks with owner availability and holidays, generating a static SVG and editable draw.io XML.",study_plan_schema),
  "study.assess_report":(study_assess_report,"Build a static offline matched-study HTML and Markdown review, with optional supplied citations and owner-constrained plan; no autonomous decisions.",study_spec),
  "doc.logical_booklet_coverage":(booklet_coverage,"Annotate a logical booklet sheet plan with exact supplied text digests, missing, null, empty, whitespace and original-page coverage; not physical PDF or print.",obj({"title":{"type":"string","maxLength":120},"pages":{"type":"integer","minimum":1,"maximum":256},"records":array(obj({"page":{"type":"integer","minimum":1,"maximum":256},"text":{"type":["string","null"],"maxLength":8192},"sha256":{"type":["string","null"],"maxLength":64}}),0,256)})),
+ "study.paired_run_admission":(study_admission,"Preflight caller-supplied measurement records by exact ID, distinguishing absent, null, malformed, precision loss and valid; no automatic import.",study_obj({"before":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"value":{}},("value",)),0,500),"after":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"value":{}},("value",)),0,500)})),
+ "data.paired_run_admission_csv":(study_admission_csv,"Generate an inert exact typed CSV of the paired-run admission diagnostic, with content hashes only and a bounded result.",study_obj({"before":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"value":{}},("value",)),0,500),"after":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"value":{}},("value",)),0,500)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -433,7 +446,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"19.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"20.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
