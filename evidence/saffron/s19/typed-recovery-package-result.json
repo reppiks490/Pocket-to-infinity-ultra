@@ -1,0 +1,65 @@
+{
+  "grade": "actual isolated package replay",
+  "source_pr": 277,
+  "archive": "typed-recovery.zip.b64",
+  "archive_bytes": 12201,
+  "archive_sha256": "3d8c024488a1f90d3c80781f6446a72d8bc3217e7fd95a9875ea52147d4c8835",
+  "manifest_sha256": "e13488483d807362eccb412110ff0e271b614585fdc7153e16344d39956e0b5d",
+  "members": 7,
+  "member_sources": [
+    {
+      "name": "inert_table.py",
+      "path": "portable_lattice/l14/inert_table.py",
+      "ref": "119965166434b73c7edef08391f89b32c80e68ad",
+      "sha256": "fcd500019cc63038ee7e2fde271a13311c788003423bee36e03b8b823dc91c2a"
+    },
+    {
+      "name": "recovery.mjs",
+      "path": "portable_lattice/l14/js-recovery/recovery.mjs",
+      "ref": "d77bcf066bb4c39182a9d4771095d412e5088d10",
+      "sha256": "1c5cc5be4b94c0125ad02c7455a0f610cdef43a5d495bf310b82f3fa6913b662"
+    },
+    {
+      "name": "prior-typed-csv.json",
+      "path": "evidence/saffron/s08/typed-csv-boundary-result.json",
+      "ref": "7c6fa4a7aa712ce19a535906a4cb931c79c3a02c",
+      "sha256": "ebfbd2c78481272f3125d98708262df67fd8c24dda98b88b9bff88bb1bff8f08"
+    },
+    {
+      "name": "verify-typed-recovery.py",
+      "path": "verification/saffron/s18/verify-typed-recovery.py",
+      "ref": "4992e0fa9225e6fd25eff3e6a0360adc66f8d4ff",
+      "sha256": "6368c4ed1372b84def2e8f2b79b9fbe2c42c41bf02e50dba82ced2cce1e8afe6"
+    },
+    {
+      "name": "recovery-driver.mjs",
+      "path": "verification/saffron/s18/recovery-driver.mjs",
+      "ref": "4992e0fa9225e6fd25eff3e6a0360adc66f8d4ff",
+      "sha256": "9b5425f861b4f815ba50ebf8d41513889e2f5621176228a880408e9c38a7925f"
+    },
+    {
+      "name": "typed-recovery-result.json",
+      "path": "evidence/saffron/s18/typed-recovery-result.json",
+      "ref": "4992e0fa9225e6fd25eff3e6a0360adc66f8d4ff",
+      "sha256": "88d7d575e033d049fe62bd065488eb1fc0d43453c47f5741ca800531ef061935"
+    }
+  ],
+  "crc_ok": true,
+  "negative_changed_archive_refused": true,
+  "replay_sha256": "88d7d575e033d049fe62bd065488eb1fc0d43453c47f5741ca800531ef061935",
+  "replay_summary": {
+    "passed": 6,
+    "failed": 0,
+    "positive": 4,
+    "refusals": 2
+  },
+  "command": "python3 -B verify-typed-recovery-package.py > typed-recovery-package-result.json",
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "not_run": [
+    "browser",
+    "spreadsheet application",
+    "deployment"
+  ],
+  "reused": "all six PR277 cases; not new test count"
+}
