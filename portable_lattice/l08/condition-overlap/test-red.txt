@@ -1,0 +1,20 @@
+F
+======================================================================
+FAIL: test_same_projection_disjoint (__main__.Overlap.test_same_projection_disjoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l08-v3-f-20261231/portable_lattice/l08/condition-overlap/test_overlap.py", line 77, in test_same_projection_disjoint
+    x=self.check(sample());self.assertEqual(x['intersection_vector_count'],0);self.assertEqual(x['projected_tuple_overlap_count'],1);self.assertEqual(x['projected_overlap_without_shared_vector_count'],1);self.assertEqual(x['classification'],'disjoint')
+      ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l08-v3-f-20261231/portable_lattice/l08/condition-overlap/test_overlap.py", line 62, in check
+    x=get(CLI,q);order,c,t=oracle(q)
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l08-v3-f-20261231/portable_lattice/l08/condition-overlap/test_overlap.py", line 13, in get
+    x=run(p,q);assert x.returncode==0 and not x.stderr,(x.returncode,x.stderr);return json.loads(x.stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2, b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l08-v3-f-20261231/portable_lattice/l08/condition-overlap/condition_overlap.py': [Errno 2] No such file or directory\n")
+
+----------------------------------------------------------------------
+Ran 1 test in 0.830s
+
+FAILED (failures=1)
