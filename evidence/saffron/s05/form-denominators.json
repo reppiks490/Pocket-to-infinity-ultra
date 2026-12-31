@@ -1,0 +1,100 @@
+{
+  "command": "python3 -B verify-form-denominator.py",
+  "results": [
+    {
+      "actual": [
+        2,
+        4,
+        "1/2",
+        2,
+        1
+      ],
+      "case": "weighted_opportunity_not_equal_row_average",
+      "disconfirming_ratio": "2/3",
+      "expected": [
+        2,
+        4,
+        "1/2",
+        2,
+        1
+      ]
+    },
+    {
+      "actual": [
+        0,
+        0,
+        null,
+        0,
+        0
+      ],
+      "case": "no_required_opportunity",
+      "disconfirming_ratio": "0",
+      "expected": [
+        0,
+        0,
+        null,
+        0,
+        0
+      ]
+    },
+    {
+      "actual": [
+        2,
+        2,
+        "1",
+        1,
+        1
+      ],
+      "case": "observed_false_and_zero",
+      "disconfirming_ratio": "0",
+      "expected": [
+        2,
+        2,
+        "1",
+        1,
+        1
+      ]
+    },
+    {
+      "actual": [
+        0,
+        3,
+        "0",
+        1,
+        0
+      ],
+      "case": "invalid_type_not_complete",
+      "disconfirming_ratio": "1",
+      "expected": [
+        0,
+        3,
+        "0",
+        1,
+        0
+      ]
+    },
+    {
+      "actual": [
+        0,
+        0,
+        null,
+        0,
+        0
+      ],
+      "case": "empty_rows",
+      "disconfirming_ratio": "0",
+      "expected": [
+        0,
+        0,
+        null,
+        0,
+        0
+      ]
+    }
+  ],
+  "scope": "isolated reviewed S03 fixture; opportunity weighted rate is not mean of row rates; no native host",
+  "script_sha256": "fe47762595b8e64979c5e33b4947415ac0a61d33727e4797559c854c8dca1f7f",
+  "source_path": "portable_saffron/s03/explicit_form_coverage/form_coverage.py",
+  "source_ref": "97db5267f7dbb64c5eda0a6dc790a6e9ee131db0",
+  "source_sha256": "f3009fe9ebf9f5c911ada79faae7d478ace07a0db9fc62f29796e0cf5fc3ea7f"
+}
