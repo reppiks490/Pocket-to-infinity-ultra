@@ -1,0 +1,52 @@
+{
+  "source": "db0b6da960390bb640a1d09b0a73bb60f70e61ae",
+  "source_pins": 46,
+  "positive": 12,
+  "refusals": 6,
+  "fixtures": {
+    "tasks": 100,
+    "rows": 512,
+    "samples": 2000,
+    "plan_workdays": 199
+  },
+  "results": [
+    {
+      "name": "project.business_day_plan",
+      "transport": "cli",
+      "median_ms": 195.117,
+      "max_ms": 214.105
+    },
+    {
+      "name": "project.business_day_plan",
+      "transport": "stdio",
+      "median_ms": 193.171,
+      "max_ms": 197.3
+    },
+    {
+      "name": "data.rename_fields_exact",
+      "transport": "cli",
+      "median_ms": 211.433,
+      "max_ms": 291.784
+    },
+    {
+      "name": "data.rename_fields_exact",
+      "transport": "stdio",
+      "median_ms": 169.098,
+      "max_ms": 170.832
+    },
+    {
+      "name": "science.gauge_increment_ledger",
+      "transport": "cli",
+      "median_ms": 134.368,
+      "max_ms": 134.451
+    },
+    {
+      "name": "science.gauge_increment_ledger",
+      "transport": "stdio",
+      "median_ms": 141.02,
+      "max_ms": 157.036
+    }
+  ],
+  "scope": "Cold local processes, synthetic supplied data, not model performance or host activation.",
+  "script": "import json,subprocess,sys,pathlib,time,datetime as dt,statistics\nbase=[sys.executable,'-I','-B',str(pathlib.Path(__file__).with_name('native_data.py'))]\ndef run(name,args,mode,refuse=False):\n start=time.perf_counter()\n if mode=='cli':\n  r=subprocess.run(base+['call',name],input=json.dumps(args),text=True,capture_output=True,timeout=20)\n  if refuse:assert r.returncode!=0 and not r.stdout;return None,0\n  assert r.returncode==0,r.stderr;out=json.loads(r.stdout)\n else:\n  q=[{'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-11-25'}},{'jsonrpc':'2.0','id':2,'method':'tools/call','params':{'name':name,'arguments':args}}]\n  r=subprocess.run(base+['mcp'],input=''.join(json.dumps(x)+'\\n' for x in q),text=True,capture_output=True,timeout=20,check=True)\n  a,b=map(json.loads,r.stdout.splitlines());assert a['result']['serverInfo']['version']=='8.0.0'\n  if refuse:assert b['error']['code']==-32602;return None,0\n  out=json.loads(b['result']['content'][0]['text'])\n return out,(time.perf_counter()-start)*1000\ntasks=[{'id':f'T{i:03}','days':i%3+1,'predecessors':[f'T{i-1:03}'] if i else []} for i in range(100)]\ndays=sum(x['days'] for x in tasks)\nplan={'start':'2027-01-01','end':'2028-01-31','workweek':[1,2,3,4,5],'holidays':['2027-01-01'],'tasks':tasks}\ncalendar=[(dt.date(2027,1,1)+dt.timedelta(days=i)).isoformat() for i in range(396) if (dt.date(2027,1,1)+dt.timedelta(days=i)).weekday()<5 and i]\nrows=[{'A':i,'B':None if i%2 else False,'C':-0.0,'text':'é😀'} for i in range(512)]\nren={'rows':rows,'mapping':[['A','B'],['B','A'],['C','D']]}\ngauge={'samples':[{'second':i,'epoch':'A' if i<1000 else 'B','cumulative_micrometres':i%1000*3} for i in range(2000)],'max_gap_seconds':1}\ncases=[('project.business_day_plan',plan,lambda x:x['project_workdays']==days and x['project_last_workday']==calendar[days-1] and all(r['slack_workdays']==0 for r in x['tasks']),dict(plan,end='2027-01-01')),('data.rename_fields_exact',ren,lambda x:json.dumps(x['rows'])==json.dumps([{'B':r['A'],'A':r['B'],'D':r['C'],'text':r['text']} for r in rows]),dict(ren,mapping=[['A','B']])),('science.gauge_increment_ledger',gauge,lambda x:x['observed_micrometres']==3*1998 and x['observed_seconds']==1998 and x['interval_counts']['epoch_change']==1,dict(gauge,max_gap_seconds=0))]\nresults=[];pos=neg=0\nfor name,args,check,bad in cases:\n previous=None\n for mode in ('cli','stdio'):\n  times=[]\n  for _ in range(2):\n   out,t=run(name,args,mode);assert check(out)\n   if previous is not None:assert json.dumps(out)==previous\n   previous=json.dumps(out);times.append(t);pos+=1\n  run(name,bad,mode,True);neg+=1\n  results.append({'name':name,'transport':mode,'median_ms':round(statistics.median(times),3),'max_ms':round(max(times),3)})\nprint(json.dumps({'source':'db0b6da960390bb640a1d09b0a73bb60f70e61ae','source_pins':46,'positive':pos,'refusals':neg,'fixtures':{'tasks':100,'rows':512,'samples':2000,'plan_workdays':days},'results':results,'scope':'Cold local processes, synthetic supplied data, not model performance or host activation.'}))\n"
+}
