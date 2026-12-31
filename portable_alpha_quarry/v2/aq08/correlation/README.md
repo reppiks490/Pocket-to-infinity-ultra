@@ -1,0 +1,10 @@
+# AQ08-V2 output correlation receipt
+
+Offline dimensionless normalization of synthetic ordinary linear uncertainty output covariance from exact AQ08 multi-output CLI at c2b6bcfbe8ea7155858b431575f8dd5fc97ec890. Run Python 3.10+ standard library only:
+
+    python3 -I -B correlation.py < example-receipt.json
+    python3 -I -B test_correlation.py -v
+
+Consumes the exact reviewed multi-output receipt schema, not arbitrary tables or raw measurements. Input at most 64 KiB, 1–8 output names and 1–16 input names. Validates canonical rational strings (128 digits max numerator/denominator), covariance shape/symmetry and exact PSD/rank by Schur complements, pair dimensions, declared metadata range, same display of diagonal standard uncertainty. The receipt's input rank and original source authenticity cannot be independently verified; consistency only. For each ordered output pair with positive variances, output exact squared ratio Cij²/(Cii*Cjj), sign separately and approximate signed square root (70-digit intermediate and rounded 34-digit decimal); no guarantee of correctly rounded display. The sign plus squared ratio is authoritative. All output correlation dimensions are zero; neither covariance units nor numerical scales affect normalized result under positive rescaling. Zero variance yields explicit undefined null even on diagonal. Do not interpret null as zero. No inference from observations, sample correlations, coverage, calibration, model validation, regulated/dangerous decisions or actual measurement data.
+
+Example supplied from original synthetic multi-output fixture. Test-only oracle-multi.py pinned byte-identical to reviewed source at parent, static reviewed before execution; independent Gram oracle forms B=JA and counts squared inner products/norms in exact fractions. Seven tests including 25 independent seeded mixed-size Gram fixtures, analytic signed/zero cases, unlike dimensions, globally indefinite/symmetry/refusal and bounds. No runtime import of upstream code. No new registry/activation/deploy/merge.
