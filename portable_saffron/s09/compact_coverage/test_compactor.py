@@ -36,4 +36,20 @@ class Compact(unittest.TestCase):
         self.refuse(b'{"schema":"x","schema":"y"}')
     def test_wrong_input_digest(self):
         a=fixture();a["input_sha256"]="x";self.refuse(enc(a))
+    def topology(self,seq):
+        start=date(2024,1,1);a=fixture()
+        segments=[{"start":(start+timedelta(days=i)).isoformat(),"end":(start+timedelta(days=i+1)).isoformat(),"days":1,"ids":ids} for i,ids in enumerate(seq)]
+        covered=sum(bool(ids) for ids in seq)
+        a.update(days=len(seq),covered_days=covered,overlap_days=sum(len(ids)>1 for ids in seq),uncovered_days=len(seq)-covered,segments=segments)
+        return a
+    def test_reappearing_id(self):
+        self.refuse(enc(self.topology([["a"],[],["a"]])))
+    def test_too_many_distinct_ids(self):
+        self.refuse(enc(self.topology([[f"id{i:02d}"] for i in range(65)])))
+    def test_continuous_membership_with_other_ids_changing(self):
+        a=self.topology([[],["a"],["a","b"],["a","c"],["c"],[]]);p=run(enc(a))
+        self.assertEqual(p.returncode,0);self.assertEqual(json.loads(p.stdout),a)
+    def test_exactly_64_distinct_ids(self):
+        a=self.topology([[f"id{i:02d}"] for i in range(64)]);p=run(enc(a))
+        self.assertEqual(p.returncode,0);self.assertEqual(json.loads(p.stdout),a)
 if __name__=="__main__":unittest.main()
