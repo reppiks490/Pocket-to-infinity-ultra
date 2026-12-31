@@ -1,0 +1,407 @@
+{
+  "grade": "actual isolated",
+  "source": {
+    "path": "portable_alpha_quarry/v2/aq13/discharge_volume/discharge_volume.py",
+    "ref": "8e2d48777381fa5dc2c4cf44fe44969db477a299",
+    "sha256": "74214ee758bf518cf1b700dc30998a4596afde52842f2ba95115a10de48eaab4"
+  },
+  "python": "3.12.16",
+  "command": "python3 -B verify-rate-volume-units.py > rate-volume-units-result.json",
+  "factor_m3_per_ft3": "55306341/1953125000",
+  "dimension": "L^3/T times T = L^3",
+  "cases": [
+    {
+      "id": "foot-rate-times-time",
+      "input": {
+        "model": "linear_between_adjacent_accepted_samples",
+        "max_gap_seconds": 2,
+        "collection": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "ft3/s",
+                "time": "2026-01-01T00:00:00Z",
+                "value": "1",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "ft3/s",
+                "time": "2026-01-01T00:00:00.250000Z",
+                "value": "2",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "ft3/s",
+                "time": "2026-01-01T00:00:01.250000Z",
+                "value": "3",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "rate_unit": "ft3/s",
+        "volume_unit": "ft3",
+        "included_volume_exact": "23/8",
+        "included_seconds_exact": "5/4",
+        "omitted_seconds_exact": "0/1",
+        "row_reason_counts": {
+          "accepted": 3
+        },
+        "interval_reason_counts": {
+          "included": 2
+        }
+      },
+      "actual": {
+        "rate_unit": "ft3/s",
+        "volume_unit": "ft3",
+        "included_volume_exact": "23/8",
+        "included_seconds_exact": "5/4",
+        "omitted_seconds_exact": "0/1",
+        "row_reason_counts": {
+          "accepted": 3
+        },
+        "interval_reason_counts": {
+          "included": 2
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "metre-rate-times-time",
+      "input": {
+        "model": "linear_between_adjacent_accepted_samples",
+        "max_gap_seconds": 2,
+        "collection": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "m3/s",
+                "time": "2026-01-01T00:00:00Z",
+                "value": "0.028316846592",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "m3/s",
+                "time": "2026-01-01T00:00:00.250000Z",
+                "value": "0.056633693184",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "m3/s",
+                "time": "2026-01-01T00:00:01.250000Z",
+                "value": "0.084950539776",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "rate_unit": "m3/s",
+        "volume_unit": "m3",
+        "included_volume_exact": "1272045843/15625000000",
+        "included_seconds_exact": "5/4",
+        "omitted_seconds_exact": "0/1",
+        "row_reason_counts": {
+          "accepted": 3
+        },
+        "interval_reason_counts": {
+          "included": 2
+        }
+      },
+      "actual": {
+        "rate_unit": "m3/s",
+        "volume_unit": "m3",
+        "included_volume_exact": "1272045843/15625000000",
+        "included_seconds_exact": "5/4",
+        "omitted_seconds_exact": "0/1",
+        "row_reason_counts": {
+          "accepted": 3
+        },
+        "interval_reason_counts": {
+          "included": 2
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "split-linear-piece",
+      "input": {
+        "model": "linear_between_adjacent_accepted_samples",
+        "max_gap_seconds": 2,
+        "collection": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "ft3/s",
+                "time": "2026-01-01T00:00:00Z",
+                "value": "1",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "ft3/s",
+                "time": "2026-01-01T00:00:00.125000Z",
+                "value": "1.5",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "ft3/s",
+                "time": "2026-01-01T00:00:00.250000Z",
+                "value": "2",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "ft3/s",
+                "time": "2026-01-01T00:00:00.750000Z",
+                "value": "2.5",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "ft3/s",
+                "time": "2026-01-01T00:00:01.250000Z",
+                "value": "3",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "rate_unit": "ft3/s",
+        "volume_unit": "ft3",
+        "included_volume_exact": "23/8",
+        "included_seconds_exact": "5/4",
+        "omitted_seconds_exact": "0/1",
+        "row_reason_counts": {
+          "accepted": 5
+        },
+        "interval_reason_counts": {
+          "included": 4
+        }
+      },
+      "actual": {
+        "rate_unit": "ft3/s",
+        "volume_unit": "ft3",
+        "included_volume_exact": "23/8",
+        "included_seconds_exact": "5/4",
+        "omitted_seconds_exact": "0/1",
+        "row_reason_counts": {
+          "accepted": 5
+        },
+        "interval_reason_counts": {
+          "included": 4
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "volume-as-rate",
+      "input": {
+        "model": "linear_between_adjacent_accepted_samples",
+        "max_gap_seconds": 2,
+        "collection": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "ft3",
+                "time": "2026-01-01T00:00:00Z",
+                "value": "1",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "ft3",
+                "time": "2026-01-01T00:00:00.250000Z",
+                "value": "2",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "ft3",
+                "time": "2026-01-01T00:00:01.250000Z",
+                "value": "3",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            }
+          ]
+        }
+      },
+      "expected": "unsupported_discharge_scope",
+      "actual": "unsupported_discharge_scope",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "unconverted-mixed-rates",
+      "input": {
+        "model": "linear_between_adjacent_accepted_samples",
+        "max_gap_seconds": 2,
+        "collection": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "ft3/s",
+                "time": "2026-01-01T00:00:00Z",
+                "value": "1",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "m3/s",
+                "time": "2026-01-01T00:00:00.250000Z",
+                "value": "2",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "time_series_id": "SYN-A",
+                "monitoring_location_id": "SYN-SITE",
+                "parameter_code": "00060",
+                "statistic_id": "00000",
+                "unit_of_measure": "ft3/s",
+                "time": "2026-01-01T00:00:01.250000Z",
+                "value": "3",
+                "approval_status": "Approved",
+                "qualifier": null
+              }
+            }
+          ]
+        }
+      },
+      "expected": "mixed_series_or_units",
+      "actual": "mixed_series_or_units",
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "positive": 3,
+    "refusals": 2
+  },
+  "negative_control": "linear rather than cubic factor detected",
+  "limits": "Synthetic exact interpolation model; no conversion inside candidate, no real measurement, live fetch, operational flow inference or deployment."
+}
