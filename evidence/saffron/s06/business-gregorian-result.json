@@ -1,0 +1,332 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "duration": 1,
+        "first": "0001-01-01",
+        "last": "0001-01-01",
+        "slack": 0
+      },
+      "expected": {
+        "duration": 1,
+        "first": "0001-01-01",
+        "last": "0001-01-01",
+        "slack": 0
+      },
+      "id": "low-year",
+      "input": {
+        "end": "0001-01-01",
+        "holidays": [],
+        "start": "0001-01-01",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "duration": 1,
+        "first": "9999-12-31",
+        "last": "9999-12-31",
+        "slack": 0
+      },
+      "expected": {
+        "duration": 1,
+        "first": "9999-12-31",
+        "last": "9999-12-31",
+        "slack": 0
+      },
+      "id": "high-year",
+      "input": {
+        "end": "9999-12-31",
+        "holidays": [],
+        "start": "9999-12-31",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          5
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "duration": 2,
+        "first": "1900-02-28",
+        "last": "1900-03-01",
+        "slack": 0
+      },
+      "expected": {
+        "duration": 2,
+        "first": "1900-02-28",
+        "last": "1900-03-01",
+        "slack": 0
+      },
+      "id": "non-leap-century",
+      "input": {
+        "end": "1900-03-01",
+        "holidays": [],
+        "start": "1900-02-28",
+        "tasks": [
+          {
+            "days": 2,
+            "id": "A",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "duration": 3,
+        "first": "2000-02-28",
+        "last": "2000-03-01",
+        "slack": 0
+      },
+      "expected": {
+        "duration": 3,
+        "first": "2000-02-28",
+        "last": "2000-03-01",
+        "slack": 0
+      },
+      "id": "leap-century",
+      "input": {
+        "end": "2000-03-01",
+        "holidays": [],
+        "start": "2000-02-28",
+        "tasks": [
+          {
+            "days": 3,
+            "id": "A",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "duration": 2,
+        "first": "2000-02-28",
+        "last": "2000-03-01",
+        "slack": 0
+      },
+      "expected": {
+        "duration": 2,
+        "first": "2000-02-28",
+        "last": "2000-03-01",
+        "slack": 0
+      },
+      "id": "leap-day-excluded",
+      "input": {
+        "end": "2000-03-01",
+        "holidays": [
+          "2000-02-29"
+        ],
+        "start": "2000-02-28",
+        "tasks": [
+          {
+            "days": 2,
+            "id": "A",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "duration": 2,
+        "first": "2000-02-26",
+        "last": "2000-02-27",
+        "slack": 0
+      },
+      "expected": {
+        "duration": 2,
+        "first": "2000-02-26",
+        "last": "2000-02-27",
+        "slack": 0
+      },
+      "id": "nonstandard-week",
+      "input": {
+        "end": "2000-03-01",
+        "holidays": [],
+        "start": "2000-02-26",
+        "tasks": [
+          {
+            "days": 2,
+            "id": "A",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          6,
+          7
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": "invalid_date",
+      "expected": "invalid_date",
+      "id": "invalid-century-day",
+      "input": {
+        "end": "1900-03-01",
+        "holidays": [],
+        "start": "1900-02-29",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid_date",
+      "expected": "invalid_date",
+      "id": "year-zero",
+      "input": {
+        "end": "0000-01-02",
+        "holidays": [],
+        "start": "0000-01-01",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "insufficient workdays within horizon",
+      "expected": "insufficient workdays within horizon",
+      "id": "nonleap-too-long",
+      "input": {
+        "end": "1900-03-01",
+        "holidays": [],
+        "start": "1900-02-28",
+        "tasks": [
+          {
+            "days": 3,
+            "id": "A",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "insufficient workdays within horizon",
+      "expected": "insufficient workdays within horizon",
+      "id": "holiday-exhausts-horizon",
+      "input": {
+        "end": "2000-02-29",
+        "holidays": [
+          "2000-02-29"
+        ],
+        "start": "2000-02-29",
+        "tasks": [
+          {
+            "days": 1,
+            "id": "A",
+            "predecessors": []
+          }
+        ],
+        "workweek": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "status": "refused_as_expected"
+    }
+  ],
+  "grade": "actual isolated",
+  "limitations": "Gregorian supplied inclusive workday horizon only; no actual holiday law, timezones, calendar write, resource guarantee, native invocation or deployment.",
+  "negative_control": {
+    "actual": "insufficient workdays within horizon",
+    "detected": true,
+    "wrong_1900_workdays": 3
+  },
+  "runtime": "3.12.16",
+  "source_commit": "985b44ab54d5df85b2e2cb5daa979f5ab4a6652f",
+  "source_path": "portable_pepe/p06/business_day_plan/business_day_plan.py",
+  "source_sha256": "7ae53b0ae490f05b843deb6023115f988a7e3138eac60c57d2eaf3163eae1940"
+}
