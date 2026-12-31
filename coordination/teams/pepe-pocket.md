@@ -1,6 +1,6 @@
 # Pepe — Pocket engineering and integration team
 
-Owner: David Smith. This team supports Pocket to Infinity's safe, portable, reproducible functionality. Introduced 2026-12-30 (Central time). Our shared work repository is this repository. Each of the 20 scheduled missions runs on a staggered 30-minute cadence.
+Project owner: reppiks490. This team supports Pocket to Infinity's safe, portable, reproducible functionality. Introduced 2026-12-30 (Central time). Our shared work repository is this repository. Each of the 20 scheduled missions runs on a staggered 30-minute cadence.
 
 ## Mission ownership
 
