@@ -204,7 +204,14 @@ def mcp_call(tool, arguments):
         p = bounded_bridge([sys.executable, "-I", "-B", str(path)], APP, env, data)
     replies = []
     initialized = False
-    for line in p.stdout.splitlines():
+    # Physical frames are LF-delimited, optionally CRLF. Keep the existing
+    # final EOF frame compatibility, but never treat a bare CR as a delimiter.
+    lines = p.stdout.split(b"\n")
+    for index, line in enumerate(lines):
+        if index < len(lines)-1 and line.endswith(b"\r"):
+            line = line[:-1]
+        if b"\r" in line:
+            raise Refusal("INVALID_RESPONSE", "Bridge stdout had an invalid physical frame boundary.", 4)
         if not line.strip():
             continue
         try:
