@@ -1,4 +1,4 @@
-"""Twenty-nine local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Thirty-two local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, hashlib, json, pathlib, sys
@@ -30,6 +30,9 @@ PINS = {
  "foreign_key_audit.py": "38e610a730148306577e502015fc400eda5f2a4f2f3d9e866e4a22c81e3fbc17",
  "reconcile.py": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8",
  "crosswalk.py": "c59e0b6c08d0a091e56973577ba83f6c73815799a64ab385aa1d91d557259bee",
+ "grid_coverage.py": "eaabd97615949c59808ada2d2c5e8a46a05a9d7432e96376df65b6c9d4696868",
+ "interval_ledger.py": "8df39a633a64d242854058cd0f004b2c0f708e3bd6f6c40b4a55ea3da1b98309",
+ "coverage_report.py": "7bdf83d6b2791b66cba602c417b8636384bf003c0ecfb3c5dcd7edd4d794cced",
 }
 MAX = 1_048_576
 def verify_sources():
@@ -65,6 +68,18 @@ from revision_audit import audit as revision_audit
 from foreign_key_audit import audit as foreign_key_audit
 from reconcile import audit as reconcile_claims
 from crosswalk import audit as crosswalk_audit
+from grid_coverage import coverage as grid_coverage
+from interval_ledger import analyze as interval_analysis
+from coverage_report import render as coverage_report
+def grid_observations(a):
+ if set(a)!={"start","end","step_seconds","observations"}:raise ValueError("Invalid grid")
+ return grid_coverage(**a)
+def interval_observations(a):
+ if set(a)!={"window","intervals"}:raise ValueError("Invalid interval ledger")
+ return interval_analysis(**a)
+def render_coverage(a):
+ if set(a)!={"grid","interval"}:raise ValueError("Invalid coverage receipts")
+ return coverage_report(**a)
 def portable_crosswalk(a):
  if set(a)!={"source_vocab","target_vocab","selected_version","cardinality","edges"}:raise ValueError("Invalid crosswalk")
  # This gateway accepts portable exact integers only. Source normalizes signed real zero.
@@ -124,6 +139,9 @@ bibsection=obj({"label":{"type":"string","maxLength":128},"citations":array({"ty
 temp={"type":"integer","minimum":-100000,"maximum":100000}
 day_record=obj({"date":{"type":"string","maxLength":10},"min_millicelsius":temp,"max_millicelsius":temp})
 plain_section=obj({"heading":{"type":"string","maxLength":240},"lines":array({"type":"string","maxLength":240},1,512)})
+utc_second={"type":"string","maxLength":20,"pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+endpoint={"type":"integer","minimum":-2147483648,"maximum":2147483647}
+receipt={"type":"object","description":"Exact unmodified receipt from the corresponding fixed local coverage operation."}
 OPS={
  "math.rational_dot_exact":(rational_dot,"Compute an exact bounded fraction dot product.",obj({"left":array(fraction,1,32),"right":array(fraction,1,32)})),
  "data.header_paths":(header_paths,"Preserve literal multi-row header paths and explicit horizontal carry.",obj({"headers":array(array(label,1,64),1,4),"policy":policy})),
@@ -154,6 +172,9 @@ OPS={
  "data.revision_sequence_audit":(revision_sequence,"Report missing and conflicting supplied revision observations without inferring continuity.",{"type":"object","properties":{"events":array(obj({"entity_id":{"type":"string","maxLength":256},"sequence":{"type":"integer","minimum":1,"maximum":9007199254740991},"revision_id":{"type":"string","maxLength":256},"payload_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}}),0,10000),"windows":array(obj({"entity_id":{"type":"string","maxLength":256},"start":{"type":"integer","minimum":1,"maximum":9007199254740991},"end":{"type":"integer","minimum":1,"maximum":9007199254740991}}),0,10000)},"required":["events"],"additionalProperties":False}),
  "science.measurement_claim_reconcile":(reconcile_claims,"Compare supplied exact decimal measurement claims only within matching unit/time context.",obj({"tolerance":{"type":"string","maxLength":66},"claims":array(obj({"measurement_id":{"type":"string","maxLength":128},"window_start":{"type":"string","maxLength":20},"window_end":{"type":"string","maxLength":20},"unit":{"type":"string","maxLength":128},"source_id":{"type":"string","maxLength":128},"revision_id":{"type":"string","maxLength":128},"value":{"type":"string","maxLength":66}}),0,2000)})),
  "data.category_crosswalk_audit":(portable_crosswalk,"Audit explicit mapping version and cardinality; normalizes signed real zero. No inferred mappings.",obj({"source_vocab":array({"type":["string","number","boolean"]},0,1000),"target_vocab":array({"type":["string","number","boolean"]},0,1000),"selected_version":{"type":"string","maxLength":512},"cardinality":{"type":"string","enum":["one_to_one","many_to_one"]},"edges":array(obj({"source":{"type":["string","number","boolean"]},"target":{"type":["string","number","boolean"]},"version":{"type":"string","maxLength":512}}),0,10000)})),
+ "data.utc_grid_coverage":(grid_observations,"Count supplied UTC observations on an explicit half-open second grid; distinguish missing, duplicate, off-grid and outside.",obj({"start":utc_second,"end":utc_second,"step_seconds":{"type":"integer","minimum":1,"maximum":31622400},"observations":array(utc_second,0,20000)})),
+ "data.interval_coverage_ledger":(interval_observations,"Compute exact gap, union and overlap from supplied integer intervals, without external monitoring.",obj({"window":array(endpoint,2,2),"intervals":array(obj({"id":{"type":"string","maxLength":128},"start":endpoint,"end":endpoint}),0,2000)})),
+ "doc.coverage_report":(render_coverage,"Reconcile exact UTC grid and interval receipts, then return static HTML and text with hashes. No external completeness claim.",obj({"grid":receipt,"interval":receipt})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -186,7 +207,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"6.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"7.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
