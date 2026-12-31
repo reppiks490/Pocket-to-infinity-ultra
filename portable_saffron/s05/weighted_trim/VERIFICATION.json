@@ -1,0 +1,21 @@
+{
+  "commands": [
+    "python3 -B -m unittest -v test_trim",
+    "python3 -B weighted_trim.py < example.json > result.json"
+  ],
+  "example_exact_twice": true,
+  "explicit_refusals": 8,
+  "python": "3.12.16",
+  "red_control": "test_outlier on inert stub failed None vs 30/10/10",
+  "schema": "saffron-weighted-trim-verification-v1",
+  "scope": "actual isolated standalone synthetic CLI; no host, registry or deployment",
+  "seeded_replication_cases": 48,
+  "source_sha256": {
+    "README.md": "4fafb2838699c602d2b285aafb3f45af7b3b53e608be762126fa079048fcf98c",
+    "example.expected.json": "1c6f0ae98e1d1f5954cc2d39630c84c1d3f070975b271c7ecd72e99f481c977f",
+    "example.json": "8c967d5b7ae34a8bed6bfa9358b3875d06a1a56af5782bf2dc5408d67e8ebe77",
+    "test_trim.py": "91b1d142e7fdae7aa3a085d13ffc1830c1aabcdeeee726b0c9a27d453ce6556b",
+    "weighted_trim.py": "b643b322ec9776f8dd20feb77873abca99253262e3501b3c2fb0e8d6932ae558"
+  },
+  "unit_methods_passed": 9
+}
