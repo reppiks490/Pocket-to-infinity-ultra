@@ -1,0 +1,133 @@
+{
+  "before": [
+    {
+      "id": true,
+      "v": null
+    },
+    {
+      "id": 1,
+      "v": 0
+    },
+    {
+      "id": 1,
+      "v": 0
+    },
+    {
+      "id": "1"
+    }
+  ],
+  "key_fields": [
+    "id"
+  ],
+  "report": {
+    "added_rows": 3,
+    "duplicate_key_groups": 1,
+    "groups": [
+      {
+        "after_count": 1,
+        "after_residual": [
+          {
+            "count": 1,
+            "row": {
+              "id": "1",
+              "v": null
+            }
+          }
+        ],
+        "before_count": 1,
+        "before_residual": [
+          {
+            "count": 1,
+            "row": {
+              "id": "1"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after_present": true,
+            "after_value": null,
+            "before_present": false,
+            "field": "v"
+          }
+        ],
+        "key": [
+          "1"
+        ],
+        "status": "unique_changed",
+        "unchanged_count": 0
+      },
+      {
+        "after_count": 1,
+        "after_residual": [
+          {
+            "count": 1,
+            "row": {
+              "id": 1,
+              "v": false
+            }
+          }
+        ],
+        "before_count": 2,
+        "before_residual": [
+          {
+            "count": 2,
+            "row": {
+              "id": 1,
+              "v": 0
+            }
+          }
+        ],
+        "changes": [],
+        "key": [
+          1
+        ],
+        "status": "duplicate_delta",
+        "unchanged_count": 0
+      },
+      {
+        "after_count": 1,
+        "after_residual": [
+          {
+            "count": 1,
+            "row": {
+              "id": true
+            }
+          }
+        ],
+        "before_count": 1,
+        "before_residual": [
+          {
+            "count": 1,
+            "row": {
+              "id": true,
+              "v": null
+            }
+          }
+        ],
+        "changes": [
+          {
+            "after_present": false,
+            "before_present": true,
+            "before_value": null,
+            "field": "v"
+          }
+        ],
+        "key": [
+          true
+        ],
+        "status": "unique_changed",
+        "unchanged_count": 0
+      }
+    ],
+    "key_fields": [
+      "id"
+    ],
+    "removed_rows": 4,
+    "rows_after": 3,
+    "rows_before": 4,
+    "schema": "pocket.lattice.l02.keyed_multiset_delta.v1",
+    "unchanged_rows": 0,
+    "unique_changed_groups": 2
+  }
+}
