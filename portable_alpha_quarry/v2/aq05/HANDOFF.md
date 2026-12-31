@@ -1,0 +1,2 @@
+# AQ05-V2 handoff
+Alpha-Quarry registration #71; claim issue #1 comment 8243405352. Base 0514b5150bba9eefd13c2379d87964d62e39334a. Old AQ05 bibliography PR #76 untouched. Existing factorial tool calculates counts, not treatment schedules; Astra paired-study analysis separate. Five independent test methods pass including Cartesian tuple set oracle, complete block/treatment identity, seed stability, exact 4096-run boundary, negative request/refusal cases. No inferred integration. Next shared integration lead to review and choose whether to integrate.
