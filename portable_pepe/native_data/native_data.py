@@ -1,9 +1,12 @@
-"""Sixty-eight local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Seventy-one local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "contributor_order_compare.py": "be1625ae2b2f1d912122c93205417b7e3cd1ebb30590c81a4c90a574c2fc0d59",
+ "silent_cue_lanes.py": "9ce23e8f2b80b513095eab9a839c3e77736d17aad9517f768d37e8c1bbc42695",
+ "interval_depth_ledger.py": "9c6132721778cf11f5620a1401d04a96a5f5ec1161b8b8aa154e818fad7c93c9",
  "rational_linear_system.py": "3e12bcb7700fd9734079eda583588c6fa366e7edaa899c7cba0eec64dfe7a77b",
  "workday_milestone_variance.py": "53604f526d381b85f2863152235b551e7b4a44f4f4b676e4703d0daa2cc0f644",
  "literal_record_reconcile.py": "08e4c424b204e9cc8ed5d2dec7b703b62d16b35f763e0db35bb1158ad49b4828",
@@ -77,6 +80,9 @@ def verify_sources():
    raise ValueError("Reviewed source mismatch")
 verify_sources()
 sys.path.insert(0,str(HERE))
+from contributor_order_compare import compare as abstract_order
+from silent_cue_lanes import pack as silent_lanes
+from interval_depth_ledger import total as interval_depth
 from rational_linear_system import solve as linear_solve
 from workday_milestone_variance import evaluate as workday_variance
 from literal_record_reconcile import reconcile as record_reconcile
@@ -262,6 +268,10 @@ literal_record={"type":"object","maxProperties":128,"additionalProperties":liter
 xlsx_kind={"type":"string","enum":["null","boolean","integer","decimal","text"]}
 xlsx_cell=obj({"type":xlsx_kind,"value":{"type":["null","boolean","integer","string"],"maximum":999999999999999,"minimum":-999999999999999,"maxLength":256}})
 chart_row=obj({"label":{"type":"string","maxLength":20},"before":{"type":"integer","minimum":-1000000,"maximum":1000000},"after":{"type":"integer","minimum":-1000000,"maximum":1000000}})
+abstract_id={"type":"string","maxLength":64}
+abstract_claim=obj({"work":abstract_id,"source":abstract_id,"scope":{"type":"string","enum":["complete","partial","unknown"]},"contributors":{"type":["array","null"],"items":abstract_id,"maxItems":128}})
+lane_cue=obj({"id":{"type":"string","maxLength":48},"start":{"type":"integer","minimum":0,"maximum":1000000},"end":{"type":"integer","minimum":1,"maximum":1000000},"text":{"type":"string","maxLength":1024}})
+depth_interval=obj({"id":{"type":"string","maxLength":48},"series":{"type":"string","maxLength":48},"start":{"type":"integer","minimum":0,"maximum":31536000},"end":{"type":"integer","minimum":1,"maximum":31536000},"unit":{"type":"string","enum":["mm","in"]},"depth":{"type":["string","null"],"maxLength":16}})
 OPS={
  "math.rational_dot_exact":(rational_dot,"Compute an exact bounded fraction dot product.",obj({"left":array(fraction,1,32),"right":array(fraction,1,32)})),
  "data.header_paths":(header_paths,"Preserve literal multi-row header paths and explicit horizontal carry.",obj({"headers":array(array(label,1,64),1,4),"policy":policy})),
@@ -331,6 +341,9 @@ OPS={
  "doc.literal_typed_xlsx":(typed_xlsx,"Create an original bounded literal XLSX with parallel type grid, no executable formulas; returns base64.",obj({"rows":array(array(xlsx_cell,1,32),1,128)})),
  "chart.paired_comparison_svg":(paired_svg,"Generate an original static paired comparison SVG from bounded integer measurements.",obj({"title":{"type":"string","maxLength":60},"before_label":{"type":"string","maxLength":16},"after_label":{"type":"string","maxLength":16},"rows":array(chart_row,1,20)})),
  "text.literal_indent_preview":(indent_preview,"Preview leading ASCII tab expansion with reversible codepoint offsets, without editing files.",obj({"text":{"type":"string","maxLength":16384},"tab_width":{"type":"integer","minimum":1,"maximum":16}})),
+ "research.abstract_order_compare":(abstract_order,"Compare two supplied abstract ordered label claims; no identity inference or factual attribution.",obj({"left":abstract_claim,"right":abstract_claim})),
+ "media.silent_cue_lanes":(silent_lanes,"Place supplied original silent cue metadata in minimal nonoverlapping lanes; timing CSV only.",obj({"duration_frames":{"type":"integer","minimum":1,"maximum":1000000},"cues":array(lane_cue,0,512)})),
+ "science.observed_interval_depth":(interval_depth,"Sum supplied nonoverlapping observed depth intervals, explicit mm/in units; no extrapolation or prediction.",obj({"start_second":{"type":"integer","minimum":0,"maximum":31536000},"end_second":{"type":"integer","minimum":1,"maximum":31536000},"series":{"type":"string","maxLength":48},"intervals":array(depth_interval,0,1024)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -363,7 +376,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"15.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"16.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
