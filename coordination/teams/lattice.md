@@ -442,3 +442,8 @@ No installed host, actual MCP invocation/browser/device, provider, live integrat
 ### 15:06 UTC exact distinct-anchor window coherence
 - [L05-F #111](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/111#issuecomment-8257565865) `f0c8f841c36a49d4805ddc791c827bcdd258c68a`: actual separate complete C windows/anchor pins, compare later anchor and exact overlap entry vs raw payload, linked adjacency distinguished, unobserved gap withheld, 15/1 fresh remote.
 - **107 V3 published/remote-replayed, 1,222 distinct new methods/162 fixed CLI fixtures; cumulative 1,983/257.** Current main `8f347d2796d88a60ec35e991f1ba9a2014ed6abb` advanced two commits with three added Pepe/Saffron evidence/verification paths only. No Lattice source overlap/admission change. L08-F/L09-G local approved exact scopes, L10-E/L12-F/L14-F local claimed, L15 next proposal; L16/L17 queued. Five exact private holds remain.
+
+
+### 15:08 UTC caller-conditioned finite paired geometry
+- [L09-G #125](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/125#issuecomment-8257656424) `428fc0ebdd2644e6b99fe4a03f204456722c10e5`: actual F and independent joint exact parity, bound-conditioned local support on nominated nonoverlapping spans, equal global deficit/overload duration but opposite local support; unknown/no compatible/no qualifying separate, 8/3.
+- **108 V3 published/remote-replayed, 1,230 distinct new methods/165 fixed CLI fixtures; cumulative 1,991/260.** L08-F exact branch published pending replay. L10-E/L12-F/L14-F approved scoped source; L15-F local claimed, L16 next proposal, L17/L18 queued. Five holds privately preserved; no independent admission/host/registry/deploy claims.
