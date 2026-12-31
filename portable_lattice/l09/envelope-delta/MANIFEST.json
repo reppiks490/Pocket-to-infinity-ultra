@@ -1,0 +1,53 @@
+{
+  "baseline_main": "9bfa15b5c3aabdf958b511450f5e258c3fde8f4c",
+  "claim": "https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8253991281",
+  "dependencies": {
+    "portable_lattice/l09/capacity-envelope/envelope.py": {
+      "git_blob": "922750342c40be3cf0104061e720fa830bc04564",
+      "sha256": "787855d000eb5aae2b61aef1f2a330a9ea8aa6397724c2bb4cf3898d1d9eeb89",
+      "size": 9560
+    },
+    "portable_lattice/l09/interval_ledger.py": {
+      "git_blob": "a7d0f73e66c06206987357a5f4493b047e4a4299",
+      "sha256": "8df39a633a64d242854058cd0f004b2c0f708e3bd6f6c40b4a55ea3da1b98309",
+      "size": 6380
+    }
+  },
+  "files": {
+    "portable_lattice/l09/capacity-envelope/envelope.py": "787855d000eb5aae2b61aef1f2a330a9ea8aa6397724c2bb4cf3898d1d9eeb89",
+    "portable_lattice/l09/envelope-delta/README.md": "4cf4156dca53279f242b079ff68296e823e419b0e9e33e5b92d613a3e638244c",
+    "portable_lattice/l09/envelope-delta/envelope_delta.py": "26641f640437916e2638d740b6703e2a4f409b497ebdad92b3c4801debbd4f7b",
+    "portable_lattice/l09/envelope-delta/example.expected.json": "df6504ce206c8c798f05805dd5024edd3e775d6d8465fa57f6d1c7da93e0aa8d",
+    "portable_lattice/l09/envelope-delta/example.json": "2fd68c3119da0001f9c6ad56293803688dbf9254e529a6ac1a1771a80a1e93fa",
+    "portable_lattice/l09/envelope-delta/test_delta.py": "1734fa0446dd583e7f893f6ec97037f48969b3cb8e0a9ef81e5d12b01de58bcd",
+    "portable_lattice/l09/interval_ledger.py": "8df39a633a64d242854058cd0f004b2c0f708e3bd6f6c40b4a55ea3da1b98309"
+  },
+  "limitations": [
+    "synthetic supplied declared scenarios only",
+    "literal equal duration and demand units, no conversion",
+    "known-known individual sharp extrema under independent scenario assumptions; no joint attainability",
+    "unknown capacity separate, supplied demand still exact",
+    "no allocation/measurement/source completeness/native/deploy"
+  ],
+  "limits": {
+    "output_bytes": 8388608,
+    "raw_and_canonical_input_bytes": 3145728,
+    "refined_segments": 4096
+  },
+  "original_A_zip_blob": "db0d2f2ab56dfee7b0704aeb82e269f5a6beac02",
+  "original_A_zip_sha256": "9099bd4d395876d5ad52280d5d2353e268fa4c50e071d65495d77b0c7b1db425",
+  "parent_pr125": "1595e91b28a13307c67740d48447ea132d6552a1",
+  "schema": "pocket.lattice.l09.envelope_delta.source.v1",
+  "verification": {
+    "actual_cli_invalid_mutations": 11,
+    "actual_cli_transport_refusals": 5,
+    "actual_dependency_controls": 7,
+    "actual_joint_boundary_overflow": true,
+    "actual_separate_A_cli_receipt_matches": 2,
+    "exact_cli_fixture": 1,
+    "exact_raw_wire_limit": 3145728,
+    "independent_tiny_per_cell_bounds": true,
+    "methods": 8,
+    "seeded_independent_fraction_exhaustive_cases": 80
+  }
+}
