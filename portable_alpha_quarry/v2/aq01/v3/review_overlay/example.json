@@ -1,0 +1,265 @@
+{
+  "before": {
+    "records": [
+      {
+        "identity": {
+          "scheme": "doi",
+          "value": "10.1234/A"
+        },
+        "title": "first",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "doi",
+          "value": "10.1234/a"
+        },
+        "title": "second",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "local",
+          "value": "x"
+        },
+        "title": "x",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "local",
+          "value": "twin"
+        },
+        "title": "same",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "local",
+          "value": "twin"
+        },
+        "title": "same",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      }
+    ],
+    "claims": [
+      {
+        "id": "C",
+        "statement": "Synthetic claim",
+        "references": [
+          {
+            "scheme": "doi",
+            "value": "10.1234/a"
+          },
+          {
+            "scheme": "doi",
+            "value": "10.1234/A"
+          },
+          {
+            "scheme": "local",
+            "value": "missing"
+          },
+          {
+            "scheme": "local",
+            "value": "twin"
+          },
+          {
+            "scheme": "local",
+            "value": "x"
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "statement": "Synthetic claim",
+        "references": [
+          {
+            "scheme": "doi",
+            "value": "10.1234/a"
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "records": [
+      {
+        "identity": {
+          "scheme": "doi",
+          "value": "10.1234/A"
+        },
+        "title": "first",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "doi",
+          "value": "10.1234/a"
+        },
+        "title": "second revised",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "local",
+          "value": "x"
+        },
+        "title": "x",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "local",
+          "value": "twin"
+        },
+        "title": "same",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "local",
+          "value": "twin"
+        },
+        "title": "same",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      }
+    ],
+    "claims": [
+      {
+        "id": "C",
+        "statement": "Synthetic claim",
+        "references": [
+          {
+            "scheme": "doi",
+            "value": "10.1234/a"
+          },
+          {
+            "scheme": "local",
+            "value": "missing"
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "statement": "Synthetic claim",
+        "references": [
+          {
+            "scheme": "doi",
+            "value": "10.1234/a"
+          }
+        ]
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "edition": "before",
+      "edition_sha256": "1e3d1558a606a7f0a037dcc4714a7e6b1cd0cd48a380af750161d783ff73b7e7",
+      "claim_id": "C",
+      "identity": {
+        "scheme": "doi",
+        "value": "10.1234/a"
+      },
+      "disposition": "prefer_candidate",
+      "candidate_index": 1,
+      "record_sha256": "721daca32bf0221bc553858f56dbadde7f03d00cc412e2c9747f007358cc66f8",
+      "rationale": "Caller considers this declaration a candidate, not proof."
+    },
+    {
+      "edition": "before",
+      "edition_sha256": "1e3d1558a606a7f0a037dcc4714a7e6b1cd0cd48a380af750161d783ff73b7e7",
+      "claim_id": "C",
+      "identity": {
+        "scheme": "local",
+        "value": "missing"
+      },
+      "disposition": "withhold_review",
+      "candidate_index": null,
+      "record_sha256": null,
+      "rationale": "No review conclusion yet."
+    },
+    {
+      "edition": "before",
+      "edition_sha256": "1e3d1558a606a7f0a037dcc4714a7e6b1cd0cd48a380af750161d783ff73b7e7",
+      "claim_id": "C",
+      "identity": {
+        "scheme": "local",
+        "value": "twin"
+      },
+      "disposition": "defer",
+      "candidate_index": null,
+      "record_sha256": null,
+      "rationale": "No review conclusion yet."
+    }
+  ]
+}

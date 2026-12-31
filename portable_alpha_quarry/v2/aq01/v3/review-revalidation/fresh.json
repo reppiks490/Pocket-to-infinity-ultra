@@ -1,0 +1,340 @@
+{
+  "source": {
+    "records": [
+      {
+        "identity": {
+          "scheme": "doi",
+          "value": "10.1234/A"
+        },
+        "title": "first",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "doi",
+          "value": "10.1234/a"
+        },
+        "title": "selected",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "local",
+          "value": "x"
+        },
+        "title": "x1",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "local",
+          "value": "x"
+        },
+        "title": "x2",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "local",
+          "value": "z"
+        },
+        "title": "z1",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "local",
+          "value": "z"
+        },
+        "title": "z2",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      }
+    ],
+    "claims": [
+      {
+        "id": "C",
+        "statement": "Synthetic claim",
+        "references": [
+          {
+            "scheme": "doi",
+            "value": "10.1234/a"
+          },
+          {
+            "scheme": "local",
+            "value": "missing"
+          },
+          {
+            "scheme": "local",
+            "value": "x"
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "statement": "Synthetic claim",
+        "references": [
+          {
+            "scheme": "local",
+            "value": "z"
+          }
+        ]
+      },
+      {
+        "id": "E",
+        "statement": "Synthetic claim",
+        "references": [
+          {
+            "scheme": "local",
+            "value": "missing"
+          }
+        ]
+      }
+    ]
+  },
+  "target": {
+    "records": [
+      {
+        "identity": {
+          "scheme": "doi",
+          "value": "10.1234/a"
+        },
+        "title": "selected",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "doi",
+          "value": "10.1234/A"
+        },
+        "title": "first",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "local",
+          "value": "x"
+        },
+        "title": "changed",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "local",
+          "value": "x"
+        },
+        "title": "other",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      },
+      {
+        "identity": {
+          "scheme": "local",
+          "value": "z"
+        },
+        "title": "z1",
+        "source": {
+          "locator": null,
+          "observed_at": null
+        },
+        "rights": {
+          "status": "unknown",
+          "statement": null
+        }
+      }
+    ],
+    "claims": [
+      {
+        "id": "C",
+        "statement": "Changed statement",
+        "references": [
+          {
+            "scheme": "doi",
+            "value": "10.1234/a"
+          },
+          {
+            "scheme": "local",
+            "value": "missing"
+          },
+          {
+            "scheme": "local",
+            "value": "x"
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "statement": "Synthetic claim",
+        "references": [
+          {
+            "scheme": "local",
+            "value": "z"
+          }
+        ]
+      }
+    ]
+  },
+  "historical_reviews": [
+    {
+      "edition": "before",
+      "edition_sha256": "b24ab26392ee30855bad3e6cb72013cbef1071d0c675b15d8c6784254083c491",
+      "claim_id": "C",
+      "identity": {
+        "scheme": "doi",
+        "value": "10.1234/a"
+      },
+      "disposition": "prefer_candidate",
+      "candidate_index": 1,
+      "record_sha256": "707c38cc04b9c1e625b5ea64c50bc5faf5703cb116ce99be215e9c0fd16c4e53",
+      "rationale": "Explicit caller review on before"
+    },
+    {
+      "edition": "before",
+      "edition_sha256": "b24ab26392ee30855bad3e6cb72013cbef1071d0c675b15d8c6784254083c491",
+      "claim_id": "C",
+      "identity": {
+        "scheme": "local",
+        "value": "x"
+      },
+      "disposition": "prefer_candidate",
+      "candidate_index": 2,
+      "record_sha256": "7b47107081a31955f4dd09b0633fe4ff5c8f611e029a85d8829d07abe4ac52d3",
+      "rationale": "Explicit caller review on before"
+    },
+    {
+      "edition": "before",
+      "edition_sha256": "b24ab26392ee30855bad3e6cb72013cbef1071d0c675b15d8c6784254083c491",
+      "claim_id": "C",
+      "identity": {
+        "scheme": "local",
+        "value": "missing"
+      },
+      "disposition": "withhold_review",
+      "candidate_index": null,
+      "record_sha256": null,
+      "rationale": "Explicit caller review on before"
+    },
+    {
+      "edition": "before",
+      "edition_sha256": "b24ab26392ee30855bad3e6cb72013cbef1071d0c675b15d8c6784254083c491",
+      "claim_id": "D",
+      "identity": {
+        "scheme": "local",
+        "value": "z"
+      },
+      "disposition": "prefer_candidate",
+      "candidate_index": 4,
+      "record_sha256": "4c777736362bc1f9aea6ad1b876580b05661b7ca5cc01c641b1da8fee2f4ed3b",
+      "rationale": "Explicit caller review on before"
+    },
+    {
+      "edition": "before",
+      "edition_sha256": "b24ab26392ee30855bad3e6cb72013cbef1071d0c675b15d8c6784254083c491",
+      "claim_id": "E",
+      "identity": {
+        "scheme": "local",
+        "value": "missing"
+      },
+      "disposition": "defer",
+      "candidate_index": null,
+      "record_sha256": null,
+      "rationale": "Explicit caller review on before"
+    }
+  ],
+  "fresh_reviews": [
+    {
+      "edition": "after",
+      "edition_sha256": "1bed8161faa6899db30b181c8aa441ae1453e2eccbca00817d8aebdfe182d1ae",
+      "claim_id": "C",
+      "identity": {
+        "scheme": "doi",
+        "value": "10.1234/a"
+      },
+      "disposition": "prefer_candidate",
+      "candidate_index": 0,
+      "record_sha256": "707c38cc04b9c1e625b5ea64c50bc5faf5703cb116ce99be215e9c0fd16c4e53",
+      "rationale": "Explicit caller review on after"
+    },
+    {
+      "edition": "after",
+      "edition_sha256": "1bed8161faa6899db30b181c8aa441ae1453e2eccbca00817d8aebdfe182d1ae",
+      "claim_id": "C",
+      "identity": {
+        "scheme": "local",
+        "value": "missing"
+      },
+      "disposition": "defer",
+      "candidate_index": null,
+      "record_sha256": null,
+      "rationale": "Explicit caller review on after"
+    }
+  ]
+}
