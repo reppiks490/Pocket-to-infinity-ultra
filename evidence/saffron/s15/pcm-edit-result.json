@@ -1,0 +1,241 @@
+{
+  "source_commit": "f0a800b810d76a3c60316023706f80b21db4860b",
+  "source_path": "portable_alpha_quarry/v2/aq17/edit_continuity/edit_continuity.py",
+  "source_sha256": "f1075b6453b770e1ad3ab86ac0ad9ec14a9eba54967da81e54c8e0621302d03f",
+  "python": "3.12.16",
+  "cases": [
+    {
+      "id": "exact-10ms",
+      "header": {
+        "rate": 44100,
+        "frames": 441,
+        "channels": 2,
+        "width": 2,
+        "sha256": "95297eb053fe319849fcaf08eb896ce48db112b2ac6a153f03f3349d38c699c0"
+      },
+      "input": {
+        "sources": [
+          {
+            "id": "silent",
+            "timebase": "1/44100",
+            "length_ticks": 441
+          }
+        ],
+        "edits": [
+          {
+            "id": "0",
+            "source_id": "silent",
+            "source_in": 0,
+            "source_out": 441,
+            "destination_start": 0
+          }
+        ],
+        "destination_timebase": "1/48000",
+        "destination_length_ticks": 480
+      },
+      "expected": {
+        "status": "pass",
+        "covered_ticks": "480",
+        "gap_ticks": "0",
+        "overlap_excess_ticks": "0",
+        "max_depth": 1
+      },
+      "actual": {
+        "status": "pass",
+        "covered_ticks": "480",
+        "gap_ticks": "0",
+        "overlap_excess_ticks": "0",
+        "max_depth": 1
+      },
+      "outcome": "comparison passed"
+    },
+    {
+      "id": "contiguous-split",
+      "header": {
+        "rate": 48000,
+        "frames": 480,
+        "channels": 1,
+        "width": 1,
+        "sha256": "92910c8ee7ebe6a4a75e847dcf1ea0cd779203308b469685e286656c6cc04c9e"
+      },
+      "input": {
+        "sources": [
+          {
+            "id": "silent",
+            "timebase": "1/48000",
+            "length_ticks": 480
+          }
+        ],
+        "edits": [
+          {
+            "id": "0",
+            "source_id": "silent",
+            "source_in": 0,
+            "source_out": 240,
+            "destination_start": 0
+          },
+          {
+            "id": "1",
+            "source_id": "silent",
+            "source_in": 240,
+            "source_out": 480,
+            "destination_start": 240
+          }
+        ],
+        "destination_timebase": "1/48000",
+        "destination_length_ticks": 480
+      },
+      "expected": {
+        "status": "pass",
+        "covered_ticks": "480",
+        "gap_ticks": "0",
+        "overlap_excess_ticks": "0",
+        "max_depth": 1
+      },
+      "actual": {
+        "status": "pass",
+        "covered_ticks": "480",
+        "gap_ticks": "0",
+        "overlap_excess_ticks": "0",
+        "max_depth": 1
+      },
+      "outcome": "comparison passed"
+    },
+    {
+      "id": "one-source-frame",
+      "header": {
+        "rate": 44100,
+        "frames": 441,
+        "channels": 2,
+        "width": 2,
+        "sha256": "95297eb053fe319849fcaf08eb896ce48db112b2ac6a153f03f3349d38c699c0"
+      },
+      "input": {
+        "sources": [
+          {
+            "id": "silent",
+            "timebase": "1/44100",
+            "length_ticks": 441
+          }
+        ],
+        "edits": [
+          {
+            "id": "0",
+            "source_id": "silent",
+            "source_in": 0,
+            "source_out": 1,
+            "destination_start": 0
+          }
+        ],
+        "destination_timebase": "1/48000",
+        "destination_length_ticks": 2
+      },
+      "expected": {
+        "status": "review_required",
+        "covered_ticks": "160/147",
+        "gap_ticks": "134/147",
+        "overlap_excess_ticks": "0",
+        "max_depth": 1
+      },
+      "actual": {
+        "status": "review_required",
+        "covered_ticks": "160/147",
+        "gap_ticks": "134/147",
+        "overlap_excess_ticks": "0",
+        "max_depth": 1
+      },
+      "outcome": "comparison passed"
+    },
+    {
+      "id": "one-frame-repeat",
+      "header": {
+        "rate": 48000,
+        "frames": 480,
+        "channels": 1,
+        "width": 1,
+        "sha256": "92910c8ee7ebe6a4a75e847dcf1ea0cd779203308b469685e286656c6cc04c9e"
+      },
+      "input": {
+        "sources": [
+          {
+            "id": "silent",
+            "timebase": "1/48000",
+            "length_ticks": 480
+          }
+        ],
+        "edits": [
+          {
+            "id": "0",
+            "source_id": "silent",
+            "source_in": 0,
+            "source_out": 1,
+            "destination_start": 0
+          },
+          {
+            "id": "1",
+            "source_id": "silent",
+            "source_in": 0,
+            "source_out": 1,
+            "destination_start": 0
+          }
+        ],
+        "destination_timebase": "1/48000",
+        "destination_length_ticks": 2
+      },
+      "expected": {
+        "status": "review_required",
+        "covered_ticks": "1",
+        "gap_ticks": "1",
+        "overlap_excess_ticks": "1",
+        "max_depth": 2
+      },
+      "actual": {
+        "status": "review_required",
+        "covered_ticks": "1",
+        "gap_ticks": "1",
+        "overlap_excess_ticks": "1",
+        "max_depth": 2
+      },
+      "outcome": "comparison passed"
+    },
+    {
+      "id": "out-of-bounds",
+      "header": {
+        "rate": 44100,
+        "frames": 441,
+        "channels": 2,
+        "width": 2,
+        "sha256": "95297eb053fe319849fcaf08eb896ce48db112b2ac6a153f03f3349d38c699c0"
+      },
+      "input": {
+        "sources": [
+          {
+            "id": "silent",
+            "timebase": "1/44100",
+            "length_ticks": 441
+          }
+        ],
+        "edits": [
+          {
+            "id": "0",
+            "source_id": "silent",
+            "source_in": 0,
+            "source_out": 442,
+            "destination_start": 0
+          }
+        ],
+        "destination_timebase": "1/48000",
+        "destination_length_ticks": 481
+      },
+      "expected": {
+        "error": "source_interval_invalid"
+      },
+      "actual": {
+        "error": "source_interval_invalid"
+      },
+      "outcome": "expected refusal"
+    }
+  ],
+  "negative_control": "one-frame duration cannot equal one destination tick",
+  "grade": "actual isolated metadata on synthetic silent PCM header; no playback, renderer or native registration"
+}
