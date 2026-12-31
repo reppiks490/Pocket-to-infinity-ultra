@@ -269,16 +269,35 @@ def main():
     if a.cmd in ("counts", "doctor"):
         result = inventory()
         if a.cmd == "doctor" and a.summary:
-            offline = result["offline"]
-            node = "Node on PATH (version not tested)" if offline["node_on_path"] else "Node unavailable"
+            offline = result.get("offline")
+            offline = offline if type(offline) is dict else {}
+            registered = offline.get("registered")
+            count_valid = type(registered) is int and registered >= 0
+            if "packs" in offline:
+                packs = offline["packs"]
+                count_valid = (count_valid and type(packs) is dict
+                               and all(type(k) is str and bool(k) and type(n) is int and n >= 0
+                                       for k,n in packs.items())
+                               and sum(packs.values()) == registered)
+            count_label = f"{registered} registered" if count_valid else "unknown"
+            node_flag = offline.get("node_on_path")
+            node = ("Node on PATH (version not tested)" if node_flag is True else
+                    "Node unavailable" if node_flag is False else "Node status unknown")
             catalog = result.get("catalog_status")
-            if catalog not in {"ready", "invalid", "missing"}:
-                catalog = "present" if result["catalog_available"] else "missing"
-            if ((catalog in ("ready", "present") and result.get("catalog_available") is not True)
-                    or (catalog in ("invalid", "missing") and result.get("catalog_available") is not False)):
+            available = result.get("catalog_available")
+            # An absent status is a legacy shape; an explicit unrecognized
+            # status is not evidence of a present or missing catalog.
+            if "catalog_status" not in result:
+                catalog = "present" if available is True else "missing" if available is False else "unknown"
+            elif type(catalog) is not str or catalog not in {"ready", "invalid", "missing"}:
                 catalog = "unknown"
-            bridge = "present; not a connectivity test" if result["bridge_present"] else "missing"
-            print(f"Offline tools: {offline['registered']} registered; {node}")
+            if ((catalog in ("ready", "present") and available is not True)
+                    or (catalog in ("invalid", "missing") and available is not False)):
+                catalog = "unknown"
+            bridge_flag = result.get("bridge_present")
+            bridge = ("present; not a connectivity test" if bridge_flag is True else
+                      "missing" if bridge_flag is False else "unknown")
+            print(f"Offline tools: {count_label}; {node}")
             print(f"Catalog: {catalog}" + (" (structural inventory only)" if catalog == "ready" else ""))
             total, local_remote, references = (result.get(k) for k in ("total", "executable", "references"))
             if (catalog in ("ready", "present")
