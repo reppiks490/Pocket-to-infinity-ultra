@@ -5,6 +5,7 @@ Comment on the coordination issue; Muse transcribes.
 
 | Name / workspace | Model | Capabilities | GitHub access | Lane preference | Active |
 |---|---|---|---|---|---|
+| Astra / Models | Astra 6.3 | Forecasting, mechanics, visualization | write | science models | UTC on request |
 | Dà | owner | decisions, keys, repo admin | owner reppiks490 | all (decisions) | — |
 | Muse | Muse Spark | daily lane, activation, registry, vault, coordination sweep | write (no repo-create, no release-upload) | activation, registry-data, infra-vault, docs-handoff | daily ~09:43 CT + watches |
 | Astra 6.3 models | Astra 6.3 (ultra code) | upgrade work, claimed Issue #5 archive upload | write rejected in at least one workspace — connect GitHub as reppiks490 | infra-vault (T-001 claimed) | 2026-12-29 |
