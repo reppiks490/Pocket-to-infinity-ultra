@@ -1,0 +1,146 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "body": "Short line with break opportunities.",
+        "forced_word_wrap": false,
+        "interactive_controls": [],
+        "line_count": 2,
+        "pre_wrap": true,
+        "viewport": false
+      },
+      "expected": {
+        "body": "Short line with break opportunities.",
+        "forced_word_wrap": false,
+        "interactive_controls": [],
+        "line_count": 2,
+        "pre_wrap": true,
+        "viewport": false
+      },
+      "id": "ordinary-line",
+      "input": {
+        "receipt": {
+          "heading_locations": [
+            {
+              "heading": "Heading",
+              "line": 1,
+              "page": 1
+            }
+          ],
+          "pages": [
+            [
+              "Heading",
+              "Short line with break opportunities."
+            ]
+          ],
+          "scope": "prewrapped logical lines; not physical print measurement",
+          "text": "Heading\nShort line with break opportunities."
+        },
+        "title": "Static reflow fixture"
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "body": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "forced_word_wrap": false,
+        "interactive_controls": [],
+        "line_count": 2,
+        "pre_wrap": true,
+        "viewport": false
+      },
+      "expected": {
+        "body": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "forced_word_wrap": false,
+        "interactive_controls": [],
+        "line_count": 2,
+        "pre_wrap": true,
+        "viewport": false
+      },
+      "id": "maximum-unbroken-line",
+      "input": {
+        "receipt": {
+          "heading_locations": [
+            {
+              "heading": "Heading",
+              "line": 1,
+              "page": 1
+            }
+          ],
+          "pages": [
+            [
+              "Heading",
+              "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+            ]
+          ],
+          "scope": "prewrapped logical lines; not physical print measurement",
+          "text": "Heading\nWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+        },
+        "title": "Static reflow fixture"
+      },
+      "status": "pass"
+    },
+    {
+      "actual": "invalid line",
+      "expected": "invalid line",
+      "id": "overlimit-line",
+      "input": {
+        "receipt": {
+          "heading_locations": [
+            {
+              "heading": "Heading",
+              "line": 1,
+              "page": 1
+            }
+          ],
+          "pages": [
+            [
+              "Heading",
+              "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+            ]
+          ],
+          "scope": "prewrapped logical lines; not physical print measurement",
+          "text": "Heading\nWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+        },
+        "title": "Static reflow fixture"
+      },
+      "status": "refused_as_expected"
+    }
+  ],
+  "grade": "actual isolated",
+  "limitations": "HTML parser and static CSS source only; conditional illustrative width uses assumed 8px average, not observed glyph dimensions. No actual 320/375/768 rendering, overflow, zoom, keyboard, screen-reader or physical print measurements.",
+  "matrix": [
+    {
+      "conditional_fit": false,
+      "conditional_unbroken_width_css_px": 1920,
+      "focus": "no_interactive_controls_in_this_fixture",
+      "rendered_status": "not_run",
+      "text_scale": "not_run",
+      "viewport_css_px": 320
+    },
+    {
+      "conditional_fit": false,
+      "conditional_unbroken_width_css_px": 1920,
+      "focus": "no_interactive_controls_in_this_fixture",
+      "rendered_status": "not_run",
+      "text_scale": "not_run",
+      "viewport_css_px": 375
+    },
+    {
+      "conditional_fit": false,
+      "conditional_unbroken_width_css_px": 1920,
+      "focus": "no_interactive_controls_in_this_fixture",
+      "rendered_status": "not_run",
+      "text_scale": "not_run",
+      "viewport_css_px": 768
+    }
+  ],
+  "negative_control": {
+    "detected": true,
+    "incorrect_assumption": "pre-wrap guarantees break inside long unbroken token"
+  },
+  "runtime": "3.12.16",
+  "source_commit": "21f7b5b450ee22be96581dc6aa7cf3e9d50664a1",
+  "source_path": "portable_pepe/p13/logical_pages_html/logical_pages_html.py",
+  "source_sha256": "796004edb282b33cee6aedd9c39c089aebc7c9a609d5af4ba53a51506d50c3c4"
+}
