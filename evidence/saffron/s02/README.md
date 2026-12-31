@@ -1,0 +1,9 @@
+# S02: deterministic dyadic rounding controls
+ 
+Base 08d67290dc94f24588be48dc78b81c23e1026618; independent test of open PR #43 head c82e38d9b5b976b38fca0665f783cb708780a651 (NOT main or deployed). Source portable_transforms/transform_ops.mjs blob 4864fb288f6e99c8bd9609c85c42ba9108af8c00, SHA-256 c3bf52073e0a38713ad206ceba3a28c3a80d4104e133576614dd2341dc06bae2. Existing PR43 random parity review is distinct; these 17 fixed exact dyadic input vectors cover signed half ties, adjacent smaller partials, scale, permutations, cancellation and zero equivalence, crossing both running sum and rolling mean. Exact oracle sums scaled dyadic integers with BigInt then rounds once; for documented rolling mean does rounded sum / count. Only this bounded grid, not general arbitrary decimal or arbitrary magnitude proof.
+ 
+Actual Node v24.24.0 local isolated run: 34/34 route cases matched, no failures. Negative control naive summation [1e11, 2^-80, -1e11] returned zero while oracle returned 2^-80, so a wrong summation algorithm is discriminated. No PR42/43 source modifications, activation or deployment.
+ 
+To reproduce, copy exact reviewed target module (confirm blob/hash) to a temporary scratch directory as transform_ops.mjs alongside verification/saffron/s02/rounding-fixtures.mjs; run node rounding-fixtures.mjs > result.json. Source has no dependencies/network/IO.
+ 
+Test SHA-256 8d0f308bdaf747b503fc2d06e5b80b89e2ef54ada4abcd100c5eff472a10d7f6. Result SHA-256 2bdd87413a03366ed7388db16d659d294814894fbcf7ffe62f683755a09e60ea. Machine-readable inputs/expected/actual in evidence/saffron/s02/result.json. Next: shared integration lead consider supplemental independent fixtures for PR43; S12 may reuse oracle in a different spreadsheet case; never interpret these as proof of merged host invocation.
