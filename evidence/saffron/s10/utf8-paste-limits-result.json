@@ -1,0 +1,205 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "changed_cells": 1,
+        "inverse_restored": true,
+        "value": {
+          "codepoints": 2048,
+          "utf8_bytes": 4096,
+          "utf8_sha256": "acd529f4c4a07a050b052f0f4a5ffb626d61852cca37d68efc46a8fee780b766"
+        }
+      },
+      "expected": {
+        "changed_cells": 1,
+        "inverse_restored": true,
+        "value": {
+          "codepoints": 2048,
+          "utf8_bytes": 4096,
+          "utf8_sha256": "acd529f4c4a07a050b052f0f4a5ffb626d61852cca37d68efc46a8fee780b766"
+        }
+      },
+      "id": "two-byte-exact",
+      "input_spec": {
+        "expected_utf8_bytes": 4096,
+        "old": "",
+        "repeat": 2048,
+        "suffix": "",
+        "unit": "\u00e9"
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "invalid literal",
+      "expected": "invalid literal",
+      "id": "two-byte-over",
+      "input_spec": {
+        "expected_utf8_bytes": 4097,
+        "old": "",
+        "repeat": 2048,
+        "suffix": "a",
+        "unit": "\u00e9"
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": {
+        "changed_cells": 1,
+        "inverse_restored": true,
+        "value": {
+          "codepoints": 1024,
+          "utf8_bytes": 4096,
+          "utf8_sha256": "02123ba654b4a9108768d05de9950aed18b24299e6f0713ebee87ae0ae98c748"
+        }
+      },
+      "expected": {
+        "changed_cells": 1,
+        "inverse_restored": true,
+        "value": {
+          "codepoints": 1024,
+          "utf8_bytes": 4096,
+          "utf8_sha256": "02123ba654b4a9108768d05de9950aed18b24299e6f0713ebee87ae0ae98c748"
+        }
+      },
+      "id": "four-byte-exact",
+      "input_spec": {
+        "expected_utf8_bytes": 4096,
+        "old": "",
+        "repeat": 1024,
+        "suffix": "",
+        "unit": "\ud83d\ude42"
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "invalid literal",
+      "expected": "invalid literal",
+      "id": "four-byte-over",
+      "input_spec": {
+        "expected_utf8_bytes": 4097,
+        "old": "",
+        "repeat": 1024,
+        "suffix": "a",
+        "unit": "\ud83d\ude42"
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": {
+        "changed_cells": 1,
+        "inverse_restored": true,
+        "value": {
+          "codepoints": 2731,
+          "utf8_bytes": 4096,
+          "utf8_sha256": "74bf4d1523ac693fe0979ee330440bf128ceff8eb2e622b50937c255e3c288a2"
+        }
+      },
+      "expected": {
+        "changed_cells": 1,
+        "inverse_restored": true,
+        "value": {
+          "codepoints": 2731,
+          "utf8_bytes": 4096,
+          "utf8_sha256": "74bf4d1523ac693fe0979ee330440bf128ceff8eb2e622b50937c255e3c288a2"
+        }
+      },
+      "id": "combining-exact",
+      "input_spec": {
+        "expected_utf8_bytes": 4096,
+        "old": "",
+        "repeat": 1365,
+        "suffix": "a",
+        "unit": "e\u0301"
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "invalid literal",
+      "expected": "invalid literal",
+      "id": "combining-over",
+      "input_spec": {
+        "expected_utf8_bytes": 4097,
+        "old": "",
+        "repeat": 1365,
+        "suffix": "ab",
+        "unit": "e\u0301"
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": {
+        "changed_cells": 1,
+        "inverse_restored": true,
+        "value": {
+          "codepoints": 1120,
+          "utf8_bytes": 4096,
+          "utf8_sha256": "b75962f91191ebd5bfd1561084714c9e3dc8778348219d679076d95601f5ff12"
+        }
+      },
+      "expected": {
+        "changed_cells": 1,
+        "inverse_restored": true,
+        "value": {
+          "codepoints": 1120,
+          "utf8_bytes": 4096,
+          "utf8_sha256": "b75962f91191ebd5bfd1561084714c9e3dc8778348219d679076d95601f5ff12"
+        }
+      },
+      "id": "joined-emoji-exact",
+      "input_spec": {
+        "expected_utf8_bytes": 4096,
+        "old": "",
+        "repeat": 372,
+        "suffix": "abcd",
+        "unit": "\ud83d\udc69\u200d\ud83d\udcbb"
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "invalid literal",
+      "expected": "invalid literal",
+      "id": "joined-emoji-over",
+      "input_spec": {
+        "expected_utf8_bytes": 4097,
+        "old": "",
+        "repeat": 372,
+        "suffix": "abcde",
+        "unit": "\ud83d\udc69\u200d\ud83d\udcbb"
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "stale expected cell",
+      "expected": "stale expected cell",
+      "id": "literal-not-normalized",
+      "input": {
+        "anchor": "A1",
+        "expected": [
+          [
+            "e\u0301"
+          ]
+        ],
+        "replacement": [
+          [
+            ""
+          ]
+        ],
+        "rows": [
+          [
+            "\u00e9"
+          ]
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "countercontrols": {
+    "codepoint_cap_instead_of_bytes": "DETECTED",
+    "normalizing_literal_equality": "DETECTED"
+  },
+  "python": "3.12.16",
+  "scope": "exact UTF-8 length and literal paste/inverse, not grapheme segmentation, native UI, formulas or file access",
+  "source_pin": "db0b6da960390bb640a1d09b0a73bb60f70e61ae",
+  "source_sha256": "fc8ee2ec525b1f6cd744a5701b8735536af39463fa60b808a1fc53345679dc22",
+  "unicode_version": "15.0.0"
+}
