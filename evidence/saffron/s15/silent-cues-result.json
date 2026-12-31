@@ -1,0 +1,401 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "captioned_ms": 90,
+        "duration_ms": 100,
+        "interval": "half-open",
+        "shots": [
+          {
+            "cues": [
+              {
+                "continues_from_previous": false,
+                "continues_into_next": false,
+                "cue_id": "x",
+                "end_ms": 25,
+                "start_ms": 10,
+                "text": "First"
+              }
+            ],
+            "duration_ms": 25,
+            "shot_id": "A",
+            "start_ms": 0
+          },
+          {
+            "cues": [
+              {
+                "continues_from_previous": false,
+                "continues_into_next": true,
+                "cue_id": "y",
+                "end_ms": 25,
+                "start_ms": 0,
+                "text": "Second"
+              }
+            ],
+            "duration_ms": 25,
+            "shot_id": "B",
+            "start_ms": 25
+          },
+          {
+            "cues": [
+              {
+                "continues_from_previous": true,
+                "continues_into_next": false,
+                "cue_id": "y",
+                "end_ms": 25,
+                "start_ms": 0,
+                "text": "Second"
+              },
+              {
+                "continues_from_previous": false,
+                "continues_into_next": false,
+                "cue_id": "z",
+                "end_ms": 50,
+                "start_ms": 25,
+                "text": "Third"
+              }
+            ],
+            "duration_ms": 50,
+            "shot_id": "C",
+            "start_ms": 50
+          }
+        ],
+        "unit": "milliseconds"
+      },
+      "expected": {
+        "captioned_ms": 90,
+        "duration_ms": 100,
+        "interval": "half-open",
+        "shots": [
+          {
+            "cues": [
+              {
+                "continues_from_previous": false,
+                "continues_into_next": false,
+                "cue_id": "x",
+                "end_ms": 25,
+                "start_ms": 10,
+                "text": "First"
+              }
+            ],
+            "duration_ms": 25,
+            "shot_id": "A",
+            "start_ms": 0
+          },
+          {
+            "cues": [
+              {
+                "continues_from_previous": false,
+                "continues_into_next": true,
+                "cue_id": "y",
+                "end_ms": 25,
+                "start_ms": 0,
+                "text": "Second"
+              }
+            ],
+            "duration_ms": 25,
+            "shot_id": "B",
+            "start_ms": 25
+          },
+          {
+            "cues": [
+              {
+                "continues_from_previous": true,
+                "continues_into_next": false,
+                "cue_id": "y",
+                "end_ms": 25,
+                "start_ms": 0,
+                "text": "Second"
+              },
+              {
+                "continues_from_previous": false,
+                "continues_into_next": false,
+                "cue_id": "z",
+                "end_ms": 50,
+                "start_ms": 25,
+                "text": "Third"
+              }
+            ],
+            "duration_ms": 50,
+            "shot_id": "C",
+            "start_ms": 50
+          }
+        ],
+        "unit": "milliseconds"
+      },
+      "id": "half-open-cue-conservation",
+      "input": {
+        "cues": [
+          {
+            "end_ms": 25,
+            "id": "x",
+            "start_ms": 10,
+            "text": "First"
+          },
+          {
+            "end_ms": 75,
+            "id": "y",
+            "start_ms": 25,
+            "text": "Second"
+          },
+          {
+            "end_ms": 100,
+            "id": "z",
+            "start_ms": 75,
+            "text": "Third"
+          }
+        ],
+        "shots": [
+          {
+            "end_ms": 25,
+            "id": "A",
+            "start_ms": 0
+          },
+          {
+            "end_ms": 50,
+            "id": "B",
+            "start_ms": 25
+          },
+          {
+            "end_ms": 100,
+            "id": "C",
+            "start_ms": 50
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "captioned_ms": 0,
+        "duration_ms": 100,
+        "interval": "half-open",
+        "shots": [
+          {
+            "cues": [],
+            "duration_ms": 25,
+            "shot_id": "A",
+            "start_ms": 0
+          },
+          {
+            "cues": [],
+            "duration_ms": 25,
+            "shot_id": "B",
+            "start_ms": 25
+          },
+          {
+            "cues": [],
+            "duration_ms": 50,
+            "shot_id": "C",
+            "start_ms": 50
+          }
+        ],
+        "unit": "milliseconds"
+      },
+      "expected": {
+        "captioned_ms": 0,
+        "duration_ms": 100,
+        "interval": "half-open",
+        "shots": [
+          {
+            "cues": [],
+            "duration_ms": 25,
+            "shot_id": "A",
+            "start_ms": 0
+          },
+          {
+            "cues": [],
+            "duration_ms": 25,
+            "shot_id": "B",
+            "start_ms": 25
+          },
+          {
+            "cues": [],
+            "duration_ms": 50,
+            "shot_id": "C",
+            "start_ms": 50
+          }
+        ],
+        "unit": "milliseconds"
+      },
+      "id": "silent-unlabelled-duration",
+      "input": {
+        "cues": [],
+        "shots": [
+          {
+            "end_ms": 25,
+            "id": "A",
+            "start_ms": 0
+          },
+          {
+            "end_ms": 50,
+            "id": "B",
+            "start_ms": 25
+          },
+          {
+            "end_ms": 100,
+            "id": "C",
+            "start_ms": 50
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "overlap-one-ms",
+      "input": {
+        "cues": [
+          {
+            "end_ms": 25,
+            "id": "x",
+            "start_ms": 10,
+            "text": "First"
+          },
+          {
+            "end_ms": 75,
+            "id": "y",
+            "start_ms": 24,
+            "text": "Second"
+          },
+          {
+            "end_ms": 100,
+            "id": "z",
+            "start_ms": 75,
+            "text": "Third"
+          }
+        ],
+        "shots": [
+          {
+            "end_ms": 25,
+            "id": "A",
+            "start_ms": 0
+          },
+          {
+            "end_ms": 50,
+            "id": "B",
+            "start_ms": 25
+          },
+          {
+            "end_ms": 100,
+            "id": "C",
+            "start_ms": 50
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "cue-past-pcm-end",
+      "input": {
+        "cues": [
+          {
+            "end_ms": 25,
+            "id": "x",
+            "start_ms": 10,
+            "text": "First"
+          },
+          {
+            "end_ms": 75,
+            "id": "y",
+            "start_ms": 25,
+            "text": "Second"
+          },
+          {
+            "end_ms": 101,
+            "id": "z",
+            "start_ms": 75,
+            "text": "Third"
+          }
+        ],
+        "shots": [
+          {
+            "end_ms": 25,
+            "id": "A",
+            "start_ms": 0
+          },
+          {
+            "end_ms": 50,
+            "id": "B",
+            "start_ms": 25
+          },
+          {
+            "end_ms": 100,
+            "id": "C",
+            "start_ms": 50
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "gap-one-ms",
+      "input": {
+        "cues": [
+          {
+            "end_ms": 25,
+            "id": "x",
+            "start_ms": 10,
+            "text": "First"
+          },
+          {
+            "end_ms": 75,
+            "id": "y",
+            "start_ms": 25,
+            "text": "Second"
+          },
+          {
+            "end_ms": 100,
+            "id": "z",
+            "start_ms": 75,
+            "text": "Third"
+          }
+        ],
+        "shots": [
+          {
+            "end_ms": 25,
+            "id": "A",
+            "start_ms": 0
+          },
+          {
+            "end_ms": 50,
+            "id": "B",
+            "start_ms": 26
+          },
+          {
+            "end_ms": 100,
+            "id": "C",
+            "start_ms": 50
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "counterfactual": "Inclusive endpoints double-count shared boundaries; channel count does not double duration.",
+  "fractional_duration_not_invoked": {
+    "bytes": 46,
+    "channels": 1,
+    "duration_ms": "10/441",
+    "frames": 1,
+    "rate": 44100,
+    "sha256": "48f304b4730189540fb9a2b9c8d05d6aba5e55b1375efbd9e2ef28ed544a9743"
+  },
+  "limits": "Synthetic silent PCM and metadata only. Fractional millisecond duration not representable here; no playback, speech, video or native host.",
+  "python": "3.12.16",
+  "silent_pcm": {
+    "bytes": 19244,
+    "channels": 2,
+    "duration_ms": "100",
+    "frames": 4800,
+    "rate": 48000,
+    "sha256": "3ac1bdf363578593c029ce12bf607ba277901c9c959ad7fed11b05d0edaadb06"
+  },
+  "source_pin": "abc96d85a318e0cec086116454d2eec997a0b8d4",
+  "source_sha256": "72fce49ba328bf9b477de98b39ef724485dfc80dcf1863a16ee7e7e37af10510"
+}
