@@ -54,6 +54,7 @@ class _Descriptor:
     description: str
     state: str
     normalized_name: str
+    canonical_name: str
     normalized_aliases: frozenset
     name_tokens: frozenset
     alias_tokens: tuple
@@ -94,7 +95,7 @@ def _compile(descriptors):
         nt=tokens(name)
         at=tuple(tokens(a) for a in aliases)
         dt=nt|tokens(description)
-        yield _Descriptor(idx,name,aliases,description,state,norm(name),frozenset(norm(a) for a in aliases),
+        yield _Descriptor(idx,name,aliases,description,state,norm(name),unicodedata.normalize("NFC",name),frozenset(norm(a) for a in aliases),
                           nt,at,dt,dt.union(*at),
                           any(display_risk(x) for x in (name,description,*aliases)))
 
@@ -102,6 +103,8 @@ def _compile(descriptors):
 def _rank(query,q,nq,rows,k):
     candidates=[]
     risky=set()
+    canonical_query=unicodedata.normalize("NFC",query)
+    canonical_matches=0
     for row in rows:
         if query==row.name: score,reason=0,"exact_name"
         elif nq==row.normalized_name: score,reason=1,"normalized_name"
@@ -111,6 +114,7 @@ def _rank(query,q,nq,rows,k):
         elif q<=row.descriptive_tokens: score,reason=5,"name_and_description_tokens"
         else: continue
         candidates.append({"id":row.idx,"score":score,"reason":reason,"declared_state":row.state})
+        if row.canonical_name==canonical_query:canonical_matches+=1
         if row.display_review:risky.add(row.idx)
     candidates.sort(key=lambda c:(c["score"],c["id"]))
     ties=sum(c["score"]==candidates[0]["score"] for c in candidates) if candidates else 0
@@ -124,11 +128,19 @@ def _rank(query,q,nq,rows,k):
     if status in ("DISCOVERY_ONLY","NO_MATCH") and (query_risk or top_risk):
         status="DISPLAY_REVIEW_REQUIRED"
         review_reason="DISPLAY_CONTROL_IN_QUERY" if query_risk else "DISPLAY_CONTROL_IN_TOP_DESCRIPTOR"
+    # Preserve raw exact-name ranking and all stored identities. Canonical
+    # Unicode equivalents can appear identical; don't single out one ID just
+    # because the caller supplied one of the exact byte spellings. Check all
+    # candidates before truncation, not just the requested top-k.
+    if status=="DISCOVERY_ONLY" and canonical_matches>1:
+        status="CANONICAL_NAME_REVIEW_REQUIRED"
+        review_reason="CANONICALLY_EQUIVALENT_NAMES"
     result={"status":status,
             "suggested_id":candidates[0]["id"] if status=="DISCOVERY_ONLY" else None,
             "best_ties":ties,"candidates":candidates[:k],"invocation_authorized":False,
             "scope":"advisory_supplied_descriptors_only"}
     if review_reason is not None:result["review_reason"]=review_reason
+    if status=="CANONICAL_NAME_REVIEW_REQUIRED":result["canonical_name_matches"]=canonical_matches
     return result
 
 
