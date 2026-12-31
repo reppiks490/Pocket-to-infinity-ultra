@@ -1,0 +1,732 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "changes": [
+          {
+            "after": 0,
+            "before": null,
+            "cell": "A1"
+          },
+          {
+            "after": true,
+            "before": false,
+            "cell": "B1"
+          },
+          {
+            "after": 1,
+            "before": 1.0,
+            "cell": "A2"
+          },
+          {
+            "after": 0.0,
+            "before": -0.0,
+            "cell": "B2"
+          }
+        ],
+        "inverse": {
+          "anchor": "A1",
+          "expected": [
+            [
+              0,
+              true
+            ],
+            [
+              1,
+              0.0
+            ]
+          ],
+          "replacement": [
+            [
+              null,
+              false
+            ],
+            [
+              1.0,
+              -0.0
+            ]
+          ]
+        },
+        "rows": [
+          [
+            0,
+            true,
+            "x"
+          ],
+          [
+            1,
+            0.0,
+            ""
+          ]
+        ],
+        "unchanged_cells": 0
+      },
+      "expected": {
+        "changes": [
+          {
+            "after": 0,
+            "before": null,
+            "cell": "A1"
+          },
+          {
+            "after": true,
+            "before": false,
+            "cell": "B1"
+          },
+          {
+            "after": 1,
+            "before": 1.0,
+            "cell": "A2"
+          },
+          {
+            "after": 0.0,
+            "before": -0.0,
+            "cell": "B2"
+          }
+        ],
+        "inverse": {
+          "anchor": "A1",
+          "expected": [
+            [
+              0,
+              true
+            ],
+            [
+              1,
+              0.0
+            ]
+          ],
+          "replacement": [
+            [
+              null,
+              false
+            ],
+            [
+              1.0,
+              -0.0
+            ]
+          ]
+        },
+        "rows": [
+          [
+            0,
+            true,
+            "x"
+          ],
+          [
+            1,
+            0.0,
+            ""
+          ]
+        ],
+        "unchanged_cells": 0
+      },
+      "id": "first-overlap-rectangle",
+      "input": {
+        "anchor": "A1",
+        "expected": [
+          [
+            null,
+            false
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        "replacement": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            0.0
+          ]
+        ],
+        "rows": [
+          [
+            null,
+            false,
+            "x"
+          ],
+          [
+            1.0,
+            -0.0,
+            ""
+          ]
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "changes": [
+          {
+            "after": 1,
+            "before": true,
+            "cell": "B1"
+          },
+          {
+            "after": "y",
+            "before": "x",
+            "cell": "C1"
+          },
+          {
+            "after": -0.0,
+            "before": 0.0,
+            "cell": "B2"
+          },
+          {
+            "after": null,
+            "before": "",
+            "cell": "C2"
+          }
+        ],
+        "inverse": {
+          "anchor": "B1",
+          "expected": [
+            [
+              1,
+              "y"
+            ],
+            [
+              -0.0,
+              null
+            ]
+          ],
+          "replacement": [
+            [
+              true,
+              "x"
+            ],
+            [
+              0.0,
+              ""
+            ]
+          ]
+        },
+        "rows": [
+          [
+            0,
+            1,
+            "y"
+          ],
+          [
+            1,
+            -0.0,
+            null
+          ]
+        ],
+        "unchanged_cells": 0
+      },
+      "expected": {
+        "changes": [
+          {
+            "after": 1,
+            "before": true,
+            "cell": "B1"
+          },
+          {
+            "after": "y",
+            "before": "x",
+            "cell": "C1"
+          },
+          {
+            "after": -0.0,
+            "before": 0.0,
+            "cell": "B2"
+          },
+          {
+            "after": null,
+            "before": "",
+            "cell": "C2"
+          }
+        ],
+        "inverse": {
+          "anchor": "B1",
+          "expected": [
+            [
+              1,
+              "y"
+            ],
+            [
+              -0.0,
+              null
+            ]
+          ],
+          "replacement": [
+            [
+              true,
+              "x"
+            ],
+            [
+              0.0,
+              ""
+            ]
+          ]
+        },
+        "rows": [
+          [
+            0,
+            1,
+            "y"
+          ],
+          [
+            1,
+            -0.0,
+            null
+          ]
+        ],
+        "unchanged_cells": 0
+      },
+      "id": "second-overlap-rectangle",
+      "input": {
+        "anchor": "B1",
+        "expected": [
+          [
+            true,
+            "x"
+          ],
+          [
+            0.0,
+            ""
+          ]
+        ],
+        "replacement": [
+          [
+            1,
+            "y"
+          ],
+          [
+            -0.0,
+            null
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            true,
+            "x"
+          ],
+          [
+            1,
+            0.0,
+            ""
+          ]
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": "stale expected cell",
+      "expected": "stale expected cell",
+      "id": "undo-first-out-of-order",
+      "input": {
+        "anchor": "A1",
+        "expected": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            0.0
+          ]
+        ],
+        "replacement": [
+          [
+            null,
+            false
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            "y"
+          ],
+          [
+            1,
+            -0.0,
+            null
+          ]
+        ]
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": {
+        "changes": [
+          {
+            "after": true,
+            "before": 1,
+            "cell": "B1"
+          },
+          {
+            "after": "x",
+            "before": "y",
+            "cell": "C1"
+          },
+          {
+            "after": 0.0,
+            "before": -0.0,
+            "cell": "B2"
+          },
+          {
+            "after": "",
+            "before": null,
+            "cell": "C2"
+          }
+        ],
+        "inverse": {
+          "anchor": "B1",
+          "expected": [
+            [
+              true,
+              "x"
+            ],
+            [
+              0.0,
+              ""
+            ]
+          ],
+          "replacement": [
+            [
+              1,
+              "y"
+            ],
+            [
+              -0.0,
+              null
+            ]
+          ]
+        },
+        "rows": [
+          [
+            0,
+            true,
+            "x"
+          ],
+          [
+            1,
+            0.0,
+            ""
+          ]
+        ],
+        "unchanged_cells": 0
+      },
+      "expected": {
+        "changes": [
+          {
+            "after": true,
+            "before": 1,
+            "cell": "B1"
+          },
+          {
+            "after": "x",
+            "before": "y",
+            "cell": "C1"
+          },
+          {
+            "after": 0.0,
+            "before": -0.0,
+            "cell": "B2"
+          },
+          {
+            "after": "",
+            "before": null,
+            "cell": "C2"
+          }
+        ],
+        "inverse": {
+          "anchor": "B1",
+          "expected": [
+            [
+              true,
+              "x"
+            ],
+            [
+              0.0,
+              ""
+            ]
+          ],
+          "replacement": [
+            [
+              1,
+              "y"
+            ],
+            [
+              -0.0,
+              null
+            ]
+          ]
+        },
+        "rows": [
+          [
+            0,
+            true,
+            "x"
+          ],
+          [
+            1,
+            0.0,
+            ""
+          ]
+        ],
+        "unchanged_cells": 0
+      },
+      "id": "undo-second-restores-first",
+      "input": {
+        "anchor": "B1",
+        "expected": [
+          [
+            1,
+            "y"
+          ],
+          [
+            -0.0,
+            null
+          ]
+        ],
+        "replacement": [
+          [
+            true,
+            "x"
+          ],
+          [
+            0.0,
+            ""
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            "y"
+          ],
+          [
+            1,
+            -0.0,
+            null
+          ]
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "changes": [
+          {
+            "after": null,
+            "before": 0,
+            "cell": "A1"
+          },
+          {
+            "after": false,
+            "before": true,
+            "cell": "B1"
+          },
+          {
+            "after": 1.0,
+            "before": 1,
+            "cell": "A2"
+          },
+          {
+            "after": -0.0,
+            "before": 0.0,
+            "cell": "B2"
+          }
+        ],
+        "inverse": {
+          "anchor": "A1",
+          "expected": [
+            [
+              null,
+              false
+            ],
+            [
+              1.0,
+              -0.0
+            ]
+          ],
+          "replacement": [
+            [
+              0,
+              true
+            ],
+            [
+              1,
+              0.0
+            ]
+          ]
+        },
+        "rows": [
+          [
+            null,
+            false,
+            "x"
+          ],
+          [
+            1.0,
+            -0.0,
+            ""
+          ]
+        ],
+        "unchanged_cells": 0
+      },
+      "expected": {
+        "changes": [
+          {
+            "after": null,
+            "before": 0,
+            "cell": "A1"
+          },
+          {
+            "after": false,
+            "before": true,
+            "cell": "B1"
+          },
+          {
+            "after": 1.0,
+            "before": 1,
+            "cell": "A2"
+          },
+          {
+            "after": -0.0,
+            "before": 0.0,
+            "cell": "B2"
+          }
+        ],
+        "inverse": {
+          "anchor": "A1",
+          "expected": [
+            [
+              null,
+              false
+            ],
+            [
+              1.0,
+              -0.0
+            ]
+          ],
+          "replacement": [
+            [
+              0,
+              true
+            ],
+            [
+              1,
+              0.0
+            ]
+          ]
+        },
+        "rows": [
+          [
+            null,
+            false,
+            "x"
+          ],
+          [
+            1.0,
+            -0.0,
+            ""
+          ]
+        ],
+        "unchanged_cells": 0
+      },
+      "id": "undo-first-restores-original",
+      "input": {
+        "anchor": "A1",
+        "expected": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            0.0
+          ]
+        ],
+        "replacement": [
+          [
+            null,
+            false
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            true,
+            "x"
+          ],
+          [
+            1,
+            0.0,
+            ""
+          ]
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "actual": "stale expected cell",
+      "expected": "stale expected cell",
+      "id": "apply-second-on-original-stale",
+      "input": {
+        "anchor": "B1",
+        "expected": [
+          [
+            true,
+            "x"
+          ],
+          [
+            0.0,
+            ""
+          ]
+        ],
+        "replacement": [
+          [
+            1,
+            "y"
+          ],
+          [
+            -0.0,
+            null
+          ]
+        ],
+        "rows": [
+          [
+            null,
+            false,
+            "x"
+          ],
+          [
+            1.0,
+            -0.0,
+            ""
+          ]
+        ]
+      },
+      "status": "refused_as_expected"
+    }
+  ],
+  "grade": "actual isolated",
+  "limitations": "Pure literal grid previews only. No actual application state, persistence, formula evaluation, spreadsheet file edits, general undo stack or native invocation.",
+  "negative_control": {
+    "detected": true,
+    "wrong_undo_order": "first before second"
+  },
+  "runtime": "3.12.16",
+  "source_commit": "a058105b364942ce550926fa5be76cb1d4466f7e",
+  "source_path": "portable_pepe/p12/literal_paste_preview/literal_paste_preview.py",
+  "source_sha256": "fc8ee2ec525b1f6cd744a5701b8735536af39463fa60b808a1fc53345679dc22"
+}
