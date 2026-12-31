@@ -1,0 +1,2 @@
+# AQ18-V2 duration receipt parity handoff
+Claim 8245823782. Main 29d3c62e77c801692df01c6a90128938d8e7ed0e; existing #129 parent 880f2a9a3bbe8b5c81942a673a1df5ffd6c255a6. Additive duration_rollup_port/ only. Python oracle sources exact pinned reviewed own #106 package. CLI, JS module, tests, fixture, manifest and SHA verified. No actual browser or other OS acceptance; next independent lead review. Do not activate registry or deploy.
