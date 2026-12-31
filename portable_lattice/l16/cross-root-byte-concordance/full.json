@@ -1,0 +1,149 @@
+{
+  "left": {
+    "cover_receipt_sha256": "64c101f8d873dd0b93ac80eac6dc16f064c505bbe29c54c1482ac37fb88570a9",
+    "cover_request": {
+      "physical_request": {
+        "expected_root": "aec18e16b7047cce5d0723dfb43dcec51b5dfc9502e1510f43889ddeaa5dc61d",
+        "operation": "verify",
+        "proof": {
+          "counts": {
+            "accepted": 2,
+            "lines": 3,
+            "rejected": 1
+          },
+          "root_sha256": "aec18e16b7047cce5d0723dfb43dcec51b5dfc9502e1510f43889ddeaa5dc61d",
+          "schema": "l16-physical-line-proof-v1",
+          "selected_lines": [
+            {
+              "length": 4,
+              "line": 1,
+              "offset": 0,
+              "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+              "status": "accepted",
+              "terminated_by_lf": true
+            },
+            {
+              "length": 2,
+              "line": 2,
+              "offset": 4,
+              "reason": "invalid_utf8",
+              "sha256": "e4688624e5f1ad0629505e6768e3bb36244f2f3e33e751215afa820334a76ed3",
+              "status": "rejected",
+              "terminated_by_lf": true
+            },
+            {
+              "length": 2,
+              "line": 3,
+              "offset": 6,
+              "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "status": "accepted",
+              "terminated_by_lf": false
+            }
+          ],
+          "siblings": [],
+          "source_sha256": "dc50f00d5aaee8261cf1a8bbe144bf9aa96e7a6caefb946851a408ff67f7177c",
+          "total_bytes": 8
+        },
+        "selected_raw_lines": [
+          {
+            "base64": "e30NCg==",
+            "line": 1
+          },
+          {
+            "base64": "/wo=",
+            "line": 2
+          },
+          {
+            "base64": "e30=",
+            "line": 3
+          }
+        ]
+      },
+      "ranges": [
+        {
+          "end_offset_exclusive": 8,
+          "range_id": "a",
+          "start_offset": 0
+        }
+      ],
+      "verification_receipt_sha256": "68cc2643e06f662c4f688aa8bee755e8f12e29b452149010ffc6ffb14a82d6c3"
+    }
+  },
+  "range_pairs": [
+    {
+      "left_range_id": "a",
+      "right_range_id": "b"
+    }
+  ],
+  "right": {
+    "cover_receipt_sha256": "230e1915748387d4670794d7c2a1840433777b7d3ce8686c711ca01bb1c572d8",
+    "cover_request": {
+      "physical_request": {
+        "expected_root": "8ab32c0aebbd4f666d068a23f274d1a41aa5ef0e9cd8d7fdecb2a9b14ddc8a08",
+        "operation": "verify",
+        "proof": {
+          "counts": {
+            "accepted": 1,
+            "lines": 3,
+            "rejected": 2
+          },
+          "root_sha256": "8ab32c0aebbd4f666d068a23f274d1a41aa5ef0e9cd8d7fdecb2a9b14ddc8a08",
+          "schema": "l16-physical-line-proof-v1",
+          "selected_lines": [
+            {
+              "length": 4,
+              "line": 1,
+              "offset": 0,
+              "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+              "status": "accepted",
+              "terminated_by_lf": true
+            },
+            {
+              "length": 2,
+              "line": 2,
+              "offset": 4,
+              "reason": "invalid_utf8",
+              "sha256": "f048fb75afd36fbfdb168c504ba7f292dc98f3020a3946e8fc3df90de6283867",
+              "status": "rejected",
+              "terminated_by_lf": true
+            },
+            {
+              "length": 2,
+              "line": 3,
+              "offset": 6,
+              "reason": "not_object",
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "status": "rejected",
+              "terminated_by_lf": false
+            }
+          ],
+          "siblings": [],
+          "source_sha256": "f715ee57245e9e5541d86df4d16029a0fa28bfd8b53257da7dad20171a188d8e",
+          "total_bytes": 8
+        },
+        "selected_raw_lines": [
+          {
+            "base64": "e30NCg==",
+            "line": 1
+          },
+          {
+            "base64": "/go=",
+            "line": 2
+          },
+          {
+            "base64": "W10=",
+            "line": 3
+          }
+        ]
+      },
+      "ranges": [
+        {
+          "end_offset_exclusive": 8,
+          "range_id": "b",
+          "start_offset": 0
+        }
+      ],
+      "verification_receipt_sha256": "fc4f8242aa0e6835f4d19c352eac58277d99938b09a935c2e16f682286e0bd8f"
+    }
+  }
+}
