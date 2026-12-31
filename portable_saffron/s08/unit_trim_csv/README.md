@@ -1,0 +1,7 @@
+# Mixed-unit weighted trim typed CSV
+
+Offline companion for exact #501 unit normalization. Run `python3 -B unit_csv.py < example.json > result.csv`; run `python3 -B -m unittest -v test_unit_csv` for checks. The original unit and exact original value, normalized value, weight, dimension/output unit, raw and normalized input digests, all worksheet summary fields and distinct retained bins survive in one typed CSV. The source result is reconstructed and checked before release.
+
+Fields: section,key,value,input_unit,normalized_value,weight,retained_weight. Metadata and worksheet are scalar fields; observations are ordered rows; bins are distinct normalized values. s: denotes exact text, i: integer. Prefixes avoid requesting spreadsheet evaluation or implicit conversion. This is lossless for the typed result receipt; it does not reproduce the original JSON byte layout. Keep the input JSON. No spreadsheet execution, actual host, registration or deployment. 64KiB input and 256KiB output limits. Both fixed source dependencies are exact project-owned copies; #501 pin c0fcdfdee3fb8e87bfc31dbc57ff441d7c112eaa63ea9514bd9f58d89c3722fe; #479 pin b643b322ec9776f8dd20feb77873abca99253262e3501b3c2fb0e8d6932ae558.
+
+Three methods passed (two full independent reconstruction cases, including 64 signed values; malformed input refused), altered dependency refused separately. Example deterministic bytes; initial stub header failed as expected.
