@@ -1,0 +1,229 @@
+{
+  "base": "daefae5d82e2f06337748607a132e0c2f0482b16",
+  "target": "c82e38d9b5b976b38fca0665f783cb708780a651",
+  "blob": "4864fb288f6e99c8bd9609c85c42ba9108af8c00",
+  "node": "v24.24.0",
+  "caseCount": 12,
+  "pass": 12,
+  "fail": 0,
+  "naiveLossDetected": true,
+  "zeroPolicy": "numeric zero equivalence; no signed-zero serialization claim",
+  "cases": [
+    {
+      "caseId": "S02-subnormal-0",
+      "route": "table.group_running_sum",
+      "inputs": [
+        5e-324,
+        5e-324,
+        -5e-324
+      ],
+      "expected": [
+        5e-324,
+        1e-323,
+        5e-324
+      ],
+      "actual": [
+        5e-324,
+        1e-323,
+        5e-324
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S02-subnormal-1",
+      "route": "table.group_running_sum",
+      "inputs": [
+        1,
+        5e-324,
+        -1
+      ],
+      "expected": [
+        1,
+        1,
+        5e-324
+      ],
+      "actual": [
+        1,
+        1,
+        5e-324
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S02-subnormal-2",
+      "route": "table.group_running_sum",
+      "inputs": [
+        -1,
+        -5e-324,
+        1
+      ],
+      "expected": [
+        -1,
+        -1,
+        -5e-324
+      ],
+      "actual": [
+        -1,
+        -1,
+        -5e-324
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S02-subnormal-3",
+      "route": "table.group_running_sum",
+      "inputs": [
+        5e-324,
+        -5e-324
+      ],
+      "expected": [
+        5e-324,
+        0
+      ],
+      "actual": [
+        5e-324,
+        0
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S02-subnormal-4",
+      "route": "table.group_running_sum",
+      "inputs": [
+        2.2250738585072014e-308,
+        -5e-324
+      ],
+      "expected": [
+        2.2250738585072014e-308,
+        2.225073858507201e-308
+      ],
+      "actual": [
+        2.2250738585072014e-308,
+        2.225073858507201e-308
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S02-subnormal-5",
+      "route": "table.group_running_sum",
+      "inputs": [
+        2.2250738585072014e-308,
+        5e-324
+      ],
+      "expected": [
+        2.2250738585072014e-308,
+        2.225073858507202e-308
+      ],
+      "actual": [
+        2.2250738585072014e-308,
+        2.225073858507202e-308
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S02-subnormal-6",
+      "route": "table.group_running_sum",
+      "inputs": [
+        -2.2250738585072014e-308,
+        5e-324
+      ],
+      "expected": [
+        -2.2250738585072014e-308,
+        -2.225073858507201e-308
+      ],
+      "actual": [
+        -2.2250738585072014e-308,
+        -2.225073858507201e-308
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S02-subnormal-7",
+      "route": "table.group_rolling_summary",
+      "inputs": [
+        5e-324,
+        5e-324,
+        5e-324
+      ],
+      "expected": [
+        5e-324,
+        5e-324,
+        5e-324
+      ],
+      "actual": [
+        5e-324,
+        5e-324,
+        5e-324
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S02-subnormal-8",
+      "route": "table.group_rolling_summary",
+      "inputs": [
+        5e-324,
+        0
+      ],
+      "expected": [
+        5e-324,
+        0
+      ],
+      "actual": [
+        5e-324,
+        0
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S02-subnormal-9",
+      "route": "table.group_rolling_summary",
+      "inputs": [
+        1.5e-323,
+        0
+      ],
+      "expected": [
+        1.5e-323,
+        1e-323
+      ],
+      "actual": [
+        1.5e-323,
+        1e-323
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S02-subnormal-10",
+      "route": "table.group_rolling_summary",
+      "inputs": [
+        -1.5e-323,
+        0
+      ],
+      "expected": [
+        -1.5e-323,
+        -1e-323
+      ],
+      "actual": [
+        -1.5e-323,
+        -1e-323
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S02-subnormal-11",
+      "route": "table.group_rolling_summary",
+      "inputs": [
+        -5e-324,
+        0
+      ],
+      "expected": [
+        -5e-324,
+        0
+      ],
+      "actual": [
+        -5e-324,
+        0
+      ],
+      "result": "PASS"
+    }
+  ]
+}
