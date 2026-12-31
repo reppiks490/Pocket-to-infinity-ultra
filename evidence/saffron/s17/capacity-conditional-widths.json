@@ -1,0 +1,104 @@
+{
+  "source_ref": "fded3187a04496ee0458b3a02870066308024921",
+  "source_blob": "1d952bce83a888e58cec92ceb641cc267607407f",
+  "source_sha256": "97d3d9d6ab2f90852ee51379f725adc0fbcd45034ad8a5d58fd225a0b31e6f92",
+  "grade": "static source arithmetic only; real viewport NOT_RUN",
+  "conditional_formulas": {
+    "main": "min(viewport,52*rem)",
+    "article_padding": "min(2*rem,max(.75*rem,.03*viewport))",
+    "table_width": "main-2*rem-2-2*article_padding",
+    "nominal_columns": "table*(.45,.275,.275)-.5*rem per cell"
+  },
+  "cases": [
+    {
+      "width": 320,
+      "rem": 16,
+      "main": 320,
+      "article_padding": 12,
+      "conditional_table_width": 262,
+      "nominal_cell_content": [
+        109.9,
+        64.05,
+        64.05
+      ],
+      "positive": true,
+      "fixed480WouldOverflow": true
+    },
+    {
+      "width": 320,
+      "rem": 32,
+      "main": 320,
+      "article_padding": 24,
+      "conditional_table_width": 206,
+      "nominal_cell_content": [
+        76.7,
+        40.65,
+        40.65
+      ],
+      "positive": true,
+      "fixed480WouldOverflow": true
+    },
+    {
+      "width": 375,
+      "rem": 16,
+      "main": 375,
+      "article_padding": 12,
+      "conditional_table_width": 317,
+      "nominal_cell_content": [
+        134.65,
+        79.175,
+        79.175
+      ],
+      "positive": true,
+      "fixed480WouldOverflow": true
+    },
+    {
+      "width": 375,
+      "rem": 32,
+      "main": 375,
+      "article_padding": 24,
+      "conditional_table_width": 261,
+      "nominal_cell_content": [
+        101.45,
+        55.775,
+        55.775
+      ],
+      "positive": true,
+      "fixed480WouldOverflow": true
+    },
+    {
+      "width": 768,
+      "rem": 16,
+      "main": 768,
+      "article_padding": 23.04,
+      "conditional_table_width": 687.92,
+      "nominal_cell_content": [
+        301.564,
+        181.178,
+        181.178
+      ],
+      "positive": true,
+      "fixed480WouldOverflow": false
+    },
+    {
+      "width": 768,
+      "rem": 32,
+      "main": 768,
+      "article_padding": 24,
+      "conditional_table_width": 654,
+      "nominal_cell_content": [
+        278.3,
+        163.85,
+        163.85
+      ],
+      "positive": true,
+      "fixed480WouldOverflow": false
+    }
+  ],
+  "source_check": "box-sizing border-box, article border 1px, fixed table layout, viewport width and wrap-anywhere declared; no script or interactive controls",
+  "falsifier": "Fixed 480px table would exceed conditional available width in four narrow cases",
+  "not_run": [
+    "actual CSS layout including UA table sizing, glyph clipping, accessibility tree, zoom, small-screen physical hardware, print, browser focus/scroll"
+  ],
+  "next": "integration lead or authorized browser test actual 320/375/768 CSS px and 200% text scaling"
+}
