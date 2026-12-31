@@ -1,0 +1,69 @@
+{
+  "after": [
+    {
+      "cat": "bool",
+      "id": 1
+    },
+    {
+      "cat": "int",
+      "id": 2
+    },
+    {
+      "cat": "text",
+      "id": 3
+    }
+  ],
+  "before": [
+    {
+      "cat": true,
+      "id": 1
+    },
+    {
+      "cat": 1,
+      "id": 2
+    },
+    {
+      "cat": 1,
+      "id": 2
+    },
+    {
+      "cat": "1",
+      "id": 3
+    }
+  ],
+  "category_field": "cat",
+  "crosswalk": {
+    "cardinality": "one_to_one",
+    "edges": [
+      {
+        "source": true,
+        "target": "bool",
+        "version": "v2"
+      },
+      {
+        "source": 1,
+        "target": "int",
+        "version": "v2"
+      },
+      {
+        "source": "1",
+        "target": "text",
+        "version": "v2"
+      }
+    ],
+    "selected_version": "v2",
+    "source_vocab": [
+      true,
+      1,
+      "1"
+    ],
+    "target_vocab": [
+      "bool",
+      "int",
+      "text"
+    ]
+  },
+  "key_fields": [
+    "id"
+  ]
+}
