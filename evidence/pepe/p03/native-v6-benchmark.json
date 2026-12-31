@@ -1,0 +1,42 @@
+{
+  "source": "d96e8ebdf084be8aaf87b2188ba7153c61dd2775",
+  "source_pins": 33,
+  "positive": 8,
+  "refusals": 4,
+  "fixtures": {
+    "source_claims": 512,
+    "mapping_edges": 512
+  },
+  "results": [
+    {
+      "name": "science.measurement_claim_reconcile",
+      "transport": "cli",
+      "passes": 2,
+      "median_ms": 201.009,
+      "max_ms": 228.569
+    },
+    {
+      "name": "science.measurement_claim_reconcile",
+      "transport": "stdio",
+      "passes": 2,
+      "median_ms": 128.878,
+      "max_ms": 135.025
+    },
+    {
+      "name": "data.category_crosswalk_audit",
+      "transport": "cli",
+      "passes": 2,
+      "median_ms": 129.88,
+      "max_ms": 132.114
+    },
+    {
+      "name": "data.category_crosswalk_audit",
+      "transport": "stdio",
+      "passes": 2,
+      "median_ms": 155.151,
+      "max_ms": 191.192
+    }
+  ],
+  "scope": "Cold process only, not model or installed host benchmark",
+  "script": "import json,subprocess,sys,pathlib,time,statistics\nbase=[sys.executable,'-I','-B',str(pathlib.Path(__file__).with_name('native_data.py'))]\nr={\"measurement_id\":\"sample\",\"window_start\":\"2026-01-01T00:00:00Z\",\"window_end\":\"2026-01-01T00:01:00Z\",\"unit\":\"m\"}\nclaims=[dict(r,source_id='S'+str(i),revision_id='R',value=str(i)) for i in range(512)]\nwalk={'source_vocab':list(range(256)),'target_vocab':list(range(256)),'selected_version':'v2','cardinality':'one_to_one','edges':[{'source':i,'target':(i+shift)%256,'version':v} for v,shift in [('v1',0),('v2',1)] for i in range(256)]}\ntests=[\n ('science.measurement_claim_reconcile',{'claims':claims,'tolerance':'511'},lambda x:x['groups'][0]['cross_source_spread']=='511' and x['groups'][0]['source_count']==512 and not x['groups'][0]['tolerance_disagreement'],{'claims':claims,'tolerance':'-1'}),\n ('data.category_crosswalk_audit',walk,lambda x:x['valid'] and x['selected']['counts']['mapped_sources']==256 and len(x['version_differences'])==256,{**walk,'source_vocab':[9007199254740992]})]\ndef call(name,a,mode):\n start=time.perf_counter()\n if mode=='cli':\n  r=subprocess.run(base+['call',name],input=json.dumps(a),text=True,capture_output=True,timeout=10);v=json.loads(r.stdout) if r.returncode==0 else None\n else:\n  q=[{'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-11-25'}},{'jsonrpc':'2.0','id':2,'method':'tools/call','params':{'name':name,'arguments':a}}]\n  r=subprocess.run(base+['mcp'],input=''.join(json.dumps(x)+'\\n' for x in q),text=True,capture_output=True,timeout=10,check=True);z=json.loads(r.stdout.splitlines()[1]);v=json.loads(z['result']['content'][0]['text']) if 'result' in z else None\n return v,(time.perf_counter()-start)*1000\nout=[]\nfor n,a,check,bad in tests:\n for mode in ['cli','stdio']:\n  times=[]\n  for i in range(2):\n   v,t=call(n,a,mode);assert check(v);times.append(t)\n  assert call(n,bad,mode)[0] is None\n  out.append({'name':n,'transport':mode,'passes':2,'median_ms':round(statistics.median(times),3),'max_ms':round(max(times),3)})\nprint(json.dumps({'source':'d96e8ebdf084be8aaf87b2188ba7153c61dd2775','source_pins':33,'positive':8,'refusals':4,'fixtures':{'source_claims':512,'mapping_edges':512},'results':out,'scope':'Cold process only, not model or installed host benchmark'}))\n"
+}
