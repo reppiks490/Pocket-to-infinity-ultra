@@ -1,0 +1,312 @@
+diff --git a/README.md b/README.md
+index 15edbb4..ed6de33 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ Open Pocket-Galaxy.html for the interactive galaxy and local computation without installing anything. Use the Executable tab, select Local computations, then open a tool and edit its JSON example. The images illustrate capabilities. They are independent of the results.
+ 
+-For all 686 registered routes, extract this entire folder and start Launch.cmd on Windows or Launch.command on macOS. On Linux or if double-click launch is unavailable, run `python3 Launch.py` from this directory. The desktop app uses Python 3.10 or newer with no additional packages. It opens a local browser window. Close the launcher to stop the server. The 236 public reads require internet access and availability of the original services. Only submit public data to them.
++For all 1,137 registered web routes, extract this entire folder and start Launch.cmd on Windows or Launch.command on macOS. On Linux or if double-click launch is unavailable, run `python3 Launch.py` from this directory. The desktop app uses Python 3.10 or newer with no additional packages. It opens a local browser window. Close the launcher to stop the server. The 293 registered public routes require internet access and availability of the original services. Only submit public data to them.
+ 
+ For an MCP host, import the plugin folder where supported. Otherwise start `python3 source/execution-bridge/mcp_stdio.py --bundled-catalog source/remote-registry.json.gz` with this directory as the working directory. Use pocket_execution_routes and pocket_execute. With the original Site installed, use pocket_to_infinity for discovery and pocket_execution for approved operations. The hosted execution tool requires authenticated owner access.
+ 
+@@ -25,8 +25,12 @@ With Node 24 and Python 3.10 or later, run `bash scripts/build.sh` and `node scr
+ 
+ ## Star Atlas and local discovery
+ 
+-[Star Atlas](https://pocket-to-infinity.orange-cake-1541.chatgpt.site/atlas) uses the same 8,326 discovery records and 686 execution routes. The 450 local calculations work offline. Atlas also supports 73 browser lookups from the 236 public routes. Use the desktop launcher or a connected MCP host for the others. Actual network results depend on the provider. Never treat an example or a previous result as current data.
++[Star Atlas](https://pocket-to-infinity.orange-cake-1541.chatgpt.site/atlas) uses the same 8,326 discovery records and 1,137 execution routes. The 844 local calculations and catalog reads work offline. Atlas also supports 73 browser lookups from the 293 public routes. Use the desktop launcher or a connected MCP host for the others. Actual network results depend on the provider. Never treat an example or a previous result as current data.
+ 
+ Download [Pocket-Atlas.html](https://pocket-to-infinity.orange-cake-1541.chatgpt.site/atlas.html) to use Studio and Missions offline. In Studio, open **Find a regime change** to combine spike removal with change point detection. Choose Profile CSV for streaming statistics on every row. Import reads the whole table when you want row-level editing. Memory, tool-specific input checks, service quotas and platform limits still apply. Use the exported project JSON to transfer saved work. Star Atlas preserves its own original v2 record numbers. Use the route name for cross-app references.
+ 
+ The public desktop ZIP is self-contained. Its Python reader uses the public index embedded in Pocket-Galaxy.html, so keep the file beside the launcher.
++
++## Native Lab (site v69)
++
++Open /native from the existing Galaxy Home Screen. The 53 fixed local Python/stdio methods from reviewed native v11 are included in the portable ZIP and also independently packaged at /native-kit.zip. Six matching on-device browser companions are available in the lab. Counts are separate and may overlap. All 1,137 web route registrations and 844 local sample executions are preserved. No provider entitlement or third-party host activation is claimed.
+diff --git a/RELEASE_V69_NATIVE.md b/RELEASE_V69_NATIVE.md
+new file mode 100644
+index 0000000..b908153
+--- /dev/null
++++ b/RELEASE_V69_NATIVE.md
+@@ -0,0 +1,8 @@
++# Site v69 — Native Lab from integrated ULTRA v11
++
++- Exact native source: ULTRA 68e2d01c6b83d4d72a7ea6c371ce943fd99c47b9. All 64 files preserved; ZIP 104,317 bytes, SHA-256 c2497a7ab87d3ac8adf35f5e90c4613e2088c30621f53803223eec599cc3e9df.
++- Existing Galaxy: 1,137 registered web routes / 844 local / 293 public. All 1,137 plans and all 844 local examples passed; clean extracted portable runtime likewise passed all 844.
++- Native Lab: 53 fixed local methods, 298 positive checks/187 expected refusals. Six separately implemented browser companions, 75 exact cross-runtime example/reference checks and seven matched refusals, unknown operation refused. Runs on-device only. No route count inflation, platform or credential bypass, or external host activation.
++- New public endpoints: /native, /native-center.js, /api/native-kit, /native-kit.zip. Exact native kit included in the full portable package. The new view preserves Galaxy and Star Atlas.
++- Local Chromium executable wrapper was present but actual binary unavailable; the Playwright viewport test was not run successfully. Built Worker checks, data parity and clean portable runtime passed. Test live view after deployment.
++- No unreviewed private archive, incomplete Muse registry, or arbitrary external tool activation included.
+diff --git a/galaxy/app.js b/galaxy/app.js
+index 708a4df..2ada458 100644
+--- a/galaxy/app.js
++++ b/galaxy/app.js
+@@ -361,7 +361,7 @@ function info(mode){
+  if(mode==='ai'){
+  const text='Use Pocket to Infinity for this task. Start at '+hub+'/.well-known/ai-catalog.json. If the plugin is connected, call pocket_execution with operation list and validate the chosen route with plan before execution. Otherwise use the public catalog to find a route supported by your host.';
+  d.append(heading('AI access'),node('p','Give this instruction to a model with web access. The connected plugin uses pocket_to_infinity for discovery and pocket_execution for approved calls.'),node('pre',text),copyBtn('Copy instruction',text),node('h3','On your computer'),node('p','The download includes a Python MCP server with pocket_execution_routes and pocket_execute. External actions need the corresponding provider connection.'));
+- link(d,hub+'/.well-known/ai-catalog.json','AI guide ↗');link(d,hub+'/openapi.json','API schema ↗');link(d,hub+'/classic','Classic view ↗')
++ link(d,hub+'/native','Native Lab v11 · 53 verified methods ↗');link(d,hub+'/.well-known/ai-catalog.json','AI guide ↗');link(d,hub+'/openapi.json','API schema ↗');link(d,hub+'/classic','Classic view ↗')
+  }else{
+  d.append(heading('Take it with you'),node('p','Open the HTML file in a browser to explore and calculate offline. The desktop plugin also runs public data queries and multi-step workflows through Python 3.10 or newer.'));
+  const box=node('div',null,'actions');
+@@ -371,7 +371,7 @@ function info(mode){
+  }
+  panel.replaceChildren(d);show(true)
+ }
+-$('ai').onclick=()=>info('ai');$('save').onclick=()=>info('download');
++$('nativeHub').href=hub+'/native';$('ai').onclick=()=>info('ai');$('save').onclick=()=>info('download');
+ async function localCompute(id,args){
+  if(!items.some(x=>x.kind==='local'&&x.row[1]===id))throw Error('Local route unavailable');
+  const valid=execValidate(id,args);
+diff --git a/galaxy/index.html b/galaxy/index.html
+index 8b8e0ae..b17fd64 100644
+--- a/galaxy/index.html
++++ b/galaxy/index.html
+@@ -13,7 +13,7 @@
+ <main>
+ <section id="catalog" aria-label="Catalog">
+ <div class="tools">
+-<div class="heading"><h1>Explore</h1><span id="total">Loading…</span></div>
++<div class="heading"><h1>Explore</h1><span class="native-heading"><a href="/native" id="nativeHub" aria-label="Open Native Lab" title="53 native kit methods">Native Lab</a><span id="total">Loading…</span></span></div>
+ <div class="search"><span data-icon="search"></span><input type="search" id="query" placeholder="Search topics or route IDs" aria-label="Search the galaxy" autocomplete="off" maxlength="512"><kbd>/</kbd><button id="clearQuery" data-icon="close" aria-label="Clear search" title="Clear search" hidden></button></div>
+ <div class="filters"><label><select id="topic" aria-label="Category"></select></label><label><select id="kind" aria-label="Record type"></select></label></div>
+ <div class="tabs"><button id="all" aria-pressed="true">Everything</button><button id="run" data-icon="play">Executable</button><button id="stars" data-icon="star">Saved</button></div>
+diff --git a/galaxy/native-center.html b/galaxy/native-center.html
+new file mode 100644
+index 0000000..c1cd79c
+--- /dev/null
++++ b/galaxy/native-center.html
+@@ -0,0 +1,5 @@
++<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090a16"><title>Pocket to Infinity · Native Lab</title>
++<style>
++*{box-sizing:border-box}html{color-scheme:dark;background:#080913;color:#f6f5ff;font:16px/1.5 system-ui,sans-serif}body{margin:0}a{color:#97dfff}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) max(16px,calc((100vw - 1080px)/2)) 14px;border-bottom:1px solid #333449;background:#111223}header strong{letter-spacing:.04em;font-weight:650}main{max-width:1080px;margin:auto;padding:24px 16px 64px}.hero{padding:26px 24px;background:radial-gradient(ellipse at top right,#3c2e57,#17182b 55%,#10121d);border:1px solid #555475;border-radius:20px}h1{font-size:clamp(28px,5vw,46px);line-height:1.05;letter-spacing:-1.3px;margin:6px 0 14px}h2{font-size:1.13rem;margin:0 0 12px}p{color:#c2c4dc;margin:8px 0}.stats{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.stat{flex:1;min-width:125px;border-radius:13px;border:1px solid #454565;background:#191a2a;padding:12px}.stat b{display:block;font-size:1.65rem;color:#bdb2ff;line-height:1}.stat small{color:#c2c4dc}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.btn,button{font:inherit;color:#e8e7fb;border:1px solid #565771;border-radius:10px;background:#1a1c30;min-height:44px;padding:10px 14px;text-decoration:none;cursor:pointer}.btn.primary,#go{background:#ada4ff;color:#111324;border-color:#ada4ff;font-weight:700}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #91dcff;outline-offset:2px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;margin-top:18px}.card{border:1px solid #35364e;background:#10121f;border-radius:16px;padding:16px;min-width:0}.search,textarea{background:#090b15;border:1px solid #51526d;border-radius:10px;color:#f6f5ff;font:inherit;padding:10px;width:100%;min-height:44px}.search{margin-bottom:10px}textarea{font-family:ui-monospace,monospace;font-size:.86rem;min-height:218px;resize:vertical;white-space:pre-wrap}#list{display:grid;gap:6px;max-height:600px;overflow:auto}.entry{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:start;background:#191b2d;width:100%;min-width:0}.entry strong{overflow-wrap:anywhere;font-size:.88rem}.entry small{grid-column:1/-1;color:#babdd6;font-size:.78rem}.badge{font-size:.72rem;color:#9ee9c3;white-space:nowrap}.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.13em;color:#a9b0ca}.muted{color:#aeb3ce;font-size:.84rem}.result{font:13px/1.45 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;background:#070a13;padding:12px;border-radius:10px;max-height:460px;overflow:auto}#selected{overflow-wrap:anywhere}#status{min-height:1.5rem}.note{padding:12px;border-left:3px solid #b3a5ff;background:#22203b;border-radius:7px}[hidden]{display:none!important}@media(max-width:700px){main{padding:14px 12px 44px}.hero{padding:20px 16px}.grid{grid-template-columns:1fr;gap:12px}.grid .runner-card{grid-row:1}#list{max-height:370px}.stat{min-width:100px}.btn{font-size:.85rem}.card{padding:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
++</style></head><body><header><a class="btn" href="/">← Back to Galaxy</a><strong>NATIVE LAB · V11</strong></header><main><section class="hero"><span class="label">Unified verified release · local tools</span><h1>Power you can actually use.</h1><p>All 53 independently tested fixed native methods are included in the Pocket kit. Six have matching browser computations below, so you can run them here without installing anything. The other 47 require a compatible local Python/MCP host.</p><div class="stats"><div class="stat"><b>1,137</b><small>Existing Galaxy routes</small></div><div class="stat"><b>53</b><small>Fixed local kit methods</small></div><div class="stat"><b>6</b><small>Run on this page</small></div><div class="stat"><b>485</b><small>Native validation checks</small></div></div><div class="actions"><a class="btn primary" href="/native-kit.zip">Optional native kit ZIP</a><a class="btn" href="/pocket.zip">Full portable Pocket</a><a class="btn" href="/api/native-kit">Machine-readable native catalog</a><a class="btn" href="https://github.com/reppiks490/Pocket-to-infinity-ultra/tree/68e2d01c6b83d4d72a7ea6c371ce943fd99c47b9/portable_pepe/native_data">Verified source ↗</a></div><p class="muted">Numbers describe separate layers, not additive unique capabilities. No subscription bypass, external permissions or universal host activation is implied.</p></section>
++<div class="grid"><section class="card"><h2>Native capability library</h2><input id="search" class="search" type="search" aria-label="Search native methods" placeholder="Search 53 verified methods" maxlength="200"><p id="matches" class="muted" aria-live="polite">Loading…</p><div id="list"></div></section><section class="card runner-card"><span class="label">On-device execution</span><h2 id="selected">Choose a method</h2><p id="status" role="status" aria-live="polite">Loading catalog…</p><div id="runner" hidden><label for="input">Edit the example JSON</label><textarea id="input" spellcheck="false" maxlength="65536"></textarea><div class="actions"><button id="go">Run calculation</button></div><pre id="output" class="result" aria-label="Calculation results" tabindex="0"></pre></div><p class="note">Browser computations run locally and do not submit your input to a provider. For the native Python kit, open the linked README; use only a host you have authorized.</p></section></div></main><script type="module" src="/native-center.js"></script></body></html>
+diff --git a/galaxy/native-center.js b/galaxy/native-center.js
+new file mode 100644
+index 0000000..4b16214
+--- /dev/null
++++ b/galaxy/native-center.js
+@@ -0,0 +1,63 @@
++/* Original bounded browser computations, no network, no arbitrary execution. */
++const enc = new TextEncoder();
++const fail = m=>{throw Error(m)};
++function parseLiteral(raw){
++ if(typeof raw!=="string"||enc.encode(raw).length>65536)fail("Input exceeds 65,536 UTF-8 bytes.");
++ let p=0;const ws=()=>{while(/[ \t\r\n]/.test(raw[p]??"")&&p<raw.length)p++};
++ const string=()=>{if(raw[p]!=='"')fail("Expected JSON string");let start=p++;while(p<raw.length){let c=raw[p++];if(c==='"'){const v=JSON.parse(raw.slice(start,p));if(Array.from(v).some(x=>{const n=x.codePointAt(0);return n>=0xd800&&n<=0xdfff}))fail("Invalid Unicode scalar");return v;}if(c==='\\')p++;}fail("Unterminated JSON string")};
++ function value(depth){if(depth>32)fail("JSON nesting exceeds 32");ws();let c=raw[p];
++  if(c==='"')return string();
++  if(c==='{'){p++;ws();const v=Object.create(null);if(raw[p]==='}'){p++;return v}while(true){ws();const k=string();if(Object.hasOwn(v,k))fail("Duplicate JSON field");ws();if(raw[p++]!==':')fail("Expected colon");v[k]=value(depth+1);ws();if(raw[p]==='}'){p++;return v}if(raw[p++]!==',')fail("Expected comma")}}
++  if(c==='['){p++;ws();let v=[];if(raw[p]===']'){p++;return v}while(true){v.push(value(depth+1));ws();if(raw[p]===']'){p++;return v}if(raw[p++]!==',')fail("Expected comma")}}
++  const m=raw.slice(p).match(/^(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/);if(!m)fail("Invalid JSON value");p+=m[0].length;const v=JSON.parse(m[0]);if(typeof v==="number"&&!Number.isFinite(v))fail("Nonfinite number");return v
++ }const result=value(0);ws();if(p!==raw.length)fail("Trailing JSON content");return result;
++}
++const fields=(a,keys)=>{if(!a||typeof a!=="object"||Array.isArray(a)||Object.keys(a).length!==keys.length||keys.some(k=>!Object.hasOwn(a,k)))fail("Unexpected fields")};
++const integer=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi;
++async function sha(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("")}
++const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a};
++const frac=(a,b=1n)=>{if(b===0n)fail("Zero denominator");if(b<0n){a=-a;b=-b}let g=gcd(a,b);return [a/g,b/g]};
++const add=(a,b)=>frac(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
++const mul=(a,b)=>frac(a[0]*b[0],a[1]*b[1]);
++const sub=(a,b)=>add(a,[-b[0],b[1]]);
++const div=(a,b)=>frac(a[0]*b[1],a[1]*b[0]);
++const str=a=>a[1]===1n?String(a[0]):a[0]+"/"+a[1];
++const cmp=(a,b)=>a[0]*b[1]<b[0]*a[1]?-1:a[0]*b[1]>b[0]*a[1]?1:0;
++const abs=a=>[a[0]<0n?-a[0]:a[0],a[1]];
++function decimal(s){if(typeof s!=="string"||!/^[+-]?[0-9]{1,18}(?:\.[0-9]{1,12})?$/.test(s))fail("Expected bounded decimal string");const neg=s[0]==="-";const [whole,part=""]=s.replace(/^[+-]/,"").split(".");return frac((neg?-1n:1n)*BigInt(whole+part),10n**BigInt(part.length))};
++const rat=(a,b=1)=>frac(BigInt(a),BigInt(b));
++function contrast(a){fields(a,["colors","pairs"]);if(!a.colors||typeof a.colors!=="object"||Array.isArray(a.colors)||!integer(Object.keys(a.colors).length,1,128)||!Array.isArray(a.pairs)||!integer(a.pairs.length,1,256))fail("Invalid colors or pairs");
++ const lum=Object.create(null);for(const [k,x] of Object.entries(a.colors)){if(typeof x!=="string"||!/^#[0-9a-f]{6}$/i.test(x))fail("Opaque #RRGGBB required");const t=[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);lum[k]=t[0]*.2126+t[1]*.7152+t[2]*.0722}
++ const seen=new Set(),pairs=a.pairs.map(p=>{fields(p,["id","foreground","background","minimum"]);if(![p.id,p.foreground,p.background].every(x=>typeof x==="string"&&Array.from(x).length>=1&&Array.from(x).length<=128)||seen.has(p.id)||!Object.hasOwn(lum,p.foreground)||!Object.hasOwn(lum,p.background)||typeof p.minimum!=="number"||p.minimum<1||p.minimum>21)fail("Invalid contrast pair");seen.add(p.id);const v=[lum[p.foreground],lum[p.background]].sort((x,y)=>x-y),r=(v[1]+.05)/(v[0]+.05);return {...p,ratio:Math.round(r*1e9)/1e9,meets_minimum:r>=p.minimum}});return {schema:"saffron-opaque-contrast-v1",pairs,all_meet_minimum:pairs.every(p=>p.meets_minimum)}
++}
++async function rgba(a){fields(a,["width","height","pixels"]);let {width:w,height:h,pixels:p}=a;if(!integer(w,1,32)||!integer(h,1,32)||!Array.isArray(p)||p.length!==w*h||!p.every(v=>typeof v==="string"&&/^#[\da-f]{8}$/i.test(v)))fail("Expected bounded RGBA grid");
++ const bytes=new Uint8Array(w*h*4),palette=new Map(),alpha_counts={transparent:0,partial:0,opaque:0},vis=[],op=[];
++ p.forEach((v,i)=>{v=v.toUpperCase();palette.set(v,(palette.get(v)||0)+1);for(let j=0;j<4;j++)bytes[i*4+j]=parseInt(v.slice(1+2*j,3+2*j),16);const z=bytes[i*4+3],point=[i%w,Math.floor(i/w)];alpha_counts[z===0?"transparent":z===255?"opaque":"partial"]++;if(z)vis.push(point);if(z===255)op.push(point)});
++ const bounds=p=>p.length?[Math.min(...p.map(v=>v[0])),Math.min(...p.map(v=>v[1])),Math.max(...p.map(v=>v[0]))+1,Math.max(...p.map(v=>v[1]))+1]:null;
++ return {schema:"saffron-rgba-grid-audit-v1",width:w,height:h,aspect_ratio:str(rat(w,h)),rgba_bytes_sha256:await sha(bytes),alpha_counts,visible_bounds:bounds(vis),opaque_bounds:bounds(op),palette:[...palette].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(([rgba,count])=>({rgba,count})),bounds_convention:"left,top,right-exclusive,bottom-exclusive; alpha>0 is visible, alpha=255 is opaque"}
++}
++function cues(a){fields(a,["frames","sample_rate","cues"]);let {frames:f,sample_rate:r,cues:c}=a;if(!integer(f,1,1e9)||!integer(r,1,384000)||!Array.isArray(c)||c.length>128)fail("Invalid silent frame input");const events=new Map([[0,0],[f,0]]),seen=new Set();for(let x of c){fields(x,["id","start_frame","end_frame"]);let {id,start_frame:l,end_frame:h}=x;if(typeof id!=="string"||Array.from(id).length<1||Array.from(id).length>128||seen.has(id)||!integer(l,0,f)||!integer(h,0,f)||l>=h)fail("Invalid cue");seen.add(id);events.set(l,(events.get(l)||0)+1);events.set(h,(events.get(h)||0)-1)}
++ let active=0,covered=0,overlap=0,gaps=[],p=[...events.keys()].sort((a,b)=>a-b),secs=n=>str(rat(n,r));for(let i=0;i<p.length-1;i++){let l=p[i],h=p[i+1];active+=events.get(l);if(active)covered+=h-l;else gaps.push({start_frame:l,end_frame:h,start_seconds:secs(l),end_seconds:secs(h)});if(active>1)overlap+=h-l}
++ return {schema:"saffron-silent-cue-coverage-v1",frames:f,sample_rate:r,duration_seconds:secs(f),covered_frames:covered,overlap_frames:overlap,uncovered_frames:f-covered,covered_seconds:secs(covered),overlap_seconds:secs(overlap),uncovered_seconds:secs(f-covered),gaps,convention:"half-open frames; exact rational seconds from caller-supplied silent metadata only, no playback or media decoding"}
++}
++function weighted(a){fields(a,["observations"]);if(!Array.isArray(a.observations)||!integer(a.observations.length,1,64))fail("Expected 1–64 observations");const seen=new Set(),z=rat(0),rs=a.observations.map(x=>{fields(x,["id","value","weight"]);if(typeof x.id!=="string"||!integer(Array.from(x.id).length,1,128)||seen.has(x.id))fail("Duplicate or invalid ID");seen.add(x.id);let v=decimal(x.value),w=decimal(x.weight);if(cmp(w,z)<0)fail("Negative weight");return [x.id,v,w]});let total=rs.reduce((a,x)=>add(a,x[2]),z);if(cmp(total,z)===0)fail("All weights zero");let num=rs.reduce((a,x)=>add(a,mul(x[1],x[2])),z),mean=div(num,total),conc=rs.reduce((a,x)=>{let y=div(x[2],total);return add(a,mul(y,y))},z);let peak=null,ids=[];let observations=rs.map(([id,v,w])=>{let rem=sub(total,w),loo=cmp(rem,z)===0?null:div(sub(num,mul(v,w)),rem),delta=loo?sub(loo,mean):null;if(delta&&cmp(w,z)>0){let mag=abs(delta);if(peak===null||cmp(mag,peak)>0){peak=mag;ids=[id]}else if(cmp(mag,peak)===0)ids.push(id)}return {id,weight_share:str(div(w,total)),leave_one_out_mean:loo?str(loo):null,delta:delta?str(delta):null}});
++ return {schema:"saffron-weighted-influence-v1",weighted_mean:str(mean),total_weight:str(total),weight_concentration:str(conc),effective_sample_size:str(div(rat(1),conc)),observations,most_influential_ids:ids}
++}
++function rate(a){fields(a,["segments"]);if(!Array.isArray(a.segments)||!integer(a.segments.length,1,64))fail("Expected 1–64 segments");const units={"m/s":["m",rat(1)],"cm/s":["m",rat(1,100)],"km/h":["m",rat(5,18)],"L/min":["L",rat(1,60)],"mL/s":["L",rat(1,1000)],"items/s":["item",rat(1)],"items/min":["item",rat(1,60)],"items/h":["item",rat(1,3600)]},times={s:1,min:60,h:3600},z=rat(0);let u=null,dur=z,total=z,segments=[];for(const x of a.segments){fields(x,["rate","rate_unit","duration","duration_unit"]);if(typeof x.rate_unit!=="string"||typeof x.duration_unit!=="string"||!Object.hasOwn(units,x.rate_unit)||!Object.hasOwn(times,x.duration_unit))fail("Unsupported unit");const [nu,scale]=units[x.rate_unit];if(u!==null&&u!==nu)fail("Mixed dimensions");u=nu;const d=decimal(x.duration);if(cmp(d,z)<=0)fail("Duration must be positive");const s=mul(d,rat(times[x.duration_unit])),r=mul(decimal(x.rate),scale),q=mul(s,r);dur=add(dur,s);total=add(total,q);segments.push({quantity_unit:u,seconds:str(s),rate_per_second:str(r),net_quantity:str(q)})}return {schema:"saffron-exact-rate-duration-v1",quantity_unit:u,total_seconds:str(dur),total_quantity:str(total),mean_rate_per_second:str(div(total,dur)),segments,convention:"signed piecewise constant rates over successive positive durations; net quantity, not overlapping intervals or physical travel distance"}}
++function civil(a){fields(a,["start","end","spans"]);const day=x=>{if(typeof x!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(x)||x.startsWith("0000"))fail("Expected valid Gregorian date");let d=Date.parse(x+"T00:00:00Z");if(!Number.isFinite(d)||new Date(d).toISOString().slice(0,10)!==x)fail("Invalid date");return d/86400000},fmt=d=>new Date(d*86400000).toISOString().slice(0,10);let start=day(a.start),end=day(a.end);if(!integer(end-start,1,3660)||!Array.isArray(a.spans)||a.spans.length>64)fail("Invalid project horizon");const points=new Set([start,end]),seen=new Set(),spans=[];for(const x of a.spans){fields(x,["id","start","end"]);if(typeof x.id!=="string"||!integer(Array.from(x.id).length,1,128)||seen.has(x.id))fail("Bad span ID");seen.add(x.id);const l=day(x.start),h=day(x.end);if(l>=h)fail("Reversed span");let lo=Math.max(start,l),hi=Math.min(end,h);if(lo<hi){points.add(lo);points.add(hi);spans.push([x.id,lo,hi])}}
++ const scalarCompare=(a,b)=>{let x=Array.from(a,c=>c.codePointAt(0)),y=Array.from(b,c=>c.codePointAt(0));for(let i=0;i<Math.min(x.length,y.length);i++)if(x[i]!==y[i])return x[i]-y[i];return x.length-y.length};const p=[...points].sort((a,b)=>a-b),segments=[];let covered=0,overlap=0;for(let i=0;i<p.length-1;i++){let l=p[i],h=p[i+1],ids=spans.filter(x=>x[1]<=l&&l<x[2]).map(x=>x[0]).sort(scalarCompare),n=h-l;if(ids.length)covered+=n;if(ids.length>1)overlap+=n;let last=segments.at(-1);if(last&&JSON.stringify(last.ids)===JSON.stringify(ids)){last.end=fmt(h);last.days+=n}else segments.push({start:fmt(l),end:fmt(h),ids,days:n})}return {schema:"saffron-date-coverage-v1",days:end-start,covered_days:covered,overlap_days:overlap,uncovered_days:end-start-covered,segments,convention:"start inclusive, end exclusive; civil Gregorian dates, no elapsed-time or workday assumption"}}
++export const browserCards=Object.freeze({
++ "design.opaque_contrast_matrix":{fn:contrast,example:{colors:{dark:"#000000",light:"#FFFFFF",muted:"#777777"},pairs:[{id:"A",foreground:"dark",background:"light",minimum:21},{id:"B",foreground:"muted",background:"light",minimum:4.5}]}},
++ "design.rgba_grid_audit":{fn:rgba,example:{width:2,height:2,pixels:["#00000000","#FF000080","#00000000","#0000FFFF"]}},
++ "media.silent_cue_coverage":{fn:cues,example:{frames:48000,sample_rate:48000,cues:[{id:"a",start_frame:0,end_frame:24000},{id:"b",start_frame:12000,end_frame:36000}]}},
++ "math.weighted_mean_influence":{fn:weighted,example:{observations:[{id:"A",value:"10",weight:"1"},{id:"B",value:"20",weight:"3"}]}},
++ "science.exact_rate_duration":{fn:rate,example:{segments:[{rate:"36",rate_unit:"km/h",duration:"30",duration_unit:"min"},{rate:"5",rate_unit:"m/s",duration:"10",duration_unit:"s"}]}},
++ "project.civil_date_coverage":{fn:civil,example:{start:"2024-02-27",end:"2024-03-04",spans:[{id:"a",start:"2024-02-27",end:"2024-03-01"},{id:"b",start:"2024-02-29",end:"2024-03-02"}]}}
++});
++export async function browserRun(name,raw){if(!Object.hasOwn(browserCards,name))fail("Unavailable browser computation");const result=await browserCards[name].fn(parseLiteral(raw));return {...result,input_sha256:await sha(enc.encode(raw))}}
++if(typeof document!=="undefined"){
++ const el=id=>document.getElementById(id),list=el("list"),query=el("search"),runner=el("runner"),input=el("input"),out=el("output"),status=el("status");let chosen="";
++ function choose(name){chosen=name;el("selected").textContent=name;if(Object.hasOwn(browserCards,name)){runner.hidden=false;input.value=JSON.stringify(browserCards[name].example,null,2);out.textContent="";status.textContent="Ready. Runs on this device."}else{runner.hidden=true;status.textContent="Verified in the local Python kit. Requires a compatible host; no automatic installation."}}
++ fetch("/api/native-kit",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Catalog unavailable");return r.json()}).then(meta=>{const render=()=>{list.replaceChildren();const q=query.value.toLowerCase();for(const d of meta.descriptors.filter(d=>(d.name+" "+d.description).toLowerCase().includes(q))){const li=document.createElement("button");li.className="entry";const name=document.createElement("strong");name.textContent=d.name;const tag=document.createElement("span");tag.className="badge";tag.textContent=Object.hasOwn(browserCards,d.name)?"Run here":"Local kit";const desc=document.createElement("small");desc.textContent=d.description;li.append(name,tag,desc);li.onclick=()=>choose(d.name);list.append(li)}el("matches").textContent=list.childElementCount+" of "+meta.descriptors.length};query.oninput=render;render();choose("science.exact_rate_duration")}).catch(()=>{status.textContent="Native catalog could not load. The original Galaxy remains available."});
++ el("go").onclick=async()=>{if(!Object.hasOwn(browserCards,chosen))return;const n=chosen,raw=input.value;try{status.textContent="Running…";const x=await browserRun(n,raw);if(chosen!==n)return;out.textContent=JSON.stringify(x,null,2);status.textContent="Completed on this device."}catch(e){if(chosen!==n)return;out.textContent="";status.textContent="Input refused: "+e.message}};
++}
+diff --git a/galaxy/style.css b/galaxy/style.css
+index 13019ab..139f8fe 100644
+--- a/galaxy/style.css
++++ b/galaxy/style.css
+@@ -185,3 +185,5 @@ dialog{overflow:hidden}
+  .atlas-runner{padding:12px}.atlas-runner .atlas-input{font-size:16px}.atlas-controls button,.atlas-mission button,.atlas-favorite,.atlas-recipe-card{min-height:44px}.atlas-recipe-card{padding:9px}
+ }
+ @media(max-width:390px){.atlas-missions{grid-template-columns:1fr}.atlas-hero{display:block}.atlas-stats{display:flex;margin-top:8px}.atlas-stats strong{font-size:1.1rem}.atlas-recipes{max-height:23dvh}}
++
++.native-heading{display:flex;align-items:flex-end;gap:3px;flex-direction:column}.native-heading a{font-size:.78rem;color:#bcb3ff;text-decoration:none;border:1px solid #b699ff70;border-radius:7px;padding:3px 8px}.native-heading a:focus-visible{outline:2px solid #8ae0ff}
+diff --git a/scripts/embed-registry.mjs b/scripts/embed-registry.mjs
+index 483e6a1..dd84029 100644
+--- a/scripts/embed-registry.mjs
++++ b/scripts/embed-registry.mjs
+@@ -74,7 +74,10 @@ if(script.toLowerCase().includes('</script'))throw Error('Unexpected script clos
+ const page=html.replace('__STYLE__',()=>css).replace('__BROWSER__',()=>script)
+ const server=backend.replace('__EXAMPLES__',()=>samples).replace('__PAGE__',()=>JSON.stringify(page))
+ const taskContract=execFileSync("python3",["-I","-B",resolve(root,"execution-bridge/task_contract.py")],{encoding:"utf8"}).trim();
+-const code=template.replace('__TASK_CONTRACT__',()=>taskContract).replace('__REGISTRY_GZIP_BASE64__',()=>compressed.toString('base64')).replace('__EXECUTION_MODULE__',()=>executionModule).replace('__GALAXY_SITE__',()=>server)
++execFileSync('python3',[resolve(root,'scripts/pack-native-center.py')],{cwd:root,stdio:'inherit'})
++const [nativePage,nativeScript,nativeMeta,nativeZip]=await Promise.all([file('galaxy/native-center.html'),file('galaxy/native-center.js'),file('build-galaxy/native-kit-meta.json'),readFile(resolve(out,'native-kit.zip'))])
++const withNative=template.replace('"__PTI_NATIVE_CENTER_PAGE__"',()=>JSON.stringify(nativePage)).replace('"__PTI_NATIVE_CENTER_SCRIPT__"',()=>JSON.stringify(nativeScript)).replace('"__PTI_NATIVE_KIT_META__"',()=>JSON.stringify(nativeMeta)).replace('"__PTI_NATIVE_KIT_B64__"',()=>JSON.stringify(nativeZip.toString('base64')))
++const code=withNative.replace('__TASK_CONTRACT__',()=>taskContract).replace('__REGISTRY_GZIP_BASE64__',()=>compressed.toString('base64')).replace('__EXECUTION_MODULE__',()=>executionModule).replace('__GALAXY_SITE__',()=>server)
+ const temp=resolve(out,'bootstrap.mjs')
+ await writeFile(temp,code.replace('__DOWNLOAD__','""'))
+ const {default:worker}=await import(pathToFileURL(temp))
+diff --git a/scripts/pack-native-center.py b/scripts/pack-native-center.py
+new file mode 100644
+index 0000000..b880049
+--- /dev/null
++++ b/scripts/pack-native-center.py
+@@ -0,0 +1,26 @@
++"""Package only the exact reviewed fixed local kit for the public release."""
++import hashlib,json,zipfile,subprocess,sys
++from pathlib import Path
++root=Path(__file__).resolve().parents[1]
++kit=root/'portable/native-v11';out=root/'build-galaxy';out.mkdir(exist_ok=True)
++rows=(kit/'SHA256SUMS').read_text().splitlines()
++members=[]
++for row in rows:
++ h,n=row.split('  ',1)
++ assert Path(n).name==n and (kit/n).is_file() and not (kit/n).is_symlink()
++ assert hashlib.sha256((kit/n).read_bytes()).hexdigest()==h,n
++ members.append(n)
++members.append('SHA256SUMS')
++assert len(members)==len(set(members))==64
++assert set(members)=={p.name for p in kit.iterdir() if p.is_file()}
++z=out/'native-kit.zip'
++with zipfile.ZipFile(z,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as arc:
++ for n in sorted(members):
++  i=zipfile.ZipInfo(n,date_time=(2026,1,1,0,0,0));i.external_attr=0o100644<<16;i.compress_type=zipfile.ZIP_DEFLATED
++  arc.writestr(i,(kit/n).read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
++h=hashlib.sha256(z.read_bytes()).hexdigest()
++assert h=='c2497a7ab87d3ac8adf35f5e90c4613e2088c30621f53803223eec599cc3e9df'
++descriptors=json.loads(subprocess.check_output([sys.executable,'-I','-B',str(kit/'native_data.py'),'list']))
++assert len(descriptors)==len({d['name'] for d in descriptors})==53
++meta={'version':'11.0.0','source_commit':'68e2d01c6b83d4d72a7ea6c371ce943fd99c47b9','source_members':64,'fixed_local_methods':53,'positive_checks':298,'expected_refusals':187,'web_routes_existing':1137,'browser_companions':['design.opaque_contrast_matrix','design.rgba_grid_audit','media.silent_cue_coverage','math.weighted_mean_influence','science.exact_rate_duration','project.civil_date_coverage'],'zip_sha256':h,'zip_bytes':z.stat().st_size,'scope':'Local Python CLI and MCP stdio verified; browser companions run on-device. No external host activation or permission grant. The 53 and 1,137 layers may overlap in functionality.','descriptors':descriptors}
++(out/'native-kit-meta.json').write_text(json.dumps(meta,ensure_ascii=True,separators=(',',':')))
+diff --git a/scripts/verify-native-center-ui.mjs b/scripts/verify-native-center-ui.mjs
+new file mode 100644
+index 0000000..069264f
+--- /dev/null
++++ b/scripts/verify-native-center-ui.mjs
+@@ -0,0 +1,17 @@
++import assert from 'node:assert/strict';
++import http from 'node:http';
++import {createRequire} from 'node:module';
++import worker from '../dist/server/index.js';
++const require=createRequire(import.meta.url);const {chromium}=require('playwright');
++const server=http.createServer(async(req,res)=>{try{const x=await worker.fetch(new Request('http://127.0.0.1'+req.url),{},{});res.writeHead(x.status,Object.fromEntries(x.headers));res.end(Buffer.from(await x.arrayBuffer()))}catch(e){res.writeHead(500);res.end('local preview error')}});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
++let browser;
++try{browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true});for(const [width,height] of [[320,640],[390,844],[1100,800]]){
++ const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});await page.goto(base+'/',{waitUntil:'domcontentloaded'});
++ // The canonical offline link uses the deployed hostname. For this exact local test, navigate the same route within the local Worker.
++ await page.locator('#nativeHub').waitFor({state:'visible'});assert.ok((await page.locator('#nativeHub').getAttribute('href')).endsWith('/native'));await page.goto(base+'/native',{waitUntil:'networkidle'});
++ await page.waitForFunction(()=>document.querySelectorAll('#list .entry').length===53);assert.equal(await page.locator('#matches').textContent(),'53 of 53');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'horizontal overflow');
++ await page.locator('#go').click();await page.waitForFunction(()=>document.querySelector('#status').textContent==='Completed on this device.');assert.equal(JSON.parse(await page.locator('#output').textContent()).total_quantity,'18050');
++ await page.locator('#search').fill('silent_cue_coverage');await page.waitForFunction(()=>document.querySelectorAll('#list .entry').length===1);await page.locator('#list .entry').click();await page.locator('#go').click();await page.waitForFunction(()=>document.querySelector('#status').textContent==='Completed on this device.');assert.equal(JSON.parse(await page.locator('#output').textContent()).covered_frames,36000);
++ await page.locator('#input').fill('{"frames":1,"sample_rate":0,"cues":[]}');await page.locator('#go').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Input refused:'));
++ console.log(width,height,'native page visible, search, actual execution, invalid input refusal and no overflow');await page.close()
++}}finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
+diff --git a/scripts/verify-native-center.mjs b/scripts/verify-native-center.mjs
+new file mode 100644
+index 0000000..e5c7217
+--- /dev/null
++++ b/scripts/verify-native-center.mjs
+@@ -0,0 +1,31 @@
++import assert from 'node:assert/strict';
++import {execFileSync,spawnSync} from 'node:child_process';
++import {browserCards,browserRun} from '../galaxy/native-center.js';
++const cli='portable/native-v11/native_data.py';
++function exact(name,raw){return JSON.parse(execFileSync('python3',['-I','-B',cli,'call',name],{input:JSON.stringify({json_text:raw}),encoding:'utf8',maxBuffer:2*1024*1024}))}
++let positive=0,negative=0;
++for(const [name,card] of Object.entries(browserCards)){
++ const raw=JSON.stringify(card.example,null,2);assert.deepEqual(await browserRun(name,raw),exact(name,raw),name);positive++;
++}
++for(let i=1;i<=12;i++){
++ const data=[
++ ["design.opaque_contrast_matrix",{colors:{a:'#'+i.toString(16).padStart(2,'0').repeat(3),b:'#FFFFFF'},pairs:[{id:'p',foreground:'a',background:'b',minimum:4.5}]}],
++ ["design.rgba_grid_audit",{width:3,height:2,pixels:['#00000000','#F0F0F0FF','#FF000080','#00AA00FF','#00000000','#012345'+i.toString(16).padStart(2,'0')]}],
++ ["media.silent_cue_coverage",{frames:200,sample_rate:101,cues:[{id:'a',start_frame:0,end_frame:i},{id:'b',start_frame:i-1,end_frame:100}]}],
++ ["math.weighted_mean_influence",{observations:[{id:'a',value:String(i),weight:'2'},{id:'b',value:'-0.2',weight:'3'}]}],
++ ["science.exact_rate_duration",{segments:[{rate:String(i),rate_unit:'cm/s',duration:'1.2',duration_unit:'min'},{rate:'-2',rate_unit:'m/s',duration:'3',duration_unit:'s'}]}],
++ ["project.civil_date_coverage",{start:'2024-02-20',end:'2024-03-05',spans:[{id:'a',start:'2024-02-21',end:'2024-02-'+String(20+i%9).padStart(2,'0')},{id:'b',start:'2024-02-28',end:'2024-03-03'}]}]
++ ];
++ for(const [name,a] of data){if(name==='project.civil_date_coverage'&&a.spans[0].end<='2024-02-21')continue;const raw=JSON.stringify(a);assert.deepEqual(await browserRun(name,raw),exact(name,raw),name);positive++}
++}
++for(const [name,raw] of [
++ ["design.rgba_grid_audit",'{"width":1,"width":2,"height":1,"pixels":["#000000FF"]}'],
++ ["design.rgba_grid_audit",'{"width":1,"height":1,"pixels":["#000000"]}'],
++ ["design.opaque_contrast_matrix",JSON.stringify({colors:{a:'#12345678'},pairs:[]})],
++ ["media.silent_cue_coverage",JSON.stringify({frames:1,sample_rate:0,cues:[]})],
++ ["math.weighted_mean_influence",JSON.stringify({observations:[{id:'a',value:'1',weight:'0'}]})],
++ ["science.exact_rate_duration",JSON.stringify({segments:[{rate:'1',rate_unit:'m/s',duration:'0',duration_unit:'s'}]})],
++ ["project.civil_date_coverage",JSON.stringify({start:'1900-02-29',end:'1900-03-01',spans:[]})]
++]){await assert.rejects(browserRun(name,raw));assert.notEqual(spawnSync('python3',['-I','-B',cli,'call',name],{input:JSON.stringify({json_text:raw})}).status,0);negative++}
++await assert.rejects(browserRun("unknown", "{}"));
++console.log(JSON.stringify({browser_companions:Object.keys(browserCards).length,positive_parity:positive,matched_refusals:negative,unknown_refused:true}));
+diff --git a/worker/index.template.js b/worker/index.template.js
+index e6899cd..e4bdb13 100644
+--- a/worker/index.template.js
++++ b/worker/index.template.js
+@@ -1,5 +1,9 @@
+ const REGISTRY_GZIP_BASE64 = "__REGISTRY_GZIP_BASE64__";
+ const SERVER_INFO = { name: "pocket-to-infinity", version: "0.22.0" };
++const NATIVE_CENTER_PAGE = "__PTI_NATIVE_CENTER_PAGE__";
++const NATIVE_CENTER_SCRIPT = "__PTI_NATIVE_CENTER_SCRIPT__";
++const NATIVE_KIT_META = "__PTI_NATIVE_KIT_META__";
++const NATIVE_KIT_B64 = "__PTI_NATIVE_KIT_B64__";
+ 
+ let registryPromise;
+ const GROUP_CACHE = new WeakMap();
+@@ -363,7 +367,7 @@ async function readJsonBounded(request, maxBytes = 65536) {
+ }
+ 
+ function aiCatalog() {
+-  return { name: "Pocket to Infinity", description: "Name-first AI capability registry and source-backed routing tool.", tool_name: "pocket_to_infinity", mcp_endpoint: "/mcp", http_api: "/openapi.json", invoke_endpoint: "/api/invoke", read_only: true, execution_tool: "pocket_execution", task_tool:"pocket_task", atlas: "/atlas", studio: "/atlas#studio", galaxy: "/api/galaxy", offline: "/offline.html", portable_plugin:"/pocket.zip", execution_scope: "Hosted MCP requires enabled owner access. The public HTTP API is read-only. The desktop package executes locally.",
++  return { name: "Pocket to Infinity", description: "Name-first AI capability registry and source-backed routing tool.", tool_name: "pocket_to_infinity", mcp_endpoint: "/mcp", http_api: "/openapi.json", invoke_endpoint: "/api/invoke", read_only: true, execution_tool: "pocket_execution", task_tool:"pocket_task", atlas: "/atlas", studio: "/atlas#studio", galaxy: "/api/galaxy", offline: "/offline.html", portable_plugin:"/pocket.zip", native_center:"/native", verified_native_catalog:"/api/native-kit", local_native_package:"/native-kit.zip", execution_scope: "Hosted MCP requires enabled owner access. The public HTTP API is read-only. The desktop package executes locally.",
+   instructions:"Use the execution tool with operation list, then plan, then execute on an available host. Provider grants do not transfer. The local MCP has pocket_execution_routes and pocket_execute. The browser exposes local calculations with pocket_galaxy_compute where WebMCP is supported.",
+   example:{operation:"execute",route:"forecast.holt",arguments:EXAMPLES["forecast.holt"]} };
+ }
+@@ -384,6 +388,14 @@ function openApiDocument() {
+ 
+ async function handleRequest(request, env) {
+   const url = new URL(request.url);
++  if (request.method === "GET" || request.method === "HEAD") {
++    const body = v => request.method === "HEAD" ? null : v;
++    const noCache = {"cache-control":"no-cache","x-content-type-options":"nosniff"};
++    if (url.pathname === "/native") return new Response(body(NATIVE_CENTER_PAGE), {headers:{...noCache,"content-type":"text/html; charset=utf-8","content-security-policy":"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"}});
++    if (url.pathname === "/native-center.js") return new Response(body(NATIVE_CENTER_SCRIPT), {headers:{...noCache,"content-type":"text/javascript; charset=utf-8"}});
++    if (url.pathname === "/api/native-kit") return new Response(body(NATIVE_KIT_META), {headers:{...noCache,...corsHeaders(),"content-type":"application/json; charset=utf-8"}});
++    if (url.pathname === "/native-kit.zip") return new Response(body(decodeBase64(NATIVE_KIT_B64)), {headers:{...noCache,"content-type":"application/zip","content-disposition":"attachment; filename=Pocket-native-v11.zip"}});
++  }
+   const data = await loadRegistry();
+   const groups = makeGroups(data);
+   if(url.pathname==='/atlas'||url.pathname==='/atlas.html'){
