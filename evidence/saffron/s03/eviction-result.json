@@ -1,0 +1,2986 @@
+{
+  "base": "daefae5d82e2f06337748607a132e0c2f0482b16",
+  "targetBlob": "11c75c0eade0bfd8fb536732b2e9228624a47be2",
+  "python": "3.12.16",
+  "passCount": 24,
+  "failCount": 0,
+  "negativeControl": "filtering null before truncating window changes expected values",
+  "cases": [
+    {
+      "caseId": "S03-eviction-skip-sum-1",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "skip",
+        "window": 3,
+        "min_periods": 1,
+        "statistic": "sum"
+      },
+      "expected": [
+        null,
+        4.0,
+        8.0,
+        2.0,
+        4.0,
+        8.0,
+        8.0,
+        9.0,
+        8.0,
+        12.0,
+        12.0,
+        2.0,
+        10.0,
+        21.0,
+        6.0,
+        12.0
+      ],
+      "actual": [
+        null,
+        4.0,
+        8.0,
+        2.0,
+        4.0,
+        8.0,
+        8.0,
+        9.0,
+        8.0,
+        12.0,
+        12.0,
+        2.0,
+        10.0,
+        21.0,
+        6.0,
+        12.0
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-skip-sum-2",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "skip",
+        "window": 3,
+        "min_periods": 2,
+        "statistic": "sum"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        8.0,
+        9.0,
+        8.0,
+        12.0,
+        12.0,
+        2.0,
+        10.0,
+        21.0,
+        6.0,
+        12.0
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        8.0,
+        9.0,
+        8.0,
+        12.0,
+        12.0,
+        2.0,
+        10.0,
+        21.0,
+        6.0,
+        12.0
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-skip-sum-3",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "skip",
+        "window": 3,
+        "min_periods": 3,
+        "statistic": "sum"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        12.0,
+        null,
+        null,
+        null,
+        21.0,
+        6.0,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        12.0,
+        null,
+        null,
+        null,
+        21.0,
+        6.0,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-skip-mean-1",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "skip",
+        "window": 3,
+        "min_periods": 1,
+        "statistic": "mean"
+      },
+      "expected": [
+        null,
+        4.0,
+        8.0,
+        2.0,
+        4.0,
+        8.0,
+        4.0,
+        4.5,
+        4.0,
+        4.0,
+        6.0,
+        1.0,
+        5.0,
+        7.0,
+        2.0,
+        6.0
+      ],
+      "actual": [
+        null,
+        4.0,
+        8.0,
+        2.0,
+        4.0,
+        8.0,
+        4.0,
+        4.5,
+        4.0,
+        4.0,
+        6.0,
+        1.0,
+        5.0,
+        7.0,
+        2.0,
+        6.0
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-skip-mean-2",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "skip",
+        "window": 3,
+        "min_periods": 2,
+        "statistic": "mean"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4.0,
+        4.5,
+        4.0,
+        4.0,
+        6.0,
+        1.0,
+        5.0,
+        7.0,
+        2.0,
+        6.0
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4.0,
+        4.5,
+        4.0,
+        4.0,
+        6.0,
+        1.0,
+        5.0,
+        7.0,
+        2.0,
+        6.0
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-skip-mean-3",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "skip",
+        "window": 3,
+        "min_periods": 3,
+        "statistic": "mean"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4.0,
+        null,
+        null,
+        null,
+        7.0,
+        2.0,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4.0,
+        null,
+        null,
+        null,
+        7.0,
+        2.0,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-skip-min-1",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "skip",
+        "window": 3,
+        "min_periods": 1,
+        "statistic": "min"
+      },
+      "expected": [
+        null,
+        4.0,
+        8.0,
+        2.0,
+        4.0,
+        8.0,
+        2.0,
+        4.0,
+        0.0,
+        2.0,
+        5.0,
+        0.0,
+        4.0,
+        5.0,
+        0.0,
+        4.0
+      ],
+      "actual": [
+        null,
+        4,
+        8,
+        2,
+        4,
+        8,
+        2,
+        4,
+        0,
+        2,
+        5,
+        0,
+        4,
+        5,
+        0,
+        4
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-skip-min-2",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "skip",
+        "window": 3,
+        "min_periods": 2,
+        "statistic": "min"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        2.0,
+        4.0,
+        0.0,
+        2.0,
+        5.0,
+        0.0,
+        4.0,
+        5.0,
+        0.0,
+        4.0
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        2,
+        4,
+        0,
+        2,
+        5,
+        0,
+        4,
+        5,
+        0,
+        4
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-skip-min-3",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "skip",
+        "window": 3,
+        "min_periods": 3,
+        "statistic": "min"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        2.0,
+        null,
+        null,
+        null,
+        5.0,
+        0.0,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        2,
+        null,
+        null,
+        null,
+        5,
+        0,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-skip-max-1",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "skip",
+        "window": 3,
+        "min_periods": 1,
+        "statistic": "max"
+      },
+      "expected": [
+        null,
+        4.0,
+        8.0,
+        2.0,
+        4.0,
+        8.0,
+        6.0,
+        5.0,
+        8.0,
+        6.0,
+        7.0,
+        2.0,
+        6.0,
+        9.0,
+        4.0,
+        8.0
+      ],
+      "actual": [
+        null,
+        4,
+        8,
+        2,
+        4,
+        8,
+        6,
+        5,
+        8,
+        6,
+        7,
+        2,
+        6,
+        9,
+        4,
+        8
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-skip-max-2",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "skip",
+        "window": 3,
+        "min_periods": 2,
+        "statistic": "max"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6.0,
+        5.0,
+        8.0,
+        6.0,
+        7.0,
+        2.0,
+        6.0,
+        9.0,
+        4.0,
+        8.0
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6,
+        5,
+        8,
+        6,
+        7,
+        2,
+        6,
+        9,
+        4,
+        8
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-skip-max-3",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "skip",
+        "window": 3,
+        "min_periods": 3,
+        "statistic": "max"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6.0,
+        null,
+        null,
+        null,
+        9.0,
+        4.0,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6,
+        null,
+        null,
+        null,
+        9,
+        4,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-propagate-sum-1",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "propagate",
+        "window": 3,
+        "min_periods": 1,
+        "statistic": "sum"
+      },
+      "expected": [
+        null,
+        4.0,
+        8.0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        12.0,
+        null,
+        null,
+        null,
+        21.0,
+        6.0,
+        null
+      ],
+      "actual": [
+        null,
+        4.0,
+        8.0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        12.0,
+        null,
+        null,
+        null,
+        21.0,
+        6.0,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-propagate-sum-2",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "propagate",
+        "window": 3,
+        "min_periods": 2,
+        "statistic": "sum"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        12.0,
+        null,
+        null,
+        null,
+        21.0,
+        6.0,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        12.0,
+        null,
+        null,
+        null,
+        21.0,
+        6.0,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-propagate-sum-3",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "propagate",
+        "window": 3,
+        "min_periods": 3,
+        "statistic": "sum"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        12.0,
+        null,
+        null,
+        null,
+        21.0,
+        6.0,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        12.0,
+        null,
+        null,
+        null,
+        21.0,
+        6.0,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-propagate-mean-1",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "propagate",
+        "window": 3,
+        "min_periods": 1,
+        "statistic": "mean"
+      },
+      "expected": [
+        null,
+        4.0,
+        8.0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4.0,
+        null,
+        null,
+        null,
+        7.0,
+        2.0,
+        null
+      ],
+      "actual": [
+        null,
+        4.0,
+        8.0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4.0,
+        null,
+        null,
+        null,
+        7.0,
+        2.0,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-propagate-mean-2",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "propagate",
+        "window": 3,
+        "min_periods": 2,
+        "statistic": "mean"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4.0,
+        null,
+        null,
+        null,
+        7.0,
+        2.0,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4.0,
+        null,
+        null,
+        null,
+        7.0,
+        2.0,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-propagate-mean-3",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "propagate",
+        "window": 3,
+        "min_periods": 3,
+        "statistic": "mean"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4.0,
+        null,
+        null,
+        null,
+        7.0,
+        2.0,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4.0,
+        null,
+        null,
+        null,
+        7.0,
+        2.0,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-propagate-min-1",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "propagate",
+        "window": 3,
+        "min_periods": 1,
+        "statistic": "min"
+      },
+      "expected": [
+        null,
+        4.0,
+        8.0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        2.0,
+        null,
+        null,
+        null,
+        5.0,
+        0.0,
+        null
+      ],
+      "actual": [
+        null,
+        4,
+        8,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        2,
+        null,
+        null,
+        null,
+        5,
+        0,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-propagate-min-2",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "propagate",
+        "window": 3,
+        "min_periods": 2,
+        "statistic": "min"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        2.0,
+        null,
+        null,
+        null,
+        5.0,
+        0.0,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        2,
+        null,
+        null,
+        null,
+        5,
+        0,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-propagate-min-3",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "propagate",
+        "window": 3,
+        "min_periods": 3,
+        "statistic": "min"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        2.0,
+        null,
+        null,
+        null,
+        5.0,
+        0.0,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        2,
+        null,
+        null,
+        null,
+        5,
+        0,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-propagate-max-1",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "propagate",
+        "window": 3,
+        "min_periods": 1,
+        "statistic": "max"
+      },
+      "expected": [
+        null,
+        4.0,
+        8.0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6.0,
+        null,
+        null,
+        null,
+        9.0,
+        4.0,
+        null
+      ],
+      "actual": [
+        null,
+        4,
+        8,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6,
+        null,
+        null,
+        null,
+        9,
+        4,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-propagate-max-2",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "propagate",
+        "window": 3,
+        "min_periods": 2,
+        "statistic": "max"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6.0,
+        null,
+        null,
+        null,
+        9.0,
+        4.0,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6,
+        null,
+        null,
+        null,
+        9,
+        4,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    },
+    {
+      "caseId": "S03-eviction-propagate-max-3",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "v"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              false,
+              8
+            ],
+            [
+              null,
+              2
+            ],
+            [
+              0,
+              null
+            ],
+            [
+              false,
+              null
+            ],
+            [
+              null,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              false,
+              0
+            ],
+            [
+              null,
+              4
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              false,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              false,
+              4
+            ],
+            [
+              null,
+              8
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "v",
+        "output": "r",
+        "missing": "propagate",
+        "window": 3,
+        "min_periods": 3,
+        "statistic": "max"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6.0,
+        null,
+        null,
+        null,
+        9.0,
+        4.0,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6,
+        null,
+        null,
+        null,
+        9,
+        4,
+        null
+      ],
+      "result": "PASS",
+      "groupCount": 3
+    }
+  ]
+}
