@@ -1,0 +1,50 @@
+{
+  "base_sha": "daefae5d82e2f06337748607a132e0c2f0482b16",
+  "case_count": 264,
+  "case_receipts_sha256": "057e00849022f888f51a02739f677f5f09a47f478001c1dff83dff502bd90b8c",
+  "claim": "https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8244267986",
+  "commands": [
+    {
+      "command": "python3 -B -m unittest -v evidence.lattice.l15.test_parity",
+      "exit_code": 1,
+      "observed": "ModuleNotFoundError: No module named evidence.lattice.l15.parity_witness",
+      "phase": "red"
+    },
+    {
+      "command": "python3 -B -m unittest -v evidence.lattice.l15.test_parity",
+      "exit_code": 0,
+      "phase": "green",
+      "tests": 9,
+      "transcript": "test-transcript.txt"
+    },
+    {
+      "command": "python3 -B -m evidence.lattice.l15.parity_witness > evidence/lattice/l15/parity.expected.json",
+      "exit_code": 0
+    }
+  ],
+  "discrepancies_observed": 0,
+  "fixed_case_count": 8,
+  "generated_case_count": 256,
+  "limitations": [
+    "synthetic domain only",
+    "L15 nested non-flat paths outside witness",
+    "no installed runtime or route claim"
+  ],
+  "manifest": {
+    "path": "evidence/lattice/l15/MANIFEST.json",
+    "sha256": "11b2f684cb527aa64f5246ada0b831b2290ab99c2a13106a63158c3e88e7271c",
+    "size": 1905
+  },
+  "mission": "L15-B",
+  "origin_l20_zip_sha256": "795ad8e306314420bcdf122aa1f988ca008cf1360b34a767742daad5c772ba4f",
+  "python": "3.12.16",
+  "receipt": {
+    "path": "evidence/lattice/l15/parity.expected.json",
+    "sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+    "size": 100574
+  },
+  "schema": "pocket.lattice.verification.v1",
+  "scope": "shared bounded flat scalar record domain, independent analytic full reports and direct parity projection",
+  "seed": 1278293314,
+  "team": "Lattice"
+}
