@@ -1,0 +1,413 @@
+{
+  "base": "daefae5d82e2f06337748607a132e0c2f0482b16",
+  "targetBlob": "e9748d87f708fa072d967eb35f2872d7922dcd23",
+  "python": "3.12.16",
+  "priorReceiptSHA256": "48e726e3cb34b7b217dd3723460d769fda4cce2cb4fbeefb9bb8c53f70339cd4",
+  "passCount": 27,
+  "failCount": 0,
+  "notRun": 1,
+  "scope": "actual isolated measurement route; unsupported speed remains refusal, source alias mismatch not run",
+  "cases": [
+    {
+      "caseId": "S04-0",
+      "args": {
+        "value": "1",
+        "from_unit": "km",
+        "to_unit": "m",
+        "places": 8
+      },
+      "expected": "1000",
+      "actual": {
+        "exact": "1000",
+        "display": "1000.00000000",
+        "dimension": "length"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-1",
+      "args": {
+        "value": "12",
+        "from_unit": "in",
+        "to_unit": "ft",
+        "places": 8
+      },
+      "expected": "1",
+      "actual": {
+        "exact": "1",
+        "display": "1.00000000",
+        "dimension": "length"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-2",
+      "args": {
+        "value": "1",
+        "from_unit": "in",
+        "to_unit": "cm",
+        "places": 8
+      },
+      "expected": "127/50",
+      "actual": {
+        "exact": "127/50",
+        "display": "2.54000000",
+        "dimension": "length"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-3-unsupported",
+      "args": {
+        "value": "36",
+        "from_unit": "km/h",
+        "to_unit": "m/s",
+        "places": 8
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-4-unsupported",
+      "args": {
+        "value": "1",
+        "from_unit": "mph",
+        "to_unit": "m/s",
+        "places": 8
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-5-unsupported",
+      "args": {
+        "value": "60",
+        "from_unit": "mph",
+        "to_unit": "km/h",
+        "places": 8
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-6",
+      "args": {
+        "value": "1",
+        "from_unit": "h",
+        "to_unit": "s",
+        "places": 8
+      },
+      "expected": "3600",
+      "actual": {
+        "exact": "3600",
+        "display": "3600.00000000",
+        "dimension": "time"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-7",
+      "args": {
+        "value": "0",
+        "from_unit": "C",
+        "to_unit": "K",
+        "places": 8
+      },
+      "expected": "5463/20",
+      "actual": {
+        "exact": "5463/20",
+        "display": "273.15000000",
+        "dimension": "temperature_absolute"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-8",
+      "args": {
+        "value": "32",
+        "from_unit": "F",
+        "to_unit": "C",
+        "places": 8
+      },
+      "expected": "0",
+      "actual": {
+        "exact": "0",
+        "display": "0.00000000",
+        "dimension": "temperature_absolute"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-9",
+      "args": {
+        "value": "212",
+        "from_unit": "F",
+        "to_unit": "C",
+        "places": 8
+      },
+      "expected": "100",
+      "actual": {
+        "exact": "100",
+        "display": "100.00000000",
+        "dimension": "temperature_absolute"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-10",
+      "args": {
+        "value": "-40",
+        "from_unit": "C",
+        "to_unit": "F",
+        "places": 8
+      },
+      "expected": "-40",
+      "actual": {
+        "exact": "-40",
+        "display": "-40.00000000",
+        "dimension": "temperature_absolute"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-11",
+      "args": {
+        "value": "-273.15",
+        "from_unit": "C",
+        "to_unit": "K",
+        "places": 8
+      },
+      "expected": "0",
+      "actual": {
+        "exact": "0",
+        "display": "0.00000000",
+        "dimension": "temperature_absolute"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-12",
+      "args": {
+        "value": "1",
+        "from_unit": "m2",
+        "to_unit": "cm2",
+        "places": 8
+      },
+      "expected": "10000",
+      "actual": {
+        "exact": "10000",
+        "display": "10000.00000000",
+        "dimension": "area"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-13",
+      "args": {
+        "value": "1",
+        "from_unit": "cm2",
+        "to_unit": "m2",
+        "places": 8
+      },
+      "expected": "1/10000",
+      "actual": {
+        "exact": "1/10000",
+        "display": "0.00010000",
+        "dimension": "area"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-14",
+      "args": {
+        "value": "1",
+        "from_unit": "m",
+        "to_unit": "s",
+        "places": 8
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-15",
+      "args": {
+        "value": "1",
+        "from_unit": "m2",
+        "to_unit": "m",
+        "places": 8
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-16",
+      "args": {
+        "value": "-1",
+        "from_unit": "K",
+        "to_unit": "C",
+        "places": 8
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-17",
+      "result": "NOT_RUN",
+      "reason": "source alias is a supported absolute Celsius unit in target; not equivalent refusal"
+    },
+    {
+      "caseId": "S04-18",
+      "args": {
+        "value": "1",
+        "from_unit": "m/s",
+        "to_unit": "mphh",
+        "places": 8
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-target-0",
+      "args": {
+        "value": "9",
+        "from_unit": "delta_F",
+        "to_unit": "delta_C",
+        "places": 3
+      },
+      "expected": "5",
+      "actual": {
+        "exact": "5",
+        "display": "5.000",
+        "dimension": "temperature_interval"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-target-1",
+      "args": {
+        "value": "0",
+        "from_unit": "C",
+        "to_unit": "delta_C",
+        "places": 2
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-target-2",
+      "args": {
+        "value": "32",
+        "from_unit": "F",
+        "to_unit": "C",
+        "places": 2
+      },
+      "expected": "0",
+      "actual": {
+        "exact": "0",
+        "display": "0.00",
+        "dimension": "temperature_absolute"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-target-3",
+      "args": {
+        "value": "0.5",
+        "from_unit": "m",
+        "to_unit": "m",
+        "places": 0
+      },
+      "expected": "1/2",
+      "actual": {
+        "exact": "1/2",
+        "display": "0",
+        "dimension": "length"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-target-4",
+      "args": {
+        "value": "1.5",
+        "from_unit": "m",
+        "to_unit": "m",
+        "places": 0
+      },
+      "expected": "3/2",
+      "actual": {
+        "exact": "3/2",
+        "display": "2",
+        "dimension": "length"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-target-5",
+      "args": {
+        "value": "-2.5",
+        "from_unit": "m",
+        "to_unit": "m",
+        "places": 0
+      },
+      "expected": "-5/2",
+      "actual": {
+        "exact": "-5/2",
+        "display": "-2",
+        "dimension": "length"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-target-6",
+      "args": {
+        "value": "1.005",
+        "from_unit": "m",
+        "to_unit": "m",
+        "places": 2
+      },
+      "expected": "201/200",
+      "actual": {
+        "exact": "201/200",
+        "display": "1.00",
+        "dimension": "length"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-target-7",
+      "args": {
+        "value": "0.000000000001",
+        "from_unit": "km",
+        "to_unit": "m",
+        "places": 12
+      },
+      "expected": "1/1000000000",
+      "actual": {
+        "exact": "1/1000000000",
+        "display": "0.000000001000",
+        "dimension": "length"
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "S04-target-8",
+      "args": {
+        "value": "1000000000000",
+        "from_unit": "m",
+        "to_unit": "m",
+        "places": 0
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "result": "PASS"
+    }
+  ]
+}
