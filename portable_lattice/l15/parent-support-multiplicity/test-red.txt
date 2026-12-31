@@ -1,0 +1,15 @@
+test_equal_marginal_different_distribution (__main__.Tests.test_equal_marginal_different_distribution) ... FAIL
+
+======================================================================
+FAIL: test_equal_marginal_different_distribution (__main__.Tests.test_equal_marginal_different_distribution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l15/parent-support-multiplicity/test_multiplicity.py", line 73, in test_equal_marginal_different_distribution
+    r=self.good(example(),(b,a));self.assertEqual(r['sides']['before']['thresholds'][0]['satisfying_document_count'],1);self.assertEqual(r['sides']['after']['thresholds'][0]['satisfying_document_count'],2)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l15/parent-support-multiplicity/test_multiplicity.py", line 48, in good
+    p=call(P/'multiplicity.py',q);self.assertEqual((p.returncode,p.stderr),(0,b''));r=json.loads(p.stdout)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[221 chars]y\n") != (0, b'')
+
+Expected success; actual exit2 (entrypoint absent).
