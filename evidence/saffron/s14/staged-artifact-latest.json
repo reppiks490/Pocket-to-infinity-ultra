@@ -1,0 +1,121 @@
+{
+  "grade": "actual isolated fixed staged handler and artifact Blob stub, not browser Save/download or deployment",
+  "source_ref": "e02e5122ad18cc85756a42b678ab9624a7c59d6f",
+  "patch_sha256": "d932cd32ee79db009df63ce4c8073833a943a35a7367a6e9276d51a3569c3175",
+  "fixtures_sha256": "5b5fad26b18febeb1243b41e68672de09b332bd28ee3b048bc7e4aa0fd1c2019",
+  "node": "v24.24.0",
+  "cases": [
+    {
+      "kind": "png",
+      "case": "single_success",
+      "expected_sha256": "645561e05874b6ef9b703feb23c55df0a9dce1ffa4e043a0cda6baae00738eeb",
+      "actual": {
+        "status": "Completed on this device.",
+        "output": "{\n  \"mime_type\": \"image/png\",\n  \"input_sha256\": \"f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02\"\n}",
+        "hidden": false,
+        "filename": "pocket-original-grid.png",
+        "bytes": "645561e05874b6ef9b703feb23c55df0a9dce1ffa4e043a0cda6baae00738eeb",
+        "live_blobs": 1
+      },
+      "pass": true
+    },
+    {
+      "kind": "png",
+      "case": "old_error_after_latest_success",
+      "expected": {
+        "status": "Completed on this device.",
+        "output": "{\n  \"mime_type\": \"image/png\",\n  \"input_sha256\": \"f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02\"\n}",
+        "hidden": false,
+        "filename": "pocket-original-grid.png",
+        "bytes": "645561e05874b6ef9b703feb23c55df0a9dce1ffa4e043a0cda6baae00738eeb",
+        "live_blobs": 1
+      },
+      "actual": {
+        "status": "Input refused: old refusal",
+        "output": "",
+        "hidden": false,
+        "filename": "pocket-original-grid.png",
+        "bytes": "645561e05874b6ef9b703feb23c55df0a9dce1ffa4e043a0cda6baae00738eeb",
+        "live_blobs": 1
+      },
+      "pass": false
+    },
+    {
+      "kind": "png",
+      "case": "leave_return_old_success",
+      "expected": {
+        "status": "Ready. Runs on this device.",
+        "output": "",
+        "hidden": true,
+        "filename": null,
+        "bytes": null,
+        "live_blobs": 0
+      },
+      "actual": {
+        "status": "Completed on this device.",
+        "output": "{\n  \"mime_type\": \"image/png\",\n  \"input_sha256\": \"4928b1bb54fc6e7467811f2bf10806c054a2fe457d650558aeda660b0a95e3fc\"\n}",
+        "hidden": false,
+        "filename": "pocket-original-grid.png",
+        "bytes": "4ff6ab670a58c14270e034e2090d9a432caa263a14e0a25785386b0c12f880b5",
+        "live_blobs": 1
+      },
+      "pass": false
+    },
+    {
+      "kind": "wav",
+      "case": "single_success",
+      "expected_sha256": "114448ce435018eda5f4a8df39689d79fb4ff3dbfb5cc521002a42e8a6f625bb",
+      "actual": {
+        "status": "Completed on this device.",
+        "output": "{\n  \"mime_type\": \"audio/wav\",\n  \"input_sha256\": \"f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02\"\n}",
+        "hidden": false,
+        "filename": "pocket-original-silence.wav",
+        "bytes": "114448ce435018eda5f4a8df39689d79fb4ff3dbfb5cc521002a42e8a6f625bb",
+        "live_blobs": 1
+      },
+      "pass": true
+    },
+    {
+      "kind": "wav",
+      "case": "old_error_after_latest_success",
+      "expected": {
+        "status": "Completed on this device.",
+        "output": "{\n  \"mime_type\": \"audio/wav\",\n  \"input_sha256\": \"f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02\"\n}",
+        "hidden": false,
+        "filename": "pocket-original-silence.wav",
+        "bytes": "114448ce435018eda5f4a8df39689d79fb4ff3dbfb5cc521002a42e8a6f625bb",
+        "live_blobs": 1
+      },
+      "actual": {
+        "status": "Input refused: old refusal",
+        "output": "",
+        "hidden": false,
+        "filename": "pocket-original-silence.wav",
+        "bytes": "114448ce435018eda5f4a8df39689d79fb4ff3dbfb5cc521002a42e8a6f625bb",
+        "live_blobs": 1
+      },
+      "pass": false
+    },
+    {
+      "kind": "wav",
+      "case": "leave_return_old_success",
+      "expected": {
+        "status": "Ready. Runs on this device.",
+        "output": "",
+        "hidden": true,
+        "filename": null,
+        "bytes": null,
+        "live_blobs": 0
+      },
+      "actual": {
+        "status": "Completed on this device.",
+        "output": "{\n  \"mime_type\": \"audio/wav\",\n  \"input_sha256\": \"4928b1bb54fc6e7467811f2bf10806c054a2fe457d650558aeda660b0a95e3fc\"\n}",
+        "hidden": false,
+        "filename": "pocket-original-silence.wav",
+        "bytes": "4aebda3a657a0d8f532d11ceacb1679081d7bdf7d7d301a53f1096af3580be91",
+        "live_blobs": 1
+      },
+      "pass": false
+    }
+  ]
+}
