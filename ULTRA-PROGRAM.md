@@ -295,3 +295,17 @@ each wave; frontier activation waves join Phase 1 queue.
   catalog-only passers, activation vet downloaded MCPs, anomaly/LICENSE
   manual vet. ~106,185 manifest entries still held, mostly 0-star
   single-source; do not bulk-register unenriched.
+
+## MCP wave 4 (2026-12-30, Dà standing approve-all)
+- Lane A stars 30-99 enrichment: 612 candidates (313 band 30-49, 299
+  50-99); downloaded next 30 wave3 catalog-only quarantined 0.634GB
+  (553 remain, 22 large solo). Lane B manual vet: anomalies 7 register/
+  1 hold, no-license 50 register/2 hold/15 reject. Lane C activation vet
+  static only, PASS 0 — smokes stopped on execution-risk fresh-approval
+  demand, question in ultra/mcp-wave4-laneC.json (smoke order mcpo ->
+  dembrandt -> ghidramcp -> mobile-mcp).
+- Registered single-writer **669** (idx 17013-17681, 64 study-only):
+  Pocket **17,012 -> 17,681**, invocable **2,333 unchanged**. Disk ~63G
+  free. Detail ultra/mcp-wave4.md + laneA/B/C JSON.
+- Next: lane-C smoke approval, download batches (wave4 669 + wave3 553),
+  stars 15-29 enrichment, Composio/free keys, T-001 Releases pre-2027-01-01.

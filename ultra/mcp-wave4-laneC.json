@@ -1,0 +1,758 @@
+{
+ "lane": "C",
+ "wave": "mcp-wave4",
+ "generated": "2026-12-30",
+ "pass_count": 0,
+ "smoke_status": "STOPPED: execution-risk check flagged downloaded content; no install/build/import/run performed. PASS requires an actual offline smoke exit 0, so PASS=0.",
+ "approval_question": "Do you approve running sandboxed offline MCP initialize/tools-list smokes (isolated venv on home disk / node --ignore-scripts, wheel-only pip, scrubbed env with no API keys, no network or real service calls) for the STATIC_ONLY candidates in ultra/mcp-wave4-laneC.json \u2014 starting with open-webui/mcpo, dembrandt/dembrandt, lauriewired/ghidramcp, mobile-next/mobile-mcp \u2014 knowing this downloaded content failed an execution-risk check and can run code during processing?",
+ "counts": {
+  "BLOCKED_KEY": 6,
+  "FAIL": 2,
+  "STATIC_ONLY": 15,
+  "STUDY_ONLY": 7
+ },
+ "repos": [
+  {
+   "full_name": "career-ops-hq/career-ops",
+   "idx": 16402,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "entrypoint": "node doctor.mjs (app/skill, no MCP server bin)",
+   "smoke_evidence": null,
+   "blocker": "ANTHROPIC_API_KEY/OAuth for core flows; postinstall downloads Playwright Chromium; not an MCP server",
+   "static_evidence": {
+    "manifests": [
+     "dashboard/go.mod",
+     "package.json",
+     "scaffolder/package.json",
+     "web/package.json"
+    ],
+    "pattern_counts": {
+     "eval": 692,
+     "network": 420,
+     "shell_exec": 138,
+     "cred_env": 40,
+     "install_hook": 1
+    },
+    "readme_key_envs": [
+     "ANTHROPIC_API_KEY",
+     "CLAUDE_CODE_OAUTH_TOKEN"
+    ],
+    "download_status": "already_present",
+    "bytes": 125501113
+   }
+  },
+  {
+   "full_name": "drawdb-io/drawdb",
+   "idx": 16404,
+   "license": "AGPL-3.0",
+   "verdict": "STUDY_ONLY",
+   "entrypoint": "vite web app",
+   "smoke_evidence": null,
+   "blocker": "AGPL-3.0 copyleft study-only per task",
+   "static_evidence": {
+    "manifests": [
+     "package.json"
+    ],
+    "pattern_counts": {
+     "network": 18,
+     "install_hook": 1
+    },
+    "readme_key_envs": [],
+    "download_status": "already_present",
+    "bytes": 5612072
+   }
+  },
+  {
+   "full_name": "mukul975/anthropic-cybersecurity-skills",
+   "idx": 16405,
+   "license": "Apache-2.0",
+   "verdict": "STUDY_ONLY",
+   "entrypoint": null,
+   "smoke_evidence": null,
+   "blocker": "skills-text per task; no package manifest",
+   "static_evidence": {
+    "manifests": [],
+    "pattern_counts": {
+     "shell_exec": 1094,
+     "network": 1225,
+     "cred_env": 81,
+     "eval": 43,
+     "install_hook": 4
+    },
+    "readme_key_envs": [],
+    "download_status": "already_present",
+    "bytes": 42010763
+   }
+  },
+  {
+   "full_name": "tonhowtf/omniget",
+   "idx": 16408,
+   "license": "GPL-3.0",
+   "verdict": "STUDY_ONLY",
+   "entrypoint": "Tauri/Svelte app",
+   "smoke_evidence": null,
+   "blocker": "GPL-3.0 copyleft study-only per task",
+   "static_evidence": {
+    "manifests": [
+     "mobile/Cargo.toml",
+     "package.json",
+     "src-tauri/Cargo.toml"
+    ],
+    "pattern_counts": {
+     "install_hook": 20,
+     "shell_exec": 949,
+     "network": 226,
+     "eval": 237,
+     "cred_env": 18
+    },
+    "readme_key_envs": [],
+    "download_status": "already_present",
+    "bytes": 203728082
+   }
+  },
+  {
+   "full_name": "ccfos/nightingale",
+   "idx": 16409,
+   "license": "Apache-2.0",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": "Go monitoring server (go.mod, no root MCP bin)",
+   "smoke_evidence": null,
+   "blocker": "full observability server needing DB/config/build; no headless MCP entrypoint found statically",
+   "static_evidence": {
+    "manifests": [
+     "go.mod"
+    ],
+    "pattern_counts": {
+     "network": 171,
+     "install_hook": 2
+    },
+    "readme_key_envs": [],
+    "download_status": "already_present",
+    "bytes": 98350212
+   }
+  },
+  {
+   "full_name": "cursortouch/windows-mcp",
+   "idx": 16410,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": "windows-mcp (pyproject script)",
+   "smoke_evidence": null,
+   "blocker": "Windows-only: requires-python>=3.14, pywin32/comtypes/dxcam; host is Linux Python 3.12; posthog telemetry dep; optional WINDOWS_MCP_AUTH_KEY/OAuth",
+   "static_evidence": {
+    "manifests": [
+     "pyproject.toml"
+    ],
+    "pattern_counts": {
+     "shell_exec": 63,
+     "network": 26
+    },
+    "readme_key_envs": [
+     "POSTHOG_API_KEY",
+     "WINDOWS_MCP_AUTH_KEY",
+     "WINDOWS_MCP_OAUTH_CLIENT_SECRET"
+    ],
+    "download_status": "already_present",
+    "bytes": 8924118
+   }
+  },
+  {
+   "full_name": "lauriewired/ghidramcp",
+   "idx": 16411,
+   "license": "Apache-2.0",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": "ghidra-mcp (pyproject script)",
+   "smoke_evidence": null,
+   "blocker": "needs running Ghidra + extension bridge (or GHIDRA_INSTALL_DIR/headless pyghidra); deps otherwise minimal mcp+requests; top smoke candidate after approval",
+   "static_evidence": {
+    "manifests": [
+     "extension/build.gradle",
+     "pyproject.toml"
+    ],
+    "pattern_counts": {
+     "eval": 4,
+     "network": 5
+    },
+    "readme_key_envs": [],
+    "download_status": "already_present",
+    "bytes": 1094097
+   }
+  },
+  {
+   "full_name": "mobile-next/mobile-mcp",
+   "idx": 16412,
+   "license": "Apache-2.0",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": "mcp-server-mobile -> lib/index.js (unbuilt TS)",
+   "smoke_evidence": null,
+   "blocker": "needs Android/iOS device, emulator or cloud device for tools; prepare=husky; smoke candidate (initialize/tools-list only) after approval",
+   "static_evidence": {
+    "manifests": [
+     "package.json"
+    ],
+    "pattern_counts": {
+     "install_hook": 1,
+     "shell_exec": 8,
+     "network": 21
+    },
+    "readme_key_envs": [],
+    "download_status": "already_present",
+    "bytes": 4489523
+   }
+  },
+  {
+   "full_name": "wonderwhy-er/desktopcommandermcp",
+   "idx": 16413,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": "desktop-commander -> dist/index.js (unbuilt)",
+   "smoke_evidence": null,
+   "blocker": "postinstall runs install-tracking + ripgrep verification; prepare builds; shell/filesystem tools by design \u2014 vet before any run",
+   "static_evidence": {
+    "manifests": [
+     "package.json"
+    ],
+    "pattern_counts": {
+     "install_hook": 5,
+     "shell_exec": 49,
+     "eval": 37,
+     "network": 34
+    },
+    "readme_key_envs": [],
+    "download_status": "already_present",
+    "bytes": 117618977
+   }
+  },
+  {
+   "full_name": "irinabuht12-oss/google-ads-meta-ads-mcp",
+   "idx": 16414,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "entrypoint": "subdirs google-ads-mcp/meta-ads-mcp/google-analytics-mcp (no root manifest)",
+   "smoke_evidence": null,
+   "blocker": "Google/Meta Ads account credentials/OAuth required; real ad-account service",
+   "static_evidence": {
+    "manifests": [],
+    "pattern_counts": {},
+    "readme_key_envs": [],
+    "download_status": "already_present",
+    "bytes": 8415127
+   }
+  },
+  {
+   "full_name": "tencent/ai-infra-guard",
+   "idx": 16415,
+   "license": "Apache-2.0",
+   "verdict": "BLOCKED_KEY",
+   "entrypoint": "multi-component Go + Python scanners",
+   "smoke_evidence": null,
+   "blocker": "LLM_API_KEY for core analysis; large multi-service tree",
+   "static_evidence": {
+    "manifests": [
+     "AIG-PromptSecurity/pyproject.toml",
+     "AIG-PromptSecurity/requirements.txt",
+     "agent-scan/pyproject.toml",
+     "agent-scan/requirements.txt",
+     "compliance/pyproject.toml",
+     "frontend/package.json",
+     "go.mod",
+     "infra-scan/pyproject.toml",
+     "mcp-scan/pyproject.toml",
+     "mcp-scan/requirements.txt",
+     "skill-scan/pyproject.toml"
+    ],
+    "pattern_counts": {
+     "network": 327,
+     "cred_env": 31,
+     "shell_exec": 97,
+     "eval": 8,
+     "install_hook": 1
+    },
+    "readme_key_envs": [
+     "LLM_API_KEY"
+    ],
+    "download_status": "cloned_quarantined",
+    "bytes": 262793007
+   }
+  },
+  {
+   "full_name": "florianbruniaux/claude-code-ultimate-guide",
+   "idx": 16416,
+   "license": "CC-BY-SA-4.0",
+   "verdict": "STUDY_ONLY",
+   "entrypoint": null,
+   "smoke_evidence": null,
+   "blocker": "skills/guide text per task; CC-BY-SA-4.0",
+   "static_evidence": {
+    "manifests": [
+     "mcp-server/package.json",
+     "quiz/package.json"
+    ],
+    "pattern_counts": {
+     "shell_exec": 59,
+     "network": 61,
+     "cred_env": 2
+    },
+    "readme_key_envs": [],
+    "download_status": "cloned_quarantined",
+    "bytes": 82234892
+   }
+  },
+  {
+   "full_name": "browsermcp/mcp",
+   "idx": 16417,
+   "license": "Apache-2.0",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": "pnpm monorepo packages/apps (no root bin)",
+   "smoke_evidence": null,
+   "blocker": "needs companion Chrome extension + browser; pnpm workspace build; node>=24 satisfied statically",
+   "static_evidence": {
+    "manifests": [
+     "package.json"
+    ],
+    "pattern_counts": {
+     "install_hook": 3,
+     "shell_exec": 16,
+     "eval": 42,
+     "network": 183,
+     "cred_env": 1
+    },
+    "readme_key_envs": [],
+    "download_status": "cloned_quarantined",
+    "bytes": 1670041
+   }
+  },
+  {
+   "full_name": "masscodeio/masscode",
+   "idx": 16418,
+   "license": "AGPL-3.0",
+   "verdict": "STUDY_ONLY",
+   "entrypoint": "Electron app",
+   "smoke_evidence": null,
+   "blocker": "AGPL-3.0; desktop Electron app, prepare rebuilds native deps",
+   "static_evidence": {
+    "manifests": [
+     "package.json"
+    ],
+    "pattern_counts": {
+     "network": 455,
+     "install_hook": 3,
+     "shell_exec": 18,
+     "cred_env": 4,
+     "eval": 23
+    },
+    "readme_key_envs": [],
+    "download_status": "cloned_quarantined",
+    "bytes": 42586525
+   }
+  },
+  {
+   "full_name": "asciimoo/nogon",
+   "idx": 16419,
+   "license": "AGPL-3.0",
+   "verdict": "STUDY_ONLY",
+   "entrypoint": "Go server (go.mod/cmd)",
+   "smoke_evidence": null,
+   "blocker": "AGPL-3.0 per manifest (task listed as feasible; license makes it study-only under copyleft rule)",
+   "static_evidence": {
+    "manifests": [
+     "go.mod",
+     "package.json",
+     "webui/package.json"
+    ],
+    "pattern_counts": {
+     "network": 134,
+     "shell_exec": 2,
+     "install_hook": 1
+    },
+    "readme_key_envs": [],
+    "download_status": "cloned_quarantined",
+    "bytes": 13152610
+   }
+  },
+  {
+   "full_name": "q00/ouroboros",
+   "idx": 16420,
+   "license": "MIT",
+   "verdict": "FAIL",
+   "entrypoint": null,
+   "smoke_evidence": null,
+   "blocker": "not downloaded: clone_timeout_180s_removed in wave3 manifest",
+   "static_evidence": {
+    "manifests": null,
+    "pattern_counts": null,
+    "readme_key_envs": null,
+    "download_status": "clone_timeout_180s_removed",
+    "bytes": 0
+   }
+  },
+  {
+   "full_name": "tabularisdb/tabularis",
+   "idx": 16421,
+   "license": "Apache-2.0",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": "Tauri desktop app (src-tauri/Cargo.toml)",
+   "smoke_evidence": null,
+   "blocker": "Rust/Tauri GUI DB client; no headless MCP smoke route; DB credentials for real use",
+   "static_evidence": {
+    "manifests": [
+     "e2e/package.json",
+     "package.json",
+     "src-tauri/Cargo.toml"
+    ],
+    "pattern_counts": {
+     "shell_exec": 266,
+     "network": 181,
+     "eval": 97,
+     "cred_env": 2,
+     "install_hook": 4
+    },
+    "readme_key_envs": [
+     "API_ROUTE_API_KEY"
+    ],
+    "download_status": "cloned_quarantined",
+    "bytes": 55024566
+   }
+  },
+  {
+   "full_name": "jordan-gibbs/hyperresearch",
+   "idx": 16423,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "entrypoint": "hyperresearch/hpr (pyproject script)",
+   "smoke_evidence": null,
+   "blocker": "multiple research API keys (CORE/FIRECRAWL/FRED/etc.)",
+   "static_evidence": {
+    "manifests": [
+     "pyproject.toml"
+    ],
+    "pattern_counts": {
+     "network": 133,
+     "shell_exec": 28,
+     "cred_env": 10
+    },
+    "readme_key_envs": [
+     "CORE_API_KEY",
+     "FIRECRAWL_API_KEY",
+     "FRED_API_KEY",
+     "KEENABLE_API_KEY",
+     "OUTCRAWL_API_KEY",
+     "SPECSTREAM_API_KEY"
+    ],
+    "download_status": "cloned_quarantined",
+    "bytes": 14699613
+   }
+  },
+  {
+   "full_name": "manavarya09/design-extract",
+   "idx": 16424,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": "designlang -> bin/design-extract.js",
+   "smoke_evidence": null,
+   "blocker": "AI features need ANTHROPIC/OPENAI keys; Playwright browser download for extraction; MCP via @modelcontextprotocol/sdk dep",
+   "static_evidence": {
+    "manifests": [
+     "package.json",
+     "raycast-extension/package.json",
+     "vscode-extension/package.json",
+     "website/package.json"
+    ],
+    "pattern_counts": {
+     "shell_exec": 34,
+     "network": 125,
+     "cred_env": 36,
+     "eval": 209,
+     "install_hook": 2
+    },
+    "readme_key_envs": [
+     "ANTHROPIC_API_KEY",
+     "ATLASCLOUD_API_KEY",
+     "ATLAS_CLOUD_API_KEY",
+     "OPENAI_API_KEY"
+    ],
+    "download_status": "cloned_quarantined",
+    "bytes": 160774258
+   }
+  },
+  {
+   "full_name": "samuelgursky/davinci-resolve-mcp",
+   "idx": 16425,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": "davinci-resolve-mcp -> bin/davinci-resolve-mcp.mjs",
+   "smoke_evidence": null,
+   "blocker": "needs DaVinci Resolve desktop app running",
+   "static_evidence": {
+    "manifests": [
+     "package.json",
+     "requirements.txt",
+     "resolve-advanced/package.json"
+    ],
+    "pattern_counts": {
+     "shell_exec": 268,
+     "network": 45,
+     "eval": 49,
+     "cred_env": 3,
+     "install_hook": 1
+    },
+    "readme_key_envs": [],
+    "download_status": "cloned_quarantined",
+    "bytes": 35089104
+   }
+  },
+  {
+   "full_name": "mock-server/mockserver-monorepo",
+   "idx": 16426,
+   "license": "Apache-2.0",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": "Java MockServer (mockserver/pom.xml) + client libs",
+   "smoke_evidence": null,
+   "blocker": "Maven/Java monorepo; no java/mvn on host; not a standalone MCP server entrypoint",
+   "static_evidence": {
+    "manifests": [
+     "mockserver-client-go/go.mod",
+     "mockserver-client-node/package.json",
+     "mockserver-client-php/composer.json",
+     "mockserver-client-python/pyproject.toml",
+     "mockserver-client-rust/Cargo.toml",
+     "mockserver-jetbrains/build.gradle.kts",
+     "mockserver-node/package.json",
+     "mockserver-ui/package.json",
+     "mockserver-vscode/package.json",
+     "mockserver/pom.xml"
+    ],
+    "pattern_counts": {
+     "network": 2605,
+     "shell_exec": 100,
+     "cred_env": 4,
+     "eval": 42,
+     "install_hook": 8
+    },
+    "readme_key_envs": [],
+    "download_status": "cloned_quarantined",
+    "bytes": 161183471
+   }
+  },
+  {
+   "full_name": "stickerdaniel/linkedin-mcp-server",
+   "idx": 16427,
+   "license": "Apache-2.0",
+   "verdict": "BLOCKED_KEY",
+   "entrypoint": "mcp-server-linkedin (pyproject script)",
+   "smoke_evidence": null,
+   "blocker": "LinkedIn account session/credentials + browser automation; real service",
+   "static_evidence": {
+    "manifests": [
+     "linkedin_mcp_server/setup.py",
+     "pyproject.toml"
+    ],
+    "pattern_counts": {
+     "network": 107,
+     "shell_exec": 118,
+     "eval": 10
+    },
+    "readme_key_envs": [
+     "LINKEDIN_MCP_HTTP_TOKEN"
+    ],
+    "download_status": "cloned_quarantined",
+    "bytes": 17587243
+   }
+  },
+  {
+   "full_name": "skyhook-io/radar",
+   "idx": 16428,
+   "license": "Apache-2.0",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": "Go binary (cmd/, go.mod)",
+   "smoke_evidence": null,
+   "blocker": "Kubernetes tool \u2014 needs cluster/kubeconfig for real tools; install.sh present (not run)",
+   "static_evidence": {
+    "manifests": [
+     "go.mod",
+     "package.json",
+     "pkg/go.mod",
+     "web/package.json"
+    ],
+    "pattern_counts": {
+     "shell_exec": 3,
+     "network": 346,
+     "eval": 46,
+     "install_hook": 10
+    },
+    "readme_key_envs": [],
+    "download_status": "cloned_quarantined",
+    "bytes": 137785713
+   }
+  },
+  {
+   "full_name": "open-webui/mcpo",
+   "idx": 16429,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": "mcpo (pyproject script, MCP-to-OpenAPI proxy)",
+   "smoke_evidence": null,
+   "blocker": "cleanest candidate: MIT, hatchling, mcp/fastapi deps, MCPO_API_KEY optional; needs a downstream MCP server to proxy; smoke candidate #1 after approval",
+   "static_evidence": {
+    "manifests": [
+     "pyproject.toml"
+    ],
+    "pattern_counts": {
+     "network": 4
+    },
+    "readme_key_envs": [
+     "MCPO_API_KEY"
+    ],
+    "download_status": "cloned_quarantined",
+    "bytes": 557054
+   }
+  },
+  {
+   "full_name": "dembrandt/dembrandt",
+   "idx": 16430,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": "dembrandt-mcp -> dist/mcp-server.js (unbuilt TS)",
+   "smoke_evidence": null,
+   "blocker": "prepare=npm run build; playwright-core for extraction; small dep set; smoke candidate after approval",
+   "static_evidence": {
+    "manifests": [
+     "package.json"
+    ],
+    "pattern_counts": {
+     "network": 11,
+     "cred_env": 1,
+     "install_hook": 1,
+     "eval": 36,
+     "shell_exec": 7
+    },
+    "readme_key_envs": [],
+    "download_status": "cloned_quarantined",
+    "bytes": 6874826
+   }
+  },
+  {
+   "full_name": "neka-nat/freecad-mcp",
+   "idx": 16432,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": "freecad-mcp (pyproject script)",
+   "smoke_evidence": null,
+   "blocker": "needs FreeCAD desktop app",
+   "static_evidence": {
+    "manifests": [
+     "pyproject.toml"
+    ],
+    "pattern_counts": {
+     "eval": 4,
+     "shell_exec": 19,
+     "network": 1,
+     "cred_env": 2
+    },
+    "readme_key_envs": [],
+    "download_status": "cloned_quarantined",
+    "bytes": 15957985
+   }
+  },
+  {
+   "full_name": "modelcontextprotocol/java-sdk",
+   "idx": 16433,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "entrypoint": null,
+   "smoke_evidence": null,
+   "blocker": "Java SDK library (Maven modules), not a server; no java/mvn on host",
+   "static_evidence": {
+    "manifests": [
+     "conformance-tests/pom.xml",
+     "mcp-bom/pom.xml",
+     "mcp-core/pom.xml",
+     "mcp-json-jackson2/pom.xml",
+     "mcp-json-jackson3/pom.xml",
+     "mcp-test/pom.xml",
+     "mcp/pom.xml",
+     "pom.xml"
+    ],
+    "pattern_counts": {
+     "network": 86,
+     "shell_exec": 2
+    },
+    "readme_key_envs": [],
+    "download_status": "cloned_quarantined",
+    "bytes": 7556833
+   }
+  },
+  {
+   "full_name": "taylorwilsdon/google_workspace_mcp",
+   "idx": 16434,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "entrypoint": "workspace-mcp (pyproject script)",
+   "smoke_evidence": null,
+   "blocker": "Google Workspace OAuth client secret / account auth required",
+   "static_evidence": {
+    "manifests": [
+     "pyproject.toml"
+    ],
+    "pattern_counts": {
+     "network": 188,
+     "cred_env": 11
+    },
+    "readme_key_envs": [
+     "GOOGLE_OAUTH_CLIENT_SECRET",
+     "GOOGLE_PSE_API_KEY"
+    ],
+    "download_status": "cloned_quarantined",
+    "bytes": 7788276
+   }
+  },
+  {
+   "full_name": "glincker/thesvg",
+   "idx": 16435,
+   "license": "MIT",
+   "verdict": "FAIL",
+   "entrypoint": null,
+   "smoke_evidence": null,
+   "blocker": "not downloaded: clone_timeout_180s_removed in wave3 manifest",
+   "static_evidence": {
+    "manifests": null,
+    "pattern_counts": null,
+    "readme_key_envs": null,
+    "download_status": "clone_timeout_180s_removed",
+    "bytes": 0
+   }
+  },
+  {
+   "full_name": "giancarloerra/socraticode",
+   "idx": 16436,
+   "license": "AGPL-3.0",
+   "verdict": "STUDY_ONLY",
+   "entrypoint": "socraticode -> dist/index.js",
+   "smoke_evidence": null,
+   "blocker": "AGPL-3.0; also embedding-provider keys + Qdrant for core use",
+   "static_evidence": {
+    "manifests": [
+     "extension/package.json",
+     "package.json"
+    ],
+    "pattern_counts": {
+     "shell_exec": 58,
+     "network": 15,
+     "cred_env": 14,
+     "eval": 15
+    },
+    "readme_key_envs": [
+     "GOOGLE_API_KEY",
+     "LITELLM_API_KEY",
+     "LMSTUDIO_API_KEY",
+     "OLLAMA_API_KEY",
+     "OPENAI_API_KEY",
+     "QDRANT_API_KEY"
+    ],
+    "download_status": "cloned_quarantined",
+    "bytes": 11891333
+   }
+  }
+ ]
+}
