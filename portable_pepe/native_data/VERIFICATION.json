@@ -1,0 +1,214 @@
+{
+  "v2": "29d3c62e77c801692df01c6a90128938d8e7ed0e",
+  "base": "1c44278f273df40c881ad9a219ba23ff3cb35d93",
+  "source_prs": [
+    229,
+    230,
+    231,
+    232,
+    236,
+    238
+  ],
+  "source_review": {
+    "positive": 283,
+    "refusals": 45,
+    "additional_boundary_positive": 5,
+    "additional_boundary_refusals": 4
+  },
+  "prior_gateway": {
+    "positive": 104,
+    "refusals": 11,
+    "v2_new_positive": 10,
+    "v2_new_refusals": 10
+  },
+  "native_v3_actual": {
+    "new_methods": 6,
+    "positive_transport_calls": 12,
+    "refusals": 12,
+    "fixed_methods": 15
+  },
+  "scope": "Fixed local CLI/MCP, no installed host or web deployment.",
+  "v4": {
+    "base": "00545ef0b7f95c98c0dd721cdc8727a9a6214850",
+    "prior_v3": "cc78729e3a1dcd5bb3c5c6e78f1748e18c25dcb6",
+    "source_prs": [
+      252,
+      254,
+      255,
+      256,
+      258,
+      261,
+      262,
+      264
+    ],
+    "source_review_pr": 257,
+    "source_review": {
+      "original_positive": 331,
+      "original_refusals": 57,
+      "additional_positive": 12,
+      "additional_refusals": 8
+    },
+    "prior_gateway_replayed": {
+      "v1_positive_cases": 104,
+      "v1_refusals": 11,
+      "v2_positive_transport_calls": 10,
+      "v2_refusals": 10,
+      "v3_positive_transport_calls": 12,
+      "v3_refusals": 12
+    },
+    "new_gateway": {
+      "positive_transport_calls": 20,
+      "refusals": 18,
+      "fixed_methods": 24,
+      "new_methods": 9
+    },
+    "existing_226_exact_name_overlap": 0,
+    "scope": "Local fixed direct source and actual CLI/stdio; no installed host activation or new public web routes."
+  },
+  "v5": {
+    "base": "f153222e7e0f3b0420648d579fc6e55866771134",
+    "source_pins": {
+      "L02": "e4cf71bb81aa5fc7be052a0bd014dc7fb5c9bd2e",
+      "L05": "c708379439a8ac09ff37983ac581d1dfad1da86f",
+      "L07": "bcb1a4b68e21adc02f5ff807b96fe3c27f3227f8"
+    },
+    "independent_source_test_methods": {
+      "L02": 15,
+      "L05": 11,
+      "L07": 10
+    },
+    "new_native": {
+      "fixed_methods": 27,
+      "new_methods": 3,
+      "positive_transport_calls": 8,
+      "refusals": 8
+    },
+    "scope": "Exact source-only native local CLI and stdio, previous regressions repassed; no web or external host activation."
+  },
+  "v6": {
+    "base": "edec3fe0adbc9f563cf9237a1e09bf6b5e23f1f5",
+    "source_pins": {
+      "L18": "e0b61d03884c03fd2033ed3bf553f82cbbb8f292",
+      "L08": "d57e57cf2c7f3763b183722e22e37771c1d55ae1"
+    },
+    "independent_source_reviews": [
+      297,
+      298
+    ],
+    "native": {
+      "fixed_methods": 29,
+      "new_methods": 2,
+      "positive_transport_calls": 8,
+      "refusals": 10
+    },
+    "scope": "Fixed direct local CLI/stdio only; prior regressions repassed."
+  },
+  "v7": {
+    "base": "d96e8ebdf084be8aaf87b2188ba7153c61dd2775",
+    "source_pins": {
+      "L03": "f1d2ecd402756de938c3914cee85b8e93fc385f4",
+      "L09": "0279a24b9c86bebe2bc49506a14c05a697f24d19",
+      "L19": "d21ec280db9dab04da048b34666b583756343eb6"
+    },
+    "independent_source_reviews": [
+      309,
+      311,
+      300,
+      312
+    ],
+    "native": {
+      "fixed_methods": 32,
+      "new_methods": 3,
+      "positive_transport_calls": 72,
+      "refusals": 52,
+      "independent_cases": 12
+    },
+    "prior_suite_replayed": true,
+    "existing_226_exact_name_overlap": 0,
+    "scope": "Fixed local CLI and stdio only; actual chained data receipts and static report, no external completeness or installed host activation."
+  },
+  "v8": {
+    "base": "21f7b5b450ee22be96581dc6aa7cf3e9d50664a1",
+    "prior_v7": "61f4d7647e95531742b02afe20cd54f161b6f595",
+    "source_prs": [
+      318,
+      320,
+      325,
+      326,
+      331,
+      332,
+      334,
+      336,
+      337
+    ],
+    "review_prs": [
+      321,
+      323,
+      327
+    ],
+    "replayed_source_checks": {
+      "positive": 2199,
+      "refusals": 76
+    },
+    "native": {
+      "fixed_methods": 41,
+      "new_methods": 9,
+      "positive_transport_calls": 24,
+      "refusals": 18
+    },
+    "existing_226_exact_name_overlap": 0,
+    "scope": "Fixed local CLI/stdio only; no installed host or live site change."
+  },
+  "v9": {
+    "base": "49479056e8d04a4f8a3fa1a1cc519d7e9b252693",
+    "prior_v8": "db0b6da960390bb640a1d09b0a73bb60f70e61ae",
+    "source_merges": [
+      {
+        "n": 350,
+        "sha": "46abba8162a3268d9cade969dd53bc9267e03cbb",
+        "head": "f35f45745c40616c65f58fff4de926ed70dfdd2a"
+      },
+      {
+        "n": 358,
+        "sha": "bf38512cfba87d23dd9ddfafb4a93311ae887182",
+        "head": "7aa683d8fed50d9669990d239289f984d73e3b51"
+      },
+      {
+        "n": 359,
+        "sha": "f2170c7f43aab36a013aa0aae31dd2a27d60a7cc",
+        "head": "68b27680117d4fa7aff9f18d571f3703c328c278"
+      },
+      {
+        "n": 360,
+        "sha": "d96782d78878e93c7b35abc6a0f1d9e4a3a3124a",
+        "head": "f4484d1e03f2fb38bb6a3c9b6ff559e373fe9a85"
+      },
+      {
+        "n": 352,
+        "sha": "49479056e8d04a4f8a3fa1a1cc519d7e9b252693",
+        "head": "54e97f4a74b96cb561fc1912e9f363fc61e90ef9"
+      }
+    ],
+    "candidate_source_checks": {
+      "sparse_roundtrips": 6564,
+      "sparse_refusals": 14,
+      "calendar_cases": 16388,
+      "calendar_refusals": 9,
+      "document_reflow_positive": 125,
+      "document_refusals": 7,
+      "independent_workloads": 2,
+      "independent_refusals": 4
+    },
+    "native": {
+      "fixed_methods": 44,
+      "new_methods": 3,
+      "new_transport_positive": 10,
+      "new_transport_refusals": 14,
+      "all_positive": 268,
+      "all_expected_refusals": 153,
+      "prior_suites_replayed": 8
+    },
+    "legacy_226_exact_name_overlap": 0,
+    "scope": "Fixed local CLI/stdio only; static HTML improved but actual viewport/print remains unmeasured; no installed host activation or public web change."
+  }
+}

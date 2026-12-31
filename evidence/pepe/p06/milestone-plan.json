@@ -1,0 +1,192 @@
+{
+  "track": "P06",
+  "base": "daefae5d82e2f06337748607a132e0c2f0482b16",
+  "observed": "2026-12-31T04:25Z",
+  "scope": "Existing live local routes only; synthetic project, unlimited parallel resources, no calendar writes, no new route.",
+  "input": {
+    "durations": [
+      2,
+      3,
+      1,
+      2
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "start": "2028-02-26",
+    "units": "calendar days"
+  },
+  "expected": {
+    "start": [
+      0,
+      2,
+      2,
+      5
+    ],
+    "finish": [
+      2,
+      5,
+      3,
+      7
+    ],
+    "duration": 7,
+    "path": [
+      0,
+      1,
+      3
+    ]
+  },
+  "results": {
+    "graph": [
+      {
+        "production_write_authorized": false,
+        "paid_call_authorized": false,
+        "trading_authorized": false,
+        "status": "EXECUTED",
+        "route": "graph.critical_path",
+        "attempted": true,
+        "input_sha256": "dba692a397497d04cbb6f3d58e18918cb07410cc324ce1328b651fa626d82430",
+        "result_sha256": "bc26d445153b0c235c15f383e25d0765a9eb9b526aab7dca8990df7a1e4709d2",
+        "evidence_grade": "bundled_or_local_compute",
+        "duration_ms": 0,
+        "request_id": "1e4eab72-f836-41ad-97a4-c902036f751f",
+        "result": {
+          "start": [
+            0,
+            2,
+            2,
+            5
+          ],
+          "finish": [
+            2,
+            5,
+            3,
+            7
+          ],
+          "duration": 7,
+          "path": [
+            0,
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "production_write_authorized": false,
+        "paid_call_authorized": false,
+        "trading_authorized": false,
+        "status": "REFUSED",
+        "route": "graph.critical_path",
+        "attempted": false,
+        "detail": "Cyclic dependencies"
+      },
+      {
+        "production_write_authorized": false,
+        "paid_call_authorized": false,
+        "trading_authorized": false,
+        "status": "REFUSED",
+        "route": "graph.critical_path",
+        "attempted": false,
+        "detail": "Vertices must be zero-based and in bounds"
+      }
+    ],
+    "artifact": {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "doc.csv_write",
+      "attempted": true,
+      "input_sha256": "7ccfdc2955ba5e3a52e1c84bf7ffce456016927420b9b58252952eb3b45c43a6",
+      "result_sha256": "02d27364db709756239d917129335dca21ed379946b6f66a9382cb88bfbc19ae",
+      "evidence_grade": "bundled_or_local_compute",
+      "duration_ms": 0,
+      "request_id": "69c1efe1-5ac2-4a78-b02a-4a35f015b267",
+      "result": {
+        "rowCount": 5,
+        "file": {
+          "name": "table.csv",
+          "mime": "text/csv;charset=utf-8",
+          "base64": "VGFzayxTdGFydCBpbmNsdXNpdmUsRW5kIGV4Y2x1c2l2ZSxEYXlzDQpEcmFmdCwyMDI4LTAyLTI2LDIwMjgtMDItMjgsMg0KUmV2aWV3LDIwMjgtMDItMjgsMjAyOC0wMy0wMiwzDQpJbGx1c3RyYXRlLDIwMjgtMDItMjgsMjAyOC0wMi0yOSwxDQpQdWJsaXNoLDIwMjgtMDMtMDIsMjAyOC0wMy0wNCwyDQo="
+        }
+      }
+    },
+    "readback": {
+      "production_write_authorized": false,
+      "paid_call_authorized": false,
+      "trading_authorized": false,
+      "status": "EXECUTED",
+      "route": "doc.csv_parse",
+      "attempted": true,
+      "input_sha256": "795dec3324ffd05268fd965bdbc5b9d26cea66342fa8eb5183f6825b495a400e",
+      "result_sha256": "8eca365f9023740ff4569f1cb00579611f06a565333ead30babc3de52831e877",
+      "evidence_grade": "bundled_or_local_compute",
+      "duration_ms": 0,
+      "request_id": "575a91d1-d85a-4df3-86f9-20a28eaf8715",
+      "result": {
+        "rows": [
+          [
+            "Task",
+            "Start inclusive",
+            "End exclusive",
+            "Days"
+          ],
+          [
+            "Draft",
+            "2028-02-26",
+            "2028-02-28",
+            "2"
+          ],
+          [
+            "Review",
+            "2028-02-28",
+            "2028-03-02",
+            "3"
+          ],
+          [
+            "Illustrate",
+            "2028-02-28",
+            "2028-02-29",
+            "1"
+          ],
+          [
+            "Publish",
+            "2028-03-02",
+            "2028-03-04",
+            "2"
+          ]
+        ],
+        "rowCount": 5,
+        "columnCounts": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    }
+  },
+  "controls": {
+    "independent_calendar_day_offsets": true,
+    "exact_csv_bytes": true,
+    "cycle_refused": true,
+    "missing_vertex_refused": true
+  },
+  "limits": "calendar.project rejected tentative input; no verification claimed for that route. CSV editability only; not an external calendar."
+}

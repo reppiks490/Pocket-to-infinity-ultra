@@ -295,3 +295,76 @@ each wave; frontier activation waves join Phase 1 queue.
   catalog-only passers, activation vet downloaded MCPs, anomaly/LICENSE
   manual vet. ~106,185 manifest entries still held, mostly 0-star
   single-source; do not bulk-register unenriched.
+
+## MCP wave 4 (2026-12-30, Dà standing approve-all)
+- Lane A stars 30-99 enrichment: 612 candidates (313 band 30-49, 299
+  50-99); downloaded next 30 wave3 catalog-only quarantined 0.634GB
+  (553 remain, 22 large solo). Lane B manual vet: anomalies 7 register/
+  1 hold, no-license 50 register/2 hold/15 reject. Lane C activation vet
+  static only, PASS 0 — smokes stopped on execution-risk fresh-approval
+  demand, question in ultra/mcp-wave4-laneC.json (smoke order mcpo ->
+  dembrandt -> ghidramcp -> mobile-mcp).
+- Registered single-writer **669** (idx 17013-17681, 64 study-only):
+  Pocket **17,012 -> 17,681**, invocable **2,333 unchanged**. Disk ~63G
+  free. Detail ultra/mcp-wave4.md + laneA/B/C JSON.
+- Next: lane-C smoke approval, download batches (wave4 669 + wave3 553),
+  stars 15-29 enrichment, Composio/free keys, T-001 Releases pre-2027-01-01.
+
+## MCP wave 5 (2026-12-30, Dà standing approve-all)
+- Stars 15-29 enrichment: 542 candidates (26 study-only); downloads
+  42 quarantined 1.856GB; activation vet static PASS 0 (smokes stopped
+  on execution-risk fresh-approval demand).
+- Registered single-writer **542** (idx 17682-18223): Pocket
+  **17,681 -> 18,223**, invocable **2,333 unchanged**. Disk ~62G free.
+  Detail ultra/mcp-wave5.md. Commits 9e914caf..261635d2.
+
+## MCP wave 6 (2026-12-30, Dà standing approve-all)
+- Lane A downloads 43 quarantined 1.211GB (45 attempts, solomd timeout
+  later landed solo, zeus-options-terminal timeout catalog-only);
+  remaining pool 1,679. Lane B stars 10-14: 406 candidates
+  (18 study-only). Lane C solo-large: 19 downloaded 6.368GB,
+  19 deferred (ripwire oversize + 18 batch-cap).
+- Registered single-writer **406** (idx 18224-18629, 0 dup), flipped
+  **62 unique downloads** (7.579GB, 9 study-only) to
+  downloaded_quarantined with paths/flags: Pocket
+  **18,223 -> 18,629**, invocable **2,333 unchanged (honest)** —
+  MCP smokes NOT run, await Dà approval. Disk ~56GiB free.
+  Backup catalog-pre-mcp-wave6-backup.sqlite. Detail ultra/mcp-wave6.md.
+- Next: smoke approval, download pool 1,679+406 stars order,
+  solo deferred 18, stars 5-9 enrichment, Composio/free keys,
+  T-001 Releases pre-2027-01-01/02 expiry.
+
+## MCP wave 7 (2026-12-31, Dà standing approve-all)
+- Lane A downloads 44 quarantined 2.127GB (45 attempts, zeus retry
+  landed study-only, biomcp actual-oversize removed); queue 2,066
+  (1,679-19 solo+406). Lane B stars 5-9: 500 candidates
+  (19 study-only, 47 paced calls, no 429, search-cap truncation
+  noted). Lane C solo-large: 24 downloaded 5.302GB incl. ripwire
+  529MB resolved, 2 clone-timeout deferred (Aria-Icons, msp-skills).
+- Registered single-writer **500** (idx 18630-19129, 0 dup), flipped
+  **68 unique downloads** (7.428GB, 13 study-only) to
+  downloaded_quarantined with paths/flags: Pocket
+  **18,629 -> 19,129**, invocable **2,345** (+12 smoke-lane parallel
+  flips preserved; wave7 flipped none). Disk ~52G free.
+  Backup catalog-pre-mcp-wave7-backup.sqlite. Detail ultra/mcp-wave7.md.
+- Next: download queue 1,998+500 stars order, solo retry
+  Aria/msp/biomcp, stars 1-4 enrichment, Composio/free keys,
+  T-001 Releases pre-2027-01-01/02 expiry.
+
+## MCP wave 8 (2026-12-31, Da approved 04:01 CT explicitly)
+- Staged enrichment pushed b2231cb4. Lane A downloads **45/48,
+  0.781GB new** (9 study-only, 3 timeouts removed); solo trio:
+  msp-skills 1.177GB + biomcp 0.376GB downloaded_quarantined,
+  Aria-Icons deferred oversize (extracted 3.85GB > 2.5GB cap, removed).
+- Sandboxed offline smokes on wave7 46 queue: **PASS 13 / FAIL 33**,
+  flipped PASS-only, invocable **2,345 -> 2,358**; pocket invoke
+  samples verified. FAIL reasons honest in ultra/mcp-smoke-wave8.md
+  (key-required, build/alias, trading static, oversize monorepos,
+  disk-quota Errno 122 on parallel installs).
+- Registered single-writer **1,046** stars1-4 candidates
+  (idx 19130-20175, 0 dup, 44 study-only) + **47 download flips**:
+  Pocket **19,129 -> 20,175**, invocable **2,358**. Disk ~49GiB free.
+  Detail ultra/mcp-wave8.md.
+- Next: download pool ~2,453, Aria oversize decision, smoke FAIL
+  retries, stars1-4 remainder/wave9, Composio/free keys, T-001
+  Releases pre-2027-01-01/02 expiry.

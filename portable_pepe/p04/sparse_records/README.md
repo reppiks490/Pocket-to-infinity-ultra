@@ -1,0 +1,6 @@
+# Reversible sparse record packing
+Two fixed, local functions for ordinary scalar records. Explicit ordered fields and a presence mask distinguish absent fields from null, false, zero, and empty strings. A compact row with mask "101" and values [null,0] restores to a record with the first field null, second absent, and third zero. Neither function reads files, evaluates expressions, nor makes external calls.
+
+The representation preserves key/value identity, row order, declared column order, Unicode code points, and numeric JSON type including signed zero. Original Python dictionary insertion order is not a claimed invariant. No nested objects. Bounds: 64 unique columns, 256 rows, 8192 positions, 128-character labels, 1024-character strings, finite JSON-safe numeric range. Runtime transport overhead remains subject to the native kit's existing byte limit.
+
+Run: python -B verify.py. The independent oracle enumerates all four-column combinations of absence and eight literal values (6561), plus three empty/boundary cases and 14 invalid input refusals. This is one candidate pair of functions, not 6564 different tools. A separate integration review must bind and verify them through CLI and MCP before any native release count changes.

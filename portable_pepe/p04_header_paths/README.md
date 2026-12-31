@@ -1,0 +1,5 @@
+# P04 Reversible multi-row header paths
+
+Original bounded local metadata utility, distinct from CSV parsing, single-header selection, generic schema drift and Lattice's stewardship scope. Accept a rectangular 1–4 row × 1–64 column matrix of literal header strings or null. Under literal policy preserve each cell; under carry_horizontal_missing only null inherits the previous non-null label in its row. Empty string is a literal blank and resets carry. Each column has a unique positional ID and exact raw/effective label arrays; duplicate headers remain distinct. Restore reverses the transformation and checks effective labels against raw source. Unicode preserved; controls, ragged rows, forged IDs and output edits refused.
+
+No workbook/archive input, formulas, commands or data retrieval. This is safe header metadata only; no automatic spreadsheet writes. 206 independent forward and restore fixtures (including original Unicode, duplicates, blank/null) and 19 refusal cases pass actual Python and Node. Run node test-header-paths.mjs and python test_header_paths.py. Not registered or deployed yet.

@@ -1,0 +1,24 @@
+{
+  "preceding": "https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/211",
+  "package": "Babel 2.17.0",
+  "source_pin": "b50a1d2186c20f3359f7e10853d2b2225a46ed40",
+  "inspected": {
+    "babel/locale-data/LICENSE.unicode": "861b74f3c812088755fd185d964e82a244503bbd",
+    "scripts/download_import_cldr.py": "9fb0ab58035cd75d41eeb4917656b35e5b5c98e9",
+    "MANIFEST.in": "82cb37a221357b0cc457bc125dcd9a1c1ff632be",
+    "babel/localedata.py": "59f1db09e7972e56f88a14db48269343063559b7"
+  },
+  "declared_data_release": "CLDR 46.0 per pinned importer URL; not independently byte-verified",
+  "data_license": "Unicode-3.0 as explicitly marked; notice required in copies or corresponding documentation; no endorsement",
+  "source_license": "BSD-3-Clause as previously verified",
+  "finding": "Distribution manifest includes .dat files and locale-data LICENSE*; localedata loads package data using pickle. Do not load arbitrary unreviewed data; keep candidate unactivated until exact licensed package provenance and source/data integrity are reviewed.",
+  "next": "Consider a separate reviewed plain-data subset using official source data with license notices, not a blanket install.",
+  "limits": [
+    "No downloads, imports, installs, archive execution or provider calls.",
+    "No actual native binding or data integrity claim."
+  ],
+  "sources": [
+    "https://github.com/python-babel/babel/blob/b50a1d2186c20f3359f7e10853d2b2225a46ed40/babel/locale-data/LICENSE.unicode",
+    "https://github.com/python-babel/babel/blob/b50a1d2186c20f3359f7e10853d2b2225a46ed40/MANIFEST.in"
+  ]
+}

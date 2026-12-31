@@ -1,0 +1,279 @@
+"""Forty-four local, fixed productivity and arithmetic operations. No network or subprocess.
+MCP stdio for authorized local clients; no capability installation or host access grants.
+"""
+import argparse, hashlib, json, pathlib, sys
+HERE = pathlib.Path(__file__).resolve().parent
+PINS = {
+ "rational_dot.py": "b305c0806021a2cdd4475d291d9ed995fb951d62b6ec14a6ffd93dc3b689b58b",
+ "header_paths.py": "3d8a9b182db840bece2240f8c8b07a8a83847724746d896d8d59bd4dab0d9e3f",
+ "schema_drift.py": "ca63076b3b09a6a0e0fe85d10c600b98fdab8ab2a2e96d3d9003de3be02bd4a9",
+ "column_order.py": "2c0f0b943398fe84d2c56123bae88be3df39efab2dfdc8db8b965b2e7d0783e0",
+ "glossary_index.py": "b2eaae8f0a17ec5579f503c392a3ba4ba58d18ec7820ac908dd6e406b1f8b879",
+ "shot_cues.py": "72fce49ba328bf9b477de98b39ef724485dfc80dcf1863a16ee7e7e37af10510",
+ "line_endings.py": "47816096b328703383d405cb406b8b85daffc8f379aabe5056165d21ed3645e0",
+ "typed_transpose.py": "99ed9ab7bee9beec425af2255446cfb109b2d8c7527b6bd2c9ae6ba4d450708b",
+ "milestone_variance.py": "3a62a3cec1f6092e6516c878a6820803adc842dde5fc1d4bfdbaae60dd34380f",
+ "integer_apportion.py": "0ad2072b83270b16a2ae2fa481dcccf7b18cbd8dbd53cab4fa5c68da3626c9d4",
+ "citation_order.py": "fb58e0197b76a52400425103018ed6f4f5a7d9b16274d6aa1d529128461441b6",
+ "degree_days.py": "705e5a97e9581c885d9ba2f44b35ed8f142151c89d1a0723adeeb2ee4d2b16cb",
+ "plain_pages.py": "26a6d7d8cc439fb61af884e40de259979eaaff0e88020770d06407c52ae8d94d",
+ "scalar_runs.py": "a65eb07d82e7e8e1968ace1788d7df4254f51417772f0d217aa403caa8ad33ff",
+ "rational_determinant.py": "900adf5f0c7c363876ecdd037cdf63e9650c18632bb5603631d25d46b4b19404",
+ "iso_week_dates.py": "63d0a37abad85273892a3a1bbb9c24abe28a0f65561818a7711857b0eb6d0d5b",
+ "rate_integral.py": "f254a0a57584f2bbd41163b50653b1e94e794b731e4b73b2c4d7ea5fcf823ff2",
+ "definition_variants.py": "d3bf30a1b7e38439be9caed4ada988e1831607ca5d34f1e2a593fefa6289d918",
+ "literal_range.py": "a3cc4cc0adbd7862184668c05b0d63539aed2248b3a8e08a7a1166a78074b5e6",
+ "histogram_svg.py": "1d43fbe463cc641654314b577df8d54e5cded875ecd5ea3a1c1dd841019e4599",
+ "unicode_offsets.py": "65434675839fe72f3440e6151465a44bc48ece3ef735444ba5d6f871169d969c",
+ "multiset_delta.py": "b63a26f8160254dd55408d6fcf61610be94532687bedf1f7d99405d670a4c347",
+ "revision_audit.py": "d5816edccc7fc71006387f957174c8565157c07d0adf86ade8ae879f996711e5",
+ "foreign_key_audit.py": "38e610a730148306577e502015fc400eda5f2a4f2f3d9e866e4a22c81e3fbc17",
+ "reconcile.py": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8",
+ "crosswalk.py": "c59e0b6c08d0a091e56973577ba83f6c73815799a64ab385aa1d91d557259bee",
+ "grid_coverage.py": "eaabd97615949c59808ada2d2c5e8a46a05a9d7432e96376df65b6c9d4696868",
+ "interval_ledger.py": "8df39a633a64d242854058cd0f004b2c0f708e3bd6f6c40b4a55ea3da1b98309",
+ "coverage_report.py": "7bdf83d6b2791b66cba602c417b8636384bf003c0ecfb3c5dcd7edd4d794cced",
+ "rational_polynomial_gcd.py": "62f9c2a9c0d42ce58b15306191a1f4280c45d60c7fad625cdbe7cfc6a13835ae",
+ "business_day_plan.py": "7ae53b0ae490f05b843deb6023115f988a7e3138eac60c57d2eaf3163eae1940",
+ "literal_paste_preview.py": "fc8ee2ec525b1f6cd744a5701b8735536af39463fa60b808a1fc53345679dc22",
+ "silent_edit_cues.py": "8e0c1221522b62e8d092d556620c3e040088f593d910910ceca8855548890ea6",
+ "rename_fields.py": "f2ec22b330df16280b7e5209d97401e46155a6e2f77eaf69425d754d52f2178a",
+ "date_claim_compare.py": "d656f4d5c1cc3443adeced5f284f962520140868bf01f053d60f6d96fc7120f1",
+ "gauge_intervals.py": "260af19fc6e95e03296eed5a808b299b1c2261604b54449bec026386402d7ce5",
+ "revision_anchors.py": "a684b51cafc36fe3625da2f04214640d6d8216c7ae7e18e51c6275d98324acc4",
+ "logical_pages_html.py": "ed41464827aba45e2e26fcd6fa929f705c29ec80e7e2ca5cc3568a810d67c7e0",
+ "sparse_records.py": "d2b6e130313ec05847423904a4595159134ccc8fe39a913afd55aeb73763a11d",
+ "shared_workdays.py": "f9f470fb119b205738c8d88010888cc6e2c121597f614eba892b41fffb7f2966",
+}
+MAX = 1_048_576
+def verify_sources():
+ for filename,digest in PINS.items():
+  path=HERE/filename
+  if path.is_symlink() or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+   raise ValueError("Reviewed source mismatch")
+verify_sources()
+sys.path.insert(0,str(HERE))
+from rational_dot import rational_dot
+from header_paths import header_paths,restore_headers
+from schema_drift import compare
+from column_order import reorder
+from glossary_index import index
+from shot_cues import map_cues
+from line_endings import split, restore
+from typed_transpose import transpose
+from milestone_variance import compare as milestone_variance
+from integer_apportion import apportion
+from citation_order import order as citation_order
+from degree_days import compare as degree_days
+from plain_pages import paginate
+from scalar_runs import encode as runs_encode, decode as runs_decode
+from rational_determinant import determinant
+from iso_week_dates import convert as iso_week
+from rate_integral import integrate as rate_integral
+from definition_variants import variants
+from literal_range import select as literal_range
+from histogram_svg import chart as histogram
+from unicode_offsets import convert as unicode_offsets
+from multiset_delta import compare as multiset_compare
+from revision_audit import audit as revision_audit
+from foreign_key_audit import audit as foreign_key_audit
+from reconcile import audit as reconcile_claims
+from crosswalk import audit as crosswalk_audit
+from grid_coverage import coverage as grid_coverage
+from interval_ledger import analyze as interval_analysis
+from coverage_report import render as coverage_report
+from rational_polynomial_gcd import gcd_exact as polynomial_gcd
+from business_day_plan import plan as business_plan
+from literal_paste_preview import preview as paste_preview
+from silent_edit_cues import remap as silent_remap
+from rename_fields import rename as field_rename
+from date_claim_compare import reconcile as date_claims
+from gauge_intervals import audit as gauge_audit
+from revision_anchors import reconcile as anchor_reconcile
+from logical_pages_html import render as page_html
+from sparse_records import encode as sparse_pack,decode as sparse_restore
+from shared_workdays import compare as shared_days
+def grid_observations(a):
+ if set(a)!={"start","end","step_seconds","observations"}:raise ValueError("Invalid grid")
+ return grid_coverage(**a)
+def interval_observations(a):
+ if set(a)!={"window","intervals"}:raise ValueError("Invalid interval ledger")
+ return interval_analysis(**a)
+def render_coverage(a):
+ if set(a)!={"grid","interval"}:raise ValueError("Invalid coverage receipts")
+ return coverage_report(**a)
+def portable_crosswalk(a):
+ if set(a)!={"source_vocab","target_vocab","selected_version","cardinality","edges"}:raise ValueError("Invalid crosswalk")
+ # This gateway accepts portable exact integers only. Source normalizes signed real zero.
+ for k in ("source_vocab","target_vocab","edges"):
+  if type(a[k]) is not list:raise ValueError("Invalid crosswalk rows")
+ vals=a["source_vocab"]+a["target_vocab"]
+ for e in a["edges"]:
+  if type(e) is not dict or set(e)!={"source","target","version"}:raise ValueError("Invalid edge")
+  vals.extend((e["source"],e["target"]))
+ if any(type(v) is int and abs(v)>9007199254740991 for v in vals):raise ValueError("Portable integer limit")
+ return crosswalk_audit(a)
+def keyed_multiset(a):
+ if set(a)!={"before","after","key_fields"}:raise ValueError("Invalid snapshots")
+ return multiset_compare(a["before"],a["after"],a["key_fields"])
+def revision_sequence(a):
+ if set(a) not in ({"events"},{"events","windows"}) or ("windows" in a and a["windows"] is None):raise ValueError("Invalid revision observations")
+ return revision_audit(**a)
+def foreign_key(a):
+ if set(a)!={"parents","children","parent_keys","child_keys"}:raise ValueError("Invalid relation observations")
+ return foreign_key_audit(**a)
+def scalar_encode(a):
+ if set(a)!={"values"}:raise ValueError("Invalid scalar values")
+ return runs_encode(a["values"])
+def scalar_decode(a):
+ if set(a)!={"length","runs"}:raise ValueError("Invalid scalar runs")
+ return runs_decode(a["length"],a["runs"])
+def split_lines(a):
+ if set(a)!={"text"}:raise ValueError("Invalid line input")
+ return split(a["text"])
+def restore_lines(a):
+ if set(a)!={"rows"}:raise ValueError("Invalid line rows")
+ return restore(a["rows"])
+def compare_rows(a):
+ if type(a) is not dict or set(a)!={"before","after"}:raise ValueError("Invalid comparison input")
+ return compare(a["before"],a["after"])
+def obj(properties):
+ return {"type":"object","properties":properties,"required":list(properties),"additionalProperties":False}
+def array(items,minimum=0,maximum=1000):
+ return {"type":"array","items":items,"minItems":minimum,"maxItems":maximum}
+label={"type":["string","null"],"maxLength":128}
+policy={"type":"string","enum":["literal","carry_horizontal_missing"]}
+fraction=array({"type":"string","maxLength":11},2,2)
+column=obj({"id":{"type":"string"},"raw":array(label,1,4),"effective":array(label,1,4)})
+row={"type":"object","maxProperties":128,"additionalProperties":{"type":["string","number","boolean","null"]}}
+scalar={"type":["string","number","boolean","null"]}
+pos={"type":"integer","minimum":0,"maximum":63}
+shot=obj({"id":{"type":"string","maxLength":64},"start_ms":{"type":"integer","minimum":0,"maximum":86400000},"end_ms":{"type":"integer","minimum":0,"maximum":86400000}})
+cue=obj({**shot["properties"],"text":{"type":"string","maxLength":1024}})
+line=obj({"text":{"type":"string","maxLength":65536},"ending":{"type":"string","enum":["CRLF","CR","LF","NEL","LS","PS","NONE"]}})
+note=obj({"label":{"type":"string","maxLength":128},"text":{"type":"string","maxLength":8192}})
+dim={"type":"integer","minimum":0,"maximum":128}
+units={"type":"integer","minimum":0,"maximum":1000000000}
+date={"type":["string","null"],"maxLength":10}
+milestone=obj({"id":{"type":"string","maxLength":128},"baseline":date,"revised":date})
+bibrecord=obj({"id":{"type":"string","maxLength":128},"title":{"type":"string","maxLength":512},"year":{"type":["integer","null"],"minimum":1,"maximum":9999}})
+bibsection=obj({"label":{"type":"string","maxLength":128},"citations":array({"type":"string","maxLength":128},0,128)})
+temp={"type":"integer","minimum":-100000,"maximum":100000}
+day_record=obj({"date":{"type":"string","maxLength":10},"min_millicelsius":temp,"max_millicelsius":temp})
+plain_section=obj({"heading":{"type":"string","maxLength":240},"lines":array({"type":"string","maxLength":240},1,512)})
+utc_second={"type":"string","maxLength":20,"pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+endpoint={"type":"integer","minimum":-2147483648,"maximum":2147483647}
+receipt={"type":"object","description":"Exact unmodified receipt from the corresponding fixed local coverage operation."}
+rational_coeff=array({"type":"string","maxLength":9},2,2)
+field_label={"type":"string","maxLength":256}
+bounded_grid=array(array(scalar,1,128),1,256)
+business_date={"type":"string","maxLength":10}
+business_task=obj({"id":{"type":"string","maxLength":48},"days":{"type":"integer","minimum":1,"maximum":3660},"predecessors":array({"type":"string","maxLength":48},0,128)})
+cut=obj({"id":{"type":"string","maxLength":64},"start_ms":{"type":"integer","minimum":0,"maximum":86400000},"end_ms":{"type":"integer","minimum":0,"maximum":86400000}})
+OPS={
+ "math.rational_dot_exact":(rational_dot,"Compute an exact bounded fraction dot product.",obj({"left":array(fraction,1,32),"right":array(fraction,1,32)})),
+ "data.header_paths":(header_paths,"Preserve literal multi-row header paths and explicit horizontal carry.",obj({"headers":array(array(label,1,64),1,4),"policy":policy})),
+ "data.restore_headers":(restore_headers,"Restore original headers from verified positional metadata.",obj({"policy":policy,"header_rows":{"type":"integer","minimum":1,"maximum":4},"column_count":{"type":"integer","minimum":1,"maximum":64},"columns":array(column,1,64)})),
+ "data.observed_schema_drift":(compare_rows,"Compare two observed scalar-record snapshots, without emitting values.",obj({"before":array(row),"after":array(row)})),
+ "data.reorder_columns":(reorder,"Reorder positional scalar table columns and return inverse order.",obj({"rows":array(array(scalar,1,64),0,256),"order":array(pos,1,64)})),
+ "text.glossary_concordance":(index,"Index literal terms in supplied labeled notes.",obj({"notes":array(note,1,64),"terms":array({"type":"string","maxLength":64},1,64)})),
+ "media.silent_shot_cues":(map_cues,"Map original silent cues to contiguous shot-local times.",obj({"shots":array(shot,1,128),"cues":array(cue,0,512)})),
+ "text.split_line_endings":(split_lines,"Preserve original line endings and provide normalized LF preview.",obj({"text":{"type":"string","maxLength":65536}})),
+ "text.restore_line_endings":(restore_lines,"Restore exact text from canonical line records.",obj({"rows":array(line,1,4096)})),
+ "data.typed_transpose":(transpose,"Transpose a typed positional table preserving explicit dimensions.",obj({"row_count":dim,"column_count":dim,"rows":array(array(scalar,0,128),0,128)})),
+ "project.milestone_variance":(milestone_variance,"Compare supplied baseline and revised calendar dates.",obj({"milestones":array(milestone,1,512)})),
+ "math.integer_apportion":(apportion,"Allocate indivisible units using exact largest remainders.",obj({"units":units,"weights":array(units,1,128)})),
+ "research.citation_order":(citation_order,"Number explicit caller-supplied citations by first occurrence.",obj({"records":array(bibrecord,1,256),"sections":array(bibsection,1,128)})),
+ "science.degree_days":(degree_days,"Aggregate supplied daily min/max midpoint degree-days exactly.",obj({"base_millicelsius":temp,"days":array(day_record,1,366)})),
+ "doc.plain_pages":(paginate,"Paginate supplied prewrapped plain text keeping headings with content.",obj({"lines_per_page":{"type":"integer","minimum":2,"maximum":120},"sections":array(plain_section,1,128)})),
+ "data.scalar_runs_encode":(scalar_encode,"Encode consecutive identical typed scalar values as canonical runs.",obj({"values":array(scalar,0,4096)})),
+ "data.scalar_runs_decode":(scalar_decode,"Restore bounded scalar values from canonical runs.",obj({"length":{"type":"integer","minimum":0,"maximum":4096},"runs":array(obj({"value":scalar,"count":{"type":"integer","minimum":1,"maximum":4096}}),0,4096)})),
+ "math.rational_determinant":(determinant,"Compute exact determinant of a square matrix of rational pairs.",obj({"matrix":array(array(fraction,1,8),1,8)})),
+ "calendar.iso_week_convert":(iso_week,"Convert a Gregorian date to ISO week date or the reverse.",{"type":"object","oneOf":[obj({"date":{"type":"string","maxLength":10}}),obj({"iso_year":{"type":"integer","minimum":1,"maximum":9999},"iso_week":{"type":"integer","minimum":1,"maximum":53},"iso_weekday":{"type":"integer","minimum":1,"maximum":7}})]}),
+ "science.observed_rate_integral":(rate_integral,"Integrate supplied nonnegative mL/s samples without extrapolating gaps.",obj({"max_gap_seconds":{"type":"integer","minimum":1,"maximum":86400},"samples":array(obj({"second":{"type":"integer","minimum":0,"maximum":31536000},"rate_ml_s":{"type":["integer","null"],"minimum":0,"maximum":1000000}}),2,1000)})),
+ "text.definition_variants":(variants,"Group exact caller-supplied literal definitions and source labels.",obj({"records":array(obj({"term":{"type":"string","maxLength":128},"definition":{"type":"string","maxLength":2048},"source_label":{"type":"string","maxLength":128}}),1,512)})),
+ "data.literal_a1_range":(literal_range,"Select an explicit rectangle of supplied literal typed cells.",obj({"rows":array(array(scalar,1,128),1,256),"start":{"type":"string","maxLength":5},"end":{"type":"string","maxLength":5}})),
+ "chart.integer_histogram_svg":(histogram,"Create exact integer counts and an editable labeled SVG histogram.",obj({"title":{"type":"string","maxLength":80},"minimum":{"type":"integer","minimum":-1000000,"maximum":1000000},"maximum":{"type":"integer","minimum":-1000000,"maximum":1000000},"bins":{"type":"integer","minimum":1,"maximum":24},"values":array({"type":"integer","minimum":-1000000000,"maximum":1000000000},0,4096)})),
+ "text.unicode_offsets":(unicode_offsets,"Translate exact Unicode scalar boundaries between codepoint, UTF-8 and UTF-16 units.",obj({"text":{"type":"string","maxLength":65536},"unit":{"type":"string","enum":["codepoint","utf8_byte","utf16_unit"]},"offsets":array({"type":"integer","minimum":0},0,4096)})),
+ "data.keyed_multiset_delta":(keyed_multiset,"Compare supplied typed record snapshots, retaining duplicate ambiguity.",obj({"before":array(row,0,1000),"after":array(row,0,1000),"key_fields":array({"type":"string","maxLength":128},1,8)})),
+ "data.foreign_key_audit":(foreign_key,"Report exact typed parent-child integrity and ambiguous duplicates without joining data.",obj({"parents":array({**row,"maxProperties":64},0,10000),"children":array({**row,"maxProperties":64},0,10000),"parent_keys":array({"type":"string","maxLength":256},1,16),"child_keys":array({"type":"string","maxLength":256},1,16)})),
+ "data.revision_sequence_audit":(revision_sequence,"Report missing and conflicting supplied revision observations without inferring continuity.",{"type":"object","properties":{"events":array(obj({"entity_id":{"type":"string","maxLength":256},"sequence":{"type":"integer","minimum":1,"maximum":9007199254740991},"revision_id":{"type":"string","maxLength":256},"payload_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}}),0,10000),"windows":array(obj({"entity_id":{"type":"string","maxLength":256},"start":{"type":"integer","minimum":1,"maximum":9007199254740991},"end":{"type":"integer","minimum":1,"maximum":9007199254740991}}),0,10000)},"required":["events"],"additionalProperties":False}),
+ "science.measurement_claim_reconcile":(reconcile_claims,"Compare supplied exact decimal measurement claims only within matching unit/time context.",obj({"tolerance":{"type":"string","maxLength":66},"claims":array(obj({"measurement_id":{"type":"string","maxLength":128},"window_start":{"type":"string","maxLength":20},"window_end":{"type":"string","maxLength":20},"unit":{"type":"string","maxLength":128},"source_id":{"type":"string","maxLength":128},"revision_id":{"type":"string","maxLength":128},"value":{"type":"string","maxLength":66}}),0,2000)})),
+ "data.category_crosswalk_audit":(portable_crosswalk,"Audit explicit mapping version and cardinality; normalizes signed real zero. No inferred mappings.",obj({"source_vocab":array({"type":["string","number","boolean"]},0,1000),"target_vocab":array({"type":["string","number","boolean"]},0,1000),"selected_version":{"type":"string","maxLength":512},"cardinality":{"type":"string","enum":["one_to_one","many_to_one"]},"edges":array(obj({"source":{"type":["string","number","boolean"]},"target":{"type":["string","number","boolean"]},"version":{"type":"string","maxLength":512}}),0,10000)})),
+ "data.utc_grid_coverage":(grid_observations,"Count supplied UTC observations on an explicit half-open second grid; distinguish missing, duplicate, off-grid and outside.",obj({"start":utc_second,"end":utc_second,"step_seconds":{"type":"integer","minimum":1,"maximum":31622400},"observations":array(utc_second,0,20000)})),
+ "data.interval_coverage_ledger":(interval_observations,"Compute exact gap, union and overlap from supplied integer intervals, without external monitoring.",obj({"window":array(endpoint,2,2),"intervals":array(obj({"id":{"type":"string","maxLength":128},"start":endpoint,"end":endpoint}),0,2000)})),
+ "doc.coverage_report":(render_coverage,"Reconcile exact UTC grid and interval receipts, then return static HTML and text with hashes. No external completeness claim.",obj({"grid":receipt,"interval":receipt})),
+ "math.rational_polynomial_gcd":(polynomial_gcd,"Find exact rational polynomial common factor and quotient witnesses (ascending coefficients).",obj({"left":array(rational_coeff,1,9),"right":array(rational_coeff,1,9)})),
+ "project.business_day_plan":(business_plan,"Plan precedence-only tasks on supplied working dates and return editable CSV.",obj({"start":business_date,"end":business_date,"workweek":array({"type":"integer","minimum":1,"maximum":7},1,7),"holidays":array(business_date,0,3660),"tasks":array(business_task,1,128)})),
+ "data.literal_paste_preview":(paste_preview,"Preview literal grid replacement after exact expected-cell match; return inverse.",obj({"rows":bounded_grid,"anchor":{"type":"string","maxLength":5},"expected":bounded_grid,"replacement":bounded_grid})),
+ "media.silent_edit_cues":(silent_remap,"Map supplied silent cue metadata through explicitly selected reordered source clips.",obj({"clips":array(cut,1,128),"cues":array(obj({**cut["properties"],"text":{"type":"string","maxLength":1024}}),0,512)})),
+ "data.rename_fields_exact":(field_rename,"Simultaneously rename literal scalar fields with inverse mapping; no overwrite.",obj({"rows":array(row,0,1000),"mapping":array(array(field_label,2,2),1,128)})),
+ "research.publication_date_claim_compare":(date_claims,"Compare literal partial date claims by supplied identity/event and preserve uncertainty.",obj({"claims":array(obj({"identity":field_label,"event":field_label,"source":field_label,"date":{"type":["string","null"],"maxLength":10}}),1,1024)})),
+ "science.gauge_increment_ledger":(gauge_audit,"Measure supplied cumulative gauge increments only within valid same-epoch observations.",obj({"samples":array(obj({"second":{"type":"integer","minimum":0,"maximum":315360000},"epoch":{"type":"string","maxLength":64},"cumulative_micrometres":{"type":["integer","null"],"minimum":0,"maximum":1000000000}}),2,4096),"max_gap_seconds":{"type":"integer","minimum":1,"maximum":86400}})),
+ "text.revision_anchors":(anchor_reconcile,"Compare exact prior-revision anchors with supplied current text, retaining ambiguity.",obj({"previous":{"type":"string","maxLength":262144},"current":{"type":"string","maxLength":262144},"previous_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"anchors":array(obj({"id":{"type":"string","maxLength":64},"start":{"type":"integer","minimum":0},"end":{"type":"integer","minimum":1},"quote":{"type":"string","maxLength":4096}}),0,256)})),
+ "doc.logical_pages_html":(page_html,"Render internally consistent logical pagination receipt as static editable HTML; physical fit unverified.",obj({"title":{"type":"string","maxLength":240},"receipt":{"type":"object","description":"Exact output from doc.plain_pages"}})),
+ "data.sparse_records_pack":(sparse_pack,"Pack supplied scalar records into ordered fields and explicit presence masks.",obj({"columns":array({"type":"string","maxLength":128},1,64),"rows":array({"type":"object","maxProperties":64,"additionalProperties":{"type":["string","number","boolean","null"]}},0,256)})),
+ "data.sparse_records_restore":(sparse_restore,"Restore supplied sparse records without turning absent fields into nulls.",obj({"columns":array({"type":"string","maxLength":128},1,64),"records":array(obj({"present":{"type":"string","maxLength":64,"pattern":"^[01]+$"},"values":array(scalar,0,64)}),0,256)})),
+ "calendar.shared_project_days":(shared_days,"Compare explicit abstract project calendars and return shared workdays and an editable CSV.",obj({"start":business_date,"end":business_date,"calendars":array(obj({"id":{"type":"string","maxLength":48,"pattern":"^[A-Za-z][A-Za-z0-9_-]*$"},"weekdays":array({"type":"integer","minimum":1,"maximum":7},0,7),"open":array(business_date,0,366),"closed":array(business_date,0,366)}),2,16)})),
+}
+def descriptors():
+ return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
+def emit(obj):
+ return json.dumps(obj,ensure_ascii=True,allow_nan=False,separators=(",",":"))
+def loads(raw):
+ if len(raw)>MAX:raise ValueError("Input too large")
+ def unique(pairs):
+  d={}
+  for k,v in pairs:
+   if k in d:raise ValueError("Duplicate field")
+   d[k]=v
+  return d
+ def bad(_):raise ValueError("Invalid number")
+ return json.loads(raw.decode("utf-8","strict"),object_pairs_hook=unique,parse_constant=bad)
+def invoke(name,args):
+ if type(name) is not str or name not in OPS or type(args) is not dict:raise ValueError("Unknown or invalid fixed local operation")
+ return OPS[name][0](args)
+def error(i,code,message):
+ return {"jsonrpc":"2.0","id":i,"error":{"code":code,"message":message}}
+def reply(q):
+ if type(q) is not dict or q.get("jsonrpc")!="2.0" or type(q.get("method")) is not str:return error(None,-32600,"Invalid request")
+ i=q.get("id")
+ if "id" not in q:return None
+ if type(i) not in (int,str):return error(None,-32600,"Invalid request id")
+ p=q.get("params",{})
+ if type(p) is not dict:return error(i,-32602,"Invalid parameters")
+ try:
+  method=q["method"]
+  if method=="initialize":
+   version=p.get("protocolVersion")
+   if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"9.0.0"}}
+  elif method=="ping":result={}
+  elif method=="tools/list":result={"tools":descriptors()}
+  elif method=="tools/call":
+   if set(p)!={"name","arguments"}:raise ValueError("Expected name and arguments")
+   result={"content":[{"type":"text","text":emit(invoke(p["name"],p["arguments"]))}],"isError":False}
+  else:return error(i,-32601,"Unknown method")
+  return {"jsonrpc":"2.0","id":i,"result":result}
+ except (ValueError,TypeError,UnicodeError,RecursionError,OverflowError):return error(i,-32602,"Invalid or refused operation")
+def serve():
+ while True:
+  raw=sys.stdin.buffer.readline(MAX+1)
+  if not raw:return
+  if len(raw)>MAX:
+   print(emit(error(None,-32600,"Input too large")),flush=True);return
+  try:r=reply(loads(raw))
+  except (ValueError,TypeError,UnicodeError,OverflowError,RecursionError):r=error(None,-32700,"Invalid JSON")
+  if r is not None:print(emit(r),flush=True)
+def main():
+ p=argparse.ArgumentParser(description=__doc__)
+ p.add_argument("mode",choices=("list","call","mcp"))
+ p.add_argument("name",nargs="?")
+ a=p.parse_args()
+ if a.mode=="list" and a.name is None:print(emit(descriptors()))
+ elif a.mode=="mcp" and a.name is None:serve()
+ elif a.mode=="call" and a.name is not None:print(emit(invoke(a.name,loads(sys.stdin.buffer.read(MAX+1)))))
+ else:raise ValueError("Invalid invocation")
+if __name__=="__main__":
+ try:main()
+ except (ValueError,TypeError,UnicodeError,OverflowError,RecursionError):raise SystemExit("Local data operation refused") from None

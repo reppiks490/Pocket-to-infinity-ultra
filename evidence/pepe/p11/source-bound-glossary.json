@@ -1,0 +1,133 @@
+{
+  "source": [
+    {
+      "id": "note-A",
+      "text": "Sparrow flag: A local marker for a finished sketch.\nLantern tag: A label for a draft needing review."
+    },
+    {
+      "id": "note-B",
+      "text": "Sparrow flag: A local marker for an archived sketch.\nRiver card: A card for a new idea."
+    }
+  ],
+  "passages": [
+    {
+      "id": "note-A",
+      "start": 0,
+      "end": 51,
+      "quote": "Sparrow flag: A local marker for a finished sketch."
+    },
+    {
+      "id": "note-A",
+      "start": 52,
+      "end": 100,
+      "quote": "Lantern tag: A label for a draft needing review."
+    },
+    {
+      "id": "note-B",
+      "start": 0,
+      "end": 52,
+      "quote": "Sparrow flag: A local marker for an archived sketch."
+    },
+    {
+      "id": "note-B",
+      "start": 53,
+      "end": 87,
+      "quote": "River card: A card for a new idea."
+    }
+  ],
+  "actual_verification": {
+    "checks": [
+      {
+        "index": 0,
+        "valid": true
+      },
+      {
+        "index": 1,
+        "valid": true
+      },
+      {
+        "index": 2,
+        "valid": true
+      },
+      {
+        "index": 3,
+        "valid": true
+      }
+    ],
+    "all_valid": true,
+    "count": 4
+  },
+  "negative": {
+    "checks": [
+      {
+        "index": 0,
+        "valid": false
+      },
+      {
+        "index": 1,
+        "valid": false
+      }
+    ],
+    "all_valid": false,
+    "count": 2
+  },
+  "glossary": [
+    {
+      "term": "Lantern tag",
+      "status": "UNAMBIGUOUS_IN_SUPPLIED_NOTES",
+      "entries": [
+        {
+          "definition": "A label for a draft needing review.",
+          "id": "note-A",
+          "start": 52,
+          "end": 100
+        }
+      ]
+    },
+    {
+      "term": "River card",
+      "status": "UNAMBIGUOUS_IN_SUPPLIED_NOTES",
+      "entries": [
+        {
+          "definition": "A card for a new idea.",
+          "id": "note-B",
+          "start": 53,
+          "end": 87
+        }
+      ]
+    },
+    {
+      "term": "Sparrow flag",
+      "status": "CONFLICT",
+      "entries": [
+        {
+          "definition": "A local marker for a finished sketch.",
+          "id": "note-A",
+          "start": 0,
+          "end": 51
+        },
+        {
+          "definition": "A local marker for an archived sketch.",
+          "id": "note-B",
+          "start": 0,
+          "end": 52
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "exact_source_anchors": true,
+    "three_terms": true,
+    "one_conflict": true,
+    "conflict_both_notes": true,
+    "negative_offset_and_missing_source": true,
+    "artifact_literal_both_definitions": true
+  },
+  "artifact": {
+    "name": "report.docx",
+    "bytes": 3060,
+    "sha256": "0f1070e1cdd1389d0c24c749e2805572eeb542f814edd7b675ae5d9c5e87c595",
+    "base64": "UEsDBBQAAAAAAAAAISg2V97cGAEAABgBAAALAAAAX3JlbHMvLnJlbHM8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PjxSZWxhdGlvbnNoaXBzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L3JlbGF0aW9uc2hpcHMiPjxSZWxhdGlvbnNoaXAgSWQ9InJJZDEiIFR5cGU9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMvb2ZmaWNlRG9jdW1lbnQiIFRhcmdldD0id29yZC9kb2N1bWVudC54bWwiLz48L1JlbGF0aW9uc2hpcHM+UEsDBBQAAAAAAAAAISh/zL1y6AcAAOgHAAARAAAAd29yZC9kb2N1bWVudC54bWw8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/Pjx3OmRvY3VtZW50IHhtbG5zOnc9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy93b3JkcHJvY2Vzc2luZ21sLzIwMDYvbWFpbiI+PHc6Ym9keT48dzpwPjx3OnBQcj48dzpzcGFjaW5nIHc6YWZ0ZXI9IjE4MCIgdzpsaW5lPSIzMTAiLz48L3c6cFByPjx3OnI+PHc6clByPjx3OmIvPjx3OmNvbG9yIHc6dmFsPSIxMjNDNTUiLz48dzpzeiB3OnZhbD0iNDgiLz48L3c6clByPjx3OnQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+U291cmNlLWJvdW5kIGdsb3NzYXJ5OiBkcmFmdCB0ZXJtczwvdzp0PjwvdzpyPjwvdzpwPjx3OnA+PHc6cFByPjx3OnNwYWNpbmcgdzphZnRlcj0iMTgwIiB3OmxpbmU9IjMxMCIvPjwvdzpwUHI+PHc6cj48dzpyUHI+PHc6Y29sb3Igdzp2YWw9IjEwNkU2NiIvPjx3OnN6IHc6dmFsPSIyMiIvPjwvdzpyUHI+PHc6dCB4bWw6c3BhY2U9InByZXNlcnZlIj5Qb2NrZXQgS25vd2xlZGdlIE9yZ2FuaXplcjwvdzp0PjwvdzpyPjwvdzpwPjx3OnA+PHc6cFByPjx3OnNwYWNpbmcgdzphZnRlcj0iMTgwIiB3OmxpbmU9IjMxMCIvPjwvdzpwUHI+PHc6cj48dzpyUHI+PHc6Y29sb3Igdzp2YWw9IjIyMkYzQyIvPjx3OnN6IHc6dmFsPSIyMyIvPjwvdzpyUHI+PHc6dCB4bWw6c3BhY2U9InByZXNlcnZlIj5MYW50ZXJuIHRhZyDigJQgVU5BTUJJR1VPVVNfSU5fU1VQUExJRURfTk9URVM8L3c6dD48L3c6cj48L3c6cD48dzpwPjx3OnBQcj48dzpzcGFjaW5nIHc6YWZ0ZXI9IjE4MCIgdzpsaW5lPSIzMTAiLz48L3c6cFByPjx3OnI+PHc6clByPjx3OmNvbG9yIHc6dmFsPSIyMjJGM0MiLz48dzpzeiB3OnZhbD0iMjMiLz48L3c6clByPjx3OnQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+bm90ZS1BIFs1MiwgMTAwKTogQSBsYWJlbCBmb3IgYSBkcmFmdCBuZWVkaW5nIHJldmlldy48L3c6dD48L3c6cj48L3c6cD48dzpwPjx3OnBQcj48dzpzcGFjaW5nIHc6YWZ0ZXI9IjE4MCIgdzpsaW5lPSIzMTAiLz48L3c6cFByPjx3OnI+PHc6clByPjx3OmNvbG9yIHc6dmFsPSIyMjJGM0MiLz48dzpzeiB3OnZhbD0iMjMiLz48L3c6clByPjx3OnQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+Uml2ZXIgY2FyZCDigJQgVU5BTUJJR1VPVVNfSU5fU1VQUExJRURfTk9URVM8L3c6dD48L3c6cj48L3c6cD48dzpwPjx3OnBQcj48dzpzcGFjaW5nIHc6YWZ0ZXI9IjE4MCIgdzpsaW5lPSIzMTAiLz48L3c6cFByPjx3OnI+PHc6clByPjx3OmNvbG9yIHc6dmFsPSIyMjJGM0MiLz48dzpzeiB3OnZhbD0iMjMiLz48L3c6clByPjx3OnQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+bm90ZS1CIFs1MywgODcpOiBBIGNhcmQgZm9yIGEgbmV3IGlkZWEuPC93OnQ+PC93OnI+PC93OnA+PHc6cD48dzpwUHI+PHc6c3BhY2luZyB3OmFmdGVyPSIxODAiIHc6bGluZT0iMzEwIi8+PC93OnBQcj48dzpyPjx3OnJQcj48dzpjb2xvciB3OnZhbD0iMjIyRjNDIi8+PHc6c3ogdzp2YWw9IjIzIi8+PC93OnJQcj48dzp0IHhtbDpzcGFjZT0icHJlc2VydmUiPlNwYXJyb3cgZmxhZyDigJQgQ09ORkxJQ1Q8L3c6dD48L3c6cj48L3c6cD48dzpwPjx3OnBQcj48dzpzcGFjaW5nIHc6YWZ0ZXI9IjE4MCIgdzpsaW5lPSIzMTAiLz48L3c6cFByPjx3OnI+PHc6clByPjx3OmNvbG9yIHc6dmFsPSIyMjJGM0MiLz48dzpzeiB3OnZhbD0iMjMiLz48L3c6clByPjx3OnQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+bm90ZS1BIFswLCA1MSk6IEEgbG9jYWwgbWFya2VyIGZvciBhIGZpbmlzaGVkIHNrZXRjaC48L3c6dD48L3c6cj48L3c6cD48dzpwPjx3OnBQcj48dzpzcGFjaW5nIHc6YWZ0ZXI9IjE4MCIgdzpsaW5lPSIzMTAiLz48L3c6cFByPjx3OnI+PHc6clByPjx3OmNvbG9yIHc6dmFsPSIyMjJGM0MiLz48dzpzeiB3OnZhbD0iMjMiLz48L3c6clByPjx3OnQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+bm90ZS1CIFswLCA1Mik6IEEgbG9jYWwgbWFya2VyIGZvciBhbiBhcmNoaXZlZCBza2V0Y2guPC93OnQ+PC93OnI+PC93OnA+PC93OmJvZHk+PC93OmRvY3VtZW50PlBLAwQUAAAAAAAAACEozFSMEJwBAACcAQAAEwAAAFtDb250ZW50X1R5cGVzXS54bWw8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PjxUeXBlcyB4bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3BhY2thZ2UvMjAwNi9jb250ZW50LXR5cGVzIj48RGVmYXVsdCBFeHRlbnNpb249InJlbHMiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtcGFja2FnZS5yZWxhdGlvbnNoaXBzK3htbCIvPjxEZWZhdWx0IEV4dGVuc2lvbj0ieG1sIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24veG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIvd29yZC9kb2N1bWVudC54bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtb2ZmaWNlZG9jdW1lbnQud29yZHByb2Nlc3NpbmdtbC5kb2N1bWVudC5tYWluK3htbCIvPjwvVHlwZXM+UEsBAhQAFAAAAAAAAAAhKDZX3twYAQAAGAEAAAsAAAAAAAAAAAAAAAAAAAAAAF9yZWxzLy5yZWxzUEsBAhQAFAAAAAAAAAAhKH/MvXLoBwAA6AcAABEAAAAAAAAAAAAAAAAAQQEAAHdvcmQvZG9jdW1lbnQueG1sUEsBAhQAFAAAAAAAAAAhKMxUjBCcAQAAnAEAABMAAAAAAAAAAAAAAAAAWAkAAFtDb250ZW50X1R5cGVzXS54bWxQSwUGAAAAAAMAAwC5AAAAJQsAAAAA"
+  },
+  "limits": "Original fictional notes only. Unambiguous means no conflict in supplied notes; no external truth claim. Existing registered routes; no new route claim."
+}

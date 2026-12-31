@@ -124,3 +124,45 @@ Invocable 2,310 (post-U4; U5 in flight). Archive body: 501/501 chunks linked in 
 - Delta 2026-12-30: 55MB, 2 chunks linked ACCESS.md, expire 2027-01-01 21:17-21:21 UTC, sha256 32e1c8ea...bca9.
 - Only-on-VM accounted: frontier/reference bytes post-snapshot (manifests in git), activated venvs (rebuildable pinned), catalog.sqlite current (in delta), snapshots/parts50 25G (same as linked chunks).
 - Excluded: secrets none; binary/large = archive links.
+
+## UPDATE 2026-12-30 full-delta entirety completion
+Owner order: every fucking thing, no remainder. Full-delta archive
+full-delta-20261230T214330Z: 20GB, 404/404 chunks linked in ACCESS.md,
+whole sha256 2274cd4eda06954f4d223e0e66b5eada3f0db1b43baf7905c53188004dc44292,
+zstd verified, catalog 16,400 records at snapshot (U5 flips after timestamp
+may add invocable flips; catalog copy is consistent backup).
+Scope: all post-Dec29-snapshot download bytes + whole small trees.
+Dec29 501 chunks + full-delta 404 chunks = entirety.
+Only-on-VM: activated venvs only (rebuildable from pins in archive).
+Local parts50 duplicate deleted (chunks live at ACCESS links).
+Links expire 2027-01-01/02 UTC; T-001 Releases move still required.
+
+## UPDATE 2026-12-30 MCP wave6 + delta entirety (upload pending approval)
+- Pocket 18,629 records (wave6 +406 idx 18224-18629, 18 study-only),
+  invocable 2,333 unchanged; 62 downloads flipped downloaded_quarantined
+  (7.579GB, 9 study-only). Brain commits 8e967199, 9c78627b, b2969aff,
+  ea1f979e, 460e3a86, 69ca61a4. Detail ultra/mcp-wave6.md.
+- Delta archive delta-20261231T034900Z built + verified: 370 x 50MiB
+  chunks, whole sha256
+  eee27de1c7ec5bb86389acd356a1a69ac1a637870f4d4f0864d575b12ee6765c,
+  zstd -t OK, reassembled sha matches. Scope: everything since
+  full-delta-20261230T214330Z (162 new download dirs waves3-6 +
+  Infisical, consistent catalog.sqlite 18,629, ultra/reports/manifests,
+  activated excl venvs, skill/connector/site-fix, auditable-handoff).
+  Dec29 501 + full-delta 404 + this delta 370 = entirety.
+- Upload BLOCKED: Muse storage approval_expired on chunk part0000
+  (2026-12-30 23:11 CT), 0/370 links yet. Retry needs Dà approval;
+  uploader resume-log STORAGE-LINKS.jsonl in delta dir. ACCESS.md +
+  Issue #5 links + expiry to be added immediately after upload.
+- Only-on-VM accounted: activated venvs (rebuildable pins in archive),
+  delta chunks local until upload, snapshots prior parts = linked
+  chunks (full-delta local duplicate parts deleted for disk quota,
+  links in ACCESS.md expire 2027-01-01/02 UTC, T-001 still required).
+
+## UPDATE 2026-12-31 MCP wave7
+- Pocket 19,129 records (wave7 +500 idx 18630-19129, 19 study-only),
+  invocable 2,345 (+12 smoke-lane flips); 68 downloads flipped
+  downloaded_quarantined (7.428GB, 13 study-only). Detail
+  ultra/mcp-wave7.md. Download bytes + catalog.sqlite current are
+  only-on-VM until next delta archive; manifests/scripts/report in
+  git. T-001 Releases move still required before 2027-01-01/02 expiry.

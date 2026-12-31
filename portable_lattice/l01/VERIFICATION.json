@@ -1,0 +1,67 @@
+{
+  "base_sha": "984c723f39c75d13384b725b7fa137ade50141d9",
+  "claim": "https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8243034450",
+  "commands": [
+    {
+      "command": "python3 -B test_schema_drift.py",
+      "exit_code": 1,
+      "observed": "ModuleNotFoundError: No module named 'schema_drift'",
+      "phase": "red"
+    },
+    {
+      "command": "python3 -B -m unittest -v test_schema_drift",
+      "exit_code": 0,
+      "phase": "green",
+      "tests": 13,
+      "transcript": "test-transcript.txt"
+    },
+    {
+      "command": "python3 -I -B schema_drift.py < example.json > example.expected.json",
+      "exit_code": 0
+    }
+  ],
+  "files": [
+    {
+      "path": "schema_drift.py",
+      "sha256": "ca63076b3b09a6a0e0fe85d10c600b98fdab8ab2a2e96d3d9003de3be02bd4a9",
+      "size": 6188
+    },
+    {
+      "path": "test_schema_drift.py",
+      "sha256": "5bd50d2ac7de0f6b2ed2880aad365ae00700912be1d25772761b31ac8c76e3cc",
+      "size": 5760
+    },
+    {
+      "path": "example.json",
+      "sha256": "23732e4ca1a1df7afea8e0565659fa1665cb7798afefa54d181d102ca69fae47",
+      "size": 355
+    },
+    {
+      "path": "example.expected.json",
+      "sha256": "a3dbd6a4716b1904c71ae0eb4824edbaf50729bf37ef58f3f54a742524e7ae90",
+      "size": 2043
+    },
+    {
+      "path": "README.md",
+      "sha256": "30921b5eaabbe16cebd08f61ac7811768bcd86513e7e142611a503f040143e0a",
+      "size": 4315
+    },
+    {
+      "path": "test-transcript.txt",
+      "sha256": "ec44dc40a2d1356378014c013dc94b46296fd11b1940779491cf8377515122cb",
+      "size": 1628
+    }
+  ],
+  "inputs": "synthetic",
+  "limitations": [
+    "not registry integration or live deployment",
+    "no row matching or schema inference",
+    "only scalar JSON records"
+  ],
+  "mission": "L01",
+  "python": "3.12.16",
+  "schema": "pocket.lattice.verification.v1",
+  "scope": "standalone offline CLI and direct API only",
+  "source_origin": "original project-specific implementation; no external code or dependency",
+  "team": "Lattice"
+}

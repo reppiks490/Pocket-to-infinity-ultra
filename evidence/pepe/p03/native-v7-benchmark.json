@@ -1,0 +1,37 @@
+{
+  "source": "61f4d7647e95531742b02afe20cd54f161b6f595",
+  "source_pins": 36,
+  "positive": 12,
+  "refusals": 4,
+  "fixtures": {
+    "observations": 1502,
+    "intervals": 512,
+    "interval_units": 1536,
+    "expected_grid": 600,
+    "grid_duplicates": 300
+  },
+  "results": [
+    {
+      "transport": "cli",
+      "stages_median_ms": [
+        152.626,
+        143.924,
+        126.289
+      ],
+      "report_bytes": 135222,
+      "report_sha256": "67fc10563b11677dd9d09b2fdb3b4c528b2aeb3a9136732bfdcdc6cbf6217214"
+    },
+    {
+      "transport": "stdio",
+      "stages_median_ms": [
+        137.693,
+        154.336,
+        178.105
+      ],
+      "report_bytes": 135222,
+      "report_sha256": "67fc10563b11677dd9d09b2fdb3b4c528b2aeb3a9136732bfdcdc6cbf6217214"
+    }
+  ],
+  "scope": "Independent synthetic supplied data; cold processes, not hosted model benchmark.",
+  "script": "import json,subprocess,sys,pathlib,time,datetime as dt,hashlib,statistics,copy\nbase=[sys.executable,'-I','-B',str(pathlib.Path(__file__).with_name('native_data.py'))]\ndef stamp(n):return (dt.datetime(2026,1,1,tzinfo=dt.timezone.utc)+dt.timedelta(seconds=n)).isoformat(timespec='seconds').replace('+00:00','Z')\nsamples=list(range(0,2400,4))+list(range(0,1200,4))+list(range(1,1200,2))+[-1,2400]\npairs=[(j*3-16,j*3+8) for j in range(512)]\ngrid={'start':stamp(0),'end':stamp(2400),'step_seconds':4,'observations':[stamp(n) for n in samples]}\ninterval={'window':[0,1536],'intervals':[{'id':f'row-{j:04}','start':a,'end':b} for j,(a,b) in enumerate(pairs)]}\nexpected=set(range(0,2400,4));observed=expected.intersection(samples)\ncounts=[sum(a<=n<b for a,b in pairs) for n in range(1536)]\ndef run(name,args,mode,refuse=False):\n start=time.perf_counter()\n if mode=='cli':\n  r=subprocess.run(base+['call',name],input=json.dumps(args),text=True,capture_output=True,timeout=20)\n  if refuse:assert r.returncode!=0 and not r.stdout;return None,0\n  assert r.returncode==0,r.stderr\n  out=json.loads(r.stdout)\n else:\n  q=[{'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-11-25'}},{'jsonrpc':'2.0','id':2,'method':'tools/call','params':{'name':name,'arguments':args}}]\n  r=subprocess.run(base+['mcp'],input=''.join(json.dumps(x)+'\\n' for x in q),text=True,capture_output=True,timeout=20,check=True)\n  a,b=map(json.loads,r.stdout.splitlines());assert a['result']['serverInfo']['version']=='7.0.0'\n  if refuse:assert b['error']['code']==-32602;return None,0\n  out=json.loads(b['result']['content'][0]['text'])\n return out,(time.perf_counter()-start)*1000\nresults=[];previous=None;positive=negative=0\nfor mode in ('cli','stdio'):\n timings=[]\n for trial in range(2):\n  g,t1=run('data.utc_grid_coverage',grid,mode)\n  i,t2=run('data.interval_coverage_ledger',interval,mode)\n  assert g['expected_buckets']==len(expected) and g['observed_buckets']==len(observed)\n  assert g['duplicate_on_grid_observations']==sum(n in expected for n in samples)-len(observed)\n  assert i['durations']['union']==sum(n>0 for n in counts)\n  assert i['durations']['gap']==counts.count(0)\n  assert i['durations']['double_covered']==sum(n>=2 for n in counts)\n  assert i['durations']['multiplicity']==sum(counts)\n  rep={'grid':g,'interval':i}\n  assert len(json.dumps(rep))<1048576\n  report,t3=run('doc.coverage_report',rep,mode)\n  assert report['internal_consistency_verified'] is True and report['external_completeness_verified'] is False\n  for f in ('html','text'):assert hashlib.sha256(report[f].encode()).hexdigest()==report[f+'_sha256']\n  assert report['interval_durations']==i['durations']\n  if previous is not None:assert report==previous\n  previous=report\n  positive+=3\n  timings.append([t1,t2,t3])\n for key in ('grid','interval'):\n  bad=copy.deepcopy(rep)\n  if key=='grid':bad[key]['observed_buckets']+=1\n  else:bad[key]['durations']['multiplicity']+=1\n  run('doc.coverage_report',bad,mode,True);negative+=1\n results.append({'transport':mode,'stages_median_ms':[round(statistics.median(l),3) for l in zip(*timings)],'report_bytes':len(report['html'].encode()),'report_sha256':report['html_sha256']})\nout={'source':'61f4d7647e95531742b02afe20cd54f161b6f595','source_pins':36,'positive':positive,'refusals':negative,'fixtures':{'observations':len(samples),'intervals':len(pairs),'interval_units':len(counts),'expected_grid':len(expected),'grid_duplicates':g['duplicate_on_grid_observations']},'results':results,'scope':'Independent supplied synthetic data; cold processes, not hosted model benchmark.'}\nprint(json.dumps(out))\n"
+}

@@ -1,0 +1,30 @@
+{
+  "candidate_ids": [
+    "data.header_paths",
+    "data.restore_headers"
+  ],
+  "status": "candidate_review",
+  "input_scope": "explicit rectangular original header cells only 1–4 × 1–64; string or null; no workbook",
+  "policies": [
+    "literal",
+    "carry_horizontal_missing"
+  ],
+  "outputs": "stable positional IDs, raw/effective arrays, exact inverse matrix with tamper checks",
+  "python": {
+    "forward": "header_paths.py:header_paths",
+    "restore": "header_paths.py:restore_headers"
+  },
+  "javascript": {
+    "forward": "header-paths.mjs:headerPaths",
+    "restore": "header-paths.mjs:restoreHeaders"
+  },
+  "tests": {
+    "positive_pairs": 206,
+    "refused": 19,
+    "python": true,
+    "node": true,
+    "independent_reference": "backward nearest non-null label with exact raw matrix comparison"
+  },
+  "web_registration": false,
+  "native_registration": false
+}

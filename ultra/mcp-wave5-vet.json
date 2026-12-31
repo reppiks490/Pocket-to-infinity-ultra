@@ -1,0 +1,1031 @@
+{
+ "lane": "C-vet",
+ "wave": "mcp-wave5",
+ "date": "2026-12-30",
+ "pass_count": 0,
+ "smoke_status": "STOPPED: no execution; wave4 execution-risk fresh-approval demand still open, no fresh approval in wave5 task. PASS=0 honest.",
+ "approval_question": "Do you approve running sandboxed offline MCP initialize/tools-list smokes (isolated venv on home disk / node --ignore-scripts, wheel-only pip, scrubbed env with no API keys, no network or real service calls) for the STATIC_ONLY candidates in ultra/mcp-wave5-vet.json (plus wave4's open-webui/mcpo, dembrandt/dembrandt, lauriewired/ghidramcp, mobile-next/mobile-mcp), knowing this downloaded content failed an execution-risk check and can run code during processing?",
+ "counts": {
+  "BLOCKED_KEY": 14,
+  "STUDY_ONLY": 9,
+  "STATIC_ONLY": 16,
+  "FAIL": 3
+ },
+ "repos": [
+  {
+   "full_name": "Q00/ouroboros",
+   "idx": 16420,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "blocker": "key envs in README: ['ANTHROPIC_API_KEY', 'DEEPSEEK_API_KEY', 'GOOGLE_API_KEY', 'OPENAI_API_KEY', 'OPENROUTER_API_KEY']",
+   "bytes": 126404125,
+   "files": 2474,
+   "manifests": [
+    "pyproject.toml",
+    "gui/package.json",
+    "crates/ouroboros-tui/Cargo.toml",
+    "integrations/dsh-plugin/package.json"
+   ],
+   "pattern_counts": {
+    "shell_exec": 3215,
+    "cred_env": 887,
+    "eval": 218,
+    "network": 331
+   },
+   "readme_key_envs": [
+    "ANTHROPIC_API_KEY",
+    "DEEPSEEK_API_KEY",
+    "GOOGLE_API_KEY",
+    "OPENAI_API_KEY",
+    "OPENROUTER_API_KEY"
+   ]
+  },
+  {
+   "full_name": "KnockOutEZ/wigolo",
+   "idx": 17632,
+   "license": "AGPL-3.0 (LICENSE file)",
+   "verdict": "STUDY_ONLY",
+   "blocker": "AGPL-3.0 (LICENSE file) copyleft/restrictive study-only",
+   "bytes": 46620411,
+   "files": 2097,
+   "manifests": [
+    "package.json",
+    "site/package.json",
+    "examples/plugin-search-engine/package.json",
+    "examples/sdk-typescript-research/package.json",
+    "examples/vercel-ai-sdk-tools/package.json",
+    "packages/wigolo-crewai/pyproject.toml",
+    "packages/wigolo-langchain/pyproject.toml",
+    "packages/wigolo-llamaindex/pyproject.toml",
+    "packages/wigolo-vercel-ai-sdk/package.json",
+    "sdks/python/pyproject.toml",
+    "sdks/typescript/package.json"
+   ],
+   "pattern_counts": {
+    "shell_exec": 242,
+    "network": 502,
+    "cred_env": 771,
+    "eval": 86
+   },
+   "readme_key_envs": [
+    "AGENTAPIGATE_API_KEY",
+    "GEMINI_API_KEY",
+    "GITHUB_TOKEN",
+    "WIGOLO_API_TOKEN",
+    "WIGOLO_GITHUB_TOKEN"
+   ]
+  },
+  {
+   "full_name": "modelcontextprotocol/go-sdk",
+   "idx": 17633,
+   "license": "Apache-2.0/MIT transition, docs CC-BY-4.0 (LICENSE file)",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 3906468,
+   "files": 247,
+   "manifests": [
+    "go.mod"
+   ],
+   "pattern_counts": {
+    "network": 49,
+    "shell_exec": 9
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "context-dot-dev/blood-browser",
+   "idx": 17625,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "blocker": "key envs in README: ['BLOOD_BROWSER_TOKEN']",
+   "bytes": 54570098,
+   "files": 3065,
+   "manifests": [
+    "apps/web/package.json",
+    "bench/color-animation/package.json",
+    "tests/apps/package.json",
+    "tests/cdp/package.json",
+    "tests/interactive/package.json",
+    "tests/sites/package.json",
+    "tests/suites/setup.py"
+   ],
+   "pattern_counts": {
+    "cred_env": 111,
+    "eval": 269,
+    "network": 340,
+    "shell_exec": 570
+   },
+   "readme_key_envs": [
+    "BLOOD_BROWSER_TOKEN"
+   ]
+  },
+  {
+   "full_name": "nanbingxyz/5ire",
+   "idx": 17634,
+   "license": "Modified Apache-2.0 with commercial/brand conditions (LICENSE file, not OSS)",
+   "verdict": "STUDY_ONLY",
+   "blocker": "Modified Apache-2.0 with commercial/brand conditions (LICENSE file, not OSS) copyleft/restrictive study-only",
+   "bytes": 15389449,
+   "files": 529,
+   "manifests": [
+    "package.json"
+   ],
+   "pattern_counts": {
+    "cred_env": 41,
+    "install_hook": 1,
+    "shell_exec": 5,
+    "eval": 8,
+    "network": 10
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "modelcontextprotocol/csharp-sdk",
+   "idx": 17635,
+   "license": "Apache-2.0/MIT transition, docs CC-BY-4.0 (LICENSE file)",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 9846484,
+   "files": 990,
+   "manifests": [
+    "package.json"
+   ],
+   "pattern_counts": {
+    "network": 32,
+    "shell_exec": 2,
+    "cred_env": 4
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "glincker/thesvg",
+   "idx": 16435,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "blocker": "key envs in README: ['HOMEBREW_TAP_TOKEN']",
+   "bytes": 178580207,
+   "files": 16205,
+   "manifests": [
+    "composer.json",
+    "package.json",
+    "extensions/browser/package.json",
+    "extensions/figma/package.json",
+    "extensions/raycast/package.json",
+    "extensions/vscode/package.json",
+    "packages/astro/package.json",
+    "packages/cli/package.json",
+    "packages/flags/package.json",
+    "packages/icons/package.json",
+    "packages/mcp-worker/package.json",
+    "packages/mcp/package.json"
+   ],
+   "pattern_counts": {
+    "eval": 68,
+    "network": 64,
+    "cred_env": 37,
+    "shell_exec": 21,
+    "install_hook": 1
+   },
+   "readme_key_envs": [
+    "HOMEBREW_TAP_TOKEN"
+   ]
+  },
+  {
+   "full_name": "LetsFG/LetsFG",
+   "idx": 17638,
+   "license": "MIT (LICENSE file, with optional commercial booking addendum)",
+   "verdict": "BLOCKED_KEY",
+   "blocker": "key envs in README: ['LETSFG_API_KEY', 'LETSFG_BEARER_TOKEN']",
+   "bytes": 20856420,
+   "files": 269,
+   "manifests": [
+    "integrations/openclaw/package.json",
+    "sdk/js/package.json",
+    "sdk/mcp/package.json",
+    "sdk/python/pyproject.toml"
+   ],
+   "pattern_counts": {
+    "cred_env": 239,
+    "network": 79,
+    "eval": 7,
+    "shell_exec": 5
+   },
+   "readme_key_envs": [
+    "LETSFG_API_KEY",
+    "LETSFG_BEARER_TOKEN"
+   ]
+  },
+  {
+   "full_name": "hanzohanzhe/Grandet",
+   "idx": 17639,
+   "license": "AGPL-3.0-only catalogue code + Apache-2.0 Skill parts, data excluded (LICENSE scope file)",
+   "verdict": "STUDY_ONLY",
+   "blocker": "AGPL-3.0-only catalogue code + Apache-2.0 Skill parts, data excluded (LICENSE scope file) copyleft/restrictive study-only",
+   "bytes": 6046476,
+   "files": 100,
+   "manifests": [],
+   "pattern_counts": {
+    "network": 17,
+    "eval": 16,
+    "shell_exec": 18,
+    "cred_env": 81
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "yungSNAT/reformed-agent",
+   "idx": 17626,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "blocker": "key envs in README: ['COMFY_CLOUD_API_KEY', 'HERMES_DASHBOARD_OIDC_CLIENT_SECRET', 'HERMES_DASHBOARD_SESSION_SECRET', 'HERMES_DASHBOARD_SESSION_TOKEN', 'HERMES_EVAL_JUDGE_API_KEY', 'HERMES_HTTP_API_KEY']",
+   "bytes": 121800223,
+   "files": 5290,
+   "manifests": [
+    "Cargo.toml",
+    "desktop/Cargo.toml",
+    "fuzz/Cargo.toml",
+    "ui-tui/package.json",
+    "website/package.json",
+    ".github/mutation-score/Cargo.toml",
+    "crates/hermes-acp/Cargo.toml",
+    "crates/hermes-agent/Cargo.toml",
+    "crates/hermes-app-runtime/Cargo.toml",
+    "crates/hermes-auth/Cargo.toml",
+    "crates/hermes-cli-ui/Cargo.toml",
+    "crates/hermes-cli/Cargo.toml"
+   ],
+   "pattern_counts": {
+    "network": 1220,
+    "cred_env": 7105,
+    "shell_exec": 813,
+    "eval": 200,
+    "install_hook": 1
+   },
+   "readme_key_envs": [
+    "COMFY_CLOUD_API_KEY",
+    "HERMES_DASHBOARD_OIDC_CLIENT_SECRET",
+    "HERMES_DASHBOARD_SESSION_SECRET",
+    "HERMES_DASHBOARD_SESSION_TOKEN",
+    "HERMES_EVAL_JUDGE_API_KEY",
+    "HERMES_HTTP_API_KEY",
+    "HONCHO_API_KEY",
+    "OPENAI_API_KEY",
+    "PERPLEXITY_API_KEY",
+    "PHOTON_PROJECT_SECRET",
+    "PHOTON_SIDECAR_TOKEN",
+    "RETAINDB_API_KEY"
+   ]
+  },
+  {
+   "full_name": "OpenOSINT/OpenOSINT",
+   "idx": 16460,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "blocker": "key envs in README: ['OPENOSINT_SETUP_TOKEN']",
+   "bytes": 174946797,
+   "files": 762,
+   "manifests": [
+    "pyproject.toml",
+    "actors/domain-recon/requirements.txt",
+    "actors/news-monitor/requirements.txt",
+    "actors/username-recon/requirements.txt",
+    "scripts/record-demo/package.json"
+   ],
+   "pattern_counts": {
+    "shell_exec": 182,
+    "network": 414,
+    "cred_env": 1112,
+    "eval": 24
+   },
+   "readme_key_envs": [
+    "OPENOSINT_SETUP_TOKEN"
+   ]
+  },
+  {
+   "full_name": "A9T9/RPA",
+   "idx": 17640,
+   "license": "AGPL-3.0 or commercial dual license (LICENSE.txt)",
+   "verdict": "STUDY_ONLY",
+   "blocker": "AGPL-3.0 or commercial dual license (LICENSE.txt) copyleft/restrictive study-only",
+   "bytes": 30502453,
+   "files": 568,
+   "manifests": [
+    "package.json",
+    "mcp/package.json",
+    "webextension-imagesearch-1.0.1-extension/package.json"
+   ],
+   "pattern_counts": {
+    "network": 36,
+    "eval": 118,
+    "cred_env": 31,
+    "shell_exec": 10
+   },
+   "readme_key_envs": [
+    "UIVISION_MCP_TOKEN"
+   ]
+  },
+  {
+   "full_name": "rustyardorg/rustyard",
+   "idx": 17627,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "blocker": "key envs in README: ['BOT_TOKEN', 'CLOUDFLARE_API_TOKEN', 'DISCORD_CLIENT_SECRET', 'GITHUB_TOKEN', 'HOMEBREW_TAP_TOKEN', 'LINK_DISCORD_CLIENT_SECRET']",
+   "bytes": 29879378,
+   "files": 1661,
+   "manifests": [
+    "Cargo.toml",
+    "link-worker/Cargo.toml",
+    "votes-worker/Cargo.toml",
+    "worker/Cargo.toml",
+    "crates/api/Cargo.toml",
+    "crates/app-check/Cargo.toml",
+    "crates/core/Cargo.toml",
+    "crates/rustyard/Cargo.toml",
+    "crates/site-web/Cargo.toml",
+    "crates/xtask/Cargo.toml"
+   ],
+   "pattern_counts": {
+    "network": 61,
+    "cred_env": 55,
+    "shell_exec": 5,
+    "eval": 8
+   },
+   "readme_key_envs": [
+    "BOT_TOKEN",
+    "CLOUDFLARE_API_TOKEN",
+    "DISCORD_CLIENT_SECRET",
+    "GITHUB_TOKEN",
+    "HOMEBREW_TAP_TOKEN",
+    "LINK_DISCORD_CLIENT_SECRET",
+    "LINK_GITHUB_TOKEN",
+    "SIGNPATH_API_TOKEN",
+    "VIRUSTOTAL_API_KEY",
+    "WINGET_TOKEN"
+   ]
+  },
+  {
+   "full_name": "matlab/matlab-mcp-server",
+   "idx": 17641,
+   "license": "BSD-2-Clause-style + MathWorks-products-only use clause (LICENSE.md)",
+   "verdict": "STUDY_ONLY",
+   "blocker": "BSD-2-Clause-style + MathWorks-products-only use clause (LICENSE.md) copyleft/restrictive study-only",
+   "bytes": 7289813,
+   "files": 2140,
+   "manifests": [
+    "go.mod",
+    ".github/scripts/package.json",
+    "internal/tools/go.mod"
+   ],
+   "pattern_counts": {
+    "network": 2,
+    "cred_env": 7,
+    "shell_exec": 1
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "21stware/bowel",
+   "idx": 17642,
+   "license": "PolyForm-Noncommercial-1.0.0 (LICENSE file, source-available not OSS)",
+   "verdict": "STUDY_ONLY",
+   "blocker": "PolyForm-Noncommercial-1.0.0 (LICENSE file, source-available not OSS) copyleft/restrictive study-only",
+   "bytes": 135772543,
+   "files": 6001,
+   "manifests": [
+    "go.mod",
+    "docs-site/package.json",
+    "process/go.mod",
+    "mobile/bridge/go.mod",
+    "third_party/mygo/go.mod",
+    "third_party/mygo/package.json"
+   ],
+   "pattern_counts": {
+    "cred_env": 146,
+    "network": 201,
+    "shell_exec": 8,
+    "eval": 79
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "tensorpass/aiconnect",
+   "idx": 17628,
+   "license": "Apache-2.0",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 7040793,
+   "files": 822,
+   "manifests": [
+    "package.json",
+    "apps/demo/package.json",
+    "examples/nextjs/package.json",
+    "examples/vue/package.json",
+    "examples/web-components/package.json",
+    "packages/core/package.json",
+    "packages/design/package.json",
+    "packages/elements/package.json",
+    "packages/react/package.json"
+   ],
+   "pattern_counts": {
+    "network": 200,
+    "cred_env": 87,
+    "shell_exec": 7,
+    "eval": 47
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "aklivity/zilla",
+   "idx": 17643,
+   "license": "Aklivity Community License 1.0, some components Apache-2.0 (LICENSE files)",
+   "verdict": "STUDY_ONLY",
+   "blocker": "Aklivity Community License 1.0, some components Apache-2.0 (LICENSE files) copyleft/restrictive study-only",
+   "bytes": 166041617,
+   "files": 30202,
+   "manifests": [
+    "pom.xml",
+    "build/pom.xml",
+    "cloud/pom.xml",
+    "conf/pom.xml",
+    "config/pom.xml",
+    "incubator/pom.xml",
+    "manager/pom.xml",
+    "runtime/pom.xml",
+    "specs/pom.xml",
+    "build/enforcer-rules/pom.xml",
+    "build/flyweight-maven-plugin/pom.xml",
+    "build/zpm-maven-plugin/pom.xml"
+   ],
+   "pattern_counts": {
+    "cred_env": 356,
+    "shell_exec": 6,
+    "network": 39
+   },
+   "readme_key_envs": [
+    "GROQ_API_KEY",
+    "JWT_TOKEN",
+    "KAFKA_SASL_TOKEN"
+   ]
+  },
+  {
+   "full_name": "nickclyde/duckduckgo-mcp-server",
+   "idx": 16473,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 564548,
+   "files": 18,
+   "manifests": [
+    "pyproject.toml"
+   ],
+   "pattern_counts": {
+    "network": 275,
+    "shell_exec": 3,
+    "cred_env": 2
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "MiniMax-AI/MiniMax-MCP",
+   "idx": 16474,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 619855,
+   "files": 29,
+   "manifests": [
+    "pyproject.toml",
+    "setup.py"
+   ],
+   "pattern_counts": {
+    "cred_env": 18,
+    "network": 13,
+    "shell_exec": 5
+   },
+   "readme_key_envs": [
+    "MINIMAX_API_KEY"
+   ]
+  },
+  {
+   "full_name": "akfamily/aktools",
+   "idx": 16475,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 1411747,
+   "files": 76,
+   "manifests": [
+    "pyproject.toml"
+   ],
+   "pattern_counts": {
+    "shell_exec": 12,
+    "network": 25,
+    "cred_env": 21
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "robotmcp/ros-mcp-server",
+   "idx": 16476,
+   "license": "Apache-2.0",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 186812483,
+   "files": 208,
+   "manifests": [
+    "pyproject.toml"
+   ],
+   "pattern_counts": {
+    "network": 1,
+    "shell_exec": 22,
+    "cred_env": 5
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "sirkirby/unifi-mcp",
+   "idx": 16477,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "blocker": "key envs in README: ['ADMIN_TOKEN', 'AGENT_TOKEN', 'UNIFI_ACCESS_API_KEY', 'UNIFI_API_KEY', 'UNIFI_API_TOKEN', 'UNIFI_DRIVE_MCP_HTTP_AUTH_TOKEN']",
+   "bytes": 34825807,
+   "files": 2470,
+   "manifests": [
+    "pyproject.toml",
+    "apps/access/pyproject.toml",
+    "apps/api/pyproject.toml",
+    "apps/drive/pyproject.toml",
+    "apps/home/pyproject.toml",
+    "apps/innerspace/pyproject.toml",
+    "apps/network/pyproject.toml",
+    "apps/protect/pyproject.toml",
+    "apps/sitemanager/pyproject.toml",
+    "apps/worker/package.json",
+    "packages/unifi-core/pyproject.toml",
+    "packages/unifi-mcp-relay/pyproject.toml"
+   ],
+   "pattern_counts": {
+    "cred_env": 2626,
+    "network": 464,
+    "shell_exec": 438,
+    "eval": 177
+   },
+   "readme_key_envs": [
+    "ADMIN_TOKEN",
+    "AGENT_TOKEN",
+    "UNIFI_ACCESS_API_KEY",
+    "UNIFI_API_KEY",
+    "UNIFI_API_TOKEN",
+    "UNIFI_DRIVE_MCP_HTTP_AUTH_TOKEN",
+    "UNIFI_INNERSPACE_MCP_HTTP_AUTH_TOKEN",
+    "UNIFI_MCP_HTTP_AUTH_TOKEN",
+    "UNIFI_NETWORK_API_KEY",
+    "UNIFI_PROTECT_API_KEY",
+    "UNIFI_RELAY_TOKEN",
+    "UNIFI_REQUIRE_PREVIEW_TOKEN"
+   ]
+  },
+  {
+   "full_name": "TensorBlock/awesome-mcp-servers",
+   "idx": 16478,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 26633998,
+   "files": 10108,
+   "manifests": [
+    "package.json"
+   ],
+   "pattern_counts": {
+    "shell_exec": 26,
+    "network": 132,
+    "cred_env": 1205,
+    "eval": 9
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "lgazo/drawio-mcp-server",
+   "idx": 16479,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 6364937,
+   "files": 359,
+   "manifests": [
+    "package.json",
+    "packages/drawio-mcp-claude-plugin/package.json",
+    "packages/drawio-mcp-compat/package.json",
+    "packages/drawio-mcp-dev-proxy/package.json",
+    "packages/drawio-mcp-extension/package.json",
+    "packages/drawio-mcp-plugin/package.json",
+    "packages/drawio-mcp-server/package.json"
+   ],
+   "pattern_counts": {
+    "cred_env": 65,
+    "shell_exec": 12,
+    "network": 14,
+    "eval": 19,
+    "install_hook": 2
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "modelcontextprotocol/kotlin-sdk",
+   "idx": 17644,
+   "license": "Apache-2.0/MIT transition, docs CC-BY-4.0 (LICENSE file)",
+   "verdict": "FAIL",
+   "blocker": "no package manifest found (not an installable server?)",
+   "bytes": 5213093,
+   "files": 420,
+   "manifests": [],
+   "pattern_counts": {
+    "network": 4,
+    "shell_exec": 3,
+    "cred_env": 6
+   },
+   "readme_key_envs": [
+    "ALGOLIA_API_KEY",
+    "ANTHROPIC_API_KEY",
+    "MCP_AUTH_TOKEN"
+   ]
+  },
+  {
+   "full_name": "fastcrw/crw",
+   "idx": 16480,
+   "license": "AGPL-3.0",
+   "verdict": "STUDY_ONLY",
+   "blocker": "AGPL-3.0 copyleft/restrictive study-only",
+   "bytes": 33366851,
+   "files": 945,
+   "manifests": [
+    "Cargo.toml",
+    "package.json",
+    "bench/requirements.txt",
+    "conformance/pyproject.toml",
+    "fuzz/Cargo.toml",
+    "crates/crw-browse/Cargo.toml",
+    "crates/crw-cli/Cargo.toml",
+    "crates/crw-core/Cargo.toml",
+    "crates/crw-crawl/Cargo.toml",
+    "crates/crw-diff/Cargo.toml",
+    "crates/crw-extract/Cargo.toml",
+    "crates/crw-mcp-proto/Cargo.toml"
+   ],
+   "pattern_counts": {
+    "eval": 9,
+    "network": 611,
+    "cred_env": 724,
+    "shell_exec": 120
+   },
+   "readme_key_envs": [
+    "ANTHROPIC_API_KEY",
+    "CRW_API_KEY",
+    "CRW_EXTRACTION__LLM__API_KEY",
+    "FASTCRW_API_KEY",
+    "FIRECRAWL_API_KEY",
+    "HF_TOKEN",
+    "OPENAI_API_KEY"
+   ]
+  },
+  {
+   "full_name": "regenrek/deepwiki-mcp",
+   "idx": 16481,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 2711976,
+   "files": 46,
+   "manifests": [
+    "package.json"
+   ],
+   "pattern_counts": {
+    "shell_exec": 3,
+    "eval": 2,
+    "network": 3,
+    "cred_env": 2
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "microsoft/powerbi-modeling-mcp",
+   "idx": 16482,
+   "license": "MIT",
+   "verdict": "FAIL",
+   "blocker": "no package manifest found (not an installable server?)",
+   "bytes": 2153607,
+   "files": 19,
+   "manifests": [],
+   "pattern_counts": {
+    "shell_exec": 1,
+    "cred_env": 2,
+    "network": 1
+   },
+   "readme_key_envs": [
+    "AZURE_CLIENT_SECRET"
+   ]
+  },
+  {
+   "full_name": "datalayer/jupyter-mcp-server",
+   "idx": 16483,
+   "license": "BSD-3-Clause",
+   "verdict": "BLOCKED_KEY",
+   "blocker": "key envs in README: ['CLOUDFLARE_SANDBOX_API_KEY', 'CODE_SANDBOX_PROXY_TOKEN', 'CODE_SANDBOX_TOKEN', 'CWSANDBOX_API_KEY', 'DATALAYER_API_KEY', 'DAYTONA_API_KEY']",
+   "bytes": 4437990,
+   "files": 449,
+   "manifests": [
+    "pyproject.toml",
+    "docs/package.json",
+    "examples/cli/requirements.txt",
+    "extensions/mcpb/pyproject.toml",
+    "extensions/sandboxes/pyproject.toml"
+   ],
+   "pattern_counts": {
+    "cred_env": 311,
+    "network": 141,
+    "shell_exec": 29,
+    "eval": 7
+   },
+   "readme_key_envs": [
+    "CLOUDFLARE_SANDBOX_API_KEY",
+    "CODE_SANDBOX_PROXY_TOKEN",
+    "CODE_SANDBOX_TOKEN",
+    "CWSANDBOX_API_KEY",
+    "DATALAYER_API_KEY",
+    "DAYTONA_API_KEY",
+    "DAYTONA_JWT_TOKEN",
+    "DOCUMENT_TOKEN",
+    "E2B_API_KEY",
+    "JUPYTER_TOKEN",
+    "KAGGLE_API_TOKEN",
+    "MCP_TOKEN"
+   ]
+  },
+  {
+   "full_name": "diivi/aseprite-mcp",
+   "idx": 16484,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 1419337,
+   "files": 106,
+   "manifests": [
+    "pyproject.toml",
+    "requirements.txt"
+   ],
+   "pattern_counts": {
+    "cred_env": 8,
+    "network": 1,
+    "shell_exec": 25
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "krakenfx/kraken-cli",
+   "idx": 16485,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 10410174,
+   "files": 951,
+   "manifests": [
+    "Cargo.toml",
+    "crates/kraken-app/Cargo.toml",
+    "crates/kraken-attribution/Cargo.toml",
+    "crates/kraken-auth/Cargo.toml",
+    "crates/kraken-cli/Cargo.toml",
+    "crates/kraken-contract/Cargo.toml",
+    "crates/kraken-core/Cargo.toml",
+    "crates/kraken-fees/Cargo.toml",
+    "crates/kraken-lab/Cargo.toml",
+    "crates/kraken-mcp/Cargo.toml",
+    "crates/kraken-paper/Cargo.toml",
+    "crates/kraken-recipe/Cargo.toml"
+   ],
+   "pattern_counts": {
+    "shell_exec": 16,
+    "network": 45,
+    "cred_env": 189
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "rootSunc/CNEquity",
+   "idx": 16486,
+   "license": "Apache-2.0",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 79241465,
+   "files": 1597,
+   "manifests": [
+    "pyproject.toml",
+    "docs/requirements.txt",
+    "frontend/package.json",
+    "src/equitylake_core/pyproject.toml"
+   ],
+   "pattern_counts": {
+    "network": 1313,
+    "cred_env": 107,
+    "shell_exec": 267,
+    "eval": 54
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "jaw9c/awesome-remote-mcp-servers",
+   "idx": 16487,
+   "license": "MIT",
+   "verdict": "FAIL",
+   "blocker": "no package manifest found (not an installable server?)",
+   "bytes": 102776,
+   "files": 4,
+   "manifests": [],
+   "pattern_counts": {},
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "Mibayy/token-savior",
+   "idx": 16489,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "blocker": "key envs in README: ['TELEGRAM_BOT_TOKEN', 'TOKEN_SAVIOR_HTTP_TOKEN', 'TS_API_KEY']",
+   "bytes": 11854404,
+   "files": 502,
+   "manifests": [
+    "pyproject.toml"
+   ],
+   "pattern_counts": {
+    "cred_env": 410,
+    "shell_exec": 230,
+    "network": 77,
+    "eval": 4
+   },
+   "readme_key_envs": [
+    "TELEGRAM_BOT_TOKEN",
+    "TOKEN_SAVIOR_HTTP_TOKEN",
+    "TS_API_KEY"
+   ]
+  },
+  {
+   "full_name": "drhelius/Gearboy",
+   "idx": 16490,
+   "license": "GPL-3.0",
+   "verdict": "STUDY_ONLY",
+   "blocker": "GPL-3.0 copyleft/restrictive study-only",
+   "bytes": 28608420,
+   "files": 487,
+   "manifests": [],
+   "pattern_counts": {
+    "network": 1,
+    "cred_env": 13
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "alpacahq/alpaca-mcp-server",
+   "idx": 16491,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "blocker": "key envs in README: ['ALPACA_API_KEY']",
+   "bytes": 1322027,
+   "files": 50,
+   "manifests": [
+    "pyproject.toml",
+    "requirements.txt"
+   ],
+   "pattern_counts": {
+    "cred_env": 67,
+    "network": 40
+   },
+   "readme_key_envs": [
+    "ALPACA_API_KEY"
+   ]
+  },
+  {
+   "full_name": "metoro-io/mcp-golang",
+   "idx": 16492,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 2298876,
+   "files": 90,
+   "manifests": [
+    "go.mod"
+   ],
+   "pattern_counts": {
+    "network": 1
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "atlassian/atlassian-mcp-server",
+   "idx": 16493,
+   "license": "Apache-2.0",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 1756459,
+   "files": 203,
+   "manifests": [
+    "package.json"
+   ],
+   "pattern_counts": {
+    "network": 4,
+    "shell_exec": 1
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "StanislavV01/pdfctx",
+   "idx": 17629,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "blocker": "key envs in README: ['ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'RESEND_API_KEY']",
+   "bytes": 8575835,
+   "files": 201,
+   "manifests": [
+    "pyproject.toml",
+    "web/package.json",
+    "packaging/mcpb/pyproject.toml"
+   ],
+   "pattern_counts": {
+    "network": 42,
+    "cred_env": 86,
+    "shell_exec": 6
+   },
+   "readme_key_envs": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "RESEND_API_KEY"
+   ]
+  },
+  {
+   "full_name": "Belluxx/sharp-search",
+   "idx": 17630,
+   "license": "MIT",
+   "verdict": "STATIC_ONLY",
+   "blocker": "static vet only; smoke pending fresh approval (wave4 question)",
+   "bytes": 387433,
+   "files": 21,
+   "manifests": [
+    "challenge/package.json"
+   ],
+   "pattern_counts": {
+    "shell_exec": 5,
+    "network": 38,
+    "cred_env": 1
+   },
+   "readme_key_envs": []
+  },
+  {
+   "full_name": "Nutlope/inspo",
+   "idx": 16494,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "blocker": "key envs in README: ['TOGETHER_API_KEY']",
+   "bytes": 75762750,
+   "files": 623,
+   "manifests": [
+    "package.json",
+    "teaser/package.json",
+    "apps/cli/package.json",
+    "apps/mcp/package.json",
+    "apps/web/package.json",
+    "apps/worker/package.json",
+    "packages/db/package.json",
+    "packages/shared/package.json",
+    "packages/taxonomy/package.json"
+   ],
+   "pattern_counts": {
+    "cred_env": 124,
+    "shell_exec": 5,
+    "network": 19,
+    "eval": 13
+   },
+   "readme_key_envs": [
+    "TOGETHER_API_KEY"
+   ]
+  },
+  {
+   "full_name": "ChiR24/Unreal_mcp",
+   "idx": 16495,
+   "license": "MIT",
+   "verdict": "BLOCKED_KEY",
+   "blocker": "key envs in README: ['MCP_AUTOMATION_CAPABILITY_TOKEN', 'UNREAL_MCP_ALLOW_REMOTE_TOKEN']",
+   "bytes": 193506142,
+   "files": 5898,
+   "manifests": [
+    "package.json"
+   ],
+   "pattern_counts": {
+    "cred_env": 80,
+    "network": 8,
+    "shell_exec": 15,
+    "eval": 49
+   },
+   "readme_key_envs": [
+    "MCP_AUTOMATION_CAPABILITY_TOKEN",
+    "UNREAL_MCP_ALLOW_REMOTE_TOKEN"
+   ]
+  }
+ ]
+}
