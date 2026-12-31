@@ -1,0 +1,56 @@
+{
+  "candidate_head": "3baa01d0941bce88925e9f6248af7e661cd194eb",
+  "gateway_limit": "candidate notes propose 524288-byte inner envelope; 1MiB acceptance here is direct source only",
+  "grade": "actual isolated direct fixed source; not gateway transport, installed host or deployment",
+  "original_head": "169f3338f1ac5a9965ef81076cc6bb799591fd3a",
+  "pins": {
+    "direct_adapters.py": "5d813dbfa710098ec40480f93bf57906cba7f5d727e3e3e45dd84526b81e3743",
+    "saffron_compact_coverage.py": "52fc08148fcca1fe0781ab932ed87ab58879754e44c5d693f681823f80c7768a",
+    "saffron_coverage_csv.py": "4de3fbb380b93dc8efb27ed762ff0064a803e5902c3f6607262f6f1450d63e60",
+    "saffron_coverage_import.py": "b4676e9505881e87c060fb2d32f4a9fc516a2f6f971c3197d33531e1de18bf23",
+    "saffron_weighted_influence.py": "b7f9c193a74eb99290777cb8b8fe5030c0b9d8e784fb8869b4e7ba6352adeea4"
+  },
+  "python": "3.12.16",
+  "reference_pins": {
+    "compact_coverage.py": "52fc08148fcca1fe0781ab932ed87ab58879754e44c5d693f681823f80c7768a",
+    "coverage_csv.py": "4de3fbb380b93dc8efb27ed762ff0064a803e5902c3f6607262f6f1450d63e60",
+    "coverage_import.py": "b4676e9505881e87c060fb2d32f4a9fc516a2f6f971c3197d33531e1de18bf23",
+    "roundtrip_csv.py": "cbad26bf0afb3bb79f74c80837a465c630eabff7e81bc59e7022e53434aabb5b"
+  },
+  "results": [
+    {
+      "case": "max_rows_labels",
+      "exact_reference_and_independent_rows": true,
+      "input_bytes": 19338,
+      "input_sha256": "db6a6be755592f01e90188ef1bdbe7deeed420ec0bef77bc724ab781c29355ad",
+      "label_codepoints": 128,
+      "labels": 64,
+      "output_bytes": 21460,
+      "output_sha256": "b9a60c716292d301f12631991e11ee7e39cb141db8b1b44820a1d58dbf85b391",
+      "rows": 129
+    },
+    {
+      "case": "max_input_bytes",
+      "exact_reference_and_independent_rows": true,
+      "input_bytes": 1048576,
+      "input_sha256": "a97dc29ba3ccffa5a5dc838eb367b57fed3698d692b75b2985191a02377acd9f",
+      "label_codepoints": 128,
+      "labels": 64,
+      "output_bytes": 21460,
+      "output_sha256": "b9a60c716292d301f12631991e11ee7e39cb141db8b1b44820a1d58dbf85b391",
+      "rows": 129
+    },
+    {
+      "case": "over_input_cap",
+      "input_bytes": 1048577,
+      "input_sha256": "4d2dd02129ee3a8b2dcb2da9bf509c37e0870dee83d95e711973d4277f6efa9e",
+      "matched_refusal": "input exceeds 1048576 bytes or invalid input"
+    },
+    {
+      "case": "wrong_covered_total",
+      "input_bytes": 19338,
+      "input_sha256": "1ba921e9d7f79d09e9bfe3778b44c32d3d5765526b0aa048656990c6b7f997bf",
+      "matched_refusal": "incorrect summary"
+    }
+  ]
+}
