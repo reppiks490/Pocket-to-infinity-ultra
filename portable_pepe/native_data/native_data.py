@@ -1,9 +1,11 @@
-"""Seventy-one local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Seventy-three local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "anchored_tag_index.py": "867817eba151d882fc1b96491f62c75a116d65a6eb42012cd6de40f957f017eb",
+ "booklet_sheet_plan.py": "1b2ca8adf1c54b85adebe89cc75708f44cdb259cf3ea0d37426afb5291474c3b",
  "contributor_order_compare.py": "be1625ae2b2f1d912122c93205417b7e3cd1ebb30590c81a4c90a574c2fc0d59",
  "silent_cue_lanes.py": "9ce23e8f2b80b513095eab9a839c3e77736d17aad9517f768d37e8c1bbc42695",
  "interval_depth_ledger.py": "9c6132721778cf11f5620a1401d04a96a5f5ec1161b8b8aa154e818fad7c93c9",
@@ -80,6 +82,8 @@ def verify_sources():
    raise ValueError("Reviewed source mismatch")
 verify_sources()
 sys.path.insert(0,str(HERE))
+from anchored_tag_index import index as tag_index
+from booklet_sheet_plan import plan as booklet_plan
 from contributor_order_compare import compare as abstract_order
 from silent_cue_lanes import pack as silent_lanes
 from interval_depth_ledger import total as interval_depth
@@ -272,6 +276,8 @@ abstract_id={"type":"string","maxLength":64}
 abstract_claim=obj({"work":abstract_id,"source":abstract_id,"scope":{"type":"string","enum":["complete","partial","unknown"]},"contributors":{"type":["array","null"],"items":abstract_id,"maxItems":128}})
 lane_cue=obj({"id":{"type":"string","maxLength":48},"start":{"type":"integer","minimum":0,"maximum":1000000},"end":{"type":"integer","minimum":1,"maximum":1000000},"text":{"type":"string","maxLength":1024}})
 depth_interval=obj({"id":{"type":"string","maxLength":48},"series":{"type":"string","maxLength":48},"start":{"type":"integer","minimum":0,"maximum":31536000},"end":{"type":"integer","minimum":1,"maximum":31536000},"unit":{"type":"string","enum":["mm","in"]},"depth":{"type":["string","null"],"maxLength":16}})
+tag_anchor=obj({"tag":{"type":"string","maxLength":64},"start":{"type":"integer","minimum":0,"maximum":8192},"end":{"type":"integer","minimum":1,"maximum":8192},"quote":{"type":"string","maxLength":256}})
+anchored_note=obj({"id":{"type":"string","maxLength":48},"text":{"type":"string","maxLength":8192},"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"tags":array(tag_anchor,0,64)})
 OPS={
  "math.rational_dot_exact":(rational_dot,"Compute an exact bounded fraction dot product.",obj({"left":array(fraction,1,32),"right":array(fraction,1,32)})),
  "data.header_paths":(header_paths,"Preserve literal multi-row header paths and explicit horizontal carry.",obj({"headers":array(array(label,1,64),1,4),"policy":policy})),
@@ -344,6 +350,8 @@ OPS={
  "research.abstract_order_compare":(abstract_order,"Compare two supplied abstract ordered label claims; no identity inference or factual attribution.",obj({"left":abstract_claim,"right":abstract_claim})),
  "media.silent_cue_lanes":(silent_lanes,"Place supplied original silent cue metadata in minimal nonoverlapping lanes; timing CSV only.",obj({"duration_frames":{"type":"integer","minimum":1,"maximum":1000000},"cues":array(lane_cue,0,512)})),
  "science.observed_interval_depth":(interval_depth,"Sum supplied nonoverlapping observed depth intervals, explicit mm/in units; no extrapolation or prediction.",obj({"start_second":{"type":"integer","minimum":0,"maximum":31536000},"end_second":{"type":"integer","minimum":1,"maximum":31536000},"series":{"type":"string","maxLength":48},"intervals":array(depth_interval,0,1024)})),
+ "text.literal_anchored_tag_index":(tag_index,"Index caller-labeled literal source anchors and note-level cooccurrences; no fact, relationship or identity inference.",obj({"notes":array(anchored_note,1,64)})),
+ "doc.logical_booklet_sheet_plan":(booklet_plan,"Create an original logical left-bound booklet placement plan with editable CSV and static HTML; no physical print settings.",obj({"title":{"type":"string","maxLength":120},"pages":{"type":"integer","minimum":1,"maximum":256}})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -376,7 +384,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"16.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"17.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
