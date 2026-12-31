@@ -1,0 +1,222 @@
+{
+  "target_commit": "daefae5d82e2f06337748607a132e0c2f0482b16",
+  "target_sha256": {
+    "rational_dot.py": "b305c0806021a2cdd4475d291d9ed995fb951d62b6ec14a6ffd93dc3b689b58b",
+    "transform_ops.py": "ef53599d016f5d69e022fc9fdac60b392c03f22578c01de7b0b0424a8008d0b0"
+  },
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "scope": "explicit fixed arithmetic only, no workbook spreadsheet formula or external references",
+  "cases": [
+    {
+      "id": "decimal-cancellation",
+      "args": {
+        "left": [
+          [
+            "1",
+            "10"
+          ],
+          [
+            "-1",
+            "50"
+          ]
+        ],
+        "right": [
+          [
+            "1",
+            "5"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "expected_exact": "0",
+      "actual_exact": "0",
+      "approximate": 3.469446951953614e-18,
+      "approximate_error": 3.469446951953614e-18,
+      "pass_": true,
+      "grade": "exact result plus approximate comparison within stated tolerance"
+    },
+    {
+      "id": "high-magnitude-cancellation",
+      "args": {
+        "left": [
+          [
+            "1000000000",
+            "1"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "-1000000000",
+            "1"
+          ]
+        ],
+        "right": [
+          [
+            "999",
+            "1"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "999",
+            "1"
+          ]
+        ]
+      },
+      "expected_exact": "1/9",
+      "actual_exact": "1/9",
+      "approximate": 0.1111111111111111,
+      "approximate_error": -6.1679056923619804e-18,
+      "pass_": true,
+      "grade": "exact result plus approximate comparison within stated tolerance"
+    },
+    {
+      "id": "decimal-range-total",
+      "args": {
+        "left": [
+          [
+            "1",
+            "10"
+          ],
+          [
+            "1",
+            "5"
+          ]
+        ],
+        "right": [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "3",
+            "1"
+          ]
+        ]
+      },
+      "expected_exact": "9/10",
+      "actual_exact": "9/10",
+      "approximate": 0.9000000000000001,
+      "approximate_error": 1.3322676295501878e-16,
+      "pass_": true,
+      "grade": "exact result plus approximate comparison within stated tolerance"
+    },
+    {
+      "id": "alternating-signed-fractions",
+      "args": {
+        "left": [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "-1",
+            "7"
+          ],
+          [
+            "5",
+            "12"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        "right": [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "7",
+            "1"
+          ],
+          [
+            "3",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "expected_exact": "3/2",
+      "actual_exact": "3/2",
+      "approximate": 1.5,
+      "approximate_error": 0.0,
+      "pass_": true,
+      "grade": "exact result plus approximate comparison within stated tolerance"
+    },
+    {
+      "id": "intermediate-cap",
+      "args": {
+        "left": [
+          [
+            "1000000000",
+            "1"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "-1000000000",
+            "1"
+          ]
+        ],
+        "right": [
+          [
+            "1000",
+            "1"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "1000",
+            "1"
+          ]
+        ]
+      },
+      "expected": {
+        "exact": "1/9",
+        "approximate_prefix": "refused"
+      },
+      "actual": {
+        "exact": "1/9",
+        "approximate_prefix": "refused"
+      },
+      "pass_": true
+    },
+    {
+      "id": "blank-versus-zero",
+      "expected": {
+        "exact": "refused",
+        "approximate": [
+          null,
+          0
+        ],
+        "missing_inputs": 1
+      },
+      "actual": {
+        "exact": "refused",
+        "approximate": [
+          null,
+          0
+        ],
+        "missing_inputs": 1
+      },
+      "pass_": true
+    }
+  ],
+  "passed": 6
+}
