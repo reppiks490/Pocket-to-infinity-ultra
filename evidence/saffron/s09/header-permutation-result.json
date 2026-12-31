@@ -1,0 +1,427 @@
+{
+  "target_commit": "36ab10fd9e1c04e8a3b5ade9fed0b5331030b442",
+  "target_sha256": "2c0f0b943398fe84d2c56123bae88be3df39efab2dfdc8db8b965b2e7d0783e0",
+  "header_commit": "a95d82db1019157b0c17f49c13caba6b03be8b21",
+  "header_sha256": "3d8a9b182db840bece2240f8c8b07a8a83847724746d896d8d59bd4dab0d9e3f",
+  "python": "3.12.16",
+  "cases": [
+    {
+      "id": "literal",
+      "args": {
+        "headers": [
+          [
+            "G",
+            null,
+            "H",
+            null,
+            "",
+            null
+          ],
+          [
+            "x",
+            "x",
+            "x",
+            "y",
+            "x",
+            "y"
+          ]
+        ],
+        "rows": [
+          [
+            null,
+            false,
+            0,
+            -0.0,
+            "\u00e9",
+            "e\u0301"
+          ]
+        ],
+        "order": [
+          3,
+          1,
+          0,
+          5,
+          2,
+          4
+        ],
+        "policy": "literal"
+      },
+      "expected": {
+        "raw_moved": [
+          [
+            null,
+            null,
+            "G",
+            null,
+            "H",
+            ""
+          ],
+          [
+            "y",
+            "x",
+            "x",
+            "y",
+            "x",
+            "x"
+          ]
+        ],
+        "data_moved": [
+          [
+            -0.0,
+            false,
+            null,
+            "e\u0301",
+            0,
+            "\u00e9"
+          ]
+        ],
+        "inverse": [
+          2,
+          1,
+          4,
+          0,
+          5,
+          3
+        ],
+        "resolved_then_reordered": [
+          [
+            null,
+            null,
+            "G",
+            null,
+            "H",
+            ""
+          ],
+          [
+            "y",
+            "x",
+            "x",
+            "y",
+            "x",
+            "x"
+          ]
+        ],
+        "reordered_then_resolved": [
+          [
+            null,
+            null,
+            "G",
+            null,
+            "H",
+            ""
+          ],
+          [
+            "y",
+            "x",
+            "x",
+            "y",
+            "x",
+            "x"
+          ]
+        ],
+        "raw_roundtrip": true,
+        "data_roundtrip": true
+      },
+      "actual": {
+        "raw_moved": [
+          [
+            null,
+            null,
+            "G",
+            null,
+            "H",
+            ""
+          ],
+          [
+            "y",
+            "x",
+            "x",
+            "y",
+            "x",
+            "x"
+          ]
+        ],
+        "data_moved": [
+          [
+            -0.0,
+            false,
+            null,
+            "e\u0301",
+            0,
+            "\u00e9"
+          ]
+        ],
+        "inverse": [
+          2,
+          1,
+          4,
+          0,
+          5,
+          3
+        ],
+        "resolved_then_reordered": [
+          [
+            null,
+            null,
+            "G",
+            null,
+            "H",
+            ""
+          ],
+          [
+            "y",
+            "x",
+            "x",
+            "y",
+            "x",
+            "x"
+          ]
+        ],
+        "reordered_then_resolved": [
+          [
+            null,
+            null,
+            "G",
+            null,
+            "H",
+            ""
+          ],
+          [
+            "y",
+            "x",
+            "x",
+            "y",
+            "x",
+            "x"
+          ]
+        ],
+        "raw_roundtrip": true,
+        "data_roundtrip": true
+      },
+      "pass_": true
+    },
+    {
+      "id": "carry_horizontal_missing",
+      "args": {
+        "headers": [
+          [
+            "G",
+            null,
+            "H",
+            null,
+            "",
+            null
+          ],
+          [
+            "x",
+            "x",
+            "x",
+            "y",
+            "x",
+            "y"
+          ]
+        ],
+        "rows": [
+          [
+            null,
+            false,
+            0,
+            -0.0,
+            "\u00e9",
+            "e\u0301"
+          ]
+        ],
+        "order": [
+          3,
+          1,
+          0,
+          5,
+          2,
+          4
+        ],
+        "policy": "carry_horizontal_missing"
+      },
+      "expected": {
+        "raw_moved": [
+          [
+            null,
+            null,
+            "G",
+            null,
+            "H",
+            ""
+          ],
+          [
+            "y",
+            "x",
+            "x",
+            "y",
+            "x",
+            "x"
+          ]
+        ],
+        "data_moved": [
+          [
+            -0.0,
+            false,
+            null,
+            "e\u0301",
+            0,
+            "\u00e9"
+          ]
+        ],
+        "inverse": [
+          2,
+          1,
+          4,
+          0,
+          5,
+          3
+        ],
+        "resolved_then_reordered": [
+          [
+            "H",
+            "G",
+            "G",
+            "",
+            "H",
+            ""
+          ],
+          [
+            "y",
+            "x",
+            "x",
+            "y",
+            "x",
+            "x"
+          ]
+        ],
+        "reordered_then_resolved": [
+          [
+            null,
+            null,
+            "G",
+            "G",
+            "H",
+            ""
+          ],
+          [
+            "y",
+            "x",
+            "x",
+            "y",
+            "x",
+            "x"
+          ]
+        ],
+        "raw_roundtrip": true,
+        "data_roundtrip": true
+      },
+      "actual": {
+        "raw_moved": [
+          [
+            null,
+            null,
+            "G",
+            null,
+            "H",
+            ""
+          ],
+          [
+            "y",
+            "x",
+            "x",
+            "y",
+            "x",
+            "x"
+          ]
+        ],
+        "data_moved": [
+          [
+            -0.0,
+            false,
+            null,
+            "e\u0301",
+            0,
+            "\u00e9"
+          ]
+        ],
+        "inverse": [
+          2,
+          1,
+          4,
+          0,
+          5,
+          3
+        ],
+        "resolved_then_reordered": [
+          [
+            "H",
+            "G",
+            "G",
+            "",
+            "H",
+            ""
+          ],
+          [
+            "y",
+            "x",
+            "x",
+            "y",
+            "x",
+            "x"
+          ]
+        ],
+        "reordered_then_resolved": [
+          [
+            null,
+            null,
+            "G",
+            "G",
+            "H",
+            ""
+          ],
+          [
+            "y",
+            "x",
+            "x",
+            "y",
+            "x",
+            "x"
+          ]
+        ],
+        "raw_roundtrip": true,
+        "data_roundtrip": true
+      },
+      "pass_": true
+    },
+    {
+      "id": "duplicate-position-refusal",
+      "args": {
+        "rows": [
+          [
+            null,
+            false,
+            0,
+            -0.0,
+            "\u00e9",
+            "e\u0301"
+          ]
+        ],
+        "order": [
+          0,
+          0,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "actual": "refused",
+      "expected": "refused",
+      "pass_": true
+    }
+  ],
+  "passed": 3,
+  "scope": "Actual isolated exact composition. Literal commute; horizontal carry does not commute with column permutation. Preserve original resolved position binding and raw original, not an implementation defect or permission to reorder source documents."
+}
