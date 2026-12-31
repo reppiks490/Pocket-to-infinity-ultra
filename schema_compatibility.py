@@ -39,6 +39,17 @@ def _witness(source,destination,kind,field):
         obj.pop(field,None)
     raw=json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False)
     src=check_wire(raw,source);dst=check_wire(raw,destination)
+    if src["reason"]=="INPUT_LIMIT":
+        # Retain the established witness on ordinary inputs. A valid schema
+        # near the byte bound can require shorter values to prove a break.
+        minimal={"integer":0,"number":0,"string":"","boolean":True}
+        obj={key:(None if value is None else minimal[source[key]["kind"]])
+             for key,value in obj.items()}
+        if (kind=="TYPE_NARROWED_OR_CHANGED" and source[field]["kind"]=="number"
+                and destination[field]["kind"]=="integer"):
+            obj[field]=0.5
+        raw=json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False)
+        src=check_wire(raw,source);dst=check_wire(raw,destination)
     _require(src["status"]=="SHAPE_CHECKED" and dst["status"]=="REFUSED","counterexample not independently established")
     return {"kind":kind,"field_sha256":_field_digest(field),
             "witness_sha256":src["wire_sha256"],"source_status":src["status"],
