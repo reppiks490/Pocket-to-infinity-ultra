@@ -19,6 +19,8 @@ MAX_FILE_BYTES=1024*1024
 MAX_FILES=64
 MAX_OPS=128
 HASH=re.compile(r"[0-9a-f]{64}\Z")
+IDENTIFIER=re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,63}\Z")
+SQL_TYPES={"INTEGER","TEXT","REAL","BLOB","NUMERIC",""}
 
 class RestoreRefusal(ValueError): pass
 
@@ -74,7 +76,8 @@ def _inventory(value):
     return value
 
 def _plan(base,delta,manifest):
-    require(type(manifest) is dict and set(manifest)=={"scope","base_sha256","delta_sha256","base_files","operations","final_files","sqlite_paths"}
+    fields={"scope","base_sha256","delta_sha256","base_files","operations","final_files","sqlite_paths"}
+    require(type(manifest) is dict and set(manifest) in (fields,fields|{"sqlite_contracts"})
             and manifest["scope"]=="synthetic_fixture","fixture manifest required")
     expected_base=_inventory(manifest["base_files"])
     expected_final=_inventory(manifest["final_files"])
@@ -110,16 +113,59 @@ def _plan(base,delta,manifest):
     sqlite_paths=manifest["sqlite_paths"]
     require(type(sqlite_paths) is list and len(sqlite_paths)<=MAX_FILES and all(safe_path(p) in files for p in sqlite_paths)
             and len(set(sqlite_paths))==len(sqlite_paths),"invalid SQLite check scope")
+    _validate_sqlite_contracts(manifest)
     return files
 
+def _identifier(value):
+    return type(value) is str and IDENTIFIER.fullmatch(value) is not None
+
+def _validate_sqlite_contracts(manifest):
+    contracts=manifest.get("sqlite_contracts",{})
+    require(type(contracts) is dict and set(contracts)<=set(manifest["sqlite_paths"]),
+            "SQLite schema contract outside checked scope")
+    for tables in contracts.values():
+        require(type(tables) is list and 0<len(tables)<=32,"bounded SQLite table contracts required")
+        seen=set()
+        for table in tables:
+            require(type(table) is dict and set(table)=={"table","columns","rows"} and _identifier(table["table"])
+                    and table["table"] not in seen and type(table["rows"]) is int and 0<=table["rows"]<=1000000,
+                    "invalid SQLite table contract")
+            seen.add(table["table"])
+            columns=table["columns"]
+            require(type(columns) is list and 0<len(columns)<=64,"bounded SQLite columns required")
+            names=set()
+            for c in columns:
+                require(type(c) is dict and set(c)=={"name","type","notnull","pk"} and _identifier(c["name"])
+                        and c["name"] not in names and type(c["type"]) is str and c["type"] in SQL_TYPES
+                        and type(c["notnull"]) is bool and type(c["pk"]) is int and 0<=c["pk"]<=64,
+                        "invalid SQLite column contract")
+                names.add(c["name"])
+    return contracts
+
+def _check_schema(db,tables):
+    for table in tables:
+        name=table["table"]
+        require(db.execute("SELECT type FROM pragma_table_list WHERE schema='main' AND name=?",(name,)).fetchone()==("table",),
+                "ordinary fixture table required")
+        actual=[]
+        for column,kind,notnull,pk,hidden in db.execute('SELECT name,type,"notnull",pk,hidden FROM pragma_table_xinfo(?) ORDER BY cid',(name,)):
+            require(hidden==0,"hidden SQLite column not covered")
+            actual.append({"name":column,"type":kind,"notnull":bool(notnull),"pk":pk})
+        require(actual==table["columns"],"SQLite fixture schema mismatch")
+        # Names were restricted to simple ASCII identifiers before staging.
+        count=db.execute('SELECT count(*) FROM "'+name+'"').fetchone()[0]
+        require(count==table["rows"],"SQLite fixture row count mismatch")
+
 def _verify_staged(stage,manifest):
-    observed={}
+    observed={};directories=set()
+    expected_dirs={str(parent) for name in manifest["final_files"] for parent in PurePosixPath(name).parents if str(parent)!="."}
     for p in stage.rglob("*"):
         require(not p.is_symlink(),"unexpected stage link")
-        if p.is_dir():continue
+        if p.is_dir():
+            directories.add(p.relative_to(stage).as_posix());continue
         require(p.is_file() and p.stat().st_size<=MAX_FILE_BYTES,"unexpected staged file")
         observed[p.relative_to(stage).as_posix()]=sha(p.read_bytes())
-    require(observed==manifest["final_files"],"staged bytes differ from final inventory")
+    require(observed==manifest["final_files"] and directories==expected_dirs,"staged file/directory inventory mismatch")
     for name in manifest["sqlite_paths"]:
         path=stage/name
         require(not any(Path(str(path)+s).exists() for s in ("-wal","-shm","-journal")),"SQLite sidecar present")
@@ -130,6 +176,7 @@ def _verify_staged(stage,manifest):
                 budget=iter(range(1000))
                 db.set_progress_handler(lambda:next(budget,None) is None,10000)
                 require(db.execute("PRAGMA integrity_check(1)").fetchall()==[("ok",)],"SQLite integrity failure")
+                _check_schema(db,manifest.get("sqlite_contracts",{}).get(name,[]))
         except sqlite3.Error:
             raise RestoreRefusal("SQLite fixture check failed") from None
         require(sha(path.read_bytes())==observed[name],"SQLite stage changed")
@@ -153,6 +200,7 @@ def restore_fixture(base,delta,manifest,destination):
         stage=None
         return {"status":"SYNTHETIC_RESTORE_VERIFIED","actual_archive_verified":False,
                 "final_files":len(files),"sqlite_integrity_checks":len(manifest["sqlite_paths"]),
+                "sqlite_schema_contract_checks":sum(len(tables) for tables in manifest.get("sqlite_contracts",{}).values()),
                 "scope":"single_writer_synthetic_uncompressed_tar"}
     except (OSError,RuntimeError):
         raise RestoreRefusal("fixture publication unavailable") from None
