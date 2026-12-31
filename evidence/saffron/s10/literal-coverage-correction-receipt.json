@@ -1,0 +1,111 @@
+{
+  "NFC_mutant_count": 7,
+  "assignment_days": 25,
+  "compact_sha256": "1d5affe8c04aa0c3e58388b2c68a2ed6d0d8aa180b63e62c728115f49b65148f",
+  "corrected_compactor_refusal": "Invalid input: span ID reappears after its interval ended",
+  "covered_days": 10,
+  "csv_sha256": "b6cc7f010b3ef22627122d4be79f63597f0686370d0162821d942864831d3e2c",
+  "edited_receipt_digest_matches_original_input": true,
+  "edited_receipt_equals_original": false,
+  "expected_label_totals": {
+    " A ": 2,
+    "001": 2,
+    "Cafe\u0301": 4,
+    "Caf\u00e9": 3,
+    "\u0627\u0644\u0639\u0631\u0628\u064a\u0629": 4,
+    "\u6771\u4eac": 2,
+    "\ud83d\udc69\u200d\ud83d\udd2c": 4,
+    "\ud83d\ude42": 4
+  },
+  "grade": "actual isolated direct source CLI",
+  "input": {
+    "end": "2024-03-07",
+    "spans": [
+      {
+        "end": "2024-02-29",
+        "id": "Caf\u00e9",
+        "start": "2024-02-26"
+      },
+      {
+        "end": "2024-03-02",
+        "id": "Cafe\u0301",
+        "start": "2024-02-27"
+      },
+      {
+        "end": "2024-03-01",
+        "id": "\u6771\u4eac",
+        "start": "2024-02-28"
+      },
+      {
+        "end": "2024-03-04",
+        "id": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+        "start": "2024-02-29"
+      },
+      {
+        "end": "2024-03-05",
+        "id": "\ud83d\ude42",
+        "start": "2024-03-01"
+      },
+      {
+        "end": "2024-03-06",
+        "id": "\ud83d\udc69\u200d\ud83d\udd2c",
+        "start": "2024-03-02"
+      },
+      {
+        "end": "2024-03-05",
+        "id": " A ",
+        "start": "2024-03-03"
+      },
+      {
+        "end": "2024-03-07",
+        "id": "001",
+        "start": "2024-03-05"
+      }
+    ],
+    "start": "2024-02-26"
+  },
+  "label_totals": {
+    " A ": 2,
+    "001": 2,
+    "Cafe\u0301": 4,
+    "Caf\u00e9": 3,
+    "\u0627\u0644\u0639\u0631\u0628\u064a\u0629": 4,
+    "\u6771\u4eac": 2,
+    "\ud83d\udc69\u200d\ud83d\udd2c": 4,
+    "\ud83d\ude42": 4
+  },
+  "limitations": "Code points are not grapheme clusters. Edited CSV remains an editable typed representation; preserved digest is not authentication. No formula execution, installed host or deployment.",
+  "literal_identity_count": 8,
+  "mean_assignments_per_day": "5/2",
+  "original_sha256": "037bbbcbf8356668bfc34f8c73eab59225075da5519841506118dd196e5d2ac6",
+  "overlap_days": 8,
+  "raw_sha256": "9515de38eb0e8632545dc392c31bc8dad7b494b969cbc5af643c40756fbf37ee",
+  "restored_sha256": "037bbbcbf8356668bfc34f8c73eab59225075da5519841506118dd196e5d2ac6",
+  "schema": "saffron-literal-coverage-correction-v1",
+  "source_refs": {
+    "compact_coverage.py": {
+      "path": "portable_saffron/s09/compact_coverage/compact_coverage.py",
+      "ref": "03e7e7186122b420fb2a1ac7dd8b4d3d0124de5c"
+    },
+    "coverage.py": {
+      "path": "portable_pepe/native_data/saffron_date_coverage.py",
+      "ref": "68e2d01c6b83d4d72a7ea6c371ce943fd99c47b9"
+    },
+    "coverage_csv.py": {
+      "path": "portable_saffron/s08/coverage_csv/coverage_csv.py",
+      "ref": "58ea95902739390b0bbc2acfbcc325ce1ee2631c"
+    },
+    "coverage_import.py": {
+      "path": "portable_saffron/s09/coverage_import/coverage_import.py",
+      "ref": "d2032523cb5e8d9c377c10bda9e4092ddcd00c17"
+    }
+  },
+  "source_sha256": {
+    "compact_coverage.py": "52fc08148fcca1fe0781ab932ed87ab58879754e44c5d693f681823f80c7768a",
+    "coverage.py": "d476233348d4c4e22bbf628dd996d4a884751cba8e8a9da0412c630af6b5bc0d",
+    "coverage_csv.py": "4de3fbb380b93dc8efb27ed762ff0064a803e5902c3f6607262f6f1450d63e60",
+    "coverage_import.py": "b4676e9505881e87c060fb2d32f4a9fc516a2f6f971c3197d33531e1de18bf23"
+  },
+  "unicode_version": "15.0.0",
+  "worksheet_sha256": "6991147c534054fe917e249cf4e282e50c8ad848096169ef52f6ec0d8c93b732"
+}
