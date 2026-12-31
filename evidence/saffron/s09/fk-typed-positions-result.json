@@ -1,0 +1,1081 @@
+{
+  "grade": "actual isolated",
+  "source": {
+    "path": "portable_pepe/native_data/foreign_key_audit.py",
+    "ref": "daaab1b702d461363525f704d2b4dc624ab259f4",
+    "sha256": "38e610a730148306577e502015fc400eda5f2a4f2f3d9e866e4a22c81e3fbc17"
+  },
+  "python": "3.12.16",
+  "command": "python3 -B verify-fk-typed-positions.py > fk-typed-positions-result.json",
+  "cases": [
+    {
+      "id": "typed-composite-and-signed-zero",
+      "input": {
+        "parents": [
+          {
+            "id": true,
+            "group": "x"
+          },
+          {
+            "id": 1,
+            "group": "x"
+          },
+          {
+            "id": 1.0,
+            "group": "x"
+          },
+          {
+            "id": "1",
+            "group": "x"
+          },
+          {
+            "id": 0.0,
+            "group": "x"
+          },
+          {
+            "id": -0.0,
+            "group": "x"
+          },
+          {
+            "id": "",
+            "group": "x"
+          },
+          {
+            "id": "",
+            "group": "x"
+          },
+          {
+            "id": null
+          },
+          {
+            "group": "x",
+            "id": null
+          }
+        ],
+        "children": [
+          {
+            "k": true,
+            "g": "x"
+          },
+          {
+            "k": 1,
+            "g": "x"
+          },
+          {
+            "k": 1.0,
+            "g": "x"
+          },
+          {
+            "k": "1",
+            "g": "x"
+          },
+          {
+            "k": 0.0,
+            "g": "x"
+          },
+          {
+            "k": -0.0,
+            "g": "x"
+          },
+          {
+            "k": "",
+            "g": "x"
+          },
+          {
+            "k": 0,
+            "g": "x"
+          },
+          {
+            "k": null
+          },
+          {
+            "k": null,
+            "g": "x"
+          },
+          {
+            "g": "x"
+          },
+          {
+            "k": 1,
+            "g": "y"
+          }
+        ],
+        "parent_keys": [
+          "id",
+          "group"
+        ],
+        "child_keys": [
+          "k",
+          "g"
+        ]
+      },
+      "expected": {
+        "parent_keys": [
+          "id",
+          "group"
+        ],
+        "child_keys": [
+          "k",
+          "g"
+        ],
+        "parents": [
+          {
+            "index": 0,
+            "status": "unique"
+          },
+          {
+            "index": 1,
+            "status": "unique"
+          },
+          {
+            "index": 2,
+            "status": "unique"
+          },
+          {
+            "index": 3,
+            "status": "unique"
+          },
+          {
+            "index": 4,
+            "status": "unique"
+          },
+          {
+            "index": 5,
+            "status": "unique"
+          },
+          {
+            "index": 6,
+            "status": "duplicate",
+            "group_id": 0
+          },
+          {
+            "index": 7,
+            "status": "duplicate",
+            "group_id": 0
+          },
+          {
+            "index": 8,
+            "status": "absent",
+            "absent_positions": [
+              1
+            ],
+            "null_positions": [
+              0
+            ]
+          },
+          {
+            "index": 9,
+            "status": "null",
+            "absent_positions": [],
+            "null_positions": [
+              0
+            ]
+          }
+        ],
+        "children": [
+          {
+            "index": 0,
+            "status": "valid",
+            "parent_index": 0
+          },
+          {
+            "index": 1,
+            "status": "valid",
+            "parent_index": 1
+          },
+          {
+            "index": 2,
+            "status": "valid",
+            "parent_index": 2
+          },
+          {
+            "index": 3,
+            "status": "valid",
+            "parent_index": 3
+          },
+          {
+            "index": 4,
+            "status": "valid",
+            "parent_index": 4
+          },
+          {
+            "index": 5,
+            "status": "valid",
+            "parent_index": 5
+          },
+          {
+            "index": 6,
+            "status": "ambiguous",
+            "group_id": 0
+          },
+          {
+            "index": 7,
+            "status": "orphan"
+          },
+          {
+            "index": 8,
+            "status": "absent",
+            "absent_positions": [
+              1
+            ],
+            "null_positions": [
+              0
+            ]
+          },
+          {
+            "index": 9,
+            "status": "null",
+            "absent_positions": [],
+            "null_positions": [
+              0
+            ]
+          },
+          {
+            "index": 10,
+            "status": "absent",
+            "absent_positions": [
+              0
+            ],
+            "null_positions": []
+          },
+          {
+            "index": 11,
+            "status": "orphan"
+          }
+        ],
+        "duplicate_parent_groups": [
+          {
+            "group_id": 0,
+            "parent_indices": [
+              6,
+              7
+            ]
+          }
+        ],
+        "counts": {
+          "parents": {
+            "input": 10,
+            "unique": 6,
+            "duplicate": 2,
+            "absent": 1,
+            "null": 1
+          },
+          "children": {
+            "input": 12,
+            "valid": 6,
+            "ambiguous": 1,
+            "orphan": 2,
+            "absent": 2,
+            "null": 1
+          }
+        }
+      },
+      "actual": {
+        "parent_keys": [
+          "id",
+          "group"
+        ],
+        "child_keys": [
+          "k",
+          "g"
+        ],
+        "parents": [
+          {
+            "index": 0,
+            "status": "unique"
+          },
+          {
+            "index": 1,
+            "status": "unique"
+          },
+          {
+            "index": 2,
+            "status": "unique"
+          },
+          {
+            "index": 3,
+            "status": "unique"
+          },
+          {
+            "index": 4,
+            "status": "unique"
+          },
+          {
+            "index": 5,
+            "status": "unique"
+          },
+          {
+            "index": 6,
+            "status": "duplicate",
+            "group_id": 0
+          },
+          {
+            "index": 7,
+            "status": "duplicate",
+            "group_id": 0
+          },
+          {
+            "index": 8,
+            "status": "absent",
+            "absent_positions": [
+              1
+            ],
+            "null_positions": [
+              0
+            ]
+          },
+          {
+            "index": 9,
+            "status": "null",
+            "absent_positions": [],
+            "null_positions": [
+              0
+            ]
+          }
+        ],
+        "children": [
+          {
+            "index": 0,
+            "status": "valid",
+            "parent_index": 0
+          },
+          {
+            "index": 1,
+            "status": "valid",
+            "parent_index": 1
+          },
+          {
+            "index": 2,
+            "status": "valid",
+            "parent_index": 2
+          },
+          {
+            "index": 3,
+            "status": "valid",
+            "parent_index": 3
+          },
+          {
+            "index": 4,
+            "status": "valid",
+            "parent_index": 4
+          },
+          {
+            "index": 5,
+            "status": "valid",
+            "parent_index": 5
+          },
+          {
+            "index": 6,
+            "status": "ambiguous",
+            "group_id": 0
+          },
+          {
+            "index": 7,
+            "status": "orphan"
+          },
+          {
+            "index": 8,
+            "status": "absent",
+            "absent_positions": [
+              1
+            ],
+            "null_positions": [
+              0
+            ]
+          },
+          {
+            "index": 9,
+            "status": "null",
+            "absent_positions": [],
+            "null_positions": [
+              0
+            ]
+          },
+          {
+            "index": 10,
+            "status": "absent",
+            "absent_positions": [
+              0
+            ],
+            "null_positions": []
+          },
+          {
+            "index": 11,
+            "status": "orphan"
+          }
+        ],
+        "duplicate_parent_groups": [
+          {
+            "group_id": 0,
+            "parent_indices": [
+              6,
+              7
+            ]
+          }
+        ],
+        "counts": {
+          "parents": {
+            "input": 10,
+            "unique": 6,
+            "duplicate": 2,
+            "absent": 1,
+            "null": 1
+          },
+          "children": {
+            "input": 12,
+            "valid": 6,
+            "ambiguous": 1,
+            "orphan": 2,
+            "absent": 2,
+            "null": 1
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ordered-key-positions-preserved",
+      "input": {
+        "parents": [
+          {
+            "id": true,
+            "group": "x"
+          },
+          {
+            "id": 1,
+            "group": "x"
+          },
+          {
+            "id": 1.0,
+            "group": "x"
+          },
+          {
+            "id": "1",
+            "group": "x"
+          },
+          {
+            "id": 0.0,
+            "group": "x"
+          },
+          {
+            "id": -0.0,
+            "group": "x"
+          },
+          {
+            "id": "",
+            "group": "x"
+          },
+          {
+            "id": "",
+            "group": "x"
+          },
+          {
+            "id": null
+          },
+          {
+            "group": "x",
+            "id": null
+          }
+        ],
+        "children": [
+          {
+            "k": true,
+            "g": "x"
+          },
+          {
+            "k": 1,
+            "g": "x"
+          },
+          {
+            "k": 1.0,
+            "g": "x"
+          },
+          {
+            "k": "1",
+            "g": "x"
+          },
+          {
+            "k": 0.0,
+            "g": "x"
+          },
+          {
+            "k": -0.0,
+            "g": "x"
+          },
+          {
+            "k": "",
+            "g": "x"
+          },
+          {
+            "k": 0,
+            "g": "x"
+          },
+          {
+            "k": null
+          },
+          {
+            "k": null,
+            "g": "x"
+          },
+          {
+            "g": "x"
+          },
+          {
+            "k": 1,
+            "g": "y"
+          }
+        ],
+        "parent_keys": [
+          "group",
+          "id"
+        ],
+        "child_keys": [
+          "g",
+          "k"
+        ]
+      },
+      "expected": {
+        "parent_keys": [
+          "group",
+          "id"
+        ],
+        "child_keys": [
+          "g",
+          "k"
+        ],
+        "parents": [
+          {
+            "index": 0,
+            "status": "unique"
+          },
+          {
+            "index": 1,
+            "status": "unique"
+          },
+          {
+            "index": 2,
+            "status": "unique"
+          },
+          {
+            "index": 3,
+            "status": "unique"
+          },
+          {
+            "index": 4,
+            "status": "unique"
+          },
+          {
+            "index": 5,
+            "status": "unique"
+          },
+          {
+            "index": 6,
+            "status": "duplicate",
+            "group_id": 0
+          },
+          {
+            "index": 7,
+            "status": "duplicate",
+            "group_id": 0
+          },
+          {
+            "index": 8,
+            "status": "absent",
+            "absent_positions": [
+              0
+            ],
+            "null_positions": [
+              1
+            ]
+          },
+          {
+            "index": 9,
+            "status": "null",
+            "absent_positions": [],
+            "null_positions": [
+              1
+            ]
+          }
+        ],
+        "children": [
+          {
+            "index": 0,
+            "status": "valid",
+            "parent_index": 0
+          },
+          {
+            "index": 1,
+            "status": "valid",
+            "parent_index": 1
+          },
+          {
+            "index": 2,
+            "status": "valid",
+            "parent_index": 2
+          },
+          {
+            "index": 3,
+            "status": "valid",
+            "parent_index": 3
+          },
+          {
+            "index": 4,
+            "status": "valid",
+            "parent_index": 4
+          },
+          {
+            "index": 5,
+            "status": "valid",
+            "parent_index": 5
+          },
+          {
+            "index": 6,
+            "status": "ambiguous",
+            "group_id": 0
+          },
+          {
+            "index": 7,
+            "status": "orphan"
+          },
+          {
+            "index": 8,
+            "status": "absent",
+            "absent_positions": [
+              0
+            ],
+            "null_positions": [
+              1
+            ]
+          },
+          {
+            "index": 9,
+            "status": "null",
+            "absent_positions": [],
+            "null_positions": [
+              1
+            ]
+          },
+          {
+            "index": 10,
+            "status": "absent",
+            "absent_positions": [
+              1
+            ],
+            "null_positions": []
+          },
+          {
+            "index": 11,
+            "status": "orphan"
+          }
+        ],
+        "duplicate_parent_groups": [
+          {
+            "group_id": 0,
+            "parent_indices": [
+              6,
+              7
+            ]
+          }
+        ],
+        "counts": {
+          "parents": {
+            "input": 10,
+            "unique": 6,
+            "duplicate": 2,
+            "absent": 1,
+            "null": 1
+          },
+          "children": {
+            "input": 12,
+            "valid": 6,
+            "ambiguous": 1,
+            "orphan": 2,
+            "absent": 2,
+            "null": 1
+          }
+        }
+      },
+      "actual": {
+        "parent_keys": [
+          "group",
+          "id"
+        ],
+        "child_keys": [
+          "g",
+          "k"
+        ],
+        "parents": [
+          {
+            "index": 0,
+            "status": "unique"
+          },
+          {
+            "index": 1,
+            "status": "unique"
+          },
+          {
+            "index": 2,
+            "status": "unique"
+          },
+          {
+            "index": 3,
+            "status": "unique"
+          },
+          {
+            "index": 4,
+            "status": "unique"
+          },
+          {
+            "index": 5,
+            "status": "unique"
+          },
+          {
+            "index": 6,
+            "status": "duplicate",
+            "group_id": 0
+          },
+          {
+            "index": 7,
+            "status": "duplicate",
+            "group_id": 0
+          },
+          {
+            "index": 8,
+            "status": "absent",
+            "absent_positions": [
+              0
+            ],
+            "null_positions": [
+              1
+            ]
+          },
+          {
+            "index": 9,
+            "status": "null",
+            "absent_positions": [],
+            "null_positions": [
+              1
+            ]
+          }
+        ],
+        "children": [
+          {
+            "index": 0,
+            "status": "valid",
+            "parent_index": 0
+          },
+          {
+            "index": 1,
+            "status": "valid",
+            "parent_index": 1
+          },
+          {
+            "index": 2,
+            "status": "valid",
+            "parent_index": 2
+          },
+          {
+            "index": 3,
+            "status": "valid",
+            "parent_index": 3
+          },
+          {
+            "index": 4,
+            "status": "valid",
+            "parent_index": 4
+          },
+          {
+            "index": 5,
+            "status": "valid",
+            "parent_index": 5
+          },
+          {
+            "index": 6,
+            "status": "ambiguous",
+            "group_id": 0
+          },
+          {
+            "index": 7,
+            "status": "orphan"
+          },
+          {
+            "index": 8,
+            "status": "absent",
+            "absent_positions": [
+              0
+            ],
+            "null_positions": [
+              1
+            ]
+          },
+          {
+            "index": 9,
+            "status": "null",
+            "absent_positions": [],
+            "null_positions": [
+              1
+            ]
+          },
+          {
+            "index": 10,
+            "status": "absent",
+            "absent_positions": [
+              1
+            ],
+            "null_positions": []
+          },
+          {
+            "index": 11,
+            "status": "orphan"
+          }
+        ],
+        "duplicate_parent_groups": [
+          {
+            "group_id": 0,
+            "parent_indices": [
+              6,
+              7
+            ]
+          }
+        ],
+        "counts": {
+          "parents": {
+            "input": 10,
+            "unique": 6,
+            "duplicate": 2,
+            "absent": 1,
+            "null": 1
+          },
+          "children": {
+            "input": 12,
+            "valid": 6,
+            "ambiguous": 1,
+            "orphan": 2,
+            "absent": 2,
+            "null": 1
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "repeated-key-field",
+      "input": {
+        "parents": [
+          {
+            "id": true,
+            "group": "x"
+          },
+          {
+            "id": 1,
+            "group": "x"
+          },
+          {
+            "id": 1.0,
+            "group": "x"
+          },
+          {
+            "id": "1",
+            "group": "x"
+          },
+          {
+            "id": 0.0,
+            "group": "x"
+          },
+          {
+            "id": -0.0,
+            "group": "x"
+          },
+          {
+            "id": "",
+            "group": "x"
+          },
+          {
+            "id": "",
+            "group": "x"
+          },
+          {
+            "id": null
+          },
+          {
+            "group": "x",
+            "id": null
+          }
+        ],
+        "children": [
+          {
+            "k": true,
+            "g": "x"
+          },
+          {
+            "k": 1,
+            "g": "x"
+          },
+          {
+            "k": 1.0,
+            "g": "x"
+          },
+          {
+            "k": "1",
+            "g": "x"
+          },
+          {
+            "k": 0.0,
+            "g": "x"
+          },
+          {
+            "k": -0.0,
+            "g": "x"
+          },
+          {
+            "k": "",
+            "g": "x"
+          },
+          {
+            "k": 0,
+            "g": "x"
+          },
+          {
+            "k": null
+          },
+          {
+            "k": null,
+            "g": "x"
+          },
+          {
+            "g": "x"
+          },
+          {
+            "k": 1,
+            "g": "y"
+          }
+        ],
+        "parent_keys": [
+          "id",
+          "id"
+        ],
+        "child_keys": [
+          "k",
+          "g"
+        ]
+      },
+      "expected": "Repeated key field.",
+      "actual": "Repeated key field.",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "ignored-payload-not-scalar",
+      "input": {
+        "parents": [
+          {
+            "id": true,
+            "group": "x"
+          },
+          {
+            "id": 1,
+            "group": "x"
+          },
+          {
+            "id": 1.0,
+            "group": "x"
+          },
+          {
+            "id": "1",
+            "group": "x"
+          },
+          {
+            "id": 0.0,
+            "group": "x"
+          },
+          {
+            "id": -0.0,
+            "group": "x"
+          },
+          {
+            "id": "",
+            "group": "x"
+          },
+          {
+            "id": "",
+            "group": "x"
+          },
+          {
+            "id": null
+          },
+          {
+            "group": "x",
+            "id": null
+          }
+        ],
+        "children": [
+          {
+            "k": true,
+            "g": "x",
+            "extra": []
+          },
+          {
+            "k": 1,
+            "g": "x"
+          },
+          {
+            "k": 1.0,
+            "g": "x"
+          },
+          {
+            "k": "1",
+            "g": "x"
+          },
+          {
+            "k": 0.0,
+            "g": "x"
+          },
+          {
+            "k": -0.0,
+            "g": "x"
+          },
+          {
+            "k": "",
+            "g": "x"
+          },
+          {
+            "k": 0,
+            "g": "x"
+          },
+          {
+            "k": null
+          },
+          {
+            "k": null,
+            "g": "x"
+          },
+          {
+            "g": "x"
+          },
+          {
+            "k": 1,
+            "g": "y"
+          }
+        ],
+        "parent_keys": [
+          "id",
+          "group"
+        ],
+        "child_keys": [
+          "k",
+          "g"
+        ]
+      },
+      "expected": "Expected a portable JSON scalar.",
+      "actual": "Expected a portable JSON scalar.",
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "positive": 2,
+    "refusals": 2
+  },
+  "negative_control": "incorrect signed-zero parent index detected",
+  "limits": "Synthetic exact typed keys, no join, database or deployed schema migration."
+}
