@@ -1,4 +1,4 @@
-# Pocket native data kit v20
+# Pocket native data kit v21
 
 ## Prior v3 baseline
 
@@ -75,3 +75,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v20 — paired data admission
 82 fixed local methods. All 80 v19 descriptors preserved exactly. Before comparing supplied paired measurements, diagnose missing IDs, missing values, null, empty, whitespace, wrong types, malformed decimals, precision loss and out-of-range values. A companion emits typed inert CSV with exact digest and independently re-exports to verify the summary. No raw text values returned by those two methods; no source authority or automatic import. Exact source PR611 and PR615, independent review PR617 and PR630. Input and encoded result bounded, not truncated. No new dependencies or installed host claims. Public Galaxy v73 remains independently staged; v20 is separate and not published on the Home Screen.
+
+## Native v21 — roadmap observation and typed CSV
+84 fixed local methods; all 82 v20 descriptors preserved exactly. Compare caller-reported effort to a date-only project model using exact task IDs, distinct missing/null/invalid/zero/positive values, and owner-label group totals. Export a typed inert CSV with canonical digest and literal labels; no actual calendar, owner identity, forecast, physical office invocation or automatic action. Reviewed source PR626 and PR629, independent review PR644 and PR656. No new dependencies or host activation claim. Public Galaxy v73 remains separately staged and awaits approval.

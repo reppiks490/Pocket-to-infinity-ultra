@@ -1,9 +1,11 @@
-"""Eighty-two local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Eighty-four local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "roadmap_observation.py": "bdaca2cf7c902d1601dafd4c8abea093085a4745c38ddd54c399de84bd315979",
+ "roadmap_csv.py": "97bd419493ab8f5943647d84634e371915c40cfd1204a1fd791f4338fb66a034",
  "study_admission.py": "dd6d868df9968be2e4c0155089565efda4ffca70cd400d244f597cc567c37f6b",
  "admission_csv.py": "2aefa734f47e6e076bee32bd1b5471458e0fa6f61b580b36e066bc1651dd7fdf",
 
@@ -96,6 +98,8 @@ def verify_sources():
    raise ValueError("Reviewed source mismatch")
 verify_sources()
 sys.path.insert(0,str(HERE))
+from roadmap_observation import observe as roadmap_observe
+from roadmap_csv import export_csv as roadmap_csv_export, verify_csv as roadmap_csv_verify
 from study_admission import inspect_runs as admission_inspect
 from admission_csv import export_csv as admission_export, verify_csv as admission_verify
 from booklet_coverage import cover as booklet_cover
@@ -177,6 +181,12 @@ from direct_adapters import rational_influence as rational_inf_eval, capacity_wo
 def bounded_coverage_result(r):
  if len(emit(r).encode("utf8"))>524288:raise ValueError("Coverage result exceeds 512 KiB encoded JSON bound")
  return r
+def study_roadmap_observation(a):return bounded_coverage_result(roadmap_observe(a))
+def study_roadmap_csv(a):
+ out=roadmap_csv_export(a);raw=out.encode("utf8")
+ if len(raw)>524288:raise ValueError("Roadmap CSV exceeds 512 KiB")
+ if not roadmap_csv_verify(a,out):raise ValueError("Roadmap CSV not exact")
+ return bounded_coverage_result({"csv":out,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"scope":"Typed caller-reported effort only, not elapsed time, completion or actual calendar."})
 def study_admission(a):return bounded_coverage_result(admission_inspect(a))
 def study_admission_csv(a):
  out=admission_export(a);raw=out.encode("utf8")
@@ -414,6 +424,8 @@ OPS={
  "doc.logical_booklet_coverage":(booklet_coverage,"Annotate a logical booklet sheet plan with exact supplied text digests, missing, null, empty, whitespace and original-page coverage; not physical PDF or print.",obj({"title":{"type":"string","maxLength":120},"pages":{"type":"integer","minimum":1,"maximum":256},"records":array(obj({"page":{"type":"integer","minimum":1,"maximum":256},"text":{"type":["string","null"],"maxLength":8192},"sha256":{"type":["string","null"],"maxLength":64}}),0,256)})),
  "study.paired_run_admission":(study_admission,"Preflight caller-supplied measurement records by exact ID, distinguishing absent, null, malformed, precision loss and valid; no automatic import.",study_obj({"before":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"value":{}},("value",)),0,500),"after":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"value":{}},("value",)),0,500)})),
  "data.paired_run_admission_csv":(study_admission_csv,"Generate an inert exact typed CSV of the paired-run admission diagnostic, with content hashes only and a bounded result.",study_obj({"before":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"value":{}},("value",)),0,500),"after":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"value":{}},("value",)),0,500)})),
+ "study.roadmap_observation":(study_roadmap_observation,"Compare caller-reported effort to a bounded date-only model, preserve absent, null, invalid, zero and positive values; not an actual schedule or owner identity.",study_obj({"plan":study_plan_schema,"observations":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,24}$"},"reported_days":{}},("reported_days",)),0,40)})),
+ "data.roadmap_observation_csv":(study_roadmap_csv,"Export an inert typed CSV summary of caller-reported roadmap effort, explicit unknowns and exact digest.",study_obj({"plan":study_plan_schema,"observations":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,24}$"},"reported_days":{}},("reported_days",)),0,40)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -446,7 +458,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"20.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"21.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
