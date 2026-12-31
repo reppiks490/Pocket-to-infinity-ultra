@@ -1,0 +1,66 @@
+"""Exercise actual CLI and stdio in a clean directory; synthetic data only."""
+import json, pathlib, random, subprocess, sys, tempfile
+from fractions import Fraction
+HERE=pathlib.Path(__file__).resolve().parent
+SCRIPT=HERE/"native_data.py"
+CMD=[sys.executable,"-I","-B",str(SCRIPT)]
+def run(mode,name=None,args=None):
+ cmd=CMD+[mode]+([name] if name is not None else [])
+ return subprocess.run(cmd,input=json.dumps(args,ensure_ascii=True).encode() if args is not None else b"",capture_output=True,timeout=10,cwd=work)
+def call_cli(name,args):
+ p=run("call",name,args);assert p.returncode==0,p.stderr
+ return json.loads(p.stdout)
+def get_rpc(p,i,method,params=None):
+ q={"jsonrpc":"2.0","id":i,"method":method}
+ if params is not None:q["params"]=params
+ p.stdin.write(json.dumps(q,ensure_ascii=True)+"\n");p.stdin.flush()
+ r=json.loads(p.stdout.readline());assert r["id"]==i
+ return r
+def local(p,i,name,args):
+ r=get_rpc(p,i,"tools/call",{"name":name,"arguments":args})
+ assert "result" in r,r
+ return json.loads(r["result"]["content"][0]["text"])
+with tempfile.TemporaryDirectory() as work:
+ names={x["name"] for x in json.loads(run("list").stdout)}
+ assert names=={"math.rational_dot_exact","data.header_paths","data.restore_headers","data.observed_schema_drift"}
+ positive=0;negative=0
+ cases=[("math.rational_dot_exact",{"left":[["1","3"],["2","5"]],"right":[["3","4"],["5","2"]]}),
+ ("data.header_paths",{"headers":[["é",None,"e\u0301","",None],["Q1","Q1","Q2","Q3","Q4"]],"policy":"carry_horizontal_missing"}),
+ ("data.observed_schema_drift",{"before":[{"x":None},{"x":1},{}],"after":[{"x":"1"},{"x":False}]})]
+ with subprocess.Popen(CMD+["mcp"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding="utf-8",cwd=work) as p:
+  assert get_rpc(p,1,"initialize",{"protocolVersion":"2025-06-18"})["result"]["serverInfo"]["name"]=="pocket-native-data"
+  assert {x["name"] for x in get_rpc(p,2,"tools/list")["result"]["tools"]}==names
+  for i,(n,a) in enumerate(cases,3):
+   value=call_cli(n,a);assert local(p,i,n,a)==value;positive+=1
+   if n=="math.rational_dot_exact":assert (value["numerator"],value["denominator"])==("5","4")
+   elif n=="data.header_paths":
+    assert value["columns"][1]["effective"][0]=="é" and value["columns"][4]["effective"][0]==""
+    assert value["columns"][2]["raw"][0]=="e\u0301"
+    assert call_cli("data.restore_headers",value)==a==local(p,7,"data.restore_headers",value);positive+=1
+    forged=json.loads(json.dumps(value));forged["columns"][1]["effective"][0]="e\u0301"
+   else:
+    x=value["fields"][0];assert x["before"]["null"]==1 and x["before"]["absent"]==1 and x["after"]["types"]=={"boolean":1,"string":1}
+  rng=random.Random(123)
+  for i in range(100):
+   left=[(rng.randint(-100,100),rng.randint(1,100)) for _ in range(4)]
+   right=[(rng.randint(-100,100),rng.randint(1,100)) for _ in range(4)]
+   a={"left":[list(map(str,x)) for x in left],"right":[list(map(str,x)) for x in right]}
+   expected=sum((Fraction(*x)*Fraction(*y) for x,y in zip(left,right)),Fraction(0))
+   found=local(p,20+i,"math.rational_dot_exact",a)
+   assert (found["numerator"],found["denominator"])==(str(expected.numerator),str(expected.denominator));positive+=1
+  for i,(name,args) in enumerate([
+   ("not_a_tool",{}),("math.rational_dot_exact",{"left":[["1","0"]],"right":[["1","2"]]}),
+   ("math.rational_dot_exact",{"left":[["01","2"]],"right":[["1","2"]]}),
+   ("data.header_paths",{"headers":[["A"],["B","C"]],"policy":"literal"}),
+   ("data.header_paths",{"headers":[["a\nb"]],"policy":"literal"}),
+   ("data.restore_headers",forged),("data.observed_schema_drift",{"before":[{"x":[1]}],"after":[]}),
+   ("data.observed_schema_drift",{"before":[{"x":2**53}],"after":[]}),
+   ("data.observed_schema_drift",{"before":[],"after":[],"extra":True})],130):
+   assert get_rpc(p,i,"tools/call",{"name":name,"arguments":args})["error"]["code"]==-32602
+   assert run("call",name,args).returncode!=0
+   negative+=1
+  p.stdin.write('{"jsonrpc":"2.0","id":201,"method":"tools/list","method":"ping"}\n');p.stdin.flush()
+  assert json.loads(p.stdout.readline())["error"]["code"]==-32700;negative+=1
+  assert get_rpc(p,202,"unknown")["error"]["code"]==-32601;negative+=1
+  p.stdin.close();assert p.wait(timeout=10)==0
+ print(json.dumps({"four_fixed_native_methods":len(names),"cli_mcp_positive_cases":positive,"negative_cases":negative,"runtime":sys.version.split()[0],"no_dependencies":True}))
