@@ -1,0 +1,33 @@
+{
+  "fixture": "Synthetic small office supplies list",
+  "exact_sum": {
+    "input": [
+      "12.00",
+      "8.00",
+      "4.25",
+      "6.50"
+    ],
+    "sum": "30.75",
+    "scale": 2,
+    "result_sha256": "e90dd96e34d2adf19c0d1785e8a031088e743bdb2023359efa43b25fa76881bd"
+  },
+  "artifact": {
+    "route": "doc.delimited_file",
+    "result_sha256": "93f01400006d7f37bfae62f763471e1dafced97e682774ce24f075913734aa67",
+    "file_name": "table.csv",
+    "bytes": 180,
+    "sha256": "a7ef920d064111db44176909504de118df6de4239f27805a3dcabbb29b17cf13",
+    "delimiter": "semicolon",
+    "bom": true
+  },
+  "independent_checks": {
+    "rows_with_header": 6,
+    "columns": 4,
+    "exact_minor_unit_total": 3075,
+    "unicode_and_quoted_delimiter_preserved": true,
+    "null_as_empty": true,
+    "boolean_as_text": true,
+    "ragged_row_plan_refused_before_dispatch": true
+  },
+  "scope": "Literal CSV, not typed spreadsheet workbook. No file write or external spreadsheet service. No new route count."
+}
