@@ -1,0 +1,728 @@
+{
+  "grade": "actual isolated",
+  "sources": [
+    {
+      "path": "portable_lattice/l01/chunks/schema_chunks.py",
+      "ref": "ec562e958b05f5a725c9f79b121d44c0d2d59327",
+      "sha256": "4fd7bdf641bca135d95235c4807465bbf8b4789409f3fd7b265084d0fb98d2f7"
+    },
+    {
+      "path": "portable_lattice/l01/schema_drift.py",
+      "ref": "ec562e958b05f5a725c9f79b121d44c0d2d59327",
+      "sha256": "ca63076b3b09a6a0e0fe85d10c600b98fdab8ab2a2e96d3d9003de3be02bd4a9"
+    }
+  ],
+  "python": "3.12.16",
+  "command": "python3 -B verify-typed-schema-composition.py > typed-schema-composition-result.json",
+  "cases": [
+    {
+      "id": "uneven-snapshots-disjoint-field-names",
+      "input": [
+        [
+          "one",
+          [
+            {
+              "a": true,
+              "é": null
+            },
+            {
+              "a": 1
+            }
+          ],
+          [
+            {
+              "a": 1.0,
+              "é": ""
+            }
+          ]
+        ],
+        [
+          "two",
+          [
+            {}
+          ],
+          [
+            {
+              "a": null
+            },
+            {
+              "a": false
+            },
+            {}
+          ]
+        ],
+        [
+          "empty",
+          [],
+          []
+        ]
+      ],
+      "expected": {
+        "result": {
+          "schema": "pocket.lattice.l01.observed_schema_drift.v1",
+          "observation_only": true,
+          "rows_before": 3,
+          "rows_after": 4,
+          "comparison_available": true,
+          "fields": [
+            {
+              "field": "a",
+              "before": {
+                "present": 2,
+                "absent": 1,
+                "null": 0,
+                "types": {
+                  "boolean": 1,
+                  "integer": 1
+                },
+                "required_observed": false
+              },
+              "after": {
+                "present": 3,
+                "absent": 1,
+                "null": 1,
+                "types": {
+                  "boolean": 1,
+                  "real": 1
+                },
+                "required_observed": false
+              },
+              "presence_change": "observed_on_both_sides",
+              "types_added": [
+                "real"
+              ],
+              "types_removed": [
+                "integer"
+              ],
+              "absent_rate_change": "decreased",
+              "null_rate_change": "increased"
+            },
+            {
+              "field": "é",
+              "before": {
+                "present": 0,
+                "absent": 3,
+                "null": 0,
+                "types": {},
+                "required_observed": false
+              },
+              "after": {
+                "present": 1,
+                "absent": 3,
+                "null": 0,
+                "types": {
+                  "string": 1
+                },
+                "required_observed": false
+              },
+              "presence_change": "introduced",
+              "types_added": [
+                "string"
+              ],
+              "types_removed": [],
+              "absent_rate_change": "decreased",
+              "null_rate_change": "unchanged"
+            },
+            {
+              "field": "é",
+              "before": {
+                "present": 1,
+                "absent": 2,
+                "null": 1,
+                "types": {},
+                "required_observed": false
+              },
+              "after": {
+                "present": 0,
+                "absent": 4,
+                "null": 0,
+                "types": {},
+                "required_observed": false
+              },
+              "presence_change": "removed",
+              "types_added": [],
+              "types_removed": [],
+              "absent_rate_change": "increased",
+              "null_rate_change": "decreased"
+            }
+          ]
+        },
+        "authority_flags": {
+          "disjointness_verified": false,
+          "source_completeness_verified": false,
+          "receipt_authenticity_verified": false
+        }
+      },
+      "actual": {
+        "result": {
+          "schema": "pocket.lattice.l01.observed_schema_drift.v1",
+          "observation_only": true,
+          "rows_before": 3,
+          "rows_after": 4,
+          "comparison_available": true,
+          "fields": [
+            {
+              "field": "a",
+              "before": {
+                "present": 2,
+                "absent": 1,
+                "null": 0,
+                "types": {
+                  "boolean": 1,
+                  "integer": 1
+                },
+                "required_observed": false
+              },
+              "after": {
+                "present": 3,
+                "absent": 1,
+                "null": 1,
+                "types": {
+                  "boolean": 1,
+                  "real": 1
+                },
+                "required_observed": false
+              },
+              "presence_change": "observed_on_both_sides",
+              "types_added": [
+                "real"
+              ],
+              "types_removed": [
+                "integer"
+              ],
+              "absent_rate_change": "decreased",
+              "null_rate_change": "increased"
+            },
+            {
+              "field": "é",
+              "before": {
+                "present": 0,
+                "absent": 3,
+                "null": 0,
+                "types": {},
+                "required_observed": false
+              },
+              "after": {
+                "present": 1,
+                "absent": 3,
+                "null": 0,
+                "types": {
+                  "string": 1
+                },
+                "required_observed": false
+              },
+              "presence_change": "introduced",
+              "types_added": [
+                "string"
+              ],
+              "types_removed": [],
+              "absent_rate_change": "decreased",
+              "null_rate_change": "unchanged"
+            },
+            {
+              "field": "é",
+              "before": {
+                "present": 1,
+                "absent": 2,
+                "null": 1,
+                "types": {},
+                "required_observed": false
+              },
+              "after": {
+                "present": 0,
+                "absent": 4,
+                "null": 0,
+                "types": {},
+                "required_observed": false
+              },
+              "presence_change": "removed",
+              "types_added": [],
+              "types_removed": [],
+              "absent_rate_change": "increased",
+              "null_rate_change": "decreased"
+            }
+          ]
+        },
+        "authority_flags": {
+          "disjointness_verified": false,
+          "source_completeness_verified": false,
+          "receipt_authenticity_verified": false
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "independent-partition-and-order",
+      "input": [
+        [
+          "tail",
+          [
+            {
+              "a": 1
+            },
+            {}
+          ],
+          [
+            {
+              "a": false
+            },
+            {}
+          ]
+        ],
+        [
+          "head",
+          [
+            {
+              "a": true,
+              "é": null
+            }
+          ],
+          [
+            {
+              "a": 1.0,
+              "é": ""
+            },
+            {
+              "a": null
+            }
+          ]
+        ]
+      ],
+      "expected": {
+        "result": {
+          "schema": "pocket.lattice.l01.observed_schema_drift.v1",
+          "observation_only": true,
+          "rows_before": 3,
+          "rows_after": 4,
+          "comparison_available": true,
+          "fields": [
+            {
+              "field": "a",
+              "before": {
+                "present": 2,
+                "absent": 1,
+                "null": 0,
+                "types": {
+                  "boolean": 1,
+                  "integer": 1
+                },
+                "required_observed": false
+              },
+              "after": {
+                "present": 3,
+                "absent": 1,
+                "null": 1,
+                "types": {
+                  "boolean": 1,
+                  "real": 1
+                },
+                "required_observed": false
+              },
+              "presence_change": "observed_on_both_sides",
+              "types_added": [
+                "real"
+              ],
+              "types_removed": [
+                "integer"
+              ],
+              "absent_rate_change": "decreased",
+              "null_rate_change": "increased"
+            },
+            {
+              "field": "é",
+              "before": {
+                "present": 0,
+                "absent": 3,
+                "null": 0,
+                "types": {},
+                "required_observed": false
+              },
+              "after": {
+                "present": 1,
+                "absent": 3,
+                "null": 0,
+                "types": {
+                  "string": 1
+                },
+                "required_observed": false
+              },
+              "presence_change": "introduced",
+              "types_added": [
+                "string"
+              ],
+              "types_removed": [],
+              "absent_rate_change": "decreased",
+              "null_rate_change": "unchanged"
+            },
+            {
+              "field": "é",
+              "before": {
+                "present": 1,
+                "absent": 2,
+                "null": 1,
+                "types": {},
+                "required_observed": false
+              },
+              "after": {
+                "present": 0,
+                "absent": 4,
+                "null": 0,
+                "types": {},
+                "required_observed": false
+              },
+              "presence_change": "removed",
+              "types_added": [],
+              "types_removed": [],
+              "absent_rate_change": "increased",
+              "null_rate_change": "decreased"
+            }
+          ]
+        },
+        "authority_flags": {
+          "disjointness_verified": false,
+          "source_completeness_verified": false,
+          "receipt_authenticity_verified": false
+        }
+      },
+      "actual": {
+        "result": {
+          "schema": "pocket.lattice.l01.observed_schema_drift.v1",
+          "observation_only": true,
+          "rows_before": 3,
+          "rows_after": 4,
+          "comparison_available": true,
+          "fields": [
+            {
+              "field": "a",
+              "before": {
+                "present": 2,
+                "absent": 1,
+                "null": 0,
+                "types": {
+                  "boolean": 1,
+                  "integer": 1
+                },
+                "required_observed": false
+              },
+              "after": {
+                "present": 3,
+                "absent": 1,
+                "null": 1,
+                "types": {
+                  "boolean": 1,
+                  "real": 1
+                },
+                "required_observed": false
+              },
+              "presence_change": "observed_on_both_sides",
+              "types_added": [
+                "real"
+              ],
+              "types_removed": [
+                "integer"
+              ],
+              "absent_rate_change": "decreased",
+              "null_rate_change": "increased"
+            },
+            {
+              "field": "é",
+              "before": {
+                "present": 0,
+                "absent": 3,
+                "null": 0,
+                "types": {},
+                "required_observed": false
+              },
+              "after": {
+                "present": 1,
+                "absent": 3,
+                "null": 0,
+                "types": {
+                  "string": 1
+                },
+                "required_observed": false
+              },
+              "presence_change": "introduced",
+              "types_added": [
+                "string"
+              ],
+              "types_removed": [],
+              "absent_rate_change": "decreased",
+              "null_rate_change": "unchanged"
+            },
+            {
+              "field": "é",
+              "before": {
+                "present": 1,
+                "absent": 2,
+                "null": 1,
+                "types": {},
+                "required_observed": false
+              },
+              "after": {
+                "present": 0,
+                "absent": 4,
+                "null": 0,
+                "types": {},
+                "required_observed": false
+              },
+              "presence_change": "removed",
+              "types_added": [],
+              "types_removed": [],
+              "absent_rate_change": "increased",
+              "null_rate_change": "decreased"
+            }
+          ]
+        },
+        "authority_flags": {
+          "disjointness_verified": false,
+          "source_completeness_verified": false,
+          "receipt_authenticity_verified": false
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "missing-declared-chunk",
+      "input": {
+        "ids": [
+          "one",
+          "empty"
+        ],
+        "receipts": [
+          {
+            "schema": "pocket.lattice.l01-b.chunk.v1",
+            "chunk_id": "one",
+            "input_sha256": "5b10c29c9971e69bf8e257254adbd399f59e4f4811be4aa89c4315a5e0ed6ad0",
+            "rows_before": 3,
+            "rows_after": 4,
+            "fields": [
+              {
+                "field": "a",
+                "before": {
+                  "present": 2,
+                  "absent": 1,
+                  "null": 0,
+                  "types": {
+                    "boolean": 1,
+                    "integer": 1
+                  },
+                  "required_observed": false
+                },
+                "after": {
+                  "present": 3,
+                  "absent": 1,
+                  "null": 1,
+                  "types": {
+                    "boolean": 1,
+                    "real": 1
+                  },
+                  "required_observed": false
+                }
+              },
+              {
+                "field": "é",
+                "before": {
+                  "present": 0,
+                  "absent": 3,
+                  "null": 0,
+                  "types": {},
+                  "required_observed": false
+                },
+                "after": {
+                  "present": 1,
+                  "absent": 3,
+                  "null": 0,
+                  "types": {
+                    "string": 1
+                  },
+                  "required_observed": false
+                }
+              },
+              {
+                "field": "é",
+                "before": {
+                  "present": 1,
+                  "absent": 2,
+                  "null": 1,
+                  "types": {},
+                  "required_observed": false
+                },
+                "after": {
+                  "present": 0,
+                  "absent": 4,
+                  "null": 0,
+                  "types": {},
+                  "required_observed": false
+                }
+              }
+            ],
+            "receipt_sha256": "7f58cc4251922144872452452e5c9a356c569d9ffb72d2353a2e7635bbc114c3"
+          }
+        ]
+      },
+      "expected": "invalid chunk or receipt",
+      "actual": "invalid chunk or receipt",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "repeated-chunk",
+      "input": {
+        "ids": [
+          "one"
+        ],
+        "receipts": [
+          {
+            "schema": "pocket.lattice.l01-b.chunk.v1",
+            "chunk_id": "one",
+            "input_sha256": "5b10c29c9971e69bf8e257254adbd399f59e4f4811be4aa89c4315a5e0ed6ad0",
+            "rows_before": 3,
+            "rows_after": 4,
+            "fields": [
+              {
+                "field": "a",
+                "before": {
+                  "present": 2,
+                  "absent": 1,
+                  "null": 0,
+                  "types": {
+                    "boolean": 1,
+                    "integer": 1
+                  },
+                  "required_observed": false
+                },
+                "after": {
+                  "present": 3,
+                  "absent": 1,
+                  "null": 1,
+                  "types": {
+                    "boolean": 1,
+                    "real": 1
+                  },
+                  "required_observed": false
+                }
+              },
+              {
+                "field": "é",
+                "before": {
+                  "present": 0,
+                  "absent": 3,
+                  "null": 0,
+                  "types": {},
+                  "required_observed": false
+                },
+                "after": {
+                  "present": 1,
+                  "absent": 3,
+                  "null": 0,
+                  "types": {
+                    "string": 1
+                  },
+                  "required_observed": false
+                }
+              },
+              {
+                "field": "é",
+                "before": {
+                  "present": 1,
+                  "absent": 2,
+                  "null": 1,
+                  "types": {},
+                  "required_observed": false
+                },
+                "after": {
+                  "present": 0,
+                  "absent": 4,
+                  "null": 0,
+                  "types": {},
+                  "required_observed": false
+                }
+              }
+            ],
+            "receipt_sha256": "7f58cc4251922144872452452e5c9a356c569d9ffb72d2353a2e7635bbc114c3"
+          },
+          {
+            "schema": "pocket.lattice.l01-b.chunk.v1",
+            "chunk_id": "one",
+            "input_sha256": "5b10c29c9971e69bf8e257254adbd399f59e4f4811be4aa89c4315a5e0ed6ad0",
+            "rows_before": 3,
+            "rows_after": 4,
+            "fields": [
+              {
+                "field": "a",
+                "before": {
+                  "present": 2,
+                  "absent": 1,
+                  "null": 0,
+                  "types": {
+                    "boolean": 1,
+                    "integer": 1
+                  },
+                  "required_observed": false
+                },
+                "after": {
+                  "present": 3,
+                  "absent": 1,
+                  "null": 1,
+                  "types": {
+                    "boolean": 1,
+                    "real": 1
+                  },
+                  "required_observed": false
+                }
+              },
+              {
+                "field": "é",
+                "before": {
+                  "present": 0,
+                  "absent": 3,
+                  "null": 0,
+                  "types": {},
+                  "required_observed": false
+                },
+                "after": {
+                  "present": 1,
+                  "absent": 3,
+                  "null": 0,
+                  "types": {
+                    "string": 1
+                  },
+                  "required_observed": false
+                }
+              },
+              {
+                "field": "é",
+                "before": {
+                  "present": 1,
+                  "absent": 2,
+                  "null": 1,
+                  "types": {},
+                  "required_observed": false
+                },
+                "after": {
+                  "present": 0,
+                  "absent": 4,
+                  "null": 0,
+                  "types": {},
+                  "required_observed": false
+                }
+              }
+            ],
+            "receipt_sha256": "7f58cc4251922144872452452e5c9a356c569d9ffb72d2353a2e7635bbc114c3"
+          }
+        ]
+      },
+      "expected": "invalid chunk or receipt",
+      "actual": "invalid chunk or receipt",
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "positive": 2,
+    "refusals": 2
+  },
+  "negative_control": "boolean versus integer conflation detected",
+  "limits": "Synthetic observed field counts only, no raw value alignment, source completeness, disjointness, authenticity, or deployed migration."
+}
