@@ -1,0 +1,84 @@
+{
+  "coupled_request": {
+    "roster_ids": [
+      "private-complete",
+      "private-none",
+      "private-partial"
+    ],
+    "shared_unknown_ids": [
+      "private-partial"
+    ],
+    "waves": [
+      {
+        "records": [
+          {
+            "eligibility": "eligible",
+            "id": "private-complete",
+            "invited": true,
+            "response_status": "complete"
+          },
+          {
+            "eligibility": "eligible",
+            "id": "private-none",
+            "invited": true,
+            "response_status": "none"
+          },
+          {
+            "eligibility": "unknown",
+            "id": "private-partial",
+            "invited": true,
+            "response_status": "partial"
+          }
+        ],
+        "wave_id": "before"
+      },
+      {
+        "records": [
+          {
+            "eligibility": "eligible",
+            "id": "private-complete",
+            "invited": true,
+            "response_status": "complete"
+          },
+          {
+            "eligibility": "eligible",
+            "id": "private-none",
+            "invited": true,
+            "response_status": "none"
+          },
+          {
+            "eligibility": "unknown",
+            "id": "private-partial",
+            "invited": true,
+            "response_status": "partial"
+          }
+        ],
+        "wave_id": "after"
+      }
+    ]
+  },
+  "metrics": [
+    {
+      "constraints": [
+        {
+          "op": "==",
+          "target": "before_rate",
+          "value": "1/2"
+        }
+      ],
+      "metric": "eligible_complete",
+      "receipt_sha256": "a9242c358b636f9cac7cd0dd6c24962e67cb3eae9e68611bc2020b4a1b80484c"
+    },
+    {
+      "constraints": [
+        {
+          "op": "==",
+          "target": "after_rate",
+          "value": "2/3"
+        }
+      ],
+      "metric": "eligible_nonexcluded_recorded_response",
+      "receipt_sha256": "bcd1bd119ad62d719d035980abfc5cadaadc8ccc5aee2405f675c65599f62fec"
+    }
+  ]
+}
