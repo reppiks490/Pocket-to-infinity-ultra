@@ -1,0 +1,681 @@
+{
+  "targetCommit": "0514b5150bba9eefd13c2379d87964d62e39334a",
+  "targetBlob": "11c75c0eade0bfd8fb536732b2e9228624a47be2",
+  "python": "3.12.16",
+  "cases": [
+    {
+      "caseId": "leading-null-zero-gap",
+      "route": "table.group_running_sum",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "x"
+          ],
+          "rows": [
+            [
+              "A",
+              null
+            ],
+            [
+              "A",
+              0
+            ],
+            [
+              "A",
+              6
+            ],
+            [
+              "A",
+              null
+            ],
+            [
+              "A",
+              -6
+            ],
+            [
+              "A",
+              null
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "x",
+        "output": "out",
+        "missing": "skip"
+      },
+      "expected": [
+        null,
+        0,
+        6,
+        6,
+        0,
+        0
+      ],
+      "actual": [
+        null,
+        0.0,
+        6.0,
+        6.0,
+        0.0,
+        0.0
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "propagate-not-impute",
+      "route": "table.group_running_sum",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "x"
+          ],
+          "rows": [
+            [
+              "A",
+              null
+            ],
+            [
+              "A",
+              0
+            ],
+            [
+              "A",
+              6
+            ],
+            [
+              "A",
+              null
+            ],
+            [
+              "A",
+              -6
+            ],
+            [
+              "A",
+              null
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "x",
+        "output": "out",
+        "missing": "propagate"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "rolling-mean-denominator",
+      "route": "table.group_rolling_summary",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "x"
+          ],
+          "rows": [
+            [
+              "A",
+              null
+            ],
+            [
+              "A",
+              0
+            ],
+            [
+              "A",
+              6
+            ],
+            [
+              "A",
+              null
+            ],
+            [
+              "A",
+              -6
+            ],
+            [
+              "A",
+              null
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "x",
+        "output": "out",
+        "missing": "skip",
+        "window": 3,
+        "min_periods": 1,
+        "statistic": "mean"
+      },
+      "expected": [
+        null,
+        0,
+        3,
+        3,
+        0,
+        -6
+      ],
+      "actual": [
+        null,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        -6.0
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "rolling-min-periods",
+      "route": "table.group_rolling_summary",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "x"
+          ],
+          "rows": [
+            [
+              "A",
+              null
+            ],
+            [
+              "A",
+              0
+            ],
+            [
+              "A",
+              6
+            ],
+            [
+              "A",
+              null
+            ],
+            [
+              "A",
+              -6
+            ],
+            [
+              "A",
+              null
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "x",
+        "output": "out",
+        "missing": "skip",
+        "window": 3,
+        "min_periods": 2,
+        "statistic": "mean"
+      },
+      "expected": [
+        null,
+        null,
+        3,
+        3,
+        0,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        3.0,
+        3.0,
+        0.0,
+        null
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "rolling-propagate",
+      "route": "table.group_rolling_summary",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "x"
+          ],
+          "rows": [
+            [
+              "A",
+              null
+            ],
+            [
+              "A",
+              0
+            ],
+            [
+              "A",
+              6
+            ],
+            [
+              "A",
+              null
+            ],
+            [
+              "A",
+              -6
+            ],
+            [
+              "A",
+              null
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "x",
+        "output": "out",
+        "missing": "propagate",
+        "window": 3,
+        "min_periods": 1,
+        "statistic": "sum"
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "interleaved-groups",
+      "route": "table.group_running_sum",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "x"
+          ],
+          "rows": [
+            [
+              "A",
+              null
+            ],
+            [
+              "B",
+              4
+            ],
+            [
+              "A",
+              0
+            ],
+            [
+              "B",
+              null
+            ],
+            [
+              "A",
+              2
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "x",
+        "output": "out",
+        "missing": "skip"
+      },
+      "expected": [
+        null,
+        4,
+        0,
+        4,
+        2
+      ],
+      "actual": [
+        null,
+        4.0,
+        0.0,
+        4.0,
+        2.0
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "empty-text",
+      "route": "table.group_running_sum",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "x"
+          ],
+          "rows": [
+            [
+              "A",
+              ""
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "x",
+        "output": "out",
+        "missing": "skip"
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "bool-is-not-number",
+      "route": "table.group_running_sum",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "x"
+          ],
+          "rows": [
+            [
+              "A",
+              false
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "x",
+        "output": "out",
+        "missing": "skip"
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "nan-like-text",
+      "route": "table.group_running_sum",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "x"
+          ],
+          "rows": [
+            [
+              "A",
+              "NaN"
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "x",
+        "output": "out",
+        "missing": "skip"
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "missing-cell",
+      "route": "table.group_running_sum",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "x"
+          ],
+          "rows": [
+            [
+              "A"
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "x",
+        "output": "out",
+        "missing": "skip"
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "extra-cell",
+      "route": "table.group_running_sum",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "x"
+          ],
+          "rows": [
+            [
+              "A",
+              1,
+              2
+            ]
+          ]
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "x",
+        "output": "out",
+        "missing": "skip"
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "missing-measure-column",
+      "route": "table.group_running_sum",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "y"
+          ],
+          "rows": []
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "x",
+        "output": "out",
+        "missing": "skip"
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "no-rows",
+      "route": "table.group_running_sum",
+      "args": {
+        "table": {
+          "headers": [
+            "g",
+            "x"
+          ],
+          "rows": []
+        },
+        "group_by": [
+          "g"
+        ],
+        "measure": "x",
+        "output": "out",
+        "missing": "skip"
+      },
+      "expected": [],
+      "actual": [],
+      "result": "PASS"
+    },
+    {
+      "caseId": "null-vs-zero-denominator",
+      "route": "table.derive_numeric",
+      "args": {
+        "table": {
+          "headers": [
+            "x",
+            "y"
+          ],
+          "rows": [
+            [
+              null,
+              0
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        "left": "x",
+        "right": "y",
+        "op": "divide",
+        "output": "q",
+        "zero_division": "null"
+      },
+      "expected": {
+        "values": [
+          null,
+          0,
+          null,
+          1.5
+        ],
+        "missing_inputs": 1,
+        "zero_denominators": 1
+      },
+      "actual": {
+        "values": [
+          null,
+          0.0,
+          null,
+          1.5
+        ],
+        "missing_inputs": 1,
+        "zero_denominators": 1
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "zero-policy-refuse",
+      "route": "table.derive_numeric",
+      "args": {
+        "table": {
+          "headers": [
+            "x",
+            "y"
+          ],
+          "rows": [
+            [
+              null,
+              0
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        "left": "x",
+        "right": "y",
+        "op": "divide",
+        "output": "q",
+        "zero_division": "refuse"
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    }
+  ],
+  "pass": 8,
+  "refusals": 7,
+  "fail": 0,
+  "negativeControlDetected": true
+}
