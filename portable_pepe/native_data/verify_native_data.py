@@ -22,7 +22,7 @@ def local(p,i,name,args):
  return json.loads(r["result"]["content"][0]["text"])
 with tempfile.TemporaryDirectory() as work:
  names={x["name"] for x in json.loads(run("list").stdout)}
- assert names=={"math.rational_dot_exact","data.header_paths","data.restore_headers","data.observed_schema_drift","data.reorder_columns","text.glossary_concordance","media.silent_shot_cues","text.split_line_endings","text.restore_line_endings","data.typed_transpose","project.milestone_variance","math.integer_apportion","research.citation_order","science.degree_days","doc.plain_pages"}
+ assert names=={"math.rational_dot_exact","data.header_paths","data.restore_headers","data.observed_schema_drift","data.reorder_columns","text.glossary_concordance","media.silent_shot_cues","text.split_line_endings","text.restore_line_endings","data.typed_transpose","project.milestone_variance","math.integer_apportion","research.citation_order","science.degree_days","doc.plain_pages","data.scalar_runs_encode","data.scalar_runs_decode","math.rational_determinant","calendar.iso_week_convert","science.observed_rate_integral","text.definition_variants","data.literal_a1_range","chart.integer_histogram_svg","text.unicode_offsets"}
  positive=0;negative=0
  cases=[("math.rational_dot_exact",{"left":[["1","3"],["2","5"]],"right":[["3","4"],["5","2"]]}),
  ("data.header_paths",{"headers":[["é",None,"e\u0301","",None],["Q1","Q1","Q2","Q3","Q4"]],"policy":"carry_horizontal_missing"}),

@@ -1,4 +1,4 @@
-"""Fifteen local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Twenty-four local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, hashlib, json, pathlib, sys
@@ -17,6 +17,14 @@ PINS = {
  "citation_order.py": "fb58e0197b76a52400425103018ed6f4f5a7d9b16274d6aa1d529128461441b6",
  "degree_days.py": "705e5a97e9581c885d9ba2f44b35ed8f142151c89d1a0723adeeb2ee4d2b16cb",
  "plain_pages.py": "26a6d7d8cc439fb61af884e40de259979eaaff0e88020770d06407c52ae8d94d",
+ "scalar_runs.py": "a65eb07d82e7e8e1968ace1788d7df4254f51417772f0d217aa403caa8ad33ff",
+ "rational_determinant.py": "900adf5f0c7c363876ecdd037cdf63e9650c18632bb5603631d25d46b4b19404",
+ "iso_week_dates.py": "63d0a37abad85273892a3a1bbb9c24abe28a0f65561818a7711857b0eb6d0d5b",
+ "rate_integral.py": "f254a0a57584f2bbd41163b50653b1e94e794b731e4b73b2c4d7ea5fcf823ff2",
+ "definition_variants.py": "d3bf30a1b7e38439be9caed4ada988e1831607ca5d34f1e2a593fefa6289d918",
+ "literal_range.py": "a3cc4cc0adbd7862184668c05b0d63539aed2248b3a8e08a7a1166a78074b5e6",
+ "histogram_svg.py": "1d43fbe463cc641654314b577df8d54e5cded875ecd5ea3a1c1dd841019e4599",
+ "unicode_offsets.py": "65434675839fe72f3440e6151465a44bc48ece3ef735444ba5d6f871169d969c",
 }
 MAX = 1_048_576
 def verify_sources():
@@ -39,6 +47,20 @@ from integer_apportion import apportion
 from citation_order import order as citation_order
 from degree_days import compare as degree_days
 from plain_pages import paginate
+from scalar_runs import encode as runs_encode, decode as runs_decode
+from rational_determinant import determinant
+from iso_week_dates import convert as iso_week
+from rate_integral import integrate as rate_integral
+from definition_variants import variants
+from literal_range import select as literal_range
+from histogram_svg import chart as histogram
+from unicode_offsets import convert as unicode_offsets
+def scalar_encode(a):
+ if set(a)!={"values"}:raise ValueError("Invalid scalar values")
+ return runs_encode(a["values"])
+def scalar_decode(a):
+ if set(a)!={"length","runs"}:raise ValueError("Invalid scalar runs")
+ return runs_decode(a["length"],a["runs"])
 def split_lines(a):
  if set(a)!={"text"}:raise ValueError("Invalid line input")
  return split(a["text"])
@@ -88,6 +110,15 @@ OPS={
  "research.citation_order":(citation_order,"Number explicit caller-supplied citations by first occurrence.",obj({"records":array(bibrecord,1,256),"sections":array(bibsection,1,128)})),
  "science.degree_days":(degree_days,"Aggregate supplied daily min/max midpoint degree-days exactly.",obj({"base_millicelsius":temp,"days":array(day_record,1,366)})),
  "doc.plain_pages":(paginate,"Paginate supplied prewrapped plain text keeping headings with content.",obj({"lines_per_page":{"type":"integer","minimum":2,"maximum":120},"sections":array(plain_section,1,128)})),
+ "data.scalar_runs_encode":(scalar_encode,"Encode consecutive identical typed scalar values as canonical runs.",obj({"values":array(scalar,0,4096)})),
+ "data.scalar_runs_decode":(scalar_decode,"Restore bounded scalar values from canonical runs.",obj({"length":{"type":"integer","minimum":0,"maximum":4096},"runs":array(obj({"value":scalar,"count":{"type":"integer","minimum":1,"maximum":4096}}),0,4096)})),
+ "math.rational_determinant":(determinant,"Compute exact determinant of a square matrix of rational pairs.",obj({"matrix":array(array(fraction,1,8),1,8)})),
+ "calendar.iso_week_convert":(iso_week,"Convert a Gregorian date to ISO week date or the reverse.",{"type":"object","oneOf":[obj({"date":{"type":"string","maxLength":10}}),obj({"iso_year":{"type":"integer","minimum":1,"maximum":9999},"iso_week":{"type":"integer","minimum":1,"maximum":53},"iso_weekday":{"type":"integer","minimum":1,"maximum":7}})]}),
+ "science.observed_rate_integral":(rate_integral,"Integrate supplied nonnegative mL/s samples without extrapolating gaps.",obj({"max_gap_seconds":{"type":"integer","minimum":1,"maximum":86400},"samples":array(obj({"second":{"type":"integer","minimum":0,"maximum":31536000},"rate_ml_s":{"type":["integer","null"],"minimum":0,"maximum":1000000}}),2,1000)})),
+ "text.definition_variants":(variants,"Group exact caller-supplied literal definitions and source labels.",obj({"records":array(obj({"term":{"type":"string","maxLength":128},"definition":{"type":"string","maxLength":2048},"source_label":{"type":"string","maxLength":128}}),1,512)})),
+ "data.literal_a1_range":(literal_range,"Select an explicit rectangle of supplied literal typed cells.",obj({"rows":array(array(scalar,1,128),1,256),"start":{"type":"string","maxLength":5},"end":{"type":"string","maxLength":5}})),
+ "chart.integer_histogram_svg":(histogram,"Create exact integer counts and an editable labeled SVG histogram.",obj({"title":{"type":"string","maxLength":80},"minimum":{"type":"integer","minimum":-1000000,"maximum":1000000},"maximum":{"type":"integer","minimum":-1000000,"maximum":1000000},"bins":{"type":"integer","minimum":1,"maximum":24},"values":array({"type":"integer","minimum":-1000000000,"maximum":1000000000},0,4096)})),
+ "text.unicode_offsets":(unicode_offsets,"Translate exact Unicode scalar boundaries between codepoint, UTF-8 and UTF-16 units.",obj({"text":{"type":"string","maxLength":65536},"unit":{"type":"string","enum":["codepoint","utf8_byte","utf16_unit"]},"offsets":array({"type":"integer","minimum":0},0,4096)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -120,7 +151,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"3.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"4.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
