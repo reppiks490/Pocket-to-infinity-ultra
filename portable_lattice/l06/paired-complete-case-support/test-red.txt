@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_same_receipt_different_overlap (__main__.Test.test_same_receipt_different_overlap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l06/paired-complete-case-support/test_paired.py", line 29, in test_same_receipt_different_overlap
+    s=snap([dict(a=1,b=2),dict(a=1,b=None)]);a=self.check(bind(s,s,[pair(0,0),pair(1,1)]));b=self.check(bind(s,s,[pair(0,1),pair(1,0)]))
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l06/paired-complete-case-support/test_paired.py", line 16, in check
+    p=call(P/"paired_support.py",r);self.assertEqual(p.returncode,0,p.stderr);x=json.loads(p.stdout);q=r["stability_request"];fields=q["before"]["required_columns"]+r["selected_optional_columns"]
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"python: can't open file '<extracted-root>/portable_lattice/l06/paired-complete-case-support/paired_support.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.101s
+
+FAILED (failures=1)
