@@ -1,0 +1,103 @@
+{
+  "reviewed_at": "2026-12-31T11:26:00Z",
+  "status": "qualified evidence only",
+  "results": [
+    {
+      "pr": 369,
+      "head": "cea58d5b35bc32c295b34a48ff88697ceb90f249",
+      "files": [
+        {
+          "path": "evidence/saffron/s06/shared-calendar-century-result.json",
+          "sha": "cd7d2e883ef666b201669cb67aa3706b8d49c2fa"
+        },
+        {
+          "path": "verification/saffron/s06/verify-shared-calendar-century.py",
+          "sha": "65f0a674dc15630aa4f8ee2bdf1fa12a666de707"
+        }
+      ],
+      "cases": 7,
+      "byte_identical": true
+    },
+    {
+      "pr": 370,
+      "head": "8ea74bccdd5c408f3f52f625bc77c456b241501e",
+      "files": [
+        {
+          "path": "evidence/saffron/s08/shared-calendar-csv-result.json",
+          "sha": "279da9b726cbbcd287719a6dac4f345b2f6a00be"
+        },
+        {
+          "path": "verification/saffron/s08/verify-shared-calendar-csv.py",
+          "sha": "e0f241b37a6c80abea41c0ff7b39b27a56d601e7"
+        }
+      ],
+      "cases": 4,
+      "byte_identical": true
+    },
+    {
+      "pr": 374,
+      "head": "8a49be1b61d4a3d8b58146e2d9232a193b744290",
+      "files": [
+        {
+          "path": "evidence/saffron/s17/title-wrap-correction-result.json",
+          "sha": "5b5f4f84c6358a615c49bdb5744a1dc5feb22a0b"
+        },
+        {
+          "path": "verification/saffron/s17/verify-title-wrap-correction.py",
+          "sha": "5621f8d2d9687e6ce51e6e4c5ae7f850e8909b03"
+        }
+      ],
+      "cases": 3,
+      "byte_identical": true
+    },
+    {
+      "pr": 375,
+      "head": "91ea36f8dcb9c887566df34943cbb6dcb8bd0437",
+      "files": [
+        {
+          "path": "evidence/saffron/s18/calendar-node-oracle-result.json",
+          "sha": "748b3057745f0f96eb3c2ab07e5334b814ffaf0d"
+        },
+        {
+          "path": "verification/saffron/s18/verify-calendar-node-oracle.mjs",
+          "sha": "4614b509617714a39398ec3d337398de77d5df14"
+        }
+      ],
+      "cases": 7,
+      "byte_identical": true
+    }
+  ],
+  "supporting_blobs": [
+    {
+      "path": "portable_pepe/native_data/shared_workdays.py",
+      "ref": "64cee0bbf864a68bc83098841e2e5c7b6b606d55",
+      "sha": "16033915a5022af585249a6109f51f9a10878280"
+    },
+    {
+      "path": "portable_pepe/native_data/logical_pages_html.py",
+      "ref": "64cee0bbf864a68bc83098841e2e5c7b6b606d55",
+      "sha": "5b1f8b3817fd0a5c99f7958873a687a549b70455"
+    },
+    {
+      "path": "portable_pepe/p13/logical_title_wrap/logical_pages_html.py",
+      "ref": "82549d9527532f2acdafa3066f48830ff7c341e1",
+      "sha": "71d40e0720e8245f57b1f252cd2c22a33f2f733e"
+    },
+    {
+      "path": "evidence/saffron/s17/title-reflow-candidate-result.json",
+      "ref": "7d677c39f067c4e40586b0c231768877302ac317",
+      "sha": "f9b64a5b9229418848feb7b85f12d392c9593894"
+    }
+  ],
+  "commands": [
+    "python -B verify-shared-calendar-century.py",
+    "python -B verify-shared-calendar-csv.py",
+    "python -B verify-title-wrap-correction.py",
+    "node verify-calendar-node-oracle.mjs"
+  ],
+  "counts": {
+    "cases": 21,
+    "independent_node_reuses": 7
+  },
+  "limitations": "All 12 fetched blobs matched Git blob SHA1. Only inspected bounded offline calendar and static document code run. Node oracle repeats seven Python inputs; title correction confirms static rule, not viewport or print behavior. No new tool or external host activation."
+}
