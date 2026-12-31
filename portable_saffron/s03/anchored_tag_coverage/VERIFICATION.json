@@ -1,0 +1,34 @@
+{
+  "source_ref": "f7c329bbe1858bc518afecd6d069776a45f34a6d",
+  "original_ref": "91e00b78c2deaac60e03e36b4088b7af5492fc22",
+  "pins": [
+    {
+      "name": "tag_coverage.py",
+      "sha256": "ef88dc7010841ca71734f9613b09f9a21e980d4288f01ea9b416314d77b19f06"
+    },
+    {
+      "name": "anchored_tag_index.py",
+      "sha256": "867817eba151d882fc1b96491f62c75a116d65a6eb42012cd6de40f957f017eb"
+    },
+    {
+      "name": "test_tag_coverage.py",
+      "sha256": "2ab59cf8a7f5bb953ec883a1c99118f970becf48d68eaae0c6d71cff910291cf"
+    },
+    {
+      "name": "example.json",
+      "sha256": "5b2cd460e646ecf18af364e2dfd5782b4a2a4a10fb748f1087990142ebad755c"
+    },
+    {
+      "name": "example.expected.json",
+      "sha256": "40a261253f8ccd7a2c6886228565ffb9deb907277531c776a908135a655973f6"
+    }
+  ],
+  "runtime": "Python 3.12.16",
+  "red": "2 missing-key errors and 1 missing refusal from empty stub",
+  "green": "3 methods; exact sample repeat; 64x64 matrix all cells,256 anchors; no-tag case; 3 refusals",
+  "commands": [
+    "python3 -m unittest test_tag_coverage.py",
+    "python3 tag_coverage.py < example.json"
+  ],
+  "scope": "Direct isolated synthetic literal data; no semantic inference/installed host."
+}
