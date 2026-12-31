@@ -1,4 +1,4 @@
-"""Twenty-seven local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Twenty-nine local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, hashlib, json, pathlib, sys
@@ -28,6 +28,8 @@ PINS = {
  "multiset_delta.py": "b63a26f8160254dd55408d6fcf61610be94532687bedf1f7d99405d670a4c347",
  "revision_audit.py": "d5816edccc7fc71006387f957174c8565157c07d0adf86ade8ae879f996711e5",
  "foreign_key_audit.py": "38e610a730148306577e502015fc400eda5f2a4f2f3d9e866e4a22c81e3fbc17",
+ "reconcile.py": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8",
+ "crosswalk.py": "c59e0b6c08d0a091e56973577ba83f6c73815799a64ab385aa1d91d557259bee",
 }
 MAX = 1_048_576
 def verify_sources():
@@ -61,6 +63,19 @@ from unicode_offsets import convert as unicode_offsets
 from multiset_delta import compare as multiset_compare
 from revision_audit import audit as revision_audit
 from foreign_key_audit import audit as foreign_key_audit
+from reconcile import audit as reconcile_claims
+from crosswalk import audit as crosswalk_audit
+def portable_crosswalk(a):
+ if set(a)!={"source_vocab","target_vocab","selected_version","cardinality","edges"}:raise ValueError("Invalid crosswalk")
+ # This gateway accepts portable exact integers only. Source normalizes signed real zero.
+ for k in ("source_vocab","target_vocab","edges"):
+  if type(a[k]) is not list:raise ValueError("Invalid crosswalk rows")
+ vals=a["source_vocab"]+a["target_vocab"]
+ for e in a["edges"]:
+  if type(e) is not dict or set(e)!={"source","target","version"}:raise ValueError("Invalid edge")
+  vals.extend((e["source"],e["target"]))
+ if any(type(v) is int and abs(v)>9007199254740991 for v in vals):raise ValueError("Portable integer limit")
+ return crosswalk_audit(a)
 def keyed_multiset(a):
  if set(a)!={"before","after","key_fields"}:raise ValueError("Invalid snapshots")
  return multiset_compare(a["before"],a["after"],a["key_fields"])
@@ -137,6 +152,8 @@ OPS={
  "data.keyed_multiset_delta":(keyed_multiset,"Compare supplied typed record snapshots, retaining duplicate ambiguity.",obj({"before":array(row,0,1000),"after":array(row,0,1000),"key_fields":array({"type":"string","maxLength":128},1,8)})),
  "data.foreign_key_audit":(foreign_key,"Report exact typed parent-child integrity and ambiguous duplicates without joining data.",obj({"parents":array({**row,"maxProperties":64},0,10000),"children":array({**row,"maxProperties":64},0,10000),"parent_keys":array({"type":"string","maxLength":256},1,16),"child_keys":array({"type":"string","maxLength":256},1,16)})),
  "data.revision_sequence_audit":(revision_sequence,"Report missing and conflicting supplied revision observations without inferring continuity.",{"type":"object","properties":{"events":array(obj({"entity_id":{"type":"string","maxLength":256},"sequence":{"type":"integer","minimum":1,"maximum":9007199254740991},"revision_id":{"type":"string","maxLength":256},"payload_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}}),0,10000),"windows":array(obj({"entity_id":{"type":"string","maxLength":256},"start":{"type":"integer","minimum":1,"maximum":9007199254740991},"end":{"type":"integer","minimum":1,"maximum":9007199254740991}}),0,10000)},"required":["events"],"additionalProperties":False}),
+ "science.measurement_claim_reconcile":(reconcile_claims,"Compare supplied exact decimal measurement claims only within matching unit/time context.",obj({"tolerance":{"type":"string","maxLength":66},"claims":array(obj({"measurement_id":{"type":"string","maxLength":128},"window_start":{"type":"string","maxLength":20},"window_end":{"type":"string","maxLength":20},"unit":{"type":"string","maxLength":128},"source_id":{"type":"string","maxLength":128},"revision_id":{"type":"string","maxLength":128},"value":{"type":"string","maxLength":66}}),0,2000)})),
+ "data.category_crosswalk_audit":(portable_crosswalk,"Audit explicit mapping version and cardinality; normalizes signed real zero. No inferred mappings.",obj({"source_vocab":array({"type":["string","number","boolean"]},0,1000),"target_vocab":array({"type":["string","number","boolean"]},0,1000),"selected_version":{"type":"string","maxLength":512},"cardinality":{"type":"string","enum":["one_to_one","many_to_one"]},"edges":array(obj({"source":{"type":["string","number","boolean"]},"target":{"type":["string","number","boolean"]},"version":{"type":"string","maxLength":512}}),0,10000)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -169,7 +186,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"5.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"6.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
