@@ -110,10 +110,17 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
                             raise Refusal("OUTPUT_LIMIT", "Pocket bridge output exceeds the byte limit.", 4)
                         if key.data == "stdout":
                             stdout.extend(block)
+            # Completion must be observed within the same absolute deadline,
+            # even if all pipes closed and wait can return immediately.
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise Refusal("DEADLINE_EXCEEDED", "Pocket bridge timed out.", 124)
             try:
-                code = p.wait(timeout=max(0, deadline-time.monotonic()))
+                code = p.wait(timeout=remaining)
             except subprocess.TimeoutExpired:
                 raise Refusal("DEADLINE_EXCEEDED", "Pocket bridge timed out.", 124) from None
+            if time.monotonic() >= deadline:
+                raise Refusal("DEADLINE_EXCEEDED", "Pocket bridge timed out.", 124)
             return subprocess.CompletedProcess(argv, code, bytes(stdout), b"")
         except OSError:
             # Post-spawn pipe/selector faults cannot certify a response.
