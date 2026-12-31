@@ -1,0 +1,465 @@
+{
+  "grade": "actual isolated",
+  "source": {
+    "path": "portable_alpha_quarry/v2/aq07/calibration.py",
+    "ref": "37744f32a69e043c792874c9d41e2f75c1a6968f",
+    "sha256": "f45bc4a3cccbf4b2404878cdfa5f1ec0d93e02b54f96c5dad9bddfa2f9779890"
+  },
+  "python": "3.12.16",
+  "command": "python3 -B verify-empirical-bin-weights.py > empirical-bin-weights-result.json",
+  "cases": [
+    {
+      "id": "concentrated-count-weight",
+      "input": {
+        "edges": [
+          "0",
+          "0.5",
+          "0.7",
+          "1"
+        ],
+        "empty_bins": "include",
+        "observations": [
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.75",
+            "event": 1
+          },
+          {
+            "probability": "0.75",
+            "event": 0
+          }
+        ]
+      },
+      "expected": {
+        "count": 10,
+        "rate": "1/10",
+        "counts": [
+          8,
+          0,
+          2
+        ],
+        "empty": 1,
+        "weighted_raw_brier": [
+          "1/20",
+          null,
+          "1/16"
+        ],
+        "totals": {
+          "reliability": "1/16",
+          "resolution": "1/25",
+          "uncertainty": "9/100",
+          "raw_brier": "9/80",
+          "group_mean_brier": "9/80",
+          "residual": "0"
+        },
+        "tie_residual": "0"
+      },
+      "actual": {
+        "count": 10,
+        "rate": "1/10",
+        "counts": [
+          8,
+          0,
+          2
+        ],
+        "empty": 1,
+        "weighted_raw_brier": [
+          "1/20",
+          null,
+          "1/16"
+        ],
+        "totals": {
+          "reliability": "1/16",
+          "resolution": "1/25",
+          "uncertainty": "9/100",
+          "raw_brier": "9/80",
+          "group_mean_brier": "9/80",
+          "residual": "0"
+        },
+        "tie_residual": "0"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "uniform-triplication-weight-invariance",
+      "input": {
+        "edges": [
+          "0",
+          "0.5",
+          "0.7",
+          "1"
+        ],
+        "empty_bins": "include",
+        "observations": [
+          {
+            "probability": "0.75",
+            "event": 0
+          },
+          {
+            "probability": "0.75",
+            "event": 1
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.75",
+            "event": 0
+          },
+          {
+            "probability": "0.75",
+            "event": 1
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.75",
+            "event": 0
+          },
+          {
+            "probability": "0.75",
+            "event": 1
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          }
+        ]
+      },
+      "expected": {
+        "count": 30,
+        "rate": "1/10",
+        "counts": [
+          24,
+          0,
+          6
+        ],
+        "empty": 1,
+        "weighted_raw_brier": [
+          "1/20",
+          null,
+          "1/16"
+        ],
+        "totals": {
+          "reliability": "1/16",
+          "resolution": "1/25",
+          "uncertainty": "9/100",
+          "raw_brier": "9/80",
+          "group_mean_brier": "9/80",
+          "residual": "0"
+        },
+        "tie_residual": "0"
+      },
+      "actual": {
+        "count": 30,
+        "rate": "1/10",
+        "counts": [
+          24,
+          0,
+          6
+        ],
+        "empty": 1,
+        "weighted_raw_brier": [
+          "1/20",
+          null,
+          "1/16"
+        ],
+        "totals": {
+          "reliability": "1/16",
+          "resolution": "1/25",
+          "uncertainty": "9/100",
+          "raw_brier": "9/80",
+          "group_mean_brier": "9/80",
+          "residual": "0"
+        },
+        "tie_residual": "0"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "empty-bin-omit-does-not-renormalize",
+      "input": {
+        "edges": [
+          "0",
+          "0.5",
+          "0.7",
+          "1"
+        ],
+        "empty_bins": "omit",
+        "observations": [
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.75",
+            "event": 1
+          },
+          {
+            "probability": "0.75",
+            "event": 0
+          }
+        ]
+      },
+      "expected": {
+        "count": 10,
+        "rate": "1/10",
+        "counts": [
+          8,
+          2
+        ],
+        "empty": 1,
+        "weighted_raw_brier": [
+          "1/20",
+          "1/16"
+        ],
+        "totals": {
+          "reliability": "1/16",
+          "resolution": "1/25",
+          "uncertainty": "9/100",
+          "raw_brier": "9/80",
+          "group_mean_brier": "9/80",
+          "residual": "0"
+        },
+        "tie_residual": "0"
+      },
+      "actual": {
+        "count": 10,
+        "rate": "1/10",
+        "counts": [
+          8,
+          2
+        ],
+        "empty": 1,
+        "weighted_raw_brier": [
+          "1/20",
+          "1/16"
+        ],
+        "totals": {
+          "reliability": "1/16",
+          "resolution": "1/25",
+          "uncertainty": "9/100",
+          "raw_brier": "9/80",
+          "group_mean_brier": "9/80",
+          "residual": "0"
+        },
+        "tie_residual": "0"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "empty-bin-reject",
+      "input": {
+        "edges": [
+          "0",
+          "0.5",
+          "0.7",
+          "1"
+        ],
+        "empty_bins": "reject",
+        "observations": [
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.25",
+            "event": 0
+          },
+          {
+            "probability": "0.75",
+            "event": 1
+          },
+          {
+            "probability": "0.75",
+            "event": 0
+          }
+        ]
+      },
+      "expected": "empty_bin",
+      "actual": "empty_bin",
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "positive": 3,
+    "refusals": 1
+  },
+  "negative_control": {
+    "wrong_equal_bin_brier": "3/16",
+    "correct_sample_weighted_brier": "9/80"
+  },
+  "limits": "Empirical count-weighted Brier only, not arbitrary weights, quantile calculation, probability calibration outside supplied synthetic samples, forecast skill or deployment."
+}
