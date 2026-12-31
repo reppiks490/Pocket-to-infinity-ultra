@@ -333,3 +333,20 @@ each wave; frontier activation waves join Phase 1 queue.
 - Next: smoke approval, download pool 1,679+406 stars order,
   solo deferred 18, stars 5-9 enrichment, Composio/free keys,
   T-001 Releases pre-2027-01-01/02 expiry.
+
+## MCP wave 7 (2026-12-31, Dà standing approve-all)
+- Lane A downloads 44 quarantined 2.127GB (45 attempts, zeus retry
+  landed study-only, biomcp actual-oversize removed); queue 2,066
+  (1,679-19 solo+406). Lane B stars 5-9: 500 candidates
+  (19 study-only, 47 paced calls, no 429, search-cap truncation
+  noted). Lane C solo-large: 24 downloaded 5.302GB incl. ripwire
+  529MB resolved, 2 clone-timeout deferred (Aria-Icons, msp-skills).
+- Registered single-writer **500** (idx 18630-19129, 0 dup), flipped
+  **68 unique downloads** (7.428GB, 13 study-only) to
+  downloaded_quarantined with paths/flags: Pocket
+  **18,629 -> 19,129**, invocable **2,345** (+12 smoke-lane parallel
+  flips preserved; wave7 flipped none). Disk ~52G free.
+  Backup catalog-pre-mcp-wave7-backup.sqlite. Detail ultra/mcp-wave7.md.
+- Next: download queue 1,998+500 stars order, solo retry
+  Aria/msp/biomcp, stars 1-4 enrichment, Composio/free keys,
+  T-001 Releases pre-2027-01-01/02 expiry.

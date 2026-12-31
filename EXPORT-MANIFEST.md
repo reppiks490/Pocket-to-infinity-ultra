@@ -158,3 +158,11 @@ Links expire 2027-01-01/02 UTC; T-001 Releases move still required.
   delta chunks local until upload, snapshots prior parts = linked
   chunks (full-delta local duplicate parts deleted for disk quota,
   links in ACCESS.md expire 2027-01-01/02 UTC, T-001 still required).
+
+## UPDATE 2026-12-31 MCP wave7
+- Pocket 19,129 records (wave7 +500 idx 18630-19129, 19 study-only),
+  invocable 2,345 (+12 smoke-lane flips); 68 downloads flipped
+  downloaded_quarantined (7.428GB, 13 study-only). Detail
+  ultra/mcp-wave7.md. Download bytes + catalog.sqlite current are
+  only-on-VM until next delta archive; manifests/scripts/report in
+  git. T-001 Releases move still required before 2027-01-01/02 expiry.
