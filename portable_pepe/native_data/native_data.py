@@ -1,4 +1,4 @@
-"""Forty-seven local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Fifty-three local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, hashlib, json, pathlib, sys
@@ -47,6 +47,12 @@ PINS = {
  "saffron_palette.py": "ba476033189d1e87fe5c44d80fec8e6c96e896dca80eeb9564e5c8bc26c65021",
  "saffron_mean_bounds.py": "76766d0584b85daa748e96c3c89a1b6d6728e8892ec08facd51919d82659f075",
  "saffron_date_coverage.py": "d476233348d4c4e22bbf628dd996d4a884751cba8e8a9da0412c630af6b5bc0d",
+ "saffron_sum_diagnostic.py": "814eb6166e9d8b55f2a4037ed941974766addb43f405fe44089df5f46205fd98",
+ "saffron_weighted_influence.py": "b7f9c193a74eb99290777cb8b8fe5030c0b9d8e784fb8869b4e7ba6352adeea4",
+ "saffron_offset_overlap.py": "2926d420930fd9ed6955da26a06f6088217645243c4d580e57287292c076a381",
+ "saffron_rgba_audit.py": "a7b0ba2d8059929b41d6fce4558b06ac0a158813aede86b7bbd3ff1423c89ec9",
+ "saffron_cue_coverage.py": "bf8246809a7472cee0107f363e1eeab12fe3d269731e054d089000f0454825a2",
+ "saffron_rate_duration.py": "eef3555cf7ad64fd7d5f4162f465be483c88e2d748926ea0cd6c7741cdd7e610",
 }
 MAX = 1_048_576
 def verify_sources():
@@ -99,6 +105,12 @@ from shared_workdays import compare as shared_days
 from saffron_palette import evaluate as contrast_eval
 from saffron_mean_bounds import evaluate as mean_eval
 from saffron_date_coverage import evaluate as civil_eval
+from saffron_sum_diagnostic import evaluate as sum_diag_eval
+from saffron_weighted_influence import evaluate as weighted_inf_eval
+from saffron_offset_overlap import evaluate as offset_ov_eval
+from saffron_rgba_audit import evaluate as rgba_audit_eval
+from saffron_cue_coverage import evaluate as cue_cov_eval
+from saffron_rate_duration import evaluate as rate_dur_eval
 def literal_json_bytes(a):
  if set(a)!={"json_text"} or type(a["json_text"]) is not str:raise ValueError("Expected literal JSON text")
  raw=a["json_text"].encode("utf-8","strict")
@@ -107,6 +119,12 @@ def literal_json_bytes(a):
 def contrast_matrix(a):return contrast_eval(literal_json_bytes(a))
 def missing_mean(a):return mean_eval(literal_json_bytes(a))
 def civil_coverage(a):return civil_eval(literal_json_bytes(a))
+def sum_diag(a):return sum_diag_eval(literal_json_bytes(a))
+def weighted_inf(a):return weighted_inf_eval(literal_json_bytes(a))
+def offset_ov(a):return offset_ov_eval(literal_json_bytes(a))
+def rgba_audit(a):return rgba_audit_eval(literal_json_bytes(a))
+def cue_cov(a):return cue_cov_eval(literal_json_bytes(a))
+def rate_dur(a):return rate_dur_eval(literal_json_bytes(a))
 def grid_observations(a):
  if set(a)!={"start","end","step_seconds","observations"}:raise ValueError("Invalid grid")
  return grid_coverage(**a)
@@ -233,6 +251,12 @@ OPS={
  "design.opaque_contrast_matrix":(contrast_matrix,"Evaluate caller-supplied opaque sRGB token pairs and thresholds. No accessibility certification.",literal_json),
  "data.missing_mean_bounds":(missing_mean,"Compute exact conditional mean bounds from supplied decimal JSON text; no imputation or inference beyond caller bounds.",literal_json),
  "project.civil_date_coverage":(civil_coverage,"Segment supplied half-open Gregorian date spans and count covered, overlapping and uncovered civil days.",literal_json),
+ "math.decimal_sum_diagnostic":(sum_diag,"Compare exact supplied decimal sum against binary conversion and arithmetic error.",literal_json),
+ "math.weighted_mean_influence":(weighted_inf,"Compute exact nonnegative weight shares, weighted mean and leave-one-out influence.",literal_json),
+ "calendar.explicit_offset_overlap":(offset_ov,"Compare two explicit-offset half-open UTC intervals; no timezone rules inferred.",literal_json),
+ "design.rgba_grid_audit":(rgba_audit,"Audit caller-supplied small literal RGBA grid, palette and alpha bounds; no file decoding.",literal_json),
+ "media.silent_cue_coverage":(cue_cov,"Count covered, overlapping and uncovered frame spans for supplied silent cue metadata.",literal_json),
+ "science.exact_rate_duration":(rate_dur,"Reconcile provided signed piecewise constant ordinary rates and positive durations in matching units.",literal_json),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -265,7 +289,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"10.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"11.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
