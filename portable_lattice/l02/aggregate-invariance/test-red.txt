@@ -1,0 +1,20 @@
+F
+======================================================================
+FAIL: test_same_margin_different_value_counts (__main__.Invariance.test_same_margin_different_value_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l02-v3-g-20261231/portable_lattice/l02/aggregate-invariance/test_invariance.py", line 92, in test_same_margin_different_value_counts
+    x=self.check(q);self.assertEqual(x['global']['predicate_bounds'][0],dict(min=0,max=2,invariant=False))
+      ^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l02-v3-g-20261231/portable_lattice/l02/aggregate-invariance/test_invariance.py", line 79, in check
+    x=get(CLI,q);self.assertEqual(x['obstruction_sha256'],q['obstruction_sha256'])
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l02-v3-g-20261231/portable_lattice/l02/aggregate-invariance/test_invariance.py", line 17, in get
+    p=run(path,v);assert p.returncode==0 and not p.stderr,(p.returncode,p.stderr);return json.loads(p.stdout)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2, b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l02-v3-g-20261231/portable_lattice/l02/aggregate-invariance/aggregate_invariance.py': [Errno 2] No such file or directory\n")
+
+----------------------------------------------------------------------
+Ran 1 test in 0.541s
+
+FAILED (failures=1)
