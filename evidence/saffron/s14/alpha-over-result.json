@@ -1,0 +1,163 @@
+{
+  "target_commit": "daefae5d82e2f06337748607a132e0c2f0482b16",
+  "target_sha256": {
+    "image_ops.py": "2e0d556eb0842f9c800cc2098a81ed38f3fb3f70aed4fc7cc7a6e3cb40cbb626",
+    "native_pixels.py": "a8e6a83745039d073ba2b0c0c5ae9703fcecb66ac9003a712bbf3fde92feff1f"
+  },
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "pillow": "13.0.0",
+  "scope": "valid one-pixel synthetic PNG source-over only; malformed never sent to native decoder",
+  "cases": [
+    {
+      "id": "both-half",
+      "base": [
+        0,
+        0,
+        255,
+        128
+      ],
+      "overlay": [
+        255,
+        0,
+        0,
+        128
+      ],
+      "args": {
+        "base_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYPjfAAACgwGAQ7v4AwAAAABJRU5ErkJggg==",
+        "overlay_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DQAAAEgQGALFXOsAAAAABJRU5ErkJggg=="
+      },
+      "expected": [
+        170,
+        0,
+        85,
+        192
+      ],
+      "actual": [
+        170,
+        0,
+        85,
+        192
+      ],
+      "integrity": true,
+      "output_sha256": "61767d474a7539aa52d66b45df80a182c6c9f3e5833828bd905fb028ece37535",
+      "pass_": true
+    },
+    {
+      "id": "unequal-alpha",
+      "base": [
+        10,
+        30,
+        50,
+        64
+      ],
+      "overlay": [
+        200,
+        150,
+        100,
+        192
+      ],
+      "args": {
+        "base_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGPgkjNyAAABKwCbSq6oSgAAAABJRU5ErkJggg==",
+        "overlay_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGM4MS3lAAAGbwKDUwFVBAAAAABJRU5ErkJggg=="
+      },
+      "expected": [
+        186,
+        141,
+        96,
+        208
+      ],
+      "actual": [
+        186,
+        141,
+        96,
+        208
+      ],
+      "integrity": true,
+      "output_sha256": "056ac4b7d33ec7534b893279fe5e0998773148441979bf7eb661ddc8131de287",
+      "pass_": true
+    },
+    {
+      "id": "nearly-transparent",
+      "base": [
+        200,
+        0,
+        30,
+        1
+      ],
+      "overlay": [
+        0,
+        100,
+        220,
+        1
+      ],
+      "args": {
+        "base_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGM4wSDHCAADYgDoPdOQpAAAAABJRU5ErkJggg==",
+        "overlay_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgSLnDCAAC6gFC4eQ9LwAAAABJRU5ErkJggg=="
+      },
+      "expected": [
+        100,
+        50,
+        125,
+        2
+      ],
+      "actual": [
+        100,
+        50,
+        125,
+        2
+      ],
+      "integrity": true,
+      "output_sha256": "472128f15b1c4bf806df6c164e7410d0aaa375b172c55aafcdb5d2a5c1345d67",
+      "pass_": true
+    },
+    {
+      "id": "transparent-overlay-hidden-color",
+      "base": [
+        12,
+        34,
+        56,
+        128
+      ],
+      "overlay": [
+        200,
+        210,
+        220,
+        0
+      ],
+      "args": {
+        "base_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGPgUbJoAAABiwDnFxCxdAAAAABJRU5ErkJggg==",
+        "overlay_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGM4cekOAwAHUwJ321HSGQAAAABJRU5ErkJggg=="
+      },
+      "expected": [
+        12,
+        34,
+        56,
+        128
+      ],
+      "actual": [
+        12,
+        34,
+        56,
+        128
+      ],
+      "integrity": true,
+      "output_sha256": "7b2af91007e4af5c2b8ec51eaa07d9b861e3d9dc37f1e725df1d7e279530449b",
+      "pass_": true
+    },
+    {
+      "id": "truncated",
+      "scope": "independent metadata/pixel recognizer only (not native decode)",
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    },
+    {
+      "id": "wrong-checksum",
+      "scope": "independent metadata/pixel recognizer only (not native decode)",
+      "expected": "refused",
+      "actual": "refused",
+      "pass_": true
+    }
+  ],
+  "passed": 6
+}
