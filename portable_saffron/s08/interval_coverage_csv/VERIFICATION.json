@@ -1,0 +1,43 @@
+{
+  "source_ref": "a228b1c2c4773d7a4f41a071c894120309feae8f",
+  "pins": [
+    {
+      "name": "interval_coverage_csv.py",
+      "sha256": "8d08a703c30bea978f0d8bb143bf7ccdfca080f06c74763006508c9f16dcb224"
+    },
+    {
+      "name": "depth_coverage.py",
+      "sha256": "71a9a1ed3686c7e4332904eacac04a11abba0abf7813e590b7ad1490fbb6dd25"
+    },
+    {
+      "name": "interval_depth_ledger.py",
+      "sha256": "9c6132721778cf11f5620a1401d04a96a5f5ec1161b8b8aa154e818fad7c93c9"
+    },
+    {
+      "name": "test_interval_csv.py",
+      "sha256": "2f57a1a1b0c9255c2331cbdde2ced3f3818437f44b40114debce2271121f9e65"
+    },
+    {
+      "name": "example.json",
+      "sha256": "68bbb2f4bf1171fcd6662e3c526c87760073791a86a1fdde6d14eb30e0668e52"
+    },
+    {
+      "name": "example.csv",
+      "sha256": "a6171959d6e001f059edcb7001885fddc11e8c93a1e571ed707d4ab5a22c96d1"
+    },
+    {
+      "name": "example.restored.json",
+      "sha256": "d331e7402008cef67065394a58e6c3cc98959efcbdac1ca295bb0bdbdc7a93dc"
+    }
+  ],
+  "runtime": "Python 3.12.16",
+  "red": "3 failures from empty stub",
+  "green": "3 test methods, 3 normal/boundary roundtrips including 2049 segments, reversed input exact; 7 altered CSV refusals and 1 overlapping input refusal",
+  "commands": [
+    "python3 -m unittest test_interval_csv.py",
+    "python3 interval_coverage_csv.py < example.json",
+    "python3 interval_coverage_csv.py restore < example.csv",
+    "python3 interval_coverage_csv.py < example.restored.json | cmp - example.csv"
+  ],
+  "limitations": "Direct standalone synthetic data, not spreadsheet app, actual Pocket host or deployment."
+}
