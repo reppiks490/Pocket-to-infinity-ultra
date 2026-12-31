@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_shared_budget_excludes_independent_extremes (__main__.Coupled.test_shared_budget_excludes_independent_extremes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "portable_lattice/l09/coupled-capacity/test_coupled.py", line 68, in test_shared_budget_excludes_independent_extremes
+    x=self.check(base([budget([0,1],8,8)]))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "portable_lattice/l09/coupled-capacity/test_coupled.py", line 47, in check
+    p=run(CLI,q);self.assertEqual((p.returncode,p.stderr),(0,b''),p.stderr);self.assertTrue(p.stdout,'missing coupled-capacity receipt')
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'' is not true : missing coupled-capacity receipt
+
+----------------------------------------------------------------------
+Ran 1 test in 0.241s
+
+FAILED (failures=1)
