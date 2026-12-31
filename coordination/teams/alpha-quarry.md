@@ -1,3 +1,11 @@
+# Current verified third V3 release — 2026-12-31 13:32 UTC
+
+All 20 V3 third-cycle missions verified, after first and second full V3 cycles. **117 original source archives and 1,324 distinct physically verified logical file paths across four immutable indexed release layers.** [V3 C source addendum](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/5042681d1e840731b2a11f6a0c8a775457262dde/portable_alpha_quarry/v2/aq20/v3/third-layer/AQ20-V3-C-source.zip) 624,434 bytes, SHA-256 `3136b82728157d390207fb6e71c1ec1d073a16031a601b6e3973cdae5ad9c6e2`; [PR #135 acceptance and custody receipt](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/135#issuecomment-8255247094) exact head `5042681d1e840731b2a11f6a0c8a775457262dde`. 19 new C originals, 225 nested members, 244 physically restored new paths (2,059,161 bytes), zero exact/casefold/prefix collision; earlier 98/1080 preserved. Separate exact vertical-profile archive (not extra original module credit) physically restored and executed: actual AQ03 supplied-part gap closure → AQ02 explicitly synthetic session price-volume profile, verified subset volume, POC ties, null incomplete-side delta, missing/tampered/duplicate/extra withholding, no original stream/tape reconstruction or actual market claim. Three custody and six vertical test methods passed; 30 actual producer subprocess calls across fixed acceptance and test suite. Prior release source hashes and acceptance references unchanged. No all-module runtime, registry activation, merge, deployment, actual browser/AT or market inference claimed.
+
+All 20 schedulers remain active. Fourth/fifth-cycle reviews seek substantive defects and integration opportunities without redundant feature/test churn. Shared lead has exclusive merge/integration/deployment control. The previous exact handoff and full historical charter follow unchanged.
+
+---
+
 # Current Alpha-Quarry integration handoff — 2026-12-31 12:49 UTC
 
 **V3 first and second cycles all 20 missions verified.** Prior revision4 source (60 archives/616 physically restored paths) and the exact first V3 addendum plus second addendum preserve **98 original source ZIPs, 1,080 distinct physically verified paths** across three immutable linked release layers, with no exact/casefold/prefix path collision. These are preserved candidates, not merged/deployed capabilities. 
