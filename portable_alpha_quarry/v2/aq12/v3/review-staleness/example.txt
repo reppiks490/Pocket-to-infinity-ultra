@@ -1,0 +1,55 @@
+Evidence review staleness
+
+Table of contents
+- Review staleness scope [overview]
+  - Claim a [c-a]
+  - Claim b [c-b]
+  - Claim c [c-c]
+  - Claim introduced [c-introduced]
+  - Claim removed [c-removed]
+  - Evidence paired [e-paired]
+  - Evidence contrast-new [e-contrast-new]
+  - Evidence dossier [e-dossier]
+
+## Review staleness scope [overview]
+Synthetic review staleness only. Exact prior acknowledgement is historical, not a new approval, evidence support, authenticity, rights or factual inference. No automatic repair, review migration, or alias selection.
+
+### Claim a [c-a]
+Claim state: changed
+Synthetic assertion a
+Reference ordinal 0: same_id_digest_changed; requires_rereview; required review reasons: claim_digest_changed, same_id_digest_changed.
+Current expected evidence paired SHA-256 15ec2a53da740ec0c323809cc693f1b74d664759a26eb433eba593126e359697 [see: e-paired]
+
+### Claim b [c-b]
+Claim state: changed
+Synthetic assertion b
+Reference ordinal 0: identical_receipt_relabel; requires_rereview; required review reasons: claim_digest_changed, identical_receipt_relabel.
+Current expected evidence contrast-new SHA-256 367e540f1f72fd165257c316398adb6f42b463637bf57e1ee1bae6da4e8f4254 [see: e-contrast-new]
+
+### Claim c [c-c]
+Claim state: unchanged
+Synthetic assertion c
+Reference ordinal 0: exact_binding_unchanged; previous_exact_acknowledgement; required review reasons: none.
+Current expected evidence dossier SHA-256 3106e0693b190be66f208603bcbb560334fd2d26980bf58830d4cee9799bed0f [see: e-dossier]
+
+### Claim introduced [c-introduced]
+Claim state: introduced
+Synthetic assertion introduced
+Reference ordinal 0: introduced_reference; unreviewed; required review reasons: none.
+Current expected evidence dossier SHA-256 3106e0693b190be66f208603bcbb560334fd2d26980bf58830d4cee9799bed0f [see: e-dossier]
+
+### Claim removed [c-removed]
+Claim state: removed
+Reference ordinal 0: removed_reference; historical_removed; required review reasons: reference_removed.
+
+### Evidence paired [e-paired]
+Exact receipt SHA-256 15ec2a53da740ec0c323809cc693f1b74d664759a26eb433eba593126e359697
+Validated aq04-paired projection only; no factual support claim.
+
+### Evidence contrast-new [e-contrast-new]
+Exact receipt SHA-256 367e540f1f72fd165257c316398adb6f42b463637bf57e1ee1bae6da4e8f4254
+Validated aq08-contrast projection only; no factual support claim.
+
+### Evidence dossier [e-dossier]
+Exact receipt SHA-256 3106e0693b190be66f208603bcbb560334fd2d26980bf58830d4cee9799bed0f
+Validated aq01-revision projection only; no factual support claim.

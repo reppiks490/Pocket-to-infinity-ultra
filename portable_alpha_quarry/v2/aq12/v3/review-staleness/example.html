@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evidence review staleness</title><style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:76ch;margin:2rem auto;padding:0 1rem;color:#181818;background:#fff}a{color:#17478b;text-decoration:underline}h2,h3,h4,h5{break-after:avoid}nav{border:1px solid #777;padding:1rem}.broken{font-weight:bold}p,li{overflow-wrap:anywhere}@media print{body{max-width:none;margin:0;color:#000}a{color:#000}nav{break-inside:avoid}}</style></head><body>
+<header><h1>Evidence review staleness</h1></header><nav aria-label="Table of contents"><ol><li><a href="#s-overview">Review staleness scope</a><ol><li><a href="#s-c-a">Claim a</a></li><li><a href="#s-c-b">Claim b</a></li><li><a href="#s-c-c">Claim c</a></li><li><a href="#s-c-introduced">Claim introduced</a></li><li><a href="#s-c-removed">Claim removed</a></li><li><a href="#s-e-paired">Evidence paired</a></li><li><a href="#s-e-contrast-new">Evidence contrast-new</a></li><li><a href="#s-e-dossier">Evidence dossier</a></li></ol></li></ol></nav><main>
+<h2 id="s-overview">Review staleness scope</h2>
+<p>Synthetic review staleness only. Exact prior acknowledgement is historical, not a new approval, evidence support, authenticity, rights or factual inference. No automatic repair, review migration, or alias selection.</p>
+<h3 id="s-c-a">Claim a</h3>
+<p>Claim state: changed</p>
+<p>Synthetic assertion a</p>
+<p>Reference ordinal 0: same_id_digest_changed; requires_rereview; required review reasons: claim_digest_changed, same_id_digest_changed.</p>
+<p><a href="#s-e-paired">Current expected evidence paired SHA-256 15ec2a53da740ec0c323809cc693f1b74d664759a26eb433eba593126e359697</a></p>
+<h3 id="s-c-b">Claim b</h3>
+<p>Claim state: changed</p>
+<p>Synthetic assertion b</p>
+<p>Reference ordinal 0: identical_receipt_relabel; requires_rereview; required review reasons: claim_digest_changed, identical_receipt_relabel.</p>
+<p><a href="#s-e-contrast-new">Current expected evidence contrast-new SHA-256 367e540f1f72fd165257c316398adb6f42b463637bf57e1ee1bae6da4e8f4254</a></p>
+<h3 id="s-c-c">Claim c</h3>
+<p>Claim state: unchanged</p>
+<p>Synthetic assertion c</p>
+<p>Reference ordinal 0: exact_binding_unchanged; previous_exact_acknowledgement; required review reasons: none.</p>
+<p><a href="#s-e-dossier">Current expected evidence dossier SHA-256 3106e0693b190be66f208603bcbb560334fd2d26980bf58830d4cee9799bed0f</a></p>
+<h3 id="s-c-introduced">Claim introduced</h3>
+<p>Claim state: introduced</p>
+<p>Synthetic assertion introduced</p>
+<p>Reference ordinal 0: introduced_reference; unreviewed; required review reasons: none.</p>
+<p><a href="#s-e-dossier">Current expected evidence dossier SHA-256 3106e0693b190be66f208603bcbb560334fd2d26980bf58830d4cee9799bed0f</a></p>
+<h3 id="s-c-removed">Claim removed</h3>
+<p>Claim state: removed</p>
+<p>Reference ordinal 0: removed_reference; historical_removed; required review reasons: reference_removed.</p>
+<h3 id="s-e-paired">Evidence paired</h3>
+<p>Exact receipt SHA-256 15ec2a53da740ec0c323809cc693f1b74d664759a26eb433eba593126e359697</p>
+<p>Validated aq04-paired projection only; no factual support claim.</p>
+<h3 id="s-e-contrast-new">Evidence contrast-new</h3>
+<p>Exact receipt SHA-256 367e540f1f72fd165257c316398adb6f42b463637bf57e1ee1bae6da4e8f4254</p>
+<p>Validated aq08-contrast projection only; no factual support claim.</p>
+<h3 id="s-e-dossier">Evidence dossier</h3>
+<p>Exact receipt SHA-256 3106e0693b190be66f208603bcbb560334fd2d26980bf58830d4cee9799bed0f</p>
+<p>Validated aq01-revision projection only; no factual support claim.</p>
+</main></body></html>
