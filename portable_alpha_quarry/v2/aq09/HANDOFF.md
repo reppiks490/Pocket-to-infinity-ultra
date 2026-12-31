@@ -1,0 +1,2 @@
+# Handoff
+AQ09-V2; claim issue #1 comment 8243442631; base 0514b5150bba9eefd13c2379d87964d62e39334a. Distinct static parsed-reference graph, not spreadsheet calculation or generic provenance graph. Actual seven CLI test methods passed, including 9 per-formula refusal cases, 256-cell and 256-reference boundaries and SCC/missing reference witnesses. Next integration owner: shared lead review and decide whether to expose a bounded route; no activation/deployment or shared registry edit. Source ZIP excludes all third-party code and uses synthetic inputs only.
