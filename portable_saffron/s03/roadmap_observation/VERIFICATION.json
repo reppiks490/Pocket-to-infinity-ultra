@@ -1,0 +1,28 @@
+{
+  "base": "c394f19650776551bfb53dfd4f9033202a6bc549",
+  "commands": [
+    "python3 -m unittest test_roadmap_observation.py",
+    "python3 roadmap_observation.py < example.json | cmp - example.expected.json"
+  ],
+  "grade": "actual isolated direct standalone",
+  "green": {
+    "example_replay_exact": true,
+    "max_modeled_effort_days": 1200,
+    "max_reported_effort_days": 14600,
+    "max_tasks": 40,
+    "methods": 3,
+    "refusals": 6,
+    "reverse_exact": true
+  },
+  "python": "3.12.16",
+  "red": "stub two missing summary errors and one missing refusal",
+  "roadmap_source_commit": "e4f65bcca2fcf5bfb1add9b46f44df20507cdfdc",
+  "sha256": {
+    "README.md": "056e20b9340515f80c01c1c9a7e3814d89a61d76ea02f2081efff05b373d4b85",
+    "example.expected.json": "22e6a2cef3047d4626c40347b14c512de9612e8867fb5f6bbfe83a23c89b31ab",
+    "example.json": "64485d88a875b5e4ad4d24899fa587430c2aacff46425703a745715d59459435",
+    "roadmap.py": "52892678a7896403e8239cd9942dd83c19b0cabf93a78ba0c787201d5836d9d4",
+    "roadmap_observation.py": "bdaca2cf7c902d1601dafd4c8abea093085a4745c38ddd54c399de84bd315979",
+    "test_roadmap_observation.py": "0d2a2ad3e5379493b9971a05586ee8ad939adf01e52fe29313fc2d7478581ab8"
+  }
+}
