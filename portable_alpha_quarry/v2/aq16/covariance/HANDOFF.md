@@ -1,0 +1,1 @@
+AQ16-V2 covariance increment; prior #120 head c0020905a3fedfa52bc9fa22ca9fffb3647e9a76; claim 8244139332. Upstream #116 multi-output source pin c2b6bcfbe8ea7155858b431575f8dd5fc97ec890 SHA256 bc7e8362fe44a926ffa254bcd31e8b75c20c7601b8f45696f59c91557712a547. Original AQ16 archive unchanged; next shared lead review. No registry/deployment.

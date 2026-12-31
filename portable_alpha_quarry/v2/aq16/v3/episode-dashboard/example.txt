@@ -1,0 +1,60 @@
+Scientific episode evidence
+Separate declared time axes; do not compare bar lengths across panels. Unknown means not common accepted support, not zero discrepancy. Full episode qualification is distinct from clipped constant per-bin duration (not event positions). Linear crossings are exact rational seconds; pixels rounded for display only. No observations, ranking, confidence, alert or action.
+constant panel
+Window 1970-01-01T00:00:00Z to 1970-01-01T00:01:00Z; 60 s; tolerance 1 m; minimum 10 s
+Exact summary
+metric=common_seconds | value=26
+metric=below_seconds | value=0
+metric=equal_seconds | value=3
+metric=above_seconds | value=23
+metric=qualifying_above_seconds | value=18
+metric=nonqualifying_above_seconds | value=5
+metric=left_only_seconds | value=0
+metric=right_only_seconds | value=34
+metric=neither_seconds | value=0
+metric=longest_episode_seconds | value=18
+metric=episode_count | value=2
+metric=qualifying_episode_count | value=1
+Exact support and equality offsets (s)
+category=common | start=15 | end=41
+category=unknown | start=0 | end=15
+category=unknown | start=41 | end=60
+category=equality | start=33 | end=36
+Whole strict episodes (s)
+start=15 | end=33 | duration=18 | qualifies=True | start_included=True | end_included=False
+start=36 | end=41 | duration=5 | qualifies=False | start_included=True | end_included=False
+Threshold crossings (s)
+none
+Constant per-bin clipped durations (s)
+start=0 | end=20 | common_seconds=5 | below_seconds=0 | equal_seconds=0 | above_seconds=5 | qualified_clipped_seconds=5 | nonqualifying_clipped_seconds=0 | left_only_seconds=0 | right_only_seconds=15 | neither_seconds=0
+start=20 | end=40 | common_seconds=20 | below_seconds=0 | equal_seconds=3 | above_seconds=17 | qualified_clipped_seconds=13 | nonqualifying_clipped_seconds=4 | left_only_seconds=0 | right_only_seconds=0 | neither_seconds=0
+start=40 | end=60 | common_seconds=1 | below_seconds=0 | equal_seconds=0 | above_seconds=1 | qualified_clipped_seconds=0 | nonqualifying_clipped_seconds=1 | left_only_seconds=0 | right_only_seconds=19 | neither_seconds=0
+Constant rollup clipped durations (s)
+start=0 | end=60 | qualified_clipped_seconds=18 | equal_seconds=3 | above_seconds=23
+Source identity {"canonical_receipt_sha256":"695e6b13b37b0b9a832f102f23a67a0f12e6893cb465b518b025ffcc639a252f","commit":"861741ddccbd0830d5f040dba42d5af466398967","producer_stdout_sha256":"ad8d2d82a553c8bb6a62702729158e8af32803c1ec3870504bb44a3f5efa978f","request_raw_sha256":"85e2cbe47da5c6f8f59ec26352dceef0fe960cbc9ebaa0ab370975c875fc727d","supplied_receipt_raw_sha256":"ad8d2d82a553c8bb6a62702729158e8af32803c1ec3870504bb44a3f5efa978f"}
+linear panel
+Window 2024-01-01T00:00:00.000000Z to 2024-01-01T00:00:02.000000Z; 2 s; tolerance 1 m3/s; minimum 1 s
+Exact summary
+metric=common_seconds | value=2
+metric=below_seconds | value=2/3
+metric=equal_seconds | value=0
+metric=above_seconds | value=4/3
+metric=qualifying_above_seconds | value=1
+metric=nonqualifying_above_seconds | value=1/3
+metric=left_only_seconds | value=0
+metric=right_only_seconds | value=0
+metric=neither_seconds | value=0
+metric=longest_episode_seconds | value=1
+metric=episode_count | value=2
+metric=qualifying_episode_count | value=1
+Exact support and equality offsets (s)
+category=common | start=0 | end=2
+Whole strict episodes (s)
+start=0 | end=1/3 | duration=1/3 | qualifies=False | start_included=True | end_included=False
+start=1 | end=2 | duration=1 | qualifies=True | start_included=False | end_included=False
+Threshold crossings (s)
+offset=1/3
+offset=1
+Modeled-linear segment durations and exact crossing offsets (s)
+start=0 | end=2 | common_seconds=2 | below_seconds=2/3 | equal_seconds=0 | above_seconds=4/3 | threshold_offsets=1/3,1
+Source identity {"canonical_receipt_sha256":"a33db6eae293b481cb08f076ba884b2a59017d2cd6277882bf2b4c8547b666e7","commit":"4e5221913cdd003496e4d831de23191faf92f2c8","producer_stdout_sha256":"fbbbe64c62f137bdeaeae9d5eefc9ad2db344164c15fe7356ba00f14fe0ce45d","request_raw_sha256":"ef9ba9a42b9ce63149f6b7671950e0234a81a8875483e391c5c49d4eae9a33d4","supplied_receipt_raw_sha256":"fbbbe64c62f137bdeaeae9d5eefc9ad2db344164c15fe7356ba00f14fe0ce45d"}

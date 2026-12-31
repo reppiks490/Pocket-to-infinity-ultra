@@ -1,0 +1,7 @@
+# AQ16-V2 — signed uncertainty-budget visualization
+
+This standalone offline Python 3 CLI transforms **already-computed additive variance contributions**, not raw measurements, into a reconciled signed visual report. It is not a generic plot, a confidence interval, or a covariance propagation calculator. Contributions may be negative (e.g. covariance adjustment); declared and computed total variance must be nonnegative. Difference is computed minus declared; mismatch is a successful audit result, not a silent correction.
+
+Run `python3 -I -B report.py < fixture.json` and extract the SVG, HTML or text fields from the returned JSON. Exact decimal strings (max 9 integer and 6 fractional digits), unique printable labels, 1–24 rows, 64 KiB request. No external code, data fetching, scripting in generated HTML, or formula execution. Linear symmetric axis normalized by maximum absolute contribution, zero at x=320, max width 230 pixels, rounded half up; thin nonzero strokes for subpixel magnitude. Solid/hatched/dot distinctions plus numbered text/table. This is structural accessibility evidence, not tested WCAG, browser or screen-reader compliance.
+
+Tests: `python3 -I -B test_aq16.py "$(cat report.py)"`. Six CLI methods, synthetic only. The clean physical extraction was unavailable due to read-only environment; exact ZIP source was verified and rerun in memory. No shared registry/deploy.
