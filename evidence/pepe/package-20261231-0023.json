@@ -1,0 +1,38 @@
+{
+  "checked_utc": "2026-12-31T00:23:00Z",
+  "baseline": "29fe2da1d053c3d9302d920554b4e2a0c73a7f6c",
+  "route": "pypi.version",
+  "input": {
+    "package": "EbookLib",
+    "version": "0.18"
+  },
+  "source": "https://pypi.org/pypi/EbookLib/0.18/json",
+  "status": "EXECUTED",
+  "grade": "observed_public_rest",
+  "input_sha256": "d00ce8a90f4fa46102d58dab544437a0ab849e7894b2412d3cdc9b1b9a5dce0c",
+  "result_sha256": "c9ee756730683b7c826abcee99dfa352998992f88e7478129b0cfe1389d7ab41",
+  "metadata": {
+    "name": "EbookLib",
+    "version": "0.18",
+    "declared_license": "GNU Affero General Public License",
+    "license_expression": null,
+    "requires_python": "",
+    "requires_dist": null,
+    "homepage": "https://github.com/aerkalov/ebooklib"
+  },
+  "source_pin": {
+    "ref": "0.18",
+    "path": "LICENSE",
+    "status": "not_found",
+    "admitted": false
+  },
+  "negative": {
+    "input": {
+      "package": "EbookLib",
+      "version": 0.18
+    },
+    "status": "REFUSED",
+    "attempted": false
+  },
+  "decision": "Study-only metadata: AGPL declared, exact source pin unverified and runtime not installed or tested. Favor independent literal EPUB generation, no dependency or source copying. No new route."
+}
