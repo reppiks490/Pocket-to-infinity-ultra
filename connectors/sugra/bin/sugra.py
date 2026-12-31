@@ -20,6 +20,25 @@ class RedirectRefused(RuntimeError):
 class PayloadLimit(ValueError):
     pass
 
+class ResponseRefused(ValueError):
+    def __init__(self, code, status=None):
+        self.code, self.status = code, status
+        super().__init__(code)
+
+
+def verify_response_identity(response, expected_url):
+    """Only a complete HTTP 200 response at the originally requested URL."""
+    code = response.status
+    if type(code) is not int or not 100 <= code <= 599:
+        raise ResponseRefused("INVALID_RESPONSE")
+    if code == 206 or response.headers.get("Content-Range") is not None:
+        raise ResponseRefused("PARTIAL_RESPONSE", code)
+    if code != 200:
+        raise ResponseRefused("RATE_LIMITED" if code == 429 else "HTTP_ERROR", code)
+    actual = response.geturl()
+    if type(actual) is not str or actual != expected_url:
+        raise ResponseRefused("RESPONSE_TARGET_CHANGED")
+
 def encode_response(value):
     # The adapter already owns the read; bound our additional serialization
     # work and require ordinary JSON values, never coerced object keys.
@@ -122,7 +141,9 @@ def fetch(path, auth):
         # must never become a raw command diagnostic or a second receipt.
         payload = None
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
+            verify_response_identity(r, BASE + path)
             payload = encode_response(read_json_response(r))
+            verify_response_identity(r, BASE + path)
         if payload is None:
             raise ValueError("missing response")
     except urllib.error.HTTPError as e:
@@ -135,6 +156,12 @@ def fetch(path, auth):
             print(json.dumps({"error_code": "INVALID_RESPONSE"}))
         else:
             print(json.dumps({"http_status": code, "error_code": "RATE_LIMITED" if code == 429 else "HTTP_ERROR"}))
+        sys.exit(1)
+    except ResponseRefused as e:
+        receipt = {"error_code": e.code}
+        if e.status is not None:
+            receipt["http_status"] = e.status
+        print(json.dumps(receipt))
         sys.exit(1)
     except RedirectRefused:
         print(json.dumps({"error_code": "REDIRECT_REFUSED"}))

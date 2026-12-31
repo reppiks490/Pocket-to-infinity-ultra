@@ -4,9 +4,17 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 with patch.dict(sys.modules,{"dynamic_credentials":types.SimpleNamespace(add_surrogate_to_request=lambda *a,**k:None,read_json_response=lambda r:None)}):
     spec=importlib.util.spec_from_file_location("sugra_fixture",ROOT/"connectors/sugra/bin/sugra.py")
     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+def fixture_opener():
+    from email.message import Message
+    opener=MagicMock()
+    response=opener.open.return_value.__enter__.return_value
+    response.status=200
+    response.headers=Message()
+    response.geturl.side_effect=lambda:opener.open.call_args.args[0].full_url
+    return opener
 class ConnectorReceipts(unittest.TestCase):
     def fake(self,value=None,error=None):
-        opener=MagicMock()
+        opener=fixture_opener()
         if error: opener.open.side_effect=error
         with patch.object(m.urllib.request,"build_opener",return_value=opener),patch.object(m,"read_json_response",return_value=value),contextlib.redirect_stdout(io.StringIO()) as out:
             try: m.fetch("/fixture",auth=False); code=0
@@ -25,7 +33,7 @@ class ConnectorReceipts(unittest.TestCase):
         self.assertEqual(code,1);self.assertEqual(value["http_status"],429)
         self.assertNotIn("body",value)
     def test_broker_refuses_without_transport(self):
-        opener=MagicMock()
+        opener=fixture_opener()
         with patch.object(m,"add_surrogate_to_request",side_effect=RuntimeError("synthetic private marker")),patch.object(m.urllib.request,"build_opener",return_value=opener),contextlib.redirect_stdout(io.StringIO()) as out:
             with self.assertRaises(SystemExit) as err:
                 m.fetch("/fixture",auth=True)
@@ -59,7 +67,7 @@ class ConnectorReceipts(unittest.TestCase):
                 broker.assert_not_called()
                 transport.assert_not_called()
     def test_encoded_path_query_preserved(self):
-        opener=MagicMock()
+        opener=fixture_opener()
         with patch.object(m.urllib.request,"build_opener",return_value=opener),patch.object(m,"read_json_response",return_value={}),patch.object(m,"add_surrogate_to_request") as broker,contextlib.redirect_stdout(io.StringIO()):
             m.fetch("/api/v1/fixture?q=a%20b",auth=True)
         req=opener.open.call_args.args[0]
@@ -77,7 +85,7 @@ class ConnectorReceipts(unittest.TestCase):
     def test_adapter_decode_failures_are_redacted_and_closed(self):
         for error in (KeyError("synthetic marker"),SystemExit("synthetic marker"),ValueError("synthetic marker")):
             with self.subTest(error=type(error).__name__):
-                opener=MagicMock()
+                opener=fixture_opener()
                 with patch.object(m.urllib.request,"build_opener",return_value=opener),patch.object(m,"read_json_response",side_effect=error),contextlib.redirect_stdout(io.StringIO()) as out:
                     with self.assertRaises(SystemExit) as err: m.fetch("/fixture",auth=False)
                     self.assertEqual(err.exception.code,1)
@@ -100,7 +108,7 @@ class ConnectorReceipts(unittest.TestCase):
                     self.assertEqual(json.loads(out.getvalue()),{"error_code":"REQUEST_CHANGED"})
                     transport.assert_not_called()
     def test_exact_host_header_preserves_read_request(self):
-        opener=MagicMock()
+        opener=fixture_opener()
         def broker(req,*args,**kwargs):req.add_header("Host","sugra.ai")
         with patch.object(m.urllib.request,"build_opener",return_value=opener),patch.object(m,"read_json_response",return_value={}),patch.object(m,"add_surrogate_to_request",side_effect=broker),contextlib.redirect_stdout(io.StringIO()):
             m.fetch("/fixture",auth=True)
@@ -114,7 +122,7 @@ class ConnectorReceipts(unittest.TestCase):
         with patch.object(err,"close",side_effect=RuntimeError("private fixture")):
             self.assertEqual(self.fake(error=err),(1,{"http_status":429,"error_code":"RATE_LIMITED"}))
     def test_success_is_not_published_before_response_cleanup(self):
-        opener=MagicMock()
+        opener=fixture_opener()
         opener.open.return_value.__exit__.side_effect=SystemExit("private fixture")
         with patch.object(m.urllib.request,"build_opener",return_value=opener),patch.object(m,"read_json_response",return_value={"ok":True}),contextlib.redirect_stdout(io.StringIO()) as out:
             with self.assertRaises(SystemExit) as err:m.fetch("/fixture",auth=False)
@@ -160,7 +168,7 @@ class ConnectorReceipts(unittest.TestCase):
                 broker.assert_not_called();transport.assert_not_called()
 
     def test_exact_path_budget_is_admitted_to_fake_transport(self):
-        opener=MagicMock()
+        opener=fixture_opener()
         with patch.object(m.urllib.request,"build_opener",return_value=opener),patch.object(m,"read_json_response",return_value={}),patch.object(m,"add_surrogate_to_request") as broker,contextlib.redirect_stdout(io.StringIO()):
             m.fetch("/"+"x"*4095,auth=True)
             broker.assert_called_once();opener.open.assert_called_once()
