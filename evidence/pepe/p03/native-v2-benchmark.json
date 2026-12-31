@@ -1,0 +1,87 @@
+{
+  "commit": "29d3c62e77c801692df01c6a90128938d8e7ed0e",
+  "positive": 30,
+  "refusals": 10,
+  "runtime": "3.12.16",
+  "synthetic_workloads": {
+    "table_rows": 128,
+    "notes": 32,
+    "shots": 20,
+    "cue_crossings": 19,
+    "line_records": 101
+  },
+  "results": [
+    {
+      "method": "data.reorder_columns",
+      "transport": "cli",
+      "passes": 3,
+      "median_ms": 101.239,
+      "max_ms": 104.625
+    },
+    {
+      "method": "text.glossary_concordance",
+      "transport": "cli",
+      "passes": 3,
+      "median_ms": 70.459,
+      "max_ms": 96.618
+    },
+    {
+      "method": "media.silent_shot_cues",
+      "transport": "cli",
+      "passes": 3,
+      "median_ms": 73.422,
+      "max_ms": 76.206
+    },
+    {
+      "method": "text.split_line_endings",
+      "transport": "cli",
+      "passes": 3,
+      "median_ms": 92.876,
+      "max_ms": 94.143
+    },
+    {
+      "method": "text.restore_line_endings",
+      "transport": "cli",
+      "passes": 3,
+      "median_ms": 92.632,
+      "max_ms": 95.33
+    },
+    {
+      "method": "data.reorder_columns",
+      "transport": "mcp",
+      "passes": 3,
+      "median_ms": 65.002,
+      "max_ms": 75.603
+    },
+    {
+      "method": "text.glossary_concordance",
+      "transport": "mcp",
+      "passes": 3,
+      "median_ms": 94.243,
+      "max_ms": 95.899
+    },
+    {
+      "method": "media.silent_shot_cues",
+      "transport": "mcp",
+      "passes": 3,
+      "median_ms": 79.783,
+      "max_ms": 107.982
+    },
+    {
+      "method": "text.split_line_endings",
+      "transport": "mcp",
+      "passes": 3,
+      "median_ms": 73.289,
+      "max_ms": 80.173
+    },
+    {
+      "method": "text.restore_line_endings",
+      "transport": "mcp",
+      "passes": 3,
+      "median_ms": 100.305,
+      "max_ms": 107.238
+    }
+  ],
+  "script": "import json,pathlib,subprocess,sys,time,statistics\np=pathlib.Path(__file__).with_name(\"native_data.py\")\nbase=[sys.executable,\"-I\",\"-B\",str(p)]\nrows=[[i,None,i%2==0,\"e\\u0301\",i/2] for i in range(128)]\norder=[4,2,0,3,1]\nline_rows=[{\"text\":str(i)+\" é\",\"ending\":\"CRLF\" if i%2==0 else \"LS\"} for i in range(100)]+[{\"text\":\"\",\"ending\":\"NONE\"}]\nraw=\"\".join(r[\"text\"]+{\"CRLF\":\"\\r\\n\",\"LS\":\"\\u2028\",\"NONE\":\"\"}[r[\"ending\"]] for r in line_rows)\nnotes=[{\"label\":f\"note{i}\",\"text\":\"🌟 moss moss\"} for i in range(32)]\nmatches=[{\"label\":n[\"label\"],\"start\":a,\"end\":a+4} for n in notes for a in (2,7)]\nshots=[{\"id\":f\"s{i}\",\"start_ms\":i*100,\"end_ms\":(i+1)*100} for i in range(20)]\ncues=[{\"id\":f\"c{i}\",\"start_ms\":i*100+90,\"end_ms\":i*100+110,\"text\":\"Original sign\"} for i in range(19)]\nexpected_shots=[]\nfor i in range(20):\n    sections=[]\n    if i>0:sections.append({\"cue_id\":f\"c{i-1}\",\"start_ms\":0,\"end_ms\":10,\"text\":\"Original sign\",\"continues_from_previous\":True,\"continues_into_next\":False})\n    if i<19:sections.append({\"cue_id\":f\"c{i}\",\"start_ms\":90,\"end_ms\":100,\"text\":\"Original sign\",\"continues_from_previous\":False,\"continues_into_next\":True})\n    expected_shots.append({\"shot_id\":f\"s{i}\",\"start_ms\":i*100,\"duration_ms\":100,\"cues\":sections})\ncases=[\n (\"data.reorder_columns\",{\"rows\":rows,\"order\":order},{\"rows\":[[r[4],r[2],r[0],r[3],r[1]] for r in rows],\"inverse_order\":[2,4,1,3,0]}),\n (\"text.glossary_concordance\",{\"notes\":notes,\"terms\":[\"moss\",\"Moss\"]},{\"offset_unit\":\"Unicode code points\",\"matching\":\"literal nonoverlapping case-sensitive\",\"entries\":[{\"term\":\"moss\",\"count\":64,\"matches\":matches},{\"term\":\"Moss\",\"count\":0,\"matches\":[]}]}),\n (\"media.silent_shot_cues\",{\"shots\":shots,\"cues\":cues},{\"duration_ms\":2000,\"captioned_ms\":380,\"shots\":expected_shots,\"unit\":\"milliseconds\",\"interval\":\"half-open\"}),\n (\"text.split_line_endings\",{\"text\":raw},{\"rows\":line_rows,\"normalized_lf\":\"\\n\".join(r[\"text\"] for r in line_rows),\"changed\":True}),\n (\"text.restore_line_endings\",{\"rows\":line_rows},{\"text\":raw})]\nbad=[(cases[0][0],{\"rows\":[[0]],\"order\":[1]}),(cases[1][0],{\"notes\":notes,\"terms\":[\" \"]}),(cases[2][0],{\"shots\":shots,\"cues\":[{\"id\":\"x\",\"start_ms\":1999,\"end_ms\":2001,\"text\":\"a\"}]}),(cases[3][0],{\"text\":\"\\ud800\"}),(cases[4][0],{\"rows\":[{\"text\":\"\",\"ending\":\"CR\"},{\"text\":\"\",\"ending\":\"LF\"},{\"text\":\"\",\"ending\":\"NONE\"}]})]\ndef run(mode,n,a):\n    start=time.perf_counter_ns()\n    if mode==\"cli\":\n        r=subprocess.run(base+[\"call\",n],input=json.dumps(a),text=True,encoding=\"utf-8\",capture_output=True,timeout=5)\n        value=json.loads(r.stdout) if r.returncode==0 else None\n    else:\n        req=[{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"P03\",\"version\":\"1\"}}},{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"},{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":n,\"arguments\":a}}]\n        r=subprocess.run(base+[\"mcp\"],input=\"\".join(json.dumps(q)+\"\\n\" for q in req),text=True,encoding=\"utf-8\",capture_output=True,timeout=5,check=True)\n        replies=list(map(json.loads,r.stdout.splitlines()))\n        assert len(replies)==3 and len(replies[1][\"result\"][\"tools\"])==9\n        value=json.loads(replies[2][\"result\"][\"content\"][0][\"text\"]) if \"result\" in replies[2] else None\n    return value,(time.perf_counter_ns()-start)/1e6\nout=[]\nfor mode in [\"cli\",\"mcp\"]:\n    for n,a,expected in cases:\n        times=[]\n        for _ in range(3):\n            v,t=run(mode,n,a)\n            assert json.dumps(v,sort_keys=True)==json.dumps(expected,sort_keys=True),n\n            times.append(t)\n        out.append({\"method\":n,\"transport\":mode,\"passes\":3,\"median_ms\":round(statistics.median(times),3),\"max_ms\":round(max(times),3)})\n    for n,a in bad:assert run(mode,n,a)[0] is None\nprint(json.dumps({\"commit\":\"29d3c62e77c801692df01c6a90128938d8e7ed0e\",\"positive\":30,\"refusals\":10,\"runtime\":sys.version.split()[0],\"synthetic_workloads\":{\"table_rows\":128,\"notes\":32,\"shots\":20,\"cue_crossings\":19,\"line_records\":101},\"results\":out},indent=2))\n",
+  "scope": "Five newly admitted methods only, exact source readback 13 files/10 checksums, actual local controlled fresh-process calls. No model benchmark or host activation claim."
+}
