@@ -1,0 +1,193 @@
+{
+  "prior_receipt_ref": "543e92826b7cc2c23750aa696fd39dff7021c7a7",
+  "prior_receipt_sha256": "0768486ab26ab827e53eb879df2dfc7f0594d6fd31b5a9c2721b6cc516b61f40",
+  "node": "v24.24.0",
+  "cases": [
+    {
+      "id": "label-astral-at-cap",
+      "input_spec": {
+        "other": "plain",
+        "repeat": 128,
+        "suffix": "",
+        "target": "label",
+        "unit": "🙂"
+      },
+      "expected": {
+        "codepoints": 128,
+        "utf8_bytes": 512,
+        "accept": true
+      },
+      "actual": {
+        "codepoints": 128,
+        "utf8_bytes": 512,
+        "accept": true
+      },
+      "utf16_units": 256,
+      "utf16_length_wrong_accept": false,
+      "status": "REPLAY_PASS"
+    },
+    {
+      "id": "label-astral-over",
+      "input_spec": {
+        "other": "plain",
+        "repeat": 128,
+        "suffix": "a",
+        "target": "label",
+        "unit": "🙂"
+      },
+      "expected": {
+        "codepoints": 129,
+        "utf8_bytes": 513,
+        "accept": false
+      },
+      "actual": {
+        "codepoints": 129,
+        "utf8_bytes": 513,
+        "accept": false
+      },
+      "utf16_units": 257,
+      "utf16_length_wrong_accept": false,
+      "status": "REPLAY_PASS"
+    },
+    {
+      "id": "label-combining-at-cap",
+      "input_spec": {
+        "other": "plain",
+        "repeat": 64,
+        "suffix": "",
+        "target": "label",
+        "unit": "é"
+      },
+      "expected": {
+        "codepoints": 128,
+        "utf8_bytes": 192,
+        "accept": true
+      },
+      "actual": {
+        "codepoints": 128,
+        "utf8_bytes": 192,
+        "accept": true
+      },
+      "utf16_units": 128,
+      "utf16_length_wrong_accept": true,
+      "status": "REPLAY_PASS"
+    },
+    {
+      "id": "label-combining-over",
+      "input_spec": {
+        "other": "plain",
+        "repeat": 64,
+        "suffix": "a",
+        "target": "label",
+        "unit": "é"
+      },
+      "expected": {
+        "codepoints": 129,
+        "utf8_bytes": 193,
+        "accept": false
+      },
+      "actual": {
+        "codepoints": 129,
+        "utf8_bytes": 193,
+        "accept": false
+      },
+      "utf16_units": 129,
+      "utf16_length_wrong_accept": false,
+      "status": "REPLAY_PASS"
+    },
+    {
+      "id": "value-astral-at-cap",
+      "input_spec": {
+        "other": "field",
+        "repeat": 1024,
+        "suffix": "",
+        "target": "value",
+        "unit": "🙂"
+      },
+      "expected": {
+        "codepoints": 1024,
+        "utf8_bytes": 4096,
+        "accept": true
+      },
+      "actual": {
+        "codepoints": 1024,
+        "utf8_bytes": 4096,
+        "accept": true
+      },
+      "utf16_units": 2048,
+      "utf16_length_wrong_accept": false,
+      "status": "REPLAY_PASS"
+    },
+    {
+      "id": "value-astral-over",
+      "input_spec": {
+        "other": "field",
+        "repeat": 1024,
+        "suffix": "a",
+        "target": "value",
+        "unit": "🙂"
+      },
+      "expected": {
+        "codepoints": 1025,
+        "utf8_bytes": 4097,
+        "accept": false
+      },
+      "actual": {
+        "codepoints": 1025,
+        "utf8_bytes": 4097,
+        "accept": false
+      },
+      "utf16_units": 2049,
+      "utf16_length_wrong_accept": false,
+      "status": "REPLAY_PASS"
+    },
+    {
+      "id": "value-combining-at-cap",
+      "input_spec": {
+        "other": "field",
+        "repeat": 512,
+        "suffix": "",
+        "target": "value",
+        "unit": "é"
+      },
+      "expected": {
+        "codepoints": 1024,
+        "utf8_bytes": 1536,
+        "accept": true
+      },
+      "actual": {
+        "codepoints": 1024,
+        "utf8_bytes": 1536,
+        "accept": true
+      },
+      "utf16_units": 1024,
+      "utf16_length_wrong_accept": true,
+      "status": "REPLAY_PASS"
+    },
+    {
+      "id": "value-combining-over",
+      "input_spec": {
+        "other": "field",
+        "repeat": 512,
+        "suffix": "a",
+        "target": "value",
+        "unit": "é"
+      },
+      "expected": {
+        "codepoints": 1025,
+        "utf8_bytes": 1537,
+        "accept": false
+      },
+      "actual": {
+        "codepoints": 1025,
+        "utf8_bytes": 1537,
+        "accept": false
+      },
+      "utf16_units": 1025,
+      "utf16_length_wrong_accept": false,
+      "status": "REPLAY_PASS"
+    }
+  ],
+  "countercontrol": "UTF-16 code-unit cap instead of codepoints detected",
+  "scope": "Node arithmetic/Unicode oracle against prior Python sparse candidate results; same eight cases, not native/web binding or actual JS sparse codec"
+}
