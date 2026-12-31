@@ -1,0 +1,25 @@
+{
+  "base": "a69a052c56a2da9a85c72471021450df5ee041dd",
+  "commands": [
+    "python3 -m unittest test_pair_units.py",
+    "python3 pair_units.py < example.json | cmp - example.expected.json"
+  ],
+  "grade": "actual isolated direct standalone",
+  "green": {
+    "bridge_cases": 4,
+    "exact_vectors": 5,
+    "example_replay_exact": true,
+    "methods": 3,
+    "refusals": 7,
+    "reverse_delta": true
+  },
+  "python": "3.12.16",
+  "red": "stub 2 missing fields, 1 missing refusal",
+  "sha256": {
+    "README.md": "2a27f1a20f36f5fcba5ef73d72097d3cd4d4716809fc3e3f04b9c4154e2a049a",
+    "example.expected.json": "e7d24be0ea70ef3564e5e09d2dce57ecc0e06fb7723c4b7882da723589da1375",
+    "example.json": "83ef5e955c05ea35a5aa2a65eeb19f6d23586044272c2e71407513f9ea4165a2",
+    "pair_units.py": "ebb91daca6398d2748a7aabb7df6f28976de344d6135ebdabb12e985b03040a4",
+    "test_pair_units.py": "59a0b9ce9d8cb538c9f2426312906e13ab607c81bf3792b25e58e64729292d11"
+  }
+}
