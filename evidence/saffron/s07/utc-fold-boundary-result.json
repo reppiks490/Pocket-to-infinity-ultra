@@ -1,0 +1,295 @@
+{
+  "cases": [
+    {
+      "actual": [
+        [
+          "2026-11-01T06:00:00Z",
+          "2026-11-01T06:30:00Z",
+          2,
+          true
+        ],
+        [
+          "2026-11-01T07:00:00Z",
+          "2026-11-01T07:30:00Z",
+          2,
+          true
+        ]
+      ],
+      "expected": [
+        [
+          "2026-11-01T06:00:00Z",
+          "2026-11-01T06:30:00Z",
+          2,
+          true
+        ],
+        [
+          "2026-11-01T07:00:00Z",
+          "2026-11-01T07:30:00Z",
+          2,
+          true
+        ]
+      ],
+      "id": "two-UTC-fold-windows",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "0",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2026-11-01T06:30:00Z",
+            "window_start": "2026-11-01T06:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "0",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2026-11-01T06:30:00Z",
+            "window_start": "2026-11-01T06:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "1",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2026-11-01T07:30:00Z",
+            "window_start": "2026-11-01T07:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "1",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2026-11-01T07:30:00Z",
+            "window_start": "2026-11-01T07:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "pass"
+    },
+    {
+      "actual": [
+        [
+          "2026-11-01T06:00:00Z",
+          "2026-11-01T06:30:00Z",
+          2,
+          true
+        ],
+        [
+          "2026-11-01T07:00:00Z",
+          "2026-11-01T07:30:00Z",
+          2,
+          true
+        ]
+      ],
+      "expected": [
+        [
+          "2026-11-01T06:00:00Z",
+          "2026-11-01T06:30:00Z",
+          2,
+          true
+        ],
+        [
+          "2026-11-01T07:00:00Z",
+          "2026-11-01T07:30:00Z",
+          2,
+          true
+        ]
+      ],
+      "id": "reverse-fold-windows",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "1",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2026-11-01T07:30:00Z",
+            "window_start": "2026-11-01T07:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "1",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2026-11-01T07:30:00Z",
+            "window_start": "2026-11-01T07:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "0",
+            "source_id": "B",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2026-11-01T06:30:00Z",
+            "window_start": "2026-11-01T06:00:00Z"
+          },
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "0",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2026-11-01T06:30:00Z",
+            "window_start": "2026-11-01T06:00:00Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "pass"
+    },
+    {
+      "actual": "invalid_timestamp",
+      "expected": "invalid_timestamp",
+      "id": "raw-offset-0",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2026-11-01T01:30:00-05:00",
+            "window_start": "2026-11-01T01:00:00-05:00"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid_timestamp",
+      "expected": "invalid_timestamp",
+      "id": "raw-offset-1",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2026-11-01T01:30:00-06:00",
+            "window_start": "2026-11-01T01:00:00-06:00"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid_timestamp",
+      "expected": "invalid_timestamp",
+      "id": "no-offset",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2026-11-01T01:30:00",
+            "window_start": "2026-11-01T01:00:00"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid_timestamp",
+      "expected": "invalid_timestamp",
+      "id": "explicit-plus-zero",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2026-11-01T06:30:00Z",
+            "window_start": "2026-11-01T06:00:00+00:00"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid_timestamp",
+      "expected": "invalid_timestamp",
+      "id": "fractional-seconds",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2026-11-01T06:30:00Z",
+            "window_start": "2026-11-01T06:00:00.000Z"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "invalid_timestamp",
+      "expected": "invalid_timestamp",
+      "id": "unknown-offset",
+      "input": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "revision_id": "r",
+            "source_id": "A",
+            "unit": "count",
+            "value": "1",
+            "window_end": "2026-11-01T06:30:00Z",
+            "window_start": "2026-11-01T06:00:00-00:00"
+          }
+        ],
+        "tolerance": "0"
+      },
+      "status": "refused_as_expected"
+    }
+  ],
+  "explicit_offset_vectors": [
+    [
+      "2026-11-01T01:00:00-05:00",
+      "2026-11-01T01:30:00-05:00",
+      "2026-11-01T06:00:00Z",
+      "2026-11-01T06:30:00Z"
+    ],
+    [
+      "2026-11-01T01:00:00-06:00",
+      "2026-11-01T01:30:00-06:00",
+      "2026-11-01T07:00:00Z",
+      "2026-11-01T07:30:00Z"
+    ]
+  ],
+  "grade": "actual isolated",
+  "limitations": "Explicit synthetic offsets; no local IANA rule claim. Exact Z profile only, upstream normalization required. No native invocation/deployment.",
+  "negative_control": {
+    "detected": true,
+    "expected_group_count": 2,
+    "wrong_group_count": 1
+  },
+  "runtime": "3.12.16",
+  "source_commit": "d96e8ebdf084be8aaf87b2188ba7153c61dd2775",
+  "source_path": "portable_pepe/native_data/reconcile.py",
+  "source_sha256": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8"
+}
