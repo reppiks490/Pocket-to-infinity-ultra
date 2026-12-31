@@ -1,4 +1,4 @@
-# Pocket native data kit v8
+# Pocket native data kit v12
 
 ## Prior v3 baseline
 
@@ -37,3 +37,9 @@ Source PRs 381, 387, 389; independent review PR392. Source files are byte-identi
 53 fixed directly runnable local methods. Six exact reviewed source packages add decimal-to-binary summation error diagnosis, weighted mean and leave-one-out influence, explicit-offset UTC interval overlap, literal RGBA grid palette/alpha bounds, silent frame cue coverage, and piecewise ordinary rate-duration reconciliation. The rate-duration and weighted-influence methods compose for supplied compatible exact decimal data. These six use the same bounded `json_text` input as v10, preserving input bytes and exact decimal strings. No external media, real calendar, actual device or provider access; no arbitrary commands or host activation. The rate-duration operation applies piecewise constant rates (distinct from observed-sample trapezoids). UTC interval overlap uses literal explicit offsets (not timezone rule inference); silent frame coverage outputs exact rational seconds; RGBA audit accepts only bounded literal pixels.
 
 Source PRs 386,388,390,397,398,406 and independent review PR411. All six source modules are byte-identical to reviewed originals, renamed to avoid collisions. Run all eleven fixed verification scripts. Prior names and source functionality preserved. Public Galaxy v68 unchanged.
+
+
+## Native v12
+57 fixed directly runnable local methods. Adds exact squared Euclidean norm diagnostics; typed civil-date coverage receipt validation and compact serialization; lossless PNG encoding from original explicit RGBA pixels (up to 32 × 32); original silent PCM WAV generation (up to 48,000 frames). PNG and silent WAV return bounded base64 bytes, SHA-256 and MIME type, not paths. Compact receipt source digest is a caller-provided label, not authentication. That operation accepts up to 524,288 UTF-8 input bytes inside the existing 1 MiB outer transport limit. All four source modules are byte-exact reviewed originals, with no dependency installation, network calls or subprocess execution in the gateway. All 53 earlier names preserved. The original 226 separate legacy descriptors have zero exact name overlap; this does not establish a unified installed runtime. Live Galaxy v69 remains unchanged (53 fixed kit methods, six on-device browser companions).
+
+Run all 12 verification suites. 318 positive checks and 207 expected refusals across local CLI and MCP stdio, including actual generated PNG chunk and pixel readback, silent WAV sample readback, and actual civil coverage → compact typed receipt. These tests do not establish installed-host activation or phone browser parity for the four additions.
