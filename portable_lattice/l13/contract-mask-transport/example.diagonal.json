@@ -1,0 +1,92 @@
+{
+  "diagnosis_sha256": {
+    "new": "16be18d2f2c821ca4e6146cc48eba60779ba6fd2e27eef18d16ffd5ec1b994cb",
+    "old": "86d8ca3c0e7135c4e50efc1c9af6b6311794a100af7692f27cc9067d0b424502"
+  },
+  "evolution": {
+    "accepted_sha256": "49a03279c382c80888319e8ee017423afa60675eb81bc93dc14dbc542d54e1be",
+    "new_contract": {
+      "fields": [
+        {
+          "name": "x",
+          "nullable": false,
+          "required": false,
+          "types": [
+            "integer"
+          ]
+        },
+        {
+          "name": "y",
+          "nullable": false,
+          "required": true,
+          "types": [
+            "integer"
+          ]
+        },
+        {
+          "name": "r",
+          "nullable": false,
+          "required": true,
+          "types": [
+            "integer"
+          ]
+        }
+      ],
+      "unknown_fields": "allow"
+    },
+    "old_contract": {
+      "fields": [
+        {
+          "name": "x",
+          "nullable": false,
+          "required": true,
+          "types": [
+            "integer"
+          ]
+        },
+        {
+          "name": "y",
+          "nullable": false,
+          "required": false,
+          "types": [
+            "integer"
+          ]
+        },
+        {
+          "name": "r",
+          "nullable": false,
+          "required": true,
+          "types": [
+            "integer"
+          ]
+        }
+      ],
+      "unknown_fields": "allow"
+    },
+    "receipt_sha256": {
+      "new": "7060a979a92294fc83421e113dd0e25f3bf94490a43cb8bddffcb07593522c7f",
+      "old": "596c961d69d3dde970cf265909e2ab439708245a48d6f68ae9e5dc57713c170f"
+    },
+    "source_base64": "e30Ke30KeyJ4IjoxLCJ5IjoxfQp7IngiOjIsInkiOjJ9Cg==",
+    "source_sha256": "011e8202e23627ea667ab6d2fe10b1458b19c81a21fbe16f8c75013be0f395ac"
+  },
+  "evolution_sha256": "f62ed379fea8bd425b1d06701523923c8e0e5588c5a280ae66490db43aa3f7f1",
+  "rules": {
+    "new": [
+      {
+        "field": "y",
+        "name": "new_y",
+        "observed_kind": "absent",
+        "reason": "missing_required"
+      }
+    ],
+    "old": [
+      {
+        "field": "x",
+        "name": "old_x",
+        "observed_kind": "absent",
+        "reason": "missing_required"
+      }
+    ]
+  }
+}
