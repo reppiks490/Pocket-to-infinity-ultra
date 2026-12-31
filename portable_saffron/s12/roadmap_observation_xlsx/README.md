@@ -1,0 +1,3 @@
+# Literal roadmap observation workbook bundle
+Exact #629 typed CSV and #626 diagnostic JSON, numbered literal value and type worksheets. Fourteen columns, at most 579 data rows in five parts, 127 data rows per full part. Preserve literal typed strings, explicit null/zero, modeled dates and caller-reported effort. No formulas evaluated or external links. The CSV/JSON are authoritative; ambiguous Excel text escape sequences are refused rather than reinterpreted. No actual office application, calendar action, actual completion or native host claim.
+Run python3 -m unittest test_roadmap_xlsx.py; python3 roadmap_xlsx.py < example.json > example-workbooks.zip.
