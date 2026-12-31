@@ -1,0 +1,92 @@
+{
+  "result": {
+    "identity": "EXACT_DOI",
+    "title_exact": false,
+    "journal_exact": true,
+    "year_consistent": true,
+    "citation_counts": {
+      "crossref": 80968,
+      "europe_pmc": 19644,
+      "compare": false
+    }
+  },
+  "negative_control": {
+    "identity": "REFUSE_IDENTITY_MISMATCH",
+    "title_exact": null,
+    "journal_exact": null,
+    "year_consistent": null,
+    "citation_counts": null
+  },
+  "source_receipts": [
+    {
+      "route": "crossref.work",
+      "args": {
+        "doi": "10.1038/nature14539"
+      },
+      "source": "https://api.crossref.org/works/10.1038%2Fnature14539",
+      "result": {
+        "DOI": "10.1038/nature14539",
+        "title": [
+          "Deep learning"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2015,
+              5,
+              27
+            ]
+          ]
+        },
+        "container-title": [
+          "Nature"
+        ],
+        "type": "journal-article",
+        "publisher": "Springer Science and Business Media LLC",
+        "URL": "https://doi.org/10.1038/nature14539",
+        "is-referenced-by-count": 80968
+      },
+      "input_sha256": "f00d7cc49138a45b0c85e47ee3fdc2e15bef290dd9ac7929bb9691fdaeb08b94",
+      "result_sha256": "f1dff987bb81330c775e256b613a2c7f08d6f308878c7e542f89893c4316dfac"
+    },
+    {
+      "route": "europepmc.search",
+      "args": {
+        "query": "DOI:10.1038/nature14539",
+        "limit": 3
+      },
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1038%2Fnature14539&pageSize=3&format=json",
+      "result": [
+        {
+          "id": "26017442",
+          "source": "MED",
+          "doi": "10.1038/nature14539",
+          "title": "Deep learning.",
+          "authorString": "LeCun Y, Bengio Y, Hinton G.",
+          "journalTitle": "Nature",
+          "pubYear": "2015",
+          "citedByCount": 19644,
+          "isOpenAccess": "N"
+        }
+      ],
+      "input_sha256": "3804af6ec07f3fe5e0c8b5d22ef21a7ebd807ba5d94dd02d484883689e4b2463",
+      "result_sha256": "0e3f4126170b553112140bc8d9958785236658f28ea2efd1798c0be750e2d24d"
+    }
+  ],
+  "report": {
+    "name": "report.docx",
+    "sha256": "b0ec01d3d64db102dd0dfba0ac9bee82663c08890680dd9d8232cac812da1a66",
+    "bytes": 3017,
+    "base64": "UEsDBBQAAAAAAAAAISg2V97cGAEAABgBAAALAAAAX3JlbHMvLnJlbHM8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PjxSZWxhdGlvbnNoaXBzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L3JlbGF0aW9uc2hpcHMiPjxSZWxhdGlvbnNoaXAgSWQ9InJJZDEiIFR5cGU9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMvb2ZmaWNlRG9jdW1lbnQiIFRhcmdldD0id29yZC9kb2N1bWVudC54bWwiLz48L1JlbGF0aW9uc2hpcHM+UEsDBBQAAAAAAAAAIShN50qAvQcAAL0HAAARAAAAd29yZC9kb2N1bWVudC54bWw8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/Pjx3OmRvY3VtZW50IHhtbG5zOnc9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy93b3JkcHJvY2Vzc2luZ21sLzIwMDYvbWFpbiI+PHc6Ym9keT48dzpwPjx3OnBQcj48dzpzcGFjaW5nIHc6YWZ0ZXI9IjE4MCIgdzpsaW5lPSIzMTAiLz48L3c6cFByPjx3OnI+PHc6clByPjx3OmIvPjx3OmNvbG9yIHc6dmFsPSIxMjNDNTUiLz48dzpzeiB3OnZhbD0iNDgiLz48L3c6clByPjx3OnQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+RXhhY3QgRE9JIHNvdXJjZSByZWNvbmNpbGlhdGlvbjwvdzp0PjwvdzpyPjwvdzpwPjx3OnA+PHc6cFByPjx3OnNwYWNpbmcgdzphZnRlcj0iMTgwIiB3OmxpbmU9IjMxMCIvPjwvdzpwUHI+PHc6cj48dzpyUHI+PHc6Y29sb3Igdzp2YWw9IjEwNkU2NiIvPjx3OnN6IHc6dmFsPSIyMiIvPjwvdzpyUHI+PHc6dCB4bWw6c3BhY2U9InByZXNlcnZlIj5Qb2NrZXQgRXZpZGVuY2UgUmVzZWFyY2ggTGFiPC93OnQ+PC93OnI+PC93OnA+PHc6cD48dzpwUHI+PHc6c3BhY2luZyB3OmFmdGVyPSIxODAiIHc6bGluZT0iMzEwIi8+PC93OnBQcj48dzpyPjx3OnJQcj48dzpjb2xvciB3OnZhbD0iMjIyRjNDIi8+PHc6c3ogdzp2YWw9IjIzIi8+PC93OnJQcj48dzp0IHhtbDpzcGFjZT0icHJlc2VydmUiPkJvdGggcmV0cmlldmVkIHJlY29yZHMgc2hhcmUgdGhlIGV4YWN0IERPSSAxMC4xMDM4L25hdHVyZTE0NTM5LiBDcm9zc3JlZiB0aXRsZTogRGVlcCBsZWFybmluZzsgRXVyb3BlIFBNQyB0aXRsZTogRGVlcCBsZWFybmluZy4uIFRoZSBsaXRlcmFsIHRpdGxlIGRpZmZlcnMgaW4gcHVuY3R1YXRpb247IGJvdGggbmFtZSBOYXR1cmUuPC93OnQ+PC93OnI+PC93OnA+PHc6cD48dzpwUHI+PHc6c3BhY2luZyB3OmFmdGVyPSIxODAiIHc6bGluZT0iMzEwIi8+PC93OnBQcj48dzpyPjx3OnJQcj48dzpjb2xvciB3OnZhbD0iMjIyRjNDIi8+PHc6c3ogdzp2YWw9IjIzIi8+PC93OnJQcj48dzp0IHhtbDpzcGFjZT0icHJlc2VydmUiPkNyb3NzcmVmIHByb3ZpZGVzIGEgZGF0ZSBvZiAyMDE1LTUtMjc7IEV1cm9wZSBQTUMgcHJvdmlkZXMgb25seSB5ZWFyIDIwMTUuIFRoZSB5ZWFyIGlzIGNvbnNpc3RlbnQsIGJ1dCB0aGUgc2Vjb25kIHNvdXJjZSBkb2VzIG5vdCBlc3RhYmxpc2ggZXhhY3QgZGF0ZS48L3c6dD48L3c6cj48L3c6cD48dzpwPjx3OnBQcj48dzpzcGFjaW5nIHc6YWZ0ZXI9IjE4MCIgdzpsaW5lPSIzMTAiLz48L3c6cFByPjx3OnI+PHc6clByPjx3OmNvbG9yIHc6dmFsPSIyMjJGM0MiLz48dzpzeiB3OnZhbD0iMjMiLz48L3c6clByPjx3OnQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+Q3Jvc3NyZWYgcmVwb3J0cyA4MDk2OCByZWZlcmVuY2VzLXRvLXdvcmsgYW5kIEV1cm9wZSBQTUMgcmVwb3J0cyAxOTY0NCBjaXRhdGlvbnMuIFRoZXNlIGFyZSBkaXN0aW5jdCBwcm92aWRlciBjb3VudHM6IGRvIG5vdCBhZGQgb3IgaW5mZXIgYSBjb250cmFkaWN0aW9uIG9yIGNvbXBsZXRlbmVzcyBmcm9tIHRoZSBkaWZmZXJlbmNlLjwvdzp0PjwvdzpyPjwvdzpwPjx3OnA+PHc6cFByPjx3OnNwYWNpbmcgdzphZnRlcj0iMTgwIiB3OmxpbmU9IjMxMCIvPjwvdzpwUHI+PHc6cj48dzpyUHI+PHc6Y29sb3Igdzp2YWw9IjIyMkYzQyIvPjx3OnN6IHc6dmFsPSIyMyIvPjwvdzpyUHI+PHc6dCB4bWw6c3BhY2U9InByZXNlcnZlIj5Tb3VyY2VzOiBodHRwczovL2FwaS5jcm9zc3JlZi5vcmcvd29ya3MvMTAuMTAzOCUyRm5hdHVyZTE0NTM5OyBodHRwczovL3d3dy5lYmkuYWMudWsvZXVyb3BlcG1jL3dlYnNlcnZpY2VzL3Jlc3Qvc2VhcmNoP3F1ZXJ5PURPSSUzQTEwLjEwMzglMkZuYXR1cmUxNDUzOSZhbXA7cGFnZVNpemU9MyZhbXA7Zm9ybWF0PWpzb24uIFN5bnRoZXRpYyBtaXNtYXRjaGVkIERPSSByZWZ1c2VkIGJlZm9yZSByZWNvbmNpbGlhdGlvbi48L3c6dD48L3c6cj48L3c6cD48L3c6Ym9keT48L3c6ZG9jdW1lbnQ+UEsDBBQAAAAAAAAAISjMVIwQnAEAAJwBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbDw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04Ij8+PFR5cGVzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L2NvbnRlbnQtdHlwZXMiPjxEZWZhdWx0IEV4dGVuc2lvbj0icmVscyIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1wYWNrYWdlLnJlbGF0aW9uc2hpcHMreG1sIi8+PERlZmF1bHQgRXh0ZW5zaW9uPSJ4bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi94bWwiLz48T3ZlcnJpZGUgUGFydE5hbWU9Ii93b3JkL2RvY3VtZW50LnhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC53b3JkcHJvY2Vzc2luZ21sLmRvY3VtZW50Lm1haW4reG1sIi8+PC9UeXBlcz5QSwECFAAUAAAAAAAAACEoNlfe3BgBAAAYAQAACwAAAAAAAAAAAAAAAAAAAAAAX3JlbHMvLnJlbHNQSwECFAAUAAAAAAAAACEoTedKgL0HAAC9BwAAEQAAAAAAAAAAAAAAAABBAQAAd29yZC9kb2N1bWVudC54bWxQSwECFAAUAAAAAAAAACEozFSMEJwBAACcAQAAEwAAAAAAAAAAAAAAAAAtCQAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLBQYAAAAAAwADALkAAAD6CgAAAAA=",
+    "readback": {
+      "members": [
+        "_rels/.rels",
+        "word/document.xml",
+        "[Content_Types].xml"
+      ],
+      "CRC": true,
+      "source_claims_preserved": true
+    }
+  },
+  "scope": "Exact DOI reconciliation of two provider metadata views. No full text, no person profiling, no new routes. Citation counts retain source and are not comparable/summed."
+}
