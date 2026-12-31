@@ -1,0 +1,3 @@
+# HANDOFF
+Claim: #1 comment 8253060257. Main inspected 2e89624e4866a340f5280d220dfc602ffef7d58e. Own candidate #90 parent 0991abdd1fabf9e1dc30a2c2fa94e4be2df40e52. Additive path only; no shared registry or main changes.
+Deliverable: `certificate.py`, exact pinned `capacitated.py`, `test_certificate.py`, `example.json` and exact `example-output.json`. Read README for contracts and bounds. Replay `python -B test_certificate.py`; compare `python -B certificate.py < example.json` bytes to supplied sample. Verify hashes from SHA256SUMS. Manifest records payload bytes. Tests can be replayed in memory when read-only; no hyperbolic cross-host claims. All inputs synthetic. No automatic workflow, dispatch, paid service, credentials, merges, deployment, or actual allocation.
