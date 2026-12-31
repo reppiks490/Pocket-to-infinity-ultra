@@ -1,0 +1,27 @@
+{
+  "scope": "actual isolated typed quality summary CSV, detail JSON authoritative, no spreadsheet",
+  "starting_commit": "5d8ab1cc7aaea49baebf9ce1e333da49d57e6b02",
+  "dependency_pr": 550,
+  "dependency_head": "e67d4e31221eb03c34a479ee9eb1e4bcc370cbcd",
+  "commands": [
+    "python3 -B test_quality_csv.py -v",
+    "python3 -B quality_csv.py < example.json"
+  ],
+  "python": "3.12.16",
+  "test_methods_passed": 4,
+  "exact_summary_reconstructions": 4,
+  "max_pairs": 64,
+  "max_union_fields": 256,
+  "expected_refusals": 1,
+  "red_test": "stub failed expected header assertion",
+  "example_repeat_exact": true,
+  "sha256": {
+    "quality_csv.py": "bad8ef5cb111a08bad8ba1f6a0457913481ca0f728f8cf162ccfc4bcbc3e09fe",
+    "pair_quality.py": "5241e2255797d77e71837ff9759bbb92b33b24762ef420776570c07213f8514d",
+    "literal_record_reconcile.py": "08e4c424b204e9cc8ed5d2dec7b703b62d16b35f763e0db35bb1158ad49b4828",
+    "test_quality_csv.py": "c0b121a5695a56249ab41a6e212229b4202e885f5fba6cb54c23a5dd262a2e7c",
+    "example.json": "d622c5b0efcfe0be4eefe702a72752d86cb5fe7d578ebdbb4bc1e35f02bd2544",
+    "example.csv": "50ee3c2a8fb49fba789315b6db1a49e48112975f70f68efcab4c88caf5163fad",
+    "README.md": "841b5f7306a84850b2e8e181f0d15183d4c38908c4bf35cc60923a13a2cd881f"
+  }
+}
