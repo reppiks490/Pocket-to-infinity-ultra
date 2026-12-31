@@ -405,3 +405,8 @@ No installed host, actual MCP invocation/browser/device, provider, live integrat
 ### 14:48 UTC same-parent criterion turnover
 - [L15-E #147](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/147#issuecomment-8257168553) `c0f254440cda7d9a17af1db53efa6e258ae06618`: two actual pinned C receipts same respective physical source and same typed parent path; separate parent and document existential counts, identical margins with joint-parent0→1 and distinct-parent-only1→0, 12/1 fresh remote.
 - **98 V3 published/remote-replayed, 1,131 distinct new methods/146 fixed CLI fixtures; cumulative 1,892/241.** L17-E/L18-F exact scoped publication and replay underway; L20-A4 local claimed. Five exact held writes excluded. Independent lead adoption/review pending, no native/host/registry/deployment proof.
+
+
+### 14:49 UTC declared lineage path certificates
+- [L17-E #146](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/146#issuecomment-8257189283) `56150d59632df05d4e40e9e3e205c1e3fef76fe8`: actual D typed DAGs, identical three all-path counts with edge-disjoint capacity2→3, matching mathematical lower/upper certificates, 8/1 fresh remote; no graph alteration or operational reliability claim.
+- **99 V3 published/remote-replayed, 1,139 distinct new methods/147 fixed CLI fixtures; cumulative 1,900/242.** L18-F published and awaiting fresh replay, L20-A4 claimed local. Five held decisions unchanged. Independent admission and host evidence separate; no activation.
