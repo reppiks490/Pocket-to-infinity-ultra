@@ -1,0 +1,96 @@
+{
+  "cases": [
+    {
+      "alternative_disconfirmed": true,
+      "case": "partial_equal",
+      "expected": {
+        "coverage_fraction": "2/3",
+        "observed_tasks": 2,
+        "planned_days_all": 9,
+        "planned_days_matched": 5,
+        "reported_days": 5,
+        "tasks": 3,
+        "variance_days": 0
+      },
+      "owner_groups": 2,
+      "wrong_full_plan_variance": -4
+    },
+    {
+      "alternative_disconfirmed": false,
+      "case": "no_observations",
+      "expected": {
+        "coverage_fraction": "0",
+        "observed_tasks": 0,
+        "planned_days_all": 12,
+        "planned_days_matched": 0,
+        "reported_days": null,
+        "tasks": 2,
+        "variance_days": null
+      },
+      "owner_groups": 2,
+      "wrong_full_plan_variance": null
+    },
+    {
+      "alternative_disconfirmed": true,
+      "case": "zero_only",
+      "expected": {
+        "coverage_fraction": "1/2",
+        "observed_tasks": 1,
+        "planned_days_all": 10,
+        "planned_days_matched": 3,
+        "reported_days": 0,
+        "tasks": 2,
+        "variance_days": -3
+      },
+      "owner_groups": 2,
+      "wrong_full_plan_variance": -10
+    },
+    {
+      "alternative_disconfirmed": false,
+      "case": "complete",
+      "expected": {
+        "coverage_fraction": "1",
+        "observed_tasks": 2,
+        "planned_days_all": 10,
+        "planned_days_matched": 10,
+        "reported_days": 10,
+        "tasks": 2,
+        "variance_days": 0
+      },
+      "owner_groups": 2,
+      "wrong_full_plan_variance": 0
+    },
+    {
+      "alternative_disconfirmed": true,
+      "case": "max",
+      "expected": {
+        "coverage_fraction": "1/2",
+        "observed_tasks": 20,
+        "planned_days_all": 1200,
+        "planned_days_matched": 600,
+        "reported_days": 7300,
+        "tasks": 40,
+        "variance_days": 6700
+      },
+      "owner_groups": 2,
+      "wrong_full_plan_variance": 6100
+    },
+    {
+      "alternative_disconfirmed": true,
+      "case": "unequal_group",
+      "expected": {
+        "coverage_fraction": "1/2",
+        "observed_tasks": 2,
+        "planned_days_all": 10,
+        "planned_days_matched": 5,
+        "reported_days": 10,
+        "tasks": 4,
+        "variance_days": 5
+      },
+      "owner_groups": 2,
+      "wrong_full_plan_variance": 0
+    }
+  ],
+  "grade": "actual isolated exact supplied-model effort; no actual elapsed time or inference",
+  "source_sha256": "bdaca2cf7c902d1601dafd4c8abea093085a4745c38ddd54c399de84bd315979"
+}
