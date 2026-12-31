@@ -1,0 +1,77 @@
+{
+  "reference_timebase": "1/1000",
+  "window_start": 0,
+  "window_end": 10,
+  "rounding": "nearest_even",
+  "clocks": [
+    {
+      "id": "a",
+      "timebase": "1/1000",
+      "epochs": [
+        {
+          "id": "first",
+          "anchors": [
+            {
+              "local": 0,
+              "reference": 0
+            },
+            {
+              "local": 4,
+              "reference": 4
+            }
+          ]
+        },
+        {
+          "id": "second",
+          "anchors": [
+            {
+              "local": 4,
+              "reference": 4
+            },
+            {
+              "local": 6,
+              "reference": 7
+            },
+            {
+              "local": 8,
+              "reference": 10
+            }
+          ]
+        }
+      ],
+      "segments": [
+        {
+          "id": "s0",
+          "start": 2,
+          "end": 7
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "timebase": "1/1000",
+      "epochs": [
+        {
+          "id": "whole",
+          "anchors": [
+            {
+              "local": 0,
+              "reference": 0
+            },
+            {
+              "local": 10,
+              "reference": 10
+            }
+          ]
+        }
+      ],
+      "segments": [
+        {
+          "id": "s0",
+          "start": 3,
+          "end": 9
+        }
+      ]
+    }
+  ]
+}

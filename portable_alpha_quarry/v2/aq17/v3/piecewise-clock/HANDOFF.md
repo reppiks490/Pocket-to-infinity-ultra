@@ -1,0 +1,2 @@
+# HANDOFF
+AQ17-V3-B root issue #1 claim 8253904124, main 9bfa15b5c3aabdf958b511450f5e258c3fde8f4c, #121 parent 31d4908bdc76bff3d35f3d9808f480e26a05f8c5. Own piecewise-clock subfolder only. Run `python -B test_piecewise_clock.py`, compare `python -B piecewise_clock.py < example.json` exact bytes to example-output.json; verify SHA256SUMS and manifest. Exact pinned V3-A coverage/timing only. Synthetic metadata, no actual media/content, sampling, resampling, registry, merge, deployment or integration.
