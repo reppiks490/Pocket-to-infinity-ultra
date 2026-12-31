@@ -12,6 +12,7 @@ from pathlib import Path,PurePosixPath
 import re
 import shutil
 import sqlite3
+import stat
 import tarfile
 import tempfile
 
@@ -167,16 +168,31 @@ def _check_schema(db,tables):
         count=db.execute('SELECT count(*) FROM "'+name+'"').fetchone()[0]
         require(count==table["rows"],"SQLite fixture row count mismatch")
 
-def _verify_staged(stage,manifest):
-    observed={};directories=set()
+def _read_staged_inventory(stage,manifest):
+    observed={};directories=set();total=0
     expected_dirs={str(parent) for name in manifest["final_files"] for parent in PurePosixPath(name).parents if str(parent)!="."}
     for p in stage.rglob("*"):
-        require(not p.is_symlink(),"unexpected stage link")
-        if p.is_dir():
-            directories.add(p.relative_to(stage).as_posix());continue
-        require(p.is_file() and p.stat().st_size<=MAX_FILE_BYTES,"unexpected staged file")
-        observed[p.relative_to(stage).as_posix()]=sha(p.read_bytes())
+        info=p.lstat()
+        name=p.relative_to(stage).as_posix()
+        if stat.S_ISDIR(info.st_mode):
+            require(name in expected_dirs,"unexpected staged directory")
+            directories.add(name);continue
+        require(stat.S_ISREG(info.st_mode) and info.st_nlink==1
+                and name in manifest["final_files"] and info.st_size<=MAX_FILE_BYTES,
+                "unexpected staged file or link")
+        with p.open("rb") as f:data=f.read(MAX_FILE_BYTES+1)
+        total+=len(data)
+        require(len(data)==info.st_size and total<=MAX_ARCHIVE_BYTES,"staged byte budget or identity mismatch")
+        after=p.lstat()
+        require((info.st_dev,info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns,info.st_nlink)
+                ==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns,after.st_nlink),
+                "staged file changed during readback")
+        observed[name]=sha(data)
     require(observed==manifest["final_files"] and directories==expected_dirs,"staged file/directory inventory mismatch")
+    return observed
+
+def _verify_staged(stage,manifest):
+    observed=_read_staged_inventory(stage,manifest)
     for name in manifest["sqlite_paths"]:
         path=stage/name
         require(not any(Path(str(path)+s).exists() for s in ("-wal","-shm","-journal")),"SQLite sidecar present")
@@ -219,6 +235,11 @@ def restore_fixture(base,delta,manifest,destination,*,trusted_manifest_sha256=No
             path=stage/name; path.parent.mkdir(parents=True,exist_ok=True)
             with path.open("xb") as f:f.write(data)
         observed=_verify_staged(stage,manifest)
+        require(_manifest_digest(manifest)==manifest_digest,"fixture manifest changed before publication")
+        # Recheck all ordinary files, directory closure and single-link identity
+        # after SQLite checks, immediately before the single-writer publish.
+        # This is not a concurrency-safe filesystem or durable commit protocol.
+        require(_read_staged_inventory(stage,manifest)==observed,"staged inventory changed before publication")
         require(_manifest_digest(manifest)==manifest_digest,"fixture manifest changed before publication")
         staged_inventory_digest=_manifest_digest(observed)
         require(not dest.exists() and not dest.is_symlink(),"destination already exists")
