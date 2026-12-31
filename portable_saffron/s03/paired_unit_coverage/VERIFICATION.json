@@ -1,0 +1,26 @@
+{
+  "base": "a69a052c56a2da9a85c72471021450df5ee041dd",
+  "commands": [
+    "python3 -m unittest test_unit_coverage.py",
+    "python3 unit_coverage.py < example.json | cmp - example.expected.json"
+  ],
+  "grade": "actual isolated direct standalone",
+  "green": {
+    "example_replay_exact": true,
+    "max_pairs": 500,
+    "methods": 3,
+    "refusals": 6,
+    "reverse_exact": true
+  },
+  "python": "3.12.16",
+  "red": "stub two missing summary errors and one missing refusal",
+  "sha256": {
+    "README.md": "b85fae00745240be925f681d06ecb47fa3534e1f30ab40a55bda4eac5f54b47c",
+    "example.expected.json": "169a1a7b6a6cb16cf0738845386cb402f291d70c8dc30facdbc7ec811d1375b0",
+    "example.json": "f861d18f360ddaec84da33c2c7f843c7948f12c59587ee35c893e1084e29ed7c",
+    "pair_units.py": "ebb91daca6398d2748a7aabb7df6f28976de344d6135ebdabb12e985b03040a4",
+    "test_unit_coverage.py": "7de956afba49dc807fd2842360c2f72430fa6df59bb7f1e88087cb1f2104a65c",
+    "unit_coverage.py": "dd9a14e7188488ed21c6034a0943d8782f8ec028bdc2ff384474daeddc8dfe93"
+  },
+  "source_pr": 639
+}
