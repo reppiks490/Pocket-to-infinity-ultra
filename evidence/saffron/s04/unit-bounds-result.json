@@ -1,0 +1,320 @@
+{
+  "target_commit": "275c992cd6a5068fb48bbdfd4b46c2693712e07e",
+  "conversion_commit": "a95d82db1019157b0c17f49c13caba6b03be8b21",
+  "target_sha256": "2d2b5c13d83fc82d2ff1873639a2c9ed9ee9f6c1decb132b9fb154911e3e1cf8",
+  "dependency_sha256": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8",
+  "conversion_sha256": "48db91b09f5cdab8d909a0fd8d585da9d5fc32969a02a483e75d1835ee00f034",
+  "python": "3.12.16",
+  "cases": [
+    {
+      "id": "raw-literal-unit-separation",
+      "args": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "source_id": "a",
+            "revision_id": "1",
+            "window_start": "2026-01-01T00:00:00Z",
+            "window_end": "2026-01-01T00:01:00Z",
+            "lower": "0",
+            "upper": "10",
+            "unit": "C"
+          },
+          {
+            "measurement_id": "synthetic",
+            "source_id": "b",
+            "revision_id": "1",
+            "window_start": "2026-01-01T00:00:00Z",
+            "window_end": "2026-01-01T00:01:00Z",
+            "lower": "32",
+            "upper": "50",
+            "unit": "F"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "unit": "C",
+          "qualified": false,
+          "intersection": null,
+          "gap": null,
+          "pair_counts": null
+        },
+        {
+          "unit": "F",
+          "qualified": false,
+          "intersection": null,
+          "gap": null,
+          "pair_counts": null
+        }
+      ],
+      "actual": [
+        {
+          "unit": "C",
+          "qualified": false,
+          "intersection": null,
+          "gap": null,
+          "pair_counts": null
+        },
+        {
+          "unit": "F",
+          "qualified": false,
+          "intersection": null,
+          "gap": null,
+          "pair_counts": null
+        }
+      ],
+      "pass_": true
+    },
+    {
+      "id": "exact-affine-conversion-then-compare",
+      "args": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "source_id": "a",
+            "revision_id": "1",
+            "window_start": "2026-01-01T00:00:00Z",
+            "window_end": "2026-01-01T00:01:00Z",
+            "lower": "0",
+            "upper": "10",
+            "unit": "C"
+          },
+          {
+            "measurement_id": "synthetic",
+            "source_id": "b",
+            "revision_id": "1",
+            "window_start": "2026-01-01T00:00:00Z",
+            "window_end": "2026-01-01T00:01:00Z",
+            "lower": "32",
+            "upper": "50",
+            "unit": "F"
+          }
+        ],
+        "target": "K",
+        "normalized": [
+          {
+            "measurement_id": "synthetic",
+            "source_id": "a",
+            "revision_id": "1",
+            "window_start": "2026-01-01T00:00:00Z",
+            "window_end": "2026-01-01T00:01:00Z",
+            "lower": "273.15",
+            "upper": "283.15",
+            "unit": "K"
+          },
+          {
+            "measurement_id": "synthetic",
+            "source_id": "b",
+            "revision_id": "1",
+            "window_start": "2026-01-01T00:00:00Z",
+            "window_end": "2026-01-01T00:01:00Z",
+            "lower": "273.15",
+            "upper": "283.15",
+            "unit": "K"
+          }
+        ]
+      },
+      "conversion": [
+        {
+          "source": "a",
+          "endpoint": "lower",
+          "exact": "5463/20",
+          "display": "273.15"
+        },
+        {
+          "source": "a",
+          "endpoint": "upper",
+          "exact": "5663/20",
+          "display": "283.15"
+        },
+        {
+          "source": "b",
+          "endpoint": "lower",
+          "exact": "5463/20",
+          "display": "273.15"
+        },
+        {
+          "source": "b",
+          "endpoint": "upper",
+          "exact": "5663/20",
+          "display": "283.15"
+        }
+      ],
+      "expected": [
+        {
+          "unit": "K",
+          "qualified": true,
+          "intersection": {
+            "lower": "273.15",
+            "upper": "283.15"
+          },
+          "gap": "0",
+          "pair_counts": {
+            "total": 1,
+            "overlap": 1,
+            "touching": 0,
+            "disjoint": 0
+          }
+        }
+      ],
+      "actual": [
+        {
+          "unit": "K",
+          "qualified": true,
+          "intersection": {
+            "lower": "273.15",
+            "upper": "283.15"
+          },
+          "gap": "0",
+          "pair_counts": {
+            "total": 1,
+            "overlap": 1,
+            "touching": 0,
+            "disjoint": 0
+          }
+        }
+      ],
+      "pass_": true
+    },
+    {
+      "id": "rounding-would-hide-length-gap",
+      "args": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "source_id": "a",
+            "revision_id": "1",
+            "window_start": "2026-01-01T00:00:00Z",
+            "window_end": "2026-01-01T00:01:00Z",
+            "lower": "0",
+            "upper": "1",
+            "unit": "mm"
+          },
+          {
+            "measurement_id": "synthetic",
+            "source_id": "b",
+            "revision_id": "1",
+            "window_start": "2026-01-01T00:00:00Z",
+            "window_end": "2026-01-01T00:01:00Z",
+            "lower": "0.100000000001",
+            "upper": "0.200000000001",
+            "unit": "cm"
+          }
+        ],
+        "target": "mm",
+        "normalized": [
+          {
+            "measurement_id": "synthetic",
+            "source_id": "a",
+            "revision_id": "1",
+            "window_start": "2026-01-01T00:00:00Z",
+            "window_end": "2026-01-01T00:01:00Z",
+            "lower": "0",
+            "upper": "1",
+            "unit": "mm"
+          },
+          {
+            "measurement_id": "synthetic",
+            "source_id": "b",
+            "revision_id": "1",
+            "window_start": "2026-01-01T00:00:00Z",
+            "window_end": "2026-01-01T00:01:00Z",
+            "lower": "1.00000000001",
+            "upper": "2.00000000001",
+            "unit": "mm"
+          }
+        ]
+      },
+      "conversion": [
+        {
+          "source": "a",
+          "endpoint": "lower",
+          "exact": "0",
+          "display": "0.00"
+        },
+        {
+          "source": "a",
+          "endpoint": "upper",
+          "exact": "1",
+          "display": "1.00"
+        },
+        {
+          "source": "b",
+          "endpoint": "lower",
+          "exact": "100000000001/100000000000",
+          "display": "1.00"
+        },
+        {
+          "source": "b",
+          "endpoint": "upper",
+          "exact": "200000000001/100000000000",
+          "display": "2.00"
+        }
+      ],
+      "expected": [
+        {
+          "unit": "mm",
+          "qualified": true,
+          "intersection": null,
+          "gap": "0.00000000001",
+          "pair_counts": {
+            "total": 1,
+            "overlap": 0,
+            "touching": 0,
+            "disjoint": 1
+          }
+        }
+      ],
+      "actual": [
+        {
+          "unit": "mm",
+          "qualified": true,
+          "intersection": null,
+          "gap": "0.00000000001",
+          "pair_counts": {
+            "total": 1,
+            "overlap": 0,
+            "touching": 0,
+            "disjoint": 1
+          }
+        }
+      ],
+      "pass_": true
+    },
+    {
+      "id": "nonterminating-decimal-handoff-refusal",
+      "args": {
+        "claims": [
+          {
+            "measurement_id": "synthetic",
+            "source_id": "a",
+            "revision_id": "1",
+            "window_start": "2026-01-01T00:00:00Z",
+            "window_end": "2026-01-01T00:01:00Z",
+            "lower": "33",
+            "upper": "34",
+            "unit": "F"
+          },
+          {
+            "measurement_id": "synthetic",
+            "source_id": "b",
+            "revision_id": "1",
+            "window_start": "2026-01-01T00:00:00Z",
+            "window_end": "2026-01-01T00:01:00Z",
+            "lower": "0",
+            "upper": "1",
+            "unit": "C"
+          }
+        ],
+        "target": "C"
+      },
+      "expected": "nonterminating exact decimal",
+      "actual": "nonterminating exact decimal",
+      "pass_": true,
+      "grade": "Saffron bridge refusal; neither target defect nor native integrated adapter"
+    }
+  ],
+  "passed": 4,
+  "scope": "Actual isolated explicit composition of reviewed functions, synthetic only; not native integration. Preserve original source units, exact rational conversion, refuse nonterminating serialization rather than round. No calibration or measurement truth claim."
+}
