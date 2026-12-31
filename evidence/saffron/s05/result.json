@@ -1,0 +1,416 @@
+{
+  "base": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "scope": "standalone frequency-weight oracle, no Pocket target invoked",
+  "python": "3.12.16",
+  "quantileConvention": "inverse cumulative weight; q=0 returns min positive-weight sample; q=1 max",
+  "passCount": 12,
+  "refusals": 5,
+  "failCount": 0,
+  "negativeControlsDetected": true,
+  "cases": [
+    {
+      "caseId": "S05-0",
+      "values": [
+        1,
+        3
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "quantile": "1/2",
+      "expected": [
+        "2",
+        "1",
+        "1"
+      ],
+      "actual": [
+        "2",
+        "1",
+        "1"
+      ],
+      "replicationOracle": [
+        "2",
+        "1",
+        "1"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S05-1",
+      "values": [
+        1,
+        3
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "quantile": "1",
+      "expected": [
+        "2",
+        "1",
+        "3"
+      ],
+      "actual": [
+        "2",
+        "1",
+        "3"
+      ],
+      "replicationOracle": [
+        "2",
+        "1",
+        "3"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S05-2",
+      "values": [
+        1,
+        3
+      ],
+      "weights": [
+        1,
+        3
+      ],
+      "quantile": "1/2",
+      "expected": [
+        "5/2",
+        "3/4",
+        "3"
+      ],
+      "actual": [
+        "5/2",
+        "3/4",
+        "3"
+      ],
+      "replicationOracle": [
+        "5/2",
+        "3/4",
+        "3"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S05-3",
+      "values": [
+        9,
+        1,
+        1
+      ],
+      "weights": [
+        0,
+        2,
+        3
+      ],
+      "quantile": "0",
+      "expected": [
+        "1",
+        "0",
+        "1"
+      ],
+      "actual": [
+        "1",
+        "0",
+        "1"
+      ],
+      "replicationOracle": [
+        "1",
+        "0",
+        "1"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S05-4",
+      "values": [
+        -2,
+        2
+      ],
+      "weights": [
+        3,
+        1
+      ],
+      "quantile": "3/4",
+      "expected": [
+        "-1",
+        "3",
+        "-2"
+      ],
+      "actual": [
+        "-1",
+        "3",
+        "-2"
+      ],
+      "replicationOracle": [
+        "-1",
+        "3",
+        "-2"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S05-5",
+      "values": [
+        0,
+        10
+      ],
+      "weights": [
+        9,
+        1
+      ],
+      "quantile": "9/10",
+      "expected": [
+        "1",
+        "9",
+        "0"
+      ],
+      "actual": [
+        "1",
+        "9",
+        "0"
+      ],
+      "replicationOracle": [
+        "1",
+        "9",
+        "0"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S05-6",
+      "values": [
+        0,
+        10
+      ],
+      "weights": [
+        9,
+        1
+      ],
+      "quantile": "91/100",
+      "expected": [
+        "1",
+        "9",
+        "10"
+      ],
+      "actual": [
+        "1",
+        "9",
+        "10"
+      ],
+      "replicationOracle": [
+        "1",
+        "9",
+        "10"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S05-7",
+      "values": [
+        1000000000000,
+        999999999999
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "quantile": "1/2",
+      "expected": [
+        "1999999999999/2",
+        "1/4",
+        "999999999999"
+      ],
+      "actual": [
+        "1999999999999/2",
+        "1/4",
+        "999999999999"
+      ],
+      "replicationOracle": [
+        "1999999999999/2",
+        "1/4",
+        "999999999999"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S05-8",
+      "values": [
+        0,
+        0,
+        4
+      ],
+      "weights": [
+        1,
+        2,
+        1
+      ],
+      "quantile": "3/4",
+      "expected": [
+        "1",
+        "3",
+        "0"
+      ],
+      "actual": [
+        "1",
+        "3",
+        "0"
+      ],
+      "replicationOracle": [
+        "1",
+        "3",
+        "0"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S05-9",
+      "values": [
+        2,
+        3
+      ],
+      "weights": [
+        100,
+        0
+      ],
+      "quantile": "1",
+      "expected": [
+        "2",
+        "0",
+        "2"
+      ],
+      "actual": [
+        "2",
+        "0",
+        "2"
+      ],
+      "replicationOracle": [
+        "2",
+        "0",
+        "2"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S05-10",
+      "values": [
+        1,
+        5
+      ],
+      "weights": [
+        3,
+        1
+      ],
+      "quantile": "1/4",
+      "expected": [
+        "2",
+        "3",
+        "1"
+      ],
+      "actual": [
+        "2",
+        "3",
+        "1"
+      ],
+      "replicationOracle": [
+        "2",
+        "3",
+        "1"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S05-11",
+      "values": [
+        1,
+        5
+      ],
+      "weights": [
+        3,
+        1
+      ],
+      "quantile": "4/5",
+      "expected": [
+        "2",
+        "3",
+        "5"
+      ],
+      "actual": [
+        "2",
+        "3",
+        "5"
+      ],
+      "replicationOracle": [
+        "2",
+        "3",
+        "5"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S05-12",
+      "values": [
+        1
+      ],
+      "weights": [
+        0
+      ],
+      "quantile": "1/2",
+      "expectedRefusal": "weights",
+      "actual": "weights",
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "S05-13",
+      "values": [
+        1,
+        2
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "quantile": "1/2",
+      "expectedRefusal": "weights",
+      "actual": "weights",
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "S05-14",
+      "values": [
+        1,
+        2
+      ],
+      "weights": [
+        1
+      ],
+      "quantile": "1/2",
+      "expectedRefusal": "shape",
+      "actual": "shape",
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "S05-15",
+      "values": [
+        1
+      ],
+      "weights": [
+        1
+      ],
+      "quantile": "11/10",
+      "expectedRefusal": "quantile-range",
+      "actual": "quantile-range",
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "S05-16",
+      "values": [],
+      "weights": [],
+      "quantile": "1/2",
+      "expectedRefusal": "shape",
+      "actual": "shape",
+      "result": "REFUSED_AS_EXPECTED"
+    }
+  ]
+}
