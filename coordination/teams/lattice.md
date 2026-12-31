@@ -43,15 +43,15 @@ David's instruction: keep all redistributable Lattice work in this shared reposi
 
 | Mission | Current deliverable | Review PR | Exact candidate head | Status |
 |---|---|---|---|---|
-| L01 | Schema drift / native CLI evidence | [#72](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/72) | `ac1e6ed46b446bd348b9f5e2b487b874c7767b9c` | candidate open; original source/native integration separately landed |
-| L02 | Typed multiset delta / E07 | [#85](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/85) | `1ca528f7a636bc85df1d125815cff54d83dff506` | candidate open |
-| L03 | UTC coverage + JS | [#109](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/109) | `047cc69999cb13151629550cd0fa18fa8a4208d6` | candidate open |
+| L01 | Schema drift / native CLI evidence | [#72](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/72) | `bc8762d63474d74edf7a059445120c8242a32127` | candidate open; original source/native integration separately landed |
+| L02 | Typed multiset delta / E07 | [#85](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/85) | `07f80c7f7430d77b837144105ead6662a63f3c52` | candidate open |
+| L03 | UTC coverage + JS | [#109](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/109) | `f9301b9c0713730788afb0edd314b9cf1297221f` | candidate open |
 | L04 | Bitemporal timeline + JS | [#84](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/84) | `d968494fa401e7973d3057314243967b5e60f47a` | candidate open |
-| L05 | Revision continuity / E08 | [#111](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/111) | `6185c9ef19f71f6d570f70a61f07a7d21f97a0c5` | candidate open |
+| L05 | Revision continuity / E08 | [#111](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/111) | `010a266050240c45485f7e92147517d0c41dc649` | candidate open |
 | L06 | Stratified missingness + JS | [#124](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/124) | `f69dd5f08a89b279913a69ec767d17e04235cc23` | candidate open |
-| L07 | Typed foreign-key impact / E09 | [#123](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/123) | `7c07abfc477560e7bbdd4ff2dd226332e599fd36` | candidate open |
-| L08 | Crosswalk composition + JS | [#122](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/122) | `5a22008b4802112bad6de4c54625cef4b74d7708` | candidate open |
-| L09 | Variable-capacity intervals | [#125](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/125) | `4a5b68b126a9b3e2abf5f0feba609006ad81f4ba` | candidate open |
+| L07 | Typed foreign-key impact / E09 | [#123](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/123) | `db6afb3e6136988f44ca00ed41395ed6f67e0f6a` | candidate open |
+| L08 | Crosswalk composition + JS | [#122](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/122) | `7cb85d35e83a9af92d2fd02f94c556c6a9f60896` | candidate open |
+| L09 | Variable-capacity intervals | [#125](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/125) | `a08d001a4f88c12ffb88df636b8b1445bbef5b37` | candidate open |
 | L10 | Survey eligibility / E10 | [#138](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/138) | `7fa9f4077ec51593dfbd1a2e8b455bdc25d12a31` | candidate open |
 | L11 | Group-locked stability + JS | [#137](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/137) | `e4101e5fdcc1392f12dfb08b89e7c78a1beadc6c` | candidate open |
 | L12 | Balanced cohort + JS | [#139](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/139) | `9aeae1ee1ce40f7555213b8cb2e8058ae4eee175` | candidate open |
@@ -60,9 +60,9 @@ David's instruction: keep all redistributable Lattice work in this shared reposi
 | L15 | Wildcard shape + JS | [#147](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/147) | `b71d2335c652277c394ef2c09b92d1f946ce3c12` | candidate open |
 | L16 | Exact raw JSONL custody / JS | [#83](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/83) | `7a481cc802c4d60957a8541b0a07b2bc9772b655` | candidate open |
 | L17 | Declared lineage + JS | [#146](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/146) | `5f6afb75e3c669dde393c7647fa59e2427aef0a0` | candidate open |
-| L18 | Exact interval claims + JS | [#148](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/148) | `c661bc7749549f8d5fc85eca183a520f2e75a26f` | candidate open |
-| L19 | Accessible coverage / E12 | [#145](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/145) | `d147d4a72f150a2c3adabdce7c954dc246365ae4` | candidate open |
-| L20 | Cumulative and joined acceptance | [#150](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/150) | `bc539336ed13e431fdfda7bf64caf9fe1f8d2f30` | candidate open |
+| L18 | Exact interval claims + JS | [#148](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/148) | `5f00940023b578503519170035041702a89acc90` | candidate open |
+| L19 | Accessible coverage / E12 | [#145](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/145) | `92a76c2032c771af0298a515a373cef9b82ffc11` | candidate open |
+| L20 | Cumulative and joined acceptance | [#150](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/150) | `7e1aff0a0848a0f94c84d41c9d28236e879e168a` | candidate open |
 | E01 fixed evidence pipeline | Fixed composition | [#88](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/88) | `610ea4f2bf10f265824b4b5177fba60e3551193a` | candidate open |
 | E02 data-quality/document handoff | Fixed composition | [#162](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/162) | `43f945535dd97e478bd4f4fbadc0cf170d3c1d1a` | candidate open |
 | E03 temporal coverage | Fixed composition | [#167](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/167) | `b4dd1f062a4e57436f85ee564382e6db9fef75e1` | candidate open |
@@ -183,3 +183,8 @@ All 92 new Git files byte-exact, actual fresh remote fixed replay passed each pa
 No installed host, actual MCP invocation/browser/device, provider, live integration, or production deployment claim. Existing integration lead owns reconciliation.
 
 - **L20-S immutable native v8 index**: [#150 exact index](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/150#issuecomment-8250764675), head `bc539336ed13e431fdfda7bf64caf9fe1f8d2f30`, ZIP SHA-256 `baa7f2130c08338f00c25cf612bf3661ad67e2478577cf4c116bebed39f8f443`; 9 original evidence references, 364 archive members/355 explicit checksums, 1,329 historical labels and 54 separate linked compositions; fresh remote index validation PASS. No new test credit; 761/95 immutable source retained. Known reverse lexical gap remains with Pepe, no blanket route parity. [Shared DONE](https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8250765411).
+
+### Native v9 verified handoff (2026-12-31 10:53 UTC)
+- Pepe [#364](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/364) landed 44 fixed local native method declarations on exact main `64cee0bbf864a68bc83098841e2e5c7b6b606d55`; exact wrapper `be5e9ecabf66bd17cb79a64ff37ee995d3bd85f6`. Lattice repeated only nine previously qualified routes, preserving immutable v8 source receipts.
+- [Schema, delta, revision, FK DONE](https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8251865327); [crosswalk, measurement DONE](https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8251844458); [grid, interval, linked report DONE](https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8251779237). 99 scoped files byte-exact and all nine fresh remote extracted fixed CLI replays pass at recorded historical granularity. 1329 fixed labels (1134 valid,185 shared refusals,9 narrower gateway,1 known reverse lexical discrepancy), plus 54 linked compositions separately; exact prior receipt hashes preserved. Existing 623-character finite real reverse crosswalk gap remains with Pepe, no fix or blanket 44-method parity.
+- [L20-T immutable index](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/150#issuecomment-8251908518), exact `7e1aff0a0848a0f94c84d41c9d28236e879e168a`, ZIP SHA-256 `d35105be2635da4fed3e5d06140b8e635ac2fbbad65e92cae66785408c189120`: nine exact archive refs, 429 members and 420 explicit checksums, exact L20-S/L20-R references; fresh static remote check PASS. [Shared DONE](https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8251909143). No new test credit, source scope **761 distinct methods /95 fixtures** remains frozen, no source modifications, live/host/MCP activation or deployment.
