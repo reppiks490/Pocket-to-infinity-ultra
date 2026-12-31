@@ -10,6 +10,7 @@ from route_wire_contract import check_wire
 
 COMMIT=re.compile(r"[0-9a-f]{40}\Z")
 SAMPLE={"integer":1,"number":0.5,"string":"synthetic","boolean":True}
+MINIMAL={"integer":0,"number":0,"string":"","boolean":True}
 
 def _require(ok,reason):
     if not ok:raise ValueError(reason)
@@ -24,6 +25,12 @@ def _validated(contract):
         schema=contract[name]
         probe=check_wire("{}",schema)
         _require(probe["schema_sha256"] is not None,"invalid explicit wire schema")
+        # The schema digest alone does not establish feasibility. Required
+        # keys with escaped control characters or long multibyte names can
+        # exceed the wire ceiling even at the shortest legal field values.
+        minimal={key:MINIMAL[rule["kind"]] for key,rule in schema.items() if rule["required"]}
+        raw=json.dumps(minimal,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False)
+        _require(check_wire(raw,schema)["status"]=="SHAPE_CHECKED","schema has no bounded wire message")
         hashes[name]=probe["schema_sha256"]
     return hashes
 
@@ -42,8 +49,7 @@ def _witness(source,destination,kind,field):
     if src["reason"]=="INPUT_LIMIT":
         # Retain the established witness on ordinary inputs. A valid schema
         # near the byte bound can require shorter values to prove a break.
-        minimal={"integer":0,"number":0,"string":"","boolean":True}
-        obj={key:(None if value is None else minimal[source[key]["kind"]])
+        obj={key:(None if value is None else MINIMAL[source[key]["kind"]])
              for key,value in obj.items()}
         if (kind=="TYPE_NARROWED_OR_CHANGED" and source[field]["kind"]=="number"
                 and destination[field]["kind"]=="integer"):

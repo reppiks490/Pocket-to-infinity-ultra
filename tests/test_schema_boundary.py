@@ -53,7 +53,7 @@ class BoundaryWitness(unittest.TestCase):
         source={name:field() for name in names}
         target=dict(source);target.pop(names[0])
         self.assertGreater(len(encode(dict.fromkeys(names,""))),MAX_WIRE_BYTES)
-        with self.assertRaisesRegex(ValueError,"counterexample not independently established"):
+        with self.assertRaisesRegex(ValueError,"schema has no bounded wire message"):
             c.compare(contract(source),contract(target),"a"*40,"b"*40)
 
     def test_ordinary_witness_digest_unchanged(self):
