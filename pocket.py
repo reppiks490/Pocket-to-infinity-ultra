@@ -377,7 +377,7 @@ def main():
                 raise Refusal("INVALID_ID", "Use an ASCII registry ID of at most 18 digits.")
             sql, key = "SELECT * FROM records WHERE typeof(idx)='integer' AND idx=?", int(a.name)
         else:
-            sql, key = "SELECT * FROM records WHERE name COLLATE BINARY=? ORDER BY idx", a.name
+            sql, key = "SELECT * FROM records WHERE typeof(name)='text' AND name COLLATE BINARY=? ORDER BY idx", a.name
         try:
             payload = json.dumps(rows(sql, (key,), required_tables=("records",)), ensure_ascii=True, allow_nan=False)
         except (sqlite3.Error, OSError, TypeError, ValueError):
