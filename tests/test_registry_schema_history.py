@@ -99,3 +99,37 @@ class SchemaHistory(unittest.TestCase):
         with patch.object(audit,"MAX_SCHEMA_OBJECTS",2,create=True):
             with self.assertRaises(audit.AuditRefusal):
                 audit.audit(p)
+
+    def test_changed_known_ddl_across_unverified_stage(self):
+        r=self.check([self.make("a"),self.make("b",legacy=True),
+                      self.make("c",collation="NOCASE")])
+        s=r["schema_history"]
+        self.assertEqual(s.get("changed_nonadjacent_observations"),1)
+        self.assertEqual(s["changed_observed_transitions"],0)
+        self.assertFalse(s["endpoint_restored_after_observed_change"])
+        self.assertEqual(r["status"],"REVIEW")
+
+    def test_equal_known_ddl_across_gap_remains_unverified(self):
+        r=self.check([self.make("a"),self.make("b",legacy=True),self.make("c")])
+        s=r["schema_history"]
+        self.assertEqual(s.get("changed_nonadjacent_observations"),0)
+        self.assertEqual(s["unverified_stages"],1)
+        self.assertFalse(s["endpoint_restored_after_observed_change"])
+        self.assertEqual(r["status"],"REVIEW")
+
+    def test_restore_observed_across_two_gaps(self):
+        r=self.check([self.make("a"),self.make("b",legacy=True),
+                      self.make("c",unique=True),self.make("d",legacy=True),
+                      self.make("e")])
+        s=r["schema_history"]
+        self.assertEqual(s.get("changed_nonadjacent_observations"),2)
+        self.assertEqual(s["changed_observed_transitions"],0)
+        self.assertTrue(s["endpoint_restored_after_observed_change"])
+
+    def test_adjacent_and_nonadjacent_counts_disjoint(self):
+        r=self.check([self.make("a"),self.make("b",unique=True),
+                      self.make("c",legacy=True),self.make("d")])
+        s=r["schema_history"]
+        self.assertEqual(s["changed_observed_transitions"],1)
+        self.assertEqual(s.get("changed_nonadjacent_observations"),1)
+        self.assertTrue(s["endpoint_restored_after_observed_change"])

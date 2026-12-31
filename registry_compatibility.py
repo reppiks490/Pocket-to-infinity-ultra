@@ -61,12 +61,18 @@ def compare_compatibility(files):
         raise structure.AuditRefusal("snapshot changed across combined compatibility checks") from None
     schemas=[s["schema_sha256"] for s in stages]
     changed=sum(a!=b for a,b in zip(schemas,schemas[1:]) if a is not None and b is not None)
+    # A later observed DDL digest can differ across an unverified stage.
+    # Count the difference without inventing an adjacent transition or
+    # assuming what happened inside the gap.
+    known=[(i,digest) for i,digest in enumerate(schemas) if digest is not None]
+    nonadjacent=sum(bi>ai+1 and a!=b for (ai,a),(bi,b) in zip(known,known[1:]))
     schema_history={"scope":"exact_table_owned_ddl_only",
                     "changed_observed_transitions":changed,
+                    "changed_nonadjacent_observations":nonadjacent,
                     "unverified_stages":sum(x is None for x in schemas),
-                    "endpoint_restored_after_observed_change":bool(changed and schemas[0] is not None and schemas[0]==schemas[-1]),
+                    "endpoint_restored_after_observed_change":bool((changed or nonadjacent) and schemas[0] is not None and schemas[0]==schemas[-1]),
                     "semantic_equivalence_verified":False}
-    review |= bool(changed or schema_history["unverified_stages"])
+    review |= bool(changed or nonadjacent or schema_history["unverified_stages"])
     route_history=route.compare_metadata(route_stages)
     # Legacy identity-only schemas keep the structural result, with a separate
     # explicit unverified metadata status. Observed drift or invalid metadata
