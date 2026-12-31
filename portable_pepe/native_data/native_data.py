@@ -1,9 +1,15 @@
-"""Sixty-two local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Sixty-eight local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "rational_linear_system.py": "3e12bcb7700fd9734079eda583588c6fa366e7edaa899c7cba0eec64dfe7a77b",
+ "workday_milestone_variance.py": "53604f526d381b85f2863152235b551e7b4a44f4f4b676e4703d0daa2cc0f644",
+ "literal_record_reconcile.py": "08e4c424b204e9cc8ed5d2dec7b703b62d16b35f763e0db35bb1158ad49b4828",
+ "literal_typed_xlsx.py": "e07fb6532ac83e4d7e55ab0712720123cab11009db8242392dca9d7b87130226",
+ "paired_comparison_svg.py": "63baa0ab0f1db2b554165716d6631f3429c107a6161dfa393ffbe958dbffc78c",
+ "literal_indent_preview.py": "6c6f1e885d6d9da8cdf95b4965ab46ddd59b14f59d9c1c24293ca77462eaa014",
  "weighted_trim.py": "b643b322ec9776f8dd20feb77873abca99253262e3501b3c2fb0e8d6932ae558",
  "trim_csv.py": "feb5df5eee5d1b22b59ba705a4d607ee113eb4c2f35c8e9267c63d7d44a96c95",
  "rational_dot.py": "b305c0806021a2cdd4475d291d9ed995fb951d62b6ec14a6ffd93dc3b689b58b",
@@ -71,6 +77,12 @@ def verify_sources():
    raise ValueError("Reviewed source mismatch")
 verify_sources()
 sys.path.insert(0,str(HERE))
+from rational_linear_system import solve as linear_solve
+from workday_milestone_variance import evaluate as workday_variance
+from literal_record_reconcile import reconcile as record_reconcile
+from literal_typed_xlsx import build as typed_xlsx
+from paired_comparison_svg import render as paired_svg
+from literal_indent_preview import preview as indent_preview
 from weighted_trim import evaluate as trim_eval
 from trim_csv import export as trim_export
 from rational_dot import rational_dot
@@ -242,6 +254,14 @@ business_task=obj({"id":{"type":"string","maxLength":48},"days":{"type":"integer
 cut=obj({"id":{"type":"string","maxLength":64},"start_ms":{"type":"integer","minimum":0,"maximum":86400000},"end_ms":{"type":"integer","minimum":0,"maximum":86400000}})
 compact_json=obj({"json_text":{"type":"string","maxLength":524288,"description":"Literal JSON text, maximum 524288 UTF-8 bytes, outer transport maximum 1 MiB. No paths or commands."}})
 literal_json=obj({"json_text":{"type":"string","maxLength":65536,"description":"Literal JSON payload, UTF-8 byte limit 65536; no paths, files or commands."}})
+rational_pair_int=array({"type":"integer","minimum":-1000000,"maximum":1000000},2,2)
+calendar_date={"type":"string","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+milestone_dates=obj({"id":{"type":"string","maxLength":48},"baseline":calendar_date,"revised":calendar_date})
+literal_scalar={"type":["null","boolean","integer","string"],"maximum":9007199254740991,"minimum":-9007199254740991,"maxLength":1024}
+literal_record={"type":"object","maxProperties":128,"additionalProperties":literal_scalar}
+xlsx_kind={"type":"string","enum":["null","boolean","integer","decimal","text"]}
+xlsx_cell=obj({"type":xlsx_kind,"value":{"type":["null","boolean","integer","string"],"maximum":999999999999999,"minimum":-999999999999999,"maxLength":256}})
+chart_row=obj({"label":{"type":"string","maxLength":20},"before":{"type":"integer","minimum":-1000000,"maximum":1000000},"after":{"type":"integer","minimum":-1000000,"maximum":1000000}})
 OPS={
  "math.rational_dot_exact":(rational_dot,"Compute an exact bounded fraction dot product.",obj({"left":array(fraction,1,32),"right":array(fraction,1,32)})),
  "data.header_paths":(header_paths,"Preserve literal multi-row header paths and explicit horizontal carry.",obj({"headers":array(array(label,1,64),1,4),"policy":policy})),
@@ -305,6 +325,12 @@ OPS={
  "math.rational_weighted_influence":(rational_weighted,"Exact weighted influence with explicit integer fractions or decimal strings, bounded scale.",literal_json),
  "project.civil_coverage_capacity":(civil_capacity,"Validated literal civil coverage worksheet, assignment-days and exact active-count statistics.",compact_json),
  "data.civil_coverage_csv_roundtrip":(civil_csv,"Produce bounded inert coverage CSV only after exact typed roundtrip validation.",compact_json),
+ "math.rational_linear_system":(linear_solve,"Solve a bounded square rational linear system; report unique, non-unique or inconsistent with exact residual.",obj({"matrix":array(array(rational_pair_int,1,8),1,8),"rhs":array(rational_pair_int,1,8)})),
+ "project.workday_milestone_variance":(workday_variance,"Compare explicit milestone dates on a caller-supplied work calendar, with signed civil/workday variance and CSV.",obj({"start":calendar_date,"end":calendar_date,"weekdays":array({"type":"integer","minimum":1,"maximum":7},1,7),"holidays":array(calendar_date,0,3661),"milestones":array(milestone_dates,1,512)})),
+ "data.literal_record_reconcile":(record_reconcile,"Reconcile two supplied scalar records, preserving conflicting values and distinguishing absent from null.",obj({"left":literal_record,"right":literal_record})),
+ "doc.literal_typed_xlsx":(typed_xlsx,"Create an original bounded literal XLSX with parallel type grid, no executable formulas; returns base64.",obj({"rows":array(array(xlsx_cell,1,32),1,128)})),
+ "chart.paired_comparison_svg":(paired_svg,"Generate an original static paired comparison SVG from bounded integer measurements.",obj({"title":{"type":"string","maxLength":60},"before_label":{"type":"string","maxLength":16},"after_label":{"type":"string","maxLength":16},"rows":array(chart_row,1,20)})),
+ "text.literal_indent_preview":(indent_preview,"Preview leading ASCII tab expansion with reversible codepoint offsets, without editing files.",obj({"text":{"type":"string","maxLength":16384},"tab_width":{"type":"integer","minimum":1,"maximum":16}})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -337,7 +363,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"14.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"15.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
