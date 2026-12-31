@@ -1,0 +1,419 @@
+{
+  "base": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "targetCommit": "34fd8bfae81ca0920e88520ea5771e2483c74c80",
+  "targetBlob": "74b01e5ee8423569306ef7664be66ecccd016dad",
+  "python": "3.12.16",
+  "passCount": 3,
+  "refusals": 4,
+  "failCount": 0,
+  "orderCountercontrol": true,
+  "cases": [
+    {
+      "caseId": "table-order-and-text",
+      "route": "doc.web_table",
+      "args": {
+        "title": "Caf\u00e9 & r\u00e9sum\u00e9",
+        "headers": [
+          "Label",
+          "Note"
+        ],
+        "rows": [
+          [
+            "e\u0301",
+            "x < y"
+          ],
+          [
+            "\u96ea",
+            ""
+          ],
+          [
+            "\ud83d\ude80",
+            null
+          ]
+        ]
+      },
+      "expected": {
+        "tags": [
+          [
+            "title",
+            "Caf\u00e9 & r\u00e9sum\u00e9",
+            {}
+          ],
+          [
+            "h1",
+            "Caf\u00e9 & r\u00e9sum\u00e9",
+            {}
+          ],
+          [
+            "th",
+            "Label",
+            {
+              "scope": "col"
+            }
+          ],
+          [
+            "th",
+            "Note",
+            {
+              "scope": "col"
+            }
+          ],
+          [
+            "td",
+            "e\u0301",
+            {}
+          ],
+          [
+            "td",
+            "x < y",
+            {}
+          ],
+          [
+            "td",
+            "\u96ea",
+            {}
+          ],
+          [
+            "td",
+            "",
+            {}
+          ],
+          [
+            "td",
+            "\ud83d\ude80",
+            {}
+          ],
+          [
+            "td",
+            "",
+            {}
+          ]
+        ],
+        "meta": [
+          {
+            "charset": "utf-8"
+          },
+          {
+            "name": "viewport",
+            "content": "width=device-width, initial-scale=1"
+          },
+          {
+            "http-equiv": "Content-Security-Policy",
+            "content": "default-src 'none'; style-src 'unsafe-inline'"
+          }
+        ]
+      },
+      "actual": {
+        "tags": [
+          [
+            "title",
+            "Caf\u00e9 & r\u00e9sum\u00e9",
+            {}
+          ],
+          [
+            "h1",
+            "Caf\u00e9 & r\u00e9sum\u00e9",
+            {}
+          ],
+          [
+            "th",
+            "Label",
+            {
+              "scope": "col"
+            }
+          ],
+          [
+            "th",
+            "Note",
+            {
+              "scope": "col"
+            }
+          ],
+          [
+            "td",
+            "e\u0301",
+            {}
+          ],
+          [
+            "td",
+            "x < y",
+            {}
+          ],
+          [
+            "td",
+            "\u96ea",
+            {}
+          ],
+          [
+            "td",
+            "",
+            {}
+          ],
+          [
+            "td",
+            "\ud83d\ude80",
+            {}
+          ],
+          [
+            "td",
+            "",
+            {}
+          ]
+        ],
+        "meta": [
+          {
+            "charset": "utf-8"
+          },
+          {
+            "name": "viewport",
+            "content": "width=device-width, initial-scale=1"
+          },
+          {
+            "http-equiv": "Content-Security-Policy",
+            "content": "default-src 'none'; style-src 'unsafe-inline'"
+          }
+        ]
+      },
+      "bytes": 1048,
+      "sha256": "2fcf2b518e96ff893f7d02d91cc57ddbebfdf364947048a0649827c7764f9357",
+      "result": "PASS"
+    },
+    {
+      "caseId": "ordered-slide-headings",
+      "route": "doc.slide_deck",
+      "args": {
+        "title": "Plan",
+        "slides": [
+          [
+            "\u00c9tape 1",
+            "A & B"
+          ],
+          [
+            "\u00c9tape 2",
+            "\u96ea"
+          ]
+        ]
+      },
+      "expected": {
+        "tags": [
+          [
+            "title",
+            "Plan",
+            {}
+          ],
+          [
+            "h1",
+            "Plan",
+            {}
+          ],
+          [
+            "h2",
+            "\u00c9tape 1",
+            {}
+          ],
+          [
+            "li",
+            "A & B",
+            {}
+          ],
+          [
+            "h2",
+            "\u00c9tape 2",
+            {}
+          ],
+          [
+            "li",
+            "\u96ea",
+            {}
+          ]
+        ],
+        "meta": [
+          {
+            "charset": "utf-8"
+          },
+          {
+            "name": "viewport",
+            "content": "width=device-width, initial-scale=1"
+          },
+          {
+            "http-equiv": "Content-Security-Policy",
+            "content": "default-src 'none'; style-src 'unsafe-inline'"
+          }
+        ]
+      },
+      "actual": {
+        "tags": [
+          [
+            "title",
+            "Plan",
+            {}
+          ],
+          [
+            "h1",
+            "Plan",
+            {}
+          ],
+          [
+            "h2",
+            "\u00c9tape 1",
+            {}
+          ],
+          [
+            "li",
+            "A & B",
+            {}
+          ],
+          [
+            "h2",
+            "\u00c9tape 2",
+            {}
+          ],
+          [
+            "li",
+            "\u96ea",
+            {}
+          ]
+        ],
+        "meta": [
+          {
+            "charset": "utf-8"
+          },
+          {
+            "name": "viewport",
+            "content": "width=device-width, initial-scale=1"
+          },
+          {
+            "http-equiv": "Content-Security-Policy",
+            "content": "default-src 'none'; style-src 'unsafe-inline'"
+          }
+        ]
+      },
+      "bytes": 1242,
+      "sha256": "0f177f8666706585baf1467a85ce5c93a62d036f36310f0105adbd3d731d3d62",
+      "result": "PASS"
+    },
+    {
+      "caseId": "outline-depth-order",
+      "route": "doc.opml_create",
+      "args": {
+        "title": "Caf\u00e9 & r\u00e9sum\u00e9",
+        "topics": [
+          [
+            0,
+            "A & B"
+          ],
+          [
+            1,
+            "\u96ea"
+          ],
+          [
+            1,
+            "e\u0301"
+          ],
+          [
+            0,
+            "Final"
+          ]
+        ]
+      },
+      "expected": {
+        "title": "Caf\u00e9 & r\u00e9sum\u00e9",
+        "outline": [
+          "A & B",
+          "\u96ea",
+          "e\u0301",
+          "Final"
+        ]
+      },
+      "actual": {
+        "title": "Caf\u00e9 & r\u00e9sum\u00e9",
+        "outline": [
+          "A & B",
+          "\u96ea",
+          "e\u0301",
+          "Final"
+        ]
+      },
+      "bytes": 254,
+      "sha256": "5d84cd5916d1108c771961a5a82f0566a66ca7c033e703a4e9fc99b6bfa34a7f",
+      "result": "PASS"
+    },
+    {
+      "caseId": "duplicate-headers",
+      "route": "doc.web_table",
+      "args": {
+        "title": "Caf\u00e9 & r\u00e9sum\u00e9",
+        "headers": [
+          "x",
+          "x"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "truncated-row",
+      "route": "doc.web_table",
+      "args": {
+        "title": "Caf\u00e9 & r\u00e9sum\u00e9",
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "empty-title",
+      "route": "doc.web_table",
+      "args": {
+        "title": "",
+        "headers": [
+          "x"
+        ],
+        "rows": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "skipped-outline-depth",
+      "route": "doc.opml_create",
+      "args": {
+        "title": "Plan",
+        "topics": [
+          [
+            0,
+            "A"
+          ],
+          [
+            2,
+            "C"
+          ]
+        ]
+      },
+      "expected": "refused",
+      "actual": "refused",
+      "result": "REFUSED_AS_EXPECTED"
+    }
+  ]
+}
