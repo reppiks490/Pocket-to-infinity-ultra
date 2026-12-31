@@ -1,0 +1,1 @@
+AQ09-V2 impact; starting PR #97 head e9b8783d11c04d529208e3e14a65ec810bc9d1c6; claim 8243984618. Original archive unchanged, pinned source for tests only. Shared integration lead review required. No registry/deployment.

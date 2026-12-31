@@ -1,0 +1,23 @@
+{
+  "changed": [
+    "data!A1"
+  ],
+  "complete": true,
+  "diagnostics": {
+    "cycle_groups": 0,
+    "missing_references": 0,
+    "unsupported_formulas": 0
+  },
+  "html": "<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Spreadsheet change-impact plan</title><style>body{font:1rem system-ui;margin:1rem}table{border-collapse:collapse;width:100%}th,td{border:1px solid;padding:.4em;text-align:left}</style><main><h1>Spreadsheet change-impact plan</h1><p>COMPLETE STATIC GRAPH</p><p>Diagnostics: {&#x27;missing_references&#x27;: 0, &#x27;unsupported_formulas&#x27;: 0, &#x27;cycle_groups&#x27;: 0}</p><table><caption>Known impacted cells; static order if available</caption><thead><tr><th scope='col'>Cell</th><th scope='col'>Role</th><th scope='col'>Order</th></tr></thead><tbody><tr><th scope='row'>data!A1</th><td>changed</td><td>1</td></tr><tr><th scope='row'>data!B1</th><td>known dependent</td><td>2</td></tr><tr><th scope='row'>data!C1</th><td>known dependent</td><td>3</td></tr></tbody></table><p>Supplied audit/cell inventory only. Not spreadsheet evaluation or prediction of values. Changing formula syntax may invalidate the graph.</p></main></html>",
+  "known_affected": [
+    "data!B1",
+    "data!C1"
+  ],
+  "limitations": "Supplied static audit and explicit inventory only; no recalculation or formula evaluation. Unknown graph effects are possible if audit incomplete.",
+  "order": [
+    "data!A1",
+    "data!B1",
+    "data!C1"
+  ],
+  "text": "COMPLETE STATIC GRAPH\nChanged: data!A1\nKnown dependents: data!B1, data!C1\nDependency order: data!A1 -> data!B1 -> data!C1\nDiagnostics: {'missing_references': 0, 'unsupported_formulas': 0, 'cycle_groups': 0}\n"
+}
