@@ -1,0 +1,73 @@
+FFEF
+======================================================================
+ERROR: test_required_mismatch (__main__.Test.test_required_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-b-20261231/portable_lattice/l06/frontier-stability/test_stability.py", line 55, in test_required_mismatch
+    r=fixture();r["after"]["required_columns"]=["different"];self.reject(r,code="CONTRACT_MISMATCH")
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-b-20261231/portable_lattice/l06/frontier-stability/test_stability.py", line 31, in reject
+    q=call(r,raw);self.assertEqual(q.returncode,2,q.stderr.decode());self.assertEqual(q.stdout,b"");self.assertEqual(json.loads(q.stderr)["error"],code)
+                                                                                                                     ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_fixture_gained_lost (__main__.Test.test_fixture_gained_lost)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-b-20261231/portable_lattice/l06/frontier-stability/test_stability.py", line 45, in test_fixture_gained_lost
+    x=self.check(fixture());self.assertIn(["a"],x["feasible"]["exited"]);self.assertIn(["c"],x["feasible"]["entered"])
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-b-20261231/portable_lattice/l06/frontier-stability/test_stability.py", line 33, in check
+    x=self.ok(r);b,bf,bp,bg=oracle(r["before"]);a,af,ap,ag=oracle(r["after"])
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-b-20261231/portable_lattice/l06/frontier-stability/test_stability.py", line 29, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-b-20261231/portable_lattice/l06/frontier-stability/frontier_stability.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_equal_ties_preserved (__main__.Test.test_equal_ties_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-b-20261231/portable_lattice/l06/frontier-stability/test_stability.py", line 47, in test_equal_ties_preserved
+    r=fixture();r["after"]=copy.deepcopy(r["before"]);x=self.check(r);v=x["per_cardinality"][1]["frontier"]["retained"];self.assertIn(["a"],v);self.assertIn(["b"],v)
+                                                        ^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-b-20261231/portable_lattice/l06/frontier-stability/test_stability.py", line 33, in check
+    x=self.ok(r);b,bf,bp,bg=oracle(r["before"]);a,af,ap,ag=oracle(r["after"])
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-b-20261231/portable_lattice/l06/frontier-stability/test_stability.py", line 29, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-b-20261231/portable_lattice/l06/frontier-stability/frontier_stability.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_empty_strata_rows_zero_threshold (__main__.Test.test_empty_strata_rows_zero_threshold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-b-20261231/portable_lattice/l06/frontier-stability/test_stability.py", line 68, in test_empty_strata_rows_zero_threshold
+    x=self.check(r);self.assertEqual(len(x["feasible"]["retained"]),8)
+      ^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-b-20261231/portable_lattice/l06/frontier-stability/test_stability.py", line 33, in check
+    x=self.ok(r);b,bf,bp,bg=oracle(r["before"]);a,af,ap,ag=oracle(r["after"])
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-b-20261231/portable_lattice/l06/frontier-stability/test_stability.py", line 29, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l06-v3-b-20261231/portable_lattice/l06/frontier-stability/frontier_stability.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.098s
+
+FAILED (failures=3, errors=1)
