@@ -1,0 +1,735 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "authority": "caller supplied; not externally verified",
+        "bibliography": [
+          {
+            "id": "B",
+            "number": 1,
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "A",
+            "number": 2,
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "C",
+            "number": 3,
+            "title": "Unspecified year",
+            "year": null
+          }
+        ],
+        "sections": [
+          {
+            "citations": [
+              {
+                "id": "B",
+                "number": 1
+              },
+              {
+                "id": "A",
+                "number": 2
+              },
+              {
+                "id": "B",
+                "number": 1
+              }
+            ],
+            "label": "first"
+          },
+          {
+            "citations": [
+              {
+                "id": "C",
+                "number": 3
+              },
+              {
+                "id": "A",
+                "number": 2
+              }
+            ],
+            "label": "second"
+          }
+        ],
+        "uncited_ids": [
+          "D"
+        ]
+      },
+      "expected": {
+        "authority": "caller supplied; not externally verified",
+        "bibliography": [
+          {
+            "id": "B",
+            "number": 1,
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "A",
+            "number": 2,
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "C",
+            "number": 3,
+            "title": "Unspecified year",
+            "year": null
+          }
+        ],
+        "sections": [
+          {
+            "citations": [
+              {
+                "id": "B",
+                "number": 1
+              },
+              {
+                "id": "A",
+                "number": 2
+              },
+              {
+                "id": "B",
+                "number": 1
+              }
+            ],
+            "label": "first"
+          },
+          {
+            "citations": [
+              {
+                "id": "C",
+                "number": 3
+              },
+              {
+                "id": "A",
+                "number": 2
+              }
+            ],
+            "label": "second"
+          }
+        ],
+        "uncited_ids": [
+          "D"
+        ]
+      },
+      "id": "same-title-distinct-identities",
+      "input": {
+        "records": [
+          {
+            "id": "A",
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "B",
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "C",
+            "title": "Unspecified year",
+            "year": null
+          },
+          {
+            "id": "D",
+            "title": "Uncited",
+            "year": 2024
+          }
+        ],
+        "sections": [
+          {
+            "citations": [
+              "B",
+              "A",
+              "B"
+            ],
+            "label": "first"
+          },
+          {
+            "citations": [
+              "C",
+              "A"
+            ],
+            "label": "second"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "authority": "caller supplied; not externally verified",
+        "bibliography": [
+          {
+            "id": "B",
+            "number": 1,
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "A",
+            "number": 2,
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "C",
+            "number": 3,
+            "title": "Unspecified year",
+            "year": null
+          }
+        ],
+        "sections": [
+          {
+            "citations": [
+              {
+                "id": "B",
+                "number": 1
+              },
+              {
+                "id": "A",
+                "number": 2
+              },
+              {
+                "id": "B",
+                "number": 1
+              }
+            ],
+            "label": "first"
+          },
+          {
+            "citations": [
+              {
+                "id": "C",
+                "number": 3
+              },
+              {
+                "id": "A",
+                "number": 2
+              }
+            ],
+            "label": "second"
+          }
+        ],
+        "uncited_ids": [
+          "D"
+        ]
+      },
+      "expected": {
+        "authority": "caller supplied; not externally verified",
+        "bibliography": [
+          {
+            "id": "B",
+            "number": 1,
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "A",
+            "number": 2,
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "C",
+            "number": 3,
+            "title": "Unspecified year",
+            "year": null
+          }
+        ],
+        "sections": [
+          {
+            "citations": [
+              {
+                "id": "B",
+                "number": 1
+              },
+              {
+                "id": "A",
+                "number": 2
+              },
+              {
+                "id": "B",
+                "number": 1
+              }
+            ],
+            "label": "first"
+          },
+          {
+            "citations": [
+              {
+                "id": "C",
+                "number": 3
+              },
+              {
+                "id": "A",
+                "number": 2
+              }
+            ],
+            "label": "second"
+          }
+        ],
+        "uncited_ids": [
+          "D"
+        ]
+      },
+      "id": "catalog-permutation-does-not-change-cited-order",
+      "input": {
+        "records": [
+          {
+            "id": "D",
+            "title": "Uncited",
+            "year": 2024
+          },
+          {
+            "id": "C",
+            "title": "Unspecified year",
+            "year": null
+          },
+          {
+            "id": "B",
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "A",
+            "title": "Fictional title",
+            "year": 2020
+          }
+        ],
+        "sections": [
+          {
+            "citations": [
+              "B",
+              "A",
+              "B"
+            ],
+            "label": "first"
+          },
+          {
+            "citations": [
+              "C",
+              "A"
+            ],
+            "label": "second"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "authority": "caller supplied; not externally verified",
+        "bibliography": [
+          {
+            "id": "C",
+            "number": 1,
+            "title": "Unspecified year",
+            "year": null
+          },
+          {
+            "id": "A",
+            "number": 2,
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "B",
+            "number": 3,
+            "title": "Fictional title",
+            "year": 2020
+          }
+        ],
+        "sections": [
+          {
+            "citations": [
+              {
+                "id": "C",
+                "number": 1
+              },
+              {
+                "id": "A",
+                "number": 2
+              }
+            ],
+            "label": "second"
+          },
+          {
+            "citations": [
+              {
+                "id": "B",
+                "number": 3
+              },
+              {
+                "id": "A",
+                "number": 2
+              },
+              {
+                "id": "B",
+                "number": 3
+              }
+            ],
+            "label": "first"
+          }
+        ],
+        "uncited_ids": [
+          "D"
+        ]
+      },
+      "expected": {
+        "authority": "caller supplied; not externally verified",
+        "bibliography": [
+          {
+            "id": "C",
+            "number": 1,
+            "title": "Unspecified year",
+            "year": null
+          },
+          {
+            "id": "A",
+            "number": 2,
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "B",
+            "number": 3,
+            "title": "Fictional title",
+            "year": 2020
+          }
+        ],
+        "sections": [
+          {
+            "citations": [
+              {
+                "id": "C",
+                "number": 1
+              },
+              {
+                "id": "A",
+                "number": 2
+              }
+            ],
+            "label": "second"
+          },
+          {
+            "citations": [
+              {
+                "id": "B",
+                "number": 3
+              },
+              {
+                "id": "A",
+                "number": 2
+              },
+              {
+                "id": "B",
+                "number": 3
+              }
+            ],
+            "label": "first"
+          }
+        ],
+        "uncited_ids": [
+          "D"
+        ]
+      },
+      "id": "section-reversal-renumbers-first-occurrence",
+      "input": {
+        "records": [
+          {
+            "id": "A",
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "B",
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "C",
+            "title": "Unspecified year",
+            "year": null
+          },
+          {
+            "id": "D",
+            "title": "Uncited",
+            "year": 2024
+          }
+        ],
+        "sections": [
+          {
+            "citations": [
+              "C",
+              "A"
+            ],
+            "label": "second"
+          },
+          {
+            "citations": [
+              "B",
+              "A",
+              "B"
+            ],
+            "label": "first"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "authority": "caller supplied; not externally verified",
+        "bibliography": [],
+        "sections": [
+          {
+            "citations": [],
+            "label": "empty"
+          }
+        ],
+        "uncited_ids": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "expected": {
+        "authority": "caller supplied; not externally verified",
+        "bibliography": [],
+        "sections": [
+          {
+            "citations": [],
+            "label": "empty"
+          }
+        ],
+        "uncited_ids": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "id": "no-citations-is-not-verification",
+      "input": {
+        "records": [
+          {
+            "id": "A",
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "B",
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "C",
+            "title": "Unspecified year",
+            "year": null
+          },
+          {
+            "id": "D",
+            "title": "Uncited",
+            "year": 2024
+          }
+        ],
+        "sections": [
+          {
+            "citations": [],
+            "label": "empty"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "unknown-source",
+      "input": {
+        "records": [
+          {
+            "id": "A",
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "B",
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "C",
+            "title": "Unspecified year",
+            "year": null
+          },
+          {
+            "id": "D",
+            "title": "Uncited",
+            "year": 2024
+          }
+        ],
+        "sections": [
+          {
+            "citations": [
+              "missing"
+            ],
+            "label": "s"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "duplicate-id",
+      "input": {
+        "records": [
+          {
+            "id": "A",
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "B",
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "C",
+            "title": "Unspecified year",
+            "year": null
+          },
+          {
+            "id": "D",
+            "title": "Uncited",
+            "year": 2024
+          },
+          {
+            "id": "A",
+            "title": "Conflicting title",
+            "year": 2021
+          }
+        ],
+        "sections": [
+          {
+            "citations": [
+              "B",
+              "A",
+              "B"
+            ],
+            "label": "first"
+          },
+          {
+            "citations": [
+              "C",
+              "A"
+            ],
+            "label": "second"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "missing-year-field",
+      "input": {
+        "records": [
+          {
+            "id": "A",
+            "title": "Missing year"
+          }
+        ],
+        "sections": [
+          {
+            "citations": [
+              "A"
+            ],
+            "label": "s"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "invalid-boolean-year",
+      "input": {
+        "records": [
+          {
+            "id": "A",
+            "title": "Fiction",
+            "year": true
+          }
+        ],
+        "sections": [
+          {
+            "citations": [
+              "A"
+            ],
+            "label": "s"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "duplicate-section-label",
+      "input": {
+        "records": [
+          {
+            "id": "A",
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "B",
+            "title": "Fictional title",
+            "year": 2020
+          },
+          {
+            "id": "C",
+            "title": "Unspecified year",
+            "year": null
+          },
+          {
+            "id": "D",
+            "title": "Uncited",
+            "year": 2024
+          }
+        ],
+        "sections": [
+          {
+            "citations": [],
+            "label": "s"
+          },
+          {
+            "citations": [
+              "B"
+            ],
+            "label": "s"
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "limits": "All records fictional and supplied. First-occurrence numbering only, not verification of bibliography authenticity, research claims or as-of cutoff.",
+  "negative_control": "Deduplicating by title/year loses a distinct declared source ID.",
+  "python": "3.12.16",
+  "source_pin": "cc78729e3a1dcd5bb3c5c6e78f1748e18c25dcb6",
+  "source_sha256": "fb58e0197b76a52400425103018ed6f4f5a7d9b16274d6aa1d529128461441b6"
+}
