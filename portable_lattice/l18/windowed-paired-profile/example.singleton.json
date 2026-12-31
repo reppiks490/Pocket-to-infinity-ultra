@@ -1,0 +1,120 @@
+{
+  "paired": {
+    "group_pairs": [
+      {
+        "new_group_id": "x",
+        "old_group_id": "a"
+      }
+    ],
+    "version_receipt_sha256": "ee1d173b580e18da52c812a4ce3aac8c5b34d79c997b02a60a4b5bd49e4950e6",
+    "version_request": {
+      "new": {
+        "frontier_request": {
+          "claims": [
+            {
+              "lower": "1",
+              "measurement_id": "m",
+              "revision_id": "new",
+              "source_id": "s0",
+              "unit": "u",
+              "upper": "3",
+              "window_end": "2026-01-01T00:01:00Z",
+              "window_start": "2026-01-01T00:00:00Z"
+            },
+            {
+              "lower": "0",
+              "measurement_id": "m",
+              "revision_id": "new",
+              "source_id": "s1",
+              "unit": "u",
+              "upper": "1",
+              "window_end": "2026-01-01T00:01:00Z",
+              "window_start": "2026-01-01T00:00:00Z"
+            }
+          ],
+          "group_id": "new",
+          "source_groups": [
+            {
+              "dependence_group_id": "x",
+              "source_id": "s0"
+            },
+            {
+              "dependence_group_id": "y",
+              "source_id": "s1"
+            }
+          ]
+        },
+        "receipt_sha256": "cabe316934b6860d5135914afd677177b1c76338adeba4b513490d314b9ddd94",
+        "scenario_revision_id": "new"
+      },
+      "old": {
+        "frontier_request": {
+          "claims": [
+            {
+              "lower": "0",
+              "measurement_id": "m",
+              "revision_id": "old",
+              "source_id": "s0",
+              "unit": "u",
+              "upper": "1",
+              "window_end": "2026-01-01T00:01:00Z",
+              "window_start": "2026-01-01T00:00:00Z"
+            },
+            {
+              "lower": "1",
+              "measurement_id": "m",
+              "revision_id": "old",
+              "source_id": "s1",
+              "unit": "u",
+              "upper": "2",
+              "window_end": "2026-01-01T00:01:00Z",
+              "window_start": "2026-01-01T00:00:00Z"
+            }
+          ],
+          "group_id": "old",
+          "source_groups": [
+            {
+              "dependence_group_id": "a",
+              "source_id": "s0"
+            },
+            {
+              "dependence_group_id": "b",
+              "source_id": "s1"
+            }
+          ]
+        },
+        "receipt_sha256": "84c2392e453c6b31e283ac0faa9970cb1ff2a4c8cf78238ba3b245feac787bc4",
+        "scenario_revision_id": "old"
+      },
+      "target_k": "1"
+    }
+  },
+  "paired_sha256": "4f93d138b3ca5481eae3b25ba606d18e90864b75410cbed7c43a123ab582334b",
+  "thresholds": [
+    "1",
+    "2"
+  ],
+  "windows": [
+    {
+      "label": "closed",
+      "lower": "0",
+      "lower_closed": true,
+      "upper": "1",
+      "upper_closed": true
+    },
+    {
+      "label": "open",
+      "lower": "0",
+      "lower_closed": true,
+      "upper": "1",
+      "upper_closed": false
+    },
+    {
+      "label": "point",
+      "lower": "1",
+      "lower_closed": true,
+      "upper": "1",
+      "upper_closed": true
+    }
+  ]
+}
