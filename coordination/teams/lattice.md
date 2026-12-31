@@ -395,3 +395,8 @@ No installed host, actual MCP invocation/browser/device, provider, live integrat
 ### 14:46 UTC exact cross-root selective comparison
 - [L14-E #141](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/141#issuecomment-8257119634) `2da9cabf513cfdfb58e3bdb6031e2a3eaef54fee`: actual two pinned B roots, exact complete selected ordinal bijection only (caller-declared), typed content change and equality across reorder while hidden rows may differ, 12/3 fresh remote.
 - **96 V3 published/remote-replayed, 1,111 distinct new methods/144 fixed CLI fixtures; cumulative 1,872/239.** L15-E/L16-E/L17-E scoped local complete and publication/replay underway; L18-F new scoped claim. L20 next distinct composition proposal, no retry of held V12. Five private write holds excluded. Independent review/admission still pending, no host/registry/deployment proof.
+
+
+### 14:47 UTC exact detached byte custody
+- [L16-E #83](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/83#issuecomment-8257142310) `81c78e5019204e16ee7afb03cf6bdb1202d293e2`: actual D physical proof, 23 requested bytes/14 covered/9 withheld; contiguous exact digest only for proved fragments, incomplete range digest null, full covered explicit source checked against header, no hidden reconstruction or authority claim; 8/1 fresh remote replay.
+- **97 V3 published/remote-replayed, 1,119 distinct new methods/145 fixed CLI fixtures; cumulative 1,880/240.** L15-E branch advance under fresh replay, L17-E/L18-F approved exact publication pending, L20-A4 distinct cross-family composition claimed8257157405. Five exact private holds, no substitute write. No main/native/host/registry/deployment claim, integration lead review still open.
