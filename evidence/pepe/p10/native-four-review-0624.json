@@ -1,0 +1,73 @@
+{
+  "base": "cc78729e3a1dcd5bb3c5c6e78f1748e18c25dcb6",
+  "source": [
+    {
+      "pr": 252,
+      "head": "5839d1e64f01ed62076ac0cda380195a12c84e8c",
+      "path": "portable_pepe/p04_scalar_runs/scalar_runs.py",
+      "blob": "3895f9d1906446dbb3ace14d9164ed69d9b3aec2"
+    },
+    {
+      "pr": 252,
+      "head": "5839d1e64f01ed62076ac0cda380195a12c84e8c",
+      "path": "portable_pepe/p04_scalar_runs/test_scalar_runs.py",
+      "blob": "0495d9f62a1e14c68c8c7bbb471b16a4b8fc5b6c"
+    },
+    {
+      "pr": 254,
+      "head": "1793b994b02f91b5f928f6303d085643052b94b5",
+      "path": "portable_pepe/p05_rational_determinant/rational_determinant.py",
+      "blob": "c0ca7f5e526b745e92f1d9b9319ebb65ed8e6e1a"
+    },
+    {
+      "pr": 254,
+      "head": "1793b994b02f91b5f928f6303d085643052b94b5",
+      "path": "portable_pepe/p05_rational_determinant/test_rational_determinant.py",
+      "blob": "7f561635fb21c2aa112100ecf20f66503f374713"
+    },
+    {
+      "pr": 255,
+      "head": "e5dbee79e1a34dc53ba275df6175632cb2f301ce",
+      "path": "portable_pepe/p06_iso_week/iso_week_dates.py",
+      "blob": "461010cb68224a199926f706042cabd79e78f3c7"
+    },
+    {
+      "pr": 255,
+      "head": "e5dbee79e1a34dc53ba275df6175632cb2f301ce",
+      "path": "portable_pepe/p06_iso_week/test_iso_week_dates.py",
+      "blob": "6c5f1f6221fa7100078eca28853896182393706a"
+    },
+    {
+      "pr": 256,
+      "head": "0ab68f2a01802c01c92207a210c30568151f45cf",
+      "path": "portable_pepe/p08_rate_integral/rate_integral.py",
+      "blob": "6ec81b508fe8e36a490a24a68ef3320fe28ddb08"
+    },
+    {
+      "pr": 256,
+      "head": "0ab68f2a01802c01c92207a210c30568151f45cf",
+      "path": "portable_pepe/p08_rate_integral/test_rate_integral.py",
+      "blob": "cd1d0ed0339daea1248e134758865ae59365b861"
+    }
+  ],
+  "sha256": [
+    "a65eb07d82e7e8e1968ace1788d7df4254f51417772f0d217aa403caa8ad33ff  portable_pepe/p04_scalar_runs/scalar_runs.py",
+    "525bfb92217e0974054c0e9cf8ad09d3de58aa10fe24ffc268492398f2d78d15  portable_pepe/p04_scalar_runs/test_scalar_runs.py",
+    "900adf5f0c7c363876ecdd037cdf63e9650c18632bb5603631d25d46b4b19404  portable_pepe/p05_rational_determinant/rational_determinant.py",
+    "658ba3ccdb97a996cbec11b0f6488a2367e50b82686e3eeec1a009ac87b82540  portable_pepe/p05_rational_determinant/test_rational_determinant.py",
+    "63d0a37abad85273892a3a1bbb9c24abe28a0f65561818a7711857b0eb6d0d5b  portable_pepe/p06_iso_week/iso_week_dates.py",
+    "d3b0b18b7501846c8b4ed4ff687a577740cf3f5df48d905cbf27edda83347338  portable_pepe/p06_iso_week/test_iso_week_dates.py",
+    "f254a0a57584f2bbd41163b50653b1e94e794b731e4b73b2c4d7ea5fcf823ff2  portable_pepe/p08_rate_integral/rate_integral.py",
+    "f3d4d91f158a711c1c319a73039bf3410ea65d1597772f5f1f2171ab75535272  portable_pepe/p08_rate_integral/test_rate_integral.py"
+  ],
+  "replay": {
+    "positive": 224,
+    "refusals": 29
+  },
+  "independent": {
+    "positive": 8,
+    "refusals": 4,
+    "script": "import json,pathlib,subprocess,sys,datetime\nroot=pathlib.Path(__file__).parent/\"portable_pepe\"\ndef call(path,obj,ascii=True):\n    return subprocess.run([sys.executable,\"-I\",\"-B\",str(root/path)],input=json.dumps(obj,ensure_ascii=ascii),encoding=\"utf-8\",capture_output=True,timeout=5)\ndef ok(path,obj):\n    r=call(path,obj);assert r.returncode==0;return json.loads(r.stdout)\np=\"p04_scalar_runs/scalar_runs.py\"\na={\"values\":[True]*2000+[1]*1000+[1.0]*1000+[None]*96};v=ok(p,a);assert v=={\"length\":4096,\"runs\":[{\"value\":True,\"count\":2000},{\"value\":1,\"count\":1000},{\"value\":1.0,\"count\":1000},{\"value\":None,\"count\":96}]}\nassert json.dumps(ok(p,v))==json.dumps(a)\nassert call(p,{\"values\":[\"é\"*500]*400},ascii=False).returncode==2\np=\"p05_rational_determinant/rational_determinant.py\"\nm=[[[\"1\",\"1\"] if (i==0 and j==1) or (i==1 and j==0) or (i==j and i>1) else [\"0\",\"1\"] for j in range(8)] for i in range(8)]\nv=ok(p,{\"matrix\":m});assert (v[\"numerator\"],v[\"denominator\"],v[\"singular\"])==(\"-1\",\"1\",False)\nm[7]=m[6];v=ok(p,{\"matrix\":m});assert v[\"singular\"] and v[\"numerator\"]==\"0\"\nassert call(p,{\"matrix\":[[[\"1\",\"1000001\"]]]}).returncode==2\np=\"p06_iso_week/iso_week_dates.py\"\nfor date,expected in [(\"2004-12-31\",(2004,53,5)),(\"2005-01-01\",(2004,53,6)),(\"2007-12-31\",(2008,1,1))]:\n    v=ok(p,{\"date\":date});assert (v[\"iso_year\"],v[\"iso_week\"],v[\"iso_weekday\"])==expected\nassert call(p,{\"iso_year\":2022,\"iso_week\":53,\"iso_weekday\":1}).returncode==2\np=\"p08_rate_integral/rate_integral.py\"\na={\"max_gap_seconds\":1,\"samples\":[{\"second\":i,\"rate_ml_s\":1000000} for i in range(1000)]};v=ok(p,a);assert v[\"volume_numerator\"]==1998000000 and v[\"covered_seconds\"]==999 and v[\"complete\"]\nassert call(p,{\"max_gap_seconds\":1,\"samples\":a[\"samples\"]+[{\"second\":1000,\"rate_ml_s\":0}]}).returncode==2\nprint(json.dumps({\"positive\":8,\"refusals\":4}))\n"
+  },
+  "scope": "Four fixed local source candidates fully reviewed; no host activation."
+}
