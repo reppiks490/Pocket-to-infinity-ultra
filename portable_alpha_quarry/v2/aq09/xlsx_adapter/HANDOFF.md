@@ -1,0 +1,1 @@
+AQ09-V2 XLSX adapter; prior #97 head d54cd28060242bc42af0f9d7612bc900ab461f8e; claim 8244561430. Exact AQ10 formula companion #100 28f2f88c3f3861aa1f42eb9f8d4563b21f63c79e, earlier AQ09 auditor e9b8783d11c04d529208e3e14a65ec810bc9d1c6. No cached value reconciliation or recalc; original archives unchanged. Shared lead review.
