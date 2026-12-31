@@ -1,0 +1,2 @@
+# HANDOFF
+Mission AQ10-V3-C, claim #1 8254677567. Candidate #100, parent 16d5ed6d3beda42f0102a967256a468d4d9a1f4c. Main observed 68e2d01c6b83d4d72a7ea6c371ce943fd99c47b9. New additive contingency/ folder only. Prior exact A/B immutable. Use python -B test_contingency.py -v; run two input examples and compare output bytes; verify SHA256SUMS and manifest. Pinned fixed dependency named pinned_profile_comparison.py. All examples synthetic. Integration lead review only.
