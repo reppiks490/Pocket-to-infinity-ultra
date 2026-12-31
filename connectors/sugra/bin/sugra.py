@@ -41,6 +41,19 @@ def verify_response_identity(response, expected_url):
     if type(actual) is not str or actual != expected_url:
         raise ResponseRefused("RESPONSE_TARGET_CHANGED")
 
+def declared_content_encoding(response):
+    # This wrapper does not own bounded decompression. Do not admit an
+    # explicit compressed/unsupported representation based on encoded length.
+    values = response.headers.get_all("Content-Encoding", [])
+    if not values:
+        return None
+    if len(values) != 1 or type(values[0]) is not str:
+        raise ResponseRefused("INVALID_RESPONSE")
+    if values[0].strip(" \t").lower() != "identity":
+        raise ResponseRefused("UNSUPPORTED_CONTENT_ENCODING")
+    return "identity"
+
+
 def declared_length(response):
     """Conservative Content-Length receipt; no extra reads or inferred EOF."""
     lengths = response.headers.get_all("Content-Length", [])
@@ -141,7 +154,7 @@ def fetch(path, auth):
             or re.search(r"%(?![0-9a-fA-F]{2})|%(?:[01][0-9a-fA-F]|7[fF])", path)):
         print(json.dumps({"error_code": "INVALID_PATH"}))
         sys.exit(1)
-    req = urllib.request.Request(BASE + path, headers={"Accept": "application/json"})
+    req = urllib.request.Request(BASE + path, headers={"Accept": "application/json", "Accept-Encoding": "identity"})
     if read_json_response is None or (auth and add_surrogate_to_request is None):
         print(json.dumps({"error_code": "ADAPTER_UNAVAILABLE"}))
         sys.exit(1)
@@ -172,6 +185,7 @@ def fetch(path, auth):
         payload = None
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
             verify_response_identity(r, BASE + path)
+            encoding = declared_content_encoding(r)
             length = declared_length(r)
             # Even a small decoded receipt does not justify an unbounded
             # declared transport read by the external adapter. Unknown
@@ -181,6 +195,8 @@ def fetch(path, auth):
             verify_declared_length(r, length)
             candidate = encode_response(read_json_response(r))
             verify_response_identity(r, BASE + path)
+            if declared_content_encoding(r) != encoding:
+                raise ResponseRefused("INVALID_RESPONSE")
             verify_declared_length(r, length, consumed=True)
             # A context manager may suppress an exception from the final
             # identity check. Only commit the output after that check passes.
