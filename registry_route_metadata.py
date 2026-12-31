@@ -1,0 +1,86 @@
+"""Aggregate observed route metadata drift on explicit checkpointed copies.
+
+The four optional fields are not interpreted as permission or an actual route.
+Only per-field digests leave the reader, and no raw IDs/digests leave the
+aggregate. Missing legacy columns remain explicitly unverified.
+"""
+from contextlib import closing
+import hashlib
+import sqlite3
+import registry_audit as structure
+
+FIELDS=("invoke_status","installed_path","entrypoint","blocker")
+MAX_ROWS=100_000
+MAX_FIELD_BYTES=4096
+MAX_TOTAL_BYTES=16*1024*1024
+
+def _unchanged(path,expected):
+    try:
+        structure.require(structure.snapshot(path)==expected,"snapshot changed across metadata read")
+    except (OSError,RuntimeError):
+        raise structure.AuditRefusal("snapshot changed across metadata read") from None
+
+def read_route_metadata(path,expected):
+    _unchanged(path,expected)
+    try:
+        with closing(sqlite3.connect(path.as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
+            db.execute("PRAGMA trusted_schema=OFF")
+            db.execute("PRAGMA query_only=ON")
+            db.execute("PRAGMA temp_store=MEMORY")
+            db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,16*1024*1024)
+            budget=iter(range(1000))
+            db.set_progress_handler(lambda:next(budget,None) is None,50000)
+            if db.execute("SELECT type FROM pragma_table_list WHERE schema='main' AND name='invoke_registry'").fetchone()!=("table",):
+                return "STRUCTURE_UNVERIFIED",None
+            ordinary={r[1] for r in db.execute("PRAGMA main.table_xinfo(invoke_registry)") if r[6]==0}
+            if not {"idx",*FIELDS}<=ordinary:
+                return "MISSING_ORDINARY_FIELDS",None
+            rows={};total=0
+            # Fixed reviewed identifiers only; no dynamic SQL from snapshot.
+            for idx,*values in db.execute("SELECT idx,invoke_status,installed_path,entrypoint,blocker FROM invoke_registry LIMIT ?",(MAX_ROWS+1,)):
+                if type(idx) is not int or idx<0 or idx in rows or len(rows)>=MAX_ROWS:
+                    return "INVALID_OR_BOUNDED_METADATA",None
+                digests=[]
+                for value in values:
+                    if value is None:data=b"\0"
+                    elif type(value) is str and len(value)<=MAX_FIELD_BYTES:
+                        data=b"\1"+value.encode("utf-8")
+                        if len(data)-1>MAX_FIELD_BYTES:return "INVALID_OR_BOUNDED_METADATA",None
+                    else:return "INVALID_OR_BOUNDED_METADATA",None
+                    total+=len(data)
+                    if total>MAX_TOTAL_BYTES:return "INVALID_OR_BOUNDED_METADATA",None
+                    digests.append(hashlib.sha256(data).digest())
+                rows[idx]=tuple(digests)
+            return "OBSERVED",rows
+    except (sqlite3.Error,UnicodeError,ValueError,OSError,RuntimeError):
+        return "READ_REFUSED",None
+    finally:
+        _unchanged(path,expected)
+
+def compare_metadata(stages):
+    field_ids={field:set() for field in FIELDS}
+    changed=set();added=set();removed=set();transitions=0
+    for (_,a),(_,b) in zip(stages,stages[1:]):
+        if a is None or b is None:continue
+        new=b.keys()-a.keys();gone=a.keys()-b.keys()
+        added.update(new);removed.update(gone)
+        touched=False
+        for idx in a.keys()&b.keys():
+            if a[idx]!=b[idx]:
+                touched=True;changed.add(idx)
+                for field,x,y in zip(FIELDS,a[idx],b[idx]):
+                    if x!=y:field_ids[field].add(idx)
+        transitions+=bool(new or gone or touched)
+    first,last=stages[0][1],stages[-1][1]
+    restored=sum(idx in first and idx in last and first[idx]==last[idx] for idx in changed) if first is not None and last is not None else 0
+    unverified=sum(rows is None for _,rows in stages)
+    invalid=sum(status in ("INVALID_OR_BOUNDED_METADATA","READ_REFUSED") for status,_ in stages)
+    return {"scope":"four_explicit_stored_route_metadata_fields_only",
+            "status":"REVIEW" if transitions else "UNVERIFIED" if unverified else "OBSERVED_METADATA_UNCHANGED",
+            "stage_statuses":[status for status,_ in stages],
+            "unverified_stages":unverified,"invalid_or_refused_stages":invalid,
+            "changed_observed_transitions":transitions,"changed_distinct_ids":len(changed),
+            "added_route_ids":len(added),"removed_route_ids":len(removed),
+            "field_changed_ids":{field:len(field_ids[field]) for field in FIELDS},
+            "endpoint_restored_after_change_ids":restored,"counts_may_overlap":True,
+            "execution_authorized":False,"chronology_authenticated":False}

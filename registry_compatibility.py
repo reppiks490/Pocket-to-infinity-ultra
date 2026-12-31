@@ -2,6 +2,7 @@
 from pathlib import Path
 import registry_audit as structure
 import registry_version_audit as history
+import registry_route_metadata as route
 
 
 def compare_compatibility(files):
@@ -22,8 +23,10 @@ def compare_compatibility(files):
         raise structure.AuditRefusal("compatibility snapshot unavailable") from None
     observed=history.compare_history(paths)
     stages=[]
+    route_stages=[]
+    route_rows=0
     review=observed["status"]!="OBSERVED_BINDINGS_CONTINUOUS"
-    for path,receipt in zip(paths,observed["snapshots"]):
+    for path,receipt,before in zip(paths,observed["snapshots"],initial):
         stage={"sha256":receipt["sha256"],"bytes":receipt["bytes"],
                "records":receipt["records"],"structural_status":"UNVERIFIED",
                "ambiguous_name_resolution":None,"numeric_lookup_limited":None,
@@ -34,6 +37,7 @@ def compare_compatibility(files):
             # Missing legacy tables, invalid structure or an exceeded scan
             # budget are not permissions and cannot produce a passing stage.
             review=True
+            route_stages.append(("STRUCTURE_UNVERIFIED",None))
         else:
             structure.require(result["snapshot_sha256"]==receipt["sha256"] and
                               result["snapshot_bytes"]==receipt["bytes"],
@@ -44,6 +48,11 @@ def compare_compatibility(files):
             stage["numeric_lookup_limited"]=result["numeric_lookup"]["status"]!="within_limit"
             review|=(result["status"]!="CONSISTENT" or stage["ambiguous_name_resolution"]
                       or stage["numeric_lookup_limited"])
+            metadata=route.read_route_metadata(path,before)
+            if metadata[1] is not None:
+                route_rows+=len(metadata[1])
+                structure.require(route_rows<=history.MAX_HISTORY_RECORDS,"route metadata history row budget exceeded")
+            route_stages.append(metadata)
         stages.append(stage)
     try:
         structure.require(all(structure.snapshot(path)==before for path,before in zip(paths,initial)),
@@ -58,8 +67,13 @@ def compare_compatibility(files):
                     "endpoint_restored_after_observed_change":bool(changed and schemas[0] is not None and schemas[0]==schemas[-1]),
                     "semantic_equivalence_verified":False}
     review |= bool(changed or schema_history["unverified_stages"])
+    route_history=route.compare_metadata(route_stages)
+    # Legacy identity-only schemas keep the structural result, with a separate
+    # explicit unverified metadata status. Observed drift or invalid metadata
+    # cannot produce a clean compatibility verdict.
+    review |= bool(route_history["changed_observed_transitions"] or route_history["invalid_or_refused_stages"])
     return {"schema_version":1,"status":"REVIEW" if review else "OBSERVED_STRUCTURE_AND_HISTORY_CHECKED",
-            "stages":stages,"schema_history":schema_history,"observed_history_status":observed["status"],
+            "stages":stages,"schema_history":schema_history,"route_metadata_history":route_history,"observed_history_status":observed["status"],
             "observed_history_counts":observed["counts"],
             "scope":"supplied_observed_snapshots_only","chronology_authenticated":False,
             "execution_authorized":False,"cross_snapshot_invocation_authorized":False}
