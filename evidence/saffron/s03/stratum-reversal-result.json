@@ -1,0 +1,1231 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "absent": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 4,
+              "numerator": 1
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": false
+        },
+        "null": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "direction": "unchanged"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 2,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "direction": "increased"
+          },
+          "true_reversal": false
+        },
+        "observed": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "increased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": true
+        },
+        "unobserved": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "direction": "increased"
+          },
+          "true_reversal": true
+        }
+      },
+      "conservation": {
+        "pooled_column_counts": true,
+        "reference_weight_total": true,
+        "standardized_rate_partition": true,
+        "stratum_rows": true
+      },
+      "expected": {
+        "absent": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 4,
+              "numerator": 1
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": false
+        },
+        "null": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "direction": "unchanged"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 2,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "direction": "increased"
+          },
+          "true_reversal": false
+        },
+        "observed": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "increased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": true
+        },
+        "unobserved": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "direction": "increased"
+          },
+          "true_reversal": true
+        }
+      },
+      "id": "pooled-reversal-fixed-weights",
+      "input": {
+        "after": [
+          {
+            "rows": [
+              {
+                "x": null
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {},
+              {
+                "x": ""
+              },
+              {
+                "x": 0
+              },
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          }
+        ],
+        "before": [
+          {
+            "rows": [
+              {},
+              {},
+              {
+                "x": null
+              },
+              {
+                "x": 0
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          }
+        ],
+        "columns": [
+          "x"
+        ],
+        "weights": [
+          {
+            "stratum_id": "A",
+            "weight": 1
+          },
+          {
+            "stratum_id": "B",
+            "weight": 1
+          }
+        ]
+      },
+      "standardization_available": true,
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "absent": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 4,
+              "numerator": 1
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": false
+        },
+        "null": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "direction": "unchanged"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 2,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "direction": "increased"
+          },
+          "true_reversal": false
+        },
+        "observed": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "increased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": true
+        },
+        "unobserved": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "direction": "increased"
+          },
+          "true_reversal": true
+        }
+      },
+      "conservation": {
+        "pooled_column_counts": true,
+        "reference_weight_total": true,
+        "standardized_rate_partition": true,
+        "stratum_rows": true
+      },
+      "expected": {
+        "absent": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 4,
+              "numerator": 1
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": false
+        },
+        "null": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "direction": "unchanged"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 2,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "direction": "increased"
+          },
+          "true_reversal": false
+        },
+        "observed": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "increased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": true
+        },
+        "unobserved": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "direction": "increased"
+          },
+          "true_reversal": true
+        }
+      },
+      "id": "stratum-order-invariance",
+      "input": {
+        "after": [
+          {
+            "rows": [
+              {},
+              {
+                "x": ""
+              },
+              {
+                "x": 0
+              },
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          },
+          {
+            "rows": [
+              {
+                "x": null
+              }
+            ],
+            "stratum_id": "A"
+          }
+        ],
+        "before": [
+          {
+            "rows": [
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          },
+          {
+            "rows": [
+              {},
+              {},
+              {
+                "x": null
+              },
+              {
+                "x": 0
+              }
+            ],
+            "stratum_id": "A"
+          }
+        ],
+        "columns": [
+          "x"
+        ],
+        "weights": [
+          {
+            "stratum_id": "B",
+            "weight": 1
+          },
+          {
+            "stratum_id": "A",
+            "weight": 1
+          }
+        ]
+      },
+      "standardization_available": true,
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "absent": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 4,
+              "numerator": 1
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": false
+        },
+        "null": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "direction": "unchanged"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 2,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "direction": "increased"
+          },
+          "true_reversal": false
+        },
+        "observed": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "increased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": true
+        },
+        "unobserved": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "direction": "increased"
+          },
+          "true_reversal": true
+        }
+      },
+      "conservation": {
+        "pooled_column_counts": true,
+        "reference_weight_total": true,
+        "standardized_rate_partition": true,
+        "stratum_rows": true
+      },
+      "expected": {
+        "absent": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 4,
+              "numerator": 1
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": false
+        },
+        "null": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "direction": "unchanged"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 2,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 1
+            },
+            "direction": "increased"
+          },
+          "true_reversal": false
+        },
+        "observed": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "increased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "direction": "decreased"
+          },
+          "true_reversal": true
+        },
+        "unobserved": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": {
+              "denominator": 8,
+              "numerator": 5
+            },
+            "before": {
+              "denominator": 8,
+              "numerator": 3
+            },
+            "direction": "increased"
+          },
+          "true_reversal": true
+        }
+      },
+      "id": "empty-zero-weight-does-not-poison",
+      "input": {
+        "after": [
+          {
+            "rows": [
+              {
+                "x": null
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {},
+              {
+                "x": ""
+              },
+              {
+                "x": 0
+              },
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          },
+          {
+            "rows": [],
+            "stratum_id": "C"
+          }
+        ],
+        "before": [
+          {
+            "rows": [
+              {},
+              {},
+              {
+                "x": null
+              },
+              {
+                "x": 0
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          },
+          {
+            "rows": [],
+            "stratum_id": "C"
+          }
+        ],
+        "columns": [
+          "x"
+        ],
+        "weights": [
+          {
+            "stratum_id": "A",
+            "weight": 1
+          },
+          {
+            "stratum_id": "B",
+            "weight": 1
+          },
+          {
+            "stratum_id": "C",
+            "weight": 0
+          }
+        ]
+      },
+      "standardization_available": true,
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "absent": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": null,
+            "before": null,
+            "direction": "unavailable"
+          },
+          "true_reversal": null
+        },
+        "null": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "direction": "unchanged"
+          },
+          "standardized": {
+            "after": null,
+            "before": null,
+            "direction": "unavailable"
+          },
+          "true_reversal": null
+        },
+        "observed": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "increased"
+          },
+          "standardized": {
+            "after": null,
+            "before": null,
+            "direction": "unavailable"
+          },
+          "true_reversal": null
+        },
+        "unobserved": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": null,
+            "before": null,
+            "direction": "unavailable"
+          },
+          "true_reversal": null
+        }
+      },
+      "conservation": {
+        "pooled_column_counts": true,
+        "reference_weight_total": true,
+        "stratum_rows": true
+      },
+      "expected": {
+        "absent": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": null,
+            "before": null,
+            "direction": "unavailable"
+          },
+          "true_reversal": null
+        },
+        "null": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 1
+            },
+            "direction": "unchanged"
+          },
+          "standardized": {
+            "after": null,
+            "before": null,
+            "direction": "unavailable"
+          },
+          "true_reversal": null
+        },
+        "observed": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "direction": "increased"
+          },
+          "standardized": {
+            "after": null,
+            "before": null,
+            "direction": "unavailable"
+          },
+          "true_reversal": null
+        },
+        "unobserved": {
+          "pooled": {
+            "after": {
+              "denominator": 5,
+              "numerator": 2
+            },
+            "before": {
+              "denominator": 5,
+              "numerator": 3
+            },
+            "direction": "decreased"
+          },
+          "standardized": {
+            "after": null,
+            "before": null,
+            "direction": "unavailable"
+          },
+          "true_reversal": null
+        }
+      },
+      "id": "empty-positive-weight-unavailable",
+      "input": {
+        "after": [
+          {
+            "rows": [
+              {
+                "x": null
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {},
+              {
+                "x": ""
+              },
+              {
+                "x": 0
+              },
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          },
+          {
+            "rows": [],
+            "stratum_id": "C"
+          }
+        ],
+        "before": [
+          {
+            "rows": [
+              {},
+              {},
+              {
+                "x": null
+              },
+              {
+                "x": 0
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          },
+          {
+            "rows": [],
+            "stratum_id": "C"
+          }
+        ],
+        "columns": [
+          "x"
+        ],
+        "weights": [
+          {
+            "stratum_id": "A",
+            "weight": 1
+          },
+          {
+            "stratum_id": "B",
+            "weight": 1
+          },
+          {
+            "stratum_id": "C",
+            "weight": 1
+          }
+        ]
+      },
+      "standardization_available": false,
+      "status": "PASS"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "missing-weight-stratum",
+      "input": {
+        "after": [
+          {
+            "rows": [
+              {
+                "x": null
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {},
+              {
+                "x": ""
+              },
+              {
+                "x": 0
+              },
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          }
+        ],
+        "before": [
+          {
+            "rows": [
+              {},
+              {},
+              {
+                "x": null
+              },
+              {
+                "x": 0
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          }
+        ],
+        "columns": [
+          "x"
+        ],
+        "weights": [
+          {
+            "stratum_id": "A",
+            "weight": 1
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "zero-reference-total",
+      "input": {
+        "after": [
+          {
+            "rows": [
+              {
+                "x": null
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {},
+              {
+                "x": ""
+              },
+              {
+                "x": 0
+              },
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          }
+        ],
+        "before": [
+          {
+            "rows": [
+              {},
+              {},
+              {
+                "x": null
+              },
+              {
+                "x": 0
+              }
+            ],
+            "stratum_id": "A"
+          },
+          {
+            "rows": [
+              {
+                "x": false
+              }
+            ],
+            "stratum_id": "B"
+          }
+        ],
+        "columns": [
+          "x"
+        ],
+        "weights": [
+          {
+            "stratum_id": "A",
+            "weight": 0
+          },
+          {
+            "stratum_id": "B",
+            "weight": 0
+          }
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "dependency_sha256": "ab767b1a0ea1605628f94c576a640d07e498dcffb30c07e2f020a4b934b936a7",
+  "limits": "Supplied synthetic snapshots only, not real missingness mechanism or causal effect.",
+  "negative_control": "Pooled unobserved falls 3/5 to 2/5, fixed equal-stratum standardized rises 3/8 to 5/8. No imputation or causal inference.",
+  "python": "3.12.16",
+  "source_pin": "a4024b5a22f3b408e86e6ea65b172b8ba6fadd74",
+  "source_sha256": "511909ea692a150dc17f4e3fe62a58ad5c6de3c4efe2de55789bad51c61cade6"
+}
