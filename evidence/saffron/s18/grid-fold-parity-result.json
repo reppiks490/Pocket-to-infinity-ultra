@@ -1,0 +1,370 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "duplicate_on_grid_observations": 0,
+        "expected_buckets": 3,
+        "gap_ranges": [
+          {
+            "buckets": 1,
+            "end": "2026-11-01T07:00:00Z",
+            "start": "2026-11-01T06:30:00Z"
+          }
+        ],
+        "missing_buckets": 1,
+        "observed_buckets": 2,
+        "observed_fraction": {
+          "denominator": 3,
+          "numerator": 2
+        },
+        "off_grid_observations": 0,
+        "out_of_window_observations": 0
+      },
+      "expected": {
+        "duplicate_on_grid_observations": 0,
+        "expected_buckets": 3,
+        "gap_ranges": [
+          {
+            "buckets": 1,
+            "end": "2026-11-01T07:00:00Z",
+            "start": "2026-11-01T06:30:00Z"
+          }
+        ],
+        "missing_buckets": 1,
+        "observed_buckets": 2,
+        "observed_fraction": {
+          "denominator": 3,
+          "numerator": 2
+        },
+        "off_grid_observations": 0,
+        "out_of_window_observations": 0
+      },
+      "id": "two-offset-starts",
+      "input": {
+        "end": "2026-11-01T07:30:00Z",
+        "observations": [
+          "2026-11-01T06:00:00Z",
+          "2026-11-01T07:00:00Z"
+        ],
+        "start": "2026-11-01T06:00:00Z",
+        "step_seconds": 1800
+      },
+      "input_sha256": "8b4d7b39eac3e46d5ede5b9ce17e27848683bccfa08fb8726adb585b0734a538",
+      "node": {
+        "receipt": {
+          "duplicate_on_grid_observations": 0,
+          "end": "2026-11-01T07:30:00Z",
+          "expected_buckets": 3,
+          "gap_ranges": [
+            {
+              "buckets": 1,
+              "end": "2026-11-01T07:00:00Z",
+              "start": "2026-11-01T06:30:00Z"
+            }
+          ],
+          "missing_buckets": 1,
+          "observation_only": true,
+          "observed_buckets": 2,
+          "observed_fraction": {
+            "denominator": 3,
+            "numerator": 2
+          },
+          "observed_points": [
+            {
+              "count": 1,
+              "timestamp": "2026-11-01T06:00:00Z"
+            },
+            {
+              "count": 1,
+              "timestamp": "2026-11-01T07:00:00Z"
+            }
+          ],
+          "off_grid_observations": 0,
+          "off_grid_points": [],
+          "out_of_window_observations": 0,
+          "out_of_window_points": [],
+          "schema": "pocket.lattice.l03.utc_grid_coverage.v1",
+          "start": "2026-11-01T06:00:00Z",
+          "step_seconds": 1800,
+          "total_observations": 2
+        },
+        "status": "ok",
+        "union": {
+          "common": 2,
+          "expected": 3,
+          "uncovered": 1,
+          "union": 2
+        }
+      },
+      "python": {
+        "duplicate_on_grid_observations": 0,
+        "end": "2026-11-01T07:30:00Z",
+        "expected_buckets": 3,
+        "gap_ranges": [
+          {
+            "buckets": 1,
+            "end": "2026-11-01T07:00:00Z",
+            "start": "2026-11-01T06:30:00Z"
+          }
+        ],
+        "missing_buckets": 1,
+        "observation_only": true,
+        "observed_buckets": 2,
+        "observed_fraction": {
+          "denominator": 3,
+          "numerator": 2
+        },
+        "observed_points": [
+          {
+            "count": 1,
+            "timestamp": "2026-11-01T06:00:00Z"
+          },
+          {
+            "count": 1,
+            "timestamp": "2026-11-01T07:00:00Z"
+          }
+        ],
+        "off_grid_observations": 0,
+        "off_grid_points": [],
+        "out_of_window_observations": 0,
+        "out_of_window_points": [],
+        "schema": "pocket.lattice.l03.utc_grid_coverage.v1",
+        "start": "2026-11-01T06:00:00Z",
+        "step_seconds": 1800,
+        "total_observations": 2
+      },
+      "reused": true,
+      "status": "pass"
+    },
+    {
+      "actual": {
+        "duplicate_on_grid_observations": 1,
+        "expected_buckets": 3,
+        "gap_ranges": [
+          {
+            "buckets": 1,
+            "end": "2026-11-01T07:00:00Z",
+            "start": "2026-11-01T06:30:00Z"
+          }
+        ],
+        "missing_buckets": 1,
+        "observed_buckets": 2,
+        "observed_fraction": {
+          "denominator": 3,
+          "numerator": 2
+        },
+        "off_grid_observations": 1,
+        "out_of_window_observations": 1
+      },
+      "expected": {
+        "duplicate_on_grid_observations": 1,
+        "expected_buckets": 3,
+        "gap_ranges": [
+          {
+            "buckets": 1,
+            "end": "2026-11-01T07:00:00Z",
+            "start": "2026-11-01T06:30:00Z"
+          }
+        ],
+        "missing_buckets": 1,
+        "observed_buckets": 2,
+        "observed_fraction": {
+          "denominator": 3,
+          "numerator": 2
+        },
+        "off_grid_observations": 1,
+        "out_of_window_observations": 1
+      },
+      "id": "unordered-duplicate-offgrid-exclusive-end",
+      "input": {
+        "end": "2026-11-01T07:30:00Z",
+        "observations": [
+          "2026-11-01T07:30:00Z",
+          "2026-11-01T07:00:00Z",
+          "2026-11-01T06:00:00Z",
+          "2026-11-01T06:00:00Z",
+          "2026-11-01T06:15:00Z"
+        ],
+        "start": "2026-11-01T06:00:00Z",
+        "step_seconds": 1800
+      },
+      "input_sha256": "427aa2f02e38acc045605be0df1823ef593b096def9b8481b6c33a4422c10d47",
+      "node": {
+        "receipt": {
+          "duplicate_on_grid_observations": 1,
+          "end": "2026-11-01T07:30:00Z",
+          "expected_buckets": 3,
+          "gap_ranges": [
+            {
+              "buckets": 1,
+              "end": "2026-11-01T07:00:00Z",
+              "start": "2026-11-01T06:30:00Z"
+            }
+          ],
+          "missing_buckets": 1,
+          "observation_only": true,
+          "observed_buckets": 2,
+          "observed_fraction": {
+            "denominator": 3,
+            "numerator": 2
+          },
+          "observed_points": [
+            {
+              "count": 2,
+              "timestamp": "2026-11-01T06:00:00Z"
+            },
+            {
+              "count": 1,
+              "timestamp": "2026-11-01T07:00:00Z"
+            }
+          ],
+          "off_grid_observations": 1,
+          "off_grid_points": [
+            {
+              "count": 1,
+              "timestamp": "2026-11-01T06:15:00Z"
+            }
+          ],
+          "out_of_window_observations": 1,
+          "out_of_window_points": [
+            {
+              "count": 1,
+              "side": "at_or_after_end",
+              "timestamp": "2026-11-01T07:30:00Z"
+            }
+          ],
+          "schema": "pocket.lattice.l03.utc_grid_coverage.v1",
+          "start": "2026-11-01T06:00:00Z",
+          "step_seconds": 1800,
+          "total_observations": 5
+        },
+        "status": "ok",
+        "union": {
+          "common": 2,
+          "expected": 3,
+          "uncovered": 1,
+          "union": 2
+        }
+      },
+      "python": {
+        "duplicate_on_grid_observations": 1,
+        "end": "2026-11-01T07:30:00Z",
+        "expected_buckets": 3,
+        "gap_ranges": [
+          {
+            "buckets": 1,
+            "end": "2026-11-01T07:00:00Z",
+            "start": "2026-11-01T06:30:00Z"
+          }
+        ],
+        "missing_buckets": 1,
+        "observation_only": true,
+        "observed_buckets": 2,
+        "observed_fraction": {
+          "denominator": 3,
+          "numerator": 2
+        },
+        "observed_points": [
+          {
+            "count": 2,
+            "timestamp": "2026-11-01T06:00:00Z"
+          },
+          {
+            "count": 1,
+            "timestamp": "2026-11-01T07:00:00Z"
+          }
+        ],
+        "off_grid_observations": 1,
+        "off_grid_points": [
+          {
+            "count": 1,
+            "timestamp": "2026-11-01T06:15:00Z"
+          }
+        ],
+        "out_of_window_observations": 1,
+        "out_of_window_points": [
+          {
+            "count": 1,
+            "side": "at_or_after_end",
+            "timestamp": "2026-11-01T07:30:00Z"
+          }
+        ],
+        "schema": "pocket.lattice.l03.utc_grid_coverage.v1",
+        "start": "2026-11-01T06:00:00Z",
+        "step_seconds": 1800,
+        "total_observations": 5
+      },
+      "reused": true,
+      "status": "pass"
+    },
+    {
+      "actual": "timestamp must be canonical YYYY-MM-DDTHH:MM:SSZ",
+      "expected": "timestamp must be canonical YYYY-MM-DDTHH:MM:SSZ",
+      "id": "raw-explicit-offset-refused",
+      "input": {
+        "end": "2026-11-01T07:30:00Z",
+        "observations": [
+          "2026-11-01T01:00:00-05:00"
+        ],
+        "start": "2026-11-01T06:00:00Z",
+        "step_seconds": 1800
+      },
+      "input_sha256": "e36b47823d8058a93e2df01d98b6e73114fc1911af66797a5e50e7ba0e53fa4a",
+      "node": {
+        "status": "invalid_input"
+      },
+      "python": "timestamp must be canonical YYYY-MM-DDTHH:MM:SSZ",
+      "reused": true,
+      "status": "refused_as_expected"
+    },
+    {
+      "actual": "timestamp must be canonical YYYY-MM-DDTHH:MM:SSZ",
+      "expected": "timestamp must be canonical YYYY-MM-DDTHH:MM:SSZ",
+      "id": "raw-naive-refused",
+      "input": {
+        "end": "2026-11-01T07:30:00Z",
+        "observations": [
+          "2026-11-01T01:00:00"
+        ],
+        "start": "2026-11-01T06:00:00Z",
+        "step_seconds": 1800
+      },
+      "input_sha256": "458b5dae3a3b602509a23a4648ae49d829e1b728a0398c3a74257507cf75d337",
+      "node": {
+        "status": "invalid_input"
+      },
+      "python": "timestamp must be canonical YYYY-MM-DDTHH:MM:SSZ",
+      "reused": true,
+      "status": "refused_as_expected"
+    }
+  ],
+  "grade": "actual isolated",
+  "limitations": "Single-source receipt equality and union cardinality; refusal classes align but error text differs. Reused S07 input vectors. No browser, external data, native invocation or deployment.",
+  "negative_control": {
+    "detected": true,
+    "expected_observed": 2,
+    "wrong_observed": 1
+  },
+  "new_unique_cases": 0,
+  "runtime": {
+    "node": "v24.24.0",
+    "python": "3.12.16"
+  },
+  "sources": [
+    {
+      "path": "portable_lattice/l03/js-coverage/grid.mjs",
+      "ref": "f1d2ecd402756de938c3914cee85b8e93fc385f4",
+      "sha256": "ab9e1237c82a6174c35e2f9aefdf6b8547f296195a529ddc22a5501832b7da0f"
+    },
+    {
+      "path": "portable_pepe/native_data/grid_coverage.py",
+      "ref": "61f4d7647e95531742b02afe20cd54f161b6f595",
+      "sha256": "eaabd97615949c59808ada2d2c5e8a46a05a9d7432e96376df65b6c9d4696868"
+    },
+    {
+      "path": "evidence/saffron/s07/grid-fold-result.json",
+      "ref": "16781f773a26c2ed6c518f8124fc8920e26a12bc",
+      "sha256": "38eb99185ca31ba9a2253d567c21b23a5fa49e4f94ba170667ac80ad6261995f"
+    }
+  ]
+}
