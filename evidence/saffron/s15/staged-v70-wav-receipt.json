@@ -1,0 +1,132 @@
+{
+  "grade": "actual Node execution of exact staged silence-only function and Python direct source, no audio playback or browser deployment",
+  "patch_sha256": "d932cd32ee79db009df63ce4c8073833a943a35a7367a6e9276d51a3569c3175",
+  "slice_sha256": "d690e02dbe8488a8a026c498b08e68d9ce0092751fc3991b619af9d0a7fbe959",
+  "node": "v24.24.0",
+  "rows": [
+    {
+      "input": {
+        "sample_rate": 1,
+        "channels": 1,
+        "sample_width": 1,
+        "frames": 1
+      },
+      "input_sha256": "8410ea3ab156ad291f5746b37a811bb45f05e5cc27fb8e1c4d6160d3852b82e2",
+      "wav_sha256": "b5394b51d3997ab9289f6286d62e4d9db5a506a528c4c2db48db59f0207ead7d",
+      "bytes": 46,
+      "exact_native_bytes": true,
+      "all_samples_silent": true
+    },
+    {
+      "input": {
+        "sample_rate": 8000,
+        "channels": 1,
+        "sample_width": 1,
+        "frames": 47999
+      },
+      "input_sha256": "2e1bead8b8d15977ffe6fec73a5396e39f39d56ea8ca3d20eb0fbe5983a8a2a3",
+      "wav_sha256": "62c24127d3e2693e388e2c5f26dca4481d2576f9c5278facacc54918008dbace",
+      "bytes": 48044,
+      "exact_native_bytes": true,
+      "all_samples_silent": true
+    },
+    {
+      "input": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_width": 1,
+        "frames": 48000
+      },
+      "input_sha256": "e07e69527e27d59dfb0f1c69f5eb00958cbbd3cffb06c76df682b765aa78620d",
+      "wav_sha256": "919328eea8eb3cefa958575845244558229d5b3fb8a5a2b2d847fa788358e573",
+      "bytes": 96044,
+      "exact_native_bytes": true,
+      "all_samples_silent": true
+    },
+    {
+      "input": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 47999
+      },
+      "input_sha256": "c599b4d60e08263191c36d77c566c3140de470bea7df6fb28817a7f821911469",
+      "wav_sha256": "d47e1a51039f1091e91224f529d6786eaf76653b4cb712b39de473b933501d21",
+      "bytes": 96042,
+      "exact_native_bytes": true,
+      "all_samples_silent": true
+    },
+    {
+      "input": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_width": 2,
+        "frames": 48000
+      },
+      "input_sha256": "7f0d48276a397dfce8cee8db746523f283292523d690a3fe82b8f1a37674d682",
+      "wav_sha256": "ede1f6dd33abfce7bb3a45ba79b0ab5f8baae692709dd32214a41da9af55ab13",
+      "bytes": 192044,
+      "exact_native_bytes": true,
+      "all_samples_silent": true
+    },
+    {
+      "input": {
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 2,
+        "frames": 1
+      },
+      "input_sha256": "9591c6befcb516fcd262651f8fccff5ecaba1aa8dc5ba64e66d50aa7e332e440",
+      "wav_sha256": "aca24651856ecbfcb63cafa9d1f5f17a410730ae09c64e19ea15aa9f910a2083",
+      "bytes": 48,
+      "exact_native_bytes": true,
+      "all_samples_silent": true
+    }
+  ],
+  "exact_4096_byte_boundary": true,
+  "refusals": [
+    {
+      "input_sha256": "618ab88ef2571c88e5433b78c1b10baff93cdff380f322fe9baf1ef3ed2ce63b",
+      "input_bytes": 4097,
+      "both_refuse": true,
+      "staged_reason": "Literal JSON byte limit"
+    },
+    {
+      "input_sha256": "995535bd315723c079055978067045eecaab1440a6a3193342ccf04422d5c8e3",
+      "input_bytes": 58,
+      "both_refuse": true,
+      "staged_reason": "Unsupported PCM parameters"
+    },
+    {
+      "input_sha256": "66b7d0192bb803b2b8cf574e82e3bc381eabdb8362ca6d894bc76afff4d1ab3d",
+      "input_bytes": 62,
+      "both_refuse": true,
+      "staged_reason": "Unsupported PCM parameters"
+    },
+    {
+      "input_sha256": "1b71143d67b65e5735cc3cac4b877aba95a6d79d2e61ae1cd1e84686a2b40d6c",
+      "input_bytes": 62,
+      "both_refuse": true,
+      "staged_reason": "Unsupported PCM parameters"
+    },
+    {
+      "input_sha256": "d9ecbeaee181209b832a4f3e1b4be99c2aef33ae2bfaf866c622945c7314e428",
+      "input_bytes": 58,
+      "both_refuse": true,
+      "staged_reason": "Unsupported PCM parameters"
+    },
+    {
+      "input_sha256": "5c005a1d96cd8276965ef522c43a0de3d0e2a07a23ef494ce9a77271d1bae110",
+      "input_bytes": 61,
+      "both_refuse": true,
+      "staged_reason": "Unsupported PCM parameters"
+    },
+    {
+      "input_sha256": "cefac337298bc8dd765a1dfe81266feeb2bf695ce80cce5827b1a1215f9c10fe",
+      "input_bytes": 69,
+      "both_refuse": true,
+      "staged_reason": "Duplicate JSON field"
+    }
+  ],
+  "wrong_sample_falsifier": true
+}
