@@ -2,6 +2,7 @@
 """Pocket ULTRA. Read-only catalog, approved smoke entrypoints and first-party offline calculations."""
 import argparse
 from collections import Counter
+from decimal import Decimal, InvalidOperation
 import json
 import math
 from pathlib import Path
@@ -282,6 +283,17 @@ def run_ref(a):
     return output(out, out["run"]["exit_code"])
 
 
+def finite_bridge_argument_decimal(raw):
+    """Refuse a legacy wire literal that would change before bridge dispatch."""
+    try:
+        number = float(raw)
+        if math.isfinite(number) and Decimal(raw) == Decimal(str(number)):
+            return number
+    except (InvalidOperation, ValueError, OverflowError):
+        pass
+    raise ValueError("Legacy bridge argument loses decimal precision")
+
+
 def bound(route, arguments, run, kind=None, expected_idx=None):
     if type(run) is not bool:
         raise Refusal("INPUT_INVALID", "Execution mode must be an explicit boolean.")
@@ -349,7 +361,7 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
     # Retain the original execute interface for verified standalone app installations.
     if kind is None and not (APP / "MCPLaunch.py").is_file():
         raise Refusal("BRIDGE_UNAVAILABLE", "Restore the reviewed body for original routes.", 4)
-    args = core.read_json(arguments) if arguments is not None else {}
+    args = core.read_json(arguments, parse_float=finite_bridge_argument_decimal) if arguments is not None else {}
     result = mcp_call("pocket_execute", {"route": route, "arguments": args, "mode": "execute" if run else "plan"})
     bad = isinstance(result, dict) and (result.get("error") or result.get("status") in ("REFUSED", "FAILED", "UNBOUND"))
     return output(result, 3 if bad else 0)
