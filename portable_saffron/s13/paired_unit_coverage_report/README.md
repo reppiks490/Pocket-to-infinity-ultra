@@ -1,0 +1,3 @@
+# Paired ordinary-unit coverage report
+Static HTML on exact #640 and #639. Four cards, pair and side-state counts, exact rational and finite decimal field comparison. Distinct coverage denominators and comparable-only exact mean/total. Missing values are not zero; no automatic rounding, unit inference or native import. The typed CSV and JSON remain authoritative.
+Run python3 -m unittest test_unit_report.py; python3 render_unit_coverage.py < example.json > example.html. Use original synthetic examples or authorized private inputs. No browser viewport, accessibility, physical print, installed host or scientific inference claim.
