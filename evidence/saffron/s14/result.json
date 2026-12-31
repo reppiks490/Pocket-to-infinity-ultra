@@ -1,0 +1,155 @@
+{
+  "base": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "scope": "standalone synthetic PNG IHDR metadata and aspect-fit reference only; no pixel decode or target invoked",
+  "python": "3.12.16",
+  "passCount": 4,
+  "refusals": 4,
+  "failCount": 0,
+  "wrongStretchDetected": true,
+  "cases": [
+    {
+      "caseId": "S14-0",
+      "inputHex": "89504e470d0a1a0a0000000d49484452000000040000000208060000007fa87d630000001c49444154789c636060646266616563e7e0e4e2e6e1e5e367401700000d6a00f11c7162430000000049454e44ae426082",
+      "bytes": 85,
+      "sha256": "5e3291e41d91ef83b662de719300b7ebd83a66fb939589283a38fecc01bee290",
+      "expected": {
+        "width": 4,
+        "height": 2,
+        "channels": 4,
+        "alphaChannel": true,
+        "scope": "IHDR only"
+      },
+      "actual": {
+        "width": 4,
+        "height": 2,
+        "channels": 4,
+        "alphaChannel": true,
+        "scope": "IHDR only"
+      },
+      "expectedContain3x3": [
+        "3",
+        "3/2"
+      ],
+      "actualContain3x3": [
+        "3",
+        "3/2"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S14-1",
+      "inputHex": "89504e470d0a1a0a0000000d49484452000000020000000408020000002b8d796e0000001249444154789c6360606462666165c0460100031e003da5e827d70000000049454e44ae426082",
+      "bytes": 75,
+      "sha256": "43b037221ca3fd08f378bcc44aa947a5873ed0afa780a033848aa0a2511a249a",
+      "expected": {
+        "width": 2,
+        "height": 4,
+        "channels": 3,
+        "alphaChannel": false,
+        "scope": "IHDR only"
+      },
+      "actual": {
+        "width": 2,
+        "height": 4,
+        "channels": 3,
+        "alphaChannel": false,
+        "scope": "IHDR only"
+      },
+      "expectedContain3x3": [
+        "3/2",
+        "3"
+      ],
+      "actualContain3x3": [
+        "3/2",
+        "3"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S14-2",
+      "inputHex": "89504e470d0a1a0a0000000d494844520000000200000002080000000057dd52f80000000e49444154789c6360606460600400000b00035229788f0000000049454e44ae426082",
+      "bytes": 71,
+      "sha256": "603be0d16150227f01f70b2f90cf8c6042eb8b2bc7e5b7a1361ce266dd2ea94f",
+      "expected": {
+        "width": 2,
+        "height": 2,
+        "channels": 1,
+        "alphaChannel": false,
+        "scope": "IHDR only"
+      },
+      "actual": {
+        "width": 2,
+        "height": 2,
+        "channels": 1,
+        "alphaChannel": false,
+        "scope": "IHDR only"
+      },
+      "expectedContain3x3": [
+        "3",
+        "3"
+      ],
+      "actualContain3x3": [
+        "3",
+        "3"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S14-3",
+      "inputHex": "89504e470d0a1a0a0000000d4948445200000003000000020804000000377dae910000001149444154789c636060646266616580500000bd001fd79590430000000049454e44ae426082",
+      "bytes": 74,
+      "sha256": "fa9fc902d67967d971a900f85d6c38960db699fed83d623d798f81bf0cf3683c",
+      "expected": {
+        "width": 3,
+        "height": 2,
+        "channels": 2,
+        "alphaChannel": true,
+        "scope": "IHDR only"
+      },
+      "actual": {
+        "width": 3,
+        "height": 2,
+        "channels": 2,
+        "alphaChannel": true,
+        "scope": "IHDR only"
+      },
+      "expectedContain3x3": [
+        "3",
+        "2"
+      ],
+      "actualContain3x3": [
+        "3",
+        "2"
+      ],
+      "result": "PASS"
+    },
+    {
+      "caseId": "S14-refuse-0",
+      "inputHex": "89504e470d0a1a0a0000000d494844520000000200000002080600000072b60d",
+      "expected": "header-truncated",
+      "actual": "header-truncated",
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "S14-refuse-1",
+      "inputHex": "89504e470d0a1a0a0000000d494844520000000200000002080600000073b60d240000001349444154789c6360606462666165636780310001b600397846d67f0000000049454e44ae426082",
+      "expected": "IHDR-CRC",
+      "actual": "IHDR-CRC",
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "S14-refuse-2",
+      "inputHex": "000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "signature-or-IHDR",
+      "actual": "signature-or-IHDR",
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "S14-refuse-3",
+      "inputHex": "89504e470d0a1a0a0000000d49484452000000000000000208060000007643dd19",
+      "expected": "bounded-dimensions",
+      "actual": "bounded-dimensions",
+      "result": "REFUSED_AS_EXPECTED"
+    }
+  ]
+}
