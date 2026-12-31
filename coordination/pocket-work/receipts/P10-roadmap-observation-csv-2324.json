@@ -1,0 +1,62 @@
+{
+  "review": "P10",
+  "source_pr": 629,
+  "head": "a610ee7dea8d815caf4665bf571d94be82608bd7",
+  "decision": "qualified for bounded offline typed CSV source integration; not native admission",
+  "files": [
+    {
+      "path": "portable_saffron/s08/roadmap_observation_csv/README.md",
+      "blob": "abc5001202f80869a5fb2eec267425ae1305ee30"
+    },
+    {
+      "path": "portable_saffron/s08/roadmap_observation_csv/VERIFICATION.json",
+      "blob": "759c10da43dd5de9a1a875283bdd03da1445bc48"
+    },
+    {
+      "path": "portable_saffron/s08/roadmap_observation_csv/example.csv",
+      "blob": "e1bab9c82c66ee4a3c5f461d55c40062067aad71"
+    },
+    {
+      "path": "portable_saffron/s08/roadmap_observation_csv/example.json",
+      "blob": "d28624ce15bd8ecd4b99286404570fe0e3a71861"
+    },
+    {
+      "path": "portable_saffron/s08/roadmap_observation_csv/roadmap.py",
+      "blob": "348d5c036081fc7042f180db5ac8d4afbe062aad"
+    },
+    {
+      "path": "portable_saffron/s08/roadmap_observation_csv/roadmap_csv.py",
+      "blob": "b691ff38630614564c338c41845633e0bef87729"
+    },
+    {
+      "path": "portable_saffron/s08/roadmap_observation_csv/roadmap_observation.py",
+      "blob": "819910c5f5012dc364b198567ce6f07f4b9d22b1"
+    },
+    {
+      "path": "portable_saffron/s08/roadmap_observation_csv/test_roadmap_csv.py",
+      "blob": "f5a62127639ce0604579eae9e9fcfa860c451a3f"
+    }
+  ],
+  "source_sha256": {
+    "README.md": "d2605c5c927e47b462037e795d19440db7d0216e878e252fc14c48986c99ea15",
+    "example.csv": "9f93771e7bba9de6ffaa056aa99a19fad11e8c6ee7247671da1d75daa7afc9e5",
+    "example.json": "64485d88a875b5e4ad4d24899fa587430c2aacff46425703a745715d59459435",
+    "roadmap.py": "52892678a7896403e8239cd9942dd83c19b0cabf93a78ba0c787201d5836d9d4",
+    "roadmap_csv.py": "97bd419493ab8f5943647d84634e371915c40cfd1204a1fd791f4338fb66a034",
+    "roadmap_observation.py": "bdaca2cf7c902d1601dafd4c8abea093085a4745c38ddd54c399de84bd315979",
+    "test_roadmap_csv.py": "ffb05fe0cb9790a838238d70a18d9fae644aa21d7d310c67efd5db3c1af8934d"
+  },
+  "verified": {
+    "exact_prior_roadmap_and_observation": true,
+    "all_seven_declared_sha256": true,
+    "source_tests": 3,
+    "exact_example_bytes": true,
+    "independent_cases": 40,
+    "typed_fields": 43050,
+    "refusals": 7,
+    "max_source_test_rows": 579,
+    "independent_reverse_and_canonical_digest": true
+  },
+  "replay": "Read only exact source, run python -B -m unittest test_roadmap_csv.py, python -B roadmap_csv.py < example.json | cmp - example.csv; independent reference in companion reviewer script.",
+  "limitations": "Caller-reported effort only; no actual calendar, owner identity, office execution, formula evaluation, forecast or host activation. Bounded native output wrapper required."
+}
