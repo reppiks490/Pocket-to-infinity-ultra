@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "alternative_disconfirmed": false,
+      "case": "empty",
+      "expected": {
+        "comparable": 0,
+        "comparable_fraction": null,
+        "decimal_eligible": 0,
+        "decimal_eligible_fraction": null,
+        "delta_sum_exact": null,
+        "mean_delta_exact": null,
+        "pairs": 0
+      },
+      "wrong_full_pair_mean": null
+    },
+    {
+      "alternative_disconfirmed": false,
+      "case": "all_incomplete",
+      "expected": {
+        "comparable": 0,
+        "comparable_fraction": "0",
+        "decimal_eligible": 0,
+        "decimal_eligible_fraction": "0",
+        "delta_sum_exact": null,
+        "mean_delta_exact": null,
+        "pairs": 2
+      },
+      "wrong_full_pair_mean": null
+    },
+    {
+      "alternative_disconfirmed": false,
+      "case": "zero",
+      "expected": {
+        "comparable": 1,
+        "comparable_fraction": "1",
+        "decimal_eligible": 1,
+        "decimal_eligible_fraction": "1",
+        "delta_sum_exact": "0",
+        "mean_delta_exact": "0",
+        "pairs": 1
+      },
+      "wrong_full_pair_mean": "0"
+    },
+    {
+      "alternative_disconfirmed": true,
+      "case": "mixed",
+      "expected": {
+        "comparable": 2,
+        "comparable_fraction": "1/2",
+        "decimal_eligible": 1,
+        "decimal_eligible_fraction": "1/4",
+        "delta_sum_exact": "5/9",
+        "mean_delta_exact": "5/18",
+        "pairs": 4
+      },
+      "wrong_full_pair_mean": "5/36"
+    },
+    {
+      "alternative_disconfirmed": false,
+      "case": "maximum",
+      "expected": {
+        "comparable": 300,
+        "comparable_fraction": "3/5",
+        "decimal_eligible": 100,
+        "decimal_eligible_fraction": "1/5",
+        "delta_sum_exact": "0",
+        "mean_delta_exact": "0",
+        "pairs": 500
+      },
+      "wrong_full_pair_mean": "0"
+    }
+  ],
+  "grade": "actual isolated exact ordinary rational data; no inference or rounded substitution",
+  "source_sha256": "dd9a14e7188488ed21c6034a0943d8782f8ec028bdc2ff384474daeddc8dfe93"
+}
