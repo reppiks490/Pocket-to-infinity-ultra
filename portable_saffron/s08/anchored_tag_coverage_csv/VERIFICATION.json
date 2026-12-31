@@ -1,0 +1,37 @@
+{
+  "source_ref": "3a7908d8ebb6afc2288692b852eb2d9ee04cc1e2",
+  "pins": [
+    {
+      "name": "tag_coverage_csv.py",
+      "sha256": "98cc871f69cc29e99a10b841c8d0a14b3a2712822d46d67d65588aa1b76e5083"
+    },
+    {
+      "name": "tag_coverage.py",
+      "sha256": "ef88dc7010841ca71734f9613b09f9a21e980d4288f01ea9b416314d77b19f06"
+    },
+    {
+      "name": "anchored_tag_index.py",
+      "sha256": "867817eba151d882fc1b96491f62c75a116d65a6eb42012cd6de40f957f017eb"
+    },
+    {
+      "name": "test_tag_csv.py",
+      "sha256": "26eaac70c3283501e886d036383665235f8b31f6dece86eaf14d44e2cf09eceb"
+    },
+    {
+      "name": "example.json",
+      "sha256": "5b2cd460e646ecf18af364e2dfd5782b4a2a4a10fb748f1087990142ebad755c"
+    },
+    {
+      "name": "example.csv",
+      "sha256": "2c99f222cb16063a40ebd5a7cba2531933af464ff49375b7f6d90b09a71c4484"
+    }
+  ],
+  "runtime": "Python 3.12.16",
+  "red": "1 missing-row error and 2 failures from empty stub",
+  "green": "3 methods passed, literal formula-looking label/commas/quotes/NFC-NFD/astral, max4096 cells and zero-tag, permuted input exact, three altered CSV and one anchor refusal, exact repeated example",
+  "commands": [
+    "python3 -m unittest test_tag_csv.py",
+    "python3 tag_coverage_csv.py < example.json"
+  ],
+  "limitations": "Summary only; canonical full JSON authoritative. No spreadsheet app, installed host or deployment."
+}
