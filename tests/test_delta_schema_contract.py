@@ -1,3 +1,4 @@
+from contextlib import closing
 """Explicit additional schema/directory closure on generated fixture only."""
 import pathlib,sqlite3,sys,tempfile,unittest
 from unittest.mock import patch
@@ -10,7 +11,7 @@ class DeltaSchema(unittest.TestCase):
     def setUp(self):
         t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);self.root=pathlib.Path(t.name)
         p=self.root/"seed.sqlite"
-        with sqlite3.connect(p) as db:
+        with closing(sqlite3.connect(p)) as db,db:
             db.execute("CREATE TABLE fixture(id INTEGER PRIMARY KEY, value TEXT NOT NULL)")
             db.execute("INSERT INTO fixture VALUES(1,'synthetic')")
         self.files={"state/data.sqlite":p.read_bytes()}

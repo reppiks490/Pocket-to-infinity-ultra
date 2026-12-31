@@ -1,3 +1,4 @@
+from contextlib import closing
 """Generated tar pairs and SQLite test data only; no actual archives."""
 import hashlib,io,pathlib,sqlite3,sys,tarfile,tempfile,unittest
 from unittest.mock import patch
@@ -15,7 +16,7 @@ def archive(items):
 class DeltaFixture(unittest.TestCase):
     def setUp(self):
         tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup);self.root=pathlib.Path(tmp.name)
-        with sqlite3.connect(self.root/"seed.sqlite") as db:
+        with closing(sqlite3.connect(self.root/"seed.sqlite")) as db,db:
             db.execute("CREATE TABLE fixture(id INTEGER PRIMARY KEY, value TEXT)")
             db.execute("INSERT INTO fixture VALUES(1,'synthetic')")
         self.dbbytes=(self.root/"seed.sqlite").read_bytes()
@@ -49,7 +50,7 @@ class DeltaFixture(unittest.TestCase):
         for name,data in self.final.items():self.assertEqual((self.dest/name).read_bytes(),data)
         self.assertFalse((self.dest/"old").exists())
         self.assertFalse((self.dest/"obsolete").exists())
-        with sqlite3.connect((self.dest/"data.sqlite").as_uri()+"?mode=ro",uri=True) as db:
+        with closing(sqlite3.connect((self.dest/"data.sqlite").as_uri()+"?mode=ro",uri=True)) as db:
             self.assertEqual(db.execute("SELECT value FROM fixture").fetchone(),("synthetic",))
     def test_wrong_operation_order_refuses(self):
         self.assert_refused(ops=[self.ops[1],self.ops[0],*self.ops[2:]])
