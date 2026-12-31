@@ -1,0 +1,396 @@
+{
+  "request": {
+    "design": {
+      "order": 2,
+      "treatments": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "resources": [
+      {
+        "id": "a",
+        "block_quota": 3,
+        "treatment_limit": 2,
+        "costs": {
+          "C01-B01": 0,
+          "C01-B02": 0,
+          "C02-B01": 0,
+          "C02-B02": 0,
+          "C03-B01": 0,
+          "C03-B02": 0
+        }
+      },
+      {
+        "id": "b",
+        "block_quota": 3,
+        "treatment_limit": 2,
+        "costs": {
+          "C01-B01": 0,
+          "C01-B02": 0,
+          "C02-B01": 0,
+          "C02-B02": 0,
+          "C03-B01": 0,
+          "C03-B02": 0
+        }
+      },
+      {
+        "id": "unused",
+        "block_quota": 0,
+        "treatment_limit": 2,
+        "costs": {
+          "C01-B01": 0,
+          "C01-B02": 0,
+          "C02-B01": 0,
+          "C02-B02": 0,
+          "C03-B01": 0,
+          "C03-B02": 0
+        }
+      }
+    ]
+  },
+  "allocation_receipt": {
+    "status": "optimal",
+    "design": {
+      "schema": "aq05.affine-bibd.v1",
+      "order": 2,
+      "seed": "",
+      "treatments": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "parameters": {
+        "v": 4,
+        "b": 6,
+        "r": 3,
+        "k": 2,
+        "lambda": 1
+      },
+      "blocks": [
+        {
+          "parallel_class_id": "C01",
+          "block_id": "C01-B01",
+          "treatments": [
+            "T0",
+            "T2"
+          ]
+        },
+        {
+          "parallel_class_id": "C01",
+          "block_id": "C01-B02",
+          "treatments": [
+            "T1",
+            "T3"
+          ]
+        },
+        {
+          "parallel_class_id": "C02",
+          "block_id": "C02-B01",
+          "treatments": [
+            "T0",
+            "T3"
+          ]
+        },
+        {
+          "parallel_class_id": "C02",
+          "block_id": "C02-B02",
+          "treatments": [
+            "T1",
+            "T2"
+          ]
+        },
+        {
+          "parallel_class_id": "C03",
+          "block_id": "C03-B01",
+          "treatments": [
+            "T0",
+            "T1"
+          ]
+        },
+        {
+          "parallel_class_id": "C03",
+          "block_id": "C03-B02",
+          "treatments": [
+            "T2",
+            "T3"
+          ]
+        }
+      ],
+      "diagnostics": {
+        "balanced": true,
+        "all_parallel_classes_partition": true,
+        "distinct_pairs": 6,
+        "missing_pairs": 0,
+        "repeated_pairs": 0,
+        "treatment_replications": {
+          "T0": 3,
+          "T2": 3,
+          "T1": 3,
+          "T3": 3
+        },
+        "parallel_classes": [
+          {
+            "parallel_class_id": "C01",
+            "block_count": 2,
+            "partition": true
+          },
+          {
+            "parallel_class_id": "C02",
+            "block_count": 2,
+            "partition": true
+          },
+          {
+            "parallel_class_id": "C03",
+            "block_count": 2,
+            "partition": true
+          }
+        ]
+      }
+    },
+    "resources": [
+      {
+        "id": "a",
+        "block_quota": 3,
+        "treatment_limit": 2,
+        "costs": {
+          "C01-B01": 0,
+          "C01-B02": 0,
+          "C02-B01": 0,
+          "C02-B02": 0,
+          "C03-B01": 0,
+          "C03-B02": 0
+        }
+      },
+      {
+        "id": "b",
+        "block_quota": 3,
+        "treatment_limit": 2,
+        "costs": {
+          "C01-B01": 0,
+          "C01-B02": 0,
+          "C02-B01": 0,
+          "C02-B02": 0,
+          "C03-B01": 0,
+          "C03-B02": 0
+        }
+      },
+      {
+        "id": "unused",
+        "block_quota": 0,
+        "treatment_limit": 2,
+        "costs": {
+          "C01-B01": 0,
+          "C01-B02": 0,
+          "C02-B01": 0,
+          "C02-B02": 0,
+          "C03-B01": 0,
+          "C03-B02": 0
+        }
+      }
+    ],
+    "solver_input": {
+      "costs": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "capacities": [
+        3,
+        3,
+        0
+      ]
+    },
+    "solver": {
+      "status": "optimal",
+      "cost": 0,
+      "columns": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "used_capacities": [
+        3,
+        3,
+        0
+      ],
+      "remaining_capacities": [
+        0,
+        0,
+        0
+      ]
+    },
+    "balance": {
+      "before": {
+        "block_count": 6,
+        "treatment_replications": {
+          "T0": 3,
+          "T1": 3,
+          "T2": 3,
+          "T3": 3
+        },
+        "distinct_pairs": 6,
+        "missing_pairs": 0,
+        "repeated_pairs": 0,
+        "parallel_classes_partition": true,
+        "balanced": true
+      },
+      "after": {
+        "block_count": 6,
+        "treatment_replications": {
+          "T0": 3,
+          "T1": 3,
+          "T2": 3,
+          "T3": 3
+        },
+        "distinct_pairs": 6,
+        "missing_pairs": 0,
+        "repeated_pairs": 0,
+        "parallel_classes_partition": true,
+        "balanced": true
+      }
+    },
+    "assignments": [
+      {
+        "parallel_class_id": "C01",
+        "block_id": "C01-B01",
+        "treatments": [
+          "T0",
+          "T2"
+        ],
+        "resource_id": "a",
+        "cost": 0
+      },
+      {
+        "parallel_class_id": "C01",
+        "block_id": "C01-B02",
+        "treatments": [
+          "T1",
+          "T3"
+        ],
+        "resource_id": "a",
+        "cost": 0
+      },
+      {
+        "parallel_class_id": "C02",
+        "block_id": "C02-B01",
+        "treatments": [
+          "T0",
+          "T3"
+        ],
+        "resource_id": "a",
+        "cost": 0
+      },
+      {
+        "parallel_class_id": "C02",
+        "block_id": "C02-B02",
+        "treatments": [
+          "T1",
+          "T2"
+        ],
+        "resource_id": "b",
+        "cost": 0
+      },
+      {
+        "parallel_class_id": "C03",
+        "block_id": "C03-B01",
+        "treatments": [
+          "T0",
+          "T1"
+        ],
+        "resource_id": "b",
+        "cost": 0
+      },
+      {
+        "parallel_class_id": "C03",
+        "block_id": "C03-B02",
+        "treatments": [
+          "T2",
+          "T3"
+        ],
+        "resource_id": "b",
+        "cost": 0
+      }
+    ],
+    "resource_observations": [
+      {
+        "resource_id": "a",
+        "used_blocks": 3,
+        "remaining_quota": 0,
+        "observed_treatment_counts": {
+          "T0": 2,
+          "T1": 1,
+          "T2": 1,
+          "T3": 2
+        },
+        "observed_parallel_class_counts": {
+          "C01": 2,
+          "C02": 1
+        }
+      },
+      {
+        "resource_id": "b",
+        "used_blocks": 3,
+        "remaining_quota": 0,
+        "observed_treatment_counts": {
+          "T0": 1,
+          "T1": 2,
+          "T2": 2,
+          "T3": 1
+        },
+        "observed_parallel_class_counts": {
+          "C02": 1,
+          "C03": 2
+        }
+      },
+      {
+        "resource_id": "unused",
+        "used_blocks": 0,
+        "remaining_quota": 0,
+        "observed_treatment_counts": {},
+        "observed_parallel_class_counts": {}
+      }
+    ],
+    "witness": null,
+    "disclaimer": "Synthetic inert planning only; no execution, timestamps, schedules, measurements or treatment outcomes. Global generated design balance is not resource-specific balance.",
+    "pins": {
+      "design_commit": "cfc86a21f2824396a9b8233ec9dee98e12e8b182",
+      "design_sha256": "41bd285fff9c8a50e9b8b77d8aa861eca7ee6e783eefbc39a047541a3c21cd42",
+      "solver_commit": "0991abdd1fabf9e1dc30a2c2fa94e4be2df40e52",
+      "solver_sha256": "26ff49db4f84e6a7097d4cf1515c4ecd5fc441576368d9af21df90f377b28123"
+    }
+  }
+}

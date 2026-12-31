@@ -1,0 +1,40 @@
+{
+  "design": {
+    "order": 2,
+    "treatments": [
+      "T0",
+      "T1",
+      "T2",
+      "T3"
+    ],
+    "seed": "v3"
+  },
+  "resources": [
+    {
+      "id": "lab-a",
+      "block_quota": 3,
+      "treatment_limit": 1,
+      "costs": {
+        "C01-B01": 0,
+        "C01-B02": 1,
+        "C02-B01": 2,
+        "C02-B02": 3,
+        "C03-B01": 4,
+        "C03-B02": 5
+      }
+    },
+    {
+      "id": "lab-b",
+      "block_quota": 3,
+      "treatment_limit": 2,
+      "costs": {
+        "C01-B01": 0,
+        "C01-B02": -1,
+        "C02-B01": -2,
+        "C02-B02": -3,
+        "C03-B01": -4,
+        "C03-B02": -5
+      }
+    }
+  ]
+}
