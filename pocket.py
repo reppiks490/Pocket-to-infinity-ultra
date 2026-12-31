@@ -134,12 +134,14 @@ def catalog_counts_and_refs():
                 record_duplicate_surplus_rows=valid-distinct, record_invalid_identity_rows=bad_identity,
                 record_ids_above_numeric_lookup=above)
         if identity_columns <= record_columns and identity_columns <= invoke_columns:
+            # Count numeric-equal storage rows before requiring one integer.
+            # Otherwise REAL 3.0 is discarded before detecting INTEGER 3.
             matched = {row[0] for row in db.execute("""WITH r AS (
                 SELECT idx,min(kind) kind,min(name) name FROM records
-                WHERE typeof(idx)='integer' AND idx>=0 GROUP BY idx HAVING count(*)=1
+                GROUP BY idx HAVING count(*)=1 AND min(typeof(idx))='integer' AND idx>=0
               ), i AS (
                 SELECT idx,min(kind) kind,min(name) name FROM invoke_registry
-                WHERE typeof(idx)='integer' AND idx>=0 GROUP BY idx HAVING count(*)=1
+                GROUP BY idx HAVING count(*)=1 AND min(typeof(idx))='integer' AND idx>=0
               )
               SELECT i.idx FROM i JOIN r ON i.idx=r.idx
               AND pocket_identity_valid(i.kind)=1 AND pocket_identity_valid(i.name)=1
