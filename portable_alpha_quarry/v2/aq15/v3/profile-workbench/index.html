@@ -1,0 +1,240 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xr0Vw5/PUvVA0oUY6e6CeirRtwunXCRWTORTppmbLkA='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'"><title>Finite profile materials workbench</title>
+<style>body{font:1rem/1.5 system-ui,sans-serif;margin:1rem auto;padding:0 1rem;max-width:68rem;color:#151a23;background:#fafbfc}fieldset{border:1px solid #777;border-radius:.5rem;margin:.7rem 0;padding:1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem}label{display:block;font-weight:600}input,textarea,button{font:inherit;box-sizing:border-box;min-height:44px}input,textarea{width:100%;background:#fff;color:#151a23;border:1px solid #777;padding:.4rem;border-radius:.3rem}textarea{min-height:8rem}button{background:#164687;color:#fff;border:0;border-radius:.3rem;padding:.7rem;margin:.3rem}button:disabled{background:#777}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b54a00;outline-offset:3px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:30rem}th,td{border:1px solid #777;padding:.4rem;text-align:left}th{background:#dfe8fa}dt{font-weight:bold}dd{overflow-wrap:anywhere}#status{border-left:4px solid #164687;background:#eef3fa;padding:.75rem}</style></head><body>
+<header><h1>Finite profile materials workbench</h1><p>Explicit synthetic reserve and budget profiles, exact costs and regret over supplied options only. No unknown uncertainty, financial advice or selected decision.</p></header><main><fieldset><legend>Nominal assumptions</legend><div class="grid"><label for="title">Title<input id="title"></label><label for="quantities">Quantities per batch, comma-separated<input id="quantities"></label><label for="costs">Unit costs in cents<input id="costs"></label><label for="batches">Batch counts<input id="batches"></label><label for="fixed">Fixed cents<input id="fixed" inputmode="numeric"></label></div></fieldset>
+<section aria-labelledby="profiles-title"><h2 id="profiles-title">2–8 explicit reserve and constraint profiles</h2><div id="profiles"></div><button id="add" type="button">Add profile</button><button id="run" type="button">Compare local profiles</button></section>
+<p id="status" role="status" aria-live="polite">Edit or compare the supplied synthetic example.</p><section aria-labelledby="result-title"><h2 id="result-title">Finite profile comparison</h2><p id="summary"></p><div class="scroll" tabindex="0" role="region" aria-label="Common feasible scenarios"><table><caption>Common feasible scenarios only; regret to each profile's own minimum feasible cost</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Max worst cents</th><th scope="col">Max regret cents</th><th scope="col">Max cost profile ties</th><th scope="col">Max regret profile ties</th></tr></thead><tbody id="common-rows"></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Individual profile results"><table><caption>Every individual profile</caption><thead><tr><th scope="col">Profile</th><th scope="col">Feasible IDs</th><th scope="col">Min worst cents</th><th scope="col">All tied min IDs</th></tr></thead><tbody id="profile-rows"></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Profile scenario reasons"><table><caption>Individual scenario outcomes and refusal reasons</caption><thead><tr><th scope="col">Profile</th><th scope="col">Scenario</th><th scope="col">Worst cents</th><th scope="col">Feasibility</th></tr></thead><tbody id="scenario-rows"></tbody></table></div></section>
+<section aria-labelledby="receipt-title"><h2 id="receipt-title">Provided AQ10 V3-B comparison receipt</h2><p>Exact pasted UTF-8 bytes hashed, local arithmetic compared; no workbook opening or source authenticity claim.</p><label for="receipt">Paste receipt JSON<textarea id="receipt"></textarea></label><button id="attach" type="button" disabled>Validate and attach</button><div id="receipt-summary"></div></section>
+<section aria-labelledby="session-title"><h2 id="session-title">Canonical local session</h2><p>Copy the exact session JSON. Import recomputes local results and checks plan/result/receipt hashes; no remote storage.</p><label for="session">Session JSON<textarea id="session"></textarea></label><button id="export" type="button" disabled>Prepare export</button><button id="import" type="button">Import checked session</button></section>
+</main><script>/* AQ15 V3-A fixed local materials workbench, dependency-free. */
+(function(){
+"use strict";
+const MAX=1048576,component=999999999999,total=999999999999999;
+const ok=(v,msg="Invalid input")=>{if(!v)throw Error(msg);};
+const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
+const shape=(x,keys)=>ok(plain(x)&&Object.keys(x).sort().join("|")===keys.slice().sort().join("|"));
+const integer=(x,lo,hi)=>ok(Number.isSafeInteger(x)&&x>=lo&&x<=hi);
+const array=(x,max)=>ok(Array.isArray(x)&&x.length<=max);
+const hex=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
+function canonical(x,depth=0){
+ ok(depth<=25,"JSON depth limit");
+ if(x===null||typeof x==="string"||typeof x==="boolean")return JSON.stringify(x);
+ if(typeof x==="number"){ok(Number.isSafeInteger(x));return JSON.stringify(x);}
+ if(Array.isArray(x)){ok(x.length<=8192);return "["+x.map(v=>canonical(v,depth+1)).join(",")+"]";}
+ ok(plain(x));const keys=Object.keys(x).sort();ok(keys.length<=8192&&!keys.some(k=>["__proto__","constructor","prototype"].includes(k)));
+ return "{"+keys.map(k=>JSON.stringify(k)+":"+canonical(x[k],depth+1)).join(",")+"}";
+}
+function copy(x){const s=canonical(x);ok(s.length<=MAX,"JSON limit");return JSON.parse(s);}
+function validate(q){
+ shape(q,["assumptions","constraints","uncertainty","objective"]);const a=q.assumptions,c=q.constraints,u=q.uncertainty;
+ shape(a,["title","quantities","unit_cost_cents","batches","fixed_cost_cents"]);
+ ok(typeof a.title==="string"&&a.title.length>=1&&a.title.length<=100&&a.title.trim()===a.title&&!/[\p{C}\p{Zl}\p{Zp}]/u.test(a.title));
+ for(const [k,lo,hi] of [["quantities",1,100000],["unit_cost_cents",0,10000000],["batches",1,1000]]){
+  array(a[k],30);ok(a[k].length>=1&&new Set(a[k]).size===a[k].length);a[k].forEach(x=>integer(x,lo,hi));
+ }
+ integer(a.fixed_cost_cents,0,100000000);
+ const n=a.quantities.length*a.unit_cost_cents.length*a.batches.length;
+ ok(15+a.quantities.length+a.unit_cost_cents.length+a.batches.length+8*n<=256,"Whole-workbook audit bound (256 cells)");
+ shape(c,["min_units","max_units","max_worst_cost_cents"]);integer(c.min_units,0,100000000);integer(c.max_units,0,100000000);ok(c.min_units<=c.max_units);integer(c.max_worst_cost_cents,0,total);
+ shape(u,["reserve_per_unit_cents","fixed_reserve_cents"]);integer(u.reserve_per_unit_cents,0,10000000);integer(u.fixed_reserve_cents,0,100000000);
+ ok(["min_nominal_cost_cents","min_worst_case_cost_cents"].includes(q.objective));
+ return copy(q);
+}
+function calculate(p){
+ p=validate(p);const a=p.assumptions,c=p.constraints,u=p.uncertainty;let id=0;const rows=[];
+ for(const quantity of a.quantities)for(const cost of a.unit_cost_cents)for(const batches of a.batches){
+  const units=quantity*batches,variable=units*cost,reserve=units*u.reserve_per_unit_cents;
+  const nominal=a.fixed_cost_cents+variable,worst=nominal+reserve+u.fixed_reserve_cents;
+  ok(Math.max(variable,reserve,a.fixed_cost_cents,u.fixed_reserve_cents)<=component&&worst<=total,"Control amount bound");
+  const reasons=[];if(units<c.min_units)reasons.push("below_min_units");if(units>c.max_units)reasons.push("above_max_units");if(worst>c.max_worst_cost_cents)reasons.push("above_worst_cost_limit");
+  rows.push({scenario:++id,quantity_per_batch:quantity,unit_cost_cents:cost,batches,total_units:units,nominal_cost_cents:nominal,reserve_per_unit_total_cents:reserve,fixed_reserve_cents:u.fixed_reserve_cents,worst_case_cost_cents:worst,feasible:!reasons.length,reasons});
+ }
+ const k=p.objective==="min_nominal_cost_cents"?"nominal_cost_cents":"worst_case_cost_cents";
+ const ranked=rows.filter(r=>r.feasible).sort((a,b)=>a[k]-b[k]||a.scenario-b.scenario).map(r=>r.scenario);
+ return {scenarios:rows,ranked_feasible_ids:ranked,selected_id:ranked[0]??null,tie_break:"generated scenario ID ascending"};
+}
+function empty(){return {plan:null,result:null,receipts:{},summaries:{}};}
+function edit(state,plan){return {...empty(),plan:validate(plan)};}
+function run(state){ok(state.plan);return {...empty(),plan:copy(state.plan),result:calculate(state.plan)};}
+function aq10(receipt,state){
+ ok(receipt.schema==="aq10.materials-decision.v3");
+ const p={assumptions:receipt.assumptions,constraints:receipt.constraints,uncertainty:receipt.uncertainty,objective:receipt.objective};
+ ok(canonical(validate(p))===canonical(state.plan),"Provided AQ10 plan differs");
+ ok(canonical(receipt.decision)===canonical(state.result),"Provided AQ10 ranking differs");
+ const w=receipt.workbook_reconciliation,d=receipt.dependency_audit,c=receipt.control_reconciliation,n=state.result.scenarios.length;
+ ok(plain(w)&&w.status==="matched_generated_template"&&hex(w.workbook_sha256)&&w.scenario_count===n&&w.formula_cells_checked===7*n&&w.cached_cells_checked===7*n&&w.recalculation_executed===false&&w.source_assumptions_exact===true);
+ ok(plain(d)&&d.verdict==="clear"&&d.formulas===7*n&&d.edges===10*n&&plain(c)&&c.status==="pass"&&c.failed_groups===0);
+ return {status:"provided_decision_matches_local",scenarios:n,reported_workbook_sha256:w.workbook_sha256,reported_formula_cells:7*n,reported_edges:10*n,scope:"local_arithmetic_matches_provided_receipt_not_workbook_verified"};
+}
+function aq09(o){
+ ok(o.schema==="aq09-template-edition-result-v1"&&o.scope==="synthetic_generated_template_static_only"&&o.coordinate_identity_only===true&&o.recalculation_executed===false);
+ for(const w of [o.before,o.after]){ok(plain(w)&&hex(w.workbook_sha256)&&w.source_and_caches_reconciled===true);integer(w.explicit_cells,1,256);integer(w.scenario_count,1,30);ok(w.formulas===7*w.scenario_count&&w.cache_values_checked===w.formulas&&w.edges===10*w.scenario_count);}
+ array(o.common_cache_changes,256);array(o.assumption_edits,256);array(o.edges_added,8192);array(o.edges_removed,8192);
+ ok(o.common_cache_changes.every(v=>plain(v)&&typeof v.cell==="string"&&/^scenarios![B-H][1-9][0-9]{0,2}$/.test(v.cell)&&Number.isSafeInteger(v.before)&&Number.isSafeInteger(v.after)&&v.before!==v.after));
+ ok(new Set(o.common_cache_changes.map(v=>v.cell)).size===o.common_cache_changes.length);
+ ok(typeof o.cache_changes_within_impact==="boolean"&&typeof o.grid_shape_changed==="boolean");
+ return {scope:"separate_provided_receipt",before_reported_sha256:o.before.workbook_sha256,after_reported_sha256:o.after.workbook_sha256,changed_cache_cells:o.common_cache_changes.length,assumption_edits:o.assumption_edits.length,edges_added:o.edges_added.length,edges_removed:o.edges_removed.length,reported_changes_within_impact:o.cache_changes_within_impact,grid_shape_changed:o.grid_shape_changed};
+}
+function aq11(o){
+ ok(o.schema==="aq11.exception-dossier.v1"&&hex(o.baseline_sha256)&&plain(o.baseline));
+ const statuses=["balanced","review_required"];
+ function report(r){ok(plain(r)&&statuses.includes(r.status)&&r.meaning==="synthetic_read_only_reconciliation_not_accounting_action"&&plain(r.controls)&&["pass","fail"].includes(r.controls.status)&&plain(r.identity)&&["pass","review_required","fail"].includes(r.identity.status));array(r.identity.rows,512);return r.identity.rows.filter(v=>v.status==="mismatch").length;}
+ let mismatches=report(o.baseline);array(o.scenarios,32);const ids=new Set();
+ for(const s of o.scenarios){ok(plain(s)&&s.applied===false&&typeof s.id==="string"&&s.id.length<=64&&!ids.has(s.id)&&hex(s.hypothetical_sha256));ids.add(s.id);report(s.report);}
+ return {scope:"separate_provided_receipt",baseline_reported_sha256:o.baseline_sha256,baseline_status:o.baseline.status,baseline_row_mismatches:mismatches,hypotheticals:o.scenarios.length,applied:0};
+}
+function attach(state,kind,data){
+ ok(state.result&&state.plan,"Run local plan first");
+ ok(["aq10","aq09","aq11"].includes(kind),"Unknown fixed receipt");
+ const receipt=copy(data);ok(plain(receipt));
+ const summary=kind==="aq10"?aq10(receipt,state):kind==="aq09"?aq09(receipt):aq11(receipt);
+ return {...state,receipts:{...state.receipts,[kind]:receipt},summaries:{...state.summaries,[kind]:summary}};
+}
+function exportSession(state){ok(state.result&&state.plan,"Run local plan first");return canonical(copy({schema:"aq15.materials-session.v3",plan:state.plan,receipts:state.receipts}));}
+function importSession(raw){
+ ok(typeof raw==="string"&&raw.length<=MAX,"Session limit");const q=JSON.parse(raw);shape(q,["schema","plan","receipts"]);ok(q.schema==="aq15.materials-session.v3"&&canonical(q)===raw,"Canonical session required");ok(plain(q.receipts));
+ let state=run(edit(empty(),q.plan));for(const k of Object.keys(q.receipts))state=attach(state,k,q.receipts[k]);return state;
+}
+const api=Object.freeze({empty,edit,run,attach,exportSession,importSession,canonical});
+globalThis.PocketMaterials=api;if(typeof module!=="undefined")module.exports=api;
+})();
+
+/* AQ15 V3-B finite-profile local workbench; fixed AQ15 V3-A model only. */
+(function(){
+"use strict";
+const base=globalThis.PocketMaterials||(typeof require==="function"?require("./model_pinned.js"):null);
+const ok=(v,m="Invalid input")=>{if(!v)throw Error(m);};
+const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
+const shape=(x,keys)=>ok(plain(x)&&Object.keys(x).sort().join("|")===keys.slice().sort().join("|"));
+const MAX=1048576,canonical=base.canonical;
+const copy=x=>{const raw=canonical(x);ok(raw.length<=MAX,"JSON bound");return JSON.parse(raw);};
+const hex=x=>typeof x==="string"&&/^[0-9a-f]{64}$/.test(x);
+const cmp=(a,b)=>a<b?-1:a>b?1:0;
+/* Portable fixed SHA-256 for canonical UTF-8 session bytes and supplied raw receipt bytes. */
+function sha256(text){
+ ok(typeof text==="string"&&text.length<=MAX,"Hash input bound");
+ const a=new TextEncoder().encode(text);
+ const n=((a.length+9+63)>>>6)<<6,buf=new Uint8Array(n);buf.set(a);buf[a.length]=128;
+ const view=new DataView(buf.buffer);view.setUint32(n-8,Math.floor(a.length*8/4294967296));view.setUint32(n-4,(a.length*8)>>>0);
+ const k=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+ const h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],w=new Uint32Array(64),ro=(x,r)=>(x>>>r)|(x<<(32-r));
+ for(let off=0;off<n;off+=64){
+  for(let i=0;i<16;i++)w[i]=view.getUint32(off+4*i);
+  for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2],s=(ro(x,7)^ro(x,18)^(x>>>3)),z=(ro(y,17)^ro(y,19)^(y>>>10));w[i]=(w[i-16]+s+w[i-7]+z)>>>0;}
+  let [a,b,c,d,e,f,g,j]=h;
+  for(let i=0;i<64;i++){const s=ro(e,6)^ro(e,11)^ro(e,25),ch=(e&f)^(~e&g),t=(j+s+ch+k[i]+w[i])>>>0,m=ro(a,2)^ro(a,13)^ro(a,22),maj=(a&b)^(a&c)^(b&c),t2=(m+maj)>>>0;j=g;g=f;f=e;e=(d+t)>>>0;d=c;c=b;b=a;a=(t+t2)>>>0;}
+  [a,b,c,d,e,f,g,j].forEach((v,i)=>{h[i]=(h[i]+v)>>>0;});
+ }
+ return h.map(v=>v.toString(16).padStart(8,"0")).join("");
+}
+function validate(q){
+ shape(q,["assumptions","profiles"]);ok(Array.isArray(q.profiles)&&q.profiles.length>=2&&q.profiles.length<=8,"2–8 explicit profiles");
+ const seen=new Set(),profiles=[];
+ for(const p of q.profiles){shape(p,["id","constraints","uncertainty"]);ok(typeof p.id==="string"&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,47}$/.test(p.id)&&!seen.has(p.id));seen.add(p.id);
+  const validated=base.edit(base.empty(),{assumptions:q.assumptions,constraints:p.constraints,uncertainty:p.uncertainty,objective:"min_worst_case_cost_cents"}).plan;
+  profiles.push({id:p.id,constraints:validated.constraints,uncertainty:validated.uncertainty});
+ }
+ return copy({assumptions:q.assumptions,profiles:profiles.sort((a,b)=>cmp(a.id,b.id))});
+}
+function calculate(plan){
+ const p=validate(plan);let identities=null;const reports=[];
+ for(const profile of p.profiles){
+  const s=base.run(base.edit(base.empty(),{assumptions:p.assumptions,constraints:profile.constraints,uncertainty:profile.uncertainty,objective:"min_worst_case_cost_cents"}));
+  const current=s.result.scenarios.map(r=>({scenario:r.scenario,quantity_per_batch:r.quantity_per_batch,unit_cost_cents:r.unit_cost_cents,batches:r.batches,total_units:r.total_units,nominal_cost_cents:r.nominal_cost_cents}));
+  if(identities===null)identities=current;else ok(canonical(current)===canonical(identities));
+  const rows=s.result.scenarios.map(r=>({scenario:r.scenario,worst_case_cost_cents:r.worst_case_cost_cents,reserve_per_unit_total_cents:r.reserve_per_unit_total_cents,fixed_reserve_cents:r.fixed_reserve_cents,feasible:r.feasible,reasons:r.reasons}));
+  const feasible=rows.filter(r=>r.feasible),best=feasible.length?Math.min(...feasible.map(r=>r.worst_case_cost_cents)):null;
+  reports.push({id:profile.id,constraints:profile.constraints,uncertainty:profile.uncertainty,scenario_results:rows,feasible_ids:feasible.map(r=>r.scenario),profile_best_worst_cost_cents:best,profile_best_ids:feasible.filter(r=>r.worst_case_cost_cents===best).map(r=>r.scenario)});
+ }
+ const common=identities.filter(r=>reports.every(p=>p.feasible_ids.includes(r.scenario))).map(r=>r.scenario);
+ const rows=common.map(i=>{
+  const values=reports.map(p=>{const r=p.scenario_results[i-1],regret=r.worst_case_cost_cents-p.profile_best_worst_cost_cents;ok(r.feasible&&regret>=0);return {profile_id:p.id,worst_case_cost_cents:r.worst_case_cost_cents,regret_to_profile_feasible_best_cents:regret};});
+  const worst=Math.max(...values.map(v=>v.worst_case_cost_cents)),regret=Math.max(...values.map(v=>v.regret_to_profile_feasible_best_cents));
+  return {scenario:i,max_worst_cost_cents:worst,max_regret_cents:regret,profile_costs_and_regrets:values,max_worst_cost_profile_ids:values.filter(v=>v.worst_case_cost_cents===worst).map(v=>v.profile_id),max_regret_profile_ids:values.filter(v=>v.regret_to_profile_feasible_best_cents===regret).map(v=>v.profile_id)};
+ });
+ const mc=rows.length?Math.min(...rows.map(r=>r.max_worst_cost_cents)):null,mr=rows.length?Math.min(...rows.map(r=>r.max_regret_cents)):null;
+ return {scenario_identities:identities,profiles:reports,empty_profile_ids:reports.filter(r=>r.feasible_ids.length===0).map(r=>r.id),comparison:{status:rows.length?"common_feasible":"no_common_feasible",common_feasible_ids:common,common_scenarios:rows,least_max_cost_cents:mc,least_max_regret_cents:mr,least_max_cost_ids:rows.filter(r=>r.max_worst_cost_cents===mc).map(r=>r.scenario),least_max_regret_ids:rows.filter(r=>r.max_regret_cents===mr).map(r=>r.scenario),selected_id:null}};
+}
+function empty(){return {plan:null,result:null,plan_sha256:null,result_sha256:null,attachment:null,summary:null};}
+function edit(state,q){const plan=validate(q);return {...empty(),plan,plan_sha256:sha256(canonical(plan))};}
+function run(state){ok(state.plan);const plan=validate(state.plan),result=calculate(plan);return {...empty(),plan,result,plan_sha256:sha256(canonical(plan)),result_sha256:sha256(canonical(result))};}
+function attach(state,raw){
+ ok(state.plan&&state.result,"Run local profiles first");ok(typeof raw==="string"&&raw.length<=MAX,"Receipt bound");
+ const o=JSON.parse(raw);ok(plain(o)&&o.schema==="aq10.materials-profile-comparison.v1"&&o.same_nominal_workbook_verified===true&&hex(o.nominal_workbook_sha256));
+ ok(plain(o.pin)&&o.pin.commit==="ffa2f7274003eaacfc5dcffbd2713203ce5e5a11"&&o.pin.decision_sha256==="3422a6296da38e936bdb25de9d0a00e5c35ac372faad025a417542329d630bf7","Provided receipt pin mismatch");
+ ok(canonical(o.assumptions)===canonical(state.plan.assumptions)&&canonical(o.scenario_identities)===canonical(state.result.scenario_identities)&&canonical(o.comparison)===canonical(state.result.comparison),"Provided profile comparison differs");
+ ok(Array.isArray(o.profiles)&&o.profiles.length===state.result.profiles.length);
+ const n=state.result.scenario_identities.length;
+ for(let i=0;i<o.profiles.length;i++){
+  const p=o.profiles[i],expected=state.result.profiles[i];
+  const subset=Object.fromEntries(Object.keys(expected).map(k=>[k,p[k]]));ok(canonical(subset)===canonical(expected),"Provided profile rows differ");
+  const w=p.workbook_reconciliation,g=p.dependency_summary,c=p.control_summary;
+  ok(hex(p.profile_full_receipt_sha256)&&hex(p.profile_input_sha256)&&plain(w)&&w.status==="matched_generated_template"&&w.workbook_sha256===o.nominal_workbook_sha256&&w.scenario_count===n&&w.formula_cells_checked===7*n&&w.cached_cells_checked===7*n&&w.recalculation_executed===false&&w.source_assumptions_exact===true);
+  ok(plain(g)&&g.verdict==="clear"&&g.formulas===7*n&&g.edges===10*n&&plain(c)&&c.status==="pass"&&c.failed_groups===0);
+ }
+ const h=sha256(raw);
+ return {...state,attachment:{raw,sha256:h},summary:{status:"provided_profile_arithmetic_matches",raw_receipt_sha256:h,reported_nominal_workbook_sha256:o.nominal_workbook_sha256,profile_count:o.profiles.length,scenario_count:n,scope:"local_arithmetic_only_provided_receipt_not_authenticated_or_workbook_opened"}};
+}
+function clearReceipt(s){return {...s,attachment:null,summary:null};}
+function exportSession(s){ok(s.plan&&s.result,"Run local profiles first");const raw=canonical({schema:"aq15.materials-profile-session.v1",plan:s.plan,plan_sha256:s.plan_sha256,result_sha256:s.result_sha256,attachment:s.attachment});ok(raw.length<=MAX,"Session bound");return raw;}
+function importSession(raw){
+ ok(typeof raw==="string"&&raw.length<=MAX,"Session bound");const q=JSON.parse(raw);shape(q,["schema","plan","plan_sha256","result_sha256","attachment"]);ok(q.schema==="aq15.materials-profile-session.v1"&&canonical(q)===raw,"Exact canonical session required");
+ let s=run(edit(empty(),q.plan));ok(s.plan_sha256===q.plan_sha256&&s.result_sha256===q.result_sha256,"Session digest mismatch");
+ if(q.attachment!==null){shape(q.attachment,["raw","sha256"]);ok(sha256(q.attachment.raw)===q.attachment.sha256,"Receipt bytes mismatch");s=attach(s,q.attachment.raw);}
+ return s;
+}
+const api=Object.freeze({empty,edit,run,attach,exportSession,importSession,clearReceipt,canonical,sha256});globalThis.PocketProfiles=api;if(typeof module!=="undefined")module.exports=api;
+})();
+(function(){
+"use strict";
+const api=globalThis.PocketProfiles,el=id=>document.getElementById(id);
+let state=api.empty(),serial=0;const fields=["title","quantities","costs","batches","fixed"];
+const status=m=>{el("status").textContent=m;};
+function number(v){if(!/^(0|[1-9][0-9]*)$/.test(v))throw Error("Use nonnegative whole integers.");return Number(v);}
+function numbers(v){return v.split(",").map(x=>number(x.trim()));}
+function invalidate(){state=api.empty();el("session").value="";el("receipt").value="";render();status("Edited plan; local results and attached receipt cleared. Run again.");}
+function rows(){return Array.from(el("profiles").querySelectorAll("fieldset.profile"));}
+function updateButtons(){const rs=rows();el("add").disabled=rs.length>=8;for(const r of rs)r.querySelector("button.remove").disabled=rs.length<=2;}
+function profileInput(seed,focus=false){
+ const n=++serial,box=document.createElement("fieldset");box.className="profile";
+ const legend=document.createElement("legend");legend.textContent="Explicit profile";box.append(legend);
+ const grid=document.createElement("div");grid.className="grid";box.append(grid);
+ const vals=[["id","Profile ID",seed.id],["min","Minimum units",seed.constraints.min_units],["max","Maximum units",seed.constraints.max_units],["cap","Worst cents ceiling",seed.constraints.max_worst_cost_cents],["reserve","Reserve per unit cents",seed.uncertainty.reserve_per_unit_cents],["fixed","Fixed reserve cents",seed.uncertainty.fixed_reserve_cents]];
+ for(const [key,title,val] of vals){
+  const label=document.createElement("label"),input=document.createElement("input");input.id="profile-"+n+"-"+key;input.dataset.key=key;input.value=String(val);if(key!=="id")input.inputMode="numeric";
+  label.htmlFor=input.id;label.textContent=title;label.append(input);grid.append(label);input.addEventListener("input",invalidate);
+ }
+ const remove=document.createElement("button");remove.type="button";remove.className="remove";remove.textContent="Remove profile";remove.addEventListener("click",()=>{if(rows().length>2){box.remove();updateButtons();invalidate();el("add").focus();}});box.append(remove);el("profiles").append(box);updateButtons();if(focus)grid.querySelector("input").focus();
+}
+function read(){
+ const profiles=rows().map(r=>{const get=k=>r.querySelector("[data-key='"+k+"']").value;return {id:get("id"),constraints:{min_units:number(get("min")),max_units:number(get("max")),max_worst_cost_cents:number(get("cap"))},uncertainty:{reserve_per_unit_cents:number(get("reserve")),fixed_reserve_cents:number(get("fixed"))}};});
+ return {assumptions:{title:el("title").value,quantities:numbers(el("quantities").value),unit_cost_cents:numbers(el("costs").value),batches:numbers(el("batches").value),fixed_cost_cents:number(el("fixed").value)},profiles};
+}
+function fill(p){
+ const a=p.assumptions;[a.title,a.quantities.join(","),a.unit_cost_cents.join(","),a.batches.join(","),a.fixed_cost_cents].forEach((v,i)=>{el(fields[i]).value=String(v);});
+ el("profiles").textContent="";p.profiles.forEach(x=>profileInput(x));updateButtons();
+}
+function tableRow(target,values){const tr=document.createElement("tr");for(const v of values){const td=document.createElement("td");td.textContent=v===null?"—":String(v);tr.append(td);}el(target).append(tr);}
+function render(){
+ for(const id of ["common-rows","profile-rows","scenario-rows","summary","receipt-summary"])el(id).textContent="";
+ el("export").disabled=!state.result;el("attach").disabled=!state.result;
+ if(!state.result)return;
+ const r=state.result,c=r.comparison;
+ el("summary").textContent=(c.status==="no_common_feasible"?"No scenario feasible under every profile.":"Common feasible IDs: "+c.common_feasible_ids.join(", ")+". Minimum maximum cost IDs: "+c.least_max_cost_ids.join(", ")+". Minimum maximum regret IDs: "+c.least_max_regret_ids.join(", ")+".")+(r.empty_profile_ids.length?" Empty individual profiles: "+r.empty_profile_ids.join(", ")+".":" No individually empty profile.")+" No decision selected.";
+ for(const row of c.common_scenarios)tableRow("common-rows",[row.scenario,row.max_worst_cost_cents,row.max_regret_cents,row.max_worst_cost_profile_ids.join(", "),row.max_regret_profile_ids.join(", ")]);
+ for(const p of r.profiles){
+  tableRow("profile-rows",[p.id,p.feasible_ids.length?p.feasible_ids.join(", "):"none",p.profile_best_worst_cost_cents,p.profile_best_ids.join(", ")||"none"]);
+  for(const v of p.scenario_results)tableRow("scenario-rows",[p.id,v.scenario,v.worst_case_cost_cents,v.feasible?"Feasible":v.reasons.join(", ")]);
+ }
+ if(state.summary){const dl=document.createElement("dl");for(const [k,v] of Object.entries(state.summary)){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k.replaceAll("_"," ");dd.textContent=String(v);dl.append(dt,dd);}el("receipt-summary").append(dl);}
+}
+fields.forEach(id=>el(id).addEventListener("input",invalidate));
+el("add").addEventListener("click",()=>{if(rows().length<8){invalidate();profileInput({id:"profile"+(serial+1),constraints:{min_units:0,max_units:100,max_worst_cost_cents:1000},uncertainty:{reserve_per_unit_cents:0,fixed_reserve_cents:0}},true);}});
+el("run").addEventListener("click",()=>{try{state=api.run(api.edit(api.empty(),read()));el("session").value="";el("receipt").value="";render();status("Fresh local profile comparison. No decision selected.");}catch(e){state=api.empty();render();status(e.message);}});
+el("receipt").addEventListener("input",()=>{state=api.clearReceipt(state);el("session").value="";render();status("Receipt text edited; attach again to validate exact supplied bytes.");});
+el("attach").addEventListener("click",()=>{try{state=api.attach(state,el("receipt").value);render();status("Provided arithmetic matches current local result; source and workbook not authenticated.");}catch(e){state=api.clearReceipt(state);render();status(e.message);}});
+el("export").addEventListener("click",()=>{try{el("session").value=api.exportSession(state);el("session").focus();el("session").select();status("Canonical session with checked plan, result and optional receipt-byte digests prepared.");}catch(e){status(e.message);}});
+el("import").addEventListener("click",()=>{try{const candidate=api.importSession(el("session").value);state=candidate;fill(state.plan);el("receipt").value=state.attachment?state.attachment.raw:"";render();status("Session digests checked, local results recomputed, receipt bytes restored if present.");}catch(e){status("Import rejected: "+e.message);}});
+fill({assumptions:{title:"Synthetic profiles",quantities:[2,4],unit_cost_cents:[3,9],batches:[1,3],fixed_cost_cents:5},profiles:[{id:"low",constraints:{min_units:2,max_units:9,max_worst_cost_cents:100},uncertainty:{reserve_per_unit_cents:0,fixed_reserve_cents:0}},{id:"high",constraints:{min_units:4,max_units:12,max_worst_cost_cents:90},uncertainty:{reserve_per_unit_cents:4,fixed_reserve_cents:3}},{id:"strict",constraints:{min_units:6,max_units:12,max_worst_cost_cents:100},uncertainty:{reserve_per_unit_cents:1,fixed_reserve_cents:0}}]});render();
+})();</script></body></html>
