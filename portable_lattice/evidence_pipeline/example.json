@@ -1,0 +1,41 @@
+{
+  "before_jsonl": "{\"id\":1,\"v\":5}\n{\"id\":1,\"v\":5}\n{\"id\":\"1\",\"v\":\"text\"}\n{bad}\n",
+  "after_jsonl": "{\"id\":1,\"v\":5}\n{\"id\":1,\"v\":6,\"status\":\"new\"}\n{\"id\":\"1\",\"v\":\"text\"}\n{\"id\":\"broken\",\"id\":18}\n",
+  "key_fields": [
+    "id"
+  ],
+  "effective_at": "2026-01-15T00:00:00Z",
+  "known_at": "2026-01-15T00:00:00Z",
+  "revisions": [
+    {
+      "entity_id": "number",
+      "revision_id": "r1",
+      "effective_at": "2026-01-01T00:00:00Z",
+      "recorded_at": "2026-01-02T00:00:00Z",
+      "payload": {
+        "id": 1,
+        "v": 4
+      }
+    },
+    {
+      "entity_id": "number",
+      "revision_id": "future-correction",
+      "effective_at": "2026-01-01T00:00:00Z",
+      "recorded_at": "2026-02-01T00:00:00Z",
+      "payload": {
+        "id": 1,
+        "v": 999
+      }
+    },
+    {
+      "entity_id": "string",
+      "revision_id": "r2",
+      "effective_at": "2026-01-01T00:00:00Z",
+      "recorded_at": "2026-01-02T00:00:00Z",
+      "payload": {
+        "id": "1",
+        "v": "text"
+      }
+    }
+  ]
+}
