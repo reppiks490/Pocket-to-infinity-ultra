@@ -115,6 +115,10 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
             except subprocess.TimeoutExpired:
                 raise Refusal("DEADLINE_EXCEEDED", "Pocket bridge timed out.", 124) from None
             return subprocess.CompletedProcess(argv, code, bytes(stdout), b"")
+        except OSError:
+            # Post-spawn pipe/selector faults cannot certify a response.
+            # Preserve cleanup below without exposing platform diagnostics.
+            raise Refusal("BRIDGE_IO_FAILED", "Pocket bridge pipe I/O failed.", 4) from None
         finally:
             # Also stop descendants in the bridge process group that retain pipes.
             try:
