@@ -214,8 +214,12 @@ def mcp_call(tool, arguments):
         if type(response_id) is not int or response_id not in (1, 2) or "method" in msg or (("result" in msg) == ("error" in msg)):
             raise Refusal("INVALID_RESPONSE", "Bridge response has an unexpected ID or shape.", 4)
         if response_id == 1:
-            if initialized or "error" in msg or not isinstance(msg["result"], dict):
-                raise Refusal("BRIDGE_FAILED", "Bridge initialization did not produce a unique successful reply.", 4)
+            # Preserve the separately supported legacy no-initialize-output
+            # case, but an explicit negotiation must be timely and match the
+            # one protocol revision this client offered.
+            if (initialized or replies or "error" in msg or not isinstance(msg["result"], dict)
+                    or msg["result"].get("protocolVersion") != msgs[0]["params"]["protocolVersion"]):
+                raise Refusal("BRIDGE_FAILED", "Bridge initialization did not produce a unique, compatible, ordered reply.", 4)
             initialized = True
         else:
             replies.append(msg)
