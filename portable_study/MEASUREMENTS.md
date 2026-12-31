@@ -72,3 +72,20 @@ warms each method before 31 timed batches. Only the scored pass contributes
 to task counts. Pocket performs additional validation and analysis. Its
 extra work and wall-clock cost are included. The benchmark covers structured
 answers. Document and workbook fidelity require the separate artifact checks.
+## One no-tools session
+
+A separate AI session with no project history and no tools received five tasks.
+The prompts, recorded answer, independent reference values, and Pocket outputs are
+in [session-results.json](session-results.json). Both scored 5/5 complete and
+5/5 correct. This small comparison found no accuracy uplift over that model.
+The Pocket replay took 0.596 ms for the median warm five-task batch here, with
+zero provider calls. We did not measure the unaided session wall time or token
+charges, so there is no model speed or price comparison. The trial asked for
+structured answers only. The editable deliverables are evaluated separately
+by test_deliver.py, test_word.py and test_workbook.py.
+
+Run `python3 -I -B -S portable_study/compare_session.py` to rescore the captured
+answer and replay the five Pocket tasks. Only one trial was scored. The other
+31 batches estimate latency. The first task uses absolute tolerance 0.000005
+for numeric fields. The exact sign-test task uses tolerance 0.0000000005.
+All remaining fields must match exactly.

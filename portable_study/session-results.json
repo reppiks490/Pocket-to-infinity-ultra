@@ -1,0 +1,153 @@
+{
+  "requests": [
+    "Join example.json runs by ID. Return mean change, paired 95% t interval, exact two-sided sign p excluding ties, and query IDs slower by more than 5 ms. Give five or more decimal places.",
+    "Locate 'Books cost $13' in '🌄  Books  cost\n  $13 each.' after collapsing whitespace. Give original code point offsets, zero based, exclusive end.",
+    "Compare '80% finished' with '30 of 50 finished.' Return consistent or mismatch.",
+    "Schedule A=2 days Jo, B=1 day Jo, C=2 days Ray after A, D=1 day Lee after B and C. Start 2026-05-01. Weekdays, no May 4, one task per owner, longest remaining chain first then ID. Return inclusive finishes.",
+    "Return two-sided exact binomial sign p ignoring ties for changes in the receipt, at least nine decimal places."
+  ],
+  "inputs": {
+    "runs": {
+      "before": "id,value\nbrowse,128\nprefix,144\nshort,97\nlong,180\nmulti,167\nfacet,149\nmiss,92\nunicode,175\nfuzzy,214\nfilter,156\nsort,181\njoined,194\n",
+      "after": "id,value\nfacet,128\nbrowse,107\nlong,152\nmiss,74\nunicode,149\nshort,79\nfuzzy,226\njoined,168\nprefix,119\nmulti,144\nfilter,133\nsort,153\n"
+    },
+    "changes": [
+      1,
+      1,
+      1,
+      0,
+      -3,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      -1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "expected": [
+    {
+      "mean_delta": -20.416666666666668,
+      "ci95": [
+        -27.256902070891712,
+        -13.576431262441623
+      ],
+      "sign_p": 0.00634765625,
+      "exceptions": [
+        "fuzzy"
+      ]
+    },
+    [
+      3,
+      20
+    ],
+    "mismatch",
+    {
+      "A": "2026-05-05",
+      "B": "2026-05-06",
+      "C": "2026-05-07",
+      "D": "2026-05-08"
+    },
+    8.430331945419312e-06
+  ],
+  "unaided_response": [
+    {
+      "mean_delta": -20.41666667,
+      "ci95": [
+        -27.25690207,
+        -13.57643126
+      ],
+      "sign_p": 0.00634765625,
+      "exceptions": [
+        "fuzzy"
+      ]
+    },
+    [
+      3,
+      20
+    ],
+    "mismatch",
+    {
+      "A": "2026-05-05",
+      "B": "2026-05-06",
+      "C": "2026-05-07",
+      "D": "2026-05-08"
+    },
+    8.43033194541931e-06
+  ],
+  "pocket_results": [
+    {
+      "mean_delta": -20.416666666666668,
+      "ci95": [
+        -27.256902070927882,
+        -13.576431262405453
+      ],
+      "sign_p": 0.00634765625,
+      "exceptions": [
+        "fuzzy"
+      ]
+    },
+    [
+      3,
+      20
+    ],
+    "mismatch",
+    {
+      "A": "2026-05-05",
+      "B": "2026-05-06",
+      "C": "2026-05-07",
+      "D": "2026-05-08"
+    },
+    8.430331945419312e-06
+  ],
+  "unaided": {
+    "correct": 5,
+    "failed": 0,
+    "per_task": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "pocket": {
+    "correct": 5,
+    "failed": 0,
+    "per_task": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "unaided_elapsed_ms": null,
+  "unaided_cost": null,
+  "pocket_median_local_batch_ms": 0.595603,
+  "pocket_provider_calls": 0,
+  "pocket_provider_cost_usd": 0
+}
