@@ -1,0 +1,2 @@
+# HANDOFF
+AQ19-V3-C claim #1 8254917960; main 7de77f70fcd06a3421c704ab968a638fe3856bf7; #127 parent f1caa880dc7771990f2f38deaaa781bdaaf25e6e. Own gap-fault-audit subfolder only. Exact AQ03-C #91 120d745401dbee5dab414b78fcb809dfdf3d2ca0 pins under candidate/. Run test_gap_fault_audit.py and gap_fault_audit.py --rows-per-part 10000 --repeats 2. Compare wire/response hashes and exits to BENCHMARK.json, not timings. No actual data recovery, live targets, cross-runtime, registry, merge or deployment.
