@@ -1,0 +1,818 @@
+{
+  "cycle": 10,
+  "exact_nonreused_input_identity_duplicates": [],
+  "limits": "Five exact receipts and seventeen distinct source/artifact pins. S18 and S19 reused existing cases; no cumulative or unique-case aggregate. No target execution by index.",
+  "negative_control": "changed receipt byte detected",
+  "next": [
+    "New main adds grid_coverage.py, interval_ledger.py, coverage_report.py; reassess distinct ordinary targets and ownership (especially S01/S05/S06/S07/S09/S16).",
+    "S18 next compare a new reviewed ordinary direct function and available JS alternate; S19 may package #315 on a later cycle if useful, no duplicate count.",
+    "S17 rendering remains unverified; no bypass or remote deployment."
+  ],
+  "not_run": [
+    "native Pocket invocation",
+    "rendered mobile/browser accessibility",
+    "production deployment"
+  ],
+  "observed_main": "61f4d7647e95531742b02afe20cd54f161b6f595",
+  "python": "3.12.16",
+  "receipts": [
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 2,
+        "PASS": 4
+      },
+      "cases": [
+        {
+          "id": "unit-and-window-partition",
+          "input_sha256": "06d7d412e53c0614e6aa270965ce7042288371d5dc3c3d26a9a99c36db8a2f26",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "reverse-input",
+          "input_sha256": "c54070054a6d5ae3639a0cfc8ac6d83ac3df739ae4d3f7d0ba17157b5286e697",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "both-unit-labels-closed-boundary",
+          "input_sha256": "6cb3e1c0f5d30cf85fd9aaff782ad2cb149f449049b0b3076a165fa71aef5b13",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "explicit-conversion-before-audit",
+          "input_sha256": "d27ec94f8ee803ad8ad639339b208ddf16f46888da562d3ffa37d770d97ff420",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "refuse-''",
+          "input_sha256": "08c474be486b2fea70e9c09144b178f03a40d2165197035138e27414de95ba66",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "refuse-None",
+          "input_sha256": "ce9c951eace1ea9bb6fff9a69b7afb2181807fe9a286f0ca47f94107ff59b699",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "02956bd0b7c6c077291b957b171f9f30d03aeb20",
+      "host": "3.12.16",
+      "limits": "Exact label partition not a units ontology; tolerance applies independently in each label; no native invocation, deployment or source authenticity.",
+      "merged_observed": false,
+      "mission": "S04",
+      "pr": 306,
+      "receipt_sha256": "f24e3c968bcff64180f437dde3f6544cd813b3595a9a2630457adf5586bcaaac",
+      "source_pins": [
+        {
+          "bytes": 5846,
+          "name": "source-1.txt",
+          "path": "portable_pepe/native_data/reconcile.py",
+          "ref": "d96e8ebdf084be8aaf87b2188ba7153c61dd2775",
+          "sha256": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8",
+          "used_by": [
+            306,
+            308,
+            310,
+            314
+          ]
+        },
+        {
+          "bytes": 3014,
+          "name": "source-2.txt",
+          "path": "verification/saffron/s04/verify-unit-partition.py",
+          "ref": "02956bd0b7c6c077291b957b171f9f30d03aeb20",
+          "sha256": "1099f090f6800fb3548d81e1057e193ca6bab26329efb7ce8984cb2df7bf8357",
+          "used_by": [
+            306,
+            314
+          ]
+        },
+        {
+          "bytes": 14628,
+          "name": "source-3.txt",
+          "path": "evidence/saffron/s04/unit-partition-result.json",
+          "ref": "02956bd0b7c6c077291b957b171f9f30d03aeb20",
+          "sha256": "f24e3c968bcff64180f437dde3f6544cd813b3595a9a2630457adf5586bcaaac",
+          "used_by": [
+            306,
+            314
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 7,
+        "PASS": 5
+      },
+      "cases": [
+        {
+          "id": "early-year",
+          "input_sha256": "c784c6d2d122d96b562fc4bf00ee4ee3e5de1b4f17b69c75a54fbc7a3a9c99ce",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "400-year-leap",
+          "input_sha256": "0e123bcf01c96c53615f2e63910bf2ac93f49170e7679fa9ae40d6f54cd93d88",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "nonleap-century",
+          "input_sha256": "c425e9af00eb6650c9127e35ed0689212dbcbe31363967f1d04d615f9eb1e3ee",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "1900-nonleap",
+          "input_sha256": "f00319f76c25b14a8ce554a069e87864d64f2a0103b9c40c08d045fa7d436b30",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "2000-leap",
+          "input_sha256": "eda20ea95d07c45d5a1cac8375a2b74b25253a0d5a58dc3fbeb18ef707143cb4",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "2100-nonleap",
+          "input_sha256": "abc7d682d4f9e8fa59e6d3bcb74b1ea5190ac33bfdc30d53ba8be6f0ad013a34",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "2400-leap",
+          "input_sha256": "31d2c28340440590c91762e3ef7cdcc3c96e560a95e51c7171b274f536f98ca4",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "last-year",
+          "input_sha256": "541773855a8ae96f76746495a23ef60bf441fb04e43b3a7fe7d05e1e8ebe3a50",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "zero-year",
+          "input_sha256": "d508c84547d144d0de4cb612837745cab43f907345d607f5cd6e69fdbc3d485e",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "month-end",
+          "input_sha256": "8e376e17e2ae40b7712178332c1ce783a4a3c21236277aa11678a84ef91da166",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "equal",
+          "input_sha256": "fda88376cbc4b0692024a90ee9d87078e4a7cf157f01e2d8b7f96f12ec0dca83",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "reversed",
+          "input_sha256": "df6b6266718db3f8a6836d6f57a600149d4f1ea7f2e04cf4b4758a7d6a3113f5",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "29e78b13ed01d714addcfb3853c9c711fd3f572c",
+      "host": "3.12.16",
+      "limits": "Strict UTC-midnight window admission only; no date arithmetic output, timezone/offset, native invocation, deployment or source authenticity.",
+      "merged_observed": false,
+      "mission": "S06",
+      "pr": 308,
+      "receipt_sha256": "adf039b5f876b12390bdb0b2c61107226712cfa7cd841967685a7ba53bbe6ec3",
+      "source_pins": [
+        {
+          "bytes": 5846,
+          "name": "source-1.txt",
+          "path": "portable_pepe/native_data/reconcile.py",
+          "ref": "d96e8ebdf084be8aaf87b2188ba7153c61dd2775",
+          "sha256": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8",
+          "used_by": [
+            306,
+            308,
+            310,
+            314
+          ]
+        },
+        {
+          "bytes": 2430,
+          "name": "source-4.txt",
+          "path": "verification/saffron/s06/verify-window-gregorian.py",
+          "ref": "29e78b13ed01d714addcfb3853c9c711fd3f572c",
+          "sha256": "8b65869bbc907f855d8d7dc15eb9984dbabdab858ae0ecc8ed4b7916be9a1227",
+          "used_by": [
+            308,
+            314
+          ]
+        },
+        {
+          "bytes": 12832,
+          "name": "source-5.txt",
+          "path": "evidence/saffron/s06/window-gregorian-result.json",
+          "ref": "29e78b13ed01d714addcfb3853c9c711fd3f572c",
+          "sha256": "adf039b5f876b12390bdb0b2c61107226712cfa7cd841967685a7ba53bbe6ec3",
+          "used_by": [
+            308,
+            314
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 6,
+        "PASS": 2
+      },
+      "cases": [
+        {
+          "id": "two-UTC-fold-windows",
+          "input_sha256": "d86a441e6e26ee197f410d5d2a904f4e9e76e66a0f332da2787567089c0c6404",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "reverse-fold-windows",
+          "input_sha256": "471da1b7665e85f9384463f17f00a960d3d422dc34f17e0aed664b03b2a66989",
+          "reused": false,
+          "status": "PASS"
+        },
+        {
+          "id": "raw-offset-0",
+          "input_sha256": "f008097915c2c3984927c47d62ff5c2017af72a81258335ef6269483a583f2bb",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "raw-offset-1",
+          "input_sha256": "d68cd85368eac725b692b412cc449a04f375ff790351691ff39f6cdfcec3fe19",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "no-offset",
+          "input_sha256": "971aed6bce77bcbc889d3becce23865ffb16fcfeb435261b4e20919f3b1638a7",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "explicit-plus-zero",
+          "input_sha256": "0c4f964c33e7827ca6012c8c2c7adcd626fe908049f1886fdb321bd20e8d50c0",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "fractional-seconds",
+          "input_sha256": "23d4c89a87b7cc2130315d4870acba73238e23b5ff4068ea81560a4382330670",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "unknown-offset",
+          "input_sha256": "6792a0c692fd8b46c073ec3526069ac27cfaf46763bdd2ae7fcb147e95f74769",
+          "reused": false,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "actual isolated",
+      "head": "b33b8055802c39ba95ffe3b143d857e7edc942ce",
+      "host": "3.12.16",
+      "limits": "Explicit synthetic offsets; no local IANA rule claim. Exact Z profile only, upstream normalization required. No native invocation/deployment.",
+      "merged_observed": false,
+      "mission": "S07",
+      "pr": 310,
+      "receipt_sha256": "ba86f5e2765e236042b7e36122c3c9308aa229f6f09d8d6395a823cbb21dbee7",
+      "source_pins": [
+        {
+          "bytes": 5846,
+          "name": "source-1.txt",
+          "path": "portable_pepe/native_data/reconcile.py",
+          "ref": "d96e8ebdf084be8aaf87b2188ba7153c61dd2775",
+          "sha256": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8",
+          "used_by": [
+            306,
+            308,
+            310,
+            314
+          ]
+        },
+        {
+          "bytes": 2738,
+          "name": "source-6.txt",
+          "path": "verification/saffron/s07/verify-utc-fold-boundary.py",
+          "ref": "b33b8055802c39ba95ffe3b143d857e7edc942ce",
+          "sha256": "2839c3f5a9874087f7a45df297314f10fd3bfa99938a8f579efb5d94bd8016b8",
+          "used_by": [
+            310,
+            314
+          ]
+        },
+        {
+          "bytes": 7686,
+          "name": "source-7.txt",
+          "path": "evidence/saffron/s07/utc-fold-boundary-result.json",
+          "ref": "b33b8055802c39ba95ffe3b143d857e7edc942ce",
+          "sha256": "ba86f5e2765e236042b7e36122c3c9308aa229f6f09d8d6395a823cbb21dbee7",
+          "used_by": [
+            310,
+            314
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "EXPECTED_REFUSAL": 2,
+        "PASS": 2
+      },
+      "cases": [
+        {
+          "id": "same-content-distinct-source-a",
+          "input_sha256": "c479fd672b13df56950fd382cd117362c4c23d4b10cd8dda67574a545600d03a",
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "id": "both-content-equal-distinct-ids",
+          "input_sha256": "607fc6978617b9a8fa53a7233397ddbd8d438ae71b73f698bf7d5c3660209185",
+          "reused": true,
+          "status": "PASS"
+        },
+        {
+          "id": "stale-prior-content-digest",
+          "input_sha256": "50fb51124071fb0099651ad0c6cf66421c5cb5fa42adee1d65eafcf9f9da8636",
+          "reused": true,
+          "status": "EXPECTED_REFUSAL"
+        },
+        {
+          "id": "missing-source-declaration",
+          "input_sha256": "890df25815453694f5503a909f5ebc364732813639e020af1bc31134be8c05b6",
+          "reused": true,
+          "status": "EXPECTED_REFUSAL"
+        }
+      ],
+      "grade": "differential",
+      "head": "796a787e8e07a91006c7112b864e41d6b203af58",
+      "host": {
+        "node": "v24.24.0",
+        "python": "3.12.16"
+      },
+      "limits": "Reused independent S11 identity oracle, full direct Python/Node result equality, no browser, graph execution, actual invalidation or native registration.",
+      "merged_observed": false,
+      "mission": "S18",
+      "pr": 315,
+      "receipt_sha256": "57761df3e8aa151ddcf5152ef1ff348cf7ad291e51574233d67e787300637496",
+      "source_pins": [
+        {
+          "bytes": 10730,
+          "name": "source-8.txt",
+          "path": "portable_lattice/l17/js-impact/lineage.mjs",
+          "ref": "16df6785e58a709d223b56620539167fe2841854",
+          "sha256": "306f64f407d8d22b4cf61fd13887022f9243869b7176ba32b460167b02d9dc97",
+          "used_by": [
+            315
+          ]
+        },
+        {
+          "bytes": 6946,
+          "name": "source-9.txt",
+          "path": "portable_lattice/l17/impact/lineage_impact.py",
+          "ref": "378fc74e173993bc54c6d17351f5d4e5d4f8d065",
+          "sha256": "f644742f2a0300cd4009fb9fd6148326689aaff7714f09ef7b24911cab0c6740",
+          "used_by": [
+            315
+          ]
+        },
+        {
+          "bytes": 8332,
+          "name": "source-10.txt",
+          "path": "portable_lattice/l17/provenance_dag.py",
+          "ref": "378fc74e173993bc54c6d17351f5d4e5d4f8d065",
+          "sha256": "ae966054e98e7fceaee2b89630af0ea2c84164eec0397fdefc7c7ad7778289a6",
+          "used_by": [
+            315
+          ]
+        },
+        {
+          "bytes": 10327,
+          "name": "source-11.txt",
+          "path": "evidence/saffron/s11/lineage-identity-result.json",
+          "ref": "95f555e605643ac58ed4497048c2310d12dc2508",
+          "sha256": "12145260cdd3290fdfdefd69594a98cee9bb7fa583b14a1a48e2ce6f08c78957",
+          "used_by": [
+            315
+          ]
+        },
+        {
+          "bytes": 406,
+          "name": "source-12.txt",
+          "path": "verification/saffron/s18/lineage-driver.mjs",
+          "ref": "796a787e8e07a91006c7112b864e41d6b203af58",
+          "sha256": "a813b0042df2dcaf26a1ea1fd7d26639e09e6e7db9bd18da4158a43bd9160537",
+          "used_by": [
+            315
+          ]
+        },
+        {
+          "bytes": 2718,
+          "name": "source-13.txt",
+          "path": "verification/saffron/s18/verify-lineage-host-parity.py",
+          "ref": "796a787e8e07a91006c7112b864e41d6b203af58",
+          "sha256": "c03149f372bacd13e8ab64f05be26de65533e60c1ee5d26527252227ccd081fb",
+          "used_by": [
+            315
+          ]
+        }
+      ],
+      "state_observed": "open"
+    },
+    {
+      "case_counts": {
+        "REPLAY_PASS": 3
+      },
+      "cases": [
+        {
+          "case_labels": 6,
+          "id": "unit-partition-result.json",
+          "reused": true,
+          "status": "REPLAY_PASS"
+        },
+        {
+          "case_labels": 12,
+          "id": "window-gregorian-result.json",
+          "reused": true,
+          "status": "REPLAY_PASS"
+        },
+        {
+          "case_labels": 8,
+          "id": "utc-fold-boundary-result.json",
+          "reused": true,
+          "status": "REPLAY_PASS"
+        }
+      ],
+      "grade": "replay",
+      "head": "9aea9bc03ff09fb3d4ef27e41172c3d3167965d3",
+      "host": "3.12.16",
+      "limits": "Reproduced previously pinned synthetic direct module checks; no native wrapper, deployment, source authenticity or case-count increase.",
+      "merged_observed": false,
+      "mission": "S19",
+      "pr": 314,
+      "receipt_sha256": "b4b1ccb3c996053a2a71b2fe2031ce3d5066e902a0dfb995f2c421c708db195e",
+      "source_pins": [
+        {
+          "bytes": 5846,
+          "name": "source-1.txt",
+          "path": "portable_pepe/native_data/reconcile.py",
+          "ref": "d96e8ebdf084be8aaf87b2188ba7153c61dd2775",
+          "sha256": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8",
+          "used_by": [
+            306,
+            308,
+            310,
+            314
+          ]
+        },
+        {
+          "bytes": 3014,
+          "name": "source-2.txt",
+          "path": "verification/saffron/s04/verify-unit-partition.py",
+          "ref": "02956bd0b7c6c077291b957b171f9f30d03aeb20",
+          "sha256": "1099f090f6800fb3548d81e1057e193ca6bab26329efb7ce8984cb2df7bf8357",
+          "used_by": [
+            306,
+            314
+          ]
+        },
+        {
+          "bytes": 14628,
+          "name": "source-3.txt",
+          "path": "evidence/saffron/s04/unit-partition-result.json",
+          "ref": "02956bd0b7c6c077291b957b171f9f30d03aeb20",
+          "sha256": "f24e3c968bcff64180f437dde3f6544cd813b3595a9a2630457adf5586bcaaac",
+          "used_by": [
+            306,
+            314
+          ]
+        },
+        {
+          "bytes": 2430,
+          "name": "source-4.txt",
+          "path": "verification/saffron/s06/verify-window-gregorian.py",
+          "ref": "29e78b13ed01d714addcfb3853c9c711fd3f572c",
+          "sha256": "8b65869bbc907f855d8d7dc15eb9984dbabdab858ae0ecc8ed4b7916be9a1227",
+          "used_by": [
+            308,
+            314
+          ]
+        },
+        {
+          "bytes": 12832,
+          "name": "source-5.txt",
+          "path": "evidence/saffron/s06/window-gregorian-result.json",
+          "ref": "29e78b13ed01d714addcfb3853c9c711fd3f572c",
+          "sha256": "adf039b5f876b12390bdb0b2c61107226712cfa7cd841967685a7ba53bbe6ec3",
+          "used_by": [
+            308,
+            314
+          ]
+        },
+        {
+          "bytes": 2738,
+          "name": "source-6.txt",
+          "path": "verification/saffron/s07/verify-utc-fold-boundary.py",
+          "ref": "b33b8055802c39ba95ffe3b143d857e7edc942ce",
+          "sha256": "2839c3f5a9874087f7a45df297314f10fd3bfa99938a8f579efb5d94bd8016b8",
+          "used_by": [
+            310,
+            314
+          ]
+        },
+        {
+          "bytes": 7686,
+          "name": "source-7.txt",
+          "path": "evidence/saffron/s07/utc-fold-boundary-result.json",
+          "ref": "b33b8055802c39ba95ffe3b143d857e7edc942ce",
+          "sha256": "ba86f5e2765e236042b7e36122c3c9308aa229f6f09d8d6395a823cbb21dbee7",
+          "used_by": [
+            310,
+            314
+          ]
+        },
+        {
+          "bytes": 2182,
+          "name": "source-14.txt",
+          "path": "verification/saffron/s19/reconcile-manifest.json",
+          "ref": "9aea9bc03ff09fb3d4ef27e41172c3d3167965d3",
+          "sha256": "03eb745cf8143dc33fcee581ccaf3689e611847494d2991fa40ae2971bff189a",
+          "used_by": [
+            314
+          ]
+        },
+        {
+          "bytes": 3851,
+          "name": "source-15.txt",
+          "path": "verification/saffron/s19/verify-reconcile-package.py",
+          "ref": "9aea9bc03ff09fb3d4ef27e41172c3d3167965d3",
+          "sha256": "7a9025b5987987a313428ad8886e50cf85e3039bc77099efac5e17258bcf6195",
+          "used_by": [
+            314
+          ]
+        },
+        {
+          "bytes": 12797,
+          "decoded_bytes": 9595,
+          "decoded_sha256": "6499a2471eaa196fe8af40c0cc5f229e783b67c24b7243b606258811715514cb",
+          "name": "source-16.txt",
+          "path": "evidence/saffron/s19/reconcile-replay.zip.b64",
+          "ref": "9aea9bc03ff09fb3d4ef27e41172c3d3167965d3",
+          "sha256": "4d1be1b8b1b295bbf736c2b98f9ada3c907a05b3cf189bdd548fd10b31a066d7",
+          "used_by": [
+            314
+          ]
+        }
+      ],
+      "state_observed": "open"
+    }
+  ],
+  "reused_inputs": [
+    {
+      "id": "same-content-distinct-source-a",
+      "pr": 315
+    },
+    {
+      "id": "both-content-equal-distinct-ids",
+      "pr": 315
+    },
+    {
+      "id": "stale-prior-content-digest",
+      "pr": 315
+    },
+    {
+      "id": "missing-source-declaration",
+      "pr": 315
+    },
+    {
+      "id": "unit-partition-result.json",
+      "pr": 314
+    },
+    {
+      "id": "window-gregorian-result.json",
+      "pr": 314
+    },
+    {
+      "id": "utc-fold-boundary-result.json",
+      "pr": 314
+    }
+  ],
+  "unchanged": [
+    "S01",
+    "S02",
+    "S03",
+    "S05",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17"
+  ],
+  "verified_source_artifact_pins": [
+    {
+      "bytes": 5846,
+      "name": "source-1.txt",
+      "path": "portable_pepe/native_data/reconcile.py",
+      "ref": "d96e8ebdf084be8aaf87b2188ba7153c61dd2775",
+      "sha256": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8",
+      "used_by": [
+        306,
+        308,
+        310,
+        314
+      ]
+    },
+    {
+      "bytes": 3014,
+      "name": "source-2.txt",
+      "path": "verification/saffron/s04/verify-unit-partition.py",
+      "ref": "02956bd0b7c6c077291b957b171f9f30d03aeb20",
+      "sha256": "1099f090f6800fb3548d81e1057e193ca6bab26329efb7ce8984cb2df7bf8357",
+      "used_by": [
+        306,
+        314
+      ]
+    },
+    {
+      "bytes": 14628,
+      "name": "source-3.txt",
+      "path": "evidence/saffron/s04/unit-partition-result.json",
+      "ref": "02956bd0b7c6c077291b957b171f9f30d03aeb20",
+      "sha256": "f24e3c968bcff64180f437dde3f6544cd813b3595a9a2630457adf5586bcaaac",
+      "used_by": [
+        306,
+        314
+      ]
+    },
+    {
+      "bytes": 2430,
+      "name": "source-4.txt",
+      "path": "verification/saffron/s06/verify-window-gregorian.py",
+      "ref": "29e78b13ed01d714addcfb3853c9c711fd3f572c",
+      "sha256": "8b65869bbc907f855d8d7dc15eb9984dbabdab858ae0ecc8ed4b7916be9a1227",
+      "used_by": [
+        308,
+        314
+      ]
+    },
+    {
+      "bytes": 12832,
+      "name": "source-5.txt",
+      "path": "evidence/saffron/s06/window-gregorian-result.json",
+      "ref": "29e78b13ed01d714addcfb3853c9c711fd3f572c",
+      "sha256": "adf039b5f876b12390bdb0b2c61107226712cfa7cd841967685a7ba53bbe6ec3",
+      "used_by": [
+        308,
+        314
+      ]
+    },
+    {
+      "bytes": 2738,
+      "name": "source-6.txt",
+      "path": "verification/saffron/s07/verify-utc-fold-boundary.py",
+      "ref": "b33b8055802c39ba95ffe3b143d857e7edc942ce",
+      "sha256": "2839c3f5a9874087f7a45df297314f10fd3bfa99938a8f579efb5d94bd8016b8",
+      "used_by": [
+        310,
+        314
+      ]
+    },
+    {
+      "bytes": 7686,
+      "name": "source-7.txt",
+      "path": "evidence/saffron/s07/utc-fold-boundary-result.json",
+      "ref": "b33b8055802c39ba95ffe3b143d857e7edc942ce",
+      "sha256": "ba86f5e2765e236042b7e36122c3c9308aa229f6f09d8d6395a823cbb21dbee7",
+      "used_by": [
+        310,
+        314
+      ]
+    },
+    {
+      "bytes": 10730,
+      "name": "source-8.txt",
+      "path": "portable_lattice/l17/js-impact/lineage.mjs",
+      "ref": "16df6785e58a709d223b56620539167fe2841854",
+      "sha256": "306f64f407d8d22b4cf61fd13887022f9243869b7176ba32b460167b02d9dc97",
+      "used_by": [
+        315
+      ]
+    },
+    {
+      "bytes": 6946,
+      "name": "source-9.txt",
+      "path": "portable_lattice/l17/impact/lineage_impact.py",
+      "ref": "378fc74e173993bc54c6d17351f5d4e5d4f8d065",
+      "sha256": "f644742f2a0300cd4009fb9fd6148326689aaff7714f09ef7b24911cab0c6740",
+      "used_by": [
+        315
+      ]
+    },
+    {
+      "bytes": 8332,
+      "name": "source-10.txt",
+      "path": "portable_lattice/l17/provenance_dag.py",
+      "ref": "378fc74e173993bc54c6d17351f5d4e5d4f8d065",
+      "sha256": "ae966054e98e7fceaee2b89630af0ea2c84164eec0397fdefc7c7ad7778289a6",
+      "used_by": [
+        315
+      ]
+    },
+    {
+      "bytes": 10327,
+      "name": "source-11.txt",
+      "path": "evidence/saffron/s11/lineage-identity-result.json",
+      "ref": "95f555e605643ac58ed4497048c2310d12dc2508",
+      "sha256": "12145260cdd3290fdfdefd69594a98cee9bb7fa583b14a1a48e2ce6f08c78957",
+      "used_by": [
+        315
+      ]
+    },
+    {
+      "bytes": 406,
+      "name": "source-12.txt",
+      "path": "verification/saffron/s18/lineage-driver.mjs",
+      "ref": "796a787e8e07a91006c7112b864e41d6b203af58",
+      "sha256": "a813b0042df2dcaf26a1ea1fd7d26639e09e6e7db9bd18da4158a43bd9160537",
+      "used_by": [
+        315
+      ]
+    },
+    {
+      "bytes": 2718,
+      "name": "source-13.txt",
+      "path": "verification/saffron/s18/verify-lineage-host-parity.py",
+      "ref": "796a787e8e07a91006c7112b864e41d6b203af58",
+      "sha256": "c03149f372bacd13e8ab64f05be26de65533e60c1ee5d26527252227ccd081fb",
+      "used_by": [
+        315
+      ]
+    },
+    {
+      "bytes": 2182,
+      "name": "source-14.txt",
+      "path": "verification/saffron/s19/reconcile-manifest.json",
+      "ref": "9aea9bc03ff09fb3d4ef27e41172c3d3167965d3",
+      "sha256": "03eb745cf8143dc33fcee581ccaf3689e611847494d2991fa40ae2971bff189a",
+      "used_by": [
+        314
+      ]
+    },
+    {
+      "bytes": 3851,
+      "name": "source-15.txt",
+      "path": "verification/saffron/s19/verify-reconcile-package.py",
+      "ref": "9aea9bc03ff09fb3d4ef27e41172c3d3167965d3",
+      "sha256": "7a9025b5987987a313428ad8886e50cf85e3039bc77099efac5e17258bcf6195",
+      "used_by": [
+        314
+      ]
+    },
+    {
+      "bytes": 12797,
+      "decoded_bytes": 9595,
+      "decoded_sha256": "6499a2471eaa196fe8af40c0cc5f229e783b67c24b7243b606258811715514cb",
+      "name": "source-16.txt",
+      "path": "evidence/saffron/s19/reconcile-replay.zip.b64",
+      "ref": "9aea9bc03ff09fb3d4ef27e41172c3d3167965d3",
+      "sha256": "4d1be1b8b1b295bbf736c2b98f9ada3c907a05b3cf189bdd548fd10b31a066d7",
+      "used_by": [
+        314
+      ]
+    },
+    {
+      "bytes": 17722,
+      "name": "source-17.txt",
+      "path": "evidence/saffron/s20/cycle9-delta-index.json",
+      "ref": "98f542fa9237a7cbcd303a1e98da5e494b3a84f0",
+      "sha256": "4e60f6f1a00b44ff92897a12daba5c4fc039ef9e436bdb16a824eed554d4056a",
+      "used_by": []
+    }
+  ]
+}
