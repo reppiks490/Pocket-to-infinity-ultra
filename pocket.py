@@ -428,12 +428,14 @@ def main():
         args = []
         if a.invocable:
             states = sorted(activation.ACTIVE | activation.HOST)
+            # Group every storage representation before the integer check:
+            # SQLite numeric equality also matches REAL 3.0 to INTEGER 3.
             sql = """WITH record_ids AS (
                 SELECT idx,min(kind) kind,min(name) name FROM records
-                WHERE typeof(idx)='integer' AND idx>=0 GROUP BY idx HAVING count(*)=1
+                GROUP BY idx HAVING count(*)=1 AND min(typeof(idx))='integer' AND idx>=0
               ), invoke_ids AS (
-                SELECT idx FROM invoke_registry WHERE typeof(idx)='integer' AND idx>=0
-                GROUP BY idx HAVING count(*)=1
+                SELECT idx FROM invoke_registry
+                GROUP BY idx HAVING count(*)=1 AND min(typeof(idx))='integer' AND idx>=0
               )
               SELECT i.idx,i.kind,i.name,i.invoke_status,i.installed_path,i.blocker FROM invoke_registry i
               JOIN invoke_ids u ON u.idx=i.idx JOIN record_ids r ON r.idx=i.idx
