@@ -1,0 +1,4 @@
+import {readSync} from 'node:fs';
+import {MAX_BYTES,audit,parseRequest} from './attrition.mjs';
+const codes=new Set(['input_too_large','invalid_json','invalid_schema','duplicate_json_key','unexpected_number','invalid_waves','invalid_label','duplicate_wave','invalid_records','unknown_wave','invalid_boolean','observed_ineligible','duplicate_record','too_many_ids']);
+try{const b=Buffer.alloc(MAX_BYTES+1);let len=0;while(len<b.length){const n=readSync(0,b,len,b.length-len,null);if(!n)break;len+=n}if(len>MAX_BYTES)throw Error('input_too_large');let text;try{text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(b.subarray(0,len))}catch{throw Error('invalid_json')}process.stdout.write(JSON.stringify(audit(parseRequest(text)))+'\n')}catch(e){process.stdout.write(JSON.stringify({error:codes.has(e?.message)?e.message:'invalid_json'})+'\n');process.exitCode=2}
