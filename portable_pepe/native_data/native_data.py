@@ -1,7 +1,7 @@
-"""Fifty-three local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Fifty-seven local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
-import argparse, hashlib, json, pathlib, sys
+import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
  "rational_dot.py": "b305c0806021a2cdd4475d291d9ed995fb951d62b6ec14a6ffd93dc3b689b58b",
@@ -53,6 +53,10 @@ PINS = {
  "saffron_rgba_audit.py": "a7b0ba2d8059929b41d6fce4558b06ac0a158813aede86b7bbd3ff1423c89ec9",
  "saffron_cue_coverage.py": "bf8246809a7472cee0107f363e1eeab12fe3d269731e054d089000f0454825a2",
  "saffron_rate_duration.py": "eef3555cf7ad64fd7d5f4162f465be483c88e2d748926ea0cd6c7741cdd7e610",
+ "saffron_norm_diagnostic.py": "921ff1585a9dfb2202f5ffa25348c2554fcf993cb5e598608813409550d20ad5",
+ "saffron_compact_coverage.py": "52fc08148fcca1fe0781ab932ed87ab58879754e44c5d693f681823f80c7768a",
+ "saffron_grid_png.py": "dc5a4e6060512109d13022c7efc6cff128912c450ced39db13704d83563009c6",
+ "saffron_silent_wav.py": "80360105b4b966d639e127b25331c065cfd605f3ea5e51e898bae09591b34424",
 }
 MAX = 1_048_576
 def verify_sources():
@@ -111,6 +115,10 @@ from saffron_offset_overlap import evaluate as offset_ov_eval
 from saffron_rgba_audit import evaluate as rgba_audit_eval
 from saffron_cue_coverage import evaluate as cue_cov_eval
 from saffron_rate_duration import evaluate as rate_dur_eval
+from saffron_norm_diagnostic import evaluate as norm_eval
+from saffron_compact_coverage import compact as compact_eval
+from saffron_grid_png import encode as png_eval
+from saffron_silent_wav import encode as silence_eval
 def literal_json_bytes(a):
  if set(a)!={"json_text"} or type(a["json_text"]) is not str:raise ValueError("Expected literal JSON text")
  raw=a["json_text"].encode("utf-8","strict")
@@ -125,6 +133,17 @@ def offset_ov(a):return offset_ov_eval(literal_json_bytes(a))
 def rgba_audit(a):return rgba_audit_eval(literal_json_bytes(a))
 def cue_cov(a):return cue_cov_eval(literal_json_bytes(a))
 def rate_dur(a):return rate_dur_eval(literal_json_bytes(a))
+def norm_diagnostic(a):return norm_eval(literal_json_bytes(a))
+def compact_civil(a):
+ if set(a)!={"json_text"} or type(a["json_text"]) is not str:raise ValueError("Expected literal JSON text")
+ raw=a["json_text"].encode("utf-8","strict")
+ if len(raw)>524288:raise ValueError("Literal JSON byte limit")
+ out=compact_eval(raw)
+ return {"compact_json":out.decode("utf-8"),"bytes":len(out),"sha256":hashlib.sha256(out).hexdigest(),"scope":"Structural verification only; source digest label is not authentication."}
+def binary_result(out,mime):
+ return {"mime_type":mime,"bytes":len(out),"sha256":hashlib.sha256(out).hexdigest(),"base64":base64.b64encode(out).decode("ascii")}
+def grid_png(a):return binary_result(png_eval(literal_json_bytes(a)),"image/png")
+def silent_wav(a):return binary_result(silence_eval(literal_json_bytes(a)),"audio/wav")
 def grid_observations(a):
  if set(a)!={"start","end","step_seconds","observations"}:raise ValueError("Invalid grid")
  return grid_coverage(**a)
@@ -202,6 +221,7 @@ bounded_grid=array(array(scalar,1,128),1,256)
 business_date={"type":"string","maxLength":10}
 business_task=obj({"id":{"type":"string","maxLength":48},"days":{"type":"integer","minimum":1,"maximum":3660},"predecessors":array({"type":"string","maxLength":48},0,128)})
 cut=obj({"id":{"type":"string","maxLength":64},"start_ms":{"type":"integer","minimum":0,"maximum":86400000},"end_ms":{"type":"integer","minimum":0,"maximum":86400000}})
+compact_json=obj({"json_text":{"type":"string","maxLength":524288,"description":"Literal JSON text, maximum 524288 UTF-8 bytes, outer transport maximum 1 MiB. No paths or commands."}})
 literal_json=obj({"json_text":{"type":"string","maxLength":65536,"description":"Literal JSON payload, UTF-8 byte limit 65536; no paths, files or commands."}})
 OPS={
  "math.rational_dot_exact":(rational_dot,"Compute an exact bounded fraction dot product.",obj({"left":array(fraction,1,32),"right":array(fraction,1,32)})),
@@ -257,6 +277,10 @@ OPS={
  "design.rgba_grid_audit":(rgba_audit,"Audit caller-supplied small literal RGBA grid, palette and alpha bounds; no file decoding.",literal_json),
  "media.silent_cue_coverage":(cue_cov,"Count covered, overlapping and uncovered frame spans for supplied silent cue metadata.",literal_json),
  "science.exact_rate_duration":(rate_dur,"Reconcile provided signed piecewise constant ordinary rates and positive durations in matching units.",literal_json),
+ "math.euclidean_norm_diagnostic":(norm_diagnostic,"Compare exact squared norm with naive and stable float results; bounded numeric input.",literal_json),
+ "data.compact_civil_coverage_receipt":(compact_civil,"Validate and compact a literal civil date coverage receipt. Digest label is not authentication.",compact_json),
+ "design.literal_rgba_png":(grid_png,"Encode supplied original bounded RGBA pixels as a lossless PNG returned as base64.",literal_json),
+ "media.original_silent_pcm_wav":(silent_wav,"Generate bounded original silent PCM WAV returned as base64; no music or recordings.",literal_json),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -289,7 +313,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"11.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"12.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
