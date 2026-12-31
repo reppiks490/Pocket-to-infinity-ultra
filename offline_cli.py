@@ -22,8 +22,17 @@ class Refusal(Exception):
 def read_json(data):
     if data == "-":
         data = sys.stdin.buffer.read(LIMIT + 1)
-    if len(data) > LIMIT:
-        raise Refusal("INPUT_LIMIT", "JSON exceeds 12 MB.")
+    if type(data) not in (str, bytes):
+        raise Refusal("INPUT_INVALID", "Use a UTF-8 JSON object.")
+    try:
+        size = len(data.encode("utf-8")) if isinstance(data, str) else len(data)
+        if size > LIMIT:
+            raise Refusal("INPUT_LIMIT", "JSON exceeds 12 MB.")
+        # The JS host accepts UTF-8 only; do not implicitly transcode UTF-16/32.
+        if isinstance(data, bytes):
+            data = data.decode("utf-8-sig")
+    except UnicodeError:
+        raise Refusal("INPUT_INVALID", "Use a UTF-8 JSON object.") from None
     def unique(pairs):
         out = dict(pairs)
         if len(out) != len(pairs):
@@ -33,7 +42,7 @@ def read_json(data):
         value = json.loads(data, object_pairs_hook=unique)
         if not isinstance(value, dict):
             raise ValueError("Object required")
-        json.dumps(value, allow_nan=False)
+        json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8")
         return value
     except (ValueError, OverflowError, RecursionError):
         raise Refusal("INPUT_INVALID", "Use a JSON object with unique keys and finite numbers.") from None
@@ -82,7 +91,10 @@ def local(name, args=None):
     env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "TZ": "UTC"}
     if name == "mcp":
         os.execve(node, cmd + ["mcp"], env)
-    request = json.dumps({"name": name, "args": args}, ensure_ascii=False, allow_nan=False).encode()
+    try:
+        request = json.dumps({"name": name, "args": args}, ensure_ascii=False, allow_nan=False).encode("utf-8")
+    except (ValueError, TypeError, OverflowError, RecursionError):
+        raise Refusal("INPUT_INVALID", "Use finite JSON with valid UTF-8 scalar text.") from None
     if len(request) > LIMIT:
         raise Refusal("INPUT_LIMIT", "Request exceeds 12 MB.")
     try:
