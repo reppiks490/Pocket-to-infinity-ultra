@@ -1,0 +1,616 @@
+{
+  "base": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "targetBlob": "11c75c0eade0bfd8fb536732b2e9228624a47be2",
+  "python": "3.12.16",
+  "passCount": 5,
+  "refusals": 7,
+  "failCount": 0,
+  "naiveDistinctKeyCount": 3,
+  "expectedDistinctKeyCount": 5,
+  "cases": [
+    {
+      "caseId": "typed-identity",
+      "route": "table.key_quality",
+      "args": {
+        "table": {
+          "headers": [
+            "id",
+            "value"
+          ],
+          "rows": [
+            [
+              true,
+              "t"
+            ],
+            [
+              1,
+              "n"
+            ],
+            [
+              "1",
+              "s"
+            ],
+            [
+              1.0,
+              null
+            ],
+            [
+              null,
+              "unknown"
+            ],
+            [
+              false,
+              "f"
+            ],
+            [
+              0,
+              "zero"
+            ]
+          ]
+        },
+        "key_columns": [
+          "id"
+        ],
+        "required_columns": [
+          "value"
+        ]
+      },
+      "expected": {
+        "rows": 7,
+        "distinct_complete_keys": 5,
+        "missing_key_indices": [
+          4
+        ],
+        "duplicate_groups": [
+          {
+            "key": [
+              1
+            ],
+            "indices": [
+              1,
+              3
+            ]
+          }
+        ],
+        "missing_required": [
+          {
+            "index": 3,
+            "columns": [
+              "value"
+            ]
+          }
+        ],
+        "missing_counts": {
+          "value": 1
+        },
+        "valid": false
+      },
+      "actual": {
+        "rows": 7,
+        "distinct_complete_keys": 5,
+        "missing_key_indices": [
+          4
+        ],
+        "duplicate_groups": [
+          {
+            "key": [
+              1
+            ],
+            "indices": [
+              1,
+              3
+            ]
+          }
+        ],
+        "missing_required": [
+          {
+            "index": 3,
+            "columns": [
+              "value"
+            ]
+          }
+        ],
+        "missing_counts": {
+          "value": 1
+        },
+        "valid": false
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "semantic-field-reorder",
+      "route": "table.key_quality",
+      "args": {
+        "table": {
+          "headers": [
+            "value",
+            "id"
+          ],
+          "rows": [
+            [
+              "t",
+              true
+            ],
+            [
+              "n",
+              1
+            ],
+            [
+              "s",
+              "1"
+            ],
+            [
+              null,
+              1.0
+            ],
+            [
+              "unknown",
+              null
+            ],
+            [
+              "f",
+              false
+            ],
+            [
+              "zero",
+              0
+            ]
+          ]
+        },
+        "key_columns": [
+          "id"
+        ],
+        "required_columns": [
+          "value"
+        ]
+      },
+      "expected": {
+        "rows": 7,
+        "distinct_complete_keys": 5,
+        "missing_key_indices": [
+          4
+        ],
+        "duplicate_groups": [
+          {
+            "key": [
+              1
+            ],
+            "indices": [
+              1,
+              3
+            ]
+          }
+        ],
+        "missing_required": [
+          {
+            "index": 3,
+            "columns": [
+              "value"
+            ]
+          }
+        ],
+        "missing_counts": {
+          "value": 1
+        },
+        "valid": false
+      },
+      "actual": {
+        "rows": 7,
+        "distinct_complete_keys": 5,
+        "missing_key_indices": [
+          4
+        ],
+        "duplicate_groups": [
+          {
+            "key": [
+              1
+            ],
+            "indices": [
+              1,
+              3
+            ]
+          }
+        ],
+        "missing_required": [
+          {
+            "index": 3,
+            "columns": [
+              "value"
+            ]
+          }
+        ],
+        "missing_counts": {
+          "value": 1
+        },
+        "valid": false
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "zero-bool-text-distinct",
+      "route": "table.key_quality",
+      "args": {
+        "table": {
+          "headers": [
+            "id",
+            "value"
+          ],
+          "rows": [
+            [
+              0,
+              "v"
+            ],
+            [
+              false,
+              "v"
+            ],
+            [
+              "0",
+              "v"
+            ]
+          ]
+        },
+        "key_columns": [
+          "id"
+        ],
+        "required_columns": [
+          "value"
+        ]
+      },
+      "expected": {
+        "rows": 3,
+        "distinct_complete_keys": 3,
+        "missing_key_indices": [],
+        "duplicate_groups": [],
+        "missing_required": [],
+        "missing_counts": {
+          "value": 0
+        },
+        "valid": true
+      },
+      "actual": {
+        "rows": 3,
+        "distinct_complete_keys": 3,
+        "missing_key_indices": [],
+        "duplicate_groups": [],
+        "missing_required": [],
+        "missing_counts": {
+          "value": 0
+        },
+        "valid": true
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "nullable-key",
+      "route": "table.key_quality",
+      "args": {
+        "table": {
+          "headers": [
+            "id",
+            "value"
+          ],
+          "rows": [
+            [
+              null,
+              null
+            ]
+          ]
+        },
+        "key_columns": [
+          "id"
+        ],
+        "required_columns": [
+          "value"
+        ]
+      },
+      "expected": {
+        "rows": 1,
+        "distinct_complete_keys": 0,
+        "missing_key_indices": [
+          0
+        ],
+        "duplicate_groups": [],
+        "missing_required": [
+          {
+            "index": 0,
+            "columns": [
+              "value"
+            ]
+          }
+        ],
+        "missing_counts": {
+          "value": 1
+        },
+        "valid": false
+      },
+      "actual": {
+        "rows": 1,
+        "distinct_complete_keys": 0,
+        "missing_key_indices": [
+          0
+        ],
+        "duplicate_groups": [],
+        "missing_required": [
+          {
+            "index": 0,
+            "columns": [
+              "value"
+            ]
+          }
+        ],
+        "missing_counts": {
+          "value": 1
+        },
+        "valid": false
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "empty-string-is-value",
+      "route": "table.key_quality",
+      "args": {
+        "table": {
+          "headers": [
+            "id",
+            "value"
+          ],
+          "rows": [
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        "key_columns": [
+          "id"
+        ],
+        "required_columns": [
+          "value"
+        ]
+      },
+      "expected": {
+        "rows": 1,
+        "distinct_complete_keys": 1,
+        "missing_key_indices": [],
+        "duplicate_groups": [],
+        "missing_required": [],
+        "missing_counts": {
+          "value": 0
+        },
+        "valid": true
+      },
+      "actual": {
+        "rows": 1,
+        "distinct_complete_keys": 1,
+        "missing_key_indices": [],
+        "duplicate_groups": [],
+        "missing_required": [],
+        "missing_counts": {
+          "value": 0
+        },
+        "valid": true
+      },
+      "result": "PASS"
+    },
+    {
+      "caseId": "duplicate-header",
+      "route": "table.key_quality",
+      "args": {
+        "table": {
+          "headers": [
+            "id",
+            "id"
+          ],
+          "rows": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "key_columns": [
+          "id"
+        ],
+        "required_columns": [
+          "value"
+        ]
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "missing-required-column",
+      "route": "table.key_quality",
+      "args": {
+        "table": {
+          "headers": [
+            "id"
+          ],
+          "rows": [
+            [
+              1
+            ]
+          ]
+        },
+        "key_columns": [
+          "id"
+        ],
+        "required_columns": [
+          "value"
+        ]
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "extra-cell",
+      "route": "table.key_quality",
+      "args": {
+        "table": {
+          "headers": [
+            "id",
+            "value"
+          ],
+          "rows": [
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "key_columns": [
+          "id"
+        ],
+        "required_columns": [
+          "value"
+        ]
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "missing-cell",
+      "route": "table.key_quality",
+      "args": {
+        "table": {
+          "headers": [
+            "id",
+            "value"
+          ],
+          "rows": [
+            [
+              1
+            ]
+          ]
+        },
+        "key_columns": [
+          "id"
+        ],
+        "required_columns": [
+          "value"
+        ]
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "blank-header",
+      "route": "table.key_quality",
+      "args": {
+        "table": {
+          "headers": [
+            "id",
+            ""
+          ],
+          "rows": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "key_columns": [
+          "id"
+        ],
+        "required_columns": [
+          "value"
+        ]
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "mixed-numeric-sort-refusal",
+      "route": "table.sort_stable",
+      "args": {
+        "table": {
+          "headers": [
+            "id"
+          ],
+          "rows": [
+            [
+              1
+            ],
+            [
+              "1"
+            ]
+          ]
+        },
+        "keys": [
+          {
+            "field": "id",
+            "type": "number",
+            "direction": "asc",
+            "nulls": "last"
+          }
+        ]
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    },
+    {
+      "caseId": "unknown-field-refusal",
+      "route": "table.key_quality",
+      "args": {
+        "table": {
+          "headers": [
+            "id",
+            "value"
+          ],
+          "rows": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "key_columns": [
+          "id"
+        ],
+        "required_columns": [
+          "value"
+        ],
+        "extra": true
+      },
+      "expected": {
+        "refused": "invalid bounded table operation"
+      },
+      "actual": {
+        "refused": "invalid bounded table operation"
+      },
+      "result": "REFUSED_AS_EXPECTED"
+    }
+  ]
+}
