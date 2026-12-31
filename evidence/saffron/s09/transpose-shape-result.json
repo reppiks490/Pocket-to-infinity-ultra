@@ -1,0 +1,273 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "column_count": 2,
+        "row_count": 4,
+        "rows": [
+          [
+            null,
+            ""
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            0,
+            -0.0
+          ],
+          [
+            0.0,
+            "\u00e9"
+          ]
+        ]
+      },
+      "expected": {
+        "column_count": 2,
+        "row_count": 4,
+        "rows": [
+          [
+            null,
+            ""
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            0,
+            -0.0
+          ],
+          [
+            0.0,
+            "\u00e9"
+          ]
+        ]
+      },
+      "id": "mixed-scalar-types",
+      "input": {
+        "column_count": 4,
+        "row_count": 2,
+        "rows": [
+          [
+            null,
+            true,
+            0,
+            0.0
+          ],
+          [
+            "",
+            false,
+            -0.0,
+            "\u00e9"
+          ]
+        ]
+      },
+      "restoration_exact": true,
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "column_count": 0,
+        "row_count": 3,
+        "rows": [
+          [],
+          [],
+          []
+        ]
+      },
+      "expected": {
+        "column_count": 0,
+        "row_count": 3,
+        "rows": [
+          [],
+          [],
+          []
+        ]
+      },
+      "id": "zero-by-three",
+      "input": {
+        "column_count": 3,
+        "row_count": 0,
+        "rows": []
+      },
+      "restoration_exact": true,
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "column_count": 3,
+        "row_count": 0,
+        "rows": []
+      },
+      "expected": {
+        "column_count": 3,
+        "row_count": 0,
+        "rows": []
+      },
+      "id": "three-by-zero",
+      "input": {
+        "column_count": 0,
+        "row_count": 3,
+        "rows": [
+          [],
+          [],
+          []
+        ]
+      },
+      "restoration_exact": true,
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "column_count": 0,
+        "row_count": 0,
+        "rows": []
+      },
+      "expected": {
+        "column_count": 0,
+        "row_count": 0,
+        "rows": []
+      },
+      "id": "zero-by-zero",
+      "input": {
+        "column_count": 0,
+        "row_count": 0,
+        "rows": []
+      },
+      "restoration_exact": true,
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "column_count": 1,
+        "row_count": 3,
+        "rows": [
+          [
+            9007199254740991
+          ],
+          [
+            "\u00e9"
+          ],
+          [
+            "e\u0301"
+          ]
+        ]
+      },
+      "expected": {
+        "column_count": 1,
+        "row_count": 3,
+        "rows": [
+          [
+            9007199254740991
+          ],
+          [
+            "\u00e9"
+          ],
+          [
+            "e\u0301"
+          ]
+        ]
+      },
+      "id": "max-safe-int-and-canonical-forms",
+      "input": {
+        "column_count": 3,
+        "row_count": 1,
+        "rows": [
+          [
+            9007199254740991,
+            "\u00e9",
+            "e\u0301"
+          ]
+        ]
+      },
+      "restoration_exact": true,
+      "status": "PASS"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "ragged-row",
+      "input": {
+        "column_count": 2,
+        "row_count": 2,
+        "rows": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "absent-row",
+      "input": {
+        "column_count": 0,
+        "row_count": 2,
+        "rows": [
+          []
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "unsafe-integer",
+      "input": {
+        "column_count": 1,
+        "row_count": 1,
+        "rows": [
+          [
+            9007199254740992
+          ]
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "boolean-shape",
+      "input": {
+        "column_count": 1,
+        "row_count": true,
+        "rows": [
+          [
+            1
+          ]
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "refusal",
+      "expected": "refusal",
+      "id": "nested-object",
+      "input": {
+        "column_count": 1,
+        "row_count": 1,
+        "rows": [
+          [
+            {
+              "value": 0
+            }
+          ]
+        ]
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "limits": "Typed JSON rectangular data only; no spreadsheet formula execution, native host or deployment.",
+  "negative_control": "zip on no rows erases 0x3 shape. Ordinary equality conflates bool/int/float; exact JSON distinguishes types and signed zero.",
+  "python": "3.12.16",
+  "source_pin": "cc78729e3a1dcd5bb3c5c6e78f1748e18c25dcb6",
+  "source_sha256": "99ed9ab7bee9beec425af2255446cfb109b2d8c7527b6bd2c9ae6ba4d450708b"
+}
