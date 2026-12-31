@@ -1,0 +1,57 @@
+{
+  "schema": "pocket-independent-source-review-v1",
+  "candidate_pr": 598,
+  "candidate_head": "bd4f09f78e762ee46e3c1f030d00e9ba7be13562",
+  "review_base": "0b08ff0c316c5017cd9c28a2af072d222be0c8f0",
+  "changed_files": [
+    {
+      "path": "portable_saffron/s03/booklet_page_coverage/README.md",
+      "blob_sha": "557ba7f244280799a048b37639377a4e9b372651"
+    },
+    {
+      "path": "portable_saffron/s03/booklet_page_coverage/VERIFICATION.json",
+      "blob_sha": "7a86fd48ec5b8d568d19c0fe235c876e349b8ef5"
+    },
+    {
+      "path": "portable_saffron/s03/booklet_page_coverage/booklet_coverage.py",
+      "blob_sha": "9eb6d9ce7e2b4f2b01cc841408686b76c9f557eb"
+    },
+    {
+      "path": "portable_saffron/s03/booklet_page_coverage/booklet_sheet_plan.py",
+      "blob_sha": "c3639ae895653afb3f3280271f6a9665e604fbd8"
+    },
+    {
+      "path": "portable_saffron/s03/booklet_page_coverage/example.expected.json",
+      "blob_sha": "c571705af2e6b4a1eddfc437b49e3873bf5f5609"
+    },
+    {
+      "path": "portable_saffron/s03/booklet_page_coverage/example.json",
+      "blob_sha": "c9f66d52c525dd7e10eb3a469c9b3ec4e88ba394"
+    },
+    {
+      "path": "portable_saffron/s03/booklet_page_coverage/test_booklet_coverage.py",
+      "blob_sha": "a7f6b768a2359be65531e33babe838fb1788ba13"
+    }
+  ],
+  "source_sha256": {
+    "booklet_coverage": "7690794923dbd9edb9f7c30b40864e7f3a41bd608778f0e7451a51dc27d7dcb1",
+    "booklet_sheet_plan": "1b2ca8adf1c54b85adebe89cc75708f44cdb259cf3ea0d37426afb5291474c3b",
+    "test_booklet_coverage": "72db6081a8b2eba5eb2df69e0c8896e02fe4db874e6f067a46f582f4fd33a53b"
+  },
+  "commands": [
+    "python -m unittest test_booklet_coverage.py",
+    "python booklet_coverage.py < example.json > actual.json",
+    "cmp actual.json example.expected.json",
+    "Independent literal state and exact fractions for all original counts 1..256; reversed records cycling null, empty, whitespace, é, supplementary emoji and decomposed Unicode; every seventh page absent; verify original page state map, fraction denominator, padding count, unique original slots. Maximum Unicode 8192 codepoints; invalid Boolean page, surrogate, overlong and null hash mismatch refuse."
+  ],
+  "results": {
+    "upstream_test_methods": 3,
+    "byte_identical_example": true,
+    "independent_page_count_sweeps": 256,
+    "maximum_unicode_checks": 1,
+    "independent_refusals": 4,
+    "exact_embedded_dependency_matches_native_v18": true
+  },
+  "disposition": "source qualified for coordinator review; integrate only bounded fixed local tool with existing input/output transport limits, never arbitrary input files or external execution",
+  "limitations": "No physical PDF, printer, edition, source authority, installed host or web deployment verification. Candidate standalone CLI JSON parse unbounded until integration wrapper; require bounded transport. No merge by reviewer."
+}
