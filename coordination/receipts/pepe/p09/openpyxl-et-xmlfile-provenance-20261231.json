@@ -1,0 +1,82 @@
+{
+  "mission": "P09",
+  "as_of": "2026-12-31",
+  "base": "0b9c8e9812fb633757e8c05cf937e5d1f28be0bf",
+  "status": "metadata_only_hold_no_install_no_activation",
+  "purpose": "Optional future local workbook export of original synthetic literal tables; not another cell-range reader; existing native direct tools unchanged.",
+  "sources": [
+    {
+      "url": "https://pypi.org/pypi/openpyxl/3.1.5/json",
+      "type": "official registry version metadata"
+    },
+    {
+      "url": "https://pypi.org/project/openpyxl/3.1.5/",
+      "type": "official release page crosscheck"
+    },
+    {
+      "url": "https://pypi.org/pypi/et-xmlfile/2.0.0/json",
+      "type": "official dependency metadata"
+    },
+    {
+      "url": "https://openpyxl.readthedocs.io/en/3.1/tutorial.html",
+      "type": "official 3.1 series documentation, not exact 3.1.5 source proof"
+    }
+  ],
+  "packages": [
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "declared_license": "MIT",
+      "license_file_inspected": false,
+      "requires_python": ">=3.8",
+      "declared_dependencies": [
+        "et-xmlfile"
+      ],
+      "files": [
+        {
+          "name": "openpyxl-3.1.5-py2.py3-none-any.whl",
+          "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+          "bytes": 250910
+        },
+        {
+          "name": "openpyxl-3.1.5.tar.gz",
+          "sha256": "cf0e3cf56142039133628b5acffe8ef0c12bc902d2aadd3e0fe5878dc08d1050",
+          "bytes": 186464
+        }
+      ],
+      "attestation": "none reported on release page"
+    },
+    {
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "declared_license": "MIT",
+      "license_file_inspected": false,
+      "requires_python": ">=3.8",
+      "declared_dependencies": [],
+      "files": [
+        {
+          "name": "et_xmlfile-2.0.0-py3-none-any.whl",
+          "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa"
+        },
+        {
+          "name": "et_xmlfile-2.0.0.tar.gz",
+          "sha256": "dab3f4764309081ce75662649be815c4c9081e88f0837825f90fd28317d4da54"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "release_identity": "matched on registry JSON and release page",
+    "artifact_metadata": "matched; actual bytes not fetched or verified",
+    "exact_upstream_license": "unverified, source page inaccessible",
+    "dependency_constraint": "openpyxl does not pin et-xmlfile; 2.0.0 is candidate only",
+    "runtime": "not tested; no executable admission"
+  },
+  "acceptance_hold": [
+    "inspect exact source and full license/notice text for both dependencies",
+    "confirm exact version hashes from authorized artifacts",
+    "bound implementation to original generated workbooks and literal data only; no macros, external links, formula execution or arbitrary files",
+    "independent real output checks on supported host before counting operation"
+  ],
+  "notes": "No source, binary, archive or package downloads, installs, executions, or redistribution. Official metadata is not actual execution proof."
+}
