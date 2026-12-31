@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Materials scenario workbench</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;color:#17242e;background:#f7fafb;margin:0;line-height:1.5}main{max-width:64rem;margin:auto;padding:1rem}h1{line-height:1.2}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;background:white;padding:1rem;border:1px solid #b9c4ca;border-radius:10px}label{display:block;font-weight:600}input,button{font:inherit;min-height:44px;width:100%;padding:.6rem;border-radius:6px;border:1px solid #5b7180}button{background:#184b67;color:white;font-weight:600}button:disabled{background:#64747b;color:white}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #b54b00;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:.75rem;padding:1rem 0}.actions button{flex:1 1 10rem}.scroll{max-width:100%;overflow:auto;border:1px solid #b9c4ca}table{border-collapse:collapse;min-width:48rem;background:white}th,td{padding:.6rem;text-align:left;border:1px solid #b9c4ca}th{background:#e3edf3}caption{padding:.5rem;font-weight:bold}#status{min-height:2rem;font-weight:bold}small{display:block;color:#394c56} 
+</style></head><body><main><h1>Materials scenario workbench</h1><p>Compare ordinary materials costs. All amounts are integer cents. This tool uses no network and does not provide financial advice.</p>
+<form id="scenario-form">
+<div><label for="title">Scenario name</label><input id="title" value="Paper craft materials" maxlength="100" required></div>
+<div><label for="quantities">Quantity per batch</label><input id="quantities" value="10,20" inputmode="text" required><small>Comma-separated whole numbers, 1–100000.</small></div>
+<div><label for="costs">Unit cost (cents)</label><input id="costs" value="12,23" inputmode="text" required><small>Comma-separated whole numbers, 0–10000000.</small></div>
+<div><label for="batches">Batch counts</label><input id="batches" value="1,3" inputmode="text" required><small>Comma-separated whole numbers, 1–1000.</small></div>
+<div><label for="fixed">Fixed cost (cents)</label><input id="fixed" value="100" inputmode="numeric" required><small>One amount, applied once per scenario.</small></div>
+<div><button type="submit">Calculate scenarios</button><small>Maximum 500 scenarios, with exact integer-cents arithmetic.</small></div>
+</form><p id="status" role="status" aria-live="polite"></p>
+<div class="actions"><button id="download-json" type="button" disabled>Download JSON</button><button id="download-csv" type="button" disabled>Download CSV</button></div>
+<div id="result" class="scroll" tabindex="0" role="region" aria-label="Scenario results, scroll horizontally"></div>
+</main><script>(function(root){
+"use strict";
+function need(ok){if(!ok)throw new Error("Invalid scenario assumptions.");}
+function axes(v,min,max){
+  need(Array.isArray(v)&&v.length>0&&v.length<=30&&v.every(x=>Number.isSafeInteger(x)&&x>=min&&x<=max)&&new Set(v).size===v.length);
+  return v;
+}
+function model(q){
+  need(q!==null&&typeof q==="object"&&!Array.isArray(q)&&Object.keys(q).sort().join(",")==="batches,fixed_cost_cents,quantities,title,unit_cost_cents");
+  const title=q.title;
+  need(typeof title==="string"&&[...title].length>=1&&[...title].length<=100&&title===title.trim()&&![...title].some(c=>c!==" "&&/[\p{C}\p{Z}]/u.test(c)));
+  const quantities=axes(q.quantities,1,100000),costs=axes(q.unit_cost_cents,0,10000000),batches=axes(q.batches,1,1000),fixed=q.fixed_cost_cents;
+  need(Number.isSafeInteger(fixed)&&fixed>=0&&fixed<=100000000&&quantities.length*costs.length*batches.length<=500);
+  const rows=[];
+  for(const qty of quantities)for(const cost of costs)for(const batch of batches){
+    const units=qty*batch,variable=units*cost,total=variable+fixed;
+    need(Number.isSafeInteger(total)&&total<=999999999999999);
+    rows.push({scenario:rows.length+1,quantity_per_batch:qty,unit_cost_cents:cost,batches:batch,fixed_cost_cents:fixed,total_units:units,variable_cost_cents:variable,total_cost_cents:total});
+  }
+  return {assumptions:q,rows,scenario_count:rows.length,cost_unit:"integer cents"};
+}
+function parseList(raw,label){
+  const words=raw.trim().split(",").map(s=>s.trim());
+  if(words.some(s=>!/^(0|[1-9][0-9]*)$/.test(s)))throw new Error(label+" must contain comma-separated nonnegative whole numbers.");
+  return words.map(s=>Number(s));
+}
+function parseInput(fields){
+  if(!/^(0|[1-9][0-9]*)$/.test(fields.fixed.trim()))throw new Error("Fixed cost must be a nonnegative whole number of cents.");
+  return {title:fields.title,quantities:parseList(fields.quantities,"Quantities"),unit_cost_cents:parseList(fields.costs,"Unit costs"),batches:parseList(fields.batches,"Batches"),fixed_cost_cents:Number(fields.fixed.trim())};
+}
+function toCSV(result){
+  const columns=Object.keys(result.rows[0]);
+  return columns.join(",")+"\r\n"+result.rows.map(row=>columns.map(k=>String(row[k])).join(",")).join("\r\n")+"\r\n";
+}
+const api={model,parseInput,toCSV};
+if(typeof module==="object"&&module.exports)module.exports=api;
+else root.ScenarioModel=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+</script><script>(function(){
+"use strict";
+const q=id=>document.getElementById(id);
+let current=null;
+function clear(){current=null;q("result").replaceChildren();q("download-json").disabled=true;q("download-csv").disabled=true;}
+function cell(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
+function calculate(event){
+  event.preventDefault();clear();q("status").textContent="";
+  try{
+    const fields={title:q("title").value,quantities:q("quantities").value,costs:q("costs").value,batches:q("batches").value,fixed:q("fixed").value};
+    current=ScenarioModel.model(ScenarioModel.parseInput(fields));
+    const table=document.createElement("table"),cap=cell("caption",current.assumptions.title+" — computed scenarios (costs in integer cents)");
+    table.append(cap);
+    const header=document.createElement("thead"),tr=document.createElement("tr"),keys=Object.keys(current.rows[0]);
+    keys.forEach(k=>{const th=cell("th",k.replaceAll("_"," "));th.scope="col";tr.append(th);});
+    header.append(tr);table.append(header);
+    const body=document.createElement("tbody");
+    current.rows.forEach(row=>{const tr=document.createElement("tr");keys.forEach(k=>tr.append(cell("td",String(row[k]))));body.append(tr);});
+    table.append(body);q("result").append(table);
+    q("status").textContent=current.scenario_count+" scenarios calculated.";
+    q("download-json").disabled=false;q("download-csv").disabled=false;
+  }catch(e){q("status").textContent=e.message;}
+}
+function download(kind){
+  if(!current)return;
+  const body=kind==="json"?JSON.stringify(current,null,2)+"\n":ScenarioModel.toCSV(current);
+  const url=URL.createObjectURL(new Blob([body],{type:kind==="json"?"application/json":"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="materials-scenarios."+kind;
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+q("scenario-form").addEventListener("submit",calculate);
+q("scenario-form").addEventListener("input",()=>{clear();q("status").textContent="Inputs changed. Calculate again.";});
+q("download-json").addEventListener("click",()=>download("json"));
+q("download-csv").addEventListener("click",()=>download("csv"));
+})();
+</script></body></html>
