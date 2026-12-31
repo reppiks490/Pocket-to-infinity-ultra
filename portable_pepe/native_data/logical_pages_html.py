@@ -25,7 +25,7 @@ def render(a):
         markers[p,n]=t;last=p,n
     if (1,1) not in markers:raise ValueError("missing opening heading")
     esc=html.escape
-    parts=['<!doctype html><html lang="en"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>section{break-after:page}section:last-child{break-after:auto}.line{white-space:pre-wrap;margin:0}h2{white-space:pre-wrap;break-after:avoid} </style></head><body><main><h1>'+esc(title)+'</h1><p>Logical pages only; printer reflow may differ.</p>']
+    parts=['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><style>section{break-after:page}section:last-child{break-after:auto}.line{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}h2{white-space:pre-wrap;overflow-wrap:anywhere;break-after:avoid}main,section{max-width:100%;min-width:0} </style></head><body><main><h1>'+esc(title)+'</h1><p>Logical pages only; printer reflow may differ.</p>']
     for p,page in enumerate(pages,1):
         parts.append(f'<section aria-label="Logical page {p}">')
         for n,t in enumerate(page,1):
