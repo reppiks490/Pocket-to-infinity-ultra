@@ -1,0 +1,779 @@
+{
+  "grade": "actual isolated",
+  "source": {
+    "path": "portable_pepe/native_data/revision_audit.py",
+    "ref": "daaab1b702d461363525f704d2b4dc624ab259f4",
+    "sha256": "d5816edccc7fc71006387f957174c8565157c07d0adf86ade8ae879f996711e5"
+  },
+  "python": "3.12.16",
+  "command": "python3 -B verify-revision-barriers.py > revision-barriers-result.json",
+  "cases": [
+    {
+      "id": "gap-and-global-conflict-barriers",
+      "input": {
+        "events": [
+          {
+            "entity_id": "A",
+            "sequence": 1,
+            "revision_id": "a-1",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 2,
+            "revision_id": "a-2",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 3,
+            "revision_id": "a-3",
+            "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 4,
+            "revision_id": "a-4",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 6,
+            "revision_id": "a-6",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 7,
+            "revision_id": "a-7",
+            "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 8,
+            "revision_id": "a-8",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 9,
+            "revision_id": "global",
+            "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 10,
+            "revision_id": "a-10",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 11,
+            "revision_id": "a-11",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "B",
+            "sequence": 1,
+            "revision_id": "global",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "B",
+            "sequence": 2,
+            "revision_id": "b-2",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "B",
+            "sequence": 3,
+            "revision_id": "b-3",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 2,
+            "revision_id": "a-2",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "windows": [
+          {
+            "entity_id": "A",
+            "start": 1,
+            "end": 12
+          },
+          {
+            "entity_id": "B",
+            "start": 1,
+            "end": 3
+          },
+          {
+            "entity_id": "C",
+            "start": 4,
+            "end": 6
+          }
+        ]
+      },
+      "expected": {
+        "counts": {
+          "input": 14,
+          "distinct_events": 13,
+          "identical_duplicates": 1,
+          "observed_coordinates": 13,
+          "conflicted_coordinates": 2,
+          "repeated_digest": 3,
+          "reversions": 2
+        },
+        "entities": [
+          {
+            "entity_id": "A",
+            "missing_ranges": [
+              [
+                5,
+                5
+              ],
+              [
+                12,
+                12
+              ]
+            ],
+            "conflicted_sequences": [
+              9
+            ],
+            "repeated_digest_sequences": [
+              2,
+              11
+            ],
+            "reversions": [
+              {
+                "sequence": 4,
+                "prior_sequence": 2,
+                "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "sequence": 8,
+                "prior_sequence": 6,
+                "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "entity_id": "B",
+            "missing_ranges": [],
+            "conflicted_sequences": [
+              1
+            ],
+            "repeated_digest_sequences": [
+              3
+            ],
+            "reversions": []
+          },
+          {
+            "entity_id": "C",
+            "missing_ranges": [
+              [
+                4,
+                6
+              ]
+            ],
+            "conflicted_sequences": [],
+            "repeated_digest_sequences": [],
+            "reversions": []
+          }
+        ],
+        "conflicts": [
+          {
+            "revision_id": "global",
+            "events": [
+              {
+                "entity_id": "A",
+                "sequence": 9,
+                "revision_id": "global",
+                "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              {
+                "entity_id": "B",
+                "sequence": 1,
+                "revision_id": "global",
+                "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          }
+        ],
+        "duplicates": [
+          {
+            "event": {
+              "entity_id": "A",
+              "sequence": 2,
+              "revision_id": "a-2",
+              "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "extra_count": 1
+          }
+        ],
+        "mode": "explicit"
+      },
+      "actual": {
+        "counts": {
+          "input": 14,
+          "distinct_events": 13,
+          "identical_duplicates": 1,
+          "observed_coordinates": 13,
+          "conflicted_coordinates": 2,
+          "repeated_digest": 3,
+          "reversions": 2
+        },
+        "entities": [
+          {
+            "entity_id": "A",
+            "missing_ranges": [
+              [
+                5,
+                5
+              ],
+              [
+                12,
+                12
+              ]
+            ],
+            "conflicted_sequences": [
+              9
+            ],
+            "repeated_digest_sequences": [
+              2,
+              11
+            ],
+            "reversions": [
+              {
+                "sequence": 4,
+                "prior_sequence": 2,
+                "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "sequence": 8,
+                "prior_sequence": 6,
+                "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "entity_id": "B",
+            "missing_ranges": [],
+            "conflicted_sequences": [
+              1
+            ],
+            "repeated_digest_sequences": [
+              3
+            ],
+            "reversions": []
+          },
+          {
+            "entity_id": "C",
+            "missing_ranges": [
+              [
+                4,
+                6
+              ]
+            ],
+            "conflicted_sequences": [],
+            "repeated_digest_sequences": [],
+            "reversions": []
+          }
+        ],
+        "conflicts": [
+          {
+            "revision_id": "global",
+            "events": [
+              {
+                "entity_id": "A",
+                "sequence": 9,
+                "revision_id": "global",
+                "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              {
+                "entity_id": "B",
+                "sequence": 1,
+                "revision_id": "global",
+                "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          }
+        ],
+        "duplicates": [
+          {
+            "event": {
+              "entity_id": "A",
+              "sequence": 2,
+              "revision_id": "a-2",
+              "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "extra_count": 1
+          }
+        ],
+        "mode": "explicit"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "order-independent-receipt",
+      "input": {
+        "events": [
+          {
+            "entity_id": "A",
+            "sequence": 2,
+            "revision_id": "a-2",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "B",
+            "sequence": 3,
+            "revision_id": "b-3",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "B",
+            "sequence": 2,
+            "revision_id": "b-2",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "B",
+            "sequence": 1,
+            "revision_id": "global",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 11,
+            "revision_id": "a-11",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 10,
+            "revision_id": "a-10",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 9,
+            "revision_id": "global",
+            "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 8,
+            "revision_id": "a-8",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 7,
+            "revision_id": "a-7",
+            "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 6,
+            "revision_id": "a-6",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 4,
+            "revision_id": "a-4",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 3,
+            "revision_id": "a-3",
+            "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 2,
+            "revision_id": "a-2",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 1,
+            "revision_id": "a-1",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "windows": [
+          {
+            "entity_id": "C",
+            "start": 4,
+            "end": 6
+          },
+          {
+            "entity_id": "B",
+            "start": 1,
+            "end": 3
+          },
+          {
+            "entity_id": "A",
+            "start": 1,
+            "end": 12
+          }
+        ]
+      },
+      "expected": {
+        "counts": {
+          "input": 14,
+          "distinct_events": 13,
+          "identical_duplicates": 1,
+          "observed_coordinates": 13,
+          "conflicted_coordinates": 2,
+          "repeated_digest": 3,
+          "reversions": 2
+        },
+        "entities": [
+          {
+            "entity_id": "A",
+            "missing_ranges": [
+              [
+                5,
+                5
+              ],
+              [
+                12,
+                12
+              ]
+            ],
+            "conflicted_sequences": [
+              9
+            ],
+            "repeated_digest_sequences": [
+              2,
+              11
+            ],
+            "reversions": [
+              {
+                "sequence": 4,
+                "prior_sequence": 2,
+                "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "sequence": 8,
+                "prior_sequence": 6,
+                "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "entity_id": "B",
+            "missing_ranges": [],
+            "conflicted_sequences": [
+              1
+            ],
+            "repeated_digest_sequences": [
+              3
+            ],
+            "reversions": []
+          },
+          {
+            "entity_id": "C",
+            "missing_ranges": [
+              [
+                4,
+                6
+              ]
+            ],
+            "conflicted_sequences": [],
+            "repeated_digest_sequences": [],
+            "reversions": []
+          }
+        ],
+        "conflicts": [
+          {
+            "revision_id": "global",
+            "events": [
+              {
+                "entity_id": "A",
+                "sequence": 9,
+                "revision_id": "global",
+                "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              {
+                "entity_id": "B",
+                "sequence": 1,
+                "revision_id": "global",
+                "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          }
+        ],
+        "duplicates": [
+          {
+            "event": {
+              "entity_id": "A",
+              "sequence": 2,
+              "revision_id": "a-2",
+              "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "extra_count": 1
+          }
+        ],
+        "mode": "explicit"
+      },
+      "actual": {
+        "counts": {
+          "input": 14,
+          "distinct_events": 13,
+          "identical_duplicates": 1,
+          "observed_coordinates": 13,
+          "conflicted_coordinates": 2,
+          "repeated_digest": 3,
+          "reversions": 2
+        },
+        "entities": [
+          {
+            "entity_id": "A",
+            "missing_ranges": [
+              [
+                5,
+                5
+              ],
+              [
+                12,
+                12
+              ]
+            ],
+            "conflicted_sequences": [
+              9
+            ],
+            "repeated_digest_sequences": [
+              2,
+              11
+            ],
+            "reversions": [
+              {
+                "sequence": 4,
+                "prior_sequence": 2,
+                "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "sequence": 8,
+                "prior_sequence": 6,
+                "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "entity_id": "B",
+            "missing_ranges": [],
+            "conflicted_sequences": [
+              1
+            ],
+            "repeated_digest_sequences": [
+              3
+            ],
+            "reversions": []
+          },
+          {
+            "entity_id": "C",
+            "missing_ranges": [
+              [
+                4,
+                6
+              ]
+            ],
+            "conflicted_sequences": [],
+            "repeated_digest_sequences": [],
+            "reversions": []
+          }
+        ],
+        "conflicts": [
+          {
+            "revision_id": "global",
+            "events": [
+              {
+                "entity_id": "A",
+                "sequence": 9,
+                "revision_id": "global",
+                "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              {
+                "entity_id": "B",
+                "sequence": 1,
+                "revision_id": "global",
+                "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          }
+        ],
+        "duplicates": [
+          {
+            "event": {
+              "entity_id": "A",
+              "sequence": 2,
+              "revision_id": "a-2",
+              "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "extra_count": 1
+          }
+        ],
+        "mode": "explicit"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "outside-window",
+      "input": {
+        "events": [
+          {
+            "entity_id": "A",
+            "sequence": 1,
+            "revision_id": "a-1",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 2,
+            "revision_id": "a-2",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 3,
+            "revision_id": "a-3",
+            "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 4,
+            "revision_id": "a-4",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 6,
+            "revision_id": "a-6",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 7,
+            "revision_id": "a-7",
+            "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 8,
+            "revision_id": "a-8",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 9,
+            "revision_id": "global",
+            "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 10,
+            "revision_id": "a-10",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 11,
+            "revision_id": "a-11",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "B",
+            "sequence": 1,
+            "revision_id": "global",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "B",
+            "sequence": 2,
+            "revision_id": "b-2",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "B",
+            "sequence": 3,
+            "revision_id": "b-3",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "entity_id": "A",
+            "sequence": 2,
+            "revision_id": "a-2",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "windows": [
+          {
+            "entity_id": "A",
+            "start": 1,
+            "end": 10
+          },
+          {
+            "entity_id": "B",
+            "start": 1,
+            "end": 3
+          },
+          {
+            "entity_id": "C",
+            "start": 4,
+            "end": 6
+          }
+        ]
+      },
+      "expected": "Observed event outside its declared window.",
+      "actual": "Observed event outside its declared window.",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "uppercase-digest",
+      "input": {
+        "events": [
+          {
+            "entity_id": "A",
+            "sequence": 1,
+            "revision_id": "a-1",
+            "payload_sha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          }
+        ],
+        "windows": null
+      },
+      "expected": "Expected lowercase SHA-256 hex.",
+      "actual": "Expected lowercase SHA-256 hex.",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "boolean-sequence",
+      "input": {
+        "events": [
+          {
+            "entity_id": "A",
+            "sequence": true,
+            "revision_id": "a-1",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "windows": null
+      },
+      "expected": "Sequence must be a portable positive integer.",
+      "actual": "Sequence must be a portable positive integer.",
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "positive": 2,
+    "refusals": 3
+  },
+  "negative_control": "wrong continuity across missing sequence detected",
+  "limits": "Synthetic declared sequence and digest metadata only; no source existence, authenticated payload, first-known timestamp or deployment."
+}
