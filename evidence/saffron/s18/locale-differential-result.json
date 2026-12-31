@@ -1,0 +1,786 @@
+{
+  "source_commit": "a95d82db1019157b0c17f49c13caba6b03be8b21",
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "source_sha256": {
+    "locale_number_ops.py": "222420113320e4cb0332b12d820ed2b074e651faa8230a19b010d717e8697d47",
+    "locale.mjs": "1da473be617daff67535dd0beed36568aa216eaf479d61c40b2d90080d79cfe8",
+    "prior.json": "f90cf51b5142e646b6c0889c6d0f08118f1d0397717ceaee77447ea6d1f2474c",
+    "run-locale.mjs": "7bda11bcf0d1d139a64a502b9ca2970782269c11a75d64c818b3f96e68eae2ef"
+  },
+  "cases": [
+    {
+      "id": "negative-half-away-percent",
+      "routes": [
+        [
+          "locale.decimal_format",
+          {
+            "value": "-0.00005",
+            "locale": "en-US",
+            "style": "percent",
+            "places": 2,
+            "grouping": true
+          }
+        ],
+        [
+          "locale.decimal_parse",
+          {
+            "locale": "en-US",
+            "style": "percent",
+            "text": "-0.01%"
+          }
+        ]
+      ],
+      "expected": {
+        "formatted": "-0.01%",
+        "rounded_value": "-0.0001",
+        "parsed": "-0.0001"
+      },
+      "prior_input_reused": true,
+      "python": [
+        {
+          "formatted": "-0.01%",
+          "rounded_value": "-0.0001",
+          "rounding": "half_away_from_zero",
+          "locale": "en-US",
+          "style": "percent"
+        },
+        {
+          "value": "-0.0001",
+          "grouped": false,
+          "locale": "en-US",
+          "style": "percent"
+        }
+      ],
+      "node": [
+        {
+          "formatted": "-0.01%",
+          "rounded_value": "-0.0001",
+          "rounding": "half_away_from_zero",
+          "locale": "en-US",
+          "style": "percent"
+        },
+        {
+          "value": "-0.0001",
+          "grouped": false,
+          "locale": "en-US",
+          "style": "percent"
+        }
+      ],
+      "projection": {
+        "formatted": "-0.01%",
+        "rounded_value": "-0.0001",
+        "parsed": "-0.0001"
+      },
+      "pass_": true,
+      "outcome": "comparison"
+    },
+    {
+      "id": "negative-just-below-half",
+      "routes": [
+        [
+          "locale.decimal_format",
+          {
+            "value": "-0.000049999999",
+            "locale": "de-DE",
+            "style": "percent",
+            "places": 2,
+            "grouping": true
+          }
+        ],
+        [
+          "locale.decimal_parse",
+          {
+            "locale": "de-DE",
+            "style": "percent",
+            "text": "0,00\u00a0%"
+          }
+        ]
+      ],
+      "expected": {
+        "formatted": "0,00\u00a0%",
+        "rounded_value": "0",
+        "parsed": "0"
+      },
+      "prior_input_reused": true,
+      "python": [
+        {
+          "formatted": "0,00\u00a0%",
+          "rounded_value": "0",
+          "rounding": "half_away_from_zero",
+          "locale": "de-DE",
+          "style": "percent"
+        },
+        {
+          "value": "0",
+          "grouped": false,
+          "locale": "de-DE",
+          "style": "percent"
+        }
+      ],
+      "node": [
+        {
+          "formatted": "0,00\u00a0%",
+          "rounded_value": "0",
+          "rounding": "half_away_from_zero",
+          "locale": "de-DE",
+          "style": "percent"
+        },
+        {
+          "value": "0",
+          "grouped": false,
+          "locale": "de-DE",
+          "style": "percent"
+        }
+      ],
+      "projection": {
+        "formatted": "0,00\u00a0%",
+        "rounded_value": "0",
+        "parsed": "0"
+      },
+      "pass_": true,
+      "outcome": "comparison"
+    },
+    {
+      "id": "positive-half-away-percent",
+      "routes": [
+        [
+          "locale.decimal_format",
+          {
+            "value": "0.00005",
+            "locale": "fr-FR",
+            "style": "percent",
+            "places": 2,
+            "grouping": true
+          }
+        ],
+        [
+          "locale.decimal_parse",
+          {
+            "locale": "fr-FR",
+            "style": "percent",
+            "text": "0,01\u00a0%"
+          }
+        ]
+      ],
+      "expected": {
+        "formatted": "0,01\u00a0%",
+        "rounded_value": "0.0001",
+        "parsed": "0.0001"
+      },
+      "prior_input_reused": true,
+      "python": [
+        {
+          "formatted": "0,01\u00a0%",
+          "rounded_value": "0.0001",
+          "rounding": "half_away_from_zero",
+          "locale": "fr-FR",
+          "style": "percent"
+        },
+        {
+          "value": "0.0001",
+          "grouped": false,
+          "locale": "fr-FR",
+          "style": "percent"
+        }
+      ],
+      "node": [
+        {
+          "formatted": "0,01\u00a0%",
+          "rounded_value": "0.0001",
+          "rounding": "half_away_from_zero",
+          "locale": "fr-FR",
+          "style": "percent"
+        },
+        {
+          "value": "0.0001",
+          "grouped": false,
+          "locale": "fr-FR",
+          "style": "percent"
+        }
+      ],
+      "projection": {
+        "formatted": "0,01\u00a0%",
+        "rounded_value": "0.0001",
+        "parsed": "0.0001"
+      },
+      "pass_": true,
+      "outcome": "comparison"
+    },
+    {
+      "id": "positive-just-above-half",
+      "routes": [
+        [
+          "locale.decimal_format",
+          {
+            "value": "0.000050000001",
+            "locale": "hi-IN",
+            "style": "percent",
+            "places": 2,
+            "grouping": true
+          }
+        ],
+        [
+          "locale.decimal_parse",
+          {
+            "locale": "hi-IN",
+            "style": "percent",
+            "text": "0.01%"
+          }
+        ]
+      ],
+      "expected": {
+        "formatted": "0.01%",
+        "rounded_value": "0.0001",
+        "parsed": "0.0001"
+      },
+      "prior_input_reused": true,
+      "python": [
+        {
+          "formatted": "0.01%",
+          "rounded_value": "0.0001",
+          "rounding": "half_away_from_zero",
+          "locale": "hi-IN",
+          "style": "percent"
+        },
+        {
+          "value": "0.0001",
+          "grouped": false,
+          "locale": "hi-IN",
+          "style": "percent"
+        }
+      ],
+      "node": [
+        {
+          "formatted": "0.01%",
+          "rounded_value": "0.0001",
+          "rounding": "half_away_from_zero",
+          "locale": "hi-IN",
+          "style": "percent"
+        },
+        {
+          "value": "0.0001",
+          "grouped": false,
+          "locale": "hi-IN",
+          "style": "percent"
+        }
+      ],
+      "projection": {
+        "formatted": "0.01%",
+        "rounded_value": "0.0001",
+        "parsed": "0.0001"
+      },
+      "pass_": true,
+      "outcome": "comparison"
+    },
+    {
+      "id": "si-before-promotion",
+      "routes": [
+        [
+          "locale.byte_size",
+          {
+            "bytes": "999499",
+            "locale": "en-US",
+            "system": "SI",
+            "places": 0
+          }
+        ]
+      ],
+      "expected": {
+        "formatted": "999 kB",
+        "unit": "kB",
+        "scaled_value": "999",
+        "bytes_exact": "999499"
+      },
+      "prior_input_reused": true,
+      "python": [
+        {
+          "formatted": "999 kB",
+          "unit": "kB",
+          "scaled_value": "999",
+          "bytes_exact": "999499",
+          "system": "SI"
+        }
+      ],
+      "node": [
+        {
+          "formatted": "999 kB",
+          "unit": "kB",
+          "scaled_value": "999",
+          "bytes_exact": "999499",
+          "system": "SI"
+        }
+      ],
+      "projection": {
+        "formatted": "999 kB",
+        "unit": "kB",
+        "scaled_value": "999",
+        "bytes_exact": "999499"
+      },
+      "pass_": true,
+      "outcome": "comparison"
+    },
+    {
+      "id": "si-promotion-half",
+      "routes": [
+        [
+          "locale.byte_size",
+          {
+            "bytes": "999500",
+            "locale": "en-US",
+            "system": "SI",
+            "places": 0
+          }
+        ]
+      ],
+      "expected": {
+        "formatted": "1 MB",
+        "unit": "MB",
+        "scaled_value": "1",
+        "bytes_exact": "999500"
+      },
+      "prior_input_reused": true,
+      "python": [
+        {
+          "formatted": "1 MB",
+          "unit": "MB",
+          "scaled_value": "1",
+          "bytes_exact": "999500",
+          "system": "SI"
+        }
+      ],
+      "node": [
+        {
+          "formatted": "1 MB",
+          "unit": "MB",
+          "scaled_value": "1",
+          "bytes_exact": "999500",
+          "system": "SI"
+        }
+      ],
+      "projection": {
+        "formatted": "1 MB",
+        "unit": "MB",
+        "scaled_value": "1",
+        "bytes_exact": "999500"
+      },
+      "pass_": true,
+      "outcome": "comparison"
+    },
+    {
+      "id": "si-2dp-before",
+      "routes": [
+        [
+          "locale.byte_size",
+          {
+            "bytes": "999994",
+            "locale": "en-US",
+            "system": "SI",
+            "places": 2
+          }
+        ]
+      ],
+      "expected": {
+        "formatted": "999.99 kB",
+        "unit": "kB",
+        "scaled_value": "999.99",
+        "bytes_exact": "999994"
+      },
+      "prior_input_reused": true,
+      "python": [
+        {
+          "formatted": "999.99 kB",
+          "unit": "kB",
+          "scaled_value": "999.99",
+          "bytes_exact": "999994",
+          "system": "SI"
+        }
+      ],
+      "node": [
+        {
+          "formatted": "999.99 kB",
+          "unit": "kB",
+          "scaled_value": "999.99",
+          "bytes_exact": "999994",
+          "system": "SI"
+        }
+      ],
+      "projection": {
+        "formatted": "999.99 kB",
+        "unit": "kB",
+        "scaled_value": "999.99",
+        "bytes_exact": "999994"
+      },
+      "pass_": true,
+      "outcome": "comparison"
+    },
+    {
+      "id": "si-2dp-promote",
+      "routes": [
+        [
+          "locale.byte_size",
+          {
+            "bytes": "999995",
+            "locale": "en-US",
+            "system": "SI",
+            "places": 2
+          }
+        ]
+      ],
+      "expected": {
+        "formatted": "1.00 MB",
+        "unit": "MB",
+        "scaled_value": "1",
+        "bytes_exact": "999995"
+      },
+      "prior_input_reused": true,
+      "python": [
+        {
+          "formatted": "1.00 MB",
+          "unit": "MB",
+          "scaled_value": "1",
+          "bytes_exact": "999995",
+          "system": "SI"
+        }
+      ],
+      "node": [
+        {
+          "formatted": "1.00 MB",
+          "unit": "MB",
+          "scaled_value": "1",
+          "bytes_exact": "999995",
+          "system": "SI"
+        }
+      ],
+      "projection": {
+        "formatted": "1.00 MB",
+        "unit": "MB",
+        "scaled_value": "1",
+        "bytes_exact": "999995"
+      },
+      "pass_": true,
+      "outcome": "comparison"
+    },
+    {
+      "id": "iec-before-promotion",
+      "routes": [
+        [
+          "locale.byte_size",
+          {
+            "bytes": "1048063",
+            "locale": "en-US",
+            "system": "IEC",
+            "places": 0
+          }
+        ]
+      ],
+      "expected": {
+        "formatted": "1,023 KiB",
+        "unit": "KiB",
+        "scaled_value": "1023",
+        "bytes_exact": "1048063"
+      },
+      "prior_input_reused": true,
+      "python": [
+        {
+          "formatted": "1,023 KiB",
+          "unit": "KiB",
+          "scaled_value": "1023",
+          "bytes_exact": "1048063",
+          "system": "IEC"
+        }
+      ],
+      "node": [
+        {
+          "formatted": "1,023 KiB",
+          "unit": "KiB",
+          "scaled_value": "1023",
+          "bytes_exact": "1048063",
+          "system": "IEC"
+        }
+      ],
+      "projection": {
+        "formatted": "1,023 KiB",
+        "unit": "KiB",
+        "scaled_value": "1023",
+        "bytes_exact": "1048063"
+      },
+      "pass_": true,
+      "outcome": "comparison"
+    },
+    {
+      "id": "iec-promotion-half",
+      "routes": [
+        [
+          "locale.byte_size",
+          {
+            "bytes": "1048064",
+            "locale": "en-US",
+            "system": "IEC",
+            "places": 0
+          }
+        ]
+      ],
+      "expected": {
+        "formatted": "1 MiB",
+        "unit": "MiB",
+        "scaled_value": "1",
+        "bytes_exact": "1048064"
+      },
+      "prior_input_reused": true,
+      "python": [
+        {
+          "formatted": "1 MiB",
+          "unit": "MiB",
+          "scaled_value": "1",
+          "bytes_exact": "1048064",
+          "system": "IEC"
+        }
+      ],
+      "node": [
+        {
+          "formatted": "1 MiB",
+          "unit": "MiB",
+          "scaled_value": "1",
+          "bytes_exact": "1048064",
+          "system": "IEC"
+        }
+      ],
+      "projection": {
+        "formatted": "1 MiB",
+        "unit": "MiB",
+        "scaled_value": "1",
+        "bytes_exact": "1048064"
+      },
+      "pass_": true,
+      "outcome": "comparison"
+    },
+    {
+      "id": "iec-2dp-before",
+      "routes": [
+        [
+          "locale.byte_size",
+          {
+            "bytes": "1048570",
+            "locale": "en-US",
+            "system": "IEC",
+            "places": 2
+          }
+        ]
+      ],
+      "expected": {
+        "formatted": "1,023.99 KiB",
+        "unit": "KiB",
+        "scaled_value": "1023.99",
+        "bytes_exact": "1048570"
+      },
+      "prior_input_reused": true,
+      "python": [
+        {
+          "formatted": "1,023.99 KiB",
+          "unit": "KiB",
+          "scaled_value": "1023.99",
+          "bytes_exact": "1048570",
+          "system": "IEC"
+        }
+      ],
+      "node": [
+        {
+          "formatted": "1,023.99 KiB",
+          "unit": "KiB",
+          "scaled_value": "1023.99",
+          "bytes_exact": "1048570",
+          "system": "IEC"
+        }
+      ],
+      "projection": {
+        "formatted": "1,023.99 KiB",
+        "unit": "KiB",
+        "scaled_value": "1023.99",
+        "bytes_exact": "1048570"
+      },
+      "pass_": true,
+      "outcome": "comparison"
+    },
+    {
+      "id": "iec-2dp-promote",
+      "routes": [
+        [
+          "locale.byte_size",
+          {
+            "bytes": "1048571",
+            "locale": "en-US",
+            "system": "IEC",
+            "places": 2
+          }
+        ]
+      ],
+      "expected": {
+        "formatted": "1.00 MiB",
+        "unit": "MiB",
+        "scaled_value": "1",
+        "bytes_exact": "1048571"
+      },
+      "prior_input_reused": true,
+      "python": [
+        {
+          "formatted": "1.00 MiB",
+          "unit": "MiB",
+          "scaled_value": "1",
+          "bytes_exact": "1048571",
+          "system": "IEC"
+        }
+      ],
+      "node": [
+        {
+          "formatted": "1.00 MiB",
+          "unit": "MiB",
+          "scaled_value": "1",
+          "bytes_exact": "1048571",
+          "system": "IEC"
+        }
+      ],
+      "projection": {
+        "formatted": "1.00 MiB",
+        "unit": "MiB",
+        "scaled_value": "1",
+        "bytes_exact": "1048571"
+      },
+      "pass_": true,
+      "outcome": "comparison"
+    },
+    {
+      "id": "invalid-de-group",
+      "routes": [
+        [
+          "locale.decimal_parse",
+          {
+            "text": "12.34,56",
+            "locale": "de-DE",
+            "style": "decimal"
+          }
+        ]
+      ],
+      "expected": {
+        "error": "Invalid exact locale number"
+      },
+      "prior_input_reused": false,
+      "python": [
+        {
+          "error": "Invalid exact locale number"
+        }
+      ],
+      "node": [
+        {
+          "error": "Invalid exact locale number"
+        }
+      ],
+      "projection": {
+        "error": "Invalid exact locale number"
+      },
+      "pass_": true,
+      "outcome": "expected refusal"
+    },
+    {
+      "id": "wrong-percent-space",
+      "routes": [
+        [
+          "locale.decimal_parse",
+          {
+            "text": "1,00 %",
+            "locale": "fr-FR",
+            "style": "percent"
+          }
+        ]
+      ],
+      "expected": {
+        "error": "Invalid exact locale number"
+      },
+      "prior_input_reused": false,
+      "python": [
+        {
+          "error": "Invalid exact locale number"
+        }
+      ],
+      "node": [
+        {
+          "error": "Invalid exact locale number"
+        }
+      ],
+      "projection": {
+        "error": "Invalid exact locale number"
+      },
+      "pass_": true,
+      "outcome": "expected refusal"
+    },
+    {
+      "id": "unsupported-byte-sign",
+      "routes": [
+        [
+          "locale.byte_size",
+          {
+            "bytes": "-1",
+            "locale": "en-US",
+            "system": "SI",
+            "places": 0
+          }
+        ]
+      ],
+      "expected": {
+        "error": "Invalid exact locale number"
+      },
+      "prior_input_reused": false,
+      "python": [
+        {
+          "error": "Invalid exact locale number"
+        }
+      ],
+      "node": [
+        {
+          "error": "Invalid exact locale number"
+        }
+      ],
+      "projection": {
+        "error": "Invalid exact locale number"
+      },
+      "pass_": true,
+      "outcome": "expected refusal"
+    },
+    {
+      "id": "leading-zero-parse",
+      "routes": [
+        [
+          "locale.decimal_parse",
+          {
+            "text": "00",
+            "locale": "en-US",
+            "style": "decimal"
+          }
+        ]
+      ],
+      "expected": {
+        "error": "Invalid exact locale number"
+      },
+      "prior_input_reused": false,
+      "python": [
+        {
+          "error": "Invalid exact locale number"
+        }
+      ],
+      "node": [
+        {
+          "error": "Invalid exact locale number"
+        }
+      ],
+      "projection": {
+        "error": "Invalid exact locale number"
+      },
+      "pass_": true,
+      "outcome": "expected refusal"
+    }
+  ],
+  "passed": 16,
+  "reused": 12,
+  "negative_control": true,
+  "limits": "Exact isolated functions only. 12 earlier fixture inputs are replays, four refusal requests new to this comparison; no registry, browser rendering or deployment."
+}
