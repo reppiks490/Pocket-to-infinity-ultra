@@ -1,0 +1,379 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "days": 366,
+        "first_shared": "2000-01-03",
+        "focus": {
+          "2000-02-29": true,
+          "2000-12-31": false
+        },
+        "last_shared": "2000-12-25",
+        "open_counts": {
+          "A": 365,
+          "B": 53
+        },
+        "shared_count": 53
+      },
+      "expected": {
+        "days": 366,
+        "first_shared": "2000-01-03",
+        "focus": {
+          "2000-02-29": true,
+          "2000-12-31": false
+        },
+        "last_shared": "2000-12-25",
+        "open_counts": {
+          "A": 365,
+          "B": 53
+        },
+        "shared_count": 53
+      },
+      "id": "leap-century-366",
+      "input": {
+        "calendars": [
+          {
+            "closed": [
+              "2000-12-31"
+            ],
+            "id": "A",
+            "open": [],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "closed": [],
+            "id": "B",
+            "open": [
+              "2000-02-29"
+            ],
+            "weekdays": [
+              1
+            ]
+          }
+        ],
+        "end": "2000-12-31",
+        "start": "2000-01-01"
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "days": 365,
+        "first_shared": "1900-01-08",
+        "focus": {
+          "1900-01-01": false,
+          "1900-02-29": null,
+          "1900-12-31": true
+        },
+        "last_shared": "1900-12-31",
+        "open_counts": {
+          "A": 364,
+          "B": 53
+        },
+        "shared_count": 52
+      },
+      "expected": {
+        "days": 365,
+        "first_shared": "1900-01-08",
+        "focus": {
+          "1900-01-01": false,
+          "1900-02-29": null,
+          "1900-12-31": true
+        },
+        "last_shared": "1900-12-31",
+        "open_counts": {
+          "A": 364,
+          "B": 53
+        },
+        "shared_count": 52
+      },
+      "id": "nonleap-century-365",
+      "input": {
+        "calendars": [
+          {
+            "closed": [
+              "1900-01-01"
+            ],
+            "id": "A",
+            "open": [],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "closed": [],
+            "id": "B",
+            "open": [],
+            "weekdays": [
+              1
+            ]
+          }
+        ],
+        "end": "1900-12-31",
+        "start": "1900-01-01"
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "days": 2,
+        "first_shared": "0001-01-02",
+        "focus": {
+          "0001-01-01": false,
+          "0001-01-02": true
+        },
+        "last_shared": "0001-01-02",
+        "open_counts": {
+          "A": 2,
+          "B": 1
+        },
+        "shared_count": 1
+      },
+      "expected": {
+        "days": 2,
+        "first_shared": "0001-01-02",
+        "focus": {
+          "0001-01-01": false,
+          "0001-01-02": true
+        },
+        "last_shared": "0001-01-02",
+        "open_counts": {
+          "A": 2,
+          "B": 1
+        },
+        "shared_count": 1
+      },
+      "id": "lower-bound-two-days",
+      "input": {
+        "calendars": [
+          {
+            "closed": [],
+            "id": "A",
+            "open": [],
+            "weekdays": [
+              1,
+              2
+            ]
+          },
+          {
+            "closed": [],
+            "id": "B",
+            "open": [
+              "0001-01-02"
+            ],
+            "weekdays": []
+          }
+        ],
+        "end": "0001-01-02",
+        "start": "0001-01-01"
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "days": 2,
+        "first_shared": "9999-12-31",
+        "focus": {
+          "9999-12-30": false,
+          "9999-12-31": true
+        },
+        "last_shared": "9999-12-31",
+        "open_counts": {
+          "A": 2,
+          "B": 1
+        },
+        "shared_count": 1
+      },
+      "expected": {
+        "days": 2,
+        "first_shared": "9999-12-31",
+        "focus": {
+          "9999-12-30": false,
+          "9999-12-31": true
+        },
+        "last_shared": "9999-12-31",
+        "open_counts": {
+          "A": 2,
+          "B": 1
+        },
+        "shared_count": 1
+      },
+      "id": "upper-bound-two-days",
+      "input": {
+        "calendars": [
+          {
+            "closed": [],
+            "id": "A",
+            "open": [],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "closed": [],
+            "id": "B",
+            "open": [
+              "9999-12-31"
+            ],
+            "weekdays": []
+          }
+        ],
+        "end": "9999-12-31",
+        "start": "9999-12-30"
+      },
+      "status": "PASS"
+    },
+    {
+      "actual": "Invalid range",
+      "expected": "Invalid range",
+      "id": "range-367",
+      "input": {
+        "calendars": [
+          {
+            "closed": [],
+            "id": "A",
+            "open": [],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "closed": [],
+            "id": "B",
+            "open": [],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ],
+        "end": "2001-01-01",
+        "start": "2000-01-01"
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "Duplicate or out-of-window exception",
+      "expected": "Duplicate or out-of-window exception",
+      "id": "before-window-exception",
+      "input": {
+        "calendars": [
+          {
+            "closed": [],
+            "id": "A",
+            "open": [
+              "9999-12-29"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "closed": [],
+            "id": "B",
+            "open": [],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ],
+        "end": "9999-12-31",
+        "start": "9999-12-30"
+      },
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "actual": "ValueError",
+      "expected": "ValueError",
+      "id": "nonleap-invalid-exception",
+      "input": {
+        "calendars": [
+          {
+            "closed": [],
+            "id": "A",
+            "open": [
+              "1900-02-29"
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "closed": [],
+            "id": "B",
+            "open": [],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ],
+        "end": "1900-12-31",
+        "start": "1900-01-01"
+      },
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "countercontrols": {
+    "century_always_leap_or_never_leap": "DETECTED",
+    "ignore_explicit_open": "DETECTED"
+  },
+  "python": "3.12.16",
+  "scope": "fictional Gregorian dates and input calendars only; no live calendar or scheduling or native host",
+  "source_pin": "64cee0bbf864a68bc83098841e2e5c7b6b606d55",
+  "source_sha256": "f9f470fb119b205738c8d88010888cc6e2c121597f614eba892b41fffb7f2966"
+}
