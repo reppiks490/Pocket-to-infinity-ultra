@@ -1,0 +1,86 @@
+{
+  "altered_archive_refused": true,
+  "archive_bytes": 9595,
+  "archive_sha256": "6499a2471eaa196fe8af40c0cc5f229e783b67c24b7243b606258811715514cb",
+  "grade": "actual isolated",
+  "limitations": "Reproduced previously pinned synthetic direct module checks; no native wrapper, deployment, source authenticity or case-count increase.",
+  "member_sources": [
+    {
+      "bytes": 5846,
+      "name": "reconcile.py",
+      "path": "portable_pepe/native_data/reconcile.py",
+      "ref": "d96e8ebdf084be8aaf87b2188ba7153c61dd2775",
+      "sha256": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8"
+    },
+    {
+      "bytes": 3014,
+      "name": "verify-unit-partition.py",
+      "path": "verification/saffron/s04/verify-unit-partition.py",
+      "ref": "02956bd0b7c6c077291b957b171f9f30d03aeb20",
+      "sha256": "1099f090f6800fb3548d81e1057e193ca6bab26329efb7ce8984cb2df7bf8357"
+    },
+    {
+      "bytes": 14628,
+      "name": "unit-partition-result.json",
+      "path": "evidence/saffron/s04/unit-partition-result.json",
+      "ref": "02956bd0b7c6c077291b957b171f9f30d03aeb20",
+      "sha256": "f24e3c968bcff64180f437dde3f6544cd813b3595a9a2630457adf5586bcaaac"
+    },
+    {
+      "bytes": 2430,
+      "name": "verify-window-gregorian.py",
+      "path": "verification/saffron/s06/verify-window-gregorian.py",
+      "ref": "29e78b13ed01d714addcfb3853c9c711fd3f572c",
+      "sha256": "8b65869bbc907f855d8d7dc15eb9984dbabdab858ae0ecc8ed4b7916be9a1227"
+    },
+    {
+      "bytes": 12832,
+      "name": "window-gregorian-result.json",
+      "path": "evidence/saffron/s06/window-gregorian-result.json",
+      "ref": "29e78b13ed01d714addcfb3853c9c711fd3f572c",
+      "sha256": "adf039b5f876b12390bdb0b2c61107226712cfa7cd841967685a7ba53bbe6ec3"
+    },
+    {
+      "bytes": 2738,
+      "name": "verify-utc-fold-boundary.py",
+      "path": "verification/saffron/s07/verify-utc-fold-boundary.py",
+      "ref": "b33b8055802c39ba95ffe3b143d857e7edc942ce",
+      "sha256": "2839c3f5a9874087f7a45df297314f10fd3bfa99938a8f579efb5d94bd8016b8"
+    },
+    {
+      "bytes": 7686,
+      "name": "utc-fold-boundary-result.json",
+      "path": "evidence/saffron/s07/utc-fold-boundary-result.json",
+      "ref": "b33b8055802c39ba95ffe3b143d857e7edc942ce",
+      "sha256": "ba86f5e2765e236042b7e36122c3c9308aa229f6f09d8d6395a823cbb21dbee7"
+    }
+  ],
+  "new_unique_cases": 0,
+  "replays": [
+    {
+      "byte_identical": true,
+      "cases": 6,
+      "receipt": "unit-partition-result.json",
+      "reused": true,
+      "sha256": "f24e3c968bcff64180f437dde3f6544cd813b3595a9a2630457adf5586bcaaac",
+      "verifier": "verify-unit-partition.py"
+    },
+    {
+      "byte_identical": true,
+      "cases": 12,
+      "receipt": "window-gregorian-result.json",
+      "reused": true,
+      "sha256": "adf039b5f876b12390bdb0b2c61107226712cfa7cd841967685a7ba53bbe6ec3",
+      "verifier": "verify-window-gregorian.py"
+    },
+    {
+      "byte_identical": true,
+      "cases": 8,
+      "receipt": "utc-fold-boundary-result.json",
+      "reused": true,
+      "sha256": "ba86f5e2765e236042b7e36122c3c9308aa229f6f09d8d6395a823cbb21dbee7",
+      "verifier": "verify-utc-fold-boundary.py"
+    }
+  ],
+  "runtime": "3.12.16"
+}
