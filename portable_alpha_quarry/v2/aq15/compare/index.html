@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AtIyH1p/WPO7Q0ByVHKaERBcd8sBFf9jhOv6SOzstBI='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materials scenario comparison</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#142635;background:#f5f8fa}*{box-sizing:border-box}
+body{max-width:1000px;margin:0 auto;padding:1rem;line-height:1.55}h1{line-height:1.15}main{display:grid;gap:1rem}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}fieldset{margin:0;min-width:0;border:1px solid #8c9da9;border-radius:12px;background:white;padding:1rem;display:grid;gap:.5rem}legend{font-weight:bold}
+label{font-weight:650}input,button{font:inherit;min-height:44px;width:100%;padding:.6rem;border:1px solid #71828c;border-radius:8px;background:#fff;color:inherit}button{background:#17466a;color:white;border:1px solid #17466a;font-weight:bold}button:disabled{background:#dfe6eb;color:#43535d;border-color:#b8c4cb}button:focus-visible,input:focus-visible{outline:3px solid #a64b00;outline-offset:2px}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.results{overflow-x:auto;border:1px solid #8c9da9;border-radius:8px;background:white}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:left;padding:1rem;font-weight:bold}th,td{padding:.65rem;border-top:1px solid #d5dde2;text-align:right;white-space:nowrap}th{background:#e3edf4;color:#17384d}td:first-child,th:first-child{text-align:left}.muted{color:#42515d}.status{min-height:44px;padding:.75rem;background:#e6edf1;border-radius:8px}
+@media(max-width:680px){.panels,.actions{grid-template-columns:1fr}body{padding:.75rem}}
+</style></head><body><header><h1>Compare materials scenarios</h1><p>Save two explicit assumption sets in this page's memory, then compare matching quantity, unit cost and batch keys. Integer cents, fictional defaults; no business advice.</p></header>
+<main>
+<div class="panels">
+<fieldset><legend>Before — slot A</legend>
+<label for="title-a">A title (JSON description)</label><input id="title-a" value="Fictional A" maxlength="100">
+<label for="quantities-a">A quantities per batch</label><input id="quantities-a" value="2,4" inputmode="numeric">
+<label for="costs-a">A unit costs in cents</label><input id="costs-a" value="10" inputmode="numeric">
+<label for="batches-a">A batch counts</label><input id="batches-a" value="1" inputmode="numeric">
+<label for="fixed-a">A fixed cost in cents</label><input id="fixed-a" value="5" inputmode="numeric">
+<button type="button" id="save-a">Save A in memory</button><p id="state-a" class="muted">Not saved</p></fieldset>
+<fieldset><legend>After — slot B</legend>
+<label for="title-b">B title (JSON description)</label><input id="title-b" value="Fictional B" maxlength="100">
+<label for="quantities-b">B quantities per batch</label><input id="quantities-b" value="4,6" inputmode="numeric">
+<label for="costs-b">B unit costs in cents</label><input id="costs-b" value="10" inputmode="numeric">
+<label for="batches-b">B batch counts</label><input id="batches-b" value="1" inputmode="numeric">
+<label for="fixed-b">B fixed cost in cents</label><input id="fixed-b" value="8" inputmode="numeric">
+<button type="button" id="save-b">Save B in memory</button><p id="state-b" class="muted">Not saved</p></fieldset>
+</div>
+<p id="status" class="status" role="status" aria-live="polite">Save both slots to compare. Editing a slot discards its saved copy and stale results.</p>
+<div class="actions"><button type="button" id="compare" disabled>Compare saved A and B</button><button type="button" id="csv" disabled>Download numeric CSV</button><button type="button" id="json" disabled>Download JSON</button></div>
+<p>Delta is B minus A for a unique matched key only. Duplicate grid keys are ambiguous, with no selected amount/delta. A dash means unavailable, not zero.</p>
+<div class="results" tabindex="0" role="region" aria-label="Scrollable comparison results"><table><caption id="comparison">Comparison (integer cents)</caption><thead><tr><th scope="col">Status</th><th scope="col">Quantity</th><th scope="col">Unit cents</th><th scope="col">Batches</th><th scope="col">A occurrences</th><th scope="col">B occurrences</th><th scope="col">A total cents</th><th scope="col">B total cents</th><th scope="col">Delta cents</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted">All slots are lost when you reload. Downloads are local output only. No account, persistence, media, or network.</p>
+</main><script>(function(root){
+"use strict";
+function need(ok){if(!ok)throw new Error("Invalid scenario assumptions.");}
+function axes(v,min,max){
+  need(Array.isArray(v)&&v.length>0&&v.length<=30&&v.every(x=>Number.isSafeInteger(x)&&x>=min&&x<=max)&&new Set(v).size===v.length);
+  return v;
+}
+function model(q){
+  need(q!==null&&typeof q==="object"&&!Array.isArray(q)&&Object.keys(q).sort().join(",")==="batches,fixed_cost_cents,quantities,title,unit_cost_cents");
+  const title=q.title;
+  need(typeof title==="string"&&[...title].length>=1&&[...title].length<=100&&title===title.trim()&&![...title].some(c=>c!==" "&&/[\p{C}\p{Z}]/u.test(c)));
+  const quantities=axes(q.quantities,1,100000),costs=axes(q.unit_cost_cents,0,10000000),batches=axes(q.batches,1,1000),fixed=q.fixed_cost_cents;
+  need(Number.isSafeInteger(fixed)&&fixed>=0&&fixed<=100000000&&quantities.length*costs.length*batches.length<=500);
+  const rows=[];
+  for(const qty of quantities)for(const cost of costs)for(const batch of batches){
+    const units=qty*batch,variable=units*cost,total=variable+fixed;
+    need(Number.isSafeInteger(total)&&total<=999999999999999);
+    rows.push({scenario:rows.length+1,quantity_per_batch:qty,unit_cost_cents:cost,batches:batch,fixed_cost_cents:fixed,total_units:units,variable_cost_cents:variable,total_cost_cents:total});
+  }
+  return {assumptions:q,rows,scenario_count:rows.length,cost_unit:"integer cents"};
+}
+function parseList(raw,label){
+  const words=raw.trim().split(",").map(s=>s.trim());
+  if(words.some(s=>!/^(0|[1-9][0-9]*)$/.test(s)))throw new Error(label+" must contain comma-separated nonnegative whole numbers.");
+  return words.map(s=>Number(s));
+}
+function parseInput(fields){
+  if(!/^(0|[1-9][0-9]*)$/.test(fields.fixed.trim()))throw new Error("Fixed cost must be a nonnegative whole number of cents.");
+  return {title:fields.title,quantities:parseList(fields.quantities,"Quantities"),unit_cost_cents:parseList(fields.costs,"Unit costs"),batches:parseList(fields.batches,"Batches"),fixed_cost_cents:Number(fields.fixed.trim())};
+}
+function toCSV(result){
+  const columns=Object.keys(result.rows[0]);
+  return columns.join(",")+"\r\n"+result.rows.map(row=>columns.map(k=>String(row[k])).join(",")).join("\r\n")+"\r\n";
+}
+const api={model,parseInput,toCSV};
+if(typeof module==="object"&&module.exports)module.exports=api;
+else root.ScenarioModel=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+
+(function(root){
+"use strict";
+let apiModel;
+if(typeof module==="object"&&module.exports){
+ const fs=require("node:fs"),crypto=require("node:crypto"),path=require("node:path");
+ const file=path.join(__dirname,"model_pinned.js"),raw=fs.readFileSync(file);
+ if(crypto.createHash("sha256").update(raw).digest("hex")!=="571b8a3b030ad41d08d60018a26f90949f429b454694643ca1bf149d56e93503")throw Error("Pinned model unavailable or changed.");
+ apiModel=require(file);
+}else apiModel=root.ScenarioModel;
+const AXES=["quantities","unit_cost_cents","batches"];
+const STATUS={matched:1,added:2,removed:3,ambiguous:4};
+function need(ok){if(!ok)throw Error("Invalid comparison assumptions.");}
+function key(r){return [r.quantity_per_batch,r.unit_cost_cents,r.batches].join("/");}
+function prepare(q){
+ need(q!==null&&typeof q==="object"&&!Array.isArray(q)&&Object.keys(q).sort().join(",")==="batches,fixed_cost_cents,quantities,title,unit_cost_cents");
+ let product=1;const typed={title:q.title,fixed_cost_cents:q.fixed_cost_cents},dedup={title:q.title,fixed_cost_cents:q.fixed_cost_cents},counts={};
+ for(const axis of AXES){
+  const v=q[axis];need(Array.isArray(v)&&v.length>=1&&v.length<=30&&v.every(Number.isSafeInteger));
+  product*=v.length;need(product<=500);
+  typed[axis]=v.slice();dedup[axis]=[...new Set(v)];counts[axis]=new Map();
+  for(const x of v)counts[axis].set(x,(counts[axis].get(x)||0)+1);
+ }
+ const out=apiModel.model(dedup); // exact first-party validation and model, no duplicate first-wins
+ const entries=new Map();
+ for(const r of out.rows){
+  const count=counts.quantities.get(r.quantity_per_batch)*counts.unit_cost_cents.get(r.unit_cost_cents)*counts.batches.get(r.batches);
+  need(Number.isSafeInteger(count)&&count>=1&&count<=500&&!entries.has(key(r)));
+  entries.set(key(r),{r,count});
+ }
+ return {typed,entries};
+}
+function compare(q){
+ need(q!==null&&typeof q==="object"&&!Array.isArray(q)&&Object.keys(q).sort().join(",")==="after,before");
+ const a=prepare(q.before),b=prepare(q.after);
+ const keys=[...new Set([...a.entries.keys(),...b.entries.keys()])].map(k=>k.split("/").map(Number));
+ keys.sort((x,y)=>x[0]-y[0]||x[1]-y[1]||x[2]-y[2]);
+ const counts={matched:0,added:0,removed:0,ambiguous:0},rows=[];
+ for(const [qty,cost,batches] of keys){
+  const k=[qty,cost,batches].join("/"),x=a.entries.get(k),y=b.entries.get(k);
+  const left=x?.count??0,right=y?.count??0;
+  const status=left>1||right>1?"ambiguous":left&&right?"matched":left?"removed":"added";
+  counts[status]++;
+  const before=status!=="ambiguous"&&x?x.r.total_cost_cents:null,after=status!=="ambiguous"&&y?y.r.total_cost_cents:null;
+  const delta=status==="matched"?after-before:null;
+  need(delta===null||Number.isSafeInteger(delta));
+  rows.push({quantity_per_batch:qty,unit_cost_cents:cost,batches,status,status_code:STATUS[status],
+             before_count:left,after_count:right,before_total_cents:before,after_total_cents:after,delta_cents:delta});
+ }
+ return {before_assumptions:a.typed,after_assumptions:b.typed,counts,rows,cost_unit:"integer cents",key_fields:["quantity_per_batch","unit_cost_cents","batches"]};
+}
+const COLUMNS=["quantity_per_batch","unit_cost_cents","batches","status_code","before_count","after_count","before_total_cents","after_total_cents","delta_cents"];
+function toCSV(result){
+ return COLUMNS.join(",")+"\r\n"+result.rows.map(r=>COLUMNS.map(k=>{
+  const v=r[k];need(v===null||Number.isSafeInteger(v));return v===null?"":String(v);
+ }).join(",")).join("\r\n")+"\r\n";
+}
+const api={compare,toCSV,prepare,parseInput:apiModel.parseInput};
+if(typeof module==="object"&&module.exports)module.exports=api;
+else root.ScenarioCompare=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+
+(function(){
+"use strict";
+const api=globalThis.ScenarioCompare, slots={a:null,b:null};
+let result=null;
+const el=id=>document.getElementById(id);
+const fields=["title","quantities","costs","batches","fixed"];
+function invalidate(){
+ result=null;el("rows").textContent="";el("csv").disabled=true;el("json").disabled=true;
+ el("compare").disabled=!slots.a||!slots.b;
+}
+for(const slot of ["a","b"]){
+ for(const field of fields)el(field+"-"+slot).addEventListener("input",()=>{
+  slots[slot]=null;el("state-"+slot).textContent="Not saved";invalidate();
+  el("status").textContent="Edited slot "+slot.toUpperCase()+". Save it again before comparing.";
+ });
+ el("save-"+slot).addEventListener("click",()=>{
+  try{
+   const raw=Object.fromEntries(fields.map(field=>[field,el(field+"-"+slot).value]));
+   const saved=api.prepare(api.parseInput(raw));slots[slot]=saved.typed;
+   el("state-"+slot).textContent="Saved in memory";invalidate();
+   el("status").textContent="Slot "+slot.toUpperCase()+" saved."+(slots.a&&slots.b?" Ready to compare.":" Save the other slot.");
+  }catch(e){slots[slot]=null;el("state-"+slot).textContent="Invalid — not saved";invalidate();el("status").textContent=e.message;}
+ });
+}
+el("compare").addEventListener("click",()=>{
+ try{
+  if(!slots.a||!slots.b)throw Error("Save both slots first.");
+  result=api.compare({before:slots.a,after:slots.b});
+  el("rows").textContent="";
+  for(const r of result.rows){
+   const tr=document.createElement("tr");
+   for(const value of [r.status,r.quantity_per_batch,r.unit_cost_cents,r.batches,r.before_count,r.after_count,r.before_total_cents,r.after_total_cents,r.delta_cents]){
+    const td=document.createElement("td");td.textContent=value===null?"—":String(value);tr.appendChild(td);
+   }
+   el("rows").appendChild(tr);
+  }
+  const c=result.counts;
+  el("status").textContent=c.matched+" matched, "+c.added+" added, "+c.removed+" removed, "+c.ambiguous+" ambiguous keys.";
+  el("csv").disabled=false;el("json").disabled=false;
+ }catch(e){invalidate();el("status").textContent=e.message;}
+});
+function download(text,name,mime){
+ const url=URL.createObjectURL(new Blob([text],{type:mime})),a=document.createElement("a");
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+el("csv").addEventListener("click",()=>{if(result)download(api.toCSV(result),"scenario-comparison.csv","text/csv;charset=utf-8");});
+el("json").addEventListener("click",()=>{if(result)download(JSON.stringify(result,null,2)+"\n","scenario-comparison.json","application/json;charset=utf-8");});
+})();
+</script></body></html>

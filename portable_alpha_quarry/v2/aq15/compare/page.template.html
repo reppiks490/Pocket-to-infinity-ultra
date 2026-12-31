@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__JS_HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materials scenario comparison</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#142635;background:#f5f8fa}*{box-sizing:border-box}
+body{max-width:1000px;margin:0 auto;padding:1rem;line-height:1.55}h1{line-height:1.15}main{display:grid;gap:1rem}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}fieldset{margin:0;min-width:0;border:1px solid #8c9da9;border-radius:12px;background:white;padding:1rem;display:grid;gap:.5rem}legend{font-weight:bold}
+label{font-weight:650}input,button{font:inherit;min-height:44px;width:100%;padding:.6rem;border:1px solid #71828c;border-radius:8px;background:#fff;color:inherit}button{background:#17466a;color:white;border:1px solid #17466a;font-weight:bold}button:disabled{background:#dfe6eb;color:#43535d;border-color:#b8c4cb}button:focus-visible,input:focus-visible{outline:3px solid #a64b00;outline-offset:2px}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.results{overflow-x:auto;border:1px solid #8c9da9;border-radius:8px;background:white}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:left;padding:1rem;font-weight:bold}th,td{padding:.65rem;border-top:1px solid #d5dde2;text-align:right;white-space:nowrap}th{background:#e3edf4;color:#17384d}td:first-child,th:first-child{text-align:left}.muted{color:#42515d}.status{min-height:44px;padding:.75rem;background:#e6edf1;border-radius:8px}
+@media(max-width:680px){.panels,.actions{grid-template-columns:1fr}body{padding:.75rem}}
+</style></head><body><header><h1>Compare materials scenarios</h1><p>Save two explicit assumption sets in this page's memory, then compare matching quantity, unit cost and batch keys. Integer cents, fictional defaults; no business advice.</p></header>
+<main>
+<div class="panels">
+<fieldset><legend>Before — slot A</legend>
+<label for="title-a">A title (JSON description)</label><input id="title-a" value="Fictional A" maxlength="100">
+<label for="quantities-a">A quantities per batch</label><input id="quantities-a" value="2,4" inputmode="numeric">
+<label for="costs-a">A unit costs in cents</label><input id="costs-a" value="10" inputmode="numeric">
+<label for="batches-a">A batch counts</label><input id="batches-a" value="1" inputmode="numeric">
+<label for="fixed-a">A fixed cost in cents</label><input id="fixed-a" value="5" inputmode="numeric">
+<button type="button" id="save-a">Save A in memory</button><p id="state-a" class="muted">Not saved</p></fieldset>
+<fieldset><legend>After — slot B</legend>
+<label for="title-b">B title (JSON description)</label><input id="title-b" value="Fictional B" maxlength="100">
+<label for="quantities-b">B quantities per batch</label><input id="quantities-b" value="4,6" inputmode="numeric">
+<label for="costs-b">B unit costs in cents</label><input id="costs-b" value="10" inputmode="numeric">
+<label for="batches-b">B batch counts</label><input id="batches-b" value="1" inputmode="numeric">
+<label for="fixed-b">B fixed cost in cents</label><input id="fixed-b" value="8" inputmode="numeric">
+<button type="button" id="save-b">Save B in memory</button><p id="state-b" class="muted">Not saved</p></fieldset>
+</div>
+<p id="status" class="status" role="status" aria-live="polite">Save both slots to compare. Editing a slot discards its saved copy and stale results.</p>
+<div class="actions"><button type="button" id="compare" disabled>Compare saved A and B</button><button type="button" id="csv" disabled>Download numeric CSV</button><button type="button" id="json" disabled>Download JSON</button></div>
+<p>Delta is B minus A for a unique matched key only. Duplicate grid keys are ambiguous, with no selected amount/delta. A dash means unavailable, not zero.</p>
+<div class="results" tabindex="0" role="region" aria-label="Scrollable comparison results"><table><caption id="comparison">Comparison (integer cents)</caption><thead><tr><th scope="col">Status</th><th scope="col">Quantity</th><th scope="col">Unit cents</th><th scope="col">Batches</th><th scope="col">A occurrences</th><th scope="col">B occurrences</th><th scope="col">A total cents</th><th scope="col">B total cents</th><th scope="col">Delta cents</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted">All slots are lost when you reload. Downloads are local output only. No account, persistence, media, or network.</p>
+</main><script>__JS__</script></body></html>
