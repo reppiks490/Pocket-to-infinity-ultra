@@ -1,0 +1,107 @@
+{
+  "datasets": [
+    {
+      "dataset_id": "raw",
+      "kind": "external",
+      "sha256": "6701ba7453a732d9d736603c78634f0a6288f15e1a82775ce5f261b6a2f001cd"
+    },
+    {
+      "dataset_id": "derived",
+      "kind": "generated",
+      "sha256": "cc97279689422f0295acd13586f273c261427e9f5ff1442234dbf5f950153245"
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "transform",
+      "inputs": [
+        "raw"
+      ],
+      "outputs": [
+        "derived"
+      ]
+    }
+  ],
+  "claim_rows": [
+    {
+      "dataset_id": "raw",
+      "sequence": 1,
+      "claim": {
+        "measurement_id": "sample",
+        "source_id": "A",
+        "revision_id": "r1",
+        "window_start": "2026-01-01T00:00:00Z",
+        "window_end": "2026-01-01T00:01:00Z",
+        "unit": "mm",
+        "value": "0.1"
+      }
+    },
+    {
+      "dataset_id": "raw",
+      "sequence": 2,
+      "claim": {
+        "measurement_id": "sample",
+        "source_id": "A",
+        "revision_id": "r2",
+        "window_start": "2026-01-01T00:00:00Z",
+        "window_end": "2026-01-01T00:01:00Z",
+        "unit": "mm",
+        "value": "0.10"
+      }
+    },
+    {
+      "dataset_id": "derived",
+      "sequence": 3,
+      "claim": {
+        "measurement_id": "sample",
+        "source_id": "A",
+        "revision_id": "r3",
+        "window_start": "2026-01-01T00:00:00Z",
+        "window_end": "2026-01-01T00:01:00Z",
+        "unit": "mm",
+        "value": "0.4"
+      }
+    },
+    {
+      "dataset_id": "derived",
+      "sequence": 4,
+      "claim": {
+        "measurement_id": "sample",
+        "source_id": "A",
+        "revision_id": "r4",
+        "window_start": "2026-01-01T00:00:00Z",
+        "window_end": "2026-01-01T00:01:00Z",
+        "unit": "mm",
+        "value": "0.1"
+      }
+    },
+    {
+      "dataset_id": "derived",
+      "sequence": 1,
+      "claim": {
+        "measurement_id": "sample",
+        "source_id": "B",
+        "revision_id": "r1",
+        "window_start": "2026-01-01T00:00:00Z",
+        "window_end": "2026-01-01T00:01:00Z",
+        "unit": "mm",
+        "value": "0.2"
+      }
+    }
+  ],
+  "tolerance": "0.05",
+  "revision_windows": [
+    {
+      "measurement_id": "sample",
+      "source_id": "A",
+      "start": 1,
+      "end": 4
+    },
+    {
+      "measurement_id": "sample",
+      "source_id": "B",
+      "start": 1,
+      "end": 1
+    }
+  ]
+}
