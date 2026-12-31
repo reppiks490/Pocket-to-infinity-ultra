@@ -23,6 +23,8 @@ MAX_OPS=128
 HASH=re.compile(r"[0-9a-f]{64}\Z")
 IDENTIFIER=re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,63}\Z")
 SQL_TYPES={"INTEGER","TEXT","REAL","BLOB","NUMERIC",""}
+RESERVED_COMPONENTS={"CON","PRN","AUX","NUL","CONIN$","CONOUT$"} | {
+    prefix+str(i) for prefix in ("COM","LPT") for i in range(1,10)}
 
 class RestoreRefusal(ValueError): pass
 
@@ -39,12 +41,26 @@ def safe_path(name):
     require(not p.is_absolute() and str(p)==name and name!="." and ".." not in p.parts and len(p.parts)<=12,
             "invalid relative fixture path")
     require(all(all(32<=ord(c)<127 for c in part) for part in p.parts),"unsupported fixture path characters")
+    # Conservative portable fixture namespace: refuse drive/stream syntax,
+    # reserved device components and names subject to Windows normalization.
+    require(all(not any(c in '<>:"|?*' for c in part) and not part.endswith((".", " "))
+                and part.split(".",1)[0].rstrip(" ").upper() not in RESERVED_COMPONENTS
+                for part in p.parts),"nonportable fixture path")
     return name
 
 def _no_prefix_conflict(files):
     keys=set(files)
+    canonical={}
     for name in keys:
         parts=PurePosixPath(name).parts
+        # Include inferred directories, so Data/a and data/b cannot silently
+        # merge into one directory on a case-insensitive target.
+        for i in range(1,len(parts)+1):
+            prefix="/".join(parts[:i])
+            key=prefix.lower()
+            require(key not in canonical or canonical[key]==prefix,
+                    "case-aliased fixture path")
+            canonical[key]=prefix
         require(not any("/".join(parts[:i]) in keys for i in range(1,len(parts))),"file/directory conflict")
     require(len(keys)<=MAX_FILES,"fixture file limit")
     require(sum(map(len,files.values()))<=MAX_ARCHIVE_BYTES,"fixture byte budget")
