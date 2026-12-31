@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_equal_baseline_distinct_cuts (__main__.Test.test_equal_baseline_distinct_cuts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l06/observed-support-fragility/test_fragility.py", line 37, in test_equal_baseline_distinct_cuts
+    a=self.check(request(rows,[cell(0,"a"),cell(0,"b")]))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l06/observed-support-fragility/test_fragility.py", line 25, in check
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr);x=json.loads(q.stdout);v,local,glob=oracle(r)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"python: can't open file '<extracted-root>/portable_lattice/l06/observed-support-fragility/observed_support_fragility.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.105s
+
+FAILED (failures=1)
