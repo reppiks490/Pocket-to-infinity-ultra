@@ -295,6 +295,9 @@ def finite_bridge_argument_decimal(raw):
 
 
 def bound(route, arguments, run, kind=None, expected_idx=None):
+    if (expected_idx is not None and (type(expected_idx) is not int or expected_idx < 0)
+            or kind is not None and (type(kind) is not str or kind not in ("local", "remote"))):
+        raise Refusal("INPUT_INVALID", "Catalog route selection requires a typed ID and kind.")
     if type(run) is not bool:
         raise Refusal("INPUT_INVALID", "Execution mode must be an explicit boolean.")
     if not route_input_valid(route):
@@ -317,7 +320,7 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
         raise Refusal("CATALOG_UNAVAILABLE", "Route catalog is unavailable.", 4) from None
     if catalog_info is not None and not stat.S_ISREG(catalog_info.st_mode):
         raise Refusal("CATALOG_UNAVAILABLE", "Route catalog is not a regular file.", 4)
-    if expected_idx is not None and catalog_info is None:
+    if (expected_idx is not None or kind is not None) and catalog_info is None:
         raise Refusal("CATALOG_UNAVAILABLE", "Selected route catalog no longer exists.", 4)
     if catalog_info is not None:
         # Base identity and all conflicting invocation rows come from one
