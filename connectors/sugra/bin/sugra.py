@@ -13,6 +13,8 @@ except ImportError:
 
 BASE = "https://sugra.ai"
 HOSTS = ["sugra.ai", "mcp.sugra.ai"]
+# Pre-adapter encoded-body declaration cap; not a streaming/decoded bound.
+MAX_DECLARED_BODY_BYTES = 1024 * 1024
 
 class RedirectRefused(RuntimeError):
     pass
@@ -171,6 +173,11 @@ def fetch(path, auth):
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
             verify_response_identity(r, BASE + path)
             length = declared_length(r)
+            # Even a small decoded receipt does not justify an unbounded
+            # declared transport read by the external adapter. Unknown
+            # length remains adapter-owned, not verified within this cap.
+            if length is not None and length > MAX_DECLARED_BODY_BYTES:
+                raise ResponseRefused("RESPONSE_BODY_LIMIT")
             verify_declared_length(r, length)
             candidate = encode_response(read_json_response(r))
             verify_response_identity(r, BASE + path)
