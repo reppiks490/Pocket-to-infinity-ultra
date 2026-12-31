@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: test_custody_replay (unittest.loader._FailedTest.test_custody_replay)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_custody_replay
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-e07-20261231/build/stage/portable_lattice/l02/e07/test_custody_replay.py", line 12, in <module>
+    from portable_lattice.l02.e07 import custody_replay as subject
+ImportError: cannot import name 'custody_replay' from 'portable_lattice.l02.e07' (unknown location)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
