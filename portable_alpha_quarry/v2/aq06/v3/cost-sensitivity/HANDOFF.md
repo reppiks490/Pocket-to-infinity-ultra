@@ -1,0 +1,2 @@
+# HANDOFF
+AQ06-V3-C claim #1 8254659350; main 68e2d01c6b83d4d72a7ea6c371ce943fd99c47b9; #90 parent e87891c3897816387ffef2308f1e4d70c49d3bda. Own cost-sensitivity subfolder only. Run `python -B test_cost_sensitivity.py`, compare `python -B cost_sensitivity.py < example.json` exact bytes to example-output.json, verify manifest and SHA256SUMS. Original V3-B verifier pinned exact; synthetic fixed proof audit only. Invalid proof does not establish suboptimality; no capacity/assignment mutation, solver, scheduling, registry, merge/deployment.
