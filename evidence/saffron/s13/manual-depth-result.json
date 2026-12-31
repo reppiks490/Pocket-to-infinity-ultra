@@ -1,0 +1,576 @@
+{
+  "source": {
+    "path": "portable_alpha_quarry/v2/aq12/manual.py",
+    "ref": "d8f2a7efdb018fd22e939f48a075817a200681e3",
+    "sha256": "043f03924c02fa280b9fcdc6560924974e931afba703f305cb19ebb8570b7b53"
+  },
+  "command": "python3 -B verify-manual-depth.py > manual-depth-result.json",
+  "environment": "3.12.16",
+  "grade": "actual isolated",
+  "cases": [
+    {
+      "id": "depth4-return-and-literal-text",
+      "input": {
+        "title": "Résumé — 測定",
+        "sections": [
+          {
+            "id": "root",
+            "title": "Café",
+            "level": 1,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "向こう",
+                "target": "leaf"
+              }
+            ]
+          },
+          {
+            "id": "a",
+            "title": "Café",
+            "level": 2,
+            "blocks": []
+          },
+          {
+            "id": "b",
+            "title": "Café",
+            "level": 3,
+            "blocks": [
+              {
+                "type": "bullets",
+                "items": [
+                  "α & β",
+                  "零",
+                  "🙂"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "leaf",
+            "title": "測定",
+            "level": 4,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "Self",
+                "target": "leaf"
+              },
+              {
+                "type": "reference",
+                "label": "Back",
+                "target": "root"
+              }
+            ]
+          },
+          {
+            "id": "sibling",
+            "title": "測定",
+            "level": 2,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "Missing",
+                "target": "absent"
+              }
+            ]
+          },
+          {
+            "id": "last",
+            "title": "Café",
+            "level": 1,
+            "blocks": []
+          }
+        ]
+      },
+      "input_sha256": "905f5aa83e21b910a4b83114d88e65842db73f10513ed4342f109ad4858a2968",
+      "expected": {
+        "parents": [
+          null,
+          "root",
+          "a",
+          "b",
+          "root",
+          null
+        ],
+        "nodes": [
+          [
+            "h2",
+            "s-root",
+            "Café",
+            null
+          ],
+          [
+            "p",
+            null,
+            "向こう",
+            "#s-leaf"
+          ],
+          [
+            "h3",
+            "s-a",
+            "Café",
+            null
+          ],
+          [
+            "h4",
+            "s-b",
+            "Café",
+            null
+          ],
+          [
+            "li",
+            null,
+            "α & β",
+            null
+          ],
+          [
+            "li",
+            null,
+            "零",
+            null
+          ],
+          [
+            "li",
+            null,
+            "🙂",
+            null
+          ],
+          [
+            "h5",
+            "s-leaf",
+            "測定",
+            null
+          ],
+          [
+            "p",
+            null,
+            "Self",
+            "#s-leaf"
+          ],
+          [
+            "p",
+            null,
+            "Back",
+            "#s-root"
+          ],
+          [
+            "h3",
+            "s-sibling",
+            "測定",
+            null
+          ],
+          [
+            "p",
+            null,
+            "Missing [missing target: absent]",
+            null
+          ],
+          [
+            "h2",
+            "s-last",
+            "Café",
+            null
+          ]
+        ],
+        "audit": [
+          [
+            "root",
+            0,
+            "leaf",
+            "resolved"
+          ],
+          [
+            "leaf",
+            0,
+            "leaf",
+            "resolved"
+          ],
+          [
+            "leaf",
+            1,
+            "root",
+            "resolved"
+          ],
+          [
+            "sibling",
+            0,
+            "absent",
+            "broken"
+          ]
+        ],
+        "text": "Résumé — 測定\n\nTable of contents\n- Café [root]\n  - Café [a]\n    - Café [b]\n      - 測定 [leaf]\n  - 測定 [sibling]\n- Café [last]\n\n## Café [root]\n向こう [see: leaf]\n\n### Café [a]\n\n#### Café [b]\n- α & β\n- 零\n- 🙂\n\n##### 測定 [leaf]\nSelf [see: leaf]\nBack [see: root]\n\n### 測定 [sibling]\nMissing [missing target: absent]\n\n## Café [last]\n"
+      },
+      "actual": {
+        "parents": [
+          null,
+          "root",
+          "a",
+          "b",
+          "root",
+          null
+        ],
+        "nodes": [
+          [
+            "h2",
+            "s-root",
+            "Café",
+            null
+          ],
+          [
+            "p",
+            null,
+            "向こう",
+            "#s-leaf"
+          ],
+          [
+            "h3",
+            "s-a",
+            "Café",
+            null
+          ],
+          [
+            "h4",
+            "s-b",
+            "Café",
+            null
+          ],
+          [
+            "li",
+            null,
+            "α & β",
+            null
+          ],
+          [
+            "li",
+            null,
+            "零",
+            null
+          ],
+          [
+            "li",
+            null,
+            "🙂",
+            null
+          ],
+          [
+            "h5",
+            "s-leaf",
+            "測定",
+            null
+          ],
+          [
+            "p",
+            null,
+            "Self",
+            "#s-leaf"
+          ],
+          [
+            "p",
+            null,
+            "Back",
+            "#s-root"
+          ],
+          [
+            "h3",
+            "s-sibling",
+            "測定",
+            null
+          ],
+          [
+            "p",
+            null,
+            "Missing [missing target: absent]",
+            null
+          ],
+          [
+            "h2",
+            "s-last",
+            "Café",
+            null
+          ]
+        ],
+        "audit": [
+          [
+            "root",
+            0,
+            "leaf",
+            "resolved"
+          ],
+          [
+            "leaf",
+            0,
+            "leaf",
+            "resolved"
+          ],
+          [
+            "leaf",
+            1,
+            "root",
+            "resolved"
+          ],
+          [
+            "sibling",
+            0,
+            "absent",
+            "broken"
+          ]
+        ],
+        "text": "Résumé — 測定\n\nTable of contents\n- Café [root]\n  - Café [a]\n    - Café [b]\n      - 測定 [leaf]\n  - 測定 [sibling]\n- Café [last]\n\n## Café [root]\n向こう [see: leaf]\n\n### Café [a]\n\n#### Café [b]\n- α & β\n- 零\n- 🙂\n\n##### 測定 [leaf]\nSelf [see: leaf]\nBack [see: root]\n\n### 測定 [sibling]\nMissing [missing target: absent]\n\n## Café [last]\n"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "depth-five",
+      "input": {
+        "title": "Résumé — 測定",
+        "sections": [
+          {
+            "id": "root",
+            "title": "Café",
+            "level": 1,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "向こう",
+                "target": "leaf"
+              }
+            ]
+          },
+          {
+            "id": "a",
+            "title": "Café",
+            "level": 2,
+            "blocks": []
+          },
+          {
+            "id": "b",
+            "title": "Café",
+            "level": 3,
+            "blocks": [
+              {
+                "type": "bullets",
+                "items": [
+                  "α & β",
+                  "零",
+                  "🙂"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "leaf",
+            "title": "測定",
+            "level": 5,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "Self",
+                "target": "leaf"
+              },
+              {
+                "type": "reference",
+                "label": "Back",
+                "target": "root"
+              }
+            ]
+          },
+          {
+            "id": "sibling",
+            "title": "測定",
+            "level": 2,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "Missing",
+                "target": "absent"
+              }
+            ]
+          },
+          {
+            "id": "last",
+            "title": "Café",
+            "level": 1,
+            "blocks": []
+          }
+        ]
+      },
+      "input_sha256": "69cff4a3f04aad876609c994bcaf4dccc4929188f3c3612dbb8d899d0fdf9b92",
+      "expected": "invalid_request",
+      "actual": "invalid_request",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "skip-after-root",
+      "input": {
+        "title": "Résumé — 測定",
+        "sections": [
+          {
+            "id": "root",
+            "title": "Café",
+            "level": 1,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "向こう",
+                "target": "leaf"
+              }
+            ]
+          },
+          {
+            "id": "a",
+            "title": "Café",
+            "level": 3,
+            "blocks": []
+          },
+          {
+            "id": "b",
+            "title": "Café",
+            "level": 3,
+            "blocks": [
+              {
+                "type": "bullets",
+                "items": [
+                  "α & β",
+                  "零",
+                  "🙂"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "leaf",
+            "title": "測定",
+            "level": 4,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "Self",
+                "target": "leaf"
+              },
+              {
+                "type": "reference",
+                "label": "Back",
+                "target": "root"
+              }
+            ]
+          },
+          {
+            "id": "sibling",
+            "title": "測定",
+            "level": 2,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "Missing",
+                "target": "absent"
+              }
+            ]
+          },
+          {
+            "id": "last",
+            "title": "Café",
+            "level": 1,
+            "blocks": []
+          }
+        ]
+      },
+      "input_sha256": "a02882ca0be374205ec41aedf7e683359c7488005bbd9a96bbc68592304f427c",
+      "expected": "invalid_request",
+      "actual": "invalid_request",
+      "status": "EXPECTED_REFUSAL"
+    },
+    {
+      "id": "duplicate-anchor-distinct-title",
+      "input": {
+        "title": "Résumé — 測定",
+        "sections": [
+          {
+            "id": "root",
+            "title": "Café",
+            "level": 1,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "向こう",
+                "target": "leaf"
+              }
+            ]
+          },
+          {
+            "id": "a",
+            "title": "Café",
+            "level": 2,
+            "blocks": []
+          },
+          {
+            "id": "b",
+            "title": "Café",
+            "level": 3,
+            "blocks": [
+              {
+                "type": "bullets",
+                "items": [
+                  "α & β",
+                  "零",
+                  "🙂"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "leaf",
+            "title": "測定",
+            "level": 4,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "Self",
+                "target": "leaf"
+              },
+              {
+                "type": "reference",
+                "label": "Back",
+                "target": "root"
+              }
+            ]
+          },
+          {
+            "id": "sibling",
+            "title": "測定",
+            "level": 2,
+            "blocks": [
+              {
+                "type": "reference",
+                "label": "Missing",
+                "target": "absent"
+              }
+            ]
+          },
+          {
+            "id": "root",
+            "title": "Café",
+            "level": 1,
+            "blocks": []
+          }
+        ]
+      },
+      "input_sha256": "e5e1eec1f552c8460b979ec570d006820178891a60261c200b3480127b79f8bd",
+      "expected": "invalid_request",
+      "actual": "invalid_request",
+      "status": "EXPECTED_REFUSAL"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "positive": 1,
+    "refusals": 3
+  },
+  "negative_control": "Altered expected sibling parent detected",
+  "not_run": [
+    "browser or screen-reader",
+    "native deployment",
+    "physical print"
+  ]
+}
