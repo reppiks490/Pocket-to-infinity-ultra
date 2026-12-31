@@ -1,0 +1,14 @@
+.........F
+======================================================================
+FAIL: test_transport_narrower_bound (__main__.SliceA.test_transport_narrower_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-a-20261231/portable_lattice/l20/compositional-acceptance-v1/test_slice_a.py", line 53, in test_transport_narrower_bound
+    p=call(q);self.assertEqual(p.returncode,2);self.assertFalse(p.stdout);self.assertIn(b"TRANSPORT_DOMAIN_REFUSAL",p.stderr)
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'TRANSPORT_DOMAIN_REFUSAL' not found in b'{"error":"INVALID_INPUT"}\n'
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.288s
+
+FAILED (failures=1)
