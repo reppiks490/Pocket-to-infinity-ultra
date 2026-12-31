@@ -169,11 +169,24 @@ def fetch(path, auth):
             print(json.dumps({"error_code": "CREDENTIAL_UNAVAILABLE"}))
             sys.exit(1)
         try:
-            host_headers = [value for mapping in (req.headers, req.unredirected_hdrs)
-                            for key, value in mapping.items() if key.casefold() == "host"]
-            changed = (target() != expected_target or any(
-                not isinstance(value, str) or value.lower() != expected_target[2].lower()
-                for value in host_headers))
+            # The broker may add its own credential headers, not modify
+            # response negotiation or turn the read into a framed/ranged request.
+            # Examine both urllib header stores before their merge can hide
+            # duplicate declarations.
+            def values(name):
+                return [value for mapping in (req.headers, req.unredirected_hdrs)
+                        for key, value in mapping.items() if key.casefold() == name]
+            def exact_value(name, expected):
+                found = values(name)
+                return len(found) == 1 and type(found[0]) is str and found[0] == expected
+            host_headers = values("host")
+            changed = (target() != expected_target or len(host_headers) > 1
+                       or any(type(value) is not str or value.lower() != expected_target[2].lower()
+                              for value in host_headers)
+                       or not exact_value("accept", "application/json")
+                       or not exact_value("accept-encoding", "identity")
+                       or any(values(name) for name in
+                              ("content-length", "transfer-encoding", "range", "if-range")))
         except Exception:
             changed = True
         if changed:
