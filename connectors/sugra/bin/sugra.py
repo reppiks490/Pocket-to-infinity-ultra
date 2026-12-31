@@ -142,8 +142,11 @@ def fetch(path, auth):
         payload = None
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
             verify_response_identity(r, BASE + path)
-            payload = encode_response(read_json_response(r))
+            candidate = encode_response(read_json_response(r))
             verify_response_identity(r, BASE + path)
+            # A context manager may suppress an exception from the final
+            # identity check. Only commit the output after that check passes.
+            payload = candidate
         if payload is None:
             raise ValueError("missing response")
     except urllib.error.HTTPError as e:
