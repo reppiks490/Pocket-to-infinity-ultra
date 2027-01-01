@@ -24,7 +24,7 @@ class JointNumericBounds(unittest.TestCase):
                             self.assertEqual(pocket.joint_numeric_overlap_bounds(n,a,m,v,(l,h)),(min(x[0] for x in extrema),max(x[1] for x in extrema)))
     def test_operator_summary_combines_only_verified_marginals(self):
         x=self.evidence();r=x['registry'];r.update(record_ids_above_numeric_lookup=2,numeric_lookup_max_ascii_digits=18,classes={'declared_active':3,'metadata_only':1},metadata_invalid_rows=1)
-        self.assertIn('Active matched metadata-valid IDs within numeric grammar: 0–2 (aggregate bounds only)',self.render(x))
+        self.assertIn('Active matched metadata-valid IDs within numeric grammar: 1–2 (aggregate bounds only)',self.render(x))
         del r['record_ids_above_numeric_lookup']
         self.assertIn('Active matched metadata-valid IDs within numeric grammar: unknown',self.render(x))
     def test_invalid_range_or_type_refuses(self):

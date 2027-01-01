@@ -269,29 +269,34 @@ def matched_numeric_bounds(distinct,above,matched):
     return max(0,matched-above),min(matched,distinct-above)
 
 
-def active_overlap_bounds(rows,active,matched,metadata_valid):
+def active_overlap_bounds(rows,active,matched,metadata_valid,*,inspected_paths=0):
     """Tight three-set intersection bounds from aggregate cardinalities only."""
     if not all(type(v) is int and 0<=v<2**63 for v in (rows,active,matched,metadata_valid)):
         return None
     if max(active,matched,metadata_valid)>rows:
         return None
-    return max(0,active+matched+metadata_valid-2*rows),min(active,matched,metadata_valid)
+    upper=min(active,matched,metadata_valid)
+    if type(inspected_paths) is not int or not 0<=inspected_paths<=upper:
+        return None
+    # Every distinct inspected smoke path was supported by at least one
+    # matched, active, metadata-valid row. Paths are not execution receipts.
+    return max(inspected_paths,active+matched+metadata_valid-2*rows),upper
 
 
-def joint_numeric_overlap_bounds(rows,active,matched,metadata_valid,numeric_bounds):
+def joint_numeric_overlap_bounds(rows,active,matched,metadata_valid,numeric_bounds,*,inspected_paths=0):
     """Tight bounds for active ∩ metadata-valid ∩ numeric matched subset.
 
     The numeric subset lies within the exact matched rows; its cardinality
     may vary within the catalog-side interval. No claim of route resolution.
     """
-    if active_overlap_bounds(rows,active,matched,metadata_valid) is None:
+    if active_overlap_bounds(rows,active,matched,metadata_valid,inspected_paths=inspected_paths) is None:
         return None
     if (type(numeric_bounds) is not tuple or len(numeric_bounds)!=2 or
             not all(type(x) is int for x in numeric_bounds)):
         return None
     low,high=numeric_bounds
     if not 0<=low<=high<=matched:return None
-    return max(0,active+metadata_valid+low-2*rows),min(active,metadata_valid,high)
+    return max(0,active+metadata_valid+low-2*rows,inspected_paths-(matched-low)),min(active,metadata_valid,high)
 
 
 def main():
@@ -430,29 +435,31 @@ def main():
             class_checked=(type(classes) is dict and count_ok(row_count)
                            and all(type(k) is str and k in known_classes and count_ok(n)
                                    for k,n in classes.items()) and sum(classes.values())==row_count)
-            overlap=(active_overlap_bounds(row_count,classes.get("declared_active",0),matched,row_count-malformed)
+            # Current inventory is inspection-only and emits integer zero
+            # dispatches. An explicit contradictory value cannot support
+            # that claim; legacy omission remains accepted.
+            dispatch_consistent=("dispatched" not in registry or
+                                 (type(registry["dispatched"]) is int and registry["dispatched"]==0))
+            inspection_checked = (identity_checked and dispatch_consistent and type(paths) is int and 0 <= paths <= matched
+                    and ("metadata_invalid_rows" not in registry or
+                         (metadata_checked and paths <= row_count - malformed))
+                    and ("classes" not in registry or
+                         (class_checked and paths <= classes.get("declared_active",0))))
+            inspected_paths=paths if inspection_checked else 0
+            overlap=(active_overlap_bounds(row_count,classes.get("declared_active",0),matched,row_count-malformed,inspected_paths=inspected_paths)
                      if class_checked and identity_checked and metadata_checked else None)
             if overlap is None:
                 print("Active matched metadata-valid rows: unknown")
             else:
                 print(f"Active matched metadata-valid rows: {overlap[0]}–{overlap[1]} (aggregate bounds only)")
             joint=(joint_numeric_overlap_bounds(row_count,classes.get("declared_active",0),matched,
-                                                 row_count-malformed,bounds)
+                                                 row_count-malformed,bounds,inspected_paths=inspected_paths)
                    if overlap is not None and bounds is not None else None)
             if joint is None:
                 print("Active matched metadata-valid IDs within numeric grammar: unknown")
             else:
                 print(f"Active matched metadata-valid IDs within numeric grammar: {joint[0]}–{joint[1]} (aggregate bounds only)")
-            # Current inventory is inspection-only and emits integer zero
-            # dispatches. An explicit contradictory value cannot support
-            # that claim; legacy omission remains accepted.
-            dispatch_consistent=("dispatched" not in registry or
-                                 (type(registry["dispatched"]) is int and registry["dispatched"]==0))
-            if (identity_checked and dispatch_consistent and type(paths) is int and 0 <= paths <= matched
-                    and ("metadata_invalid_rows" not in registry or
-                         (metadata_checked and paths <= row_count - malformed))
-                    and ("classes" not in registry or
-                         (class_checked and paths <= classes.get("declared_active",0)))):
+            if inspection_checked:
                 print(f"Matched smoke paths: {paths} (inspection only)")
             else:
                 print("Matched smoke paths: unknown")

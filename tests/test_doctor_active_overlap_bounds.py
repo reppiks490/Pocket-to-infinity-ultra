@@ -24,7 +24,7 @@ class ActiveOverlapBounds(unittest.TestCase):
         registry=r["registry"]
         registry.update(rows=4,identity_matched_rows=3,identity_unmatched_or_ambiguous_rows=1,
                         metadata_invalid_rows=1,classes={"declared_active":3,"metadata_only":1})
-        self.assertIn("Active matched metadata-valid rows: 1–3 (aggregate bounds only)",self.render(r))
+        self.assertIn("Active matched metadata-valid rows: 3–3 (aggregate bounds only)",self.render(r))
         del registry["classes"]
         self.assertIn("Active matched metadata-valid rows: unknown",self.render(r))
     def test_bad_inputs_not_coerced(self):
