@@ -1,0 +1,104 @@
+{
+  "after": {
+    "bridges": [
+      {
+        "bid": "B3",
+        "id": 3,
+        "target": 0
+      },
+      {
+        "bid": "B2",
+        "id": 2,
+        "target": 1
+      },
+      {
+        "bid": "B3",
+        "id": 3,
+        "target": 0
+      }
+    ],
+    "children": [
+      {
+        "cid": "A",
+        "fk": 3
+      },
+      {
+        "cid": "B",
+        "fk": 2
+      },
+      {
+        "cid": "added",
+        "fk": 3
+      }
+    ],
+    "parents": [
+      {
+        "pk": 0,
+        "tid": false
+      },
+      {
+        "pk": 1,
+        "tid": 0
+      }
+    ]
+  },
+  "before": {
+    "bridges": [
+      {
+        "bid": "B1",
+        "id": 1,
+        "target": 0
+      },
+      {
+        "bid": "B2",
+        "id": 2,
+        "target": 0
+      }
+    ],
+    "children": [
+      {
+        "cid": "A",
+        "fk": 1
+      },
+      {
+        "cid": "B",
+        "fk": 2
+      },
+      {
+        "cid": "removed",
+        "fk": 1
+      }
+    ],
+    "parents": [
+      {
+        "pk": 0,
+        "tid": false
+      },
+      {
+        "pk": 1,
+        "tid": 0
+      }
+    ]
+  },
+  "bridge_identity_keys": [
+    "bid"
+  ],
+  "bridge_keys": [
+    "id"
+  ],
+  "bridge_parent_keys": [
+    "target"
+  ],
+  "child_identity_keys": [
+    "cid"
+  ],
+  "child_keys": [
+    "fk"
+  ],
+  "parent_keys": [
+    "pk"
+  ],
+  "terminal_identity_keys": [
+    "tid"
+  ]
+}
