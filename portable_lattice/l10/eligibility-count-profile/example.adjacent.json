@@ -1,0 +1,101 @@
+{
+  "joint_request": {
+    "coupled_request": {
+      "roster_ids": [
+        "synthetic-fixed-a",
+        "synthetic-fixed-b",
+        "synthetic-a",
+        "synthetic-b"
+      ],
+      "shared_unknown_ids": [
+        "synthetic-a",
+        "synthetic-b"
+      ],
+      "waves": [
+        {
+          "records": [
+            {
+              "eligibility": "eligible",
+              "id": "synthetic-fixed-a",
+              "invited": true,
+              "response_status": "complete"
+            },
+            {
+              "eligibility": "eligible",
+              "id": "synthetic-fixed-b",
+              "invited": true,
+              "response_status": "none"
+            },
+            {
+              "eligibility": "unknown",
+              "id": "synthetic-a",
+              "invited": true,
+              "response_status": "complete"
+            },
+            {
+              "eligibility": "unknown",
+              "id": "synthetic-b",
+              "invited": false,
+              "response_status": "none"
+            }
+          ],
+          "wave_id": "before"
+        },
+        {
+          "records": [
+            {
+              "eligibility": "eligible",
+              "id": "synthetic-fixed-a",
+              "invited": true,
+              "response_status": "complete"
+            },
+            {
+              "eligibility": "eligible",
+              "id": "synthetic-fixed-b",
+              "invited": true,
+              "response_status": "none"
+            },
+            {
+              "eligibility": "unknown",
+              "id": "synthetic-a",
+              "invited": true,
+              "response_status": "complete"
+            },
+            {
+              "eligibility": "unknown",
+              "id": "synthetic-b",
+              "invited": false,
+              "response_status": "none"
+            }
+          ],
+          "wave_id": "after"
+        }
+      ]
+    },
+    "metrics": [
+      {
+        "constraints": [
+          {
+            "op": "==",
+            "target": "before_rate",
+            "value": "1/2"
+          }
+        ],
+        "metric": "invited_eligible_complete",
+        "receipt_sha256": "6bc3b2836a01fe8c629d6b373cfe0b0c077b315d288cd17ce4a0aa4d8934872b"
+      },
+      {
+        "constraints": [
+          {
+            "op": ">=",
+            "target": "after_rate",
+            "value": "0"
+          }
+        ],
+        "metric": "eligible_nonexcluded_recorded_response",
+        "receipt_sha256": "03fe62f95690ea2b6dcc5de9d03e919912316b1334e3bd1c1892a104f8b7e6b2"
+      }
+    ]
+  },
+  "joint_stdout_sha256": "40d2d2a78d4d626f0e9dc5b87b214d8b36e2cf227799a932b4458aed0352fddc"
+}
