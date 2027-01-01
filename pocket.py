@@ -174,6 +174,11 @@ def strict_bridge_json(data):
 
 
 MAX_BRIDGE_JSON_NODES = 50_000
+MAX_BRIDGE_TEXT_BYTES = core.LIMIT
+
+
+class BridgeTextBudget(ValueError):
+    pass
 
 
 def validate_bridge_data(value, depth=0):
@@ -182,6 +187,16 @@ def validate_bridge_data(value, depth=0):
     # this does not claim a bound on json.loads allocation.
     pending=[(value,depth)]
     seen=0
+    text_bytes=0
+    def check_text(text):
+        nonlocal text_bytes
+        if len(text)>MAX_BRIDGE_TEXT_BYTES-text_bytes:
+            raise BridgeTextBudget("request scalar text budget")
+        # Encode small slices, not a potentially oversized caller-owned string.
+        for start in range(0,len(text),16384):
+            text_bytes+=len(text[start:start+16384].encode("utf-8",errors="strict"))
+            if text_bytes>MAX_BRIDGE_TEXT_BYTES:
+                raise BridgeTextBudget("request scalar text budget")
     while pending:
         item,level=pending.pop()
         seen+=1
@@ -193,7 +208,7 @@ def validate_bridge_data(value, depth=0):
             for key,child in item.items():
                 if type(key) is not str:
                     raise ValueError("request key")
-                key.encode("utf-8",errors="strict")
+                check_text(key)
                 seen+=1
                 pending.append((child,level+1))
         elif type(item) is list:
@@ -201,7 +216,7 @@ def validate_bridge_data(value, depth=0):
                 raise ValueError("request node budget")
             pending.extend((child,level+1) for child in item)
         elif type(item) is str:
-            item.encode("utf-8",errors="strict")
+            check_text(item)
         elif type(item) not in (int,float,bool,type(None)):
             raise ValueError("request type")
 
@@ -244,6 +259,8 @@ def mcp_call(tool, arguments):
     try:
         validate_bridge_data(msgs)
         data = "".join(json.dumps(m, allow_nan=False) + "\n" for m in msgs).encode("utf-8")
+    except BridgeTextBudget:
+        raise Refusal("INPUT_LIMIT", "Bridge scalar text budget exceeded.") from None
     except (ValueError, TypeError, OverflowError, RecursionError):
         raise Refusal("INPUT_INVALID", "Bridge request must be finite serializable JSON.") from None
     if len(data) > core.LIMIT:
