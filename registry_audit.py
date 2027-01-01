@@ -259,7 +259,15 @@ def audit(filename):
                     f"SELECT count(*) FROM (SELECT CAST(name AS BLOB) FROM {table} "
                     f"WHERE {VALID} AND valid_identity(name){scope} "
                     f"GROUP BY CAST(name AS BLOB) HAVING count(DISTINCT idx)>1)").fetchone()[0]
-            name_selector = {"scope":"exact_stored_names_vs_decimal_cli_selector_grammar",
+            # Invocation lookup counts all valid base record names, not just
+            # bound records. Separate reference collisions from invoke-table
+            # ambiguity (exact bytes, regardless of declared collation).
+            name_resolution["invoke_names_with_base_collision"] = db.execute(
+                "WITH base AS (SELECT CAST(name AS BLOB) n FROM records WHERE " + VALID +
+                " AND valid_identity(name) GROUP BY CAST(name AS BLOB) HAVING count(DISTINCT idx)>1), "
+                "inv AS (SELECT DISTINCT CAST(name AS BLOB) n FROM invoke_registry WHERE " + VALID +
+                " AND valid_identity(name)) SELECT count(*) FROM base JOIN inv USING(n)").fetchone()[0]
+            name_selector = {"scope":"exact_stored_names_vs_cli_selector_grammar",
                              "target_id_resolution_verified":False}
             for table,label in (("records","record"),("invoke_registry","invoke")):
                 numeric,rejected=db.execute(
@@ -268,7 +276,12 @@ def audit(filename):
                         FROM {table} WHERE {VALID}""").fetchone()
                 name_selector[label+"_decimal_names_as_numeric_ids"]=numeric
                 name_selector[label+"_decimal_names_rejected"]=rejected
-            name_selector["status"]="limited" if any(v for k,v in name_selector.items() if k.endswith(("_numeric_ids","_rejected"))) else "within_decimal_grammar"
+                # CLI get and invoke reserve the literal, case-sensitive
+                # ultra. prefix for the local surface before catalog lookup.
+                name_selector[label+"_reserved_local_namespace_names"]=db.execute(
+                    f"SELECT count(DISTINCT CAST(name AS BLOB)) FROM {table} WHERE {VALID} "
+                    "AND valid_identity(name) AND substr(name,1,6) COLLATE BINARY='ultra.'").fetchone()[0]
+            name_selector["status"]="limited" if any(v for k,v in name_selector.items() if k.endswith(("_numeric_ids","_rejected","_reserved_local_namespace_names"))) else "within_decimal_grammar"
         measured = digest_snapshot(path, before)
         require(snapshot(path) == before, "snapshot changed during audit")
         issues = counts["records"]["rows"] == 0 or any(row.get(k,0) for row in counts.values()
