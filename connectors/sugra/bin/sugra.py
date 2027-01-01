@@ -375,7 +375,9 @@ def fetch(path, auth):
         print(json.dumps({"error_code": "REDIRECT_REFUSED" if opening_transport else "INVALID_RESPONSE"}))
         sys.exit(1)
     except (urllib.error.URLError, OSError):
-        print(json.dumps({"error_code": "TRANSPORT_UNAVAILABLE"}))
+        # A decode, context cleanup, or preparation failure does not
+        # establish that the transport open failed.
+        print(json.dumps({"error_code": "TRANSPORT_UNAVAILABLE" if opening_transport else "INVALID_RESPONSE"}))
         sys.exit(1)
     except PayloadLimit:
         print(json.dumps({"error_code": "OUTPUT_LIMIT", "detail": "Request a smaller result."}))
