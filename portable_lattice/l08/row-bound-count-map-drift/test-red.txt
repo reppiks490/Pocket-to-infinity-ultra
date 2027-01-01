@@ -1,0 +1,28 @@
+F
+======================================================================
+FAIL: test_endpoint_wrong_valid (__main__.Test.test_endpoint_wrong_valid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace-fixture>", line 26, in test_endpoint_wrong_valid
+    q=basic();r=self.good(q);self.assertTrue(r['drift_verified']);self.assertEqual([x['net_endpoint_change'] for x in r['targets']],[0,0]);self.assertEqual([x['interaction'] for x in r['targets']],[2,-2])
+                ^^^^^^^^^^^^
+  File "<workspace-fixture>", line 22, in good
+    r=call(CLI,q);self.assertEqual((r.returncode,r.stderr),(0,b''));self.assertNotIn(b'secret-',r.stdout);return json.loads(r.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"<python-runtime> chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'<python-runtime> ca'
+-  b"n't open file '<workspace-fixture>"
+-  b"101/portable_lattice/l08/row-bound-count-map-drift/row_bound_drift.py': [Err"
+-  b'no 2] No such file or directory\n')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.325s
+
+FAILED (failures=1)
