@@ -173,24 +173,37 @@ def strict_bridge_json(data):
     return value
 
 
+MAX_BRIDGE_JSON_NODES = 50_000
+
+
 def validate_bridge_data(value, depth=0):
-    # The Python JSON encoder coerces non-string keys and tuples. Reject
-    # that before serialization so transmitted identity equals the caller's.
-    if depth > 100:
-        raise ValueError("request depth")
-    if type(value) is dict:
-        for key, child in value.items():
-            if type(key) is not str:
-                raise ValueError("request key")
-            key.encode("utf-8", errors="strict")
-            validate_bridge_data(child, depth+1)
-    elif type(value) is list:
-        for child in value:
-            validate_bridge_data(child, depth+1)
-    elif type(value) is str:
-        value.encode("utf-8", errors="strict")
-    elif type(value) not in (int, float, bool, type(None)):
-        raise ValueError("request type")
+    # Bound caller-owned traversal before serialization and parsed response
+    # traversal before publication. Raw receive bytes are separately capped;
+    # this does not claim a bound on json.loads allocation.
+    pending=[(value,depth)]
+    seen=0
+    while pending:
+        item,level=pending.pop()
+        seen+=1
+        if level>100 or seen>MAX_BRIDGE_JSON_NODES:
+            raise ValueError("request depth or node budget")
+        if type(item) is dict:
+            if seen+len(pending)+2*len(item)>MAX_BRIDGE_JSON_NODES:
+                raise ValueError("request node budget")
+            for key,child in item.items():
+                if type(key) is not str:
+                    raise ValueError("request key")
+                key.encode("utf-8",errors="strict")
+                seen+=1
+                pending.append((child,level+1))
+        elif type(item) is list:
+            if seen+len(pending)+len(item)>MAX_BRIDGE_JSON_NODES:
+                raise ValueError("request node budget")
+            pending.extend((child,level+1) for child in item)
+        elif type(item) is str:
+            item.encode("utf-8",errors="strict")
+        elif type(item) not in (int,float,bool,type(None)):
+            raise ValueError("request type")
 
 
 def bridge_protocol_label(value):
