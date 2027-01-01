@@ -479,7 +479,11 @@ def mcp_call(tool, arguments):
         p = bounded_bridge([sys.executable, "-I", "-B", str(path)], APP, env, data)
     # Keep the receive boundary independently accountable even if the
     # transport adapter returns a malformed completion or violates its cap.
-    if type(p.returncode) is not int or type(p.stdout) is not bytes:
+    if (type(p) is not subprocess.CompletedProcess or type(getattr(p,"returncode",None)) is not int
+            or type(getattr(p,"stdout",None)) is not bytes or type(getattr(p,"stderr",None)) is not bytes
+            or p.stderr!=b""):
+        # The bounded adapter always redacts stderr; a different completion
+        # shape cannot attest to that boundary. Never expose its contents.
         raise Refusal("INVALID_RESPONSE","Bridge completion has an invalid receipt shape.",4)
     if p.returncode:
         raise Refusal("BRIDGE_FAILED", "No unique successful bridge reply.", 4)
@@ -533,6 +537,12 @@ def mcp_call(tool, arguments):
                          or not bridge_protocol_label(info.get("version"))))
                     or ("instructions" in negotiation and type(negotiation["instructions"]) is not str)):
                 raise Refusal("BRIDGE_FAILED","Bridge initialization metadata is malformed.",4)
+            capabilities=negotiation.get("capabilities",{})
+            if "tools" in capabilities:
+                tools=capabilities["tools"]
+                if (type(tools) is not dict or
+                        ("listChanged" in tools and type(tools["listChanged"]) is not bool)):
+                    raise Refusal("BRIDGE_FAILED","Bridge tool capability metadata is malformed.",4)
             initialized = True
         else:
             if replies or "error" in msg:
