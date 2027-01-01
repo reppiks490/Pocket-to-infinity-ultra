@@ -56,7 +56,7 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
         raise Refusal("INPUT_INVALID", "Invalid bridge bounds or request bytes.")
     deadline = time.monotonic() + timeout
     stdout = bytearray()
-    total = sent = 0
+    total = sent = stdout_newlines = 0
     # Obtain the pipe selector before launching a child; setup failure must
     # not leave an unbounded subprocess context waiting for exit.
     try:
@@ -117,6 +117,10 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
                         if total > limit:
                             raise Refusal("OUTPUT_LIMIT", "Pocket bridge output exceeds the byte limit.", 4)
                         if key.data == "stdout":
+                            stdout_newlines+=block.count(b"\n")
+                            frames=stdout_newlines+int(not block.endswith(b"\n"))
+                            if frames>MAX_BRIDGE_FRAMES:
+                                raise Refusal("OUTPUT_LIMIT", "Pocket bridge output exceeds the frame limit.", 4)
                             stdout.extend(block)
             # Completion must be observed within the same absolute deadline,
             # even if all pipes closed and wait can return immediately.
