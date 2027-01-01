@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exact reference-pair tolerance</title><style>body{font:16px system-ui,sans-serif;background:#f4f7fb;color:#172b4d;margin:0}main{max-width:72rem;margin:auto;padding:1rem}section{background:#fff;border:1px solid #c6cfdb;border-radius:.6rem;padding:1rem;margin:1rem 0}h1,h2{line-height:1.25}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;padding:.5rem;overflow-wrap:anywhere;vertical-align:top;border-bottom:1px solid #66758a}th{background:#e9eff8}caption{text-align:left;font-weight:bold;padding:.5rem 0}.unavailable{color:#70411b}.known{color:#0d603e}@media(max-width:600px){main{padding:.5rem}section{padding:.6rem}th,td{padding:.2rem;font-size:.85rem}}</style><main><h1>Exact reference-pair tolerance</h1><p>Authoritative exact decisions are shown separately from the counterfactual rounded-display comparison. Supplied tolerances remain unchanged. Missing pairs stay unavailable.</p>
+<section><h2>Coverage and exact decisions</h2><table><caption>Coverage and exact decisions</caption><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><td>pairs</td><td>9</td></tr>
+<tr><td>absolute</td><td>1/100</td></tr>
+<tr><td>relative</td><td>0</td></tr>
+<tr><td>places</td><td>1</td></tr>
+<tr><td>mode</td><td>half_even</td></tr>
+<tr><td>observed_pairs</td><td>5</td></tr>
+<tr><td>coverage</td><td>5/9</td></tr>
+<tr><td>complete</td><td>False</td></tr>
+<tr><td>observed_passed</td><td>3</td></tr>
+<tr><td>observed_failed</td><td>2</td></tr>
+<tr><td>observed_pass_fraction</td><td>3/5</td></tr>
+<tr><td>observed_max_abs_error</td><td>1/10</td></tr>
+<tr><td>observed_display_passed</td><td>2</td></tr>
+<tr><td>apparent_false_pass</td><td>1</td></tr>
+<tr><td>apparent_false_fail</td><td>2</td></tr>
+<tr><td>full_passed</td><td><span class="unavailable">Unavailable</span></td></tr>
+<tr><td>full_failed</td><td><span class="unavailable">Unavailable</span></td></tr>
+<tr><td>full_display_passed</td><td><span class="unavailable">Unavailable</span></td></tr>
+<tr><td>full_max_abs_error</td><td><span class="unavailable">Unavailable</span></td></tr>
+</tbody></table></section>
+<section><h2>Observation states</h2><table><caption>Observation states</caption><thead><tr><th scope="col">Field</th><th scope="col">State</th><th scope="col">Count</th></tr></thead><tbody>
+<tr><td>reference</td><td>absent</td><td>1</td></tr>
+<tr><td>reference</td><td>null</td><td>1</td></tr>
+<tr><td>reference</td><td>blank</td><td>1</td></tr>
+<tr><td>reference</td><td>invalid</td><td>0</td></tr>
+<tr><td>reference</td><td>observed</td><td>6</td></tr>
+<tr><td>candidate</td><td>absent</td><td>1</td></tr>
+<tr><td>candidate</td><td>null</td><td>0</td></tr>
+<tr><td>candidate</td><td>blank</td><td>0</td></tr>
+<tr><td>candidate</td><td>invalid</td><td>2</td></tr>
+<tr><td>candidate</td><td>observed</td><td>6</td></tr>
+</tbody></table></section>
+<section><h2>Authoritative exact comparison</h2><table><caption>Authoritative exact comparison</caption><thead><tr><th scope="col">Index</th><th scope="col">Reference</th><th scope="col">Candidate</th><th scope="col">Exact limit</th><th scope="col">Exact margin</th><th scope="col">Exact pass</th></tr></thead><tbody>
+<tr><td>0</td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td></tr>
+<tr><td>1</td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td></tr>
+<tr><td>2</td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td></tr>
+<tr><td>3</td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td></tr>
+<tr><td>4</td><td>0</td><td>0</td><td>1/100</td><td>1/100</td><td>True</td></tr>
+<tr><td>5</td><td>0</td><td>10000000001/1000000000000</td><td>1/100</td><td>-1/1000000000000</td><td>False</td></tr>
+<tr><td>6</td><td>49/1000</td><td>51/1000</td><td>1/100</td><td>1/125</td><td>True</td></tr>
+<tr><td>7</td><td>-49/1000</td><td>-51/1000</td><td>1/100</td><td>1/125</td><td>True</td></tr>
+<tr><td>8</td><td>100</td><td>1001/10</td><td>1/100</td><td>-9/100</td><td>False</td></tr>
+</tbody></table></section>
+<section><h2>Counterfactual displayed comparison</h2><table><caption>Counterfactual displayed comparison</caption><thead><tr><th scope="col">Index</th><th scope="col">Displayed reference</th><th scope="col">Displayed candidate</th><th scope="col">Display limit</th><th scope="col">Display pass</th><th scope="col">Decision effect</th></tr></thead><tbody>
+<tr><td>0</td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td></tr>
+<tr><td>1</td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td></tr>
+<tr><td>2</td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td></tr>
+<tr><td>3</td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td><td><span class="unavailable">Unavailable</span></td></tr>
+<tr><td>4</td><td>0.0</td><td>0.0</td><td>1/100</td><td>True</td><td>unchanged</td></tr>
+<tr><td>5</td><td>0.0</td><td>0.0</td><td>1/100</td><td>True</td><td>apparent_false_pass</td></tr>
+<tr><td>6</td><td>0.0</td><td>0.1</td><td>1/100</td><td>False</td><td>apparent_false_fail</td></tr>
+<tr><td>7</td><td>0.0</td><td>-0.1</td><td>1/100</td><td>False</td><td>apparent_false_fail</td></tr>
+<tr><td>8</td><td>100.0</td><td>100.1</td><td>1/100</td><td>False</td><td>unchanged</td></tr>
+</tbody></table></section>
+<section><h2>Literal inputs and states</h2><table><caption>Literal inputs and states</caption><thead><tr><th scope="col">Index</th><th scope="col">Reference present</th><th scope="col">Reference raw JSON</th><th scope="col">Reference state</th><th scope="col">Candidate present</th><th scope="col">Candidate raw JSON</th><th scope="col">Candidate state</th></tr></thead><tbody>
+<tr><td>0</td><td>False</td><td>null</td><td>absent</td><td>False</td><td>null</td><td>absent</td></tr>
+<tr><td>1</td><td>True</td><td>null</td><td>null</td><td>True</td><td>&quot;0&quot;</td><td>observed</td></tr>
+<tr><td>2</td><td>True</td><td>&quot; &quot;</td><td>blank</td><td>True</td><td>false</td><td>invalid</td></tr>
+<tr><td>3</td><td>True</td><td>&quot;0&quot;</td><td>observed</td><td>True</td><td>&quot;bad&quot;</td><td>invalid</td></tr>
+<tr><td>4</td><td>True</td><td>&quot;0&quot;</td><td>observed</td><td>True</td><td>&quot;0&quot;</td><td>observed</td></tr>
+<tr><td>5</td><td>True</td><td>&quot;0&quot;</td><td>observed</td><td>True</td><td>&quot;0.010000000001&quot;</td><td>observed</td></tr>
+<tr><td>6</td><td>True</td><td>&quot;0.049&quot;</td><td>observed</td><td>True</td><td>&quot;0.051&quot;</td><td>observed</td></tr>
+<tr><td>7</td><td>True</td><td>&quot;-0.049&quot;</td><td>observed</td><td>True</td><td>&quot;-0.051&quot;</td><td>observed</td></tr>
+<tr><td>8</td><td>True</td><td>&quot;100&quot;</td><td>observed</td><td>True</td><td>&quot;100.1&quot;</td><td>observed</td></tr>
+</tbody></table></section>
+<p>Exact supplied abstract pair decisions only where both fields observed; counterfactual display comparison does not change exact decision. No imputation, full totals unavailable when incomplete. No inferred tolerance, safety-critical, physical or financial interpretation.</p></main></html>
