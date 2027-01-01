@@ -162,3 +162,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v49 — inert sparse rounded-label CSV
 114 fixed local methods; all 113 prior descriptors preserved. Generates canonical typed JSON CSV of supplied abstract label evidence, up to 80 data rows and 15 columns, preserving absent, null, blank, invalid and observed states. Generated-only exact typed readback and SHA-256, bounded output. Candidate #1047, review #1174, clean baseline #1183. All 49 transport suites and 147 source tests passed, 798 positive and 841 expected refusals. No arbitrary import, Office execution, actual value inference, installation or deployment.
+
+## Native v50 — exact interval sum and abstract piecewise-linear equality
+116 fixed local methods; all 114 prior descriptors preserved. Independent open/closed interval sums and target membership, plus exact point and plateau equality sets of supplied scalar nodes. Candidate PRs #1132/#1114, reviews #1206/#1234, clean baseline #1212. All 50 transport suites and 157 source tests passed, 814 positive and 873 expected refusals. No inferred actual values, external host activation, installation or deployment.
