@@ -1,0 +1,2 @@
+# Exact forward difference table
+Supply 2–64 exact rational values indexed at equally spaced abstract positions and order 1–8, strictly below value count. Each new level uses next minus previous. Output retains full exact level values, counts and constant flag (a singleton is trivially constant). No derivative, forecasting, physical interpretation, extrapolation, or trading use is implied. Python standard library only. Run python3 -B differences.py <example.json; tests python3 -B -m unittest -v.
