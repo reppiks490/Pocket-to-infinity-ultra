@@ -225,6 +225,41 @@ def name_resolution_transition(before,after):
     return {"distinct_names_in_either_stage":len(distinct),"matrix":matrix}
 
 
+DECIMAL_SELECTOR_CLASSES=("absent","literal","decimal_rejected","numeric_same_id",
+                          "numeric_other_missing","numeric_other_existing")
+
+
+def decimal_selector_observation(records,idx):
+    if idx not in records:return "absent",None
+    name=records[idx][1]
+    if not name.isdecimal():return "literal",None
+    if not name.isascii() or len(name)>18:return "decimal_rejected",None
+    target=int(name)
+    if target==idx:return "numeric_same_id",target
+    return ("numeric_other_existing" if target in records else "numeric_other_missing"),target
+
+
+def decimal_selector_transition(before,after):
+    """Only numeric-looking source slots observed in either stage.
+
+    A target is a stored record slot, not a verified invocation. Stable
+    spelling can begin referring to another slot or see its identity change.
+    """
+    ids={idx for idx,(_,name) in before.items() if name.isdecimal()}
+    ids.update(idx for idx,(_,name) in after.items() if name.isdecimal())
+    matrix={a:dict.fromkeys(DECIMAL_SELECTOR_CLASSES,0) for a in DECIMAL_SELECTOR_CLASSES}
+    changed=0
+    for idx in ids:
+        a,at=decimal_selector_observation(before,idx);b,bt=decimal_selector_observation(after,idx)
+        matrix[a][b]+=1
+        if (a==b=="numeric_other_existing" and at==bt and
+                before[idx][1]==after[idx][1] and before[at]!=after[bt]):
+            changed+=1
+    require(sum(sum(v.values()) for v in matrix.values())==len(ids),"decimal selector transition mismatch")
+    return {"distinct_source_ids":len(ids),"matrix":matrix,
+            "stable_name_other_target_identity_changes":changed}
+
+
 def compare_history(files):
     """Compare the supplied order, not an authenticated history.
 
@@ -266,6 +301,7 @@ def compare_history(files):
     topologies=[]
     slot_occupancy=[]
     name_transitions=[];previous_name_states={}
+    decimal_transitions=[]
     ambiguous_snapshots = 0
     empty_snapshots = 0
     total_records = 0
@@ -323,6 +359,7 @@ def compare_history(files):
         current_name_states=name_resolution_states(names)
         if stage:
             name_transitions.append(name_resolution_transition(previous_name_states,current_name_states))
+            decimal_transitions.append(decimal_selector_transition(previous,current))
             topologies.append(move_topology(edges))
             slot_occupancy.append(move_slot_occupancy(edges,previous,current))
         previous_name_states=current_name_states
@@ -386,6 +423,8 @@ def compare_history(files):
             "observed_slot_lifecycle":slot_lifecycle(presence,changed,len(initial),total_records,reappeared),
             "observed_name_resolution_history":{"scope":"exact_name_only_adjacent_observations_not_numeric_binding_or_route_authority",
                 "adjacent_transitions":name_transitions,"automatic_remap_authorized":False,"chronology_authenticated":False},
+            "observed_decimal_selector_history":{"scope":"stored_record_slots_only_no_route_or_invocation_authentication",
+                "adjacent_transitions":decimal_transitions,"target_execution_verified":False,"automatic_remap_authorized":False},
             "status":"REVIEW" if review else "OBSERVED_BINDINGS_CONTINUOUS",
             "scope":"stored_record_identity_in_supplied_order_only",
             "counts_may_overlap":True,"chronology_authenticated":False,
