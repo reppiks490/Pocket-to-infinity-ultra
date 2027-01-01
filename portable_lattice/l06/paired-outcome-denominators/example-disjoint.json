@@ -1,0 +1,53 @@
+{
+  "analyses": [
+    {
+      "analysis_id": "left",
+      "optional_columns": [
+        "a"
+      ],
+      "outcome_column": "left_y"
+    },
+    {
+      "analysis_id": "right",
+      "optional_columns": [
+        "b"
+      ],
+      "outcome_column": "right_y"
+    }
+  ],
+  "frontier_request": {
+    "candidates": [
+      {
+        "column": "a",
+        "cost": 1
+      },
+      {
+        "column": "b",
+        "cost": 0
+      }
+    ],
+    "required_columns": [
+      "left_y",
+      "right_y"
+    ],
+    "strata": [
+      {
+        "minimum_complete": 0,
+        "rows": [
+          {
+            "a": 1,
+            "left_y": true,
+            "right_y": false
+          },
+          {
+            "b": 1,
+            "left_y": false,
+            "right_y": false
+          }
+        ],
+        "stratum_id": "s"
+      }
+    ]
+  },
+  "frontier_stdout_sha256": "f109865bd593792fff7ef539141395012662484b52c13e84a734ef59f78a691b"
+}
