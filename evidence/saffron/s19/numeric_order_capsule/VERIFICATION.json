@@ -1,0 +1,69 @@
+{
+  "altered_file_detected": true,
+  "environment": "Python 3.12.16; Node 24.24.0; clean extracted cloud scratch, not clean machine",
+  "replays": [
+    {
+      "expected": "order-core-expected.json",
+      "input": "order-core-example.json",
+      "script": "order_audit.py",
+      "sha256": "7be46efa23a404399e694c5a3bb0ec776ffb542660ed66806fa56d07433bccc8"
+    },
+    {
+      "expected": "sparse-expected.json",
+      "input": "example.json",
+      "script": "sparse_order_audit.py",
+      "sha256": "48dc943cdc63e7f0bb55a370f7cff395762a06eb9a4b36e70c2a5d659a58b2ff"
+    },
+    {
+      "expected": "expected.csv",
+      "input": "example.json",
+      "script": "order_audit_csv.py",
+      "sha256": "0d5c72714e0b155062b4ea471cee0ed352de1db883dd33a422d277b77e483cb6"
+    },
+    {
+      "expected": "sample-workbook.zip",
+      "input": "example.json",
+      "script": "order_audit_xlsx.py",
+      "sha256": "bb0c8771cc2ba387353eb1c44da7a574f75eb496b25bcb2e89f1f57a1b0945ee"
+    },
+    {
+      "expected": "example.html",
+      "input": "example.json",
+      "script": "order_audit_report.py",
+      "sha256": "6779b5756158a3185542f61cf73a688d54b636061c437e9524c2f0831a49cbbd"
+    },
+    {
+      "expected": "example.svg",
+      "input": "example.json",
+      "script": "order_audit_svg.py",
+      "sha256": "ef65558dad932283c2d8b2374267304817158cc762e7b9ed30acaf8cb0bd07aa"
+    },
+    {
+      "expected": "oracle-expected.json",
+      "input": null,
+      "script": "oracle.py",
+      "sha256": "7cff3181c1160fa8fa51615342e87ed616289854ccbe6266ed9b1e936669acb7"
+    },
+    {
+      "expected": "grid-expected.json",
+      "input": null,
+      "script": "grid.py",
+      "sha256": "42a6b80c1f1432412851e262563c5064a9bb6235c4e2b79e6e0fe2bcafa9a3a5"
+    },
+    {
+      "expected": "contrast-expected.json",
+      "input": null,
+      "script": "contrast.py",
+      "sha256": "e1d884122dd7d86611a789e8c5a43f81e9b1ee94c9b4a023e073a9a63a6e4cff"
+    },
+    {
+      "expected": "node-expected.json",
+      "input": null,
+      "script": "node_compare.py",
+      "sha256": "0e6838dbcd6e7fa47ea2bac2f8417f9dbc1ef89b86b1059d87d9c3d425d8042b"
+    }
+  ],
+  "scope": "Abstract numeric order, no ranking people, inference, prediction, physical/time/financial interpretation, no installed Pocket/Office/browser/deployed proof",
+  "source_pins": 32,
+  "unit_tests": 22
+}
