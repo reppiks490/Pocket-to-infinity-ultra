@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_cartesian_holes (test_conditional.Tests.test_cartesian_holes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SOURCE_ROOT>/portable_lattice/l10/conditional-rate-support/test_conditional.py", line 51, in test_cartesian_holes
+    q=request(fixture());y,_=run(G,q);oracle(q,y);self.assertEqual(y['joint_change_support']['joint_defined_marginal_support_counts'],[2,2]);self.assertEqual(y['joint_change_support']['distinct_joint_tuples'],2);self.assertEqual(y['joint_change_support']['unattainable_cartesian_tuple_count'],2)
+                             ^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l10/conditional-rate-support/test_conditional.py", line 10, in run
+    if ok:assert r.returncode==0,r.stderr;return json.loads(r.stdout),r.stdout
+                 ^^^^^^^^^^^^^^^
+AssertionError: b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '<SOURCE_ROOT>/portable_lattice/l10/conditional-rate-support/conditional_support.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.628s
+
+FAILED (failures=1)
