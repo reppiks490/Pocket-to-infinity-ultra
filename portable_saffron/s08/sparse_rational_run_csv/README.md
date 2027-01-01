@@ -1,0 +1,2 @@
+# Typed rational run coverage CSV
+Run `python3 -B run_length_csv.py <example.json >output.csv`. Canonical ASCII JSON typed cells within CRLF CSV; raw inputs remain literal, absent/present/invalid explicit. 11 columns, 14 metadata records and five states, then positions and observed runs; max 531 rows, 4096 encoded characters per cell. Reader checks canonical shape not arithmetic. `python3 -B -m unittest -v test_run_length_csv.py`. No formula evaluation, installed host, time, physical or financial interpretation.
