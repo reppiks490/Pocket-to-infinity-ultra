@@ -1,12 +1,12 @@
 # ACCESS — Pocket entirety archive
 
-Updated 2027-01-01T17:28:39.136306+00:00  Snapshot entirety-20261231T010528Z, 18 segments, supersedes Dec29/full-delta/fresh-delta (expired/superseded).
+Updated 2027-01-01T20:53:41.698552+00:00  Snapshot entirety-20261231T010528Z, 18 segments, supersedes Dec29/full-delta/fresh-delta (expired/superseded).
 Links expire ~48h, anyone with link can download. T-001: move to GitHub Releases before expiry; Muse connector cannot create releases.
 Cycle rule: delete local chunk/download bytes ONLY after segment fully linked here + hash below; never sole copy.
 
-Built chunks linked: 171/707. Segments complete-linked: [0, 1]. Built: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]. Pending build: [11, 12, 13, 14, 15, 16, 17].
+Built chunks linked: 171/961. Segments complete-linked: [0, 1]. Built: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]. Pending build: [15, 16, 17].
 
-## Segment 0: 59/59 chunks linked
+## Segment 0: 59/59 chunks linked (present local 0)
 Whole sha256 `90d281ed0834d65c4e115a66ebff9d305a16c3f3b00ad29537d80f751139656b` compressed 3074775623 zstd OK
 - SHA256SUMS (expires 2027-01-03T01:29:42+00:00): https://muse.ai/files/1411454692051886/1015200664645130/vursdwdodzyx98au22hsusbd/SHA256SUMS
 - SNAPSHOT.md (expires 2027-01-03T01:29:42+00:00): https://muse.ai/files/1411454692051886/1817452539369900/gcak884olquwx4liy4z3kj3i/SNAPSHOT.md
@@ -72,7 +72,7 @@ Whole sha256 `90d281ed0834d65c4e115a66ebff9d305a16c3f3b00ad29537d80f751139656b` 
 - pocket-entirety-seg0.tar.zst.part0058 (expires 2027-01-03T03:33:56+00:00): https://muse.ai/files/1411454692051886/4658510207732684/xzkw0wd25vqz8s8ec6269wja/pocket-entirety-seg0.tar.zst.part0058
 - result.json (expires 2027-01-03T01:29:42+00:00): https://muse.ai/files/1411454692051886/1303940389049668/tm4uigcw9ey5b3d2eqmdgbf9/result.json
 
-## Segment 1: 37/37 chunks linked
+## Segment 1: 37/37 chunks linked (present local 0)
 Whole sha256 `230ec5af1f3fd2f435f43631abbbeea0fb7e6ebc68b0360911501d81ff818188` compressed 1923603477 zstd OK
 - SHA256SUMS (expires 2027-01-03T03:33:58+00:00): https://muse.ai/files/1411454692051886/1900283324331784/oongfzocevc4nw7ypr3mf3u9/SHA256SUMS
 - SNAPSHOT.md (expires 2027-01-03T16:19:25+00:00): https://muse.ai/files/1411454692051886/1757290295814962/tn56k4jd2toda5g7zvxiom32/SNAPSHOT.md
@@ -115,16 +115,16 @@ Whole sha256 `230ec5af1f3fd2f435f43631abbbeea0fb7e6ebc68b0360911501d81ff818188` 
 - pocket-entirety-seg1.tar.zst.part0036 (expires 2027-01-03T16:49:37+00:00): https://muse.ai/files/1411454692051886/1910026956676100/5dkaknf0tkieh4gk50j8qb57/pocket-entirety-seg1.tar.zst.part0036
 - result.json (expires 2027-01-03T16:19:26+00:00): https://muse.ai/files/1411454692051886/1040917231841550/lom24xeh150fbvbvposruoxn/result.json
 
-## Segment 2: 0/71 chunks linked
+## Segment 2: 0/71 chunks linked (present local 53)
 Whole sha256 `9cb3bf19304902bdc21001e975a43b906f40e0373ea02f3780ff22d4e433d5c3` compressed 3699416171 zstd OK
 
-## Segment 3: 0/50 chunks linked
+## Segment 3: 0/50 chunks linked (present local 8)
 Whole sha256 `284bee4d703131b7480ab8524ea6375937183ff819de1ef7aa97a80028158ab1` compressed 2592333579 zstd OK
 
-## Segment 4: 0/59 chunks linked
+## Segment 4: 0/59 chunks linked (present local 20)
 Whole sha256 `23c1a75b5f6e6636f97c2a24a068284cc8478e7efbc2204ead62bcaf24576890` compressed 3083537249 zstd OK
 
-## Segment 5: 75/79 chunks linked
+## Segment 5: 75/79 chunks linked (present local 4)
 Whole sha256 `83b1873cd91a9c0bd874c4d12ec8ebb61a0c1fd794f6aa8af45d76ada25240ee` compressed 4094778635 zstd OK
 - SHA256SUMS (expires 2027-01-03T16:49:38+00:00): https://muse.ai/files/1411454692051886/1763135362050229/vru01dot7cnk8hs35m29vc1e/SHA256SUMS
 - SNAPSHOT.md (expires 2027-01-03T16:49:39+00:00): https://muse.ai/files/1411454692051886/1209242018238126/2uwmq9cy3ze0ktt3y69xx90r/SNAPSHOT.md
@@ -205,31 +205,35 @@ Whole sha256 `83b1873cd91a9c0bd874c4d12ec8ebb61a0c1fd794f6aa8af45d76ada25240ee` 
 - pocket-entirety-seg5.tar.zst.part0074 (expires 2027-01-03T17:26:14+00:00): https://muse.ai/files/1411454692051886/29416753998019972/71ehqf9sg3ybkf2ppoweczec/pocket-entirety-seg5.tar.zst.part0074
 - result.json (expires 2027-01-03T16:49:39+00:00): https://muse.ai/files/1411454692051886/1742176373910367/17g5ax1qzugdp0yqtohaecsn/result.json
 
-## Segment 6: 0/81 chunks linked
+## Segment 6: 0/81 chunks linked (present local 81)
 Whole sha256 `dddf4cd3b7a9aa4efb687bcbaeabe30ef99d34ed04d220b1a4e5cdaa2aa23488` compressed 4242722606 zstd OK
 
-## Segment 7: 0/65 chunks linked
+## Segment 7: 0/65 chunks linked (present local 65)
 Whole sha256 `5267e279b4b3984371721121c4014d5324af08b541a7ce8bc29294d04afe31c1` compressed 3393382559 zstd OK
 
-## Segment 8: 0/69 chunks linked
+## Segment 8: 0/69 chunks linked (present local 69)
 Whole sha256 `f0f7d90b4e5e17769bc49e6084c4a621f50a45f02dfe26786ddd872b3641d77a` compressed 3606814455 zstd OK
 
-## Segment 9: 0/72 chunks linked
+## Segment 9: 0/72 chunks linked (present local 72)
 Whole sha256 `73207aa2a3187956eaa74469b4c43982c0a179dfa89b7ccfa2f0a8d4af3a0c9d` compressed 3735025141 zstd OK
 
-## Segment 10: 0/65 chunks linked
+## Segment 10: 0/65 chunks linked (present local 51)
 Whole sha256 `73553ecee13360c482d61c7c5f5da7b62f10e7ea9891adf35ff948dba239d861` compressed 3363704192 zstd OK
 
-## Segment 11: 0/0 chunks linked
+## Segment 11: 0/73 chunks linked (present local 73)
+Whole sha256 `7b6cda8ab31cde8ce3e9401304ef98917aeecd8b0ff4daada557ed33f7ecf20f` compressed 3791179588 zstd OK
 
-## Segment 12: 0/0 chunks linked
+## Segment 12: 0/46 chunks linked (present local 46)
+Whole sha256 `15e0f1bed82f5d024b86c88882ab0882e75518e2c3ffb714c41bc640e1eef01d` compressed 2404706545 zstd OK
 
-## Segment 13: 0/0 chunks linked
+## Segment 13: 0/73 chunks linked (present local 73)
+Whole sha256 `efd7c017a964ea983915900d42401a3904a8e1dccc862b7205c168063a787cd8` compressed 3820195961 zstd OK
 
-## Segment 14: 0/0 chunks linked
+## Segment 14: 0/62 chunks linked (present local 62)
+Whole sha256 `f24c0c640e10e4f6c42538db107a28809afd55f47acf78254019831e5be94ef8` compressed 3200443106 zstd OK
 
-## Segment 15: 0/0 chunks linked
+## Segment 15: not built
 
-## Segment 16: 0/0 chunks linked
+## Segment 16: not built
 
-## Segment 17: 0/0 chunks linked
+## Segment 17: not built
