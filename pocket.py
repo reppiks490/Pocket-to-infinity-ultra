@@ -260,6 +260,15 @@ def parse():
     return a
 
 
+def matched_numeric_bounds(distinct,above,matched):
+    """Tight aggregate set-intersection bounds, not route addressability."""
+    if not all(type(v) is int and 0<=v<2**63 for v in (distinct,above,matched)):
+        return None
+    if above>min(distinct,2**63-10**18) or distinct-above>10**18 or matched>distinct:
+        return None
+    return max(0,matched-above),min(matched,distinct-above)
+
+
 def main():
     a = parse()
     if hasattr(a, "handler"):
@@ -352,9 +361,10 @@ def main():
             # Nonnegative signed SQLite IDs occupy [0, 2**63-1];
             # the decimal selector accepts only the first 10**18 IDs.
             # A partition can reconcile arithmetically yet be impossible.
-            if (base_checked and type(digits) is int and digits == 18 and count_ok(above)
-                    and 0<=above<=min(distinct_ids,2**63-10**18)
-                    and distinct_ids-above<=10**18):
+            numeric_checked=(base_checked and type(digits) is int and digits == 18 and count_ok(above)
+                             and 0<=above<=min(distinct_ids,2**63-10**18)
+                             and distinct_ids-above<=10**18)
+            if numeric_checked:
                 print(f"Numeric lookup ({digits} digits): {above} distinct record IDs above limit")
             else:
                 print("Numeric lookup: unknown")
@@ -373,6 +383,11 @@ def main():
                 print(f"Registry identity: {matched} matched; {missing} unmatched/ambiguous")
             else:
                 print("Registry identity: unknown")
+            bounds=matched_numeric_bounds(distinct_ids,above,matched) if numeric_checked and identity_checked else None
+            if bounds is None:
+                print("Matched IDs within numeric grammar: unknown")
+            else:
+                print(f"Matched IDs within numeric grammar: {bounds[0]}–{bounds[1]} (aggregate bounds only)")
             malformed = registry.get("metadata_invalid_rows")
             metadata_checked = (catalog in ("ready", "present") and count_ok(row_count)
                                 and count_ok(malformed) and malformed <= row_count)
