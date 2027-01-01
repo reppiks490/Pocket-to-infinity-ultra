@@ -427,6 +427,12 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
         if ((run and reported in ("PLANNED","SHAPE_CHECKED")) or (not run and reported=="EXECUTED")
                 or explicit_conflict):
             raise Refusal("BRIDGE_MODE_MISMATCH", "Bridge receipt contradicts requested mode.", 3)
+        # A recognized success with an explicit route echo must bind the
+        # exact requested name. Omitted legacy echoes and unknown data-shaped
+        # labels retain their old behavior; no execution authority inferred.
+        if (reported in ("PLANNED","SHAPE_CHECKED","EXECUTED") and "route" in result
+                and (type(result["route"]) is not str or result["route"]!=route)):
+            raise Refusal("BRIDGE_ROUTE_MISMATCH", "Bridge receipt contradicts requested route.", 3)
     # Keep the existing legacy UNBOUND refusal and recognize the reviewed
     # offline host's other explicit non-success outcomes as failures too.
     # Unknown data labels and status-less legacy JSON retain their shape.
