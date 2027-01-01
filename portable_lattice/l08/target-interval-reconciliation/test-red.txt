@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_exact_infeasible_interval_joint_three (__main__.Test.test_exact_infeasible_interval_joint_three)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l08/target-interval-reconciliation/test_intervals.py", line 43, in test_exact_infeasible_interval_joint_three
+    q=impossible();x=self.check(bind(q));self.assertEqual(x["domains"]["joint_exact"]["vector_count"],0);self.assertEqual(x["domains"]["joint_interval"]["vector_count"],3)
+                     ^^^^^^^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l08/target-interval-reconciliation/test_intervals.py", line 37, in check
+    p=call(P/"interval_reconciliation.py",r);self.assertEqual(p.returncode,0,p.stderr);x=json.loads(p.stdout);o=oracle(r)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"python: can't open file '<extracted-root>/portable_lattice/l08/target-interval-reconciliation/interval_reconciliation.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.340s
+
+FAILED (failures=1)
