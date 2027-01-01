@@ -315,6 +315,10 @@ def compare_history(files):
     topologies=[]
     slot_occupancy=[]
     name_transitions=[];previous_name_states={}
+    last_unique_name={};name_ambiguous_mask={}
+    name_gap_partition={g:dict.fromkeys(("same_id_same_kind","same_id_changed_kind",
+                         "changed_id_same_kind","changed_id_changed_kind"),0)
+                        for g in ("absence_only","ambiguity_only","mixed")}
     decimal_transitions=[]
     ambiguous_snapshots = 0
     empty_snapshots = 0
@@ -371,6 +375,25 @@ def compare_history(files):
                     if ambiguous<stage-prior-1:gap_same_absent.add(identity)
             last_unique[identity]=(stage,idx)
         current_name_states=name_resolution_states(names)
+        # Recovered unique names can change targets after gaps even when
+        # each endpoint has unique cardinality. Count observed episodes,
+        # not an inferred trajectory, with absence/ambiguity kept separate.
+        for label,(state,target) in current_name_states.items():
+            if state!="unique":
+                name_ambiguous_mask[label]=name_ambiguous_mask.get(label,0)|(1<<stage)
+                continue
+            prior=last_unique_name.get(label)
+            if prior is not None:
+                previous_stage,old_target=prior
+                if stage>previous_stage+1:
+                    gap_mask=((1<<stage)-1)^((1<<(previous_stage+1))-1)
+                    ambiguous=(name_ambiguous_mask.get(label,0)&gap_mask).bit_count()
+                    absent=stage-previous_stage-1-ambiguous
+                    g="mixed" if absent and ambiguous else "absence_only" if absent else "ambiguity_only"
+                    k=("same_id" if old_target[0]==target[0] else "changed_id")+("_same_kind" if old_target[1]==target[1] else "_changed_kind")
+                    name_gap_partition[g][k]+=1
+            last_unique_name[label]=(stage,target)
+
         if stage:
             name_transitions.append(name_resolution_transition(previous_name_states,current_name_states))
             decimal_transitions.append(decimal_selector_transition(previous,current))
@@ -436,7 +459,11 @@ def compare_history(files):
             "adjacent_identity_move_slot_occupancy":slot_occupancy,
             "observed_slot_lifecycle":slot_lifecycle(presence,changed,len(initial),total_records,reappeared),
             "observed_name_resolution_history":{"scope":"exact_name_only_adjacent_observations_not_numeric_binding_or_route_authority",
-                "adjacent_transitions":name_transitions,"automatic_remap_authorized":False,"chronology_authenticated":False},
+                "adjacent_transitions":name_transitions,
+                "nonadjacent_unique_name_observations":{"scope":"successive_unique_endpoints_separated_by_observed_absence_or_ambiguity",
+                    "gap_observations":sum(sum(row.values())for row in name_gap_partition.values()),
+                    "partition":name_gap_partition,"intervening_bindings_inferred":False},
+                "automatic_remap_authorized":False,"chronology_authenticated":False},
             "observed_decimal_selector_history":{"scope":"stored_record_slots_only_no_route_or_invocation_authentication",
                 "adjacent_transitions":decimal_transitions,"target_execution_verified":False,"automatic_remap_authorized":False},
             "status":"REVIEW" if review else "OBSERVED_BINDINGS_CONTINUOUS",
