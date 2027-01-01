@@ -238,14 +238,14 @@ def unpack(stream, root, links, max_bytes, max_members, link_receipts=None):
     # Keep the path ledger off the Python heap, in an auto-deleted SQLite DB.
     with closing(sqlite3.connect("")) as seen, tarfile.open(mode="r|", fileobj=stream, tarinfo=StrictMember) as archive:
         seen.execute("PRAGMA cache_size=-2048")
-        seen.execute("CREATE TABLE members(path TEXT PRIMARY KEY) WITHOUT ROWID")
+        seen.execute("CREATE TABLE members(path TEXT PRIMARY KEY, size INTEGER, digest TEXT) WITHOUT ROWID")
         while member := archive.next():
             archive.members.clear()  # keep no in-memory directory of the body
             count += 1
             require(count <= max_members, "too many members")
             path = relative(member.name)
             try:
-                seen.execute("INSERT INTO members VALUES (?)",(str(path),))
+                seen.execute("INSERT INTO members(path) VALUES (?)",(str(path),))
             except sqlite3.IntegrityError:
                 raise Refusal("duplicate explicit archive member path") from None
             require(member.sparse is None and 0 <= member.size <= max_bytes - size,
@@ -268,17 +268,28 @@ def unpack(stream, root, links, max_bytes, max_members, link_receipts=None):
                 require(stat.S_ISREG(source_info.st_mode) and stat.S_ISREG(linked_info.st_mode)
                         and (source_info.st_dev, source_info.st_ino) == (linked_info.st_dev, linked_info.st_ino),
                         "hardlink readback mismatch")
+                # Bind the earlier regular archive payload digest, including
+                # chains of prior hardlinks, not just pathname/inode metadata.
+                original=seen.execute("SELECT size,digest FROM members WHERE path=?",
+                                      (str(relative(member.linkname)),)).fetchone()
+                require(original is not None and original[0]==source_info.st_size
+                        and original[1] is not None,"hardlink source lacks original payload receipt")
+                seen.execute("UPDATE members SET size=?,digest=? WHERE path=?",(*original,str(path)))
                 if link_receipts is not None:
-                    link_receipts.write(json.dumps(["hardlink",str(path),str(relative(member.linkname)),source_info.st_dev,source_info.st_ino])+"\n")
+                    link_receipts.write(json.dumps(["hardlink",str(path),str(relative(member.linkname)),
+                                      source_info.st_dev,source_info.st_ino,*original])+"\n")
                 hardlink_readbacks += 1
                 link_count += 1
             elif member.isfile():
                 size += member.size
+                measured=hashlib.sha256()
                 with archive.extractfile(member) as data, dest.open("xb") as out:
                     while block := data.read(CHUNK):
-                        out.write(block)
+                        out.write(block);measured.update(block)
                     require(out.tell() == member.size, "truncated member")
                 dest.chmod(0o700 if member.mode & 0o111 else 0o600)
+                seen.execute("UPDATE members SET size=?,digest=? WHERE path=?",
+                             (member.size,measured.hexdigest(),str(path)))
             else:
                 raise Refusal("unsupported member")
         # One zero header was consumed by next(). Require the second and drain
@@ -304,27 +315,52 @@ def unpack(stream, root, links, max_bytes, max_members, link_receipts=None):
             "symlink_readbacks": symlink_readbacks, "hardlink_readbacks": hardlink_readbacks}
 
 
-def verify_link_receipts(root, ledger, expected):
-    """Rebind explicit link observations after registry/file verification.
+def verify_link_receipts(root, ledger, expected, max_bytes=128 << 30):
+    """Rebind explicit link observations including source payload digests.
 
-    Private staging point-in-time checks, not an atomic filesystem snapshot.
-    The on-disk ledger stores only link paths and original inode identity.
+    Hash each distinct linked inode once under the original extraction byte
+    budget; cache only stable observed identities in a disk-backed ledger.
+    This is a point-in-time private staging check, not a full tree certificate.
     """
-    ledger.seek(0);count=0
+    ledger.seek(0);count=hashed_bytes=0
+    def identity(st):return (st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns)
     try:
-        for raw in ledger:
-            count+=1;require(count<=expected,"link receipt count mismatch")
-            row=json.loads(raw);kind,name,target=row[:3];item=root/relative(name)
-            require(item.parent.resolve(strict=True)==item.parent,"link parent changed after unpack")
-            if kind=="symlink":
-                require(len(row)==3 and item.is_symlink() and os.readlink(item)==target,"symlink changed after unpack")
-            elif kind=="hardlink":
-                require(len(row)==5,"invalid hardlink receipt");source=root/relative(target)
-                require(item.resolve(strict=True)==item and source.resolve(strict=True)==source,"hardlink path changed after unpack")
-                for path in (item,source):
-                    info=path.lstat();require(stat.S_ISREG(info.st_mode) and (info.st_dev,info.st_ino)==tuple(row[3:]),"hardlink changed after unpack")
-            else:raise Refusal("unknown link receipt")
-        require(count==expected,"link receipt count mismatch")
+        with closing(sqlite3.connect("")) as cache:
+            cache.execute("CREATE TABLE measured(key TEXT PRIMARY KEY, state TEXT, digest TEXT) WITHOUT ROWID")
+            for raw in ledger:
+                count+=1;require(count<=expected,"link receipt count mismatch")
+                row=json.loads(raw);kind,name,target=row[:3];item=root/relative(name)
+                require(item.parent.resolve(strict=True)==item.parent,"link parent changed after unpack")
+                if kind=="symlink":
+                    require(len(row)==3 and item.is_symlink() and os.readlink(item)==target,"symlink changed after unpack")
+                elif kind=="hardlink":
+                    require(len(row)==7,"invalid hardlink receipt");source=root/relative(target)
+                    require(item.resolve(strict=True)==item and source.resolve(strict=True)==source,"hardlink path changed after unpack")
+                    dev,ino,length,digest=row[3:]
+                    require(type(length) is int and length>=0 and type(digest) is str and DIGEST.fullmatch(digest),"invalid hardlink payload pin")
+                    for path in (item,source):
+                        info=path.lstat()
+                        require(stat.S_ISREG(info.st_mode) and (info.st_dev,info.st_ino,info.st_size)==(dev,ino,length),"hardlink changed after unpack")
+                    key=json.dumps((dev,ino))
+                    with regular(item) as f:
+                        before=identity(os.fstat(f.fileno()));state=json.dumps(before)
+                        require(before[:3]==(dev,ino,length),"hardlink changed before readback")
+                        known=cache.execute("SELECT state,digest FROM measured WHERE key=?",(key,)).fetchone()
+                        if known is None:
+                            require(length<=max_bytes-hashed_bytes,"hardlink payload readback budget exceeded")
+                            h=hashlib.sha256();remaining=length
+                            while block:=f.read(min(CHUNK,remaining+1)):
+                                remaining-=len(block);require(remaining>=0,"hardlink grew during readback");h.update(block)
+                            require(remaining==0,"hardlink shrank during readback")
+                            actual=h.hexdigest();hashed_bytes+=length
+                            cache.execute("INSERT INTO measured VALUES(?,?,?)",(key,state,actual))
+                        else:
+                            require(known[0]==state,"hardlink changed between readbacks");actual=known[1]
+                        require(actual==digest,"hardlink payload changed after unpack")
+                        require(identity(os.fstat(f.fileno()))==before and identity(item.lstat())==before
+                                and identity(source.lstat())==before,"hardlink changed during readback")
+                else:raise Refusal("unknown link receipt")
+            require(count==expected,"link receipt count mismatch")
     except OSError:
         raise Refusal("link changed after unpack") from None
     return count
@@ -575,7 +611,7 @@ def restore(a):
         if registry_before is not None:
             require(registry_snapshot_identity(root)==registry_before,"registry changed across verification stages")
         report["registry_file_receipts_stage_rebound"]=registry_before is not None and bool(a.files_sums)
-        report["link_stage_readbacks"]=verify_link_receipts(root,link_receipts,report["links"])
+        report["link_stage_readbacks"]=verify_link_receipts(root,link_receipts,report["links"],a.max_bytes)
         require(stage_identity(root)==original_stage,"restore stage changed before publication")
         publish(root, dest)
     return {**report, "status": "RESTORED_QUARANTINED"}
