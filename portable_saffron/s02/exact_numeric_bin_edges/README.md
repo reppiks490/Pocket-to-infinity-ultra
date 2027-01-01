@@ -1,0 +1,2 @@
+# Exact uniform numeric bin edges
+1–64 equal-width bins over an explicitly supplied ordinary abstract rational range. Exact edge strings are authoritative. Rounded half-even display labels at 0–32 places may collide; returned indices identify adjacent display collisions. Never use display labels for membership. Convention: left closed, right open, final bin includes the upper endpoint. No distribution, measurement or domain-specific inference. Run `python3 -B edges.py < example.json` and `python3 -B -m unittest -v`.
