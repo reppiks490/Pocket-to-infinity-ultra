@@ -421,7 +421,11 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
     # contradictory evidence; no claim about actual dispatch follows.
     if isinstance(result,dict):
         reported=result.get("status")
-        if (run and reported in ("PLANNED","SHAPE_CHECKED")) or (not run and reported=="EXECUTED"):
+        expected_mode="execute" if run else "plan"
+        explicit_conflict=(reported in ("PLANNED","SHAPE_CHECKED","EXECUTED") and "mode" in result
+                           and (type(result["mode"]) is not str or result["mode"]!=expected_mode))
+        if ((run and reported in ("PLANNED","SHAPE_CHECKED")) or (not run and reported=="EXECUTED")
+                or explicit_conflict):
             raise Refusal("BRIDGE_MODE_MISMATCH", "Bridge receipt contradicts requested mode.", 3)
     # Keep the existing legacy UNBOUND refusal and recognize the reviewed
     # offline host's other explicit non-success outcomes as failures too.
