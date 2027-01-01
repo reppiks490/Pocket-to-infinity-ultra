@@ -22,7 +22,7 @@ bad=[
 req=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}},{"jsonrpc":"2.0","id":2,"method":"tools/list"}]
 for i,(n,a,*_) in enumerate(cases+bad,3):req.append({"jsonrpc":"2.0","id":i,"method":"tools/call","params":{"name":n,"arguments":a}})
 r=subprocess.run(base+["mcp"],input="".join(json.dumps(q)+"\n" for q in req),text=True,capture_output=True,timeout=15,check=True)
-responses=list(map(json.loads,r.stdout.splitlines()));assert len(responses)==2+len(cases)+len(bad) and responses[0]["result"]["serverInfo"]["version"]=="48.0.0" and len(responses[1]["result"]["tools"])==113
+responses=list(map(json.loads,r.stdout.splitlines()));assert len(responses)==2+len(cases)+len(bad) and responses[0]["result"]["serverInfo"]["version"]=="49.0.0" and len(responses[1]["result"]["tools"])==114
 def cli(n,a):return subprocess.run(base+["call",n],input=json.dumps(a),text=True,capture_output=True,timeout=5)
 for i,(n,a,check) in enumerate(cases,2):
  r=cli(n,a);assert r.returncode==0,r.stderr
@@ -30,4 +30,4 @@ for i,(n,a,check) in enumerate(cases,2):
  assert json.dumps(v,sort_keys=True)==json.dumps(json.loads(responses[i]["result"]["content"][0]["text"]),sort_keys=True)
 for i,(n,a) in enumerate(bad,2+len(cases)):
  assert cli(n,a).returncode!=0 and responses[i]["error"]["code"]==-32602
-print(json.dumps({"fixed_methods":113,"new_methods":2,"positive_transport_calls":8,"refusals":10}))
+print(json.dumps({"fixed_methods":114,"new_methods":2,"positive_transport_calls":8,"refusals":10}))
