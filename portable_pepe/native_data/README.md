@@ -96,3 +96,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v27 — ordinary craft pack coverage
 92 fixed local methods; all 91 prior descriptors preserved exactly. Reviewed standard-library method audits up to 500 supplied ordinary craft item plans, separating actual zero from missing, null, blank, invalid or mismatched stock. Exact rational quantities and bounded integer pack totals. PR665 source, PR791 independent review, 536 positive and 443 refusal transport checks, 49 source unit tests. No buying, sourcing, regulated use or host activation. Public Galaxy v74 remains separate.
+
+## Native v28 — typed ordinary craft coverage CSV
+93 fixed local methods; all 92 prior descriptors preserved exactly. One reviewed standard-library method exports canonical inert UTF-8 CRLF CSV, 15 columns and up to 502 data rows, typed stock values and exact arithmetic. PR669 and independent review PR809. Gateway preserves exact interoperable integer caps and 512 KiB result bound; refuses oversized Unicode output. No actual purchasing, sourcing, regulated use, external provider, automatic spreadsheet import or installed host activation. Public Galaxy v74 remains separate.

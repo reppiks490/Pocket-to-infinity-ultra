@@ -8,7 +8,7 @@ def call(n,a,m,refused=False):
         assert p.returncode==0,p.stderr;return json.loads(p.stdout)
     q=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}},{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":n,"arguments":a}}]
     p=subprocess.run(base+["mcp"],input="".join(json.dumps(x)+"\n" for x in q),text=True,capture_output=True,timeout=30,check=True)
-    i,z=map(json.loads,p.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="27.0.0"
+    i,z=map(json.loads,p.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="28.0.0"
     if refused:assert z["error"]["code"]==-32602;return
     return json.loads(z["result"]["content"][0]["text"])
 rows=[{"id":"A","before":10,"after":8},{"id":"B","before":20,"after":18},{"id":"C","before":30,"after":28}]
@@ -35,4 +35,4 @@ for m in ("cli","stdio"):
     assert missing["evidence"][0]["status"]=="not_found"
     outputs.append(o)
 assert outputs[0]==outputs[1]
-print(json.dumps({"fixed_methods":92,"new_methods":5,"positive_transport_calls":2*len(cases),"refusals":2*len(bad),"Exact_cli_stdio_parity":True,"sample_html_svg_drawio_verified":True}))
+print(json.dumps({"fixed_methods":93,"new_methods":5,"positive_transport_calls":2*len(cases),"refusals":2*len(bad),"Exact_cli_stdio_parity":True,"sample_html_svg_drawio_verified":True}))
