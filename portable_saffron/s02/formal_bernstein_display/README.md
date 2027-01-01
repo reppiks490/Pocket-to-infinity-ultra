@@ -1,0 +1,2 @@
+# Outward display for formal Bernstein bounds
+Display exact convex-hull enclosures at declared 0–40 decimal places by flooring lower and ceiling upper. Retain exact bounds, overhang and widths; never turn approximation into narrower interval or assume exact extrema. Pure formal unit-interval polynomial arithmetic, no extrapolation, physical or targeting, predictive or financial interpretation. Run `python3 -B bernstein_display.py <example.json`.
