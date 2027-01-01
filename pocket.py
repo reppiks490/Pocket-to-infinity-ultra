@@ -100,6 +100,13 @@ def mcp_call(tool, arguments):
     return result
 
 
+CATALOG_RESERVED_KIND_LABELS=frozenset(("catalog_available","catalog_status",
+    "bridge_present","offline","total","executable","references","registry"))
+
+def catalog_kind_valid(kind):
+    return catalog_identity_valid(kind) and kind not in CATALOG_RESERVED_KIND_LABELS
+
+
 def catalog_counts_and_refs():
     """One SQLite snapshot for both record and invocation aggregates."""
     if not DB.is_file() or DB.resolve() != DB:
@@ -176,6 +183,10 @@ def catalog_counts_and_refs():
         if category_count>CATALOG_MAX_CATEGORY_COUNT or category_bytes>CATALOG_MAX_CATEGORY_PAYLOAD_BYTES:
             raise ValueError("Catalog category projection budget exceeded")
         counts = {r["kind"]: r["n"] for r in db.execute("SELECT kind,count(*) n FROM records GROUP BY kind COLLATE BINARY")}
+        # A malformed category invalidates the inventory regardless of
+        # invocation data. Refuse before copying refs or scanning identities.
+        if any(not catalog_kind_valid(k) for k in counts):
+            raise ValueError("Invalid catalog kind")
         refs = [dict(r) for r in db.execute("SELECT "+projection+" FROM invoke_registry")]
         identity_columns = {"idx", "kind", "name"}
         matched = None
