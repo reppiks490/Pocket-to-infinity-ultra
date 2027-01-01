@@ -15,6 +15,17 @@ MAX_ROWS=100_000
 MAX_HISTORY_ROWS=200_000
 MAX_FIELD_BYTES=4096
 MAX_TOTAL_BYTES=16*1024*1024
+MAX_HISTORY_METADATA_BYTES=64*1024*1024
+
+class MetadataWorkBudget:
+    """Charge attempted typed field bytes across both readers, without refunds."""
+    def __init__(self,limit):
+        structure.require(type(limit) is int and limit>=0,"invalid metadata work budget")
+        self.remaining=limit
+
+    def consume(self,size):
+        structure.require(size<=self.remaining,"aggregate metadata byte work budget exceeded")
+        self.remaining-=size
 
 def _unchanged(path,expected):
     try:
@@ -22,13 +33,13 @@ def _unchanged(path,expected):
     except (OSError,RuntimeError):
         raise structure.AuditRefusal("snapshot changed across metadata read") from None
 
-def read_route_metadata(path,expected,*,row_limit=None):
-    return _read_metadata(path,expected,reference=False,row_limit=row_limit)
+def read_route_metadata(path,expected,*,row_limit=None,work_budget=None):
+    return _read_metadata(path,expected,reference=False,row_limit=row_limit,work_budget=work_budget)
 
 
-def read_reference_metadata(path,expected,*,row_limit=None):
+def read_reference_metadata(path,expected,*,row_limit=None,work_budget=None):
     # These are stored strings only, never proof of installation or license.
-    return _read_metadata(path,expected,reference=True,row_limit=row_limit)
+    return _read_metadata(path,expected,reference=True,row_limit=row_limit,work_budget=work_budget)
 
 
 def _row_cap(row_limit):
@@ -39,8 +50,9 @@ def _aggregate_cap(row_limit,observed):
     if row_limit is not None:
         structure.require(observed<row_limit,"metadata history row budget exceeded")
 
-def _read_metadata(path,expected,*,reference,row_limit=None):
+def _read_metadata(path,expected,*,reference,row_limit=None,work_budget=None):
     cap=_row_cap(row_limit)
+    structure.require(work_budget is None or type(work_budget) is MetadataWorkBudget,"invalid metadata work budget")
     # Fixed first-party identifiers; no SQL constructed from catalog data.
     table,fields,pragma,query = (("ref_install",REFERENCE_FIELDS,
         "PRAGMA main.table_xinfo(ref_install)","SELECT idx,class,installed_status FROM ref_install LIMIT ?")
@@ -73,6 +85,7 @@ def _read_metadata(path,expected,*,reference,row_limit=None):
                         data=b"\1"+value.encode("utf-8")
                         if len(data)-1>MAX_FIELD_BYTES:return "INVALID_OR_BOUNDED_METADATA",None
                     else:return "INVALID_OR_BOUNDED_METADATA",None
+                    if work_budget is not None:work_budget.consume(len(data))
                     total+=len(data)
                     if total>MAX_TOTAL_BYTES:return "INVALID_OR_BOUNDED_METADATA",None
                     digests.append(hashlib.sha256(data).digest())
