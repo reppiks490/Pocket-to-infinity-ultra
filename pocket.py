@@ -215,7 +215,12 @@ def registry_search(a):
                              WHEN typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name COLLATE NOCASE=?
                                AND length(CAST(r.name AS BLOB))=length(CAST(? AS BLOB)) THEN 1
                              ELSE (CASE WHEN typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name LIKE ? ESCAPE char(92) THEN 2
-                                        WHEN typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name LIKE ? ESCAPE char(92) THEN 5 ELSE 8 END)
+                                        WHEN typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name LIKE ? ESCAPE char(92) THEN 5
+                                        WHEN (typeof(r.description)='text' AND instr(r.description,char(0))=0 AND r.description LIKE ? ESCAPE char(92))
+                                          OR (typeof(r.origin)='text' AND instr(r.origin,char(0))=0 AND r.origin LIKE ? ESCAPE char(92)) THEN 8
+                                        WHEN (typeof(r.description)='text' AND instr(r.description,char(0))=0 AND r.description LIKE ? ESCAPE char(92))
+                                          OR (typeof(r.origin)='text' AND instr(r.origin,char(0))=0 AND r.origin LIKE ? ESCAPE char(92)) THEN 11
+                                        ELSE 14 END)
                                + (CASE WHEN r.kind COLLATE BINARY='local' THEN 0
                                        WHEN r.kind COLLATE BINARY='remote' THEN 1 ELSE 2 END) END) AS rank
                  FROM records r
@@ -223,7 +228,8 @@ def registry_search(a):
                  AND ((typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name LIKE ? ESCAPE char(92))
                       OR (typeof(r.description)='text' AND instr(r.description,char(0))=0 AND r.description LIKE ? ESCAPE char(92))
                       OR (typeof(r.origin)='text' AND instr(r.origin,char(0))=0 AND r.origin LIKE ? ESCAPE char(92)))"""
-    args = [a.query, a.query, a.query, prefix, q, q, q, q]
+    literal=q[1:-1]
+    args = [a.query, a.query, a.query, prefix, q, literal, literal, prefix, prefix, q, q, q]
     if a.kind is not None:
         sql += " AND typeof(r.kind)='text' AND r.kind COLLATE BINARY=?"
         args.append(a.kind)
@@ -307,6 +313,8 @@ def registry_search(a):
         else:
             basis="literal_metadata_only"
         row["discovery_match_basis"]=basis
+        row["discovery_metadata_basis"]=(None if basis!="literal_metadata_only" else
+                                         "exact" if rank<=10 else "prefix" if rank<=13 else "infix")
         row["discovery_matched_fields"]=None if rank is None else [key for key in ("name","description","origin") if query_pattern is not None and type(row[key]) is str and query_pattern.search(row[key]) is not None]
         row["nontext_metadata_fields"] = invalid
         row["nul_metadata_fields"] = nul_fields
