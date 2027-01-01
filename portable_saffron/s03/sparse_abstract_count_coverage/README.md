@@ -1,0 +1,3 @@
+# Sparse abstract categorical label coverage
+Declared IDs and optional rounded percentage labels, known abstract denominator. Explicit absent/null/blank/invalid/observed. Valid but impossible labels remain observed, with no feasible subtotal. Independent observed minimum/maximum sums are not actual counts. Full partition compatibility stays unknown with any unavailable label; no absent counts inferred. Complete valid labels use exact disjoint exhaustive-category feasibility. Synthetic non-sensitive abstract categories only.
+Run `python3 -B sparse_count.py < example.json`; tests `python3 -B -m unittest -v`.
