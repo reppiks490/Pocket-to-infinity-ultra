@@ -192,7 +192,7 @@ def active_entrypoint_metadata_valid(text):
         return obj
     try:
         value = json.loads(text, object_pairs_hook=unique)
-        json.dumps(value, allow_nan=False)
+        json.dumps(value, allow_nan=False, ensure_ascii=False).encode("utf-8", errors="strict")
         return isinstance(value, dict) or (isinstance(value, list) and all(isinstance(item, dict) for item in value))
     except (ValueError, RecursionError):
         return False
