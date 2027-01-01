@@ -433,6 +433,14 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
         if (reported in ("PLANNED","SHAPE_CHECKED","EXECUTED") and "route" in result
                 and (type(result["route"]) is not str or result["route"]!=route)):
             raise Refusal("BRIDGE_ROUTE_MISMATCH", "Bridge receipt contradicts requested route.", 3)
+        # Explicit error evidence cannot accompany recognized success.
+        # An omitted/null error code and an omitted/null/false error flag
+        # are compatible legacy no-error shapes. Do not truth-test an
+        # empty object, zero or empty text into a successful receipt.
+        if (reported in ("PLANNED","SHAPE_CHECKED","EXECUTED") and
+                (result.get("error_code") is not None or
+                 (result.get("error") is not None and result["error"] is not False))):
+            raise Refusal("BRIDGE_ERROR_CONFLICT","Bridge success receipt contains contradictory error evidence.",3)
     # Keep the existing legacy UNBOUND refusal and recognize the reviewed
     # offline host's other explicit non-success outcomes as failures too.
     # Unknown data labels and status-less legacy JSON retain their shape.
