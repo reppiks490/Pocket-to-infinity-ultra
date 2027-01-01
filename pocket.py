@@ -408,7 +408,11 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
         raise Refusal("BRIDGE_UNAVAILABLE", "Restore the reviewed body for original routes.", 4)
     args = core.read_json(arguments, parse_float=finite_bridge_argument_decimal) if arguments is not None else {}
     result = mcp_call("pocket_execute", {"route": route, "arguments": args, "mode": "execute" if run else "plan"})
-    bad = isinstance(result, dict) and (result.get("error") or result.get("status") in ("REFUSED", "FAILED", "UNBOUND"))
+    # Keep the existing legacy UNBOUND refusal and recognize the reviewed
+    # offline host's other explicit non-success outcomes as failures too.
+    # Unknown data labels and status-less legacy JSON retain their shape.
+    bad = isinstance(result, dict) and (result.get("error") or result.get("status") in
+                                        ("REFUSED", "FAILED", "UNBOUND", "PARTIAL", "STOPPED"))
     return output(result, 3 if bad else 0)
 
 
