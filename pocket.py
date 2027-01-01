@@ -269,14 +269,17 @@ def main():
     if a.cmd in ("counts", "doctor"):
         result = inventory()
         if a.cmd == "doctor" and a.summary:
+            # SQLite count() returns a signed 64-bit integer; reject
+            # impossible receipt counts before rendering derived claims.
+            def count_ok(value):return type(value) is int and 0<=value<2**63
             offline = result.get("offline")
             offline = offline if type(offline) is dict else {}
             registered = offline.get("registered")
-            count_valid = type(registered) is int and registered >= 0
+            count_valid = count_ok(registered)
             if "packs" in offline:
                 packs = offline["packs"]
                 count_valid = (count_valid and type(packs) is dict
-                               and all(type(k) is str and bool(k) and type(n) is int and n >= 0
+                               and all(type(k) is str and bool(k) and count_ok(n)
                                        for k,n in packs.items())
                                and sum(packs.values()) == registered)
             count_label = f"{registered} registered" if count_valid else "unknown"
@@ -306,7 +309,7 @@ def main():
             category_coherent=True
             if "local" in result or "remote" in result:
                 categories=[result.get(k,0) for k in ("local","remote")]
-                category_coherent=(all(type(n) is int and n>=0 for n in categories)
+                category_coherent=(all(count_ok(n) for n in categories)
                                    and type(local_remote) is int and sum(categories)==local_remote)
             # Under the current flattened inventory contract, additional
             # non-reserved keys are explicit reference taxonomy counts.
@@ -319,10 +322,10 @@ def main():
                 category_coherent=(category_coherent and type(references) is int
                     and all(type(k) is str and bool(k.strip()) and
                             not any(ord(c)<32 or 127<=ord(c)<=159 for c in k)
-                            and type(n) is int and n>=0 for k,n in reference_categories.items())
+                            and count_ok(n) for k,n in reference_categories.items())
                     and sum(reference_categories.values())==references)
             if (catalog in ("ready", "present")
-                    and all(type(n) is int and n >= 0 for n in (total, local_remote, references))
+                    and all(count_ok(n) for n in (total, local_remote, references))
                     and total == local_remote + references and category_coherent):
                 print(f"Declared catalog: {total} records; {local_remote} local/remote; {references} references")
             else:
@@ -333,7 +336,7 @@ def main():
                 ("record_valid_id_rows", "record_distinct_valid_ids", "record_invalid_id_rows",
                  "record_duplicate_surplus_rows", "record_invalid_identity_rows"))
             base_checked = (catalog in ("ready", "present") and registry.get("record_identity_status") == "checked"
-                            and all(type(n) is int and n >= 0 for n in
+                            and all(count_ok(n) for n in
                                     (total, valid_ids, distinct_ids, invalid_ids, surplus, malformed_records))
                             and valid_ids + invalid_ids == total and distinct_ids + surplus == valid_ids
                             and bool(valid_ids)==bool(distinct_ids)
@@ -346,7 +349,12 @@ def main():
                 print("Malformed record identities: unknown")
             above = registry.get("record_ids_above_numeric_lookup")
             digits = registry.get("numeric_lookup_max_ascii_digits")
-            if base_checked and type(digits) is int and digits == 18 and type(above) is int and 0 <= above <= distinct_ids:
+            # Nonnegative signed SQLite IDs occupy [0, 2**63-1];
+            # the decimal selector accepts only the first 10**18 IDs.
+            # A partition can reconcile arithmetically yet be impossible.
+            if (base_checked and type(digits) is int and digits == 18 and count_ok(above)
+                    and 0<=above<=min(distinct_ids,2**63-10**18)
+                    and distinct_ids-above<=10**18):
                 print(f"Numeric lookup ({digits} digits): {above} distinct record IDs above limit")
             else:
                 print("Numeric lookup: unknown")
@@ -355,10 +363,10 @@ def main():
             # A positive duplicate surplus proves at least one distinct stored
             # integer ID cannot satisfy the exact unique-row match contract.
             identity_checked = (catalog in ("ready", "present") and registry.get("identity_status") == "checked"
-                                and all(type(n) is int and n >= 0 for n in (row_count, matched, missing))
+                                and all(count_ok(n) for n in (row_count, matched, missing))
                                 and row_count == matched + missing
                                 and ("total" not in result or
-                                     (type(total) is int and 0<=matched<=total))
+                                     (count_ok(total) and 0<=matched<=total))
                                 and ("record_identity_status" not in registry or
                                      (base_checked and matched <= min(distinct_ids - int(surplus > 0), total - malformed_records))))
             if identity_checked:
@@ -366,8 +374,8 @@ def main():
             else:
                 print("Registry identity: unknown")
             malformed = registry.get("metadata_invalid_rows")
-            metadata_checked = (catalog in ("ready", "present") and type(row_count) is int
-                                and type(malformed) is int and 0 <= malformed <= row_count)
+            metadata_checked = (catalog in ("ready", "present") and count_ok(row_count)
+                                and count_ok(malformed) and malformed <= row_count)
             if metadata_checked:
                 print(f"Malformed invocation metadata: {malformed} rows")
             else:
@@ -379,8 +387,8 @@ def main():
             classes=registry.get("classes")
             known_classes={"policy_blocked","declared_active","host_or_public","quarantined",
                            "metadata_only","blocked_on_connect","other_or_unknown"}
-            class_checked=(type(classes) is dict and type(row_count) is int and row_count>=0
-                           and all(type(k) is str and k in known_classes and type(n) is int and n>=0
+            class_checked=(type(classes) is dict and count_ok(row_count)
+                           and all(type(k) is str and k in known_classes and count_ok(n)
                                    for k,n in classes.items()) and sum(classes.values())==row_count)
             # Current inventory is inspection-only and emits integer zero
             # dispatches. An explicit contradictory value cannot support
