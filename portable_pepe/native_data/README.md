@@ -105,3 +105,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v30 — exact abstract polynomial decimal display
 95 fixed local methods; 94 prior descriptors exact. Reviewed standard-library display, signed residual and tolerance classification for supplied abstract interpolated values; 0–18 fractional places, half-even and half-up, outside queries return null. Source PR820 and independent review PR842. 572 positive and 491 refusal checks across 30 suites, 58 source tests. No extrapolation, forecasts or physical-model accuracy claims. Public Galaxy v74 remains separate.
+
+## Native v31 — sparse abstract polynomial node coverage
+96 fixed local methods; all 95 prior descriptors preserved exactly. Reviewed standard-library sparse node audit with declared denominator and explicit missing/invalid/observed states. Known subset stays separate from unknown full result; duplicate observed x prevents both. Bounded scalar types, text, exact integers and encoded result. Source PR821 and independent review PR860; 584 positive and 509 refusal checks; 62 source tests. No extrapolation, forecasts or physical-model claims; public v74 separate.
