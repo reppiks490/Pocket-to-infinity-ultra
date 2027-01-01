@@ -1,0 +1,2 @@
+# Exact literal finite/repeating radix text parser
+ASCII uppercase numeral grammar, explicit base 2–36, no expression evaluation, normalization or truncated suffix inference. Finite and parenthesized repeating fractional digits map to exact rational values. Preserves raw negative zero, nonminimal repeating forms accepted with exact value. Python standard library: `python3 -B radix_parse.py <example.json`; `python3 -B -m unittest -v`. Four tests covering S01/S02 roundtrips across 35 bases and 11 invalid controls. Ordinary numeric text only.
