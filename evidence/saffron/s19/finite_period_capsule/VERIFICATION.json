@@ -1,0 +1,69 @@
+{
+  "altered_file_detected": true,
+  "environment": "Python 3.12.16; Node 24.24.0; clean extracted cloud scratch, not clean machine",
+  "replays": [
+    {
+      "expected": "period-core-expected.json",
+      "input": "period-core-example.json",
+      "script": "finite_period.py",
+      "sha256": "d6cbc44489a1e5027f8496dd7d1618d1daf4c97b7c6d22f567feeccb4aa860e0"
+    },
+    {
+      "expected": "sparse-expected.json",
+      "input": "example.json",
+      "script": "sparse_finite_period.py",
+      "sha256": "e1ba75a2f476c29e9eac78d7ee252691f554faabab3e6878214be4da0ae67111"
+    },
+    {
+      "expected": "expected.csv",
+      "input": "example.json",
+      "script": "finite_period_csv.py",
+      "sha256": "01f2c41a5cf7958aee55948d398e152f1c52ae95f9fcf42d2fd5236a3f48a568"
+    },
+    {
+      "expected": "sample-workbook.zip",
+      "input": "example.json",
+      "script": "finite_period_xlsx.py",
+      "sha256": "27247a6cddce3257710572b6a3562036374cd0a3984adaf1aaf99d38acf49939"
+    },
+    {
+      "expected": "example.html",
+      "input": "example.json",
+      "script": "finite_period_report.py",
+      "sha256": "0bb3ba12a5052ecbae67168a5dd9b5196b8b651ea4a4f877c87d0e6020a99879"
+    },
+    {
+      "expected": "example.svg",
+      "input": "example.json",
+      "script": "finite_period_svg.py",
+      "sha256": "a828f6c5d657f07cf5953f875d777e6e016cf0fdf9318eb33f85216a4f77654e"
+    },
+    {
+      "expected": "oracle-expected.json",
+      "input": null,
+      "script": "oracle.py",
+      "sha256": "93221e88c4913fdb1b0b1e532e8dd09ad8e38dd7f4c8ea35d24b68f73a33c495"
+    },
+    {
+      "expected": "grid-expected.json",
+      "input": null,
+      "script": "grid.py",
+      "sha256": "aa99de6cba38bfb61ef607d1d32c27205211f664705a964d5c33d8657e6c9470"
+    },
+    {
+      "expected": "contrast-expected.json",
+      "input": null,
+      "script": "contrast.py",
+      "sha256": "0bf56adc882866065c2ecf16c2ad3d463c5a184584292f33b1e70bc24b1f3a8b"
+    },
+    {
+      "expected": "node-expected.json",
+      "input": null,
+      "script": "node_compare.py",
+      "sha256": "3c1a7815fdb4b7bb62b7c7a378fc172d033321387f40a8e9a31f09f720111fe9"
+    }
+  ],
+  "scope": "Finite abstract numeric compatibility only; no inference, signal, time, physical, prediction, financial, installed Pocket/Office/browser/deployed proof",
+  "source_pins": 32,
+  "unit_tests": 23
+}
