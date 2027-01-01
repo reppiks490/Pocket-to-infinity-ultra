@@ -1,0 +1,2 @@
+# Sparse abstract interval-rank coverage
+`python3 -B sparse_rank.py < example.json`. Distinguishes absent/null/blank/invalid/observed (including true zero); ranks only among valid supplied intervals. No full-declared rank if any missing or invalid; exact fraction uses other observed items, singleton undefined. No imputation, actual ranking, population inference or consequential decisions. `python3 -B -m unittest -v`.
