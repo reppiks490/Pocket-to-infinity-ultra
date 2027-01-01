@@ -121,8 +121,12 @@ def compare_metadata(stages,*,fields=FIELDS,scope="four_explicit_stored_route_me
     gap_changed=set()
     gap_after_absence=set()
     gap_field_ids={field:set() for field in fields}
+    same_reobserved=set();same_after_absence=set();same_across_unknown=set()
+    same_observations=0
+    unknown_stages=set()
     for stage,(_,rows) in enumerate(stages):
         if rows is None:
+            unknown_stages.add(stage)
             continue
         for idx,values in rows.items():
             if idx in last_seen:
@@ -133,11 +137,15 @@ def compare_metadata(stages,*,fields=FIELDS,scope="four_explicit_stored_route_me
                         gap_after_absence.add(idx)
                     for field,x,y in zip(fields,previous_values,values):
                         if x!=y:gap_field_ids[field].add(idx)
+                elif previous_stage<stage-1:
+                    same_reobserved.add(idx);same_observations+=1
+                    if previous_stage<last_verified_stage:same_after_absence.add(idx)
+                    if any(previous_stage<i<stage for i in unknown_stages):same_across_unknown.add(idx)
             last_seen[idx]=(stage,values)
         last_verified_stage=stage
     # Consecutive verified route sets across unknown stages can prove an
     # observed membership difference, but not when (or how often) it occurred.
-    gap_added=set();gap_removed=set();gap_membership_observations=0
+    gap_added=set();gap_removed=set();gap_membership_observations=0;gap_membership_unchanged=0
     previous_stage=-1;previous_rows=None
     for stage,(_,rows) in enumerate(stages):
         if rows is None:continue
@@ -146,6 +154,7 @@ def compare_metadata(stages,*,fields=FIELDS,scope="four_explicit_stored_route_me
             gone=previous_rows.keys()-rows.keys()
             gap_added.update(new);gap_removed.update(gone)
             gap_membership_observations+=bool(new or gone)
+            gap_membership_unchanged+=not (new or gone)
         previous_stage,previous_rows=stage,rows
     first,last=stages[0][1],stages[-1][1]
     membership_restored=sum((idx in first)==(idx in last) for idx in gap_added|gap_removed) if first is not None and last is not None else None
@@ -167,12 +176,17 @@ def compare_metadata(stages,*,fields=FIELDS,scope="four_explicit_stored_route_me
                 "scope":"consecutive_observations_of_id_across_one_or_more_intervening_stages",
                 "changed_distinct_ids":len(gap_changed),
                 "after_verified_absence_changed_ids":len(gap_after_absence),
+                "same_value_reobserved_ids":len(same_reobserved),
+                "same_value_reobservations":same_observations,
+                "after_verified_absence_same_value_ids":len(same_after_absence),
+                "across_unverified_same_value_ids":len(same_across_unknown),
                 "field_changed_ids":{field:len(gap_field_ids[field]) for field in fields},
                 "endpoint_restored_after_change_ids":gap_restored,
                 "counts_may_overlap":True,"intervening_values_inferred":False},
             "nonadjacent_route_membership":{
                 "scope":"consecutive_verified_route_sets_across_unverified_stages",
                 "changed_observations":gap_membership_observations,
+                "unchanged_observations":gap_membership_unchanged,
                 "added_route_ids":len(gap_added),"removed_route_ids":len(gap_removed),
                 "endpoint_restored_membership_ids":membership_restored,
                 "counts_may_overlap":True,"intervening_membership_inferred":False},
@@ -211,7 +225,7 @@ def compare_reference_membership(stages):
     # Count transitions separately across unverified gaps; never infer
     # membership during an unknown stage or interpret rows as installed.
     added=set();removed=set();gap_added=set();gap_removed=set()
-    adjacent=nonadjacent=0;previous=None;previous_stage=-1
+    adjacent=nonadjacent=unchanged_nonadjacent=0;previous=None;previous_stage=-1
     for stage,(_,ids) in enumerate(stages):
         if ids is None:continue
         if previous is not None:
@@ -220,6 +234,7 @@ def compare_reference_membership(stages):
                 adjacent+=bool(new or gone);added.update(new);removed.update(gone)
             else:
                 nonadjacent+=bool(new or gone);gap_added.update(new);gap_removed.update(gone)
+                unchanged_nonadjacent+=not(new or gone)
         previous=ids;previous_stage=stage
     first,last=stages[0][1],stages[-1][1]
     touched=added|removed|gap_added|gap_removed
@@ -232,6 +247,7 @@ def compare_reference_membership(stages):
             "endpoint_observation_status":"OBSERVED" if first is not None and last is not None else "UNVERIFIED",
             "unverified_stages":unknown,"invalid_or_refused_stages":invalid,
             "changed_adjacent_observations":adjacent,"changed_nonadjacent_observations":nonadjacent,
+            "unchanged_nonadjacent_observations":unchanged_nonadjacent,
             "added_distinct_ids":len(added),"removed_distinct_ids":len(removed),
             "nonadjacent_added_distinct_ids":len(gap_added),"nonadjacent_removed_distinct_ids":len(gap_removed),
             "endpoint_restored_membership_ids":restored,"counts_may_overlap":True,
