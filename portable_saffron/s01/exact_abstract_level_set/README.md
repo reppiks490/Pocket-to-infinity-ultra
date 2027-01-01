@@ -1,0 +1,1 @@
+Exact equality preimages of supplied abstract piecewise linear function, 1–64 strictly increasing x coordinates. Point and plateau intervals merged only if touching, no extrapolation. No physical, predictive, trading or real-world control use. Python standard library: python3 -B level_set.py < example.json.
