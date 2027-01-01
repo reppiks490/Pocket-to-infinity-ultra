@@ -35,7 +35,7 @@ class IdentityProjectionPin(unittest.TestCase):
         self.assertNotEqual(m.structure.identity_projection_digest([(0,'α','γ'),rows[1]]),expected)
     def test_schema_and_history_bind_same_projection(self):
         p,q=self.paths()
-        a=m.structure.audit(p)['tables']['records']['identity_projection_sha256']
+        a=m.structure.audit(p)['record_identity_projection_sha256']
         b=m.history.read_copy(p)[0]['identity_projection_sha256']
         self.assertEqual(a,b)
         self.assertIsNotNone(a)

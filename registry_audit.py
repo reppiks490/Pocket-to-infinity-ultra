@@ -171,6 +171,7 @@ def audit(filename):
                 )""").fetchone()[0]
             schema = scoped_schema(db)
             counts = {}
+            projection_pin=None
             for table in TABLES:
                 rows, distinct, invalid = db.execute(
                     f"SELECT count(*),count(DISTINCT CASE WHEN {VALID} THEN idx END),"
@@ -192,12 +193,11 @@ def audit(filename):
                         f"SELECT count(*) FROM {table} WHERE NOT valid_identity(kind) "
                         "OR NOT valid_identity(name)").fetchone()[0]
                 if table=="records":
-                    row["identity_projection_sha256"]=None
                     if row["id_set_sha256"] is not None and not row["invalid_identity_rows"]:
                         # An individually valid structural observation may be
                         # too large for the history-compatible identity pin.
                         try:
-                            row["identity_projection_sha256"]=identity_projection_digest(
+                            projection_pin=identity_projection_digest(
                                 db.execute("SELECT idx,kind,name FROM records ORDER BY idx LIMIT ?",(MAX_ID_PIN_ROWS+1,)))
                         except AuditRefusal:
                             pass
@@ -276,7 +276,7 @@ def audit(filename):
         issues |= any(v for k,v in relations.items() if not k.endswith("_matched_ids"))
         issues |= any(coverage[k] for k in ("bound_without_invoke_ids", "reference_without_ref_ids", "bound_reference_overlap_ids"))
         return {"schema_version": 1, "snapshot_sha256": measured, "snapshot_bytes": before[2], "status": "REVIEW" if issues else "CONSISTENT",
-                "tables": counts, "relations": relations, "coverage": coverage, "name_resolution": name_resolution, "execution_verified": False,
+                "tables": counts, "record_identity_projection_sha256":projection_pin, "relations": relations, "coverage": coverage, "name_resolution": name_resolution, "execution_verified": False,
                 "scope": "structural_snapshot_only",
                 "numeric_lookup": numeric_lookup, "name_selector":name_selector,
                 "catalog_schema": schema,
