@@ -1,0 +1,2 @@
+# Sparse exact interval batch
+Up to 64 independent abstract interval-operation records. Preserve separate absent/null/blank/invalid/observed states for each operand, and report both-observed, bounded, undefined possible zero, and incomplete denominators. No imputation. Bounded results use the exact decimal enclosure and interior grid count; undefined results have no invented finite output. Run `python3 -B sparse_interval.py < example.json` and `python3 -B -m unittest -v`. Standalone, no physical, confidence or domain claim.
