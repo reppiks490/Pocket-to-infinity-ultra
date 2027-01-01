@@ -354,6 +354,19 @@ def fetch(path, auth):
             payload = candidate
         if payload is None:
             raise ValueError("missing response")
+        # Cleanup success does not establish that the validated receipt
+        # remained attached to the same response metadata. Recheck ordinary
+        # headers/identity only, not transport parser state after close.
+        # A post-close mutation is invalid evidence, not a fresh HTTP status.
+        try:
+            verify_response_identity(r, BASE + path)
+            if (declared_content_type(r)!=media_type
+                    or declared_content_encoding(r)!=encoding
+                    or declared_transfer_encoding(r)!=transfer_encoding
+                    or declared_length(r)!=length):
+                raise ValueError("response declaration changed")
+        except (Exception,SystemExit):
+            raise ResponseRefused("INVALID_RESPONSE") from None
     except urllib.error.HTTPError as e:
         # An opener HTTPError is not proof of the requested endpoint's
         # status unless the response target also exactly matches the request.
