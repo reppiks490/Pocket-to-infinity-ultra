@@ -160,7 +160,7 @@ def local_rows(query="", kind=None):
     return matches
 
 
-def registry_search(a):
+def validate_search_input(a):
     if type(a.limit) is not int or not 1 <= a.limit <= 500:
         raise Refusal("INVALID_LIMIT", "Use a limit of 1 to 500.")
     if not isinstance(a.query, str) or "\x00" in a.query or len(a.query) > 4096:
@@ -180,6 +180,10 @@ def registry_search(a):
                 raise ValueError("kind byte limit")
         except (ValueError, UnicodeError):
             raise Refusal("INPUT_INVALID", "Search kind must be bounded valid UTF-8 text.") from None
+
+
+def registry_search(a):
+    validate_search_input(a)
     # Search terms are literal text, not SQL LIKE patterns.
     q = "%" + a.query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
     prefix = q[1:]
@@ -392,6 +396,7 @@ def main():
             return output(rows("SELECT * FROM records WHERE idx=?", (int(a.name),)))
         return output(rows("SELECT * FROM records WHERE name=?", (a.name,)))
     if a.cmd == "search":
+        validate_search_input(a)
         legacy = registry_search(a) if DB.is_file() else []
         found = local_rows(a.query, a.kind)
         if legacy and not a.query.startswith("ultra."):
