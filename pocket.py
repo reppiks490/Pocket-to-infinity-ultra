@@ -518,8 +518,18 @@ def main():
             raise Refusal("INPUT_INVALID", "Route declaration filter must be an explicit boolean.")
         if type(a.limit) is not int or not 1<=a.limit<=500:
             raise Refusal("INVALID_LIMIT", "Use a limit of 1 to 500.")
-        if not DB.is_file() or a.kind == "local":
+        # An explicit local filter selects only the existing offline
+        # surface, not a fallback inferred from catalog path errors.
+        if a.kind=="local":
             return output(local_rows(kind=a.kind)[:a.limit] if not a.invocable or core.node_runtime() else [])
+        try:
+            catalog_info=DB.lstat()
+        except FileNotFoundError:
+            return output(local_rows(kind=a.kind)[:a.limit] if not a.invocable or core.node_runtime() else [])
+        except OSError:
+            raise Refusal("CATALOG_UNAVAILABLE","Route catalog path is unavailable.",4) from None
+        if not stat.S_ISREG(catalog_info.st_mode):
+            raise Refusal("CATALOG_UNAVAILABLE","Route catalog path is not a regular file.",4)
         sql = "SELECT i.idx,i.kind,i.name,i.invoke_status,i.installed_path,i.blocker FROM invoke_registry i WHERE 1=1"
         args = []
         if a.invocable:
