@@ -1,0 +1,28 @@
+F
+======================================================================
+FAIL: test_bound_payload_change_same_pass (__main__.Test.test_bound_payload_change_same_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SOURCE_ROOT>/portable_lattice/l17/nominated-route-revalidation/test_revalidation.py", line 35, in test_bound_payload_change_same_pass
+    r=self.good(q(make(a),make(b)))['routes'][0];self.assertEqual(r['dataset_digest_changes_both_bound'],1);self.assertEqual(r['dataset_digest_changes_not_both_bound'],0)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l17/nominated-route-revalidation/test_revalidation.py", line 30, in good
+    r=call(CLI,x);self.assertEqual((r.returncode,r.stderr),(0,b''));self.assertNotIn(b'synthetic-',r.stdout);return json.loads(r.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[223 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: c'
+-  b"an't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v4-c-2027"
+-  b"0101/portable_lattice/l17/nominated-route-revalidation/revalidation.py': [Er"
+-  b'rno 2] No such file or directory\n')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.931s
+
+FAILED (failures=1)
