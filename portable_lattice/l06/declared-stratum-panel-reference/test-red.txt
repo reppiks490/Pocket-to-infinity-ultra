@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_same_e5_different_weight (__main__.Tests.test_same_e5_different_weight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-root>/portable_lattice/l06/declared-stratum-panel-reference/test_reference.py", line 57, in test_same_e5_different_weight
+    a,b=self.ok(make()),self.ok(make(weights=(1,3)));self.assertEqual(a['pooled'],b['pooled']);self.assertEqual(a['pooled']['signed_difference'],'0');self.assertEqual(a['weighted_reference']['signed_difference'],'-1/2');self.assertEqual(b['weighted_reference']['signed_difference'],'1/2')
+        ^^^^^^^^^^^^^^^
+  File "<isolated-root>/portable_lattice/l06/declared-stratum-panel-reference/test_reference.py", line 53, in ok
+    p=call(OWN,q);self.assertEqual(p.returncode,0,p.stderr);o=json.loads(p.stdout);self.assertEqual(o['request_sha256'],sha(canon(q)));self.assertNotIn(b'synthetic-hidden-',p.stdout);return o
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '<isolated-root>/portable_lattice/l06/declared-stratum-panel-reference/reference.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.875s
+
+FAILED (failures=1)
