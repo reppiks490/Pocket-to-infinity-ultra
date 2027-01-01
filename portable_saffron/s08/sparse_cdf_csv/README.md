@@ -1,0 +1,1 @@
+Inert canonical typed JSON CSV: 29 summary rows, up to 64 declared records and 64 sorted paired observed rows, 22 fields. Exact rational strings, no missing-as-zero, 4096 chars/cell maximum. No spreadsheet formula evaluation. python3 -B cdf_csv.py < example.json.
