@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_selected_only (__main__.Tests.test_selected_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-root>/portable_lattice/l05/detached-physical-binding/test_binding.py", line 40, in test_selected_only
+    q=request();o=self.ok(q)
+                  ^^^^^^^^^^
+  File "<isolated-root>/portable_lattice/l05/detached-physical-binding/test_binding.py", line 36, in ok
+    p=own(q);self.assertEqual(p.returncode,0,p.stderr);return json.loads(p.stdout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '<isolated-root>/portable_lattice/l05/detached-physical-binding/detached_binding.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.147s
+
+FAILED (failures=1)
