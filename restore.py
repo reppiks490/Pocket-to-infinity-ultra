@@ -249,7 +249,7 @@ def check_symlink(path, target):
             depth -= 1
 
 
-def unpack(stream, root, links, max_bytes, max_members, link_receipts=None, file_receipts=None):
+def unpack(stream, root, links, max_bytes, max_members, link_receipts=None, file_receipts=None, tree_receipts=None):
     count = size = link_count = symlink_readbacks = hardlink_readbacks = regular_count = 0
     # One explicit member per normalized archive path. An implicit parent
     # created during unpack is not an explicit member and may appear later.
@@ -257,6 +257,8 @@ def unpack(stream, root, links, max_bytes, max_members, link_receipts=None, file
     with closing(sqlite3.connect("")) as seen, tarfile.open(mode="r|", fileobj=stream, tarinfo=StrictMember) as archive:
         seen.execute("PRAGMA cache_size=-2048")
         seen.execute("CREATE TABLE members(path TEXT PRIMARY KEY, size INTEGER, digest TEXT) WITHOUT ROWID")
+        if tree_receipts is not None:
+            seen.execute("CREATE TABLE tree_paths(path TEXT PRIMARY KEY, kind TEXT NOT NULL) WITHOUT ROWID")
         while member := archive.next():
             archive.members.clear()  # keep no in-memory directory of the body
             count += 1
@@ -269,6 +271,14 @@ def unpack(stream, root, links, max_bytes, max_members, link_receipts=None, file
             require(member.sparse is None and 0 <= member.size <= max_bytes - size,
                     "invalid size, sparse member or storage limit exceeded")
             require(member.isfile() or member.size == 0, "unexpected member payload")
+            if tree_receipts is not None:
+                kind=("directory" if member.isdir() else "symlink" if member.issym() else "regular")
+                for parent in path.parents:
+                    if parent.parts:
+                        seen.execute("INSERT OR IGNORE INTO tree_paths VALUES (?,'directory')",(str(parent),))
+                if path.parts:
+                    seen.execute("INSERT OR IGNORE INTO tree_paths VALUES (?,?)",(str(path),kind))
+                    require(seen.execute("SELECT kind FROM tree_paths WHERE path=?",(str(path),)).fetchone()==(kind,),"archive tree kind conflict")
             dest = root / path
             dest.parent.mkdir(mode=0o700, exist_ok=True, parents=True)
             if member.isdir():
@@ -322,6 +332,17 @@ def unpack(stream, root, links, max_bytes, max_members, link_receipts=None, file
             padding += len(chunk)
             require(padding <= 16 * CHUNK and not chunk.strip(b"\0"), "invalid tar padding")
         require(padding % 512 == 0, "partial tar block")
+        tree_count=0
+        if tree_receipts is not None:
+            for name,kind in seen.execute("SELECT path,kind FROM tree_paths ORDER BY path"):
+                tree_count+=1
+                require(tree_count<=max_members*128,"archive tree path budget exceeded")
+                directory_identity=None
+                if kind=="directory":
+                    st=(root/relative(name)).lstat()
+                    require(stat.S_ISDIR(st.st_mode),"archive tree directory changed")
+                    directory_identity=[st.st_dev,st.st_ino,stat.S_IMODE(st.st_mode)]
+                tree_receipts.write(json.dumps([name,kind,directory_identity])+"\n")
     links.seek(0)
     for row in links:
         name, target = json.loads(row)
@@ -333,8 +354,49 @@ def unpack(stream, root, links, max_bytes, max_members, link_receipts=None, file
         if link_receipts is not None:link_receipts.write(json.dumps(["symlink",name,target])+"\n")
         symlink_readbacks += 1
     require(symlink_readbacks + hardlink_readbacks == link_count, "link readback coverage mismatch")
-    return {"members": count, "unique_explicit_member_paths": count, "file_bytes": size, "regular_payloads":regular_count, "links": link_count,
+    result={"members": count, "unique_explicit_member_paths": count, "file_bytes": size, "regular_payloads":regular_count, "links": link_count,
             "symlink_readbacks": symlink_readbacks, "hardlink_readbacks": hardlink_readbacks}
+    if tree_receipts is not None:result["archive_tree_path_count"]=tree_count
+    return result
+
+
+def verify_archive_tree(root,ledger,expected):
+    """Exact archive-defined path/type closure, including implicit directories.
+
+    Disk-backed expected membership and depth-first bounded traversal. Existing
+    file/link receipts bind contents; directory identity is a separate check.
+    This is an observation of the private stage, not continuous atomic proof.
+    """
+    ledger.seek(0);count=observed=0
+    try:
+        with closing(sqlite3.connect("")) as remaining:
+            remaining.execute("PRAGMA cache_size=-2048")
+            remaining.execute("CREATE TABLE paths(path TEXT PRIMARY KEY,kind TEXT,dir_identity TEXT) WITHOUT ROWID")
+            for line in ledger:
+                count+=1;require(count<=expected,"archive tree receipt count mismatch")
+                name,kind,ident=json.loads(line);rel=relative(name)
+                require(rel.parts and kind in ("directory","regular","symlink"),"invalid archive tree receipt")
+                try:remaining.execute("INSERT INTO paths VALUES (?,?,?)",(str(rel),kind,json.dumps(ident)))
+                except sqlite3.IntegrityError:raise Refusal("duplicate archive tree receipt") from None
+            require(count==expected,"archive tree receipt count mismatch")
+            def visit(path,depth):
+                nonlocal observed
+                require(depth<=128 and path.resolve(strict=True)==path,"archive tree directory changed")
+                with os.scandir(path) as entries:
+                    for entry in entries:
+                        observed+=1;require(observed<=expected,"archive tree contains additional paths")
+                        item=Path(entry.path);rel=str(item.relative_to(root));st=entry.stat(follow_symlinks=False)
+                        kind=("directory" if stat.S_ISDIR(st.st_mode) else "regular" if stat.S_ISREG(st.st_mode) else "symlink" if stat.S_ISLNK(st.st_mode) else "unsupported")
+                        row=remaining.execute("SELECT kind,dir_identity FROM paths WHERE path=?",(rel,)).fetchone()
+                        require(row is not None and row[0]==kind,"archive tree path or type changed")
+                        if kind=="directory":
+                            require(json.loads(row[1])==[st.st_dev,st.st_ino,stat.S_IMODE(st.st_mode)],"archive tree directory identity changed")
+                        remaining.execute("DELETE FROM paths WHERE path=?",(rel,))
+                        if kind=="directory":visit(item,depth+1)
+            visit(root,0)
+            require(observed==expected and remaining.execute("SELECT 1 FROM paths LIMIT 1").fetchone() is None,"archive tree missing paths")
+    except OSError:raise Refusal("archive tree readback failed") from None
+    return observed
 
 
 def verify_regular_receipts(root,ledger,expected_count,expected_bytes):
@@ -636,7 +698,7 @@ def restore(a):
     require(dest.name not in ("", ".", "..") and not os.path.lexists(dest),
             "destination must be a new path")
     dest = dest.parent.resolve(strict=True) / dest.name
-    with tempfile.TemporaryDirectory(prefix=".pocket-stage-", dir=dest.parent) as work, tempfile.TemporaryFile("w+t",dir=work) as link_receipts, tempfile.TemporaryFile("w+t",dir=work) as file_receipts:
+    with tempfile.TemporaryDirectory(prefix=".pocket-stage-", dir=dest.parent) as work, tempfile.TemporaryFile("w+t",dir=work) as link_receipts, tempfile.TemporaryFile("w+t",dir=work) as file_receipts, tempfile.TemporaryFile("w+t",dir=work) as tree_receipts:
         root = Path(work) / "body"
         root.mkdir(mode=0o700)
         original_stage=stage_identity(root)
@@ -645,7 +707,7 @@ def restore(a):
             verify_spool(archive, expected, report["archive_bytes"])
             report["archive_spool_readback_verified"] = True
             with decoded(archive, name) as stream, tempfile.TemporaryFile("w+t", dir=work) as links:
-                report.update(unpack(stream, root, links, a.max_bytes, a.max_members,link_receipts,file_receipts))
+                report.update(unpack(stream, root, links, a.max_bytes, a.max_members,link_receipts,file_receipts,tree_receipts))
         require(stage_identity(root)==original_stage,"restore stage changed after unpack")
         registry_before=None
         report["registry_checks"] = {"integrity_check": "not_verified",
@@ -668,6 +730,7 @@ def restore(a):
         report["registry_file_receipts_stage_rebound"]=registry_before is not None and bool(a.files_sums)
         report["link_stage_readbacks"]=verify_link_receipts(root,link_receipts,report["links"],a.max_bytes)
         report["regular_payload_stage_readbacks"],report["regular_payload_stage_bytes"]=verify_regular_receipts(root,file_receipts,report["regular_payloads"],report["file_bytes"])
+        report["archive_tree_path_stage_readbacks"]=verify_archive_tree(root,tree_receipts,report["archive_tree_path_count"])
         require(stage_identity(root)==original_stage,"restore stage changed before publication")
         publish(root, dest)
     return {**report, "status": "RESTORED_QUARANTINED"}
