@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import json
 import math
+import re
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -21,6 +22,17 @@ from offline_cli import Refusal
 DB = ROOT / "index" / "catalog.sqlite"
 APP = ROOT / "app"
 ACTIVATED = ROOT / "activated"
+CATALOG_MAX_CATEGORY_COUNT = 4096
+CATALOG_MAX_CATEGORY_PAYLOAD_BYTES = 1024 * 1024
+CATALOG_MAX_RECORD_ROWS = 1_000_000
+CATALOG_MAX_INVOCATION_ROWS = 100_000
+CATALOG_MAX_INVOCATION_PAYLOAD_BYTES = 32 * 1024 * 1024
+CATALOG_MAX_IDENTITY_WORK_BYTES = 64 * 1024 * 1024
+
+
+def catalog_identity_valid(value):
+    return int(isinstance(value, str) and bool(value.strip())
+               and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value))
 
 
 def rows(sql, args=()):
@@ -88,28 +100,246 @@ def mcp_call(tool, arguments):
     return result
 
 
+CATALOG_RESERVED_KIND_LABELS=frozenset(("catalog_available","catalog_status",
+    "bridge_present","offline","total","executable","references","registry"))
+
+def catalog_kind_valid(kind):
+    return catalog_identity_valid(kind) and kind not in CATALOG_RESERVED_KIND_LABELS
+
+
+def catalog_counts_and_refs():
+    """One SQLite snapshot for both record and invocation aggregates."""
+    if not DB.is_file() or DB.resolve() != DB:
+        raise Refusal("CATALOG_UNAVAILABLE", "Restore the verified catalog snapshot.", 4)
+    db = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True, timeout=5)
+    try:
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA trusted_schema=OFF")
+        db.execute("PRAGMA query_only=ON")
+        db.execute("BEGIN")
+        # Only ordinary stored tables can supply authoritative catalog counts;
+        # a view or virtual table may synthesize rows that are not catalog records.
+        kinds = dict(db.execute("SELECT name,type FROM pragma_table_list WHERE schema='main'"))
+        if any(kinds.get(table) != "table" for table in ("records", "invoke_registry")):
+            raise ValueError("Required ordinary catalog table missing")
+        # Ordinary tables can still expose generated columns. Required
+        # count/metadata fields must be stored, and a generated optional
+        # blocker cannot be silently ignored while inspecting an active row.
+        record_columns = {r[1] for r in db.execute("PRAGMA main.table_xinfo(records)") if r[6]==0}
+        invocation_schema = {r[1]:r[6] for r in db.execute("PRAGMA main.table_xinfo(invoke_registry)")}
+        invoke_columns = {name for name,hidden in invocation_schema.items() if hidden==0}
+        required_invocation={"idx","name","installed_path","invoke_status","entrypoint"}
+        if ("kind" not in record_columns or not required_invocation<=invoke_columns or
+                ("blocker" in invocation_schema and "blocker" not in invoke_columns)):
+            raise ValueError("Required ordinary catalog fields missing")
+        # Bound row work independently of stored bytes. Empty or repeated
+        # labels cannot hide arbitrarily many identity/UDF/join inputs.
+        # A LIMIT admission query stops after the first excess row.
+        record_rows=db.execute(
+            "SELECT count(*) FROM (SELECT 1 FROM records LIMIT ?)",
+            (CATALOG_MAX_RECORD_ROWS+1,)).fetchone()[0]
+        if record_rows>CATALOG_MAX_RECORD_ROWS:
+            raise ValueError("Catalog record row budget exceeded")
+        # The invocation projection limit used below is too late to bound
+        # the identity byte aggregate and taxonomy work above materialization.
+        # Admit its row count before either full-table scan in this snapshot.
+        invocation_rows=db.execute(
+            "SELECT count(*) FROM (SELECT 1 FROM invoke_registry LIMIT ?)",
+            (CATALOG_MAX_INVOCATION_ROWS+1,)).fetchone()[0]
+        if invocation_rows>CATALOG_MAX_INVOCATION_ROWS:
+            raise ValueError("Invocation row budget exceeded")
+        blocker_column = ",blocker" if "blocker" in invoke_columns else ""
+        # Refuse an oversized projection before unrelated identity/taxonomy
+        # scans. Bound the same-snapshot Python materialization before copying any
+        # metadata into Python. This is a projection payload/row cap, not a
+        # SQLite process-memory or total catalog-size guarantee.
+        projection = "idx,name,installed_path,invoke_status,entrypoint" + blocker_column
+        payload = "+".join("coalesce(length(CAST("+field+" AS BLOB)),0)" for field in projection.split(","))
+        projected_rows,projected_bytes=db.execute(
+            "SELECT count(*),coalesce(sum("+payload+"),0) FROM (SELECT "+projection+
+            " FROM invoke_registry LIMIT ?)",(CATALOG_MAX_INVOCATION_ROWS+1,)).fetchone()
+        if (projected_rows>CATALOG_MAX_INVOCATION_ROWS or
+                projected_bytes>CATALOG_MAX_INVOCATION_PAYLOAD_BYTES):
+            raise ValueError("Invocation materialization budget exceeded")
+        # The identity UDFs and join also consume record names and invocation
+        # kinds not included in the output projection. Bound their aggregate
+        # stored byte input before invoking Python or materializing references.
+        # This is not a SQLite scan-time or total process-memory bound.
+        identity_bytes=0
+        for table,columns in (("records",record_columns),("invoke_registry",invoke_columns)):
+            if {"idx","kind","name"}<=columns:
+                identity_bytes+=db.execute(
+                    f"SELECT coalesce(sum(coalesce(length(CAST(kind AS BLOB)),0)+"
+                    f"coalesce(length(CAST(name AS BLOB)),0)),0) FROM {table}").fetchone()[0]
+                if identity_bytes>CATALOG_MAX_IDENTITY_WORK_BYTES:
+                    raise ValueError("Catalog identity payload budget exceeded")
+        # Bound the distinct taxonomy projection before converting stored
+        # labels to Python dict keys. Repeated record rows charge their label
+        # once. This bounds output structure, not SQLite grouping work.
+        category_count,category_bytes=db.execute(
+            "SELECT count(*),coalesce(sum(coalesce(length(CAST(kind AS BLOB)),0)),0) "
+            "FROM (SELECT kind FROM records GROUP BY kind COLLATE BINARY LIMIT ?)",
+            (CATALOG_MAX_CATEGORY_COUNT+1,)).fetchone()
+        if category_count>CATALOG_MAX_CATEGORY_COUNT or category_bytes>CATALOG_MAX_CATEGORY_PAYLOAD_BYTES:
+            raise ValueError("Catalog category projection budget exceeded")
+        counts = {r["kind"]: r["n"] for r in db.execute("SELECT kind,count(*) n FROM records GROUP BY kind COLLATE BINARY")}
+        # A malformed category invalidates the inventory regardless of
+        # invocation data. Refuse before copying refs or scanning identities.
+        if any(not catalog_kind_valid(k) for k in counts):
+            raise ValueError("Invalid catalog kind")
+        refs = [dict(r) for r in db.execute("SELECT "+projection+" FROM invoke_registry")]
+        identity_columns = {"idx", "kind", "name"}
+        matched = None
+        db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
+        record_health = {"record_identity_status": "unavailable",
+                         "record_valid_id_rows": None, "record_distinct_valid_ids": None,
+                         "record_invalid_id_rows": None, "record_duplicate_surplus_rows": None,
+                         "record_invalid_identity_rows": None,
+                         "record_ids_above_numeric_lookup": None, "numeric_lookup_max_ascii_digits": 18}
+        if identity_columns <= record_columns:
+            valid, distinct, invalid, bad_identity, above = db.execute("""
+                SELECT count(*) FILTER (WHERE typeof(idx)='integer' AND idx>=0),
+                  count(DISTINCT CASE WHEN typeof(idx)='integer' AND idx>=0 THEN idx END),
+                  count(*) FILTER (WHERE typeof(idx)!='integer' OR idx<0),
+                  count(*) FILTER (WHERE NOT pocket_identity_valid(kind) OR NOT pocket_identity_valid(name)),
+                  count(DISTINCT CASE WHEN typeof(idx)='integer' AND idx>999999999999999999 THEN idx END)
+                FROM records""").fetchone()
+            record_health.update(record_identity_status="checked", record_valid_id_rows=valid,
+                record_distinct_valid_ids=distinct, record_invalid_id_rows=invalid,
+                record_duplicate_surplus_rows=valid-distinct, record_invalid_identity_rows=bad_identity,
+                record_ids_above_numeric_lookup=above)
+        if identity_columns <= record_columns and identity_columns <= invoke_columns:
+            # Count numeric-equal storage rows before requiring one integer.
+            # Otherwise REAL 3.0 is discarded before detecting INTEGER 3.
+            matched = {row[0] for row in db.execute("""WITH r AS (
+                SELECT idx,min(kind) kind,min(name) name FROM records
+                GROUP BY idx HAVING count(*)=1 AND min(typeof(idx))='integer' AND idx>=0
+              ), i AS (
+                SELECT idx,min(kind) kind,min(name) name FROM invoke_registry
+                GROUP BY idx HAVING count(*)=1 AND min(typeof(idx))='integer' AND idx>=0
+              )
+              SELECT i.idx FROM i JOIN r ON i.idx=r.idx
+              AND pocket_identity_valid(i.kind)=1 AND pocket_identity_valid(i.name)=1
+              AND pocket_identity_valid(r.kind)=1 AND pocket_identity_valid(r.name)=1
+              AND i.kind COLLATE BINARY=r.kind AND i.name COLLATE BINARY=r.name""")}
+        return counts, refs, matched, record_health
+    finally:
+        db.close()
+
+
+_ENTRY_STRING_MARK=re.compile(r'["\\]')
+
+
+def entrypoint_lexical_budget(text):
+    """Bound nodes and nesting before allocation; not JSON validation."""
+    n=depth=i=0;length=len(text);delimiters='{}[],: \t\r\n"'
+    while i<length:
+        ch=text[i];i+=1
+        if ch in ' \t\r\n,:':continue
+        if ch in '}]':
+            depth-=1
+            if depth<0:return False
+            continue
+        n+=1
+        if n>4096 or depth>64:return False
+        if ch in '{[':depth+=1
+        elif ch=='"':
+            while i<length:
+                mark=_ENTRY_STRING_MARK.search(text,i)
+                if mark is None:return False
+                i=mark.end()
+                if mark[0]=='"':break
+                i+=1
+        else:
+            while i<length and text[i] not in delimiters:i+=1
+    return depth==0
+
+
+def active_entrypoint_metadata_valid(text):
+    # Match the route-entrypoint shape limits before inventory inspection.
+    # Bound decoder input and subsequent traversal without constructing a
+    # second escaped JSON representation; scalar and finite checks are explicit.
+    if type(text) is not str or len(text)>1024*1024:
+        return False
+    def unique(pairs):
+        obj=dict(pairs)
+        if len(obj)!=len(pairs):raise ValueError("duplicate entrypoint key")
+        return obj
+    try:
+        if len(text.encode("utf-8"))>1024*1024:return False
+        if not entrypoint_lexical_budget(text):return False
+        value=json.loads(text,object_pairs_hook=unique)
+        stack=[(value,0)];seen=0
+        while stack:
+            item,depth=stack.pop();seen+=1
+            if seen>4096 or depth>64:return False
+            if type(item) is str:item.encode("utf-8")
+            elif type(item) is dict:
+                if len(item)*2+len(stack)+seen>4096:return False
+                for k,v in item.items():stack.extend(((k,depth+1),(v,depth+1)))
+            elif type(item) is list:
+                if len(item)+len(stack)+seen>4096:return False
+                stack.extend((v,depth+1)for v in item)
+            elif type(item) is float and not math.isfinite(item):return False
+        return type(value) is dict or (type(value) is list and all(type(item) is dict for item in value))
+    except (ValueError,TypeError,RecursionError):
+        return False
+
+
 def inventory():
     info = core.manifest()
-    result = {"catalog_available": DB.is_file(), "bridge_present": (APP / "MCPLaunch.py").is_file(),
+    result = {"catalog_available": False, "catalog_status": "missing",
+              "bridge_present": (APP / "MCPLaunch.py").is_file(),
               "offline": {"registered": len(info["tools"]), "node_on_path": bool(core.node_runtime()),
                           "source_sha256": info["digest"], "packs": dict(Counter(t["pack"] for t in info["tools"]))},
               "total": None, "executable": None, "references": None, "registry": None}
-    if DB.is_file():
-        counts = {r["kind"]: r["n"] for r in rows("SELECT kind,count(*) n FROM records GROUP BY kind")}
-        result.update(counts)
-        result["total"] = sum(counts.values())
-        result["executable"] = counts.get("local", 0) + counts.get("remote", 0)
-        result["references"] = result["total"] - result["executable"]
-        refs = rows("SELECT idx,name,installed_path,invoke_status,entrypoint FROM invoke_registry")
-        classes = Counter(activation.category(r) for r in refs)
+    if not DB.exists() and not DB.is_symlink():
+        return result
+    try:
+        counts, refs, matched, record_health = catalog_counts_and_refs()
+        if any(not isinstance(k, str) or not k.strip() or k in result
+               or any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in k) for k in counts):
+            raise ValueError("Invalid catalog kind")
+        classes = Counter()
         valid = set()
+        invalid_metadata = 0
         for rec in refs:
-            if activation.category(rec) == "declared_active":
+            metadata_ok = all(rec.get(k) is None or isinstance(rec[k], str)
+                              for k in ("invoke_status", "installed_path", "entrypoint", "blocker"))
+            if metadata_ok:
+                metadata_ok = not any(
+                    ord(c) < 32 or 127 <= ord(c) <= 159
+                    for k in ("invoke_status", "installed_path") for c in (rec.get(k) or ""))
+            kind = (activation.category(rec) if rec.get("invoke_status") is None
+                    or isinstance(rec["invoke_status"], str) else
+                    "policy_blocked" if activation.blocked(rec) else "other_or_unknown")
+            # Only active smoke declarations require structured entrypoints.
+            # Preserve legacy metadata-only text and absent optional entrypoints.
+            if metadata_ok and kind == "declared_active" and rec.get("entrypoint"):
+                metadata_ok = active_entrypoint_metadata_valid(rec["entrypoint"])
+            if not metadata_ok:
+                invalid_metadata += 1
+            classes[kind] += 1
+            if metadata_ok and matched is not None and type(rec["idx"]) is int and rec["idx"] in matched and kind == "declared_active":
                 act = activation.inspect(rec, ACTIVATED)
                 if act and not act.get("broken"):
                     valid.add(act["dir"])
-        result["registry"] = {"rows": len(refs), "classes": dict(classes),
-                              "distinct_valid_smoke_paths": len(valid), "dispatched": 0}
+    except (Refusal, sqlite3.Error, OSError, ValueError, TypeError):
+        result["catalog_status"] = "invalid"
+        return result
+    result.update(counts)
+    result["total"] = sum(counts.values())
+    result["executable"] = counts.get("local", 0) + counts.get("remote", 0)
+    result["references"] = result["total"] - result["executable"]
+    result["registry"] = {"rows": len(refs), "classes": dict(classes),
+                          "identity_status": "checked" if matched is not None else "unavailable",
+                          **record_health,
+                          "metadata_invalid_rows": invalid_metadata,
+                          "identity_matched_rows": len(matched) if matched is not None else None,
+                          "identity_unmatched_or_ambiguous_rows": len(refs)-len(matched) if matched is not None else None,
+                          "distinct_valid_smoke_paths": len(valid) if matched is not None else None, "dispatched": 0}
+    result["catalog_available"] = True
+    result["catalog_status"] = "ready"
     return result
 
 
