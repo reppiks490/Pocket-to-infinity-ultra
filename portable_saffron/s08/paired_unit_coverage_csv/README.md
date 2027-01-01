@@ -1,0 +1,3 @@
+# Typed paired-unit coverage CSV
+Canonical UTF-8/CRLF summary from exact #640 and #639. Twelve columns, 27 metadata rows, max 500 pair rows. Explicit s: literal rational/decimal/text, i: integer count, n: unavailable. Exact fractions remain text and cannot silently become rounded numbers. A decimal-ineligible exact comparison is distinct from an invalid or absent pair. Verify by re-export from original caller JSON; no raw unit quantity reconstruction or automatic import.
+Run python3 -m unittest test_unit_csv.py; python3 unit_csv.py < example.json. Example 31 data rows, 1/2 comparable and 1/4 decimal eligible. No formula evaluation, office app or native host claim.
