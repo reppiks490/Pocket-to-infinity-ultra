@@ -269,6 +269,8 @@ def mcp_call(tool, arguments):
     with tempfile.TemporaryDirectory(prefix=".pocket-", dir=ROOT) as home:
         env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": home, "TMPDIR": home, "LANG": "C.UTF-8"}
         p = bounded_bridge([sys.executable, "-I", "-B", str(path)], APP, env, data)
+    if p.returncode:
+        raise Refusal("BRIDGE_FAILED", "No unique successful bridge reply.", 4)
     replies = []
     initialized = False
     # Physical frames are LF-delimited, optionally CRLF. Keep the existing
@@ -307,8 +309,10 @@ def mcp_call(tool, arguments):
                 raise Refusal("BRIDGE_FAILED", "Bridge initialization did not produce a unique, compatible, ordered reply.", 4)
             initialized = True
         else:
+            if replies or "error" in msg:
+                raise Refusal("BRIDGE_FAILED", "No unique successful bridge reply.", 4)
             replies.append(msg)
-    if p.returncode or len(replies) != 1 or "error" in replies[0]:
+    if len(replies) != 1:
         raise Refusal("BRIDGE_FAILED", "No unique successful bridge reply.", 4)
     value = replies[0].get("result")
     if isinstance(value, dict) and "isError" in value and type(value["isError"]) is not bool:
