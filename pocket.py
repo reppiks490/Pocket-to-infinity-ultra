@@ -7,6 +7,7 @@ import re
 import math
 from pathlib import Path
 import sqlite3
+import stat
 import subprocess
 import sys
 import tempfile
@@ -484,7 +485,17 @@ def main():
         return output(rows("SELECT * FROM records WHERE name=?", (a.name,)))
     if a.cmd == "search":
         validate_search_input(a)
-        legacy = registry_search(a) if DB.is_file() else []
+        # Missing is an expected offline installation; a nonregular or
+        # unreadable catalog is not evidence of absence.
+        try:
+            catalog_info=DB.lstat()
+        except FileNotFoundError:
+            catalog_info=None
+        except OSError:
+            raise Refusal("CATALOG_UNAVAILABLE","Catalog path is unavailable.",4) from None
+        if catalog_info is not None and not stat.S_ISREG(catalog_info.st_mode):
+            raise Refusal("CATALOG_UNAVAILABLE","Catalog path is not a regular file.",4)
+        legacy = registry_search(a) if catalog_info is not None else []
         found = local_rows(a.query, a.kind)
         if legacy and not a.query.casefold().startswith("ultra."):
             return output((legacy + found)[:a.limit])
