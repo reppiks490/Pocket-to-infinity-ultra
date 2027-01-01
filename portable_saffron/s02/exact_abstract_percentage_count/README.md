@@ -1,0 +1,3 @@
+# Abstract percentage label count compatibility
+Given a known abstract denominator and canonical rounded percentage, compute possible integer count bounds, not a recovered actual count. Exact rational arithmetic, half-even or half-up, precision 0–6, denominator 1–1,000,000,000; no enumeration required. A label can be impossible, a single compatible count or a range. Use only synthetic or authorized non-sensitive aggregate categories, not identifying individuals or recovering confidential data. No physical, financial, medical or predictive application.
+Run `python3 -B count_label.py < example.json`; test `python3 -B -m unittest -v`.
