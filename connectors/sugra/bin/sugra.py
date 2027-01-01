@@ -242,13 +242,16 @@ def fetch(path, auth):
             # labels. Never echo values or attempt to repair invalid metadata.
             if any(type(mapping) is not dict for mapping in stores) or sum(map(len,stores))>128:
                 raise ValueError("header shape")
-            total=0
+            total=0;seen_headers=set()
             for mapping in stores:
                 for key,value in mapping.items():
                     if type(key) is not str or type(value) is not str or len(key)>256 or len(value)>65536:
                         raise ValueError("header shape")
                     if not re.fullmatch(r"[A-Za-z0-9!#$%&'*+.^_`|~-]+",key) or any(not (32<=ord(c)<127 or c=="\t") for c in value):
                         raise ValueError("header text")
+                    normalized=key.lower()
+                    if normalized in seen_headers:raise ValueError("duplicate header identity")
+                    seen_headers.add(normalized)
                     total+=len(key)+len(value)
                     if total>65536:raise ValueError("header budget")
             def values(name):
