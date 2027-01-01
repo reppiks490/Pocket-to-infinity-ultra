@@ -205,6 +205,18 @@ def local_rows(query="", kind=None):
     return [row for _, row in matches]
 
 
+def search_output(selected):
+    """Bound the selected combined JSON array, including ASCII escaping."""
+    wire_bytes=2
+    for index,row in enumerate(selected):
+        wire_bytes+=len(json.dumps(row,ensure_ascii=True,allow_nan=False))+(2 if index else 0)
+        if wire_bytes>SEARCH_WIRE_BYTES:
+            raise Refusal("CATALOG_QUERY_FAILED","Combined search result exceeds JSON output budget.",4)
+    if wire_bytes>SEARCH_WIRE_BYTES:
+        raise Refusal("CATALOG_QUERY_FAILED","Combined search result exceeds JSON output budget.",4)
+    return output(selected)
+
+
 def validate_search_input(a):
     if type(a.limit) is not int or not 1 <= a.limit <= 500:
         raise Refusal("INVALID_LIMIT", "Use a limit of 1 to 500.")
@@ -543,9 +555,9 @@ def main():
         legacy = registry_search(a) if catalog_info is not None else []
         found = local_rows(a.query, a.kind)
         if not legacy or a.query.casefold().startswith("ultra."):
-            return output((found + legacy)[:a.limit])
+            return search_output((found + legacy)[:a.limit])
         if not a.query.strip():
-            return output((legacy + found)[:a.limit])
+            return search_output((legacy + found)[:a.limit])
         # Preserve each surface's deterministic ordering and legacy-name
         # preference, but do not let metadata-only or unverified catalog
         # candidates starve a direct first-party descriptor-name hit.
@@ -554,7 +566,7 @@ def main():
         words=a.query.casefold().split()
         local_name=[row for row in found if all(w in row["name"].casefold() for w in words)]
         local_other=[row for row in found if not all(w in row["name"].casefold() for w in words)]
-        return output((legacy_name+local_name+legacy_other+local_other)[:a.limit])
+        return search_output((legacy_name+local_name+legacy_other+local_other)[:a.limit])
     if a.cmd == "routes":
         if a.query.startswith("ultra.") or not (APP / "MCPLaunch.py").is_file():
             return output(local_rows(a.query)[:a.limit])
