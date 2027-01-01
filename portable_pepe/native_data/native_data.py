@@ -4,6 +4,9 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys, math
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "enclosure.py": "5c4ab111837e970b795175f7941f736e675a95c6ed02eca17d78d97646dc437e",
+ "exact_count.py": "b8942d6e1af4027167d6ffd420a7b6666d87bba5203e236d630da57119862ee1",
+ "portable_enclosure.py": "e7f7705b67b23d309eb67b113cd13a91f77da6551455e0b759c9fcc03b5a9685",
  "interval_bounds.py": "363e921e7ee2ff24cff5cc57ed6f9a6875ea01e2df06c59ad80e8de75660fc3f",
  "rectangle_coverage.py": "6677e76ccef3f1ea21b66d8e0161a3882619da8dc35e153b0390c5aeec9e8f73",
  "histogram_csv.py": "4f55966f054f9f78d4ca6940fdbc6521529f5f4efc59284788e189d8dbfa26b9",
@@ -129,6 +132,8 @@ from histogram_coverage import audit as histogram_coverage
 from histogram_csv import export as histogram_csv_export
 from rectangle_coverage import measure as rectangle_measure
 from interval_bounds import evaluate as interval_evaluate
+from portable_enclosure import evaluate as enclosure_evaluate
+def abstract_decimal_grid_enclosure(a):return bounded_coverage_result(enclosure_evaluate(a))
 def abstract_interval_arithmetic(a):return bounded_coverage_result(interval_evaluate(a))
 def abstract_rectangle_union(a):return bounded_coverage_result(rectangle_measure(a))
 from score_csv import export as component_csv_export,verify as component_csv_verify
@@ -548,6 +553,7 @@ OPS={
  "data.abstract_category_count_coverage_csv":(abstract_category_count_csv,"Export literal CSV of abstract count coverage, typed states and separately normalized paired subset.",obj({"categories":array({"type":"string","maxLength":32},1,128),"left":{"type":"object","maxProperties":128,"additionalProperties":{"type":["string","number","boolean","null"],"maxLength":128}},"right":{"type":"object","maxProperties":128,"additionalProperties":{"type":["string","number","boolean","null"],"maxLength":128}}})),
  "math.abstract_rectangle_union":(abstract_rectangle_union,"Exact abstract half-open rectangle union, multiplicity, overlap and bounding-box coverage.",obj({"rectangles":array(obj({"id":{"type":"string","maxLength":32},"x0":{"type":"string","maxLength":50},"y0":{"type":"string","maxLength":50},"x1":{"type":"string","maxLength":50},"y1":{"type":"string","maxLength":50}}),1,32)})),
  "math.abstract_interval_arithmetic":(abstract_interval_arithmetic,"Exact arithmetic on supplied independent closed rational intervals; zero-containing divisor yields undefined.",obj({"op":{"type":"string","enum":["add","subtract","multiply","divide"]},"left":array({"type":"string","maxLength":100},2,2),"right":array({"type":"string","maxLength":100},2,2)})),
+ "math.abstract_decimal_grid_enclosure":(abstract_decimal_grid_enclosure,"Exact outer/inner decimal grid bounds and lossless inclusive count for a supplied abstract closed interval.",obj({"bounds":array({"type":"string","maxLength":256},2,2),"places":{"type":"integer","minimum":0,"maximum":32}})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -580,7 +586,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"37.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"38.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
