@@ -114,3 +114,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v33 — exact aligned abstract category comparisons
 98 fixed local methods; 97 prior descriptors exact. Source PR853 and independent review PR894, exact count and normalized share differences, raw mass overlap and Jaccard, up to 128 explicitly supplied categories, no missing assumed zero. 608 positive and 545 refusal checks across 33 suites; 71 source tests. No personal classification, inference, external host activation or public deployment.
+
+## Native v34 — sparse abstract category count coverage
+99 fixed local methods; 98 prior descriptors exact. Source PR855 and independent review PR910. Typed unknowns and observed totals, separately normalized paired subset, full remains null unless complete positive totals. 620 positives and 563 expected refusals across 34 transport suites; 75 source tests. Bounded scalar input and result. No inference, personal classification, external host activation or public deployment.
