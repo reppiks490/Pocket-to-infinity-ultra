@@ -230,6 +230,9 @@ def parse():
     queue = sub.add_parser("queue", help="Check the U2 report against a read-only registry snapshot")
     queue.add_argument("--body", type=Path, default=ROOT)
     core.configure(sub)
+    if (ROOT / "pocket_foundry" / "cli.py").is_file():
+        from pocket_foundry.cli import configure
+        configure(sub)
     skill_audit.configure_parser(sub)
     argv = sys.argv[1:]
     extra = []
