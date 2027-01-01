@@ -1,0 +1,2 @@
+# L10-O predeclared
+Actual M and original L10 static evidence. Caller literal eligibility subset and all/invited domain, exact 5×4 mutually exclusive claimed matrix and report count, fixed nominated exact numerator/denominator/ratio claims. Same fraction can hide wrong raw denominator; invalid reported arithmetic separate; zero-denominator null distinct. All outside domain and excluded/not-invited static statuses explicit. No population or identity inference/mutation/action.
