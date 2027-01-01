@@ -22,6 +22,14 @@ def inner_real(s):need(len(s)<=512);v=float(s);need(math.isfinite(v));return v
 def bad(_):raise ValueError("INVALID_NUMBER")
 def decode(x):return json.loads(x.decode("utf-8","strict"),object_pairs_hook=pairs,parse_int=integer,parse_float=bad,parse_constant=bad)
 def inner(s):return json.loads(s,object_pairs_hook=pairs,parse_int=inner_int,parse_float=inner_real,parse_constant=bad)
+def outer_int(s):
+    # Accepted outer scalar envelope follows the actual L16 lexical domain,
+    # not the separate selected nested portable document range.
+    need(len(s.lstrip("-"))<=512);return int(s)
+def accepted_envelope(s):
+    v=json.loads(s,object_pairs_hook=pairs,parse_int=outer_int,parse_float=inner_real,parse_constant=bad)
+    need(type(v) is dict and all(type(x) in (str,int,float,bool,type(None)) for x in v.values()));return v
+
 def b64(s,cap):
     need(type(s) is str and len(s)<=4*((cap+2)//3))
     b=base64.b64decode(s,validate=True);need(len(b)<=cap and base64.b64encode(b).decode("ascii")==s);return b
@@ -115,7 +123,7 @@ def side(req,cr,label,pin,dr):
         if i in rej:
             need(rej[i]["physical_line_sha256"]==d);m["reason"]=rej[i]["reason"]
         else:
-            envelope=inner(line.decode("utf-8","strict"));s=envelope[req["document_field"]];need(type(s) is str)
+            envelope=accepted_envelope(line.decode("utf-8","strict"));s=envelope[req["document_field"]];need(type(s) is str)
             doc=inner(s);docs.append(doc)
             binding=dict(accepted_document_ordinal=len(docs),physical_line=i,physical_line_sha256=d,document_sha256=sha(canon(doc)))
             bound.append(binding);need(binding==acc[i])

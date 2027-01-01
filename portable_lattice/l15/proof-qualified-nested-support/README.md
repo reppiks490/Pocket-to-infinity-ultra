@@ -73,7 +73,7 @@ CRLF/rejected/final unterminated, empty/all rejected, duplicate equal
 lines, literal dot key/numeric key vs index, Boolean/int/real and
 nullable contract, actual 64 selected of65 (beyond C witness cap),
 five seeded independent direct recursive controls and nine valid-input
-benign dependency marker gates. Eight new distinct methods, four fixed
+benign dependency marker gates. Eight original distinct methods, four original fixed
 CLI fixtures; test-first missing entrypoint red, independent actual
 upstream receipt field correction verified before full suite. No
 upstream test credit.
@@ -99,6 +99,27 @@ From extracted root:
     P=portable_lattice/l15/proof-qualified-nested-support
     sha256sum -c "$P/SHA256SUMS"
     python -I -B "$P/test_proof_support.py" -v
-    for n in coverage-shift duplicates rejected-empty unselected-support; do
+    for n in coverage-shift duplicates rejected-empty unselected-support wide-outer-scalar; do
       python -I -B "$P/proof_support.py" < "$P/$n.json" | cmp - "$P/$n.expected.json"
     done
+
+## Compatibility correction R2 (source candidate; prior receipts remain historical)
+
+The published original at #147 1e6fc6fc689d5a554ea0fb1fa9a48d67aedfad89
+used the selected nested-document portable integer parser prematurely
+on the complete accepted scalar envelope. That could reject an otherwise
+accepted supplied outer scalar irrelevant to the explicitly encoded
+document, e.g. 9007199254740992. Actual C and D verify receipts both
+qualified in a reproduced original red case. R2 separates accepted
+outer scalar parsing (original L16 512 digits excluding minus sign;
+finite real lexical≤512, strict duplicates/scalars) from selected
+nested portable parsing (unchanged). No other semantics changed.
+One new focused compatibility method exercises this integer and a
+negative 512-digit irrelevant scalar under actual C/D receipts, and
+confirms the selected nested over-limit integer still refuses. Existing
+eight methods and four exact fixtures unchanged; R2 adds one fixed
+wide-outer-scalar CLI fixture. Old source ZIP ac1ae3c2fabb38ac58c064be7a2619cb025c9955c2c709710dda0df645b9cd18
+remains unchanged and qualified only for its historical tested scope.
+No implicit replacement of prior immutable source-map or joined receipts;
+new source/test and new fixture paths require explicit updated pin and
+fresh independent qualification before any adoption.
