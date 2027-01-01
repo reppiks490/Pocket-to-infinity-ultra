@@ -90,3 +90,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v25 — canonical fictional component coverage CSV
 90 fixed local methods; all 89 v24 descriptors preserved exactly. One reviewed standard-library method exports 13-column inert UTF-8 CRLF data with up to 520 data rows, explicit typed unknowns and exact percentage/display distinctions. Exact source PR682 and independent review PR758. Bounded 512 KiB encoded result and raw CSV; no formula evaluation, automatic import, actual gradebook, external service or host activation. Public Galaxy v73 is separate.
+
+## Native v26 — exact ordinary craft pack count
+91 fixed local methods; all 90 v25 descriptors preserved exactly. One reviewed standard-library method calculates minimal whole packages, exact shortfall and remainder for supplied same-unit ordinary craft quantities. Exact source PR664 and independent review PR775; gateway explicitly refuses pack counts above 2^53−1 to preserve interoperable integer precision. No purchase, material advice, regulated use or host activation. Public Galaxy v74 contains native v25 separately.
