@@ -47,6 +47,31 @@ def output(value, status=0):
     return status
 
 
+def cleanup_bridge_process(process):
+    """Bound direct-child reap; distinguish unverified cleanup from success.
+
+    Group signal plus direct-child wait is not a whole-process sandbox or
+    proof that descendants did not escape the process group.
+    """
+    clean=True
+    try:
+        os.killpg(process.pid,signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    except OSError:
+        clean=False
+        try:process.kill()
+        except OSError:pass
+    for stream in (process.stdin,process.stdout,process.stderr):
+        try:
+            if stream is not None:stream.close()
+        except (OSError,ValueError):clean=False
+    try:process.wait(timeout=1)
+    except (subprocess.TimeoutExpired,OSError,ValueError):clean=False
+    if not clean:
+        raise Refusal("BRIDGE_CLEANUP_UNVERIFIED","Pocket bridge cleanup could not be confirmed within its bounded grace.",4)
+
+
 def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
     """Bound combined process output and elapsed time; never expose stderr."""
     if os.name != "posix":
@@ -77,7 +102,8 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
     except BaseException:
         sel.close()
         raise
-    with sel, process as p:
+    p=process
+    with sel:
         try:
             for stream, event, name in ((p.stdout, selectors.EVENT_READ, "stdout"),
                                          (p.stderr, selectors.EVENT_READ, "stderr"),
@@ -140,12 +166,10 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
             # Preserve cleanup below without exposing platform diagnostics.
             raise Refusal("BRIDGE_IO_FAILED", "Pocket bridge pipe I/O failed.", 4) from None
         finally:
-            # Also stop descendants in the bridge process group that retain pipes.
-            try:
-                os.killpg(p.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            p.wait()
+            # Never rely on Popen.__exit__, which performs an unbounded
+            # wait even after a failed signal/reap. The grace is separate
+            # from the request completion deadline; refusal is not cleanup proof.
+            cleanup_bridge_process(p)
 
 
 _BRIDGE_STRING_MARK = re.compile(r'["\\]')
