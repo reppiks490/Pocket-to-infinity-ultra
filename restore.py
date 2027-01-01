@@ -142,7 +142,7 @@ def verify(directory, pieces, expected, output, max_archive_bytes=128 << 30):
                     size += len(chunk)
                     require(size <= max_archive_bytes, "compressed archive byte budget exceeded")
                     if output is not None:
-                        output.write(chunk)
+                        require(output.write(chunk)==len(chunk), "short archive spool write")
         except FileNotFoundError:
             raise Refusal(f"missing part {name}") from None
         except Refusal as exc:
@@ -152,6 +152,24 @@ def verify(directory, pieces, expected, output, max_archive_bytes=128 << 30):
         require(part.hexdigest() == checksum, f"hash mismatch part {name}")
     require(size and total.hexdigest() == expected, "whole-archive hash mismatch")
     return size
+
+
+def verify_spool(archive, expected, size):
+    """Point-in-time digest of the anonymous descriptor before decoding.
+
+    Costs one additional bounded sequential read; not continuous integrity
+    during decoding or a claim about an external archive's custody.
+    """
+    def identity(info):return (info.st_dev,info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns)
+    archive.flush()
+    before=os.fstat(archive.fileno())
+    require(stat.S_ISREG(before.st_mode) and before.st_size==size,"archive spool size mismatch")
+    archive.seek(0);remaining=size;digest=hashlib.sha256()
+    while block:=archive.read(min(CHUNK,remaining+1)):
+        remaining-=len(block);require(remaining>=0,"archive spool grew during readback");digest.update(block)
+    require(remaining==0 and identity(os.fstat(archive.fileno()))==identity(before),"archive spool changed during readback")
+    require(digest.hexdigest()==expected,"archive spool digest mismatch")
+    archive.seek(0)
 
 
 @contextmanager
@@ -575,7 +593,7 @@ def restore(a):
     digest, name, expected, pieces = manifest(directory, a.sums, a.manifest_sha256)
     report = {"manifest_sha256": digest, "manifest_pinned": a.manifest_sha256 is not None,
               "archive_sha256": expected, "parts": len(pieces),
-              "activated": False, "executed": False}
+              "activated": False, "executed": False, "archive_spool_readback_verified": False}
     if a.verify_only:
         report["archive_bytes"] = verify(directory, pieces, expected, None, a.max_archive_bytes)
         return {**report, "status": "VERIFIED_DIGESTS"}
@@ -587,8 +605,10 @@ def restore(a):
         root = Path(work) / "body"
         root.mkdir(mode=0o700)
         original_stage=stage_identity(root)
-        with tempfile.TemporaryFile(dir=work) as archive:
+        with tempfile.TemporaryFile(dir=work, buffering=0) as archive:
             report["archive_bytes"] = verify(directory, pieces, expected, archive, a.max_archive_bytes)
+            verify_spool(archive, expected, report["archive_bytes"])
+            report["archive_spool_readback_verified"] = True
             with decoded(archive, name) as stream, tempfile.TemporaryFile("w+t", dir=work) as links:
                 report.update(unpack(stream, root, links, a.max_bytes, a.max_members,link_receipts))
         require(stage_identity(root)==original_stage,"restore stage changed after unpack")
