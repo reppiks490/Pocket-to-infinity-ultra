@@ -55,17 +55,17 @@ def compare_compatibility(files):
             stage["numeric_lookup_limited"]=result["numeric_lookup"]["status"]!="within_limit"
             review|=(result["status"]!="CONSISTENT" or stage["ambiguous_name_resolution"]
                       or stage["numeric_lookup_limited"])
-            metadata=route.read_route_metadata(path,before)
+            metadata=route.read_route_metadata(path,before,row_limit=metadata_budget-route_rows)
             if metadata[1] is not None:
                 route_rows+=len(metadata[1])
                 structure.require(route_rows<=metadata_budget,"route metadata history row budget exceeded")
             route_stages.append(metadata)
-            reference=route.read_reference_membership(path,before)
+            reference=route.read_reference_membership(path,before,row_limit=metadata_budget-reference_rows)
             if reference[1] is not None:
                 reference_rows+=len(reference[1])
                 structure.require(reference_rows<=metadata_budget,"reference membership history row budget exceeded")
             reference_stages.append(reference)
-            reference_metadata=route.read_reference_metadata(path,before)
+            reference_metadata=route.read_reference_metadata(path,before,row_limit=metadata_budget-reference_metadata_rows)
             if reference_metadata[1] is not None:
                 reference_metadata_rows+=len(reference_metadata[1])
                 structure.require(reference_metadata_rows<=metadata_budget,"reference metadata history row budget exceeded")

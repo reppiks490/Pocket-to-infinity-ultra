@@ -22,16 +22,25 @@ def _unchanged(path,expected):
     except (OSError,RuntimeError):
         raise structure.AuditRefusal("snapshot changed across metadata read") from None
 
-def read_route_metadata(path,expected):
-    return _read_metadata(path,expected,reference=False)
+def read_route_metadata(path,expected,*,row_limit=None):
+    return _read_metadata(path,expected,reference=False,row_limit=row_limit)
 
 
-def read_reference_metadata(path,expected):
+def read_reference_metadata(path,expected,*,row_limit=None):
     # These are stored strings only, never proof of installation or license.
-    return _read_metadata(path,expected,reference=True)
+    return _read_metadata(path,expected,reference=True,row_limit=row_limit)
 
 
-def _read_metadata(path,expected,*,reference):
+def _row_cap(row_limit):
+    structure.require(row_limit is None or (type(row_limit) is int and row_limit>=0),"invalid history metadata row budget")
+    return min(MAX_ROWS,row_limit) if row_limit is not None else MAX_ROWS
+
+def _aggregate_cap(row_limit,observed):
+    if row_limit is not None:
+        structure.require(observed<row_limit,"metadata history row budget exceeded")
+
+def _read_metadata(path,expected,*,reference,row_limit=None):
+    cap=_row_cap(row_limit)
     # Fixed first-party identifiers; no SQL constructed from catalog data.
     table,fields,pragma,query = (("ref_install",REFERENCE_FIELDS,
         "PRAGMA main.table_xinfo(ref_install)","SELECT idx,class,installed_status FROM ref_install LIMIT ?")
@@ -53,8 +62,9 @@ def _read_metadata(path,expected,*,reference):
                 return "MISSING_ORDINARY_FIELDS",None
             rows={};total=0
             # Fixed reviewed identifiers only; no dynamic SQL from snapshot.
-            for idx,*values in db.execute(query,(MAX_ROWS+1,)):
-                if type(idx) is not int or idx<0 or idx in rows or len(rows)>=MAX_ROWS:
+            for idx,*values in db.execute(query,(cap+1,)):
+                _aggregate_cap(row_limit,len(rows))
+                if type(idx) is not int or idx<0 or idx in rows or len(rows)>=cap:
                     return "INVALID_OR_BOUNDED_METADATA",None
                 digests=[]
                 for value in values:
@@ -68,6 +78,8 @@ def _read_metadata(path,expected,*,reference):
                     digests.append(hashlib.sha256(data).digest())
                 rows[idx]=tuple(digests)
             return "OBSERVED",rows
+    except structure.AuditRefusal:
+        raise
     except (sqlite3.Error,UnicodeError,ValueError,OSError,RuntimeError):
         return "READ_REFUSED",None
     finally:
@@ -203,8 +215,9 @@ def compare_metadata(stages,*,fields=FIELDS,scope="four_explicit_stored_route_me
             "execution_authorized":False,"chronology_authenticated":False}
 
 
-def read_reference_membership(path,expected):
+def read_reference_membership(path,expected,*,row_limit=None):
     """Observe exact ordinary ref_install IDs, not installation state."""
+    cap=_row_cap(row_limit)
     _unchanged(path,expected)
     try:
         with closing(sqlite3.connect(path.as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
@@ -219,11 +232,14 @@ def read_reference_membership(path,expected):
             ordinary={r[1] for r in db.execute("PRAGMA main.table_xinfo(ref_install)") if r[6]==0}
             if "idx" not in ordinary:return "MISSING_ORDINARY_FIELDS",None
             ids=set()
-            for (idx,) in db.execute("SELECT idx FROM ref_install LIMIT ?",(MAX_ROWS+1,)):
-                if type(idx) is not int or idx<0 or idx in ids or len(ids)>=MAX_ROWS:
+            for (idx,) in db.execute("SELECT idx FROM ref_install LIMIT ?",(cap+1,)):
+                _aggregate_cap(row_limit,len(ids))
+                if type(idx) is not int or idx<0 or idx in ids or len(ids)>=cap:
                     return "INVALID_OR_BOUNDED_MEMBERSHIP",None
                 ids.add(idx)
             return "OBSERVED",ids
+    except structure.AuditRefusal:
+        raise
     except (sqlite3.Error,ValueError,UnicodeError,OSError,RuntimeError):
         return "READ_REFUSED",None
     finally:
