@@ -300,9 +300,17 @@ def main():
             print(f"Offline tools: {count_label}; {node}")
             print(f"Catalog: {catalog}" + (" (structural inventory only)" if catalog == "ready" else ""))
             total, local_remote, references = (result.get(k) for k in ("total", "executable", "references"))
+            # Exact inventory emits present local/remote counts and treats
+            # an absent category as zero. When both are absent, preserve
+            # legacy summary receipts rather than invent missing evidence.
+            category_coherent=True
+            if "local" in result or "remote" in result:
+                categories=[result.get(k,0) for k in ("local","remote")]
+                category_coherent=(all(type(n) is int and n>=0 for n in categories)
+                                   and type(local_remote) is int and sum(categories)==local_remote)
             if (catalog in ("ready", "present")
                     and all(type(n) is int and n >= 0 for n in (total, local_remote, references))
-                    and total == local_remote + references):
+                    and total == local_remote + references and category_coherent):
                 print(f"Declared catalog: {total} records; {local_remote} local/remote; {references} references")
             else:
                 print("Declared catalog: unknown")
