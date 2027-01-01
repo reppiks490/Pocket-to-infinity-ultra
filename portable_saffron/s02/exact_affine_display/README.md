@@ -1,0 +1,2 @@
+# Exact transformed coordinate display
+Apply the exact abstract affine map; retain rational coordinates and separate decimal display with half-even or half-up (ties away from zero), 0–32 places. Per-coordinate display minus exact error and collision groups expose apparent overlaps. No geometry or alignment claim uses rounded labels. No real-world units. Run: python3 -B display.py <example.json; tests: python3 -B -m unittest -v.
