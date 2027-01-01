@@ -5,14 +5,17 @@ import registry_version_audit as history
 import registry_route_metadata as route
 
 
-def compare_compatibility(files):
+def compare_compatibility(files, *, require_complete_metadata=False):
     """Assess a caller-ordered sequence of explicitly supplied checkpointed copies.
 
     The components answer different questions. A clean record history is
     insufficient when invocation relationships are missing or inconsistent.
-    Legacy inputs keep observed record evidence but cannot receive a clean
-    structural verdict. Both component receipts must bind the same bytes.
+    Legacy inputs keep the original structural verdict and explicitly unknown
+    optional metadata. Callers requiring complete metadata must opt into the
+    strict policy; both component receipts must bind the same bytes.
     """
+    structure.require(type(require_complete_metadata) is bool,
+                      "invalid complete metadata policy")
     structure.require(type(files) in (list,tuple) and
                       2<=len(files)<=history.MAX_HISTORY_SNAPSHOTS,
                       "history requires two to eight explicitly ordered copies")
@@ -100,7 +103,22 @@ def compare_compatibility(files):
     review |= bool(reference_history["status"]=="REVIEW" or reference_history["invalid_or_refused_stages"])
     reference_metadata_history=route.compare_reference_metadata(reference_metadata_stages)
     review |= bool(reference_metadata_history["status"]=="REVIEW" or reference_metadata_history["invalid_or_refused_stages"])
+    # Preserve legacy structural passes without treating missing optional
+    # columns as observed metadata. A strict consumer can demand full stage
+    # coverage; even a fully observed result can still require review.
+    component_histories={"route_metadata":route_history,
+                         "reference_membership":reference_history,
+                         "reference_metadata":reference_metadata_history}
+    observed_counts={key:sum(status=="OBSERVED" for status in report["stage_statuses"])
+                     for key,report in component_histories.items()}
+    incomplete=[key for key,count in observed_counts.items() if count!=len(stages)]
+    coverage={"scope":"explicit_optional_metadata_surfaces_only",
+              "stage_count":len(stages),"observed_stage_counts":observed_counts,
+              "incomplete_components":incomplete,"complete":not incomplete,
+              "required":require_complete_metadata,"execution_authorized":False}
+    if require_complete_metadata and incomplete:review=True
     return {"schema_version":1,"status":"REVIEW" if review else "OBSERVED_STRUCTURE_AND_HISTORY_CHECKED",
+            "evidence_coverage":coverage,
             "stages":stages,"schema_history":schema_history,"route_metadata_history":route_history,"reference_membership_history":reference_history,"reference_metadata_history":reference_metadata_history,"observed_history_status":observed["status"],
             "observed_history_counts":observed["counts"],"observed_identity_crosswalk":observed["identity_crosswalk"],
             "observed_adjacent_identity_move_topology":observed["adjacent_identity_move_topology"],
