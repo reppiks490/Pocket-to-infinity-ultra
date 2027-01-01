@@ -1,0 +1,3 @@
+# Balanced affine residual display
+
+`python3 -B -m unittest -v` and `python3 -B fit_round.py < example.json`. Exact fit residuals sum zero; independent displayed values may not. Floor and largest remainders reconcile fit display units to zero, ties by original row order. Check rows never adjusted. Exact tolerance unchanged; compare independently rounded residual with exact tolerance, flag display disagreement. 0.104 vs 0.10 is exact fail even when rounded to 0.10. Four methods after red1fail3errors, three refusals, signed ties and nonzero independent sum control. Nonfinancial descriptive synthetic data only.
