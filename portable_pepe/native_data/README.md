@@ -135,3 +135,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v40 — abstract layout arithmetic
 105 fixed local methods, all 104 prior descriptors preserved exactly. Adds a bounded exact rational transform of supplied abstract 2-D layout points, with inverse when non-singular. Candidate #1007 and separate replay #1014 (17,040 field checks over 72 synthetic workloads; nine refusals). Pure evaluator only, not standalone parser. All 40 transport suites and 103 source tests passed, 690 positive and 665 expected refusals. No physical coordinates, provider access, install or Home Screen deployment.
+
+## Native v41 — exact abstract decimal layout labels
+106 fixed local methods. All 105 prior descriptors exactly preserved. Separate exact rational coordinates from caller-declared decimal presentation (0–32 places, half-even or half-up) with exact errors and display collision groups. Candidate #1008 and separate reference replay #1031, 27,864 field checks and eight refusals; pure evaluator reuses v40 affine derivative. All 41 transport suites and 108 source tests passed; 702 positive and 683 expected refusals. No physical geometry inference, provider access, install or public deployment.
