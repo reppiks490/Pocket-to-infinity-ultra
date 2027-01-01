@@ -316,6 +316,11 @@ def fetch(path, auth):
             if length is not None and length > MAX_DECLARED_BODY_BYTES:
                 raise ResponseRefused("RESPONSE_BODY_LIMIT")
             verify_declared_length(r, length)
+            # An explicitly zero-byte HTTP 200 representation cannot contain
+            # any JSON value. Refuse before the external decoding adapter;
+            # unknown framing still remains adapter-owned.
+            if length == 0:
+                raise ResponseRefused("EMPTY_RESPONSE")
             candidate = encode_response(read_json_response(r))
             verify_response_identity(r, BASE + path)
             if (declared_content_type(r) != media_type
