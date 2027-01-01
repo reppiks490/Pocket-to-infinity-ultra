@@ -315,6 +315,7 @@ def main():
                             and all(type(n) is int and n >= 0 for n in
                                     (total, valid_ids, distinct_ids, invalid_ids, surplus, malformed_records))
                             and valid_ids + invalid_ids == total and distinct_ids + surplus == valid_ids
+                            and bool(valid_ids)==bool(distinct_ids)
                             and malformed_records <= total)
             if base_checked:
                 print(f"Record IDs: {distinct_ids} distinct valid; {invalid_ids} invalid rows; {surplus} duplicate surplus")
@@ -333,7 +334,8 @@ def main():
             identity_checked = (catalog in ("ready", "present") and registry.get("identity_status") == "checked"
                                 and all(type(n) is int and n >= 0 for n in (row_count, matched, missing))
                                 and row_count == matched + missing
-                                and (type(total) is not int or total < 0 or matched <= total)
+                                and ("total" not in result or
+                                     (type(total) is int and 0<=matched<=total))
                                 and ("record_identity_status" not in registry or
                                      (base_checked and matched <= min(distinct_ids, total - malformed_records))))
             if identity_checked:
@@ -348,8 +350,18 @@ def main():
             else:
                 print("Malformed invocation metadata: unknown")
             paths = registry.get("distinct_valid_smoke_paths")
+            # Missing legacy fields are distinct from explicitly malformed
+            # evidence. When class totals are supplied, a smoke-path count
+            # cannot exceed the declared-active row denominator.
+            classes=registry.get("classes")
+            class_checked=(type(classes) is dict and type(row_count) is int and row_count>=0
+                           and all(type(k) is str and bool(k) and type(n) is int and n>=0
+                                   for k,n in classes.items()) and sum(classes.values())==row_count)
             if (identity_checked and type(paths) is int and 0 <= paths <= matched
-                    and (not metadata_checked or paths <= row_count - malformed)):
+                    and ("metadata_invalid_rows" not in registry or
+                         (metadata_checked and paths <= row_count - malformed))
+                    and ("classes" not in registry or
+                         (class_checked and paths <= classes.get("declared_active",0)))):
                 print(f"Matched smoke paths: {paths} (inspection only)")
             else:
                 print("Matched smoke paths: unknown")
