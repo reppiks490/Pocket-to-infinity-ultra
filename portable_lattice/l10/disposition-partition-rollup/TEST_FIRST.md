@@ -1,0 +1,3 @@
+Test-first: test_cancellation ran before production entrypoint existed; failed 1/1 on the missing executable CLI (exit 2 rather than expected 0). No raw traceback or local paths included. The original test file also covered matched, scoped/empty, incoherent, invalid map, typed and dependency boundary cases.
+
+Initial scoped fixture generation exposed a fixture-only syntax mistake: an exclusion reason used a hyphen instead of the producer's required lower snake-case. The upstream correctly refused it. The synthetic fixture reason was corrected to lower snake-case; production source was unchanged. Raw local failure output is not included.

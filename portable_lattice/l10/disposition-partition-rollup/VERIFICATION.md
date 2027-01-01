@@ -1,0 +1,2 @@
+# Reproduce
+Four literal runtime dependency byte buffers checked against direct immutable Git ref reads (see SOURCE_PINS). Test-first cancellation red and subsequent green, followed by the full final seven-method suite. Five CLI fixture pairs: swap, matched, incoherent, scoped, empty. For each run actual program with input and compare stdout bytes. Use extraction root and verify SHA256SUMS before and after. No unrelated source execution or native/host adoption. Exact test and fixture results accompany the review handoff, not inferred from fixture existence.
