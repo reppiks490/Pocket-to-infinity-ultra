@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exact numeric order audit</title><style>body{font:16px system-ui,sans-serif;background:#f4f7fb;color:#172b4d;margin:0}main{max-width:72rem;margin:auto;padding:1rem}section{background:#fff;border:1px solid #c6cfdb;border-radius:.6rem;padding:1rem;margin:1rem 0}h1,h2{line-height:1.25}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem}dt{font-weight:bold}dd{margin:0;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;padding:.5rem;overflow-wrap:anywhere;vertical-align:top;border-bottom:1px solid #66758a}th{background:#e9eff8}caption{text-align:left;font-weight:bold;padding:.5rem 0}.known{color:#0d603e}.unavailable{color:#70411b}@media(max-width:600px){main{padding:.5rem}section{padding:.6rem}th,td{padding:.2rem;font-size:.85rem}}</style><main><h1>Exact numeric order audit</h1><p>Pairs compare earlier and later observed abstract values, not just adjacent positions. Full counts need complete observation.</p><section><h2>Observation coverage</h2><dl>
+<div><dt>Positions</dt><dd class="known">8</dd></div>
+<div><dt>Observed</dt><dd class="known">4</dd></div>
+<div><dt>Exact coverage</dt><dd class="known">1/2</dd></div>
+<div><dt>Complete</dt><dd class="known">False</dd></div>
+</dl></section>
+<section><h2>Pair and order metrics</h2><table><caption>Pair and order metrics</caption><thead><tr><th scope="col">Metric</th><th scope="col">Observed</th><th scope="col">Full</th></tr></thead><tbody>
+<tr><td>Pair count</td><td>6</td><td>Unavailable</td></tr>
+<tr><td>Less</td><td>0</td><td>Unavailable</td></tr>
+<tr><td>Equal</td><td>1</td><td>Unavailable</td></tr>
+<tr><td>Greater (inversions)</td><td>5</td><td>Unavailable</td></tr>
+<tr><td>Inversion fraction</td><td>5/6</td><td>Unavailable</td></tr>
+<tr><td>Nondecreasing</td><td>False</td><td>Unavailable</td></tr>
+</tbody></table></section>
+<section><h2>Position states</h2><table><caption>Position states</caption><thead><tr><th scope="col">State</th><th scope="col">Count</th></tr></thead><tbody>
+<tr><td>absent</td><td>1</td></tr>
+<tr><td>null</td><td>1</td></tr>
+<tr><td>blank</td><td>1</td></tr>
+<tr><td>invalid</td><td>1</td></tr>
+<tr><td>observed</td><td>4</td></tr>
+</tbody></table></section>
+<section><h2>Stable sorted original indices</h2><table><caption>Stable sorted original indices</caption><thead><tr><th scope="col">Sorted position</th><th scope="col">Observed index</th><th scope="col">Full index</th></tr></thead><tbody>
+<tr><td>0</td><td>7</td><td>Unavailable</td></tr>
+<tr><td>1</td><td>2</td><td>Unavailable</td></tr>
+<tr><td>2</td><td>3</td><td>Unavailable</td></tr>
+<tr><td>3</td><td>0</td><td>Unavailable</td></tr>
+</tbody></table></section>
+<section><h2>Position observations</h2><table><caption>Position observations</caption><thead><tr><th scope="col">Index</th><th scope="col">Present</th><th scope="col">State</th><th scope="col">Raw (JSON)</th><th scope="col">Exact value</th><th scope="col">Earlier less</th><th scope="col">Earlier equal</th><th scope="col">Earlier greater</th></tr></thead><tbody>
+<tr><td>0</td><td>True</td><td>observed</td><td>&quot;2&quot;</td><td>2</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>False</td><td>absent</td><td>null</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td></tr>
+<tr><td>2</td><td>True</td><td>observed</td><td>&quot;1&quot;</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>3</td><td>True</td><td>observed</td><td>&quot;2/2&quot;</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>4</td><td>True</td><td>null</td><td>null</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td></tr>
+<tr><td>5</td><td>True</td><td>blank</td><td>&quot; &quot;</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td></tr>
+<tr><td>6</td><td>True</td><td>invalid</td><td>false</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td></tr>
+<tr><td>7</td><td>True</td><td>observed</td><td>&quot;-0&quot;</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
+</tbody></table></section>
+<p class="unavailable">Unavailable is not zero. Observed pairs exclude unknown values; all ties remain in the denominator. Full sorted indices require complete observation. No ranking people, inference, time, physical, prediction or financial interpretation.</p></main></html>
