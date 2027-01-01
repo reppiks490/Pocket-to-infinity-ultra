@@ -355,6 +355,26 @@ def registry_search(a):
             else:
                 selector="literal_shape_only"
         row["name_selector_grammar"]=selector
+        # Separate literal lookup structure from the search score, and
+        # distinguish a unique name from a matching invocation identity.
+        # None of these labels authenticates a route or grants permission.
+        if selector is None:
+            evidence="unverified_identity"
+        elif selector!="literal_shape_only":
+            evidence="nonliteral_selector_grammar"
+        elif record_count!=1:
+            evidence="ambiguous_record_name"
+        elif invoke_count>1:
+            evidence="ambiguous_invocation_name"
+        elif row["invoke_match_count"] and row["invoke_identity_match"]!=1:
+            evidence="conflicting_invocation_identity"
+        elif not invoke_count:
+            evidence="no_exact_invocation_observed"
+        elif row["invoke_identity_match"]!=1:
+            evidence="unverified_exact_invocation_identity"
+        else:
+            evidence="one_matching_stored_invocation_identity"
+        row["literal_selection_evidence"]=evidence
         row["selection_authority_verified"]=False
         row["nontext_metadata_fields"] = invalid
         row["nul_metadata_fields"] = nul_fields
