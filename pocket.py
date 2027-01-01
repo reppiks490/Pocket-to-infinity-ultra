@@ -283,6 +283,26 @@ def active_overlap_bounds(rows,active,matched,metadata_valid,*,inspected_paths=0
     return max(inspected_paths,active+matched+metadata_valid-2*rows),upper
 
 
+def active_blocker_partition_bounds(rows,active,matched,metadata_valid,*,inspected_paths=0):
+    """Tight marginal four-cell active partition, not joint endpoint evidence.
+
+    Reserve a coherent observed number of supporting rows, then solve exact
+    three-set cardinality bounds on the remaining population. Each cell
+    bound is individually attainable; their endpoints may not coexist.
+    """
+    if active_overlap_bounds(rows,active,matched,metadata_valid,inspected_paths=inspected_paths) is None:
+        return None
+    p=inspected_paths
+    n,a,m,v=rows-p,active-p,matched-p,metadata_valid-p
+    def cell(x,y,offset=0):
+        lo,hi=active_overlap_bounds(n,a,x,y)
+        return lo+offset,hi+offset
+    return {"supporting":cell(m,v,p),
+            "metadata_only":cell(m,n-v),
+            "identity_only":cell(n-m,v),
+            "both":cell(n-m,n-v)}
+
+
 def joint_numeric_overlap_bounds(rows,active,matched,metadata_valid,numeric_bounds,*,inspected_paths=0):
     """Tight bounds for active ∩ metadata-valid ∩ numeric matched subset.
 
@@ -452,6 +472,15 @@ def main():
                 print("Active matched metadata-valid rows: unknown")
             else:
                 print(f"Active matched metadata-valid rows: {overlap[0]}–{overlap[1]} (aggregate bounds only)")
+            partition=(active_blocker_partition_bounds(row_count,classes.get("declared_active",0),matched,
+                                                      row_count-malformed,inspected_paths=inspected_paths)
+                       if overlap is not None else None)
+            if partition is None:
+                print("Active blocker ranges: unknown")
+            else:
+                def interval(key):
+                    lo,hi=partition[key];return f"{lo}–{hi}"
+                print(f"Active blocker ranges: identity only {interval('identity_only')}; metadata only {interval('metadata_only')}; both {interval('both')} (individual aggregate bounds only)")
             joint=(joint_numeric_overlap_bounds(row_count,classes.get("declared_active",0),matched,
                                                  row_count-malformed,bounds,inspected_paths=inspected_paths)
                    if overlap is not None and bounds is not None else None)
