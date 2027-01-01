@@ -1,0 +1,2 @@
+# Rounded representation decision audit
+Use the exact tolerance decision as authoritative and compare a counterfactual calculation from the displayed rounded reference and candidate values at the declared precision. Keep exact tolerances unchanged. Report potential apparent false passes/fails without changing the policy; half-even and half-up ties distinguished. No inferred precision, tolerance recommendation, safety-critical/physical/financial use. Run `python3 -B tolerance_display.py <example.json`. Standard library; reused pinned exact display functions.
