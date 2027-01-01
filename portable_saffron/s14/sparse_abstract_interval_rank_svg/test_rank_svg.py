@@ -18,4 +18,10 @@ class Test(unittest.TestCase):
         a=dict(declared=["a"],items={},places=2,mode="half_even")
         self.assertNotIn("<circle",svg(a));a["items"]={"a":["0","1"]}
         self.assertIn('cx="380"',svg(a))
+    def test_long_label_geometry(self):
+        k="W"*32
+        r=ET.fromstring(svg(dict(declared=[k,"x"],items={k:["0","1"],"x":["0","1"]},places=2,mode="half_even")))
+        self.assertEqual(r.get("viewBox").split()[2],"1076")
+        self.assertIn(k,"".join(r.itertext()))
+        self.assertTrue(r.findall("s:path",NS)[1].get("d").startswith("M 480 "))
 if __name__=="__main__":unittest.main()
