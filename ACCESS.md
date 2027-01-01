@@ -199,3 +199,5 @@ Excluded-files inventory + venv rebuild manifests: `excluded-export/INVENTORY.md
 - pocket-entirety-seg5.tar.zst.part0058 https://muse.ai/files/1411454692051886/1196838919480464/ajd1lsnlmejxh9yqzzud1j0f/pocket-entirety-seg5.tar.zst.part0058 expires 2027-01-03T16:58:13+00:00
 - pocket-entirety-seg5.tar.zst.part0059 https://muse.ai/files/1411454692051886/1506684031632081/p8ecfb2vwc7zsmjgvd2fli0y/pocket-entirety-seg5.tar.zst.part0059 expires 2027-01-03T16:58:16+00:00
 - result.json https://muse.ai/files/1411454692051886/1742176373910367/17g5ax1qzugdp0yqtohaecsn/result.json expires 2027-01-03T16:49:39+00:00
+
+Segments 2-4 REBUILT 2027-01-01 from retained source, zstd OK: seg2 71 chunks sha256 9cb3bf19304902bdc21001e975a43b906f40e0373ea02f3780ff22d4e433d5c3; seg3 50 chunks sha256 284bee4d703131b7480ab8524ea6375937183ff819de1ef7aa97a80028158ab1; seg4 59 chunks sha256 23c1a75b5f6e6636f97c2a24a068284cc8478e7efbc2204ead62bcaf24576890. Hashes differ from original build (source mtimes/content drift); chunk counts identical. Upload resume after 429 cooldown: upload_lane2.py 2 9 repeated, then build+upload 10-17.
