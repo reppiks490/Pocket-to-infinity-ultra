@@ -127,6 +127,10 @@ def compare_history(files):
     gap_changed = set()
     gap_absent = set()
     gap_ambiguous = set()
+    gap_same = set()
+    gap_same_absent = set()
+    gap_same_ambiguous = set()
+    gap_same_observations = 0
     adjacent_moves = 0
     ambiguous_snapshots = 0
     empty_snapshots = 0
@@ -167,6 +171,12 @@ def compare_history(files):
                         ambiguous=sum(prior<i<stage for i in ambiguous_stages.get(identity,()))
                         if ambiguous:gap_ambiguous.add(identity)
                         if ambiguous<stage-prior-1:gap_absent.add(identity)
+                elif prior<stage-1:
+                    gap_same.add(identity)
+                    gap_same_observations+=1
+                    ambiguous=sum(prior<i<stage for i in ambiguous_stages.get(identity,()))
+                    if ambiguous:gap_same_ambiguous.add(identity)
+                    if ambiguous<stage-prior-1:gap_same_absent.add(identity)
             last_unique[identity]=(stage,idx)
         if stage == 0:
             first = current.copy()
@@ -206,6 +216,10 @@ def compare_history(files):
                         "gap_changed_unique_identities":len(gap_changed),
                         "gap_after_absence_changed_identities":len(gap_absent),
                         "gap_after_ambiguity_changed_identities":len(gap_ambiguous),
+                        "gap_same_id_unique_identities":len(gap_same),
+                        "gap_same_id_observations":gap_same_observations,
+                        "gap_after_absence_same_id_identities":len(gap_same_absent),
+                        "gap_after_ambiguity_same_id_identities":len(gap_same_ambiguous),
                         "endpoint_restored_unique_identities":endpoint_restored,
                         "counts_may_overlap":True,"intervening_bindings_inferred":False}
     review = bool(removed or changed or ambiguous_snapshots or empty_snapshots)
