@@ -92,6 +92,34 @@ def _preflight(files):
     return states
 
 
+def move_topology(edges):
+    """Classify disjoint directed unique-label moves; never publish mappings."""
+    require(type(edges) is dict and len(edges)<=MAX_RECORDS and
+            all(type(a) is int and type(b) is int and a>=0 and b>=0 and a!=b
+                for a,b in edges.items()) and len(set(edges.values()))==len(edges),
+            "invalid unique identity move graph")
+    unseen=set(edges)
+    chain_moves=cycle_moves=chain_components=cycle_components=0
+    max_chain=max_cycle=0
+    for start in edges.keys()-set(edges.values()):
+        length=0;node=start
+        while node in unseen:
+            unseen.remove(node);length+=1;node=edges[node]
+        chain_components+=1;chain_moves+=length;max_chain=max(max_chain,length)
+    # With indegree and outdegree at most one, remaining components are cycles.
+    while unseen:
+        start=next(iter(unseen));node=start;length=0
+        while node in unseen:
+            unseen.remove(node);length+=1;node=edges[node]
+        require(node==start and length>=2,"invalid cycle topology")
+        cycle_components+=1;cycle_moves+=length;max_cycle=max(max_cycle,length)
+    require(chain_moves+cycle_moves==len(edges),"move partition mismatch")
+    return {"scope":"unique_adjacent_label_moves_only","move_observations":len(edges),
+            "cycle_components":cycle_components,"cycle_moves":cycle_moves,"max_cycle_moves":max_cycle,
+            "chain_components":chain_components,"chain_moves":chain_moves,"max_chain_moves":max_chain,
+            "automatic_remap_authorized":False,"identity_authenticated":False}
+
+
 def compare(before_file,after_file):
     initial=_preflight((before_file,after_file))
     budget=IdentityWorkBudget()
@@ -105,8 +133,9 @@ def compare(before_file,after_file):
     stable=sum(old[idx]==new[idx] for idx in shared)
     reassigned=len(shared)-stable
     shared_names=old_names.keys()&new_names.keys()
-    moves=sum(len(old_names[key])==len(new_names[key])==1 and old_names[key][0]!=new_names[key][0]
-              for key in shared_names)
+    edges={old_names[key][0]:new_names[key][0] for key in shared_names
+           if len(old_names[key])==len(new_names[key])==1 and old_names[key][0]!=new_names[key][0]}
+    moves=len(edges)
     counts={"stable_ids":stable,"reassigned_ids":reassigned,
             "added_ids":len(new.keys()-old.keys()),"removed_ids":len(old.keys()-new.keys()),
             "moved_unique_identities":moves,
@@ -121,7 +150,7 @@ def compare(before_file,after_file):
         raise AuditRefusal("snapshot changed across comparison") from None
     review=(not old or any(counts[k] for k in ("reassigned_ids","removed_ids",
             "moved_unique_identities","ambiguous_identity_groups_before","ambiguous_identity_groups_after")))
-    return {"schema_version":1,"before":before,"after":after,"counts":counts,
+    return {"schema_version":1,"before":before,"after":after,"counts":counts,"identity_move_topology":move_topology(edges),
             "status":"REVIEW" if review else "PREVIOUS_NUMERIC_BINDINGS_PRESERVED",
             "scope":"stored_record_identity_only","counts_may_overlap":True,
             "cross_snapshot_invocation_authorized":False}
@@ -166,6 +195,7 @@ def compare_history(files):
     gap_same_ambiguous = set()
     gap_same_observations = 0
     adjacent_moves = 0
+    topologies=[]
     ambiguous_snapshots = 0
     empty_snapshots = 0
     total_records = 0
@@ -188,6 +218,7 @@ def compare_history(files):
         checks.append((path,observed))
         ambiguous_snapshots += any(len(ids)>1 for ids in names.values())
         empty_snapshots += not current
+        edges={}
         for identity, ids in names.items():
             if len(ids)!=1:
                 ambiguous_stages.setdefault(identity,set()).add(stage)
@@ -200,6 +231,7 @@ def compare_history(files):
                     if prior==stage-1:
                         moved_unique.add(identity)
                         adjacent_moves+=1
+                        edges[prior_idx]=idx
                     else:
                         gap_changed.add(identity)
                         ambiguous=sum(prior<i<stage for i in ambiguous_stages.get(identity,()))
@@ -212,6 +244,7 @@ def compare_history(files):
                     if ambiguous:gap_same_ambiguous.add(identity)
                     if ambiguous<stage-prior-1:gap_same_absent.add(identity)
             last_unique[identity]=(stage,idx)
+        if stage:topologies.append(move_topology(edges))
         if stage == 0:
             first = current.copy()
         else:
@@ -258,6 +291,7 @@ def compare_history(files):
                         "counts_may_overlap":True,"intervening_bindings_inferred":False}
     review = bool(removed or changed or ambiguous_snapshots or empty_snapshots)
     return {"schema_version":1,"snapshots":receipts,"counts":counts,"identity_crosswalk":identity_crosswalk,
+            "adjacent_identity_move_topology":topologies,
             "status":"REVIEW" if review else "OBSERVED_BINDINGS_CONTINUOUS",
             "scope":"stored_record_identity_in_supplied_order_only",
             "counts_may_overlap":True,"chronology_authenticated":False,
