@@ -120,3 +120,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v35 — literal sparse abstract category count CSV
 100 fixed local methods; 99 prior descriptors exact. Source PR858 and independent review PR927. Literal UTF-8/CRLF output, distinct observed totals, paired subset and missing values; 632 positive and 581 expected refusals across 35 transport suites; 79 source tests. No spreadsheet execution, inference, personal classification, external host activation or deployment.
+
+### Native v36
+101 fixed local methods. Adds exact abstract rectangle union, overlap, depth and bounding-box coverage from reviewed source PR 870 and independent review PR 946. 100 previous descriptors preserved; 642 positives, 595 expected refusals across 36 transport suites, 84 source tests. No external provider, installed-host or public deployment claim.
