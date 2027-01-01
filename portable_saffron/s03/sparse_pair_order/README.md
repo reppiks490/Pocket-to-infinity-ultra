@@ -1,0 +1,2 @@
+# Sparse matched abstract order coverage
+Declare 2–64 nonpersonal abstract IDs; absent/null/blank/invalid/observed zero distinct per side. Pair coverage uses choose-two of fully paired items versus choose-two of declared items. Known subset comparison only when at least two matched items, full only when all valid. No imputation or human rankings. Python standard library, `python3 -B rank_sparse.py <example.json`, `python3 -B -m unittest -v`. Five methods and four schema refusals, 2016 maximum pairs. Exact S01 pinned.
