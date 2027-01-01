@@ -1,0 +1,2 @@
+# L15-E predeclared
+Actual C complete supplied source and A raw collection array context. Explicit prefix path immediately before final wildcard, raw and object item cardinality ranges. Same raw/object marginal counts and C support can hide joint range compatibility. Missing/null/wrong-kind/empty distinct. Anonymous branch/array/document counts, no mutation, inference or policy. Independent direct recursive and exact actual receipt checks.
