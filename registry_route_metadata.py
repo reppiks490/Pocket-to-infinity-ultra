@@ -54,10 +54,10 @@ def _read_metadata(path,expected,*,reference,row_limit=None,work_budget=None):
     cap=_row_cap(row_limit)
     structure.require(work_budget is None or type(work_budget) is MetadataWorkBudget,"invalid metadata work budget")
     # Fixed first-party identifiers; no SQL constructed from catalog data.
-    table,fields,pragma,query = (("ref_install",REFERENCE_FIELDS,
-        "PRAGMA main.table_xinfo(ref_install)","SELECT idx,class,installed_status FROM ref_install LIMIT ?")
+    table,fields,pragma = (("ref_install",REFERENCE_FIELDS,
+        "PRAGMA main.table_xinfo(ref_install)")
         if reference else ("invoke_registry",FIELDS,
-        "PRAGMA main.table_xinfo(invoke_registry)","SELECT idx,invoke_status,installed_path,entrypoint,blocker FROM invoke_registry LIMIT ?"))
+        "PRAGMA main.table_xinfo(invoke_registry)"))
     _unchanged(path,expected)
     try:
         with closing(sqlite3.connect(path.as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
@@ -73,8 +73,24 @@ def _read_metadata(path,expected,*,reference,row_limit=None,work_budget=None):
             if not {"idx",*fields}<=ordinary:
                 return "MISSING_ORDINARY_FIELDS",None
             rows={};total=0
-            # Fixed reviewed identifiers only; no dynamic SQL from snapshot.
-            for idx,*values in db.execute(query,(cap+1,)):
+            # Refuse malformed or oversized stored values without copying
+            # their bodies into Python. SQL BLOB lengths use the database
+            # encoding: UTF-16 needs a conservative 2x bound to preserve
+            # every valid UTF-8 scalar value at the exact public limit.
+            # The original exact UTF-8 and per-field work checks remain.
+            encoding=db.execute("PRAGMA encoding").fetchone()[0]
+            if encoding not in ("UTF-8","UTF-16le","UTF-16be"):
+                return "READ_REFUSED",None
+            bound=MAX_FIELD_BYTES if encoding=="UTF-8" else 2*MAX_FIELD_BYTES
+            projection=["CASE WHEN typeof(idx)='integer' THEN idx ELSE NULL END"]
+            for field in fields:
+                projection.append(f"CASE WHEN typeof({field})='null' THEN NULL "
+                                  f"WHEN typeof({field})='text' AND length(CAST({field} AS BLOB))<=? "
+                                  f"THEN {field} ELSE 0 END")
+            # Identifiers are fixed first-party field constants only; the
+            # integer sentinel follows the same invalid-metadata path.
+            query="SELECT "+",".join(projection)+" FROM "+table+" LIMIT ?"
+            for idx,*values in db.execute(query,(*[bound]*len(fields),cap+1)):
                 _aggregate_cap(row_limit,len(rows))
                 if type(idx) is not int or idx<0 or idx in rows or len(rows)>=cap:
                     return "INVALID_OR_BOUNDED_METADATA",None
