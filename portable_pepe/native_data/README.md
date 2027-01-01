@@ -84,3 +84,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v23 — typed paired unit coverage CSV
 87 fixed local methods; all 86 v22 descriptors preserved exactly. One companion exports canonical UTF-8/CRLF coverage CSV, exact fraction strings, unknowns, zero and original receipt digest. Maximum 500 pairs and 527 records plus header, bounded output. Exact source PR643, independent review PR697 and independently predeclared maximal grid PR645/PR711. No automatic rounding/import, formula evaluation, real measurement/regulated use, provider access, or installed-host claim. Public Galaxy v73 is separate.
+
+## Native v24 — exact fictional component percentage and coverage
+89 fixed local methods; all 87 v23 descriptors preserved exactly. Two reviewed standard-library methods compare exact component percentage against explicitly rounded display, and compute mathematical bounds, observed weighting and missing/invalid distinctions for fictional non-personal components. Exact source PR679/680 and independent reviews PR727/741. 500 declared components subject to a 1000-digit exact aggregate and 512 KiB encoded output bound. No real people, grading, predictions, automatic decisions, external imports or installed-host claims. Public Galaxy v73 remains separate.
