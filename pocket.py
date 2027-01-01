@@ -193,6 +193,16 @@ def validate_bridge_data(value, depth=0):
         raise ValueError("request type")
 
 
+def bridge_protocol_label(value):
+    if (type(value) is not str or not value.strip() or len(value)>4096
+            or any(ord(c)<32 or 127<=ord(c)<=159 for c in value)):
+        return False
+    try:
+        return len(value.encode("utf-8"))<=4096
+    except UnicodeError:
+        return False
+
+
 def mcp_call(tool, arguments):
     # A tools/call envelope has a named tool and an argument object.
     if (type(tool) is not str or not tool.strip() or len(tool)>4096
@@ -245,7 +255,7 @@ def mcp_call(tool, arguments):
         if not isinstance(msg, dict) or msg.get("jsonrpc") != "2.0":
             raise Refusal("INVALID_RESPONSE", "Bridge stdout contained an invalid JSON-RPC frame.", 4)
         if "id" not in msg:
-            if (not isinstance(msg.get("method"), str) or "result" in msg or "error" in msg
+            if (not bridge_protocol_label(msg.get("method")) or "result" in msg or "error" in msg
                     or ("params" in msg and not isinstance(msg["params"], (dict, list)))):
                 raise Refusal("INVALID_RESPONSE", "Bridge notification is not a valid protocol frame.", 4)
             continue
@@ -292,7 +302,10 @@ def mcp_call(tool, arguments):
         for item in value["content"]:
             if not isinstance(item, dict):
                 raise Refusal("INVALID_RESPONSE", "Bridge content envelope is malformed.", 4)
-            if item.get("type", "text") != "text":
+            content_type=item.get("type", "text")
+            if not bridge_protocol_label(content_type):
+                raise Refusal("INVALID_RESPONSE", "Bridge content type label is malformed.", 4)
+            if content_type != "text":
                 continue
             raw = item.get("text")
             if not isinstance(raw, str):
