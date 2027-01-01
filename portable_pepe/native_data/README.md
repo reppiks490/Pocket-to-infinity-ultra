@@ -180,3 +180,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v55 — exact finite formal affine recurrence
 121 fixed local methods; all 120 prior descriptors preserved. Finite formal supplied coefficients, seeds and affine bias with exact term contributions, no prediction or fitting. Candidate #1298, review #1301; independent lower-triangular solve, 128 cases and 12543 checks. All 55 transport suites and 186 source tests passed; 864 positives and 953 expected refusals. No external providers, installation or deployment.
+
+## Native v56 — exact abstract table window totals
+122 fixed local methods; all 121 prior descriptors preserved. Exact signed totals and arithmetic means of supplied rectangular abstract tables, overlapping selections independent. Candidate #1312, review #1322; 128 cases, 4096 windows and 30016 exact field checks. All 56 transport suites and 191 source tests passed; 874 positives and 969 expected refusals. No external providers, installation or deployment.
