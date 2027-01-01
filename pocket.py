@@ -333,6 +333,14 @@ def finite_bridge_argument_decimal(raw):
     raise ValueError("Legacy bridge argument loses decimal precision")
 
 
+def finite_bridge_argument_integer(raw):
+    # Preserve the boundary between ordinary integer zero and signed
+    # decimal zero. Python int cannot retain the wire spelling -0.
+    if raw=="-0":
+        raise ValueError("Legacy bridge integer negative zero cannot be preserved")
+    return int(raw)
+
+
 def bound(route, arguments, run, kind=None, expected_idx=None):
     if (expected_idx is not None and (type(expected_idx) is not int or expected_idx < 0)
             or kind is not None and (type(kind) is not str or kind not in ("local", "remote"))):
@@ -406,7 +414,7 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
     # Retain the original execute interface for verified standalone app installations.
     if kind is None and not (APP / "MCPLaunch.py").is_file():
         raise Refusal("BRIDGE_UNAVAILABLE", "Restore the reviewed body for original routes.", 4)
-    args = core.read_json(arguments, parse_float=finite_bridge_argument_decimal) if arguments is not None else {}
+    args = core.read_json(arguments, parse_float=finite_bridge_argument_decimal, parse_int=finite_bridge_argument_integer) if arguments is not None else {}
     result = mcp_call("pocket_execute", {"route": route, "arguments": args, "mode": "execute" if run else "plan"})
     # Keep the existing legacy UNBOUND refusal and recognize the reviewed
     # offline host's other explicit non-success outcomes as failures too.

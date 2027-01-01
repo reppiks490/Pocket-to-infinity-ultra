@@ -19,7 +19,7 @@ class Refusal(Exception):
         self.code, self.status = code, status
 
 
-def read_json(data, *, parse_float=None):
+def read_json(data, *, parse_float=None, parse_int=None):
     if data == "-":
         data = sys.stdin.buffer.read(LIMIT + 1)
     if len(data) > LIMIT:
@@ -30,7 +30,7 @@ def read_json(data, *, parse_float=None):
             raise ValueError("Duplicate key")
         return out
     try:
-        value = json.loads(data, object_pairs_hook=unique, parse_float=parse_float)
+        value = json.loads(data, object_pairs_hook=unique, parse_float=parse_float, parse_int=parse_int)
         if not isinstance(value, dict):
             raise ValueError("Object required")
         json.dumps(value, allow_nan=False)
