@@ -516,6 +516,17 @@ def mcp_call(tool, arguments):
             if (initialized or replies or "error" in msg or not isinstance(msg["result"], dict)
                     or msg["result"].get("protocolVersion") != msgs[0]["params"]["protocolVersion"]):
                 raise Refusal("BRIDGE_FAILED", "Bridge initialization did not produce a unique, compatible, ordered reply.", 4)
+            # The legacy minimal response may omit metadata. Explicitly
+            # supplied negotiation fields must nonetheless be well typed;
+            # server-provided instructions are data, never authority.
+            negotiation=msg["result"]
+            info=negotiation.get("serverInfo")
+            if (("capabilities" in negotiation and type(negotiation["capabilities"]) is not dict)
+                    or ("serverInfo" in negotiation and
+                        (type(info) is not dict or not bridge_protocol_label(info.get("name"))
+                         or not bridge_protocol_label(info.get("version"))))
+                    or ("instructions" in negotiation and type(negotiation["instructions"]) is not str)):
+                raise Refusal("BRIDGE_FAILED","Bridge initialization metadata is malformed.",4)
             initialized = True
         else:
             if replies or "error" in msg:
