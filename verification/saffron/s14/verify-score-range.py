@@ -22,4 +22,4 @@ for i in range(100):
  assert 50<=a<=b<=950
  count+=1
 assert "<svg" not in range_svg({"lower_percent":None,"upper_percent":None},"70")
-print(json.dumps({"original_ref":"688ef2e9f5bbe322cc853ad3d0563c53af7b9909","corrected_ref":"c0ef8d35dded3cbac8c2879e7d40b82e58516653","source_sha256":"eb67239095e4605564e8b129a4e2f17afad0bfbdaeb97bb8ef5f3733ac212016","command":"python3 -B verify-score-range.py","geometry_cases":count,"point_marker_cases":points,"prior_zero_width_marker_missing":True,"no_data_refuses_diagram":True,"scope":"SVG source geometry only, no rendered pixels, accessibility or viewport"},sort_keys=True,indent=2))
+print(json.dumps({"original_ref":"688ef2e9f5bbe322cc853ad3d0563c53af7b9909","corrected_ref":"7d0ab7079459b781d1a8929e1aabe76b22c7094e","source_sha256":"c8c0deedfc49792cbc8d6fba3af42d3f7ea04645f3b929d90aeea76049d04980","command":"python3 -B verify-score-range.py","geometry_cases":count,"point_marker_cases":points,"prior_zero_width_marker_missing":True,"no_data_refuses_diagram":True,"scope":"SVG source geometry only, no rendered pixels, accessibility or viewport"},sort_keys=True,indent=2))
