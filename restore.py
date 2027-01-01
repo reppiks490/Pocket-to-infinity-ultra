@@ -407,6 +407,12 @@ def check_registry(root, expected):
     return result
 
 
+def stage_identity(root):
+    info=root.lstat()
+    require(stat.S_ISDIR(info.st_mode),"ordinary restore stage root required")
+    return info.st_dev,info.st_ino
+
+
 def publish(stage, dest):
     # No check-then-replace race, including with an empty destination directory.
     libc = ctypes.CDLL(None, use_errno=True)
@@ -447,10 +453,12 @@ def restore(a):
     with tempfile.TemporaryDirectory(prefix=".pocket-stage-", dir=dest.parent) as work:
         root = Path(work) / "body"
         root.mkdir(mode=0o700)
+        original_stage=stage_identity(root)
         with tempfile.TemporaryFile(dir=work) as archive:
             report["archive_bytes"] = verify(directory, pieces, expected, archive, a.max_archive_bytes)
             with decoded(archive, name) as stream, tempfile.TemporaryFile("w+t", dir=work) as links:
                 report.update(unpack(stream, root, links, a.max_bytes, a.max_members))
+        require(stage_identity(root)==original_stage,"restore stage changed after unpack")
         if a.files_sums:
             report.update(check_files(directory, a.files_sums, root, a.max_members, a.files_manifest_sha256, a.require_complete_files, a.max_bytes))
         report["registry_checks"] = {"integrity_check": "not_verified",
@@ -461,6 +469,7 @@ def restore(a):
             # The immutable read-only SQLite integrity check is not a certificate
             # for arbitrary CHECK constraints, and no body code is executed.
             report["registry_checks"].update(integrity_check="ok", foreign_key_check="ok")
+        require(stage_identity(root)==original_stage,"restore stage changed before publication")
         publish(root, dest)
     return {**report, "status": "RESTORED_QUARANTINED"}
 
