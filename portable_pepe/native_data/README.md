@@ -156,3 +156,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v47 — exact rounded decimal compatibility intersection
 112 fixed local methods; all 111 prior descriptors preserved. Exact intersection of canonical abstract labels under explicit same-original assumption; empty, point and interval distinguished with boundary flags and binding report IDs. Candidate #1043, review #1138, clean baseline #1146. All 47 transport suites and 138 source tests passed, 774 positive and 801 expected refusals. No real original inference, installation or deployment.
+
+## Native v48 — sparse rounded decimal label coverage
+113 fixed local methods; all 112 prior descriptors preserved. Same-abstract-original label compatibility with typed missing states, observed intersection and separate complete status. Partial nonempty remains unknown; contradiction remains empty. Canonical parsed JSON, not original bytes. Strict bounded flat label schema. Candidate #1044, review #1155, clean baseline #1164. All 48 transport suites and 143 source tests passed, 786 positive and 823 expected refusals. No real original inference, installation or deployment.
