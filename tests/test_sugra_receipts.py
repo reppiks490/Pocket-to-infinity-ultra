@@ -7,7 +7,8 @@ with patch.dict(sys.modules,{"dynamic_credentials":types.SimpleNamespace(add_sur
 def fixture_opener():
     from email.message import Message
     opener=MagicMock()
-    response=opener.open.return_value.__enter__.return_value
+    response=opener.open.return_value
+    response.__enter__.return_value=response
     response.status=200
     response.headers=Message()
     response.geturl.side_effect=lambda:opener.open.call_args.args[0].full_url

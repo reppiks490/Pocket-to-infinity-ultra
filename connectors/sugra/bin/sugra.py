@@ -324,6 +324,10 @@ def fetch(path, auth):
         response = opener.open(req, timeout=60)
         opening_transport = False
         with response as r:
+            # urllib response context entry returns itself. A substitute
+            # object cannot bind its metadata to the opened transport.
+            if r is not response:
+                raise ResponseRefused("INVALID_RESPONSE")
             verify_response_identity(r, BASE + path)
             media_type = declared_content_type(r)
             encoding = declared_content_encoding(r)
