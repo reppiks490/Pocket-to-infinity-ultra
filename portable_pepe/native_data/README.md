@@ -132,3 +132,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ### Native v39
 104 fixed local methods. Adds exact rational explicit-bin membership, including unequal edges, final closed edge and below/above counts from reviewed PR 991 and review PR 995. 103 prior descriptors unchanged; 678 positives, 647 expected refusals across 39 transport suites, 98 source tests. Pure evaluator only; no installed-host or public deployment claim.
+
+## Native v40 — abstract layout arithmetic
+105 fixed local methods, all 104 prior descriptors preserved exactly. Adds a bounded exact rational transform of supplied abstract 2-D layout points, with inverse when non-singular. Candidate #1007 and separate replay #1014 (17,040 field checks over 72 synthetic workloads; nine refusals). Pure evaluator only, not standalone parser. All 40 transport suites and 103 source tests passed, 690 positive and 665 expected refusals. No physical coordinates, provider access, install or Home Screen deployment.
