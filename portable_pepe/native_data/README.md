@@ -144,3 +144,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v43 — exact abstract sequence difference table
 108 fixed local methods; all 107 prior descriptors preserved. Exact forward differences for 2–64 supplied rational values, up to order 8, with complete per-level count and constant flags. Candidate #1025 and independent review #1066; pure evaluator only and strict bounds. All 43 transport suites and 118 source tests passed; 726 positive and 725 expected refusals. No derivative interpretation, extrapolation, forecasting, physical data, provider access, installation or deployment.
+
+## Native v44 — exact abstract rounding propagation
+109 fixed local methods; all 108 previous descriptors preserved exactly. Compare exact supplied sequence levels with rounding each result or rounding input first, retaining exact error and conservative error bounds. Candidate #1026 and review #1085; pure evaluator reuses reviewed v43 difference source and strict gateway. All 44 transport suites and 123 source tests passed; 738 positive and 741 expected refusals. No derivative interpretation, forecasting, physical data, provider calls, installation or deployment.
