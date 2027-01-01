@@ -54,6 +54,19 @@ class Planners(unittest.TestCase):
             self.e.execute(plan)
 
     @patch("pocket_foundry.council.local_request")
+    def test_sales_check_stays_last_with_extra_suggestions(self, fake):
+        self.request["goal"] = "Check sales dashboard with captions, storyboard, quiz and orbit."
+        ids = ["studio.captions", "studio.storyboard", "studio.quiz", "studio.orbit"]
+        answer = {"response": json.dumps({"tools": ids, "reason": "Media"})}
+        fake.side_effect = [self.installed, {}, answer, answer,
+                            {"response": json.dumps({"choice": 0, "reason": "Media"})}]
+        result = self.e.dispatch(self.request)
+        plan = result["request"]
+        self.assertEqual([s["tool"] for s in plan["steps"]], ["sales.dashboard", *ids[:2], "verify.equal"])
+        self.assertEqual(result["proposals"][0]["tools"], [s["tool"] for s in plan["steps"]])
+        self.assertEqual(self.e.execute(plan)["result"]["verified"], 480)
+
+    @patch("pocket_foundry.council.local_request")
     def test_no_remote_or_arbitrary_code(self, fake):
         fake.side_effect = [self.installed, {"remote_host": "remote"}]
         with self.assertRaises(ValueError):

@@ -70,8 +70,8 @@ def council(engine, request):
                "The model proposed an unsupported operation.")
         ordered = list(dict.fromkeys(ids))
         if sales_check:
-            ordered = ["sales.dashboard", "verify.equal"] + [
-                name for name in ordered if name not in ("sales.dashboard", "verify.equal")]
+            extras = [name for name in ordered if name not in ("sales.dashboard", "verify.equal")]
+            ordered = ["sales.dashboard", *extras[:2], "verify.equal"]
         choices.append({"tools": ordered, "reason": answer["reason"]})
     verdict = ask("Act as an independent reviewer. Choose the proposal that best covers the goal.",
                   {"goal": goal, "proposals": choices},
@@ -84,11 +84,14 @@ def council(engine, request):
     proposed = {"inputs": {}, "steps": []}
     if sales_check:
         proposed = next(w["request"] for w in workflows() if w["id"] == "sales")
-        names = names[2:]
+        check = proposed["steps"].pop()
+        names = names[1:-1]
     for i, name in enumerate(names, 1):
         slot = f"input{i}"
         proposed["inputs"][slot] = next(t["example"] for t in candidates if t["id"] == name)
         proposed["steps"].append({"id": f"task{i}", "tool": name, "args": {"$input": slot}})
+    if sales_check:
+        proposed["steps"].append(check)
     engine.plan(proposed)
     return {"model": model, "proposals": choices, "choice": index, "summary": verdict["reason"],
             "request": proposed, "executed": False, "example_inputs": True}
