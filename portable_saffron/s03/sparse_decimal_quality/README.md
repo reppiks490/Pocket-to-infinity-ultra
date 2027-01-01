@@ -1,0 +1,2 @@
+# Sparse decimal quality
+Audit literal values and distinguish absent/null/blank/invalid from observed true zero, with exact display and signed difference only for observed tokens. Observed counts and max error are separate from full-data quantities; no observations means no max, incomplete means full quantities unavailable. Preserve raw input with explicit state. Run `python3 -B sparse_decimal.py <example.json`. Standard-library only, max 128 positions, 0–40 places. No inference, physical or financial interpretation.
