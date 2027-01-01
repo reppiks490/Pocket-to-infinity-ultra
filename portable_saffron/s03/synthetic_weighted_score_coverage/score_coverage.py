@@ -6,6 +6,10 @@ ID=re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\Z")
 def require(ok,msg):
     if not ok:raise ValueError(msg)
 def label(v):return type(v) is str and ID.fullmatch(v) is not None
+def bound_exact_percent(ratio):
+    if ratio is not None:
+        p=ratio*100
+        require(abs(p.numerator)<10**1000 and p.denominator<10**1000,"exact aggregate exceeds 1000-digit bound")
 def audit(a):
     require(type(a) is dict and set(a)=={"items","observations","threshold_percent","places","mode"},"coverage schema")
     t=threshold(a["threshold_percent"]);places=a["places"];mode=a["mode"];policy(places,mode)
@@ -41,6 +45,7 @@ def audit(a):
             else:status="invalid"
         r["status"]=status;out.append(r)
     lower=known/total if total else None;upper=(known+total-ow)/total if total else None
+    for ratio in (lower,upper,known/ow if ow else None):bound_exact_percent(ratio)
     state="no_items" if not total else "guaranteed_meets" if lower*100>=t else "guaranteed_below" if upper*100<t else "unresolved"
     return {"policy":{"threshold_percent":str(t),"places":places,"mode":mode},"summary":{"total_items":len(out),"observed_items":count,"total_weight":total,"observed_weight":ow,"weight_coverage":str(Fraction(ow,total)) if total else None,"observed_score":summary(known/ow,a["threshold_percent"],places,mode) if ow else None,"lower_percent":str(lower*100) if total else None,"upper_percent":str(upper*100) if total else None,"threshold_state":state},"items":out}
 if __name__=="__main__":
