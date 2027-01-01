@@ -1,0 +1,2 @@
+# Sparse pair tolerance quality
+Separate reference and candidate observation states; exact decisions and counterfactual display comparisons only when both observed. Observed-only pass fraction and maximum error don't imply complete data; unavailable full counts stay null. Zero is observed. Maximum128 supplied abstract pairs, scale0–40, no inferred tolerance, safety-critical/physical/financial use. Run `python3 -B sparse_tolerance.py <example.json`.
