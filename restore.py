@@ -205,7 +205,7 @@ def check_symlink(path, target):
             depth -= 1
 
 
-def unpack(stream, root, links, max_bytes, max_members):
+def unpack(stream, root, links, max_bytes, max_members, link_receipts=None):
     count = size = link_count = symlink_readbacks = hardlink_readbacks = 0
     # One explicit member per normalized archive path. An implicit parent
     # created during unpack is not an explicit member and may appear later.
@@ -242,6 +242,8 @@ def unpack(stream, root, links, max_bytes, max_members):
                 require(stat.S_ISREG(source_info.st_mode) and stat.S_ISREG(linked_info.st_mode)
                         and (source_info.st_dev, source_info.st_ino) == (linked_info.st_dev, linked_info.st_ino),
                         "hardlink readback mismatch")
+                if link_receipts is not None:
+                    link_receipts.write(json.dumps(["hardlink",str(path),str(relative(member.linkname)),source_info.st_dev,source_info.st_ino])+"\n")
                 hardlink_readbacks += 1
                 link_count += 1
             elif member.isfile():
@@ -269,10 +271,37 @@ def unpack(stream, root, links, max_bytes, max_members):
         # An existing file or directory cannot be replaced by symlink_to.
         dest.symlink_to(target)
         require(dest.is_symlink() and os.readlink(dest) == target, "symlink readback mismatch")
+        if link_receipts is not None:link_receipts.write(json.dumps(["symlink",name,target])+"\n")
         symlink_readbacks += 1
     require(symlink_readbacks + hardlink_readbacks == link_count, "link readback coverage mismatch")
     return {"members": count, "unique_explicit_member_paths": count, "file_bytes": size, "links": link_count,
             "symlink_readbacks": symlink_readbacks, "hardlink_readbacks": hardlink_readbacks}
+
+
+def verify_link_receipts(root, ledger, expected):
+    """Rebind explicit link observations after registry/file verification.
+
+    Private staging point-in-time checks, not an atomic filesystem snapshot.
+    The on-disk ledger stores only link paths and original inode identity.
+    """
+    ledger.seek(0);count=0
+    try:
+        for raw in ledger:
+            count+=1;require(count<=expected,"link receipt count mismatch")
+            row=json.loads(raw);kind,name,target=row[:3];item=root/relative(name)
+            require(item.parent.resolve(strict=True)==item.parent,"link parent changed after unpack")
+            if kind=="symlink":
+                require(len(row)==3 and item.is_symlink() and os.readlink(item)==target,"symlink changed after unpack")
+            elif kind=="hardlink":
+                require(len(row)==5,"invalid hardlink receipt");source=root/relative(target)
+                require(item.resolve(strict=True)==item and source.resolve(strict=True)==source,"hardlink path changed after unpack")
+                for path in (item,source):
+                    info=path.lstat();require(stat.S_ISREG(info.st_mode) and (info.st_dev,info.st_ino)==tuple(row[3:]),"hardlink changed after unpack")
+            else:raise Refusal("unknown link receipt")
+        require(count==expected,"link receipt count mismatch")
+    except OSError:
+        raise Refusal("link changed after unpack") from None
+    return count
 
 
 def check_files(directory, name, root, limit, pin=None, require_complete=False, max_bytes=128 << 30):
@@ -492,14 +521,14 @@ def restore(a):
     require(dest.name not in ("", ".", "..") and not os.path.lexists(dest),
             "destination must be a new path")
     dest = dest.parent.resolve(strict=True) / dest.name
-    with tempfile.TemporaryDirectory(prefix=".pocket-stage-", dir=dest.parent) as work:
+    with tempfile.TemporaryDirectory(prefix=".pocket-stage-", dir=dest.parent) as work, tempfile.TemporaryFile("w+t",dir=work) as link_receipts:
         root = Path(work) / "body"
         root.mkdir(mode=0o700)
         original_stage=stage_identity(root)
         with tempfile.TemporaryFile(dir=work) as archive:
             report["archive_bytes"] = verify(directory, pieces, expected, archive, a.max_archive_bytes)
             with decoded(archive, name) as stream, tempfile.TemporaryFile("w+t", dir=work) as links:
-                report.update(unpack(stream, root, links, a.max_bytes, a.max_members))
+                report.update(unpack(stream, root, links, a.max_bytes, a.max_members,link_receipts))
         require(stage_identity(root)==original_stage,"restore stage changed after unpack")
         registry_before=None
         report["registry_checks"] = {"integrity_check": "not_verified",
@@ -520,6 +549,7 @@ def restore(a):
         if registry_before is not None:
             require(registry_snapshot_identity(root)==registry_before,"registry changed across verification stages")
         report["registry_file_receipts_stage_rebound"]=registry_before is not None and bool(a.files_sums)
+        report["link_stage_readbacks"]=verify_link_receipts(root,link_receipts,report["links"])
         require(stage_identity(root)==original_stage,"restore stage changed before publication")
         publish(root, dest)
     return {**report, "status": "RESTORED_QUARANTINED"}
