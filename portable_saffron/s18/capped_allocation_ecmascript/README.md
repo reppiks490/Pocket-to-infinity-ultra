@@ -1,0 +1,1 @@
+# Pure ES capped allocation\n\nNode24.24.0 and Python3.12.16: `python3 compare.py`. Exact BigInt residual/cap and largest remainder. 156 parsed safe integer cases,151 full report equal,5 agreed refusals, zero mismatches,500 max rows and 10^12 total. No raw lexical JSON parser equivalence, browser or integrated host.\n
