@@ -15,7 +15,7 @@ bad=[("data.typed_transpose",{"row_count":1,"column_count":2,"rows":[[1]]}),("pr
 req=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"Pocket-v3-test","version":"1"}}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"jsonrpc":"2.0","id":2,"method":"tools/list"}]
 for i,(n,a,*_) in enumerate(cases+bad,3):req.append({"jsonrpc":"2.0","id":i,"method":"tools/call","params":{"name":n,"arguments":a}})
 r=subprocess.run(base+["mcp"],input="".join(json.dumps(q)+"\n" for q in req),text=True,encoding="utf-8",capture_output=True,timeout=10,check=True)
-replies=list(map(json.loads,r.stdout.splitlines()));assert len(replies)==14 and len(replies[1]["result"]["tools"])==100
+replies=list(map(json.loads,r.stdout.splitlines()));assert len(replies)==14 and len(replies[1]["result"]["tools"])==101
 def cli(n,a):return subprocess.run(base+["call",n],input=json.dumps(a),text=True,encoding="utf-8",capture_output=True,timeout=5)
 for i,(n,a,expected) in enumerate(cases,2):
     v=cli(n,a);assert v.returncode==0
@@ -23,4 +23,4 @@ for i,(n,a,expected) in enumerate(cases,2):
     assert json.dumps(json.loads(replies[i]["result"]["content"][0]["text"]),sort_keys=True)==json.dumps(expected,sort_keys=True)
 for i,(n,a) in enumerate(bad,8):
     assert cli(n,a).returncode!=0 and replies[i]["error"]["code"]==-32602
-print(json.dumps({"fixed_methods":100,"new_methods":6,"positive_transport_calls":12,"refusals":12}))
+print(json.dumps({"fixed_methods":101,"new_methods":6,"positive_transport_calls":12,"refusals":12}))
