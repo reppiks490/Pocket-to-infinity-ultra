@@ -118,6 +118,25 @@ def declared_transfer_encoding(response):
     return "chunked"
 
 
+def verify_chunked_completion(response, *, consumed=False):
+    """Require ordinary HTTPResponse parser state for explicit chunk framing.
+
+    A partial body or manual close is not a completed parser receipt. This
+    is not independent wire verification and performs no additional reads.
+    Unknown framing remains adapter-owned.
+    """
+    try:
+        chunk_left=response.chunk_left
+        connection_closed=response.isclosed()
+        explicitly_closed=response.closed
+    except (AttributeError,TypeError,ValueError):
+        raise ResponseRefused("INVALID_RESPONSE") from None
+    if type(connection_closed) is not bool or type(explicitly_closed) is not bool:
+        raise ResponseRefused("INVALID_RESPONSE")
+    if chunk_left is not None or connection_closed is not consumed or explicitly_closed:
+        raise ResponseRefused("INCOMPLETE_RESPONSE" if consumed else "INVALID_RESPONSE")
+
+
 def declared_length(response):
     """Conservative Content-Length receipt; no extra reads or inferred EOF."""
     lengths = response.headers.get_all("Content-Length", [])
@@ -316,6 +335,7 @@ def fetch(path, auth):
             if length is not None and length > MAX_DECLARED_BODY_BYTES:
                 raise ResponseRefused("RESPONSE_BODY_LIMIT")
             verify_declared_length(r, length)
+            if transfer_encoding=="chunked":verify_chunked_completion(r)
             # An explicitly zero-byte HTTP 200 representation cannot contain
             # any JSON value. Refuse before the external decoding adapter;
             # unknown framing still remains adapter-owned.
@@ -328,6 +348,7 @@ def fetch(path, auth):
                     or declared_transfer_encoding(r) != transfer_encoding):
                 raise ResponseRefused("INVALID_RESPONSE")
             verify_declared_length(r, length, consumed=True)
+            if transfer_encoding=="chunked":verify_chunked_completion(r,consumed=True)
             # A context manager may suppress an exception from the final
             # identity check. Only commit the output after that check passes.
             payload = candidate

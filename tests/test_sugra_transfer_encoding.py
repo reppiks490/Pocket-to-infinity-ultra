@@ -12,8 +12,9 @@ class TransferEncoding(unittest.TestCase):
         context.__exit__.return_value=suppress
         reply=context.__enter__.return_value
         for v in headers:reply.headers["Transfer-Encoding"]=v
-        reply.chunked=chunked
+        reply.chunked=chunked;reply.chunk_left=None;reply.closed=False;reply.isclosed.return_value=False
         def decode(_):
+            reply.isclosed.return_value=True
             if change=="ABSENT":
                 if "Transfer-Encoding" in reply.headers:del reply.headers["Transfer-Encoding"]
             elif change=="FLAG":reply.chunked=not chunked
