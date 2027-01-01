@@ -160,6 +160,7 @@ from cdf_distance import evaluate as cdf_evaluate
 from category_partition import evaluate as category_partition_evaluate
 from linear_contrast import evaluate as linear_contrast_evaluate
 from sparse_run_length import sparse as sparse_rational_runs_evaluate
+from decimal_representation import evaluate as decimal_representation_evaluate
 from rank_agreement import evaluate as rank_agreement_evaluate
 from table_window import evaluate as table_window_evaluate
 from recurrence import evaluate as recurrence_evaluate
@@ -170,6 +171,7 @@ from sparse_labels import evaluate as sparse_labels_evaluate
 from compatibility import evaluate as compatibility_evaluate
 from preimage import evaluate as preimage_evaluate
 def abstract_interval_sum(a):return bounded_coverage_result(interval_sum_evaluate(a))
+def abstract_decimal_representability(a):return bounded_coverage_result(decimal_representation_evaluate(a))
 def abstract_sparse_rational_runs(a):
  if type(a) is not dict or set(a)!={"positions"} or type(a["positions"]) is not list or not 1<=len(a["positions"])<=256:raise ValueError("Position schema")
  for r in a["positions"]:
@@ -690,6 +692,7 @@ OPS={
  "math.abstract_paired_midrank_agreement":(abstract_paired_midrank_agreement,"Descriptive exact midrank agreement for supplied abstract matched pairs; sign and squared magnitude; not predictive or inferential.",obj({"pairs":array(array({"type":"string","maxLength":26},2,2),1,64)})),
  "math.abstract_signed_linear_contrasts":(abstract_signed_linear_contrasts,"Exact supplied abstract signed weighted contrasts with contribution cancellation and offset invariance; no fitted weights, scoring or prediction.",obj({"rows":array(obj({"id":{"type":"string","maxLength":32},"value":{"type":"string","maxLength":26}}),1,32),"contrasts":array(obj({"id":{"type":"string","maxLength":32},"weights":{"type":"object","maxProperties":32,"additionalProperties":{"type":"string","maxLength":26}}}),1,16)})),
  "math.abstract_sparse_rational_runs":(abstract_sparse_rational_runs,"Exact contiguous runs and known adjacent transitions in supplied ordered rational observations; missing states stay unknown; no inference or prediction.",obj({"positions":array({"type":"object","properties":{"value":{"type":["string","integer","boolean","null"],"maxLength":64,"minimum":-9007199254740991,"maximum":9007199254740991}},"additionalProperties":False},1,256)})),
+ "math.abstract_decimal_representability":(abstract_decimal_representability,"Exact finite decimal representability of supplied abstract rational strings with minimal scale and declared place fit; repeating values remain unavailable; no inferred precision.",obj({"values":array({"type":"string","maxLength":26},1,128),"places":{"type":"integer","minimum":0,"maximum":40}})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -722,7 +725,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"59.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"60.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
