@@ -162,6 +162,8 @@ def strict_bridge_json(data, *, node_budget=None):
         # Validate the literal before binary float conversion can silently
         # collapse a different value into an apparently matching receipt.
         # This is decimal display-roundtrip identity, not exact binary math.
+        if len(raw)>MAX_BRIDGE_DECIMAL_LITERAL_BYTES:
+            raise Refusal("INVALID_RESPONSE", "Bridge JSON decimal literal exceeds the length limit.", 4)
         try:
             number = float(raw)
             if math.isfinite(number) and Decimal(raw) == Decimal(str(number)):
@@ -170,8 +172,13 @@ def strict_bridge_json(data, *, node_budget=None):
             pass
         raise Refusal("INVALID_RESPONSE", "Bridge JSON number is nonfinite or loses decimal precision.", 4)
 
+    def bounded_integer(raw):
+        if len(raw)-(raw.startswith("-"))>MAX_BRIDGE_INTEGER_LITERAL_DIGITS:
+            raise Refusal("INVALID_RESPONSE", "Bridge JSON integer literal exceeds the digit limit.", 4)
+        return int(raw)
+
     value = json.loads(data, object_pairs_hook=unique, parse_constant=constant,
-                       parse_float=finite_decimal)
+                       parse_float=finite_decimal,parse_int=bounded_integer)
     try:
         used=validate_bridge_data(value,node_limit=None if node_budget is None else node_budget.remaining)
         if node_budget is not None:node_budget.remaining-=used
@@ -181,6 +188,8 @@ def strict_bridge_json(data, *, node_budget=None):
     return value
 
 
+MAX_BRIDGE_DECIMAL_LITERAL_BYTES = 4096
+MAX_BRIDGE_INTEGER_LITERAL_DIGITS = 4300
 MAX_BRIDGE_JSON_NODES = 50_000
 MAX_BRIDGE_RESPONSE_NODES = 100_000
 
