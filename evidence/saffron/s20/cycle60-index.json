@@ -1,0 +1,156 @@
+{
+  "cycle": 60,
+  "window_utc": "2027-01-01 09:12–09:40",
+  "base": "4398e5fac7a65b32a54de73f228381498cf6a8e9",
+  "observed_missions": 20,
+  "cumulative_observed_checkpoints": 1200,
+  "scope": "Exact count V2 portability correction",
+  "categories": {
+    "standalone": 7,
+    "isolated": 2,
+    "static": 1,
+    "peer": 1,
+    "capsule": 1,
+    "index": 1,
+    "unchanged": 7
+  },
+  "pins": [
+    {
+      "mission": "S01",
+      "pr": 973,
+      "commit": "f45f5fcce77403dd0ebc6096ecf42387e7d427eb",
+      "path": "portable_saffron/s01/exact_count_transport/exact_count.py",
+      "grade": "standalone",
+      "blob": "db516904a30db3418bfc42c420b6e63f055a420e"
+    },
+    {
+      "mission": "S02",
+      "pr": 974,
+      "commit": "ab50a0da211f382dc75870cbf48ba13e4d58f817",
+      "path": "portable_saffron/s02/decimal_grid_enclosure_v2/portable_enclosure.py",
+      "grade": "standalone",
+      "blob": "d7729d7ee5b4e8f38c63afb42dfbef550aeefa9c"
+    },
+    {
+      "mission": "S03",
+      "pr": 975,
+      "commit": "cee6f4291803f6abdc65e9d27cf91a80314809ff",
+      "path": "portable_saffron/s03/sparse_interval_bounds_v2/sparse_portable.py",
+      "grade": "standalone",
+      "blob": "7fb4502a57c0b5b8e790d8d6ed12cf969af2d197"
+    },
+    {
+      "mission": "S05",
+      "pr": 977,
+      "commit": "be655696a8826a43865f19ac264a9e79345bd223",
+      "path": "evidence/saffron/s05/count_transport_oracle/result.json",
+      "grade": "isolated",
+      "blob": "73fd2293c894f37c497cd5cc7016036e6104b4d7"
+    },
+    {
+      "mission": "S08",
+      "pr": 978,
+      "commit": "189152d2da478e0d435d896a30332bbeb2bd9a14",
+      "path": "portable_saffron/s08/interval_bounds_csv_v2/portable_csv.py",
+      "grade": "standalone",
+      "blob": "fd3341f8481bf8a1dcd958b880dc166ee741cdcb"
+    },
+    {
+      "mission": "S09",
+      "pr": 979,
+      "commit": "e80bccbfe88a561e3e0cdafdb8f5742afa4c779e",
+      "path": "evidence/saffron/s09/portable_count_grid/result.json",
+      "grade": "isolated",
+      "blob": "e57de900aef3951f5d187718614c82f47b17a8f4"
+    },
+    {
+      "mission": "S12",
+      "pr": 981,
+      "commit": "f2bd89eb5d471ebdd73699b01f75b9860a3951c6",
+      "path": "portable_saffron/s12/interval_bounds_xlsx_v2/portable_xlsx.py",
+      "grade": "standalone",
+      "blob": "7dadbda54bbaa152caacc914b02057f8b0cd6c91"
+    },
+    {
+      "mission": "S13",
+      "pr": 983,
+      "commit": "6594fcde88070b068d7976050801e0e651e18f71",
+      "path": "portable_saffron/s13/interval_bounds_report_v2/portable_report.py",
+      "grade": "standalone",
+      "blob": "07553b48c93c75203500743a4ad73d8a8c6bbb70"
+    },
+    {
+      "mission": "S14",
+      "pr": 984,
+      "commit": "418f3c6246443c58a7a25e5b784f408e98c0c2be",
+      "path": "portable_saffron/s14/interval_bounds_svg_v2/geometry.py",
+      "grade": "standalone",
+      "blob": "9dbbeb222fc3af2c244ddc811a16d1f22b01c357"
+    },
+    {
+      "mission": "S16",
+      "pr": 986,
+      "commit": "f6fdbb82d30fc2b5d7f3a41eee51e3e8b539448c",
+      "path": "evidence/saffron/s16/portable_count_contrast/result.json",
+      "grade": "static",
+      "blob": "dcf9465383ac81d4db22de22eab3f121e1bc3a92"
+    },
+    {
+      "mission": "S18",
+      "pr": 985,
+      "commit": "4398e5fac7a65b32a54de73f228381498cf6a8e9",
+      "path": "coordination/pocket-work/receipts/P19-v37-clean.json",
+      "grade": "peer",
+      "blob": "a05315d0b409f5eeecb280e9572bf4bf01511401"
+    },
+    {
+      "mission": "S19",
+      "pr": 987,
+      "commit": "c0d2186cfbd44abb704b51adc657a04611493343",
+      "path": "evidence/saffron/s19/portable_count_capsule/receipt.json",
+      "grade": "capsule",
+      "blob": "4892245bbeded11c21d7993a491674105553d07b"
+    }
+  ],
+  "unchanged": [
+    "S04",
+    "S06",
+    "S07",
+    "S10",
+    "S11",
+    "S15",
+    "S17"
+  ],
+  "defect": {
+    "prior": "abb89e8250aba8d3651c9c9527e23e5f66d42239",
+    "old_numeric_rounding_cases": 109,
+    "corrected_count_cases": 128,
+    "corrected_mismatch": 0,
+    "nested_records": 64,
+    "node_cell_positions": 1411,
+    "scope": "Local Python to Node JSON serialization; old Python arithmetic exact."
+  },
+  "capsule": {
+    "source_pins": 38,
+    "members": 42,
+    "tests": 25,
+    "exact_replays": 10,
+    "sha256": "8a4898a34ac1ac0e2be4106d506d0a720e875513a260724ce4ad10ee6259df58"
+  },
+  "peer": {
+    "version": 37,
+    "methods": 102,
+    "positives": 654,
+    "expected_refusals": 611,
+    "source": "352c0297b3d5e4283d03d564a0e9f28784350eb5",
+    "adopted_derivative": "330ad8cc688b07b3cd570f612b3a90d4a7544ced",
+    "arithmetic_body_identical": true,
+    "full_file_identical": false
+  },
+  "limitations": [
+    "No installed or deployed claim; native UI, Office, browser and screen reader not run.",
+    "Observed checkpoints are not lifetime success rate. No individual test totals added across reused replays.",
+    "V2 addresses count transport, not input already rounded upstream."
+  ],
+  "next": "Integration lead: review V2 transport contract before any cross-runtime count adoption; continue actual workflow acceptance."
+}
