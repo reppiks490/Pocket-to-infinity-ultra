@@ -1,6 +1,8 @@
 # Foundry · T-820
 
-**Status** — Local application and source delivered on `model/foundry/T-820`. Integration review pending. No deployment or live action.
+**Status** — Local application, source, public handoff and historical design files are published on the public `model/foundry/T-820` branch. Integration review is open. No deployment or live action.
+
+[Public package directory](../foundry_delivery/README.md) · [Sanitized public handoff](../foundry_delivery/Pocket-Native-Handoff.md) · [Historical standalone prototype and design](../foundry_delivery/archive/) · [Pull request #750](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/750). Anyone can read the public repository, clone this branch and download its ZIP without a GitHub account.
 
 [Download the complete ZIP](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/aed9de126c145daa56859fc9934c67ae1809bef4/foundry_delivery/Pocket-Foundry-d98aa8094045.zip) · [SHA-256](https://raw.githubusercontent.com/reppiks490/Pocket-to-infinity-ultra/aed9de126c145daa56859fc9934c67ae1809bef4/foundry_delivery/Pocket-Foundry-d98aa8094045.zip.sha256) · [Run guide](https://github.com/reppiks490/Pocket-to-infinity-ultra/blob/d98aa80940450e40c948be9a46a86c7c047bee07/FOUNDRY.md) · [Source](https://github.com/reppiks490/Pocket-to-infinity-ultra/tree/d98aa80940450e40c948be9a46a86c7c047bee07) · [Changed source paths](https://github.com/reppiks490/Pocket-to-infinity-ultra/compare/8eccbf8accd75897d6ab3f2a793e264984e1e885...d98aa80940450e40c948be9a46a86c7c047bee07)
 

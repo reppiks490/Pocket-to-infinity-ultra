@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src data: blob: 'self'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Pocket Foundry · Offline studio</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#172c29;font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;--paper:#fffefa;--teal:#08675e;--line:#d6dcd5;--soft:#526562}button,input,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{background:transparent;border:0}button:hover{filter:brightness(.95)}:focus-visible{outline:3px solid #d97945;outline-offset:3px}h1,h2,h3,p{margin:0}[hidden]{display:none!important}
+#bar{border-bottom:1px solid var(--line);background:var(--paper)}#bar>div,main,.end{max-width:1256px;padding:0 28px;margin:auto}
+#bar>div{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:21px;font-weight:750;display:flex;align-items:center;gap:11px;letter-spacing:-1px;white-space:nowrap}.brand svg{width:43px}.offline,.eyebrow{font-size:11px;letter-spacing:1.4px;font-weight:750;text-transform:uppercase;color:var(--teal)}.offline:before{content:'●  '}
+#nav,.sw,.row,.flowrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#nav button,.sw button{padding:10px 13px;border-radius:9px;font-size:14px;font-weight:600;white-space:nowrap;color:#425550}
+#nav button[aria-pressed=true],.sw button[aria-pressed=true]{background:#dff1e9;color:#095c54}#nav button:hover,.sw button:hover{background:#eef3ee}
+main{min-height:76vh}main>section{padding:28px 0}.hero{position:relative;overflow:hidden;background:#103f3c;color:#fffdfa;border-radius:20px;padding:32px 38px;margin-bottom:23px}.hero .eyebrow{color:#a0e0c5;margin-bottom:9px}
+.hero h1,.subhead h1{font-size:clamp(31px,3.5vw,49px);letter-spacing:-.05em;font-weight:610;line-height:1.08}.hero p{font-size:15px;color:#dcf0ea;max-width:525px;margin-top:12px}.hero svg{position:absolute;right:0;top:0;width:51%;height:100%}.hero>div{position:relative;z-index:1;max-width:56%}
+.subhead{margin:2px 0 23px}.subhead h1{font-size:37px;margin-top:7px}.subhead p,.hint{color:var(--soft);font-size:14px;margin-top:7px;max-width:780px}
+.layout{display:grid;grid-template-columns:minmax(320px, .89fr) minmax(0,1.51fr);gap:22px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;min-width:0}.pad{padding:22px}.flowrow{justify-content:space-between}.panel h2{font-size:21px;line-height:1.2;font-weight:670;letter-spacing:-.7px}.smalllink{font-size:13px;font-weight:650;color:var(--teal);text-decoration:underline;text-underline-offset:3px;padding:3px 0}
+#missions{display:grid;gap:7px;margin-top:16px}.mission{display:grid;grid-template-columns:31px 1fr 20px;align-items:center;text-align:left;padding:11px;gap:11px;border:1px solid var(--line);border-radius:11px;background:var(--paper)}.mission:hover{border-color:var(--teal)}.mission[aria-pressed=true]{background:#eaf6f0;border-color:#288074;box-shadow:inset 2px 0 var(--teal)}.num,.order{font:600 12px monospace;color:var(--teal);background:#dceee6;padding:8px 0;border-radius:8px;text-align:center}
+.mission b{font-size:14px;display:block;letter-spacing:-.2px}.mission small{display:block;font-size:12px;color:var(--soft);line-height:1.45;margin-top:1px}.mark{width:19px;height:19px;border-radius:6px;border:1px solid #adbcb5;display:grid;place-items:center;font-size:13px;line-height:1}.mission[aria-pressed=true] .mark{background:var(--teal);color:white;border-color:var(--teal)}
+.planheader{padding:21px 24px 18px;border-bottom:1px solid var(--line)}.planheader input,#findroute{display:block;background:#fafbf7;border:1px solid #cbd6d0;border-radius:9px;padding:10px 12px;width:100%;margin-top:8px}.planheader input{font-size:19px;font-weight:600;letter-spacing:-.4px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}.numbers>div{border-left:2px solid #85c2ad;padding-left:12px;display:flex;flex-direction:column}.numbers b{font-size:27px;letter-spacing:-1px;line-height:1.1}.numbers span{font-size:12px;color:var(--soft);margin-top:5px}
+.sw{margin-bottom:15px}.sw button{border:1px solid var(--line);background:var(--paper)}.sw button[aria-pressed=true]{border-color:var(--teal)}
+.go,.ghost{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:7px;color:white;background:var(--teal);font-size:14px;font-weight:620;padding:10px 15px;min-height:42px;border-radius:9px;border:1px solid var(--teal)}.ghost{background:var(--paper);color:var(--teal);border-color:#9abab1}.go:disabled,.ghost:disabled{opacity:.5;cursor:default}
+#sequence{padding:19px 24px 23px}.step{position:relative;padding:0 0 17px 36px;min-width:0}.step:not(:last-child):before{content:"";position:absolute;top:23px;left:12px;bottom:-2px;border-left:1px dashed #98b8ac}.order{position:absolute;top:2px;left:0;border-radius:50%;width:25px;height:25px;padding:0;display:grid;place-items:center}
+.step h3{font-size:16px;letter-spacing:-.25px}.step p,.note,.spec p{font-size:13px;color:var(--soft);margin-top:5px;line-height:1.6}.chip{display:inline-block;font-size:11px;color:#155e52;background:#e7f4ee;font-weight:650;border-radius:5px;margin:2px 0;padding:3px 7px;vertical-align:middle}.warm{color:#8f401d;background:#fbebd9}.gray{background:#edf0ed;color:#4d5d53}.step summary{font-size:12px;color:var(--teal);margin-top:6px;font-weight:600}.step details[open]{padding:8px 12px 10px;background:#f5f7f3;border-radius:7px;margin-top:9px}
+code,.receipt{font:12px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.routechip{background:#edf2ee;font:12px Consolas,monospace;padding:4px 6px;border:1px solid #d8e1dc;border-radius:6px;word-break:break-word;margin:6px 4px 0 0;text-align:left;color:#1c5c53}.routechip:hover{text-decoration:underline}.block{border-top:1px solid var(--line);padding-top:19px;margin-top:20px}.checkline{display:flex;align-items:start;gap:10px;font-size:14px;margin-top:13px}.checkline input{accent-color:var(--teal);width:17px;height:17px;flex-shrink:0}.checkline small{display:block;color:var(--soft);margin-top:3px}.spec{background:#f4f5ef;border:1px solid var(--line);border-radius:11px;padding:14px;margin-top:12px}.spec h3{font-size:14px}.end{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:16px;padding-bottom:26px;color:var(--soft);font-size:12px;flex-wrap:wrap}
+#shelf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.item{padding:17px;overflow-wrap:anywhere}.item p{font-size:14px;margin:8px 0 0}.item code{font-size:14px;font-weight:670}.notice{background:#f4f0e4;border-left:3px solid #c18348;padding:12px 14px;color:#59452f;font-size:13px;margin-top:14px;border-radius:2px 10px 10px 2px}
+#preview iframe{display:block;border:1px solid var(--line);width:100%;height:755px;background:white;border-radius:12px;margin-top:16px}.vtt{font:14px/1.75 ui-monospace,monospace;background:#133936;color:#e8f6ef;border-radius:10px;padding:21px;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}.receipt{color:var(--soft);margin-top:12px}.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:14px 0}.cgrid>div{padding:16px;background:#f6f7f2;border-radius:10px}.cgrid p{font-size:14px;margin-top:6px}
+@media(max-width:1030px){.offline{display:none}#bar>div{flex-wrap:wrap;gap:8px;justify-content:center;padding-top:12px;padding-bottom:12px}.layout{grid-template-columns:minmax(290px,.95fr) minmax(0,1.2fr);gap:14px}.pad,.planheader,#sequence{padding:17px}.hero{padding:28px}.hero svg{width:44%}}
+@media(max-width:760px){main,#bar>div,.end{padding-left:15px;padding-right:15px}#bar>div{justify-content:flex-start}#nav{width:100%;gap:3px}#nav button{padding:8px;font-size:13px}.hero{padding:23px}.hero>div{max-width:none}.hero svg{display:none}.layout,#shelf,.cgrid{grid-template-columns:1fr}#missions{grid-template-columns:repeat(2,minmax(0,1fr))}.mission{display:flex;align-items:flex-start;justify-content:space-between;gap:5px;padding:9px}.mission .num{display:none}.mission b{font-size:13px}.mission small{font-size:11px}.mark{flex:none;width:16px;height:16px}.step{padding-left:33px}.subhead h1{font-size:30px}main>section{padding:18px 0}.hero p{font-size:14px}.numbers span{font-size:11px}.numbers b{font-size:24px}.numbers>div{padding-left:7px}.pad,.planheader,#sequence{padding:15px}.go,.ghost{font-size:13px;padding:9px 11px}.panel{border-radius:13px}.hero{margin-bottom:14px}.subhead{margin-bottom:16px}}
+</style></head><body>
+<div id="bar"><div><div class="brand"><svg viewBox="0 0 48 35" aria-hidden="true"><path d="M25 19C31 26 33 29 38 27C48 24 45 8 36 8C28 8 21 27 12 27C1 27 1 8 12 8C15 8 17 10 20 13" fill="none" stroke="#08675e" stroke-width="5.6" stroke-linecap="round"/><circle cx="24" cy="7" r="3.1" fill="#cc5b2f"/></svg>Pocket Foundry</div><nav id="nav" aria-label="Studio"></nav><div class="offline">Offline prototype</div></div></div>
+<main>
+<section id="builder"><div class="hero"><div><div class="eyebrow">Pocket to Infinity &nbsp; / &nbsp; System builder</div><h1>Build a workflow<br>from the outcome.</h1><p>Combine goals to see which steps they share, what you can test and what still needs to be built.</p></div>
+<svg viewBox="0 0 600 232" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".8" fill="#629d8d" opacity=".42"/></pattern></defs><rect width="600" height="232" fill="url(#grid)"/><g fill="none" stroke="#8ccdb7" opacity=".56" transform="translate(310 115) rotate(-19)"><ellipse rx="246" ry="74"/><ellipse rx="212" ry="99"/><ellipse rx="172" ry="120"/><ellipse rx="138" ry="148"/><ellipse rx="96" ry="183"/><ellipse rx="62" ry="224"/></g><path d="M72 148C129 39 240 48 311 114S475 208 525 99C558 25 430 33 314 118S110 212 72 148Z" fill="none" stroke="#c6f3dd" stroke-width="2.3"/><g fill="#fa9860" stroke="#103f3c" stroke-width="4"><circle cx="72" cy="148" r="8"/><circle cx="525" cy="99" r="8"/><circle cx="312" cy="116" r="11"/></g></svg></div>
+<div class="layout"><div class="panel pad"><div class="flowrow"><h2>Choose outcomes</h2><button class="smalllink" id="reset">Reset</button></div>
+<p class="hint">Mix any number. Shared steps appear once.</p><div id="missions"></div>
+<div class="block"><h2>Add controls</h2><div id="extras"></div></div>
+<div class="block"><button class="ghost" id="openfile">Open saved blueprint</button><input type="file" id="file" accept=".json,application/json" hidden><p id="message" class="note" role="status"></p></div>
+</div><div class="panel"><div class="planheader"><label class="eyebrow" for="project">Your blueprint</label><input id="project" maxlength="90" value="Research to launch" autocomplete="off">
+<div id="metrics" aria-live="polite"></div><div class="row"><button class="go" id="report">Download plan ↓</button><button class="ghost" id="save">Save blueprint ↓</button></div><p class="note">Get a Markdown brief or a JSON blueprint you can reopen here. Plans do not run services or publish anything.</p></div><div id="sequence"></div></div></div></section><section id="evidence" hidden><div class="subhead"><div class="eyebrow">Working local tool &nbsp; / &nbsp; 01</div><h1>Evidence lab</h1><p>See which passages support a claim before you build on it. This browser runs a local text comparison with no model or external service.</p></div><div id="labRoot"></div></section>
+<section id="planner" hidden><div class="subhead"><div class="eyebrow">Working local tool &nbsp; / &nbsp; 02</div><h1>Build planner</h1><p>Test which features fit together under two limits. Adjust the example costs, hours and priorities to reflect your project.</p></div><div id="solverRoot"></div></section>
+<section id="runs" hidden><div class="subhead"><div class="eyebrow">Captured Pocket executions</div><h1>Open the actual outputs</h1><p>Three examples generated with Pocket using fictional or sample inputs. The files below are embedded, so you can use them offline.</p></div><div id="samples" class="sw"></div><div class="panel pad" id="preview"></div></section>
+<section id="library" hidden><div class="subhead"><div class="eyebrow">Pocket registry &nbsp; / &nbsp; Selected entries</div><h1>Explore the tools</h1><p>Search 55 selected tools returned by Pocket. An execution badge means the tool completed a sample run during this review.</p></div><div class="panel pad"><div class="flowrow"><h2>Capability snapshot</h2><span class="chip">Pocket v0.11.0</span></div><div class="numbers"><div><b>1,137</b><span>Listed operations</span></div><div><b>844</b><span>Bundled or local</span></div><div><b>293</b><span>Public read routes</span></div></div><p class="hint">The public group counts 22 HTTPS, 60 MCP and 211 REST entries. Separately, 3,484 original provider actions are cataloged without a direct provider connection in this snapshot.</p><div class="block"><label for="findroute" class="eyebrow">Search names and descriptions</label><input id="findroute" type="search" placeholder="Try captions, dashboard, quiz or calendar"><p id="found" class="note" aria-live="polite"></p></div></div><div id="shelf"></div></section>
+</main><div class="end"><span>Pocket Foundry · Independent concept for Pocket to Infinity</span><span>Local session only · Download your work before closing</span></div>
+<script>const DATA={"exampledash":{"name":"pocket_execution","arg":{"operation":"execute","route":"site.dashboard","arguments":{"title":"Pocket | Weekend Market","intro":"Sample sales in US dollars. Compare six products from a fictional weekend market.","rows":[{"name":"Framed prints","category":"Art","value":540},{"name":"Travel mugs","category":"Home","value":225},{"name":"Landscape posters","category":"Art","value":340},{"name":"Linen totes","category":"Accessories","value":175},{"name":"Desk calendars","category":"Paper","value":210},{"name":"Greeting cards","category":"Paper","value":96}]}},"v":{"production_write_authorized":false,"paid_call_authorized":false,"trading_authorized":false,"status":"EXECUTED","route":"site.dashboard","attempted":true,"input_sha256":"15880c6455266a954cc9e814b691c6f54c6eab8226a47f6b3c05a1d7a49eef46","result_sha256":"05292036a2e623c2cd365e4fa06bbb092f1f18344f4ab8ac58de20737927d3d4","evidence_grade":"bundled_or_local_compute","duration_ms":0,"request_id":"e4e05a6d-7c32-4195-b43d-7bfdab332a81","result":{"file":{"name":"offline-dashboard.html","mime":"text/html","base64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iZW4iPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSI+PG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1TZWN1cml0eS1Qb2xpY3kiIGNvbnRlbnQ9ImRlZmF1bHQtc3JjICdub25lJzsgYmFzZS11cmkgJ25vbmUnOyBmb3JtLWFjdGlvbiAnbm9uZSc7IG9iamVjdC1zcmMgJ25vbmUnOyBjb25uZWN0LXNyYyAnbm9uZSc7IGltZy1zcmMgJ25vbmUnOyBmb250LXNyYyAnbm9uZSc7IG1lZGlhLXNyYyAnbm9uZSc7IGZyYW1lLXNyYyAnbm9uZSc7IHNjcmlwdC1zcmMgJ3NoYTI1Ni1nU2NDTzd5STc3WDgwak5RUUxyL0hXeFRiRzUxN2JHVUdGZHYvc2EzV2MwPSc7IHNjcmlwdC1zcmMtYXR0ciAnbm9uZSc7IHN0eWxlLXNyYyAnc2hhMjU2LVdlNEJQc2RZQndIc2pLSjdmQjZsU1BOSXMvT3dTYmE0aE9VR2poVG5BcUU9Jzsgc3R5bGUtc3JjLWF0dHIgJ25vbmUnIj48bWV0YSBuYW1lPSJyZWZlcnJlciIgY29udGVudD0ibm8tcmVmZXJyZXIiPjx0aXRsZT5Qb2NrZXQgfCBXZWVrZW5kIE1hcmtldDwvdGl0bGU+PHN0eWxlPip7Ym94LXNpemluZzpib3JkZXItYm94fWJvZHl7bWFyZ2luOjA7Y29sb3I6IzE2MzA0NDtiYWNrZ3JvdW5kOiNlZGYzZjU7Zm9udC1mYW1pbHk6c3lzdGVtLXVpLC1hcHBsZS1zeXN0ZW0sc2Fucy1zZXJpZjtsaW5lLWhlaWdodDoxLjZ9bWFpbnttYXgtd2lkdGg6OTYwcHg7bWFyZ2luOmF1dG87cGFkZGluZzpjbGFtcCgxOHB4LDV2dyw1NnB4KX1oMXtmb250LXNpemU6Y2xhbXAoMnJlbSw2dncsNHJlbSk7bGV0dGVyLXNwYWNpbmc6LS4wNWVtO2xpbmUtaGVpZ2h0OjEuMDU7bWFyZ2luOi42ZW0gMH1oMntsZXR0ZXItc3BhY2luZzotLjAyZW19cHt3aGl0ZS1zcGFjZTpwcmUtd3JhcH1oZWFkZXJ7YmFja2dyb3VuZDojZmZmO2JvcmRlcjoxcHggc29saWQgI2Q0ZTBlNTtib3JkZXItcmFkaXVzOjI0cHg7cGFkZGluZzpjbGFtcCgxOHB4LDR2dywzNnB4KX0uZXllYnJvd3tmb250LXNpemU6Ljc0cmVtO2xldHRlci1zcGFjaW5nOi4xOGVtO3RleHQtdHJhbnNmb3JtOnVwcGVyY2FzZTtjb2xvcjojMGU2NjcxO2ZvbnQtd2VpZ2h0OjgwMH0udGhlbWUtb2NlYW57LS1hY2NlbnQ6IzBlNjY3MTstLXNoYWRlOiNlMGYyZjN9LnRoZW1lLWNsYXl7LS1hY2NlbnQ6Izk3NDQyOTstLXNoYWRlOiNmZmYxZTl9LnRoZW1lLWdyb3Zley0tYWNjZW50OiMzNDVjNDQ7LS1zaGFkZTojZThmM2VhfS50aGVtZS1vY2VhbiwudGhlbWUtY2xheSwudGhlbWUtZ3JvdmV7YmFja2dyb3VuZDp2YXIoLS1zaGFkZSl9LnRoZW1lLW9jZWFuIC5leWVicm93LC50aGVtZS1jbGF5IC5leWVicm93LC50aGVtZS1ncm92ZSAuZXllYnJvd3tjb2xvcjp2YXIoLS1hY2NlbnQpfW5hdntkaXNwbGF5OmZsZXg7Z2FwOjE2cHg7ZmxleC13cmFwOndyYXA7bWFyZ2luOjEycHggMH1uYXYgYXtjb2xvcjppbmhlcml0O2ZvbnQtd2VpZ2h0OjcwMDt0ZXh0LWRlY29yYXRpb246dW5kZXJsaW5lO3RleHQtdW5kZXJsaW5lLW9mZnNldDouMjVlbX1zZWN0aW9uLmNhcmRze2Rpc3BsYXk6Z3JpZDtncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KGF1dG8tZml0LG1pbm1heChtaW4oMTAwJSwyNDBweCksMWZyKSk7Z2FwOjE0cHg7bWFyZ2luOjI0cHggMH0uY2FyZCxmaWVsZHNldCwudGFibGUtY2FyZHtib3JkZXI6MXB4IHNvbGlkICNkNGUwZTU7YmFja2dyb3VuZDojZmZmO2JvcmRlci1yYWRpdXM6MThweDtwYWRkaW5nOjIwcHg7bWluLXdpZHRoOjA7bWFyZ2luOjE2cHggMH0uY2FyZHttYXJnaW46MH0ub3JkaW5hbHtjb2xvcjojMGU2NjcxO2ZvbnQtd2VpZ2h0OjcwMDtmb250LXNpemU6Ljg1cmVtfWJ1dHRvbntmb250OmluaGVyaXQ7Zm9udC13ZWlnaHQ6NzAwO2JhY2tncm91bmQ6IzE2MzA0NDtjb2xvcjp3aGl0ZTtwYWRkaW5nOjEycHggMThweDtib3JkZXI6MDtib3JkZXItcmFkaXVzOjEycHg7Y3Vyc29yOnBvaW50ZXJ9YnV0dG9uOmZvY3VzLXZpc2libGUsYTpmb2N1cy12aXNpYmxlLGlucHV0OmZvY3VzLXZpc2libGV7b3V0bGluZTozcHggc29saWQgI2QxN2EwMDtvdXRsaW5lLW9mZnNldDozcHh9bGFiZWx7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmZsZXgtc3RhcnQ7Z2FwOjEwcHg7cGFkZGluZzo4cHggMDtjdXJzb3I6cG9pbnRlcn1pbnB1dHt3aWR0aDoyMHB4O2hlaWdodDoyMHB4O2ZsZXg6bm9uZX1sZWdlbmR7Zm9udC13ZWlnaHQ6NzAwfW91dHB1dHtkaXNwbGF5OmJsb2NrO21hcmdpbjoxNHB4IDA7Y29sb3I6IzBlNjY3MTtmb250LXdlaWdodDo3MDB9dGFibGV7Ym9yZGVyLWNvbGxhcHNlOmNvbGxhcHNlO3dpZHRoOjEwMCV9dGgsdGR7dGV4dC1hbGlnbjpsZWZ0O3BhZGRpbmc6MTBweDtib3JkZXItYm90dG9tOjFweCBzb2xpZCAjZDRlMGU1fXRoIGJ1dHRvbntwYWRkaW5nOjZweCAxMnB4O2JvcmRlci1yYWRpdXM6OHB4fS50YWJsZS1jYXJke292ZXJmbG93LXg6YXV0b31zdmd7d2lkdGg6MTAwJTtoZWlnaHQ6YXV0b30uYmFye2ZpbGw6IzBlNjY3MX0ubGFiZWx7Zm9udDoxNHB4IHN5c3RlbS11aTtmaWxsOiMxNjMwNDR9Lm1ldHJpY3tkaXNwbGF5OmlubGluZS1ibG9jaztiYWNrZ3JvdW5kOiNmZmY7Ym9yZGVyOjFweCBzb2xpZCAjZDRlMGU1O2JvcmRlci1yYWRpdXM6MTZweDtwYWRkaW5nOjE2cHg7bWFyZ2luOjhweCA4cHggOHB4IDA7Zm9udC13ZWlnaHQ6NzAwfWZvb3Rlcntmb250LXNpemU6Ljg2cmVtO2NvbG9yOiM1MzZmN2Q7bWFyZ2luLXRvcDozMnB4fUBtZWRpYShtYXgtd2lkdGg6NjAwcHgpe21haW57cGFkZGluZzoxNnB4fXRoLHRke3BhZGRpbmc6OHB4fWZpZWxkc2V0LC50YWJsZS1jYXJke3BhZGRpbmc6MTJweH19PC9zdHlsZT48L2hlYWQ+PGJvZHk+PG1haW4+PGhlYWRlcj48ZGl2IGNsYXNzPSJleWVicm93Ij5PZmZsaW5lIGRhdGEgdmlldzwvZGl2PjxoMT5Qb2NrZXQgfCBXZWVrZW5kIE1hcmtldDwvaDE+PHA+U2FtcGxlIHNhbGVzIGluIFVTIGRvbGxhcnMuIENvbXBhcmUgc2l4IHByb2R1Y3RzIGZyb20gYSBmaWN0aW9uYWwgd2Vla2VuZCBtYXJrZXQuPC9wPjwvaGVhZGVyPjxkaXYgY2xhc3M9Im1ldHJpYyI+NiByZWNvcmRzPC9kaXY+PGRpdiBjbGFzcz0ibWV0cmljIj5Ub3RhbCAxNTg2PC9kaXY+PHNlY3Rpb24gY2xhc3M9ImNhcmQiPjxoMj5WYWx1ZXM8L2gyPjxzdmcgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJCYXIgY2hhcnQgb2Ygc3VwcGxpZWQgdmFsdWVzIiB2aWV3Qm94PSIwIDAgNjIwIDIyOCI+PHRleHQgY2xhc3M9ImxhYmVsIiB4PSIwIiB5PSIyNCI+RnJhbWVkIHByaW50czwvdGV4dD48cmVjdCBjbGFzcz0iYmFyIiB4PSIxODAiIHk9IjEwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjIwIiByeD0iNCIvPjx0ZXh0IGNsYXNzPSJsYWJlbCIgeD0iNTUwIiB5PSIyNCI+NTQwPC90ZXh0Pjx0ZXh0IGNsYXNzPSJsYWJlbCIgeD0iMCIgeT0iNjAiPlRyYXZlbCBtdWdzPC90ZXh0PjxyZWN0IGNsYXNzPSJiYXIiIHg9IjE4MCIgeT0iNDYiIHdpZHRoPSIxNTAiIGhlaWdodD0iMjAiIHJ4PSI0Ii8+PHRleHQgY2xhc3M9ImxhYmVsIiB4PSIzNDAiIHk9IjYwIj4yMjU8L3RleHQ+PHRleHQgY2xhc3M9ImxhYmVsIiB4PSIwIiB5PSI5NiI+TGFuZHNjYXBlIHBvc3RlcnM8L3RleHQ+PHJlY3QgY2xhc3M9ImJhciIgeD0iMTgwIiB5PSI4MiIgd2lkdGg9IjIyNiIgaGVpZ2h0PSIyMCIgcng9IjQiLz48dGV4dCBjbGFzcz0ibGFiZWwiIHg9IjQxNiIgeT0iOTYiPjM0MDwvdGV4dD48dGV4dCBjbGFzcz0ibGFiZWwiIHg9IjAiIHk9IjEzMiI+TGluZW4gdG90ZXM8L3RleHQ+PHJlY3QgY2xhc3M9ImJhciIgeD0iMTgwIiB5PSIxMTgiIHdpZHRoPSIxMTYiIGhlaWdodD0iMjAiIHJ4PSI0Ii8+PHRleHQgY2xhc3M9ImxhYmVsIiB4PSIzMDYiIHk9IjEzMiI+MTc1PC90ZXh0Pjx0ZXh0IGNsYXNzPSJsYWJlbCIgeD0iMCIgeT0iMTY4Ij5EZXNrIGNhbGVuZGFyczwvdGV4dD48cmVjdCBjbGFzcz0iYmFyIiB4PSIxODAiIHk9IjE1NCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIyMCIgcng9IjQiLz48dGV4dCBjbGFzcz0ibGFiZWwiIHg9IjMzMCIgeT0iMTY4Ij4yMTA8L3RleHQ+PHRleHQgY2xhc3M9ImxhYmVsIiB4PSIwIiB5PSIyMDQiPkdyZWV0aW5nIGNhcmRzPC90ZXh0PjxyZWN0IGNsYXNzPSJiYXIiIHg9IjE4MCIgeT0iMTkwIiB3aWR0aD0iNjQiIGhlaWdodD0iMjAiIHJ4PSI0Ii8+PHRleHQgY2xhc3M9ImxhYmVsIiB4PSIyNTQiIHk9IjIwNCI+OTY8L3RleHQ+PC9zdmc+PC9zZWN0aW9uPjxzZWN0aW9uIGNsYXNzPSJ0YWJsZS1jYXJkIj48aDI+RGV0YWlsczwvaDI+PHRhYmxlIGlkPSJzdW1tYXJ5LXRhYmxlIj48dGhlYWQ+PHRyPjx0aCBzY29wZT0iY29sIj48YnV0dG9uIHR5cGU9ImJ1dHRvbiIgZGF0YS1jb2x1bW49IjAiPk5hbWU8L2J1dHRvbj48L3RoPjx0aCBzY29wZT0iY29sIj48YnV0dG9uIHR5cGU9ImJ1dHRvbiIgZGF0YS1jb2x1bW49IjEiPkNhdGVnb3J5PC9idXR0b24+PC90aD48dGggc2NvcGU9ImNvbCI+PGJ1dHRvbiB0eXBlPSJidXR0b24iIGRhdGEtY29sdW1uPSIyIj5WYWx1ZTwvYnV0dG9uPjwvdGg+PC90cj48L3RoZWFkPjx0Ym9keT48dHI+PHRkPkZyYW1lZCBwcmludHM8L3RkPjx0ZD5BcnQ8L3RkPjx0ZD41NDA8L3RkPjwvdHI+PHRyPjx0ZD5UcmF2ZWwgbXVnczwvdGQ+PHRkPkhvbWU8L3RkPjx0ZD4yMjU8L3RkPjwvdHI+PHRyPjx0ZD5MYW5kc2NhcGUgcG9zdGVyczwvdGQ+PHRkPkFydDwvdGQ+PHRkPjM0MDwvdGQ+PC90cj48dHI+PHRkPkxpbmVuIHRvdGVzPC90ZD48dGQ+QWNjZXNzb3JpZXM8L3RkPjx0ZD4xNzU8L3RkPjwvdHI+PHRyPjx0ZD5EZXNrIGNhbGVuZGFyczwvdGQ+PHRkPlBhcGVyPC90ZD48dGQ+MjEwPC90ZD48L3RyPjx0cj48dGQ+R3JlZXRpbmcgY2FyZHM8L3RkPjx0ZD5QYXBlcjwvdGQ+PHRkPjk2PC90ZD48L3RyPjwvdGJvZHk+PC90YWJsZT48L3NlY3Rpb24+PGZvb3Rlcj5Mb2NhbCwgc2VsZi1jb250YWluZWQgYXJ0aWZhY3QuIE5vIGV4dGVybmFsIHJlc291cmNlcyBvciB1cGxvYWRzLjwvZm9vdGVyPjwvbWFpbj48c2NyaXB0PmNvbnN0IHRhYmxlPWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzdW1tYXJ5LXRhYmxlJyk7Y29uc3QgaGVhZGVycz1BcnJheS5mcm9tKHRhYmxlLnF1ZXJ5U2VsZWN0b3JBbGwoJ3RoJykpO2xldCBwcmlvcj0tMSxhc2NlbmRpbmc9dHJ1ZTtmb3IoY29uc3QgYnV0dG9uIG9mIHRhYmxlLnF1ZXJ5U2VsZWN0b3JBbGwoJ3RoIGJ1dHRvbicpKXtidXR0b24uYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCgpPT57Y29uc3QgaW5kZXg9TnVtYmVyKGJ1dHRvbi5kYXRhc2V0LmNvbHVtbik7YXNjZW5kaW5nPXByaW9yPT09aW5kZXg/IWFzY2VuZGluZzp0cnVlO3ByaW9yPWluZGV4O2NvbnN0IHJvd3M9QXJyYXkuZnJvbSh0YWJsZS50Qm9kaWVzWzBdLnJvd3MpO3Jvd3Muc29ydCgoYSxiKT0+e2NvbnN0IHg9YS5jZWxsc1tpbmRleF0udGV4dENvbnRlbnQseT1iLmNlbGxzW2luZGV4XS50ZXh0Q29udGVudDtjb25zdCB2PWluZGV4PT09Mj9OdW1iZXIoeCktTnVtYmVyKHkpOngubG9jYWxlQ29tcGFyZSh5LCdlbicpO3JldHVybiBhc2NlbmRpbmc/djotdjt9KTtmb3IoY29uc3Qgcm93IG9mIHJvd3MpdGFibGUudEJvZGllc1swXS5hcHBlbmQocm93KTtmb3IoY29uc3QgaCBvZiBoZWFkZXJzKWgucmVtb3ZlQXR0cmlidXRlKCdhcmlhLXNvcnQnKTtoZWFkZXJzW2luZGV4XS5zZXRBdHRyaWJ1dGUoJ2FyaWEtc29ydCcsYXNjZW5kaW5nPydhc2NlbmRpbmcnOidkZXNjZW5kaW5nJyk7fSk7fTwvc2NyaXB0PjwvYm9keT48L2h0bWw+"},"bytes":5808}},"fileHash":"a1c12fda460b2ed046ead59aa86446b22dbb6e0a349f3a5dbfe47c4ba868756d"},"examplequiz":{"name":"pocket_execution","arg":{"operation":"execute","route":"site.quiz","arguments":{"title":"Pocket | Night Sky","intro":"Three questions for a night under the stars.","questions":[{"prompt":"Which planet is famous for its bright, wide rings?","choices":["Mars","Saturn","Mercury"],"correct_index":1},{"prompt":"What causes the phases of the Moon?","choices":["We see different portions of its sunlit half","Earth casts a shadow every night","Clouds pass in front of it"],"correct_index":0},{"prompt":"Which star is closest to Earth?","choices":["Polaris","Sirius","The Sun"],"correct_index":2}]}},"v":{"production_write_authorized":false,"paid_call_authorized":false,"trading_authorized":false,"status":"EXECUTED","route":"site.quiz","attempted":true,"input_sha256":"7f0562935ffdb5917751ca747fe1a5b5be50b3360cac1d01d41d187531f443d3","result_sha256":"6798fd9522898e23e7d79300efeb09a4c362b37df7ce04da5eea7e5b1addefa0","evidence_grade":"bundled_or_local_compute","duration_ms":0,"request_id":"4ee6b086-43ed-4c22-9e03-8c7a9a9450bd","result":{"file":{"name":"offline-quiz.html","mime":"text/html","base64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iZW4iPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSI+PG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1TZWN1cml0eS1Qb2xpY3kiIGNvbnRlbnQ9ImRlZmF1bHQtc3JjICdub25lJzsgYmFzZS11cmkgJ25vbmUnOyBmb3JtLWFjdGlvbiAnbm9uZSc7IG9iamVjdC1zcmMgJ25vbmUnOyBjb25uZWN0LXNyYyAnbm9uZSc7IGltZy1zcmMgJ25vbmUnOyBmb250LXNyYyAnbm9uZSc7IG1lZGlhLXNyYyAnbm9uZSc7IGZyYW1lLXNyYyAnbm9uZSc7IHNjcmlwdC1zcmMgJ3NoYTI1Ni1rM3djb28wbHkvUnJ6dVVYbWRaSmUzc0NsUFdJd2h4eWFXNmJlVFVCYU9FPSc7IHNjcmlwdC1zcmMtYXR0ciAnbm9uZSc7IHN0eWxlLXNyYyAnc2hhMjU2LVdlNEJQc2RZQndIc2pLSjdmQjZsU1BOSXMvT3dTYmE0aE9VR2poVG5BcUU9Jzsgc3R5bGUtc3JjLWF0dHIgJ25vbmUnIj48bWV0YSBuYW1lPSJyZWZlcnJlciIgY29udGVudD0ibm8tcmVmZXJyZXIiPjx0aXRsZT5Qb2NrZXQgfCBOaWdodCBTa3k8L3RpdGxlPjxzdHlsZT4qe2JveC1zaXppbmc6Ym9yZGVyLWJveH1ib2R5e21hcmdpbjowO2NvbG9yOiMxNjMwNDQ7YmFja2dyb3VuZDojZWRmM2Y1O2ZvbnQtZmFtaWx5OnN5c3RlbS11aSwtYXBwbGUtc3lzdGVtLHNhbnMtc2VyaWY7bGluZS1oZWlnaHQ6MS42fW1haW57bWF4LXdpZHRoOjk2MHB4O21hcmdpbjphdXRvO3BhZGRpbmc6Y2xhbXAoMThweCw1dncsNTZweCl9aDF7Zm9udC1zaXplOmNsYW1wKDJyZW0sNnZ3LDRyZW0pO2xldHRlci1zcGFjaW5nOi0uMDVlbTtsaW5lLWhlaWdodDoxLjA1O21hcmdpbjouNmVtIDB9aDJ7bGV0dGVyLXNwYWNpbmc6LS4wMmVtfXB7d2hpdGUtc3BhY2U6cHJlLXdyYXB9aGVhZGVye2JhY2tncm91bmQ6I2ZmZjtib3JkZXI6MXB4IHNvbGlkICNkNGUwZTU7Ym9yZGVyLXJhZGl1czoyNHB4O3BhZGRpbmc6Y2xhbXAoMThweCw0dncsMzZweCl9LmV5ZWJyb3d7Zm9udC1zaXplOi43NHJlbTtsZXR0ZXItc3BhY2luZzouMThlbTt0ZXh0LXRyYW5zZm9ybTp1cHBlcmNhc2U7Y29sb3I6IzBlNjY3MTtmb250LXdlaWdodDo4MDB9LnRoZW1lLW9jZWFuey0tYWNjZW50OiMwZTY2NzE7LS1zaGFkZTojZTBmMmYzfS50aGVtZS1jbGF5ey0tYWNjZW50OiM5NzQ0Mjk7LS1zaGFkZTojZmZmMWU5fS50aGVtZS1ncm92ZXstLWFjY2VudDojMzQ1YzQ0Oy0tc2hhZGU6I2U4ZjNlYX0udGhlbWUtb2NlYW4sLnRoZW1lLWNsYXksLnRoZW1lLWdyb3Zle2JhY2tncm91bmQ6dmFyKC0tc2hhZGUpfS50aGVtZS1vY2VhbiAuZXllYnJvdywudGhlbWUtY2xheSAuZXllYnJvdywudGhlbWUtZ3JvdmUgLmV5ZWJyb3d7Y29sb3I6dmFyKC0tYWNjZW50KX1uYXZ7ZGlzcGxheTpmbGV4O2dhcDoxNnB4O2ZsZXgtd3JhcDp3cmFwO21hcmdpbjoxMnB4IDB9bmF2IGF7Y29sb3I6aW5oZXJpdDtmb250LXdlaWdodDo3MDA7dGV4dC1kZWNvcmF0aW9uOnVuZGVybGluZTt0ZXh0LXVuZGVybGluZS1vZmZzZXQ6LjI1ZW19c2VjdGlvbi5jYXJkc3tkaXNwbGF5OmdyaWQ7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOnJlcGVhdChhdXRvLWZpdCxtaW5tYXgobWluKDEwMCUsMjQwcHgpLDFmcikpO2dhcDoxNHB4O21hcmdpbjoyNHB4IDB9LmNhcmQsZmllbGRzZXQsLnRhYmxlLWNhcmR7Ym9yZGVyOjFweCBzb2xpZCAjZDRlMGU1O2JhY2tncm91bmQ6I2ZmZjtib3JkZXItcmFkaXVzOjE4cHg7cGFkZGluZzoyMHB4O21pbi13aWR0aDowO21hcmdpbjoxNnB4IDB9LmNhcmR7bWFyZ2luOjB9Lm9yZGluYWx7Y29sb3I6IzBlNjY3MTtmb250LXdlaWdodDo3MDA7Zm9udC1zaXplOi44NXJlbX1idXR0b257Zm9udDppbmhlcml0O2ZvbnQtd2VpZ2h0OjcwMDtiYWNrZ3JvdW5kOiMxNjMwNDQ7Y29sb3I6d2hpdGU7cGFkZGluZzoxMnB4IDE4cHg7Ym9yZGVyOjA7Ym9yZGVyLXJhZGl1czoxMnB4O2N1cnNvcjpwb2ludGVyfWJ1dHRvbjpmb2N1cy12aXNpYmxlLGE6Zm9jdXMtdmlzaWJsZSxpbnB1dDpmb2N1cy12aXNpYmxle291dGxpbmU6M3B4IHNvbGlkICNkMTdhMDA7b3V0bGluZS1vZmZzZXQ6M3B4fWxhYmVse2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpmbGV4LXN0YXJ0O2dhcDoxMHB4O3BhZGRpbmc6OHB4IDA7Y3Vyc29yOnBvaW50ZXJ9aW5wdXR7d2lkdGg6MjBweDtoZWlnaHQ6MjBweDtmbGV4Om5vbmV9bGVnZW5ke2ZvbnQtd2VpZ2h0OjcwMH1vdXRwdXR7ZGlzcGxheTpibG9jazttYXJnaW46MTRweCAwO2NvbG9yOiMwZTY2NzE7Zm9udC13ZWlnaHQ6NzAwfXRhYmxle2JvcmRlci1jb2xsYXBzZTpjb2xsYXBzZTt3aWR0aDoxMDAlfXRoLHRke3RleHQtYWxpZ246bGVmdDtwYWRkaW5nOjEwcHg7Ym9yZGVyLWJvdHRvbToxcHggc29saWQgI2Q0ZTBlNX10aCBidXR0b257cGFkZGluZzo2cHggMTJweDtib3JkZXItcmFkaXVzOjhweH0udGFibGUtY2FyZHtvdmVyZmxvdy14OmF1dG99c3Zne3dpZHRoOjEwMCU7aGVpZ2h0OmF1dG99LmJhcntmaWxsOiMwZTY2NzF9LmxhYmVse2ZvbnQ6MTRweCBzeXN0ZW0tdWk7ZmlsbDojMTYzMDQ0fS5tZXRyaWN7ZGlzcGxheTppbmxpbmUtYmxvY2s7YmFja2dyb3VuZDojZmZmO2JvcmRlcjoxcHggc29saWQgI2Q0ZTBlNTtib3JkZXItcmFkaXVzOjE2cHg7cGFkZGluZzoxNnB4O21hcmdpbjo4cHggOHB4IDhweCAwO2ZvbnQtd2VpZ2h0OjcwMH1mb290ZXJ7Zm9udC1zaXplOi44NnJlbTtjb2xvcjojNTM2ZjdkO21hcmdpbi10b3A6MzJweH1AbWVkaWEobWF4LXdpZHRoOjYwMHB4KXttYWlue3BhZGRpbmc6MTZweH10aCx0ZHtwYWRkaW5nOjhweH1maWVsZHNldCwudGFibGUtY2FyZHtwYWRkaW5nOjEycHh9fTwvc3R5bGU+PC9oZWFkPjxib2R5PjxtYWluPjxoZWFkZXI+PGRpdiBjbGFzcz0iZXllYnJvdyI+S25vd2xlZGdlIGNoZWNrPC9kaXY+PGgxPlBvY2tldCB8IE5pZ2h0IFNreTwvaDE+PHA+VGhyZWUgcXVlc3Rpb25zIGZvciBhIG5pZ2h0IHVuZGVyIHRoZSBzdGFycy48L3A+PC9oZWFkZXI+PHNlY3Rpb24gYXJpYS1sYWJlbD0iUXVpeiBxdWVzdGlvbnMiPjxmaWVsZHNldCBkYXRhLWNvcnJlY3Q9IjEiPjxsZWdlbmQ+MS4gV2hpY2ggcGxhbmV0IGlzIGZhbW91cyBmb3IgaXRzIGJyaWdodCwgd2lkZSByaW5ncz88L2xlZ2VuZD48bGFiZWw+PGlucHV0IHR5cGU9InJhZGlvIiBuYW1lPSJxMCIgdmFsdWU9IjAiPjxzcGFuPk1hcnM8L3NwYW4+PC9sYWJlbD48bGFiZWw+PGlucHV0IHR5cGU9InJhZGlvIiBuYW1lPSJxMCIgdmFsdWU9IjEiPjxzcGFuPlNhdHVybjwvc3Bhbj48L2xhYmVsPjxsYWJlbD48aW5wdXQgdHlwZT0icmFkaW8iIG5hbWU9InEwIiB2YWx1ZT0iMiI+PHNwYW4+TWVyY3VyeTwvc3Bhbj48L2xhYmVsPjwvZmllbGRzZXQ+PGZpZWxkc2V0IGRhdGEtY29ycmVjdD0iMCI+PGxlZ2VuZD4yLiBXaGF0IGNhdXNlcyB0aGUgcGhhc2VzIG9mIHRoZSBNb29uPzwvbGVnZW5kPjxsYWJlbD48aW5wdXQgdHlwZT0icmFkaW8iIG5hbWU9InExIiB2YWx1ZT0iMCI+PHNwYW4+V2Ugc2VlIGRpZmZlcmVudCBwb3J0aW9ucyBvZiBpdHMgc3VubGl0IGhhbGY8L3NwYW4+PC9sYWJlbD48bGFiZWw+PGlucHV0IHR5cGU9InJhZGlvIiBuYW1lPSJxMSIgdmFsdWU9IjEiPjxzcGFuPkVhcnRoIGNhc3RzIGEgc2hhZG93IGV2ZXJ5IG5pZ2h0PC9zcGFuPjwvbGFiZWw+PGxhYmVsPjxpbnB1dCB0eXBlPSJyYWRpbyIgbmFtZT0icTEiIHZhbHVlPSIyIj48c3Bhbj5DbG91ZHMgcGFzcyBpbiBmcm9udCBvZiBpdDwvc3Bhbj48L2xhYmVsPjwvZmllbGRzZXQ+PGZpZWxkc2V0IGRhdGEtY29ycmVjdD0iMiI+PGxlZ2VuZD4zLiBXaGljaCBzdGFyIGlzIGNsb3Nlc3QgdG8gRWFydGg/PC9sZWdlbmQ+PGxhYmVsPjxpbnB1dCB0eXBlPSJyYWRpbyIgbmFtZT0icTIiIHZhbHVlPSIwIj48c3Bhbj5Qb2xhcmlzPC9zcGFuPjwvbGFiZWw+PGxhYmVsPjxpbnB1dCB0eXBlPSJyYWRpbyIgbmFtZT0icTIiIHZhbHVlPSIxIj48c3Bhbj5TaXJpdXM8L3NwYW4+PC9sYWJlbD48bGFiZWw+PGlucHV0IHR5cGU9InJhZGlvIiBuYW1lPSJxMiIgdmFsdWU9IjIiPjxzcGFuPlRoZSBTdW48L3NwYW4+PC9sYWJlbD48L2ZpZWxkc2V0Pjwvc2VjdGlvbj48YnV0dG9uIGlkPSJncmFkZSIgdHlwZT0iYnV0dG9uIj5DaGVjayBteSBhbnN3ZXJzPC9idXR0b24+PG91dHB1dCBpZD0icmVzdWx0IiBhcmlhLWxpdmU9InBvbGl0ZSI+PC9vdXRwdXQ+PGZvb3Rlcj5Mb2NhbCwgc2VsZi1jb250YWluZWQgYXJ0aWZhY3QuIE5vIGV4dGVybmFsIHJlc291cmNlcyBvciB1cGxvYWRzLjwvZm9vdGVyPjwvbWFpbj48c2NyaXB0PmNvbnN0IGdyYWRlPWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdncmFkZScpO2dyYWRlLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywoKT0+e2xldCBzY29yZT0wLGFuc3dlcmVkPTA7Y29uc3QgcXM9QXJyYXkuZnJvbShkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCdmaWVsZHNldCcpKTtmb3IoY29uc3QgcSBvZiBxcyl7Y29uc3QgY2hvaWNlPXEucXVlcnlTZWxlY3RvcignaW5wdXQ6Y2hlY2tlZCcpO2NvbnN0IGV4cGxhbmF0aW9uPXEucXVlcnlTZWxlY3RvcignLmV4cGxhbmF0aW9uJyk7aWYoZXhwbGFuYXRpb24pZXhwbGFuYXRpb24uaGlkZGVuPSFjaG9pY2U7aWYoY2hvaWNlKXthbnN3ZXJlZCsrO2lmKE51bWJlcihjaG9pY2UudmFsdWUpPT09TnVtYmVyKHEuZGF0YXNldC5jb3JyZWN0KSlzY29yZSsrO319ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Jlc3VsdCcpLnRleHRDb250ZW50PWFuc3dlcmVkKycgb2YgJytxcy5sZW5ndGgrJyBhbnN3ZXJlZDsgJytzY29yZSsnIGNvcnJlY3QuJzt9KTs8L3NjcmlwdD48L2JvZHk+PC9odG1sPg=="},"bytes":4858}},"fileHash":"acd45ef9236177e46e2e0adade2baf1162a4d3fb752dd9c2a706b3c65578599e"},"finalclip":{"name":"pocket_execution","arg":{"operation":"workflow_execute","steps":[{"id":"read","route":"caption.srt_read","arguments":{"text":"1\n00:00:01,000 --> 00:00:03,000\nWelcome to the show.\n\n2\n00:00:02,900 --> 00:00:05,000\nHere is our first project.\n"}},{"id":"audit","route":"caption.audit","arguments":{"cues":{"$ref":"read","path":"/cues"},"maxCps":20,"maxWidth":42,"minMs":500}},{"id":"repair","route":"caption.clear_overlaps","arguments":{"cues":{"$ref":"read","path":"/cues"},"min_duration_ms":500,"gap_ms":50}},{"id":"export","route":"caption.webvtt","arguments":{"cues":{"$ref":"repair","path":"/cues"},"align":"center"}}]},"v":{"production_write_authorized":false,"paid_call_authorized":false,"trading_authorized":false,"mode":"execute","status":"WORKFLOW_EXECUTED","workflow_sha256":"97e556b2fb709832ee4c45f15e22490fc2b074d5c40f780ea57c173647c8b5c4","input_sha256":"97e556b2fb709832ee4c45f15e22490fc2b074d5c40f780ea57c173647c8b5c4","result_sha256":"2a59e98545a6bd857acb7eb38e1d168a8f203b30df9be43d1908f63e6a341c80","attempted":true,"steps":[{"id":"read","receipt":{"production_write_authorized":false,"paid_call_authorized":false,"trading_authorized":false,"status":"EXECUTED","route":"caption.srt_read","attempted":true,"input_sha256":"ca4cb607f9d00ef1cf01204f80f438dd19e16b0f4b31b60f2f6f562cdb57a312","result_sha256":"bac92a3fec9734612704bf01815984ada1ee742f9b81c892571eec1fc198530c","evidence_grade":"bundled_or_local_compute","duration_ms":0,"request_id":"0b99ecca-ad9c-444f-96d6-f60dee727bec","result":{"count":2,"cues":[[1000,3000,"Welcome to the show."],[2900,5000,"Here is our first project."]],"durationMs":4000}}},{"id":"audit","receipt":{"production_write_authorized":false,"paid_call_authorized":false,"trading_authorized":false,"status":"EXECUTED","route":"caption.audit","attempted":true,"input_sha256":"29c9b79743fb0e013a8685f3ad99a0ebd0908d8b253d858f912276f3e3cfc800","result_sha256":"3bc88059ca905d2aa196af9233f3ce8ca171ceaa3f3179521cbb506b1f787032","evidence_grade":"bundled_or_local_compute","duration_ms":0,"request_id":"91b1de6e-46f1-42bd-90ec-bb6122c99b53","result":{"overlap":[2],"brief":[],"longLine":[],"fast":[],"flagged":[2]}}},{"id":"repair","receipt":{"production_write_authorized":false,"paid_call_authorized":false,"trading_authorized":false,"status":"EXECUTED","route":"caption.clear_overlaps","attempted":true,"input_sha256":"95025402818359452cba8011b64bcab74aac19099b315f056ed970fa6102ba0b","result_sha256":"ee8d6a63b8a8912f72f920f7c33c4d8ac0855aefd620b58161ccd105af89ed12","evidence_grade":"bundled_or_local_compute","duration_ms":0,"request_id":"89bd9d91-4e51-48a9-9cb0-3e7a0ae94d5c","result":{"cues":[[1000,2850,"Welcome to the show."],[2900,5000,"Here is our first project."]],"changed":[1],"removed_ms":150}}},{"id":"export","receipt":{"production_write_authorized":false,"paid_call_authorized":false,"trading_authorized":false,"status":"EXECUTED","route":"caption.webvtt","attempted":true,"input_sha256":"460dd67b8257c207056fad168fd798623766b3e952aa99445b003278b00e3281","result_sha256":"191999775487b12ffc8c7cda535e0c5e740e42c4120f7fbd33b469f0301cec36","evidence_grade":"bundled_or_local_compute","duration_ms":0,"request_id":"d94e2c17-3d53-4d15-a87a-39e1b061be08","result":{"count":2,"firstTime":"00:00:01.000","file":{"name":"track.vtt","mime":"text/vtt","base64":"V0VCVlRUCgowMDowMDowMS4wMDAgLS0+IDAwOjAwOjAyLjg1MCBhbGlnbjpjZW50ZXIKV2VsY29tZSB0byB0aGUgc2hvdy4KCjAwOjAwOjAyLjkwMCAtLT4gMDA6MDA6MDUuMDAwIGFsaWduOmNlbnRlcgpIZXJlIGlzIG91ciBmaXJzdCBwcm9qZWN0Lgo="},"bytes":143,"sha256":"759f209c0650030b9b3e49b7ced8e5ed80a1a28f1eedb837aac3c324ae59c5a1"}}}],"pending":[],"replayed_steps":0},"fileHash":"759f209c0650030b9b3e49b7ced8e5ed80a1a28f1eedb837aac3c324ae59c5a1"},"registry":{"status":"ROUTES_LISTED","counts":{"bundled_or_local":844,"public_https_read":22,"direct_public_mcp":60,"direct_public_rest":211},"sample":[{"id":"design.text_contrast_sheet","description":"Solid color text contrast matrix and editable SVG","execution_binding":"bundled_or_local"},{"id":"design.heatmap","description":"Editable integer heatmap SVG","execution_binding":"bundled_or_local"},{"id":"design.stacked_progress","description":"Editable stacked percent progress chart","execution_binding":"bundled_or_local"},{"id":"data.deduplicate","description":"Stable JSON deduplication","execution_binding":"bundled_or_local"},{"id":"data.aggregate","description":"Group numeric sum, count, mean","execution_binding":"bundled_or_local"},{"id":"data.csv_parse","description":"Parse bounded CSV with header","execution_binding":"bundled_or_local"},{"id":"graph.critical_path","description":"Schedule nonnegative task durations with precedence edges and unlimited parallel resources.","execution_binding":"bundled_or_local"},{"id":"geo.great_circle","description":"Estimate spherical distance in km and initial bearing between two [latitude, longitude] points.","execution_binding":"bundled_or_local"},{"id":"geo.map_tile","description":"Map WGS84 latitude and longitude in degrees to an XYZ Web Mercator tile at a given zoom.","execution_binding":"bundled_or_local"},{"id":"optimize.schedule","description":"Choose a maximum-value compatible set of [start, end, value] half-open intervals.","execution_binding":"bundled_or_local"},{"id":"site.landing_portfolio","description":"Build a responsive self-contained portfolio HTML artifact from text sections and a fixed theme.","execution_binding":"bundled_or_local"},{"id":"site.quiz","description":"Build a self-contained local quiz HTML artifact with fixed grading logic and escaped inputs.","execution_binding":"bundled_or_local"},{"id":"site.dashboard","description":"Build a self-contained sortable dashboard HTML artifact with bounded supplied values.","execution_binding":"bundled_or_local"},{"id":"optimize.delivery_time_windows","description":"Exact abstract closed delivery tour with service durations, time windows and waiting.","execution_binding":"bundled_or_local"},{"id":"optimize.project_time_windows","description":"Earliest/latest feasible task starts, finishes, slack and conflicts for a DAG with releases and deadlines.","execution_binding":"bundled_or_local"},{"id":"optimize.project_resource_schedule","description":"Exact bounded nonpreemptive precedence schedule with one renewable integer resource and makespan.","execution_binding":"bundled_or_local"},{"id":"optimize.inventory_lot_plan","description":"Exact bounded multi-period stock replenishment plan with deterministic demand, capacity, setup, unit and holding costs; no orders or purchases.","execution_binding":"bundled_or_local"},{"id":"design.chart","description":"Generate a standalone SVG line, area, bar or scatter chart from supplied numeric samples, including zero in the domain and labeling exact sample extrema.","execution_binding":"bundled_or_local"},{"id":"design.drawing","description":"Generate a standalone SVG layered drawing from bounded normalized point sequences and explicit stroke colors; no supplied markup.","execution_binding":"bundled_or_local"},{"id":"caption.coverage","description":"Measure coverage, overlap, gaps and reading density in supplied timed text.","execution_binding":"bundled_or_local"},{"id":"caption.cut","description":"Clip supplied timed text to a half-open interval, optionally reset the clip clock.","execution_binding":"bundled_or_local"},{"id":"caption.clear_overlaps","description":"Trim overlapping supplied captions with explicit minimum duration and gap.","execution_binding":"bundled_or_local"},{"id":"caption.frames","description":"Align supplied caption boundaries to a rational video frame rate.","execution_binding":"bundled_or_local"},{"id":"caption.transcript","description":"Group supplied timed captions into text paragraphs at explicit pauses.","execution_binding":"bundled_or_local"},{"id":"caption.segment","description":"Wrap supplied transcript into estimated timed cues by code-point width and character weights; no audio inference or hyphen-specific splitting.","execution_binding":"bundled_or_local"},{"id":"caption.srt_create","description":"Create a bounded SubRip subtitle file from supplied plain text and millisecond cues.","execution_binding":"bundled_or_local"},{"id":"caption.srt_read","description":"Read supplied numbered SubRip text to bounded millisecond ranges.","execution_binding":"bundled_or_local"},{"id":"caption.webvtt","description":"Create a WebVTT track with escaped literal cue text and fixed alignment.","execution_binding":"bundled_or_local"},{"id":"caption.retime","description":"Retime supplied SubRip captions using bounded scale and offset; no audio inference.","execution_binding":"bundled_or_local"},{"id":"caption.audit","description":"Audit supplied literal caption overlap, duration, line width and reading speed.","execution_binding":"bundled_or_local"},{"id":"doc.pdf_create","description":"Create a paginated PDF report from caller-supplied literal Windows-1252 title and paragraphs; no external resources.","execution_binding":"bundled_or_local"},{"id":"doc.epub_create","description":"Create a reflowable EPUB3 book from literal chapter headings and paragraphs, with internal navigation and no external resources.","execution_binding":"bundled_or_local"},{"id":"doc.docx_create","description":"Create an editable Word DOCX report from literal title, byline and paragraphs; no external resources.","execution_binding":"bundled_or_local"},{"id":"doc.ics_events","description":"Create an offline iCalendar event file from supplied literal project titles and exact UTC ranges; no calendar write or invitations.","execution_binding":"bundled_or_local"},{"id":"doc.slide_deck","description":"Create a self-contained printable HTML slide deck from literal headings and bullets.","execution_binding":"bundled_or_local"},{"id":"corpus.bm25","description":"Rank supplied documents using Okapi BM25 with length normalization and term saturation.","execution_binding":"bundled_or_local"},{"id":"corpus.sentence_evidence","description":"Extract source sentences with the most query term coverage, breaking ties by supplied document rank and position.","execution_binding":"bundled_or_local"},{"id":"corpus.verify_excerpts","description":"Check exact excerpt text against document ID and half-open Unicode code point offsets.","execution_binding":"bundled_or_local"},{"id":"corpus.duplicate_clusters","description":"Group connected near-duplicate documents by three-token shingle Jaccard similarity and retain the pairwise links.","execution_binding":"bundled_or_local"},{"id":"calendar.project","description":"Convert dated tasks with exclusive end dates into a relative project timeline and a labeled spreadsheet.","execution_binding":"bundled_or_local"},{"id":"calendar.free_windows","description":"Intersect a UTC planning horizon with busy intervals and minimum turnaround buffers to return free meeting windows.","execution_binding":"bundled_or_local"},{"id":"astro.sun_path","description":"Approximate daily solar altitude and compass bearing by hour for an astronomy site.","execution_binding":"bundled_or_local"},{"id":"astro.solar_events","description":"Estimate sunrise, sunset, golden hour and twilight times, including polar conditions.","execution_binding":"bundled_or_local"},{"id":"astro.moon_phase","description":"Estimate lunar illumination, phase and distance at a supplied UTC timestamp.","execution_binding":"bundled_or_local"},{"id":"astro.dark_windows","description":"Find moon-aware dark sky observing intervals by sampling solar and lunar altitude every ten minutes.","execution_binding":"bundled_or_local"},{"id":"viz.box_plot","description":"Compare bounded numeric groups with inclusive quartiles, Tukey whiskers, outliers, and an SVG artifact.","execution_binding":"bundled_or_local"},{"id":"viz.stacked_area","description":"Stack 2\u20138 nonnegative series across ordered categories. Return column totals and an SVG.","execution_binding":"bundled_or_local"},{"id":"viz.donut","description":"Combine rows by category and render 1\u20138 shares, totals and percentages as a donut SVG.","execution_binding":"bundled_or_local"},{"id":"viz.violin","description":"Compare 1\u20138 groups using Gaussian kernel density, medians and sample counts. Requires two observations per group.","execution_binding":"bundled_or_local"},{"id":"viz.candlestick","description":"Validate supplied OHLC ranges and render candlesticks in the supplied category order.","execution_binding":"bundled_or_local"},{"id":"viz.sankey","description":"Render a conserved acyclic flow network with proportional bands and audited node totals.","execution_binding":"bundled_or_local"},{"id":"nasa.image_search","description":"Public data operation nasa.image_search at images-api.nasa.gov","execution_binding":"direct_public_rest"},{"id":"nasa.asset_manifest","description":"Public data operation nasa.asset_manifest at images-api.nasa.gov","execution_binding":"direct_public_rest"},{"id":"nasa.metadata_location","description":"Public data operation nasa.metadata_location at images-api.nasa.gov","execution_binding":"direct_public_rest"},{"id":"nws.hourly_forecast","description":"Read bounded hourly National Weather Service forecast periods for a specified office and grid cell.","execution_binding":"direct_public_rest"}]},"version":"0.11.0"};</script><script>(() => {
+  'use strict';
+  const sample = `Box office · Friday
+The preview sold 184 tickets.
+Venue capacity is 240 seats.
+The balcony opens at 7 pm.
+---
+Producer · Friday
+The preview sold 218 tickets.
+Venue capacity is 240 seats.
+The guest list closes at noon.
+---
+Forwarded box office report
+The preview sold 184 tickets.
+Venue capacity is 240 seats.
+The balcony opens at 7 pm.`;
+  const topic = 'How many tickets did the preview sell?';
+  const terms = s => new Set(s.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []);
+  const stop = terms('a an are as at by did do does for from how in is it many of on or the to was were what which who will with and');
+  const clean = s => s.trim().replace(/\s+/g, ' ');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+  const md = s => String(s).replace(/[\\`*_{}[\]()#+.!<>|~-]/g, '\\$&');
+  const limit = 'Up to 20 sources and 50,000 characters. Use one claim per line for best results.';
+  const method = 'Ranks passages by shared keywords. Copies have identical text after whitespace cleanup. A warning requires the same wording with a different single number in another source. Check dates, units and context yourself.';
+
+  function analyse(raw, query) {
+    if (raw.length > 50000 || query.length > 180) throw Error('Shorten the text or question. ' + limit);
+    const keys = [...terms(query)].filter(k => !stop.has(k));
+    if (!keys.length) throw Error('Enter a topic with at least one specific keyword.');
+    const blocks = raw.split(/^[ \t]*---[ \t]*$/m).map(s => s.trim()).filter(Boolean);
+    if (!blocks.length || blocks.length > 20) throw Error('Paste between 1 and 20 named sources.');
+    const seen = new Map(), copies = [], hits = [], variants = new Map();
+    blocks.forEach((block, i) => {
+      const [label, ...lines] = block.split('\n'), body = clean(lines.join(' '));
+      if (!body || label.length > 120) throw Error('Source ' + (i + 1) + ' needs a title of up to 120 characters on its own line, then text.');
+      const doc = {id:i + 1, label:label.trim()};
+      if (seen.has(body)) { copies.push([doc, seen.get(body)]); return; }
+      seen.set(body, doc);
+      lines.forEach((line, n) => {
+        for (const sentence of line.split(/(?<=[.!?])\s+/)) {
+          const text = sentence.trim(), words = terms(text);
+          const matches = keys.filter(k => words.has(k));
+          if (!matches.length) continue;
+          const hit = {doc, line:n + 2, text, score:matches.length};
+          hits.push(hit);
+          const figures = text.match(/[+−-]?\d+(?:[.,]\d+)*/g);
+          if (figures?.length !== 1 || text.length > 360) continue;
+          const frame = clean(text.toLowerCase().replace(figures[0], '▢').replace(/[.!?]$/, ''));
+          if (!variants.has(frame)) variants.set(frame, new Map());
+          const group = variants.get(frame);
+          if (!group.has(figures[0])) group.set(figures[0], new Map());
+          group.get(figures[0]).set(doc.id, hit);
+        }
+      });
+    });
+    const conflicts = [];
+    for (const group of variants.values()) {
+      if (group.size < 2) continue;
+      const all = [...group].flatMap(([value, byDoc]) => [...byDoc.values()].map(h => ({...h, value})));
+      const first = all[0], other = all.find(h => h.value !== first.value && h.doc.id !== first.doc.id);
+      if (other) conflicts.push([first, other]);
+      else {
+        const second = all.find(h => h.value !== first.value);
+        const third = all.find(h => h.doc.id !== first.doc.id);
+        if (third) conflicts.push([second, third]);
+      }
+    }
+    hits.sort((a,b) => b.score - a.score || a.text.length - b.text.length);
+    const selected = [], used = new Set();
+    for (const h of hits) if (!used.has(h.doc.id)) { selected.push(h); used.add(h.doc.id); }
+    for (const h of hits) if (selected.length < 8 && !selected.includes(h)) selected.push(h);
+    return {count:blocks.length, unique:seen.size, copies, conflicts, selected:selected.slice(0,8), total:hits.length, keys};
+  }
+
+  const ref = h => '[' + h.doc.id + '] ' + h.doc.label + ' · line ' + h.line;
+  const excerpt = (h, keys) => {
+    if (h.text.length <= 360) return h.text;
+    const word = [...h.text.matchAll(/[\p{L}\p{N}]+/gu)].find(m => keys.includes(m[0].toLowerCase()));
+    const start = Math.max(0, (word?.index || 0) - 80);
+    return (start ? '…' : '') + h.text.slice(start, start + 350) + (start + 350 < h.text.length ? '…' : '');
+  };
+  const duplicate = ([a,b]) => '[' + a.id + '] ' + a.label + ' repeats [' + b.id + '] ' + b.label + '.';
+  function brief(q, r) {
+    return ['# Evidence brief', md(q), r.count + ' sources · ' + r.unique + ' distinct · ' + r.total + ' matching passages',
+      '## Figures to check', ...(!r.conflicts.length ? ['No matching numeric differences detected.'] :
+        r.conflicts.map(pair => pair.map(h => '- ' + md(ref(h)) + ' — ' + md(h.text)).join('\n'))),
+      '## Selected excerpts', ...r.selected.map(h => md(ref(h)) + '\n\n> ' + md(excerpt(h, r.keys))),
+      '## Copies omitted', ...(r.copies.length ? r.copies.map(c => md(duplicate(c))) : ['None.']),
+      '## Method', method, 'Up to eight excerpts. Line numbers start at each title. Ellipses indicate shortened passages.'].join('\n\n');
+  }
+
+  window.mountLab = function(el) {
+    el.innerHTML = `<style>
+    .pf-lab {font:15px/1.48 system-ui,sans-serif;color:#172c29;display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);gap:18px;align-items:start;max-width:1200px;margin:0 auto}
+    .pf-lab * {box-sizing:border-box;min-width:0}
+    .pf-lab .pf-col {background:#fffefa;border:1px solid #d6dcd5;border-radius:14px;padding:clamp(15px,2vw,25px);overflow-wrap:anywhere}
+    .pf-lab .pf-line {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .pf-lab h3 {margin:0;font:650 20px/1.25 system-ui;letter-spacing:-.5px;color:#172c29}
+    .pf-lab p {margin:8px 0 0;color:#4a625d;font:400 13px/1.5 system-ui}
+    .pf-lab label {display:block;margin:17px 0 6px;font:650 13px/1.4 system-ui}
+    .pf-lab :is(input,textarea) {display:block;width:100%;border:1px solid #c4cfc7;border-radius:9px;background:#fafaf6;color:#172c29;padding:11px;font:400 15px/1.45 system-ui}
+    .pf-lab textarea {resize:vertical;min-height:165px;height:302px;font:13px/1.6 Consolas,monospace}
+    .pf-lab button {border:1px solid #c4d6d1;color:#08675e;background:#fffefa;border-radius:8px;padding:9px 12px;cursor:pointer;font:650 13px/1.3 system-ui;white-space:normal}
+    .pf-lab button:hover {background:#ecf5f2}
+    .pf-lab button:disabled {opacity:.55;cursor:default}
+    .pf-lab .pf-run {width:100%;background:#08675e;color:#fff;padding:13px;margin-top:14px;border:0;font-size:15px}
+    .pf-lab .pf-run:hover {background:#064f49}
+    .pf-lab :focus-visible {outline:3px solid #b6522a;outline-offset:2px}
+    .pf-lab .pf-warn {padding:14px 16px;background:#fff0e6;border-left:3px solid #b6522a;border-radius:5px 10px 10px 5px;color:#893d1c;margin:15px 0 0}
+    .pf-lab .pf-warn p {color:#76391f}
+    .pf-lab .pf-kicker {color:#08675e;font:650 12px/1.4 system-ui;letter-spacing:.055em;text-transform:uppercase;margin:20px 0 8px}
+    .pf-lab .pf-quote {border-top:1px solid #d6dcd5;padding:12px 0;font:500 16px/1.48 system-ui;white-space:pre-wrap}
+    .pf-lab .pf-quote small {display:block;color:#4a625d;font:500 12px/1.5 system-ui;margin-top:5px}
+    .pf-lab .pf-method {border-top:1px solid #d6dcd5;padding-top:12px;margin-top:16px;font-size:12px}
+    @media(max-width:790px){.pf-lab {grid-template-columns:minmax(0,1fr)}.pf-lab textarea {height:212px}.pf-lab :is(input,textarea){font-size:16px}}
+    </style><div class="pf-lab">
+      <div class="pf-col">
+        <div class="pf-line"><h3>Source notes</h3><button type="button" data-reset>Load example</button></div>
+        <p>Start with the fictional preview or paste your own text. Everything runs in this tab.</p>
+        <label>Question or keywords<input type="text" maxlength="180" autocomplete="off" spellcheck="false" data-topic></label>
+        <label>Documents<textarea autocomplete="off" spellcheck="false" data-source></textarea></label>
+        <p>Put each title on its own first line. Separate documents with a line containing <b>---</b>. ${limit}</p>
+        <button type="button" class="pf-run">Analyze sources →</button>
+      </div>
+      <div class="pf-col">
+        <div class="pf-line"><h3>Evidence brief</h3><button type="button" data-save>Download .md</button></div>
+        <div data-result aria-live="polite"></div>
+        <p class="pf-method">${method} Line numbers start at each title. Ellipses mark shortened excerpts. This offline demo uses local code inspired by Pocket.</p>
+      </div></div>`;
+    const get = k => el.querySelector(k);
+    const query = get('[data-topic]'), input = get('[data-source]'), save = get('[data-save]'), results = get('[data-result]');
+    let report = '';
+    function clear(message) {
+      report = '';
+      save.disabled = true;
+      results.innerHTML = '<p class="pf-warn">' + esc(message) + '</p>';
+    }
+    function run() {
+      try {
+        const q = query.value.trim(), r = analyse(input.value, q);
+        report = brief(q, r);
+        save.disabled = false;
+        results.innerHTML = `<p>${r.count} supplied · ${r.unique} distinct · ${r.total} matching passages</p>
+          ${r.conflicts.slice(0,3).map(pair => '<div class="pf-warn"><strong>Check these figures &nbsp; ' + pair.map(h => esc(h.value)).join(' vs ') +
+            '</strong>' + pair.map(h => '<p>' + esc(ref(h)) + ' — ' + esc(h.text) + '</p>').join('') + '</div>').join('')}
+          ${r.conflicts.length > 3 ? '<p>Three examples shown. Download the brief for all flagged patterns.</p>' : ''}
+          ${!r.conflicts.length && r.total ? '<p>No matching numeric differences detected.</p>' : ''}
+          <div class="pf-kicker">Selected evidence · ${r.selected.length} of ${r.total}</div>
+          ${r.selected.map(h => '<div class="pf-quote">' + esc(excerpt(h,r.keys)) + '<small>' + esc(ref(h)) + '</small></div>').join('') ||
+            '<p>No matching passages. Try a word that occurs in the text.</p>'}
+          ${r.copies.length ? '<div class="pf-kicker">Copies omitted · ' + r.copies.length + '</div>' + r.copies.map(c => '<p>' + esc(duplicate(c)) + '</p>').join('') : ''}`;
+      } catch (e) { clear(e.message); }
+    }
+    function reset() { query.value = topic; input.value = sample; run(); }
+    for (const field of [query,input]) field.oninput = () => clear('Inputs changed. Analyze again to refresh the brief.');
+    query.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); run(); } };
+    get('[data-reset]').onclick = reset;
+    get('.pf-run').onclick = run;
+    save.onclick = () => {
+      if (!report) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([report],{type:'text/markdown;charset=utf-8'}));
+      a.download = 'Pocket-evidence-brief.md';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    };
+    reset();
+  };
+})();
+</script><script>(() => {
+  "use strict";
+  const sample = [
+    ["Saved workflows", 180, 8, 17, ""],
+    ["Offline search", 220, 10, 19, ""],
+    ["Review and approval", 160, 6, 11, "A"],
+    ["Read-only connectors", 300, 12, 22, "C"],
+    ["Scheduled runs", 240, 10, 19, "C, D"],
+    ["Creator toolkit", 190, 9, 16, "A"],
+    ["Forecasting", 340, 14, 24, "B"],
+    ["Evidence reports", 150, 6, 15, "B"],
+    ["Workflow templates", 140, 7, 12, "A"],
+    ["Run history", 120, 5, 13, "A"]
+  ];
+  const key = i => String.fromCharCode(65 + i);
+  const usd = n => "$" + n.toLocaleString("en-US");
+  const esc = value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const rowName = row => row.id + " · " + row.name;
+  const names = rows => rows.map(rowName).join(", ") || "None";
+  const headline = p => p.points + " points · " + usd(p.cost) + " · " + p.hours + " h";
+
+  function solve(rows, cash, time) {
+    // A topological order doubles as a build sequence and catches circular requirements.
+    const order = [], pending = new Set(rows);
+    while (pending.size) {
+      const ready = [...pending].find(r => r.deps.every(d => !pending.has(rows[d])));
+      if (!ready) throw Error("Circular prerequisites. Check the required IDs for " + [...pending].map(r => r.id).join(", ") + ".");
+      pending.delete(ready);
+      order.push(ready);
+    }
+    const plans = [];
+    for (let mask = 0; mask < 2 ** rows.length; mask++) {
+      if (rows.some((r, i) => (mask & (1 << i)) ? r.deps.some(d => !(mask & (1 << d))) : r.must)) continue;
+      const picks = order.filter(r => mask & (1 << r.index));
+      const total = prop => picks.reduce((sum, r) => sum + r[prop], 0);
+      plans.push({ picks, cost: total("cost"), hours: total("hours"), points: total("points") });
+    }
+    plans.sort((a, b) => b.points - a.points || a.cost - b.cost || a.hours - b.hours || a.picks.length - b.picks.length);
+    const fit = plans.filter(p => p.cost <= cash && p.hours <= time);
+    if (!fit.length) {
+      const min = plans.reduce((a, b) => a.picks.length < b.picks.length ? a : b);
+      throw Error("Required work and its prerequisites need at least " + usd(min.cost) + " and " + min.hours + " h. Raise the limits or uncheck a requirement.");
+    }
+    const [best, second] = fit;
+    const better = plans.filter(p => p.points > best.points);
+    function next(prop, predicate) {
+      return better.filter(p => p[prop] <= 9999999 && predicate(p)).sort((a, b) => a[prop] - b[prop])[0];
+    }
+    return { best, second, count: fit.length, cash, time,
+      moreCash: next("cost", p => p.hours <= time), moreTime: next("hours", p => p.cost <= cash) };
+  }
+
+  window.mountSolver = function (el) {
+    el.innerHTML = `<style>
+      .pf-opt{color:#172c29;font:15px/1.45 system-ui,sans-serif;max-width:1200px;margin:auto;--o-rule:#d6dcd5;--o-muted:#506860;--o-teal:#08675e}
+      .pf-opt *{box-sizing:border-box}
+      .pf-opt .op-head,.pf-opt .op-top,.pf-opt .op-row,.pf-opt .op-buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+      .pf-opt .op-head{margin-bottom:18px}
+      .pf-opt h2,.pf-opt h3,.pf-opt p{margin:0;color:inherit;letter-spacing:normal}
+      .pf-opt h2{font:650 clamp(23px,3vw,32px)/1.2 system-ui;letter-spacing:-.035em}
+      .pf-opt h3{font:650 18px/1.3 system-ui;letter-spacing:-.02em}
+      .pf-opt .op-note{font-size:13px;color:var(--o-muted);margin-top:6px}
+      .pf-opt .op-card,.pf-opt details{padding:20px;border:1px solid var(--o-rule);border-radius:14px;background:#fffefa;min-width:0}
+      .pf-opt button,.pf-opt input{font:inherit;color:inherit;box-shadow:none;margin:0;min-width:0;min-height:0;letter-spacing:normal}
+      .pf-opt button{border-radius:9px;border:1px solid #b8cbc5;background:#fffefa;color:var(--o-teal);padding:9px 13px;font-size:13px;font-weight:650;line-height:1.4;cursor:pointer;text-transform:none}
+      .pf-opt button:hover{background:#ecf5f0}
+      .pf-opt button.op-save{background:var(--o-teal);color:white;border-color:var(--o-teal)}
+      .pf-opt button:disabled{opacity:.45;cursor:default}
+      .pf-opt :focus-visible{outline:3px solid #b6522a;outline-offset:2px}
+      .pf-opt input{border:1px solid #c6d2cc;background:white;border-radius:7px;padding:7px 8px;width:100%;font-variant-numeric:tabular-nums}
+      .pf-opt input[type=checkbox]{width:17px;height:17px;accent-color:var(--o-teal);vertical-align:middle}
+      .pf-opt .op-top{display:grid;grid-template-columns:1fr 1fr 1.3fr;padding:16px 20px;background:#173b35;color:#fffefa;border-radius:14px;gap:20px;margin-bottom:14px}
+      .pf-opt .op-top label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:550}
+      .pf-opt .op-top input{font-size:19px;color:#172c29;font-weight:650;flex:1;min-width:82px}
+      .pf-opt .op-top small{font-size:13px;line-height:1.45;color:#d6e9df}
+      .pf-opt .op-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-bottom:14px}
+      .pf-opt .op-badge,.pf-opt .op-id{display:inline-flex;align-items:center;justify-content:center;background:#e3f1e9;color:#08675e;padding:3px 9px;border-radius:7px;font-size:12px;font-weight:700}
+      .pf-opt .op-id{width:24px;height:24px;flex:none;padding:0}
+      .pf-opt .op-item{display:flex;align-items:center;gap:9px;font-weight:550;font-size:14px;padding:7px 0;border-bottom:1px solid #e9ede7;overflow-wrap:anywhere}
+      .pf-opt .op-item small{margin-left:auto;white-space:nowrap;font-size:12px;font-weight:500;color:var(--o-muted)}
+      .pf-opt .op-picks{margin:11px 0}
+      .pf-opt .op-metrics{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0 8px}
+      .pf-opt .op-meter{background:#e4ebe6;height:6px;border-radius:9px;overflow:hidden;margin:6px 0}
+      .pf-opt .op-meter i{display:block;background:var(--o-teal);height:100%}
+      .pf-opt .op-copy{margin:8px 0;font-size:14px;overflow-wrap:anywhere}
+      .pf-opt .op-delta{border-top:1px solid var(--o-rule);padding-top:15px;margin-top:17px}
+      .pf-opt .op-delta button{margin:10px 6px 0 0}
+      .pf-opt .op-error{color:#963f1d;border:1px solid #e5c1b2;background:#fff7ef;padding:16px;border-radius:12px;margin-bottom:12px}
+      .pf-opt summary{cursor:pointer;font-weight:650}
+      .pf-opt .op-scroll{overflow:auto;padding:4px;margin:8px -4px 0}
+      .pf-opt table{border-collapse:collapse;width:100%;min-width:640px;table-layout:fixed;color:inherit}
+      .pf-opt th,.pf-opt td{text-align:left;padding:6px 4px;border-bottom:1px solid #e9ede7;font-size:13px;vertical-align:middle}
+      .pf-opt th{color:var(--o-muted);font-weight:550}
+      .pf-opt th:first-child{width:38px}.pf-opt th:nth-child(2){width:32%}.pf-opt th:last-child{width:60px}
+      .pf-opt .op-hit{background:#f1f8f3}
+      @media(max-width:850px){.pf-opt .op-top{grid-template-columns:1fr 1fr;gap:12px}.pf-opt .op-top small{grid-column:1/-1}.pf-opt .op-grid{grid-template-columns:1fr}}
+      @media(max-width:550px){.pf-opt .op-card,.pf-opt details,.pf-opt .op-top{padding:14px}.pf-opt .op-top label{display:block}.pf-opt .op-top input{margin-top:5px}.pf-opt .op-item{align-items:flex-start;flex-wrap:wrap}.pf-opt .op-item small{width:100%;padding-left:33px;margin-top:-7px}.pf-opt .op-buttons{gap:6px}}
+    </style><div class="pf-opt">
+      <div class="op-head"><div><h2>What fits your budget?</h2>
+      <p class="op-note">Fictional estimates for ten Pocket features. This planner runs offline and makes no purchases.</p></div>
+      <div class="op-buttons"><button type="button" class="op-reset">Reset sample</button><button type="button" class="op-save">Save plan (.md)</button></div></div>
+      <div class="op-top"><label>Budget ($)<input class="op-budget" type="number" min="0" max="9999999" value="1000" step="1"></label>
+      <label>Hours<input class="op-hours" type="number" min="0" max="9999999" value="43" step="1"></label>
+      <small>Maximize total priority points within both limits. Ties favor lower cost, then fewer hours and fewer features.</small></div>
+      <div class="op-results" aria-live="polite" aria-atomic="true"></div>
+      <details><summary>Edit features, priorities and prerequisites</summary>
+      <p class="op-note">Use whole numbers. Higher points mean greater value to you. Enter required IDs separated by commas, or leave blank. Check Must to include a feature in every plan.</p>
+      <div class="op-scroll"><table aria-label="Project estimates"><thead><tr><th>ID</th><th>Feature</th><th>Cost ($)</th><th>Hours</th><th>Points</th><th>Needs</th><th>Must</th></tr></thead><tbody></tbody></table></div>
+      </details></div>`;
+    const $ = s => el.querySelector(".pf-opt " + s);
+    const body = $("tbody"), budget = $(".op-budget"), hours = $(".op-hours");
+    const result = $(".op-results"), save = $(".op-save");
+    let report = "";
+    function number(input, name) {
+      if (!input.value || !input.validity.valid) throw Error(name + " needs a whole number from 0 to 9,999,999.");
+      return input.valueAsNumber;
+    }
+    function readRows() {
+      return Array.from(body.rows, (tr, index) => {
+        const [title, cost, hrs, points, needs, must] = tr.querySelectorAll("input");
+        const id = key(index), name = title.value.trim();
+        if (!name) throw Error("Give feature " + id + " a name.");
+        const ids = needs.value.trim().toUpperCase();
+        if (ids && !/^[A-J](\s*,\s*[A-J])*$/.test(ids)) throw Error("For " + id + ", use IDs A to J separated by commas.");
+        const deps = ids ? [...new Set(ids.split(",").map(s => s.trim().charCodeAt(0) - 65))] : [];
+        return { id, index, name, cost: number(cost, id + " cost"), hours: number(hrs, id + " hours"),
+          points: number(points, id + " points"), deps, must: must.checked };
+      });
+    }
+    const meter = (used, limit, fmt) => `<div><strong>${fmt(used)}</strong> <span class="op-note">of ${fmt(limit)}</span>
+      <div class="op-meter"><i style="width:${limit ? 100 * used / limit : 0}%"></i></div></div>`;
+    function refresh() {
+      try {
+        const rows = readRows();
+        const { best, second, count, cash, time, moreTime, moreCash } = solve(rows, number(budget, "Budget"), number(hours, "Hours"));
+        const chosen = best.picks;
+        Array.from(body.rows).forEach((tr, i) => tr.classList.toggle("op-hit", chosen.includes(rows[i])));
+        const difference = second ? [
+          "Add " + names(second.picks.filter(r => !chosen.includes(r))),
+          "Leave out " + names(chosen.filter(r => !second.picks.includes(r)))
+        ] : [];
+        const lever = (p, field, caption) => p ? `<button type="button" data-adjust="${field}" data-to="${p[field]}">${caption} · +${p.points - best.points} pts</button>` : "";
+        result.innerHTML = `<div class="op-grid"><section class="op-card">
+          <div class="op-row"><h3>Best fit · ${chosen.length} feature${chosen.length === 1 ? "" : "s"}</h3><span class="op-badge">${best.points} points</span></div>
+          <div class="op-metrics">${meter(best.cost, cash, usd)}${meter(best.hours, time, v => v + " h")}</div>
+          <div class="op-picks">${chosen.map(r => `<div class="op-item"><span class="op-id">${r.id}</span>
+            <span>${esc(r.name)}${r.deps.length ? ' <span class="op-note">after ' + r.deps.map(key).join(", ") + '</span>' : ""}</span>
+            <small>${usd(r.cost)} · ${r.hours} h · ${r.points} pts</small></div>`).join("") || '<p class="op-copy">No work selected. Raise a limit or increase priority points.</p>'}</div>
+          <p class="op-note">Prerequisites come first. ${count.toLocaleString("en-US")} of 1,024 combinations meet every constraint.</p>
+        </section><section class="op-card">
+          <h3>Next best plan</h3>
+          ${second ? `<p class="op-copy"><strong>${headline(second)}</strong></p><p class="op-copy">${esc(difference[0])}</p><p class="op-copy">${esc(difference[1])}</p>
+          <p class="op-note">${best.points === second.points ? "Same priority score." : (best.points - second.points) + (best.points - second.points === 1 ? " fewer priority point." : " fewer priority points.")}</p>` : '<p class="op-copy">Only one combination fits these constraints.</p>'}
+          <div class="op-delta"><h3>What unlocks more?</h3>
+          <p class="op-note">${moreCash || moreTime ? "Try the smallest increase in one limit that improves the score. The other limit stays fixed." : "Neither limit alone can improve this score within the allowed range."}</p>
+          ${lever(moreCash, "cost", "Add " + usd(moreCash ? moreCash.cost - cash : 0))}${lever(moreTime, "hours", "Add " + (moreTime ? moreTime.hours - time : 0) + " h")}</div>
+        </section></div>`;
+        const md = s => s.replace(/[\\`*_{}\[\]()<>#+.!|~-]/g, "\\$&");
+        report = ["# Pocket project plan", "", "Sample planning model with editable estimates. No work was dispatched.", "",
+          "Budget " + usd(cash) + " · " + time + " h", "Best fit · " + headline(best), "",
+          "## Build order", "", ...chosen.map(r => "- " + md(rowName(r)) + " · " + usd(r.cost) + " · " + r.hours + " h · " + r.points + " pts" +
+            (r.deps.length ? " · after " + r.deps.map(key).join(", ") : "") + (r.must ? " · required" : "")),
+          ...(!chosen.length ? ["No features selected."] : []), "", "## Alternative", "",
+          ...(second ? [headline(second), "", ...difference.map(s => "- " + md(s))] : ["Only one feasible combination."]), "",
+          "## Assumptions", "", ...rows.map(r => "- " + md(rowName(r)) + " · " + usd(r.cost) + " · " + r.hours + " h · " + r.points + " pts · needs " +
+            (r.deps.map(key).join(", ") || "none") + (r.must ? " · required" : "")), ""].join("\n");
+        save.disabled = false;
+      } catch (error) {
+        report = "";
+        save.disabled = true;
+        Array.from(body.rows).forEach(tr => tr.classList.remove("op-hit"));
+        result.innerHTML = '<div class="op-error" role="alert">' + esc(error.message) + "</div>";
+      }
+    }
+    function reset() {
+      budget.value = "1000";
+      hours.value = "43";
+      body.innerHTML = sample.map((values, i) => `<tr><th scope="row">${key(i)}</th>${values.map((v,j) =>
+        `<td><input aria-label="${key(i)} ${["feature", "cost", "hours", "points", "prerequisites"][j]}" ${j > 0 && j < 4 ? 'type="number" min="0" max="9999999" step="1"' : 'type="text" maxlength="60"'} value="${esc(v)}"></td>`).join("")}
+        <td><input type="checkbox" aria-label="${key(i)} required"></td></tr>`).join("");
+      refresh();
+    }
+    el.querySelector(".pf-opt").addEventListener("input", refresh);
+    result.addEventListener("click", event => {
+      const btn = event.target.closest("button[data-adjust]");
+      if (!btn) return;
+      const input = btn.dataset.adjust === "cost" ? budget : hours;
+      input.value = btn.dataset.to;
+      refresh();
+      input.focus();
+    });
+    $(".op-reset").addEventListener("click", reset);
+    save.addEventListener("click", () => {
+      if (!report) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([report], { type: "text/markdown;charset=utf-8" }));
+      a.download = "pocket-project-plan.md";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    });
+    reset();
+  };
+})();
+</script><script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+const views={builder:'System builder',evidence:'Evidence lab',planner:'Build planner',runs:'Pocket samples',library:'Tool library'};
+function nav(id){
+ for (const key of Object.keys(views)){
+  $(key).hidden=key!==id;
+  $('nav-'+key).setAttribute('aria-pressed',key===id)
+ }
+ window.scrollTo(0,0)
+}
+for(const [id,label] of Object.entries(views)){
+ let b=document.createElement('button');b.textContent=label;b.id='nav-'+id;b.onclick=()=>{if(id==='library'){ $('findroute').value='';showRoutes() }nav(id)};$('nav').append(b)
+}
+const download=(name,content,type='text/markdown')=>{
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([content],{type}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+};
+const jsonFile=(name,o)=>download(name,JSON.stringify(o,null,2),'application/json');
+const samples={exampledash:'Sales dashboard',examplequiz:'Night sky quiz',finalclip:'Caption repair'};
+const proven=new Map();
+for(const id in samples){
+ const rec=DATA[id];for(const step of rec.arg.steps||[rec.arg])proven.set(step.route,id)
+}
+const drafts=new Map();
+function addEditor(id,rec){
+ const clip=id==='finalclip',quiz=id==='examplequiz',base=clip?rec.arg.steps[0].arguments:rec.arg.arguments;
+ const original=clip?base.text:quiz?base.questions.map(q=>[q.prompt,q.correct_index+1,...q.choices].join(' | ')).join('\n'):base.rows.map(r=>[r.name,r.category,r.value].join(' | ')).join('\n');
+ const help=clip?'Paste numbered SRT cues. Keep a blank line between cues. The template requests a 50 ms gap and a 500 ms minimum cue length.':quiz?'One question per line. Separate the prompt, correct choice number (starting at 1) and choices with a | mark.':'One item per line. Separate the name, category and numeric value with a | mark. Use plain numbers with a decimal point if needed.';
+ const card=document.createElement('details');card.className='spec';card.style.marginTop='16px';
+ card.innerHTML='<summary style="font-size:15px;font-weight:650;color:#08675e">Reuse this workflow with your own inputs</summary><p>'+help+'</p>'+
+ (clip?'':'<label class="tinycaps">Title<input id="draftTitle" maxlength="120"></label><label class="tinycaps">Introduction<input id="draftIntro" maxlength="400"></label>')+
+ '<label class="tinycaps">'+(clip?'Subtitle text':quiz?'Questions':'Rows')+'<textarea spellcheck="false" id="draftBody" maxlength="40000" rows="7"></textarea></label><p id="draftStatus" role="status"></p><div class="row" style="margin-top:12px"><button class="go" id="makePlan">Export Pocket plan ↓</button><button class="ghost" id="restoreSample">Restore sample</button></div><p>Checks run locally. The JSON file contains your inputs and asks Pocket to plan only. Pocket must validate any changes. The captured output below stays unchanged.</p>';
+ $('preview').append(card);
+ for(const l of card.querySelectorAll('label'))l.style.cssText='display:block;font-size:13px;font-weight:600;margin-top:10px';
+ for(const field of card.querySelectorAll('input,textarea'))field.style.cssText='background:#fffefa;border:1px solid #afc6bc;border-radius:8px;display:block;width:100%;font-weight:400;padding:9px;margin-top:4px;line-height:1.6;resize:vertical';
+ function populate(d){
+  if(!clip){$('draftTitle').value=d.title;$('draftIntro').value=d.intro}
+  $('draftBody').value=d.body;
+ }
+ function check(){
+  const v=$('draftBody').value,info=$('draftStatus'),btn=$('makePlan');
+  const draft={body:v};if(!clip){draft.title=$('draftTitle').value;draft.intro=$('draftIntro').value}
+  drafts.set(id,draft);info.style.color='#08675e';
+  try{
+   if(!v.trim())throw Error('Add some input first.');
+   let req;
+   if(clip){
+    const blocks=v.trim().split(/\n[ \t]*\n+/);
+    const ticks=t=>t.split(/[:,]/).reduce((a,n,i)=>a+Number(n)*[3600000,60000,1000,1][i],0);
+    let last=-1,previousEnd=-1,overlaps=0;
+    blocks.forEach((block,i)=>{
+     const rows=block.split('\n');
+     const timing=(rows[1]||'').match(/^(\d\d:[0-5]\d:[0-5]\d,\d{3}) --> (\d\d:[0-5]\d:[0-5]\d,\d{3})$/);
+     if(rows[0]!==String(i+1)||!timing||!rows.slice(2).join('').trim())throw Error('Check the number, timing line and text of cue '+(i+1)+'.');
+     let start=ticks(timing[1]),end=ticks(timing[2]);
+     if(start<=last||end<=start)throw Error('Check the time order of cue '+(i+1)+'.');
+     if(start<previousEnd)overlaps++;
+     last=start;previousEnd=end
+    });
+    req={operation:'workflow_plan',steps:JSON.parse(JSON.stringify(rec.arg.steps))};req.steps[0].arguments.text=v;
+    info.textContent=blocks.length+' cues · '+overlaps+' adjacent overlaps · 4 planned steps';
+   }else{
+    if(!draft.title.trim()||!draft.intro.trim())throw Error('Supply a title and introduction.');
+    const rows=v.trim().split('\n').map((line,i)=>{
+     const vals=line.split('|').map(s=>s.trim());
+     if(vals.some(c=>!c))throw Error('Fill every field on line '+(i+1)+'.');
+     if(quiz){
+      const [prompt,answer,...choices]=vals,k=Number(answer);
+      if(choices.length<2||!Number.isInteger(k)||k<1||k>choices.length)throw Error('Check the correct choice number and options on line '+(i+1)+'.');
+      return {prompt,correct_index:k-1,choices}
+     }
+     if(vals.length!==3||!/^[-+]?\d+(?:\.\d+)?$/.test(vals[2])||!Number.isFinite(Number(vals[2])))throw Error('Check the name, category and number on line '+(i+1)+'.');
+     return {name:vals[0],category:vals[1],value:Number(vals[2])}
+    });
+    const args={title:draft.title.trim(),intro:draft.intro.trim(),[quiz?'questions':'rows']:rows};
+    req={operation:'plan',route:rec.arg.route,arguments:args};
+    info.textContent=quiz?rows.length+' questions · '+rows.reduce((n,r)=>n+r.choices.length,0)+' answer choices':rows.length+' rows · total '+rows.reduce((n,r)=>n+r.value,0).toLocaleString('en-US',{maximumFractionDigits:6});
+   }
+   btn.disabled=false;btn.onclick=()=>jsonFile('Pocket-'+id+'-plan.json',req)
+  }catch(e){info.style.color='#983c1f';info.textContent=e.message;btn.disabled=true;btn.onclick=null}
+ }
+ const defaults={title:base.title,intro:base.intro,body:original};
+ populate(drafts.get(id)||defaults);check();
+ card.oninput=check;$('restoreSample').onclick=()=>{populate(defaults);check()}
+}
+function showSample(id){
+ for(const b of $('samples').children)b.setAttribute('aria-pressed',b.dataset.id===id)
+ const rec=DATA[id],clip=id==='finalclip',file=(clip?rec.v.steps[3].receipt.result:rec.v.result).file;
+ const raw=Uint8Array.from(atob(file.base64),c=>c.charCodeAt(0));
+ const desc=clip?'Pocket read two SRT cues, flagged the second cue, shortened the first by 150 ms and exported WebVTT. The original 100 ms overlap became a 50 ms gap.':id==='exampledash'?'Six fictional sales figures total $1,586. Click a column heading to sort the table.':'Select your answers and check your score. The three questions and answers were supplied to Pocket.';
+ $('preview').innerHTML='<div class="flowrow"><h2>'+samples[id]+'</h2><span class="chip">Executed in Pocket</span></div><p class="hint">'+desc+'</p><div class="row" style="margin-top:14px"><button class="go" id="rawfile">Download '+(clip?'WebVTT':'HTML')+' ↓</button><button class="ghost" id="recipe">Get sample inputs ↓</button><button class="ghost" id="receipt">Execution record ↓</button></div><details class="receipt"><summary>View tool names and file checksum</summary>'+[...(rec.arg.steps||[rec.arg])].map(s=>esc(s.route)).join(' → ')+'<br>File SHA-256 · '+rec.fileHash+'</details>';
+ addEditor(id,rec);
+ const body=new TextDecoder().decode(raw);
+ if(clip){
+  $('preview').insertAdjacentHTML('beforeend','<div class="cgrid"><div><b>Source · SRT</b><pre class="vtt">'+esc(rec.arg.steps[0].arguments.text)+'</pre></div><div><b>Corrected · WebVTT</b><pre class="vtt">'+esc(body)+'</pre></div></div><p class="note">The four-step workflow was tested on this two-cue sample. A replacement file would need its own validation.</p>')
+ }else{
+  const iframe=document.createElement('iframe');iframe.title=samples[id];iframe.sandbox='allow-scripts';iframe.srcdoc=body;$('preview').append(iframe)
+ }
+ $('rawfile').onclick=()=>download(file.name,raw,file.mime);
+ $('recipe').onclick=()=>jsonFile(id+'-inputs.json',{tool:rec.name,mode:'example only',steps:rec.arg.steps||[{id:'sample',route:rec.arg.route,arguments:rec.arg.arguments}]});
+ $('receipt').onclick=()=>jsonFile(id+'-execution.json',rec.v)
+}
+for(const [id,label] of Object.entries(samples)){let b=document.createElement('button');b.textContent=label;b.dataset.id=id;b.onclick=()=>showSample(id);$('samples').append(b)}
+function showRoutes(){
+ const q=$('findroute').value.toLowerCase().trim().replace(/^captions$/,'caption');
+ const routes=DATA.registry.sample.filter(r=>(r.id+' '+r.description).toLowerCase().includes(q));
+ $('found').textContent=routes.length+' of '+DATA.registry.sample.length+' selected tools';
+ $('shelf').innerHTML=routes.map(r=>'<article class="panel item"><div class="flowrow"><code>'+esc(r.id)+'</code>'+(proven.has(r.id)?'<button class="chip" data-sample="'+proven.get(r.id)+'">Executed · open ↗</button>':r.execution_binding==='bundled_or_local'?'<span class="chip gray">Listed · local</span>':'<span class="chip warm">Listed · public read</span>')+'</div><p>'+esc(r.description)+'</p></article>').join('')||'<p>Try a broader search such as data or calendar.</p>';
+}
+$('shelf').onclick=e=>{if(e.target.dataset.sample){showSample(e.target.dataset.sample);nav('runs')}};
+$('findroute').oninput=showRoutes;
+const nodes={};
+function step(id,label,needs,routes,action,input,output,test){
+ nodes[id]={id,label,needs:needs?needs.split(' '):[],routes:routes?routes.split(' '):[],action,input,output,test}
+}
+step('intake','Create a source register','','','Give each input a stable ID, owner, date and revision. Keep the original for comparison.','Files or pasted text selected for this project','Versioned source list with usage limits','Changing one source should invalidate only the steps that use it.');
+step('evidence','Check the supporting passages','intake','corpus.duplicate_clusters corpus.bm25 corpus.sentence_evidence corpus.verify_excerpts','Group similar documents, rank passages and check quotations against their original positions.','Search question and source text','Cited excerpts, duplicate groups and unresolved claims','A repeated document must not count as independent support. Check a deliberately altered quote.');
+step('brief','Write a decision brief','evidence','doc.docx_create doc.pdf_create','Separate direct observations, assumptions and unresolved disagreements before drafting a recommendation.','Reviewed excerpts and a decision to make','Editable decision memo and printable report','Every material claim needs a source or an explicit assumption label.');
+step('learn','Create a self-checking lesson','evidence','site.quiz doc.slide_deck','Turn approved claims into short lessons and questions. Attach the source and rationale to the answer key.','A learning objective, checked claims and approved questions','Self-contained quiz and printable slide deck','Reject any question whose answer lacks support. Check scoring on all right and all wrong answers.');
+step('launch','Assemble a launch kit','evidence','site.landing_portfolio doc.slide_deck design.text_contrast_sheet','Use the same approved claims across a landing page and a presentation. Check the color choices for legibility.','Approved copy, audience, theme and product details','Offline page, pitch deck and contrast review','A withdrawn claim must disappear from both drafts before publication.');
+step('table','Prepare a trusted data table','intake','data.csv_parse data.deduplicate data.aggregate','Parse rows, verify units and resolve duplicate IDs before grouping. Preserve a count of rejected rows.','CSV with stable IDs, field definitions and units','Checked rows, exceptions and grouped totals','Reconcile row counts and totals. Keep records with missing IDs for review.');
+step('dashboard','Build an operations dashboard','table','site.dashboard design.chart viz.donut','Show the largest changes, category mix and a sortable table for the underlying figures.','Grouped totals and a comparison period','Offline dashboard, supporting charts and exceptions','Reconcile chart totals with the table and explain missing periods.');
+step('stock','Simulate inventory decisions','table','optimize.inventory_lot_plan design.chart','Compare demand, replenishment, stock limits and holding costs under base and stress scenarios.','Dated demand, opening units, storage limits and costs','Proposed batch sizes with shortage and cost comparisons','Check that opening stock plus arrivals minus use equals closing stock in each period. No orders.');
+step('route','Plan field deliveries','table','optimize.delivery_time_windows doc.ics_events','Sequence stops around time windows and turn the selected schedule into a calendar file.','Stops, travel-time matrix, service durations, depot and deadlines','Proposed route, waits, arrival times and calendar draft','Flag impossible windows. No live navigation, customer messages or dispatch.');
+step('schedule','Compare project schedules','intake','graph.critical_path optimize.project_resource_schedule calendar.project','Find dependent tasks, scarce resources and the sequence that governs completion.','Tasks, estimates, prerequisites and resource capacity','Constrained project timeline and bottleneck list','Delay a critical task and verify downstream dates. Reject circular dependencies.');
+step('shoot','Find a filming window','schedule','astro.solar_events astro.sun_path calendar.free_windows doc.ics_events','Intersect estimated golden hour with crew availability and the required setup time.','Coordinates, date, time zone, busy periods and setup duration','Ranked shooting windows and a calendar draft','Show local time and UTC. Return no slot when setup would consume the available light.');
+step('captions','Repair timed subtitles','intake','caption.srt_read caption.audit caption.clear_overlaps caption.webvtt','Audit subtitle timing and readability, repair overlaps within limits and export a web caption track.','Timed SRT, minimum duration and preferred gap','WebVTT plus a change report','Check cue count, text, timing and readability after repair. Send impossible edits for review.');
+step('creator','Build a reusable creator package','captions','caption.cut caption.transcript caption.srt_create doc.epub_create','Use corrected cues to prepare clip subtitles, a reading transcript and an ebook draft.','Clip boundaries, chapter titles and permission to reuse text','Clip captions, transcript and an EPUB draft','Check that clip clocks start correctly and that each passage maps to the original cues. Video rendering requires a separate tool.');
+step('factory','Turn a successful run into a reusable tool','intake','','Extract configurable fields from a working run, define expected outputs and generate a form with a known-good example.','One reviewed execution record, variable fields and sensitive fields to remove','Versioned tool definition, input form and replay fixture','Replay a known input and a broken input. Refuse to promote a version that fails either check.');
+step('benchmark','Compare competing implementations','factory','','Run two versions on the same isolated cases. Score correctness first, then cost and latency. Keep the leading version if the challenger regresses.','Redacted fixtures, expected results, run budget and current version','Comparison report and a proposed upgrade with rollback instructions','Use held-out cases. Prevent test runs from publishing, purchasing or touching production.');
+step('watch','Refresh only affected outputs','','','Record which input revision each result used. If a source changes, recompute only its descendants and show a before-and-after diff.','A scheduler or explicit refresh, version store and permitted read sources','Change report, stale labels and the last good result','Replaying an unchanged event should do no work. Keep failures visible without replacing the last good result.');
+step('review','Add independent review','','','Give a separate reviewer the expected outcome, source list and candidate results. Require reasons and evidence for any disputed claim.','Acceptance tests, review owner and isolated read access','Pass, reject or needs-review decision for each artifact','Seed a wrong total or an invented passage. A reviewer must reject it even if the writer reported success.');
+step('publish','Prepare an external handoff','','','Show the recipient, exact content and any cost. Request approval against this specific version and prevent duplicate sends.','Reviewed destination connector, permissions and a fresh approval','A delivery preview, followed by a receipt only on a confirmed send','A changed draft must cancel earlier approval. If delivery is uncertain, check status before retrying.');
+const goals={
+ brief:['Decision brief','Trace each claim to its source'],
+ launch:['Product launch','Page, pitch deck and claim review'],
+ learn:['Learning studio','Lessons with a graded quiz'],
+ creator:['Creator studio','Captions, transcript and ebook'],
+ dashboard:['Business dashboard','Sortable sales and exceptions'],
+ stock:['Inventory simulator','Test shortages and stock costs'],
+ route:['Delivery planner','Stops, deadlines and waiting time'],
+ shoot:['Film production','Crew, tasks and available light'],
+ benchmark:['Tool factory','Build and test reusable Pocket tools']
+};
+const controls={watch:['Track changes','Propose incremental updates and history.'],review:['Review independently','Test the outputs against the originals.'],publish:['Connect a destination','Add a preview and approval before delivery.']};
+let selected=new Set(['brief','launch']), flags=new Set(['review']);
+function plan(){
+ const stages=new Map(),count=new Map();
+ function collect(id,seen){
+  if(seen.has(id))return;
+  const n=nodes[id];seen.add(id);
+  for(const dep of n.needs)collect(dep,seen);
+  count.set(id,(count.get(id)||0)+1);stages.set(id,{...n});
+ }
+ for(const id of selected)collect(id,new Set());
+ let ends=[...selected];
+ if(ends.length)for(const key of Object.keys(controls)){
+  if(!flags.has(key))continue;
+  stages.set(key,{...nodes[key],needs:ends});ends=[key];
+ }
+ const steps=Array.from(stages.values(),s=>({...s,sharedBy:count.get(s.id)||1,testedTools:s.routes.filter(r=>proven.has(r))}));
+ return {format:'PocketFoundry.1',type:'design only',name:$('project').value.trim()||'Untitled project',outcomes:[...selected],controls:[...flags],steps}
+}
+function render(){
+ const p=plan(),list=p.steps,routes=new Set(list.flatMap(s=>s.routes));
+ for(const b of $('missions').children){
+  const active=selected.has(b.dataset.id);b.setAttribute('aria-pressed',active);b.querySelector('.mark').textContent=active?'✓':''
+ }
+ for(const el of $('extras').querySelectorAll('input')){el.checked=flags.has(el.value);el.disabled=!selected.size}
+ $('report').disabled=$('save').disabled=!list.length;
+ $('metrics').innerHTML='<div class="numbers">'+[[list.length,'Plan steps'],[list.filter(s=>s.sharedBy>1).length,'Shared steps'],[routes.size,'Pocket tools']].map(([v,k])=>'<div><b>'+v+'</b><span>'+k+'</span></div>').join('')+'</div>';
+ $('sequence').innerHTML=list.length?list.map((s,i)=>{
+  const tag=s.routes.length?(s.testedTools.length===s.routes.length?'Sample run available':'Listed tools'):'New build';
+  const link={evidence:'evidence',dashboard:'exampledash',captions:'finalclip',learn:'examplequiz'}[s.id];
+  const needs=s.needs.map(k=>nodes[k].label).join(' + ');
+  return '<div class="step"><span class="order">'+(i+1)+'</span><div class="flowrow"><h3>'+s.label+'</h3><span class="chip '+(s.routes.length?'':'warm')+'">'+tag+'</span></div><p>'+s.action+'</p>'+(s.sharedBy>1?'<span class="chip gray">Shared by '+s.sharedBy+' goals</span> ':'')+(link?'<button class="smalllink" data-open="'+link+'">'+(samples[link]?'Open sample':'Try local tool')+' ↗</button>':'')+
+   '<details><summary>Inputs, dependencies and checks</summary>'+(needs?'<p><b>Depends on</b> · '+needs+'</p>':'')+'<p><b>Supply</b> · '+s.input+'</p><p><b>Get</b> · '+s.output+'</p><p><b>Verify</b> · '+s.test+'</p>'+s.routes.map(r=>'<button class="routechip" data-route="'+r+'">'+r+' ↗</button>').join('')+'</details></div>';
+ }).join('')+'<div class="notice">This is a design. Listed tools still need compatible inputs and wiring. A sample verifies only the example shown. New builds require implementation.</div>':'<p>Select an outcome to start a new plan.</p>';
+}
+for(const [id,[name,caption]] of Object.entries(goals)){
+ const b=document.createElement('button');b.className='mission';b.dataset.id=id;
+ b.innerHTML='<span class="num">'+String($('missions').children.length+1).padStart(2,'0')+'</span><span><b>'+name+'</b><small>'+caption+'</small></span><span class="mark" aria-hidden="true"></span>';
+ b.onclick=()=>{if(selected.has(id))selected.delete(id);else selected.add(id);render()};$('missions').append(b)
+}
+for(const [id,[name,caption]] of Object.entries(controls)){
+ const l=document.createElement('label');l.className='checkline';l.innerHTML='<input type="checkbox" value="'+id+'"><span>'+name+'<small>'+caption+'</small></span>';
+ l.onchange=e=>{if(e.target.checked)flags.add(id);else flags.delete(id);render()};$('extras').append(l)
+}
+$('sequence').onclick=e=>{
+ const {route,open}=e.target.dataset;
+ if(route){$('findroute').value=route;showRoutes();nav('library')}
+ if(open){if(samples[open]){showSample(open);nav('runs')}else nav(open)}
+};
+$('reset').onclick=()=>{selected=new Set(['brief','launch']);flags=new Set(['review']);$('project').value='Research to launch';$('message').textContent='';render()};
+$('save').onclick=()=>jsonFile('Pocket-blueprint.json',plan());
+$('openfile').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  if(f.size>150000)throw Error();
+  const obj=JSON.parse(await f.text());
+  if(obj.format!=='PocketFoundry.1'||typeof obj.name!=='string'||obj.name.length>90||!Array.isArray(obj.outcomes)||!obj.outcomes.length||!Array.isArray(obj.controls)||!obj.outcomes.every(k=>typeof k==='string'&&Object.hasOwn(goals,k))||!obj.controls.every(k=>typeof k==='string'&&Object.hasOwn(controls,k)))throw Error();
+  selected=new Set(obj.outcomes);flags=new Set(obj.controls);$('project').value=obj.name;render();$('message').textContent='Rebuilt from the saved choices. No actions ran.';
+ }catch{$('message').textContent='Choose a valid Pocket Foundry blueprint JSON file.'}finally{e.target.value=''}
+};
+$('report').onclick=()=>{
+ const p=plan(),out=['# '+p.name.replace(/[<>]/g,''),'Design proposal for Pocket to Infinity. No execution or delivery authorized.','Goals · '+p.outcomes.map(k=>goals[k][0]).join(' / ')];
+ p.steps.forEach((s,i)=>out.push('## '+(i+1)+'. '+s.label,s.action,'- Needs · '+(s.needs.map(k=>nodes[k].label).join(' + ')||'Project inputs')+'\n- Supply · '+s.input+'\n- Get · '+s.output+'\n- Check · '+s.test+'\n- Pocket tools · '+(s.routes.join(', ')||'New implementation')+'\n- Sample runs available · '+(s.testedTools.join(', ')||'None recorded here')));
+ download('Pocket-plan.md',out.join('\n\n'))
+};
+showRoutes();showSample('exampledash');render();nav('builder');
+window.mountLab($('labRoot'));window.mountSolver($('solverRoot'));
+})();
+</script>
+</body></html>
