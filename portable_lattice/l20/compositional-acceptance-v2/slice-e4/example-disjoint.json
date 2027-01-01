@@ -1,0 +1,121 @@
+{
+  "compatibility": {
+    "mode": "fully_reported_selected_panel_to_two_boolean_outcomes"
+  },
+  "denominator_request": {
+    "analyses": [
+      {
+        "analysis_id": "left",
+        "optional_columns": [
+          "left_outcome"
+        ],
+        "outcome_column": "left_outcome"
+      },
+      {
+        "analysis_id": "right",
+        "optional_columns": [
+          "right_outcome"
+        ],
+        "outcome_column": "right_outcome"
+      }
+    ],
+    "frontier_request": {
+      "candidates": [
+        {
+          "column": "left_outcome",
+          "cost": 0
+        },
+        {
+          "column": "right_outcome",
+          "cost": 0
+        }
+      ],
+      "required_columns": [],
+      "strata": [
+        {
+          "minimum_complete": 0,
+          "rows": [
+            {
+              "left_outcome": true
+            },
+            {
+              "right_outcome": true
+            }
+          ],
+          "stratum_id": "known_panel"
+        }
+      ]
+    },
+    "frontier_stdout_sha256": "2e9ac5f5d229d112a96a94d1cbf450bf5b3147ffb12fcc785e5c4bc7dbed1577"
+  },
+  "denominator_stdout_sha256": "d1275ed7af10019bcbbd8a6a17dc4049ef44dd39c7eb0fe6f4d9cf8e062574c8",
+  "panel_request": {
+    "joint_request": {
+      "coupled_request": {
+        "equality_groups": [],
+        "panel": {
+          "baseline_roster": [
+            "secret-0",
+            "secret-1"
+          ],
+          "later_waves": [
+            "w0",
+            "w1"
+          ],
+          "records": [
+            {
+              "eligible": true,
+              "id": "secret-0",
+              "observed": true,
+              "wave": "w0"
+            },
+            {
+              "eligible": false,
+              "id": "secret-0",
+              "observed": false,
+              "wave": "w1"
+            },
+            {
+              "eligible": false,
+              "id": "secret-1",
+              "observed": false,
+              "wave": "w0"
+            },
+            {
+              "eligible": true,
+              "id": "secret-1",
+              "observed": true,
+              "wave": "w1"
+            }
+          ],
+          "selected_waves": [
+            "w0",
+            "w1"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "measure": "observed_count",
+          "mode": "repeat",
+          "op": ">=",
+          "value": "0",
+          "wave": "w0"
+        },
+        {
+          "measure": "eligible_count",
+          "mode": "repeat",
+          "op": ">=",
+          "value": "0",
+          "wave": "w1"
+        }
+      ]
+    },
+    "joint_stdout_sha256": "a636dff5c260e6d43bdd1d41544a959da4d53e38936b021caa67c79cd9d24530",
+    "target_indices": [
+      0,
+      1
+    ]
+  },
+  "panel_stdout_sha256": "4f64f051af138943611259d251663bdb2a38e0462bca8bf720b2834ccde95d46"
+}
