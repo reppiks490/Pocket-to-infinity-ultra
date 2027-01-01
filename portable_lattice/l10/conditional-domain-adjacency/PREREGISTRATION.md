@@ -1,0 +1,2 @@
+# L10-L preregistration
+Actual exact K and E on identical C model and thresholds, caller pinned receipts. Directed 0→1 hypothetical edges only; conditional mask0 differs from outside, undefined from fail. Anonymous shared/before/after variable categories; independently reconcile all node and edge margins. Equal K domain mass four inside/four outside and identical E pass→pass counts can hide four vs six domain-crossing edges. No raw nodes, signatures, rates or assignment output, actual eligibility, likelihood, selection or recommendation.
