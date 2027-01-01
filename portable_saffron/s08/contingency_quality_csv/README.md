@@ -1,0 +1,2 @@
+# Typed sparse abstract count-table CSV
+ASCII JSON typed cells in quoted CRLF CSV, 22 columns and 28–308 data rows. Summary, distinct state counts, row and column margins, raw cells, exact expected/residual/contribution plus display drift when complete. Preserve null vs true-zero and literal raw text, 4096 encoded characters per cell. No inference, active formulas, or actual Office behavior. Run `python3 -B contingency_csv.py <example.json >output.csv`; decoder validates canonical typed shape, not receipt authenticity.
