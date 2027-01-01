@@ -1,0 +1,2 @@
+# Abstract two-curve difference display
+`python3 -B difference_display.py < example.json`. Explicit half-even/up (ties away from zero), 0–18 decimal places. Exact values retained with signed display residual; separate independent segment-area display sum and rounded exact total, no forced conservation. Point-only has no area; crossing retained. Abstract only, no physical, forecasting or consequential interpretation. `python3 -B -m unittest -v`.
