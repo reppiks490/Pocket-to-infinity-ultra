@@ -172,6 +172,26 @@ def preflight_bridge_nodes(text,limit):
     return n
 
 
+def bridge_node_admission(text,limit):
+    """Skip exact lexical traversal only when a conservative bound fits.
+
+    Every parsed node consumes a distinct character. In addition, a JSON
+    tree's root is one node; each opening container allows at most one
+    first child, commas allow subsequent siblings, and colons allow object
+    values. Counts inside quoted strings can only increase this bound.
+    The same upper bound covers any prefix parsed before a syntax error.
+    Neither bound validates syntax or replaces strict post-parse checking.
+    """
+    if len(text)<=limit:
+        return
+    upper=1+text.count(',')
+    if upper<=limit:
+        upper+=text.count('[')+text.count('{')+text.count(':')
+        if upper<=limit:
+            return
+    preflight_bridge_nodes(text,limit)
+
+
 def strict_bridge_json(data, *, node_budget=None):
     def unique(pairs):
         value = dict(pairs)
@@ -208,7 +228,7 @@ def strict_bridge_json(data, *, node_budget=None):
 
     if type(data) is not str:
         raise Refusal("INVALID_RESPONSE","Bridge response must be UTF-8 text.",4)
-    preflight_bridge_nodes(data,MAX_BRIDGE_JSON_NODES if node_budget is None else min(MAX_BRIDGE_JSON_NODES,node_budget.remaining))
+    bridge_node_admission(data,MAX_BRIDGE_JSON_NODES if node_budget is None else min(MAX_BRIDGE_JSON_NODES,node_budget.remaining))
     value = json.loads(data, object_pairs_hook=unique, parse_constant=constant,
                        parse_float=finite_decimal,parse_int=bounded_integer)
     try:

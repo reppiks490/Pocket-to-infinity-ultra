@@ -32,3 +32,48 @@ class PreparseNodes(unittest.TestCase):
         for _ in range(240):
             v=make();raw=json.dumps(v,ensure_ascii=rng.choice([False,True]));self.assertEqual(pocket.preflight_bridge_nodes(raw,100000),count(v))
             self.assertEqual(pocket.strict_bridge_json(raw),v)
+
+class ConservativeAdmission(unittest.TestCase):
+    def test_fast_bounds_avoid_exact_scan_without_replacing_strict_parse(self):
+        values=[None,False,[],{},[0]*100,{'k':[1,2,3]},'x'*4096]
+        for value in values:
+            raw=json.dumps(value);limit=pocket.validate_bridge_data(value)
+            # Nonempty flat structures fit the punctuation bound exactly;
+            # the short length bound covers compact singleton values.
+            with patch.object(pocket,'MAX_BRIDGE_JSON_NODES',limit),patch.object(pocket,'preflight_bridge_nodes',wraps=pocket.preflight_bridge_nodes) as scan:
+                self.assertEqual(pocket.strict_bridge_json(raw),value)
+                if value in ([0]*100,{'k':[1,2,3]},'x'*4096):
+                    scan.assert_not_called()
+
+    def test_admission_matches_independent_tree_oracle_at_exact_and_below(self):
+        rng=random.Random(5005)
+        def make(depth=0):
+            if depth>4 or rng.randrange(3)==0:return rng.choice([None,True,-3,0,1.25,'x'*40,'[{:,,,]\\\"','é','😀'])
+            if rng.randrange(2):return [make(depth+1) for _ in range(rng.randrange(5))]
+            return {f'k{i}[:,{{\\\"':make(depth+1) for i in range(rng.randrange(5))}
+        def count(x):
+            return 1+sum(1+count(v) for v in x.values()) if type(x)is dict else 1+sum(map(count,x)) if type(x)is list else 1
+        for _ in range(400):
+            value=make();raw=json.dumps(value,ensure_ascii=rng.choice([False,True]),separators=rng.choice([(',',':'),(', ',': ')]));n=count(value)
+            self.assertEqual(pocket.preflight_bridge_nodes(raw,n),n)
+            with patch.object(pocket,'MAX_BRIDGE_JSON_NODES',n):
+                self.assertEqual(pocket.strict_bridge_json(raw),value)
+            with patch.object(pocket,'MAX_BRIDGE_JSON_NODES',n-1),patch.object(pocket.json,'loads',wraps=json.loads) as loads:
+                with self.assertRaises(pocket.Refusal):pocket.strict_bridge_json(raw)
+                loads.assert_not_called()
+
+    def test_quoted_punctuation_and_empty_containers_force_safe_fallback(self):
+        value=[{},[],{'literal':'{[,:}'*100}]
+        raw=json.dumps(value);n=pocket.validate_bridge_data(value)
+        with patch.object(pocket,'MAX_BRIDGE_JSON_NODES',n),patch.object(pocket,'preflight_bridge_nodes',wraps=pocket.preflight_bridge_nodes) as scan:
+            self.assertEqual(pocket.strict_bridge_json(raw),value)
+            scan.assert_called_once_with(raw,n)
+        with patch.object(pocket,'MAX_BRIDGE_JSON_NODES',n-1),patch.object(pocket.json,'loads',wraps=json.loads) as loads:
+            with self.assertRaises(pocket.Refusal):pocket.strict_bridge_json(raw)
+            loads.assert_not_called()
+
+    def test_fast_admission_does_not_validate_malformed_or_duplicate_json(self):
+        for raw in ('[0 1]','{"k":1,}', '{"k":1,"k":2}', '[NaN]', '"unterminated', '[0] [1]', '1e999'):
+            with patch.object(pocket,'MAX_BRIDGE_JSON_NODES',10000),patch.object(pocket,'preflight_bridge_nodes',wraps=pocket.preflight_bridge_nodes) as scan:
+                with self.assertRaises((pocket.Refusal,ValueError)):pocket.strict_bridge_json(raw)
+                scan.assert_not_called()
