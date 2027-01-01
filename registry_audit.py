@@ -56,6 +56,22 @@ def digest_snapshot(path, expected):
         require(remaining == 0 and identity(os.fstat(source.fileno())) == expected, "snapshot changed during hashing")
         return digest.hexdigest()
 
+MAX_ID_PIN_ROWS=100_000
+
+
+def id_set_digest(ids):
+    """Canonical bounded ID-set fingerprint, not source or route authority."""
+    require(len(ids)<=MAX_ID_PIN_ROWS,"ID set work budget exceeded")
+    require(all(type(x) is int and 0<=x<2**63 for x in ids),"invalid ID set member")
+    ordered=sorted(ids)
+    h=hashlib.sha256(b"pocket-registry-id-set-v1\0")
+    prior=-1
+    for idx in ordered:
+        require(type(idx) is int and prior<idx<2**63,"invalid or duplicate ID set member")
+        h.update(idx.to_bytes(8,"big"));prior=idx
+    return h.hexdigest()
+
+
 def valid_identity(value):
     # Unlike SQLite trim(), str.strip() includes Unicode whitespace.
     return int(isinstance(value, str) and bool(value.strip())
@@ -143,6 +159,13 @@ def audit(filename):
                     f"WHERE {VALID} GROUP BY idx HAVING count(*)>1)").fetchone()
                 row = {"rows": rows, "distinct_valid_ids": distinct, "invalid_id_rows": invalid,
                        "duplicate_ids": dup, "duplicate_surplus_rows": surplus}
+                # Only exact unique valid-ID observations have a pin. An
+                # invalid or over-budget table is not an empty ID set.
+                row["id_set_sha256"]=None
+                if rows==distinct and rows<=MAX_ID_PIN_ROWS:
+                    ids=[idx for (idx,) in db.execute(f"SELECT idx FROM {table} ORDER BY idx LIMIT ?",(MAX_ID_PIN_ROWS+1,))]
+                    require(len(ids)==rows,"structural ID set count disagrees")
+                    row["id_set_sha256"]=id_set_digest(ids)
                 if table != "ref_install":
                     row["invalid_identity_rows"] = db.execute(
                         f"SELECT count(*) FROM {table} WHERE NOT valid_identity(kind) "

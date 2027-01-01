@@ -13,7 +13,7 @@ import sqlite3
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from registry_audit import AuditRefusal, require, snapshot, digest_snapshot, valid_identity
+from registry_audit import AuditRefusal, require, snapshot, digest_snapshot, valid_identity, id_set_digest
 
 MAX_RECORDS = 100_000
 MAX_IDENTITY_BYTES = 4096
@@ -69,7 +69,7 @@ def read_copy(filename,*,record_limit=None,identity_budget=None,expected_snapsho
                 by_identity[identity].append(idx)
         digest=digest_snapshot(path,before)
         require(snapshot(path)==before,"snapshot changed during comparison read")
-        return {"sha256":digest,"bytes":before[2],"records":len(identities)},identities,by_identity,before,path
+        return {"sha256":digest,"bytes":before[2],"records":len(identities),"id_set_sha256":id_set_digest(identities)},identities,by_identity,before,path
     except AuditRefusal:
         raise
     except (OSError,sqlite3.Error,ValueError,RuntimeError,AttributeError):
