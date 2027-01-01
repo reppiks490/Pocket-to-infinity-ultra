@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Abstract category coverage</title><style>body{font:16px system-ui,sans-serif;background:#f4f7fb;color:#172b4d;margin:0}main{max-width:72rem;margin:auto;padding:1rem}section{background:#fff;border:1px solid #c6cfdb;border-radius:.6rem;padding:1rem;margin:1rem 0}h1,h2{line-height:1.25}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem}dt{font-weight:bold}dd{margin:0;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;padding:.5rem;overflow-wrap:anywhere;vertical-align:top;border-bottom:1px solid #66758a}th{background:#e9eff8}caption{text-align:left;font-weight:bold;padding:.5rem 0}.known{color:#0d603e}.unavailable{color:#70411b}@media(max-width:600px){main{padding:.5rem}section{padding:.6rem}th,td{padding:.2rem;font-size:.85rem}}</style><main><h1>Exact abstract category coverage</h1><p>Half-open supplied intervals only. Unknown and uncovered never count as a shared category match. No physical or time interpretation.</p><section><h2>Summary</h2><dl>
+<div><dt>Domain length</dt><dd class="known">7</dd></div>
+<div><dt>Joint observed length</dt><dd class="known">2</dd></div>
+<div><dt>Match fraction given joint observed</dt><dd class="known">1</dd></div>
+<div><dt>Display status</dt><dd class="known">exact</dd></div>
+</dl></section>
+<section><h2>Category widths</h2><table><caption>Category widths</caption><thead><tr><th scope="col">Category</th><th scope="col">Exact length</th><th scope="col">Conserved display</th><th scope="col">Independent rounding</th><th scope="col">Residual</th></tr></thead><tbody>
+<tr><td>both_match</td><td>2</td><td>2.00</td><td>2.00</td><td>0</td></tr>
+<tr><td>both_differ</td><td>0</td><td>0.00</td><td>0.00</td><td>0</td></tr>
+<tr><td>left_only</td><td>0</td><td>0.00</td><td>0.00</td><td>0</td></tr>
+<tr><td>right_only</td><td>5</td><td>5.00</td><td>5.00</td><td>0</td></tr>
+<tr><td>neither</td><td>0</td><td>0.00</td><td>0.00</td><td>0</td></tr>
+</tbody></table></section>
+<section><h2>Coverage by state</h2><table><caption>Coverage by state</caption><thead><tr><th scope="col">Side</th><th scope="col">State</th><th scope="col">Exact length</th><th scope="col">Count</th></tr></thead><tbody>
+<tr><td>left</td><td>uncovered</td><td>1</td><td>1</td></tr>
+<tr><td>left</td><td>absent</td><td>1</td><td>1</td></tr>
+<tr><td>left</td><td>null</td><td>1</td><td>1</td></tr>
+<tr><td>left</td><td>blank</td><td>1</td><td>1</td></tr>
+<tr><td>left</td><td>invalid</td><td>1</td><td>1</td></tr>
+<tr><td>left</td><td>observed</td><td>2</td><td>2</td></tr>
+<tr><td>right</td><td>uncovered</td><td>0</td><td>0</td></tr>
+<tr><td>right</td><td>absent</td><td>0</td><td>0</td></tr>
+<tr><td>right</td><td>null</td><td>0</td><td>0</td></tr>
+<tr><td>right</td><td>blank</td><td>0</td><td>0</td></tr>
+<tr><td>right</td><td>invalid</td><td>0</td><td>0</td></tr>
+<tr><td>right</td><td>observed</td><td>7</td><td>1</td></tr>
+</tbody></table></section>
+<p>Uncovered counts atomic segments; other state counts are supplied interval records.</p>
+<section><h2>Atomic intervals</h2><table><caption>Atomic intervals</caption><thead><tr><th scope="col">Start</th><th scope="col">End</th><th scope="col">Length</th><th scope="col">Left label/state</th><th scope="col">Right label/state</th><th scope="col">Class</th></tr></thead><tbody>
+<tr><td>0</td><td>1</td><td>1</td><td>a / observed</td><td>a / observed</td><td>both_match</td></tr>
+<tr><td>1</td><td>2</td><td>1</td><td>— / absent</td><td>a / observed</td><td>right_only</td></tr>
+<tr><td>2</td><td>3</td><td>1</td><td>— / null</td><td>a / observed</td><td>right_only</td></tr>
+<tr><td>3</td><td>4</td><td>1</td><td>— / blank</td><td>a / observed</td><td>right_only</td></tr>
+<tr><td>4</td><td>5</td><td>1</td><td>— / invalid</td><td>a / observed</td><td>right_only</td></tr>
+<tr><td>5</td><td>6</td><td>1</td><td>a / observed</td><td>a / observed</td><td>both_match</td></tr>
+<tr><td>6</td><td>7</td><td>1</td><td>— / uncovered</td><td>a / observed</td><td>right_only</td></tr>
+</tbody></table></section>
+<section><h2>Declared records</h2><table><caption>Declared records</caption><thead><tr><th scope="col">Side</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">State</th><th scope="col">Raw label (JSON)</th></tr></thead><tbody>
+<tr><td>left</td><td>0</td><td>1</td><td>observed</td><td>&quot;a&quot;</td></tr>
+<tr><td>left</td><td>1</td><td>2</td><td>absent</td><td>null</td></tr>
+<tr><td>left</td><td>2</td><td>3</td><td>null</td><td>null</td></tr>
+<tr><td>left</td><td>3</td><td>4</td><td>blank</td><td>&quot; &quot;</td></tr>
+<tr><td>left</td><td>4</td><td>5</td><td>invalid</td><td>false</td></tr>
+<tr><td>left</td><td>5</td><td>6</td><td>observed</td><td>&quot;a&quot;</td></tr>
+<tr><td>right</td><td>0</td><td>7</td><td>observed</td><td>&quot;a&quot;</td></tr>
+</tbody></table></section>
+<p>Exact JSON remains authoritative. Standalone static report, not installed host or accessibility certification.</p></main></html>
