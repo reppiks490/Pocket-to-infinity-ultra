@@ -1,0 +1,3 @@
+# Abstract rounded-total compatibility
+Given 1–64 independent canonical rounded scalar labels and a displayed total, compute exact feasible sum and exact intersection with the total label's preimage. Per-label precision 0–32, half-even or half-up, open and closed endpoints retained. Compatibility means at least one possible combination exists; it does not recover actual source values or verify a real record. Do not use for dependent constraints, financial, physical, or predictive applications.
+Run `python3 -B rounded_total.py < example.json`; tests `python3 -B -m unittest -v`. Uses own reviewed S01 interval_sum and S02 preimage source.
