@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import json
+import re
 import math
 from pathlib import Path
 import sqlite3
@@ -261,6 +262,10 @@ def registry_search(a):
     # SQLite storage classes are not guaranteed by a declared TEXT affinity.
     # Preserve the result ID while masking malformed metadata instead of
     # emitting binary values or breaking the JSON discovery response.
+    # SQLite LIKE is ASCII-folded literal matching after escaping. The
+    # exact same singleton row values are available here; no extra SQL
+    # projection columns or enlarged raw row budget.
+    query_pattern=re.compile(re.escape(a.query),re.ASCII|re.IGNORECASE) if a.query else None
     wire_bytes = 2  # JSON array braces; count final escaped rows and separators.
     for index, row in enumerate(result):
         invalid = []
@@ -289,6 +294,7 @@ def registry_search(a):
         else:
             basis="literal_metadata_only"
         row["discovery_match_basis"]=basis
+        row["discovery_matched_fields"]=None if rank is None else [key for key in ("name","description","origin") if query_pattern is not None and type(row[key]) is str and query_pattern.search(row[key]) is not None]
         row["nontext_metadata_fields"] = invalid
         row["nul_metadata_fields"] = nul_fields
         wire_bytes += len(json.dumps(row, ensure_ascii=True, allow_nan=False)) + (2 if index else 0)
