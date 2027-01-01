@@ -1,0 +1,17 @@
+{
+  "source_pr": 1009,
+  "source_head": "06bd311913008745e6e84dce5c1576e652836b90",
+  "base_native": "e885e03be1629e7773f13bac4aeaf8be7f508a28",
+  "source_sha256": "1a8299a715387188af86c06cdf663708244abb75c8f47f440d3da463b2f59585",
+  "source_test_sha256": "5fa252e1a2ac51260715a9b6ab9b6889d80acf7250de6782e112325454328766",
+  "reference": {
+    "workloads": 72,
+    "rows": 4608,
+    "complete": 2808,
+    "field_assertions": 46584,
+    "refusals": 7,
+    "scope": "abstract sparse observations; pure evaluator only"
+  },
+  "source_tests": 5,
+  "conclusion": "Pure evaluate only; reuse reviewed v40/v41 affine and display derivatives. Strict gateway scalar-only coordinate inputs (null, bool, number or bounded string); reject arrays and objects. raw_json is canonical serialization of parsed scalar, not original JSON bytes. Standalone parser not qualified. No physical inference or external calls."
+}
