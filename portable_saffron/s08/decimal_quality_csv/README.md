@@ -1,0 +1,2 @@
+# Typed decimal quality CSV
+ASCII JSON cells inside quoted CRLF CSV, 23 ordered columns and 21–148 data rows. Decimal text is literal: trailing zeros, negative signed error numerator, raw Unicode, null, absent and observed zero remain distinct. 4096 encoded characters/cell; explicitly refuse oversized cells. No spreadsheet formula execution or claim of native spreadsheet import. Run `python3 -B decimal_csv.py <example.json >output.csv`; `read_rows` decodes canonical typed cells, not an authoritative receipt or edit validation.
