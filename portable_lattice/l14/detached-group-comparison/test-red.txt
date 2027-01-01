@@ -1,0 +1,31 @@
+F
+======================================================================
+FAIL: test_duplicate_content_is_not_same_ordinal (__main__.Test.test_duplicate_content_is_not_same_ordinal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SOURCE_ROOT>/portable_lattice/l14/detached-group-comparison/test_comparison.py", line 42, in test_duplicate_content_is_not_same_ordinal
+    a=self.check(rows,[0],[4],'equal',[0,2,4],[0,2,4]);self.assertEqual(a['relation'],'disjoint');self.assertFalse(a['matches_expected_relation']);self.assertEqual(a['declaration_counts']['parent_intersection'],3)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l14/detached-group-comparison/test_comparison.py", line 35, in check
+    q=make(rows,l,r,expected,lp,rp);out=self.good(q);a,b=set(l),set(r)
+                                        ^^^^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l14/detached-group-comparison/test_comparison.py", line 31, in good
+    p=call(CLI,q);self.assertEqual((p.returncode,p.stderr),(0,b''));self.assertNotIn(b'synthetic-label',p.stdout);return json.loads(p.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[218 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: c'
+-  b"an't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l14-v3-i-2027"
+-  b"0101/portable_lattice/l14/detached-group-comparison/comparison.py': [Errno 2"
+-  b'] No such file or directory\n')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.405s
+
+FAILED (failures=1)
