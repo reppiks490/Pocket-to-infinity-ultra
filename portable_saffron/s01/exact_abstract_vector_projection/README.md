@@ -1,0 +1,2 @@
+# Exact abstract vector decomposition
+1–32 matching rational coordinates, project supplied vector onto supplied axis with exact coefficient, projected and orthogonal residual coordinates, squared lengths and dot sign/cosine squared. Zero axis undefined; zero vector has no cosine. Ordinary abstract vector math only, no physical direction, sensor, navigation, prediction or trading interpretation. Run python3 -B projection.py <example.json; tests python3 -B -m unittest -v.
