@@ -1,0 +1,2 @@
+# Exact abstract polynomial coefficient multiplication
+`python3 -B polynomial_product.py < example.json`. Two finite ascending-degree arrays of 1–32 rational strings, bounded to 12 digits per component. Returns the full exact formal product coefficients, even trailing zeros, contributing term counts and mathematical degree (null for zero polynomial). No physical signal, filtering, control, forecasting, trading or other domain-specific interpretation. Tests: `python3 -B -m unittest -v`.
