@@ -1,0 +1,1 @@
+Observed paired support only; missing weights never zero, original IDs and points preserved, complete comparison unknown unless all paired, zero totals undefined. Abstract scalar coordinates only. python3 -B sparse_cdf.py < example.json.
