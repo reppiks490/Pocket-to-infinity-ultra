@@ -72,6 +72,12 @@ def cleanup_bridge_process(process):
         raise Refusal("BRIDGE_CLEANUP_UNVERIFIED","Pocket bridge cleanup could not be confirmed within its bounded grace.",4)
 
 
+def close_bridge_selector(selector):
+    try:selector.close()
+    except (OSError,ValueError):
+        raise Refusal("BRIDGE_CLEANUP_UNVERIFIED","Pocket bridge selector cleanup could not be confirmed.",4) from None
+
+
 def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
     """Bound combined process output and elapsed time; never expose stderr."""
     if os.name != "posix":
@@ -90,20 +96,20 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
     except (OSError,ValueError):
         raise Refusal("BRIDGE_UNAVAILABLE", "Pocket bridge pipe selector unavailable.", 4) from None
     if time.monotonic() >= deadline:
-        sel.close()
+        close_bridge_selector(sel)
         raise Refusal("DEADLINE_EXCEEDED", "Pocket bridge timed out before process launch.", 124)
     try:
         process = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.PIPE,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    start_new_session=True)
     except (OSError,ValueError):
-        sel.close()
+        close_bridge_selector(sel)
         raise Refusal("BRIDGE_UNAVAILABLE", "Pocket bridge process could not start.", 4) from None
     except BaseException:
-        sel.close()
+        close_bridge_selector(sel)
         raise
     p=process
-    with sel:
+    try:
         try:
             for stream, event, name in ((p.stdout, selectors.EVENT_READ, "stdout"),
                                          (p.stderr, selectors.EVENT_READ, "stderr"),
@@ -170,6 +176,8 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
             # wait even after a failed signal/reap. The grace is separate
             # from the request completion deadline; refusal is not cleanup proof.
             cleanup_bridge_process(p)
+    finally:
+        close_bridge_selector(sel)
 
 
 _BRIDGE_STRING_MARK = re.compile(r'["\\]')
