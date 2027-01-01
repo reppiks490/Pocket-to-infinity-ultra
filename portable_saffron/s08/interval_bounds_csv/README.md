@@ -1,0 +1,2 @@
+# Typed abstract interval CSV
+16 columns, 18 summary rows and 1–64 data records. Canonical JSON values inside UTF-8 CRLF CSV, explicit left/right states, exact bounds, outer/inner grid and counts, structured detail with expansions. Missing/unavailable/undefined remain null, not zero. 4096 encoded ASCII chars per cell, no truncation or automatic spreadsheet conversion. read_rows validates canonical shape and types, not numeric truth. Regenerate from original input to verify truth. Run `python3 -B interval_csv.py < example.json`, `python3 -B -m unittest -v`.
