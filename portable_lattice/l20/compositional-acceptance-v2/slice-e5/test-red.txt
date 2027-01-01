@@ -1,0 +1,31 @@
+F
+======================================================================
+FAIL: test_equal_marginals_distinct_pairing (__main__.Test.test_equal_marginals_distinct_pairing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SOURCE_ROOT>/portable_lattice/l20/compositional-acceptance-v2/slice-e5/test_slice_e5.py", line 46, in test_equal_marginals_distinct_pairing
+    a=self.check(['OM','MO']);b=self.check(['OO','MM']);self.assertEqual(a['paired']['discordance_rate'],'1');self.assertEqual(b['paired']['discordance_rate'],'0');self.assertEqual(a['paired']['signed_difference'],b['paired']['signed_difference'])
+      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l20/compositional-acceptance-v2/slice-e5/test_slice_e5.py", line 39, in check
+    r=self.good(make(tr,indices));self.assertEqual(r['actual_families'],['L12','L06'])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l20/compositional-acceptance-v2/slice-e5/test_slice_e5.py", line 35, in good
+    p=call(CLI,q);self.assertEqual((p.returncode,p.stderr),(0,b''));self.assertNotIn(b'synthetic-hidden-',p.stdout);return json.loads(p.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[228 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: c'
+-  b"an't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-e5-202"
+-  b"70101/portable_lattice/l20/compositional-acceptance-v2/slice-e5/slice_e5.py'"
+-  b': [Errno 2] No such file or directory\n')
+
+----------------------------------------------------------------------
+Ran 1 test in 1.304s
+
+FAILED (failures=1)
