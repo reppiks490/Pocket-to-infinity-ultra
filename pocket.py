@@ -2,6 +2,8 @@
 """Pocket ULTRA. Read-only catalog, approved smoke entrypoints and first-party offline calculations."""
 import argparse
 import hashlib
+import heapq
+from itertools import islice
 from collections import Counter
 import json
 import re
@@ -156,14 +158,15 @@ def inventory():
     return result
 
 
-def local_rows(query="", kind=None):
+def local_rows(query="", kind=None, *, limit=None):
+    if limit is not None and (type(limit) is not int or not 1<=limit<=500):
+        raise Refusal("INVALID_LIMIT","Use a limit of 1 to 500.")
     if kind not in (None, "local"):
         return []
     folded = query.casefold()
     # Repetition cannot change conjunction eligibility or token tiers.
     # Preserve the full folded phrase for the existing exact/prefix rules.
     words = list(dict.fromkeys(folded.split()))
-    matches = []
     manifest=core.manifest();tools=manifest.get("tools") if type(manifest) is dict else None
     # The manifest file-pin digest does not authenticate titles/descriptor
     # labels. Validate shape and bind the exact discovery projection separately.
@@ -185,30 +188,36 @@ def local_rows(query="", kind=None):
         source=source if type(source) is str and re.fullmatch(r"[a-f0-9]{64}",source) else None
     except (ValueError,TypeError,UnicodeError):
         raise Refusal("COMPONENT_INVALID","Offline discovery descriptor inventory is malformed or oversized.",4) from None
-    for t in descriptors:
-        ident = t["id"].casefold()
-        title = t["title"].casefold()
-        haystack = ident + " " + title
-        if all(w in haystack for w in words):
-            # Preserve the established token eligibility and blank browse
-            # order. Ranked discovery must not depend on manifest ordering.
-            if t["id"] == query: rank = 0
-            elif ident == folded: rank = 1
-            elif ident.startswith(folded): rank = 2
-            elif folded in ident: rank = 3
-            elif all(w in ident for w in words): rank = 4
-            elif any(w in ident for w in words): rank = 5
-            else: rank = 6
-            matches.append((rank, {"name": t["id"], "kind": "local", "description": t["title"],
-                            "origin": "ultra_offline", "permission": "local_compute",
-                            "discovery_matched_fields":[k for k,value in (("name",ident),("description",title)) if words and any(w in value for w in words)],
-                            "local_discovery_rank":rank if words else None,
-                            "local_discovery_basis":("exact_descriptor_id","casefold_exact_descriptor_id","descriptor_id_prefix","descriptor_id_infix","all_id_tokens","mixed_id_title_tokens","title_only_tokens")[rank] if words else "browse",
-                            "descriptor_snapshot_sha256":snapshot,"source_file_manifest_sha256":source,
-                            "selection_authority_verified":False,"runtime_verified":False}))
+    def ranked():
+        for t in descriptors:
+            ident=t["id"].casefold()
+            title=t["title"].casefold()
+            haystack=ident+" "+title
+            if all(w in haystack for w in words):
+                if t["id"]==query:rank=0
+                elif ident==folded:rank=1
+                elif ident.startswith(folded):rank=2
+                elif folded in ident:rank=3
+                elif all(w in ident for w in words):rank=4
+                elif any(w in ident for w in words):rank=5
+                else:rank=6
+                yield rank,t,ident,title
+    # Validate and hash the ENTIRE descriptor inventory above; bound only
+    # ranked candidates and expensive result dictionaries. Blank browsing
+    # preserves manifest order; all other ranks keep exact tie ordering.
+    key=lambda item:(item[0],item[1]["id"])
     if words:
-        matches.sort(key=lambda match: (match[0], match[1]["name"]))
-    return [row for _, row in matches]
+        selected=sorted(ranked(),key=key) if limit is None else heapq.nsmallest(limit,ranked(),key=key)
+    else:
+        selected=ranked() if limit is None else islice(ranked(),limit)
+    return [{"name":t["id"],"kind":"local","description":t["title"],
+             "origin":"ultra_offline","permission":"local_compute",
+             "discovery_matched_fields":[k for k,value in (("name",ident),("description",title)) if words and any(w in value for w in words)],
+             "local_discovery_rank":rank if words else None,
+             "local_discovery_basis":("exact_descriptor_id","casefold_exact_descriptor_id","descriptor_id_prefix","descriptor_id_infix","all_id_tokens","mixed_id_title_tokens","title_only_tokens")[rank] if words else "browse",
+             "descriptor_snapshot_sha256":snapshot,"source_file_manifest_sha256":source,
+             "selection_authority_verified":False,"runtime_verified":False}
+            for rank,t,ident,title in selected]
 
 
 def search_output(selected):
@@ -559,7 +568,7 @@ def main():
         if catalog_info is not None and not stat.S_ISREG(catalog_info.st_mode):
             raise Refusal("CATALOG_UNAVAILABLE","Catalog path is not a regular file.",4)
         legacy = registry_search(a) if catalog_info is not None else []
-        found = local_rows(a.query, a.kind)
+        found = local_rows(a.query, a.kind, limit=a.limit)
         if not legacy or a.query.casefold().startswith("ultra."):
             return search_output((found + legacy)[:a.limit])
         if not a.query.strip():
@@ -569,17 +578,17 @@ def main():
         # candidates starve a direct first-party descriptor-name hit.
         legacy_name=[row for row in legacy if type(row.get("discovery_rank")) is int and row["discovery_rank"]<=7]
         legacy_other=[row for row in legacy if not (type(row.get("discovery_rank")) is int and row["discovery_rank"]<=7)]
-        words=a.query.casefold().split()
+        words=list(dict.fromkeys(a.query.casefold().split()))
         local_name=[row for row in found if all(w in row["name"].casefold() for w in words)]
         local_other=[row for row in found if not all(w in row["name"].casefold() for w in words)]
         return search_output((legacy_name+local_name+legacy_other+local_other)[:a.limit])
     if a.cmd == "routes":
         if a.query.startswith("ultra.") or not (APP / "MCPLaunch.py").is_file():
-            return output(local_rows(a.query)[:a.limit])
+            return output(local_rows(a.query, limit=a.limit))
         return output(mcp_call("pocket_execution_routes", {"query": a.query, "limit": a.limit}))
     if a.cmd == "routes-list":
         if not DB.is_file() or a.kind == "local":
-            return output(local_rows(kind=a.kind)[:a.limit] if not a.invocable or core.node_runtime() else [])
+            return output(local_rows(kind=a.kind, limit=a.limit) if not a.invocable or core.node_runtime() else [])
         sql = "SELECT idx,kind,name,invoke_status,installed_path,blocker FROM invoke_registry WHERE 1=1"
         args = []
         if a.invocable:
