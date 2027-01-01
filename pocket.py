@@ -416,6 +416,13 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
         raise Refusal("BRIDGE_UNAVAILABLE", "Restore the reviewed body for original routes.", 4)
     args = core.read_json(arguments, parse_float=finite_bridge_argument_decimal, parse_int=finite_bridge_argument_integer) if arguments is not None else {}
     result = mcp_call("pocket_execute", {"route": route, "arguments": args, "mode": "execute" if run else "plan"})
+    # Known successful receipt states are mode-specific. A verified plan
+    # is not execution evidence, and an execution-shaped reply to plan is
+    # contradictory evidence; no claim about actual dispatch follows.
+    if isinstance(result,dict):
+        reported=result.get("status")
+        if (run and reported in ("PLANNED","SHAPE_CHECKED")) or (not run and reported=="EXECUTED"):
+            raise Refusal("BRIDGE_MODE_MISMATCH", "Bridge receipt contradicts requested mode.", 3)
     # Keep the existing legacy UNBOUND refusal and recognize the reviewed
     # offline host's other explicit non-success outcomes as failures too.
     # Unknown data labels and status-less legacy JSON retain their shape.
