@@ -1,0 +1,2 @@
+# Sparse paired vector projection
+Per-coordinate vector and axis observations have independent typed state and raw JSON. Compute only the observed paired subspace; absent, null, blank and invalid never imputed. Full-vector result unknown unless all paired. Zero observed axis yields undefined projection, no pairs yields unknown. Exact and display values and reconstruction drift remain separate. Abstract math only. Run python3 -B sparse_projection.py <example.json; tests python3 -B -m unittest -v.
