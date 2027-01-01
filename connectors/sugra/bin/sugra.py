@@ -315,6 +315,17 @@ def fetch(path, auth):
             print(json.dumps({"error_code":"REQUEST_CHANGED"}))
             sys.exit(1)
     opening_transport = False
+    observed_error = None
+    observed_error_response = None
+    def check_response_identity(response):
+        nonlocal observed_error, observed_error_response
+        try:
+            verify_response_identity(response, BASE + path)
+        except ResponseRefused as e:
+            if e.status is not None:
+                observed_error = (e,e.code,e.status)
+                observed_error_response = response
+            raise
     try:
         # Publish only after successful context cleanup; an adapter's own exit
         # must never become a raw command diagnostic or a second receipt.
@@ -328,7 +339,7 @@ def fetch(path, auth):
             # object cannot bind its metadata to the opened transport.
             if r is not response:
                 raise ResponseRefused("INVALID_RESPONSE")
-            verify_response_identity(r, BASE + path)
+            check_response_identity(r)
             media_type = declared_content_type(r)
             encoding = declared_content_encoding(r)
             transfer_encoding = declared_transfer_encoding(r)
@@ -346,7 +357,7 @@ def fetch(path, auth):
             if length == 0:
                 raise ResponseRefused("EMPTY_RESPONSE")
             candidate = encode_response(read_json_response(r))
-            verify_response_identity(r, BASE + path)
+            check_response_identity(r)
             if (declared_content_type(r) != media_type
                     or declared_content_encoding(r) != encoding
                     or declared_transfer_encoding(r) != transfer_encoding):
@@ -406,7 +417,19 @@ def fetch(path, auth):
     except ResponseRefused as e:
         receipt = {"error_code": e.code}
         if e.status is not None:
-            receipt["http_status"] = e.status
+            # Only an actual identity check can establish a status. Rebind
+            # the same refusal after the context manager has closed; an
+            # adapter/cleanup exception or status mutation is not evidence.
+            stable=False
+            if (observed_error is not None and e is observed_error[0]
+                    and (e.code,e.status)==observed_error[1:]):
+                try:
+                    verify_response_identity(observed_error_response, BASE + path)
+                except ResponseRefused as after:
+                    stable=(after.code,after.status)==observed_error[1:]
+                except (Exception,SystemExit):pass
+            if stable:receipt["http_status"] = e.status
+            else:receipt={"error_code":"INVALID_RESPONSE"}
         print(json.dumps(receipt))
         sys.exit(1)
     except RedirectRefused:
