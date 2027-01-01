@@ -1,0 +1,3 @@
+# Sparse path segment coverage
+
+`python3 -B -m unittest -v` then `python3 -B path_coverage.py < example.json`. Coordinate/vertex/segment denominators; missing, null, blank, invalid and observed zero separated. Sum only valid adjacent measured segments, never bridge missing vertices; complete length null unless all declared segments measured. Zero-edge refusal retained explicitly. Example 2/4 measured segments and exact known length 10, no complete length. Four methods after red four errors; three schema refusals, partial and closed complete checks. Pin exact length source #751. Abstract planar design only.
