@@ -111,3 +111,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v32 — typed abstract polynomial coverage CSV
 97 fixed local methods; 96 prior descriptors exact. Source PR824 and independent review PR876; literal UTF-8/CRLF ledger, typed unknowns and known subset distinguished. 596 positive and 527 refusal checks across 32 suites; 66 source tests. No spreadsheet formula execution, inference, external host activation or public deployment.
+
+## Native v33 — exact aligned abstract category comparisons
+98 fixed local methods; 97 prior descriptors exact. Source PR853 and independent review PR894, exact count and normalized share differences, raw mass overlap and Jaccard, up to 128 explicitly supplied categories, no missing assumed zero. 608 positive and 545 refusal checks across 33 suites; 71 source tests. No personal classification, inference, external host activation or public deployment.

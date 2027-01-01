@@ -4,6 +4,7 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys, math
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "histogram_compare.py": "e817bde2c76c66db2fb5ba19a75e706ddcccbe92f2d0ae731886e3be338a2d02",
  "poly_csv.py": "bfa1a41b2820c7fa3d83e8364ce2bdd9e702ba9d8e7b72ad2d10fd50324363f5",
  "poly_coverage.py": "90f6215a4d794590878a23f41a0f6ab8e41e26e7cc3b7192026ff9d40030fd5b",
  "poly_round.py": "6e95a102c22605d4aee54d88d2ac79af37e7b0a94ac626a5981deeccdc307c20",
@@ -119,6 +120,7 @@ from poly_interp import interpolate as abstract_interp
 from poly_round import report as poly_display
 from poly_coverage import audit as poly_sparse
 from poly_csv import export as poly_csv_export
+from histogram_compare import compare as histogram_compare
 from score_csv import export as component_csv_export,verify as component_csv_verify
 from score_round import evaluate as score_evaluate
 from score_coverage import audit as score_audit
@@ -218,6 +220,8 @@ def abstract_polynomial_coverage(a):
    if type(v) is int and abs(v)>9007199254740991:raise ValueError("Point integer exceeds exact bound")
    if type(v) is float and not math.isfinite(v):raise ValueError("Point number must be finite")
  return bounded_coverage_result(poly_sparse(a))
+def abstract_category_count_compare(a):
+ return bounded_coverage_result(histogram_compare(a))
 def abstract_polynomial_csv(a):
  abstract_polynomial_coverage(a)
  out=poly_csv_export(a);raw=out.encode("utf8")
@@ -514,6 +518,7 @@ OPS={
  "math.abstract_polynomial_display":(abstract_polynomial_display,"Exact decimal display and signed residual of supplied abstract polynomial interpolation values; no extrapolation, forecasts or physical-model accuracy claim.",obj({"data":obj({"points":array(obj({"x":{"type":"string","maxLength":50},"y":{"type":"string","maxLength":50}}),2,12),"queries":array({"type":"string","maxLength":50},0,64)}),"digits":{"type":"integer","minimum":0,"maximum":18},"mode":{"type":"string","enum":["half_even","half_up"]},"tolerance":{"type":"string","maxLength":50}})),
  "math.abstract_polynomial_coverage":(abstract_polynomial_coverage,"Audit supplied sparse abstract rational nodes with typed unknowns. Known subset is separate; full polynomial stays null when incomplete. No prediction or extrapolation.",obj({"points":array(study_obj({"x":{"type":["string","number","boolean","null"],"maxLength":128},"y":{"type":["string","number","boolean","null"],"maxLength":128}},("x","y")),2,12),"queries":array({"type":"string","maxLength":50},0,64)})),
  "data.abstract_polynomial_coverage_csv":(abstract_polynomial_csv,"Export literal CSV of supplied sparse abstract nodes, typed states and known-subset queries; no formula execution.",obj({"points":array(study_obj({"x":{"type":["string","number","boolean","null"],"maxLength":128},"y":{"type":["string","number","boolean","null"],"maxLength":128}},("x","y")),2,12),"queries":array({"type":"string","maxLength":50},0,64)})),
+ "math.abstract_category_count_compare":(abstract_category_count_compare,"Compare complete aligned abstract count tables; exact raw overlap, Jaccard and normalized share differences; no inference.",obj({"categories":array({"type":"string","maxLength":32},1,128),"left":{"type":"object","maxProperties":128,"additionalProperties":{"type":"string","maxLength":24}},"right":{"type":"object","maxProperties":128,"additionalProperties":{"type":"string","maxLength":24}}})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -546,7 +551,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"32.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"33.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
