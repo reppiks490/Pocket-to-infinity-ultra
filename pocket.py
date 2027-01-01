@@ -28,7 +28,13 @@ def catalog_identity_valid(value):
                and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value))
 
 
-def rows(sql, args=(), *, required_tables=()):
+SEARCH_RESULT_BYTES = 1024 * 1024
+SEARCH_SQLITE_CELL_BYTES = 4 * 1024 * 1024
+SEARCH_VM_INTERVAL = 1000
+SEARCH_VM_CALLBACKS = 50_000
+
+
+def rows(sql, args=(), *, required_tables=(), search_budget=False):
     if not DB.is_file() or DB.resolve() != DB:
         raise Refusal("CATALOG_UNAVAILABLE", "Restore the verified body for registry records. Offline ULTRA tools remain available.", 4)
     with_db = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True, timeout=5)
@@ -36,12 +42,29 @@ def rows(sql, args=(), *, required_tables=()):
     try:
         with_db.execute("PRAGMA trusted_schema=OFF")
         with_db.execute("PRAGMA query_only=ON")
+        if search_budget:
+            with_db.execute("PRAGMA temp_store=MEMORY")
+            with_db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, SEARCH_SQLITE_CELL_BYTES)
+            steps = iter(range(SEARCH_VM_CALLBACKS))
+            with_db.set_progress_handler(lambda: next(steps, None) is None, SEARCH_VM_INTERVAL)
         if required_tables:
             with_db.execute("BEGIN")
             kinds = dict(with_db.execute("SELECT name,type FROM pragma_table_list WHERE schema='main'"))
             if any(kinds.get(table) != "table" for table in required_tables):
                 raise sqlite3.DatabaseError("Required ordinary table missing")
         with_db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
+        if search_budget:
+            result = []
+            size = 0
+            for raw in with_db.execute(sql, args):
+                row = dict(raw)
+                size += sum(len(v.encode("utf-8")) if isinstance(v, str)
+                            else len(v) if isinstance(v, bytes) else 32
+                            for v in row.values())
+                if size > SEARCH_RESULT_BYTES:
+                    raise sqlite3.DatabaseError("Search candidate byte budget exceeded")
+                result.append(row)
+            return result
         return [dict(r) for r in with_db.execute(sql, args)]
     finally:
         with_db.close()
@@ -220,7 +243,7 @@ def registry_search(a):
              LEFT JOIN f ON f.idx=r.idx LEFT JOIN i ON i.idx=r.idx
              ORDER BY s.rank,s.idx"""
     try:
-        result = rows(sql, [*args, a.limit], required_tables=("records", "invoke_registry", "ref_install"))
+        result = rows(sql, [*args, a.limit], required_tables=("records", "invoke_registry", "ref_install"), search_budget=True)
     except (sqlite3.Error, UnicodeError):
         # A malformed TEXT value or failed query cannot establish a clean
         # discovery result. Do not echo catalog bytes or partial results.
