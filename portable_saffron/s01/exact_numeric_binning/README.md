@@ -1,0 +1,2 @@
+# Exact explicit numeric bins
+Supply 2–65 strictly increasing rational edge strings and 1–64 ordinary abstract rational values. Intervals are left-closed/right-open, except final upper edge inclusive. Below/above remain separate; counts never discard them silently. Exact fractional arithmetic, no floating point or population inference. Run `python3 -B binning.py < example.json` and `python3 -B -m unittest -v`. No native host.
