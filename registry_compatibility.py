@@ -29,6 +29,7 @@ def compare_compatibility(files, *, require_complete_metadata=False):
     route_stages=[]
     reference_stages=[]
     reference_metadata_stages=[]
+    structural_counts=[]
     route_rows=0
     reference_rows=0
     reference_metadata_rows=0
@@ -46,6 +47,7 @@ def compare_compatibility(files, *, require_complete_metadata=False):
             # Missing legacy tables, invalid structure or an exceeded scan
             # budget are not permissions and cannot produce a passing stage.
             review=True
+            structural_counts.append(None)
             route_stages.append(("STRUCTURE_UNVERIFIED",None))
             reference_stages.append(("STRUCTURE_UNVERIFIED",None))
             reference_metadata_stages.append(("STRUCTURE_UNVERIFIED",None))
@@ -53,6 +55,9 @@ def compare_compatibility(files, *, require_complete_metadata=False):
             structure.require(result["snapshot_sha256"]==receipt["sha256"] and
                               result["snapshot_bytes"]==receipt["bytes"],
                               "history and structural snapshots disagree")
+            structural_counts.append(result["tables"])
+            structure.require(result["tables"]["records"]["rows"]==receipt["records"],
+                              "history and structural record counts disagree")
             stage["structural_status"]=result["status"]
             stage["schema_sha256"]=result["catalog_schema"]["sha256"]
             stage["ambiguous_name_resolution"]=any(result["name_resolution"].values())
@@ -104,6 +109,24 @@ def compare_compatibility(files, *, require_complete_metadata=False):
     review |= bool(reference_history["status"]=="REVIEW" or reference_history["invalid_or_refused_stages"])
     reference_metadata_history=route.compare_reference_metadata(reference_metadata_stages)
     review |= bool(reference_metadata_history["status"]=="REVIEW" or reference_metadata_history["invalid_or_refused_stages"])
+    # Each independently observed projection must reconcile with the exact
+    # structural receipt. In particular same-cardinality reference sets can
+    # still disagree. Unobserved legacy fields are not empty observations.
+    for counts,metadata,membership,reference in zip(structural_counts,route_stages,
+                                                       reference_stages,reference_metadata_stages):
+        if counts is None:continue
+        if metadata[0]=="OBSERVED":
+            structure.require(len(metadata[1])==counts["invoke_registry"]["rows"],
+                              "route metadata count disagrees with structural receipt")
+        if membership[0]=="OBSERVED" and reference[0]=="OBSERVED":
+            structure.require(membership[1]==reference[1].keys(),
+                              "reference membership and metadata disagree")
+        if membership[0]=="OBSERVED":
+            structure.require(len(membership[1])==counts["ref_install"]["rows"],
+                              "reference membership count disagrees with structural receipt")
+        if reference[0]=="OBSERVED":
+            structure.require(len(reference[1])==counts["ref_install"]["rows"],
+                              "reference metadata count disagrees with structural receipt")
     # Preserve legacy structural passes without treating missing optional
     # columns as observed metadata. A strict consumer can demand full stage
     # coverage; even a fully observed result can still require review.

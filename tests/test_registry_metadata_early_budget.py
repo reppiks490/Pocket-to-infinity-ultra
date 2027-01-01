@@ -1,5 +1,6 @@
 """Combined compatibility stops at aggregate metadata cap before later reads."""
-import unittest
+import unittest, sqlite3
+from contextlib import closing
 from unittest.mock import patch
 import registry_compatibility as m
 import test_registry_compatibility as fixtures
@@ -22,7 +23,10 @@ class MetadataEarlyBudget(unittest.TestCase):
         with patch.object(m.route,"MAX_HISTORY_ROWS",3),patch.object(m.route,"read_reference_membership",return_value=("OBSERVED",{1,2})) as read:
             with self.assertRaises(m.structure.AuditRefusal):m.compare_compatibility(paths)
             self.assertEqual(read.call_count,2)
-        with patch.object(m.route,"MAX_HISTORY_ROWS",3),patch.object(m.route,"read_reference_membership",return_value=("OBSERVED",{1})) as read:
+        # The exact-budget positive must observe a real row in each copy.
+        for path in paths:
+            with closing(sqlite3.connect(path)) as db,db:db.execute("INSERT INTO ref_install VALUES(1)")
+        with patch.object(m.route,"MAX_HISTORY_ROWS",3),patch.object(m.route,"read_reference_membership",wraps=m.route.read_reference_membership) as read:
             r=m.compare_compatibility(paths)
             self.assertEqual(read.call_count,3)
             self.assertEqual(r["reference_membership_history"]["status"],"OBSERVED_MEMBERSHIP_UNCHANGED")
