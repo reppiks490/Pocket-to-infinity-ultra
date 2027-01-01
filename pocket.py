@@ -63,6 +63,9 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
         sel = selectors.DefaultSelector()
     except OSError:
         raise Refusal("BRIDGE_UNAVAILABLE", "Pocket bridge pipe selector unavailable.", 4) from None
+    if time.monotonic() >= deadline:
+        sel.close()
+        raise Refusal("DEADLINE_EXCEEDED", "Pocket bridge timed out before process launch.", 124)
     try:
         process = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.PIPE,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
