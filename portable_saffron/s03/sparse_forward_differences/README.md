@@ -1,0 +1,2 @@
+# Sparse exact forward-difference coverage
+Indexed records with unique ASCII IDs and optional rational value. Missing/invalid source values remain distinct, and any difference window with an unavailable source is unavailable. No skip/bridge/extrapolate. Exact and two rounding paths only for observed windows. Per-order denominator, known counts, difference count and window endpoints. Abstract data only. Run python3 -B sparse_diff.py <example.json; tests python3 -B -m unittest -v.
