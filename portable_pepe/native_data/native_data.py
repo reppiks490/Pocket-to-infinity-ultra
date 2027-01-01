@@ -1,9 +1,10 @@
 """Eighty-seven local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
-import argparse, base64, hashlib, json, pathlib, sys
+import argparse, base64, hashlib, json, pathlib, sys, math
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "poly_coverage.py": "90f6215a4d794590878a23f41a0f6ab8e41e26e7cc3b7192026ff9d40030fd5b",
  "poly_round.py": "6e95a102c22605d4aee54d88d2ac79af37e7b0a94ac626a5981deeccdc307c20",
  "interval_round.py": "42507c920ce5e1802a915357a3dec47524159f6d99830f4d995af3603b38befd",
  "poly_interp.py": "db94100a897655e112e5c5b96168de777d1b228fa87fdab2ef1e2d964a2e99bf",
@@ -115,6 +116,7 @@ from material_batch import audit as craft_batch_audit
 from material_csv import export as craft_csv_export, verify as craft_csv_verify
 from poly_interp import interpolate as abstract_interp
 from poly_round import report as poly_display
+from poly_coverage import audit as poly_sparse
 from score_csv import export as component_csv_export,verify as component_csv_verify
 from score_round import evaluate as score_evaluate
 from score_coverage import audit as score_audit
@@ -204,6 +206,16 @@ from direct_adapters import rational_influence as rational_inf_eval, capacity_wo
 def bounded_coverage_result(r):
  if len(emit(r).encode("utf8"))>524288:raise ValueError("Coverage result exceeds 512 KiB encoded JSON bound")
  return r
+def abstract_polynomial_coverage(a):
+ if type(a) is not dict or type(a.get("points")) is not list:raise ValueError("Point schema")
+ for row in a["points"]:
+  if type(row) is not dict:raise ValueError("Point schema")
+  for v in row.values():
+   if v is not None and type(v) not in (str,int,bool,float):raise ValueError("Point values must be bounded scalars")
+   if type(v) is str and len(v)>128:raise ValueError("Point text exceeds limit")
+   if type(v) is int and abs(v)>9007199254740991:raise ValueError("Point integer exceeds exact bound")
+   if type(v) is float and not math.isfinite(v):raise ValueError("Point number must be finite")
+ return bounded_coverage_result(poly_sparse(a))
 def abstract_polynomial_display(a):
  return bounded_coverage_result(poly_display(a))
 def abstract_polynomial_interpolation(a):
@@ -493,6 +505,7 @@ OPS={
  "data.ordinary_craft_pack_coverage_csv":(ordinary_craft_csv,"Export bounded inert UTF-8 CRLF CSV of supplied ordinary craft stock coverage; raw values remain literal typed JSON, no purchases or spreadsheet import.",obj({"batches":{"type":"integer","minimum":0,"maximum":100000},"items":array(obj({"id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},"unit":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},"per_batch":{"type":"string","maxLength":61},"pack_size":{"type":"string","maxLength":61}}),0,500),"stock":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},"unit":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},"available":{}},("available",)),0,500)})),
  "math.abstract_polynomial_interpolation":(abstract_polynomial_interpolation,"Exact Newton polynomial interpolation of 2 to 12 supplied abstract rational nodes; queries outside declared interval return null. No forecasting, physical models or causal claims.",obj({"points":array(obj({"x":{"type":"string","maxLength":50},"y":{"type":"string","maxLength":50}}),2,12),"queries":array({"type":"string","maxLength":50},0,64)})),
  "math.abstract_polynomial_display":(abstract_polynomial_display,"Exact decimal display and signed residual of supplied abstract polynomial interpolation values; no extrapolation, forecasts or physical-model accuracy claim.",obj({"data":obj({"points":array(obj({"x":{"type":"string","maxLength":50},"y":{"type":"string","maxLength":50}}),2,12),"queries":array({"type":"string","maxLength":50},0,64)}),"digits":{"type":"integer","minimum":0,"maximum":18},"mode":{"type":"string","enum":["half_even","half_up"]},"tolerance":{"type":"string","maxLength":50}})),
+ "math.abstract_polynomial_coverage":(abstract_polynomial_coverage,"Audit supplied sparse abstract rational nodes with typed unknowns. Known subset is separate; full polynomial stays null when incomplete. No prediction or extrapolation.",obj({"points":array(study_obj({"x":{"type":["string","number","boolean","null"],"maxLength":128},"y":{"type":["string","number","boolean","null"],"maxLength":128}},("x","y")),2,12),"queries":array({"type":"string","maxLength":50},0,64)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -525,7 +538,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"30.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"31.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
