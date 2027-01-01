@@ -165,3 +165,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v50 — exact interval sum and abstract piecewise-linear equality
 116 fixed local methods; all 114 prior descriptors preserved. Independent open/closed interval sums and target membership, plus exact point and plateau equality sets of supplied scalar nodes. Candidate PRs #1132/#1114, reviews #1206/#1234, clean baseline #1212. All 50 transport suites and 157 source tests passed, 814 positive and 873 expected refusals. No inferred actual values, external host activation, installation or deployment.
+
+## Native v51 — exact abstract scalar CDF distance
+117 fixed local methods; all 116 previous descriptors preserved. Exact CDF area and maximum cumulative difference from supplied ordered abstract scalars and nonnegative weights, explicitly undefined on zero totals. Candidate #1096, review #1251, clean baseline #1258. All 51 transport suites and 162 source tests passed; 824 positive calls and 889 expected refusals. No predictive inference, external providers, installation or deployment.
