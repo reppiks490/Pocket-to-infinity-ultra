@@ -1,0 +1,2 @@
+# Sparse abstract mass table
+`python3 -B sparse_mass.py < example.json`. Explicit declared row and column labels; absent/null/blank/invalid/observed including zero. Known subtotals are distinct from complete row/column/full-table totals. Product-of-marginals reference available only when every declared cell is observed and total positive; complete-zero and incomplete differ. All literal values and mass displays retained; no inference or imputation. Synthetic abstract labels only, no personal profile or consequential use. `python3 -B -m unittest -v`.
