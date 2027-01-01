@@ -13,7 +13,7 @@ def call(name,a,mode,refused=False):
         assert r.returncode==0,r.stderr;return json.loads(r.stdout)
     q=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}},{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":name,"arguments":a}}]
     r=subprocess.run(BASE+["mcp"],input="".join(json.dumps(x,ensure_ascii=False)+"\n" for x in q),text=True,capture_output=True,timeout=15,check=True)
-    i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="31.0.0"
+    i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="32.0.0"
     if refused:assert z["error"]["code"]==-32602;return
     return json.loads(z["result"]["content"][0]["text"])
 def coverage(seq):
@@ -59,4 +59,4 @@ for mode in ("cli","stdio"):
         call(name,bad,mode,True);negative+=1
     results.append(local)
 assert results[0]==results[1]
-print(json.dumps({"fixed_methods":96,"new_methods":3,"positive_transport_calls":positive,"refusals":negative,"exact_cli_stdio_parity":True,"real_coverage_composition":True,"large_csv_bytes":260883}))
+print(json.dumps({"fixed_methods":97,"new_methods":3,"positive_transport_calls":positive,"refusals":negative,"exact_cli_stdio_parity":True,"real_coverage_composition":True,"large_csv_bytes":260883}))

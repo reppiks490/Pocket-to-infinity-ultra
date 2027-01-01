@@ -108,3 +108,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v31 — sparse abstract polynomial node coverage
 96 fixed local methods; all 95 prior descriptors preserved exactly. Reviewed standard-library sparse node audit with declared denominator and explicit missing/invalid/observed states. Known subset stays separate from unknown full result; duplicate observed x prevents both. Bounded scalar types, text, exact integers and encoded result. Source PR821 and independent review PR860; 584 positive and 509 refusal checks; 62 source tests. No extrapolation, forecasts or physical-model claims; public v74 separate.
+
+## Native v32 — typed abstract polynomial coverage CSV
+97 fixed local methods; 96 prior descriptors exact. Source PR824 and independent review PR876; literal UTF-8/CRLF ledger, typed unknowns and known subset distinguished. 596 positive and 527 refusal checks across 32 suites; 66 source tests. No spreadsheet formula execution, inference, external host activation or public deployment.
