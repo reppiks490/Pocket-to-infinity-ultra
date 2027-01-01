@@ -394,10 +394,18 @@ def verify_archive_tree(root,ledger,expected,observations=None,expected_observat
                     try:remaining.execute("INSERT INTO observations VALUES (?,?)",(str(path),json.dumps(identity)))
                     except sqlite3.IntegrityError:raise Refusal("duplicate archive tree observation") from None
                 require(n==expected_observations,"archive tree observation count mismatch")
-            def visit(path,depth):
+            # Retain full traversal observations until ALL sibling walks
+            # finish. An earlier subtree can change while scanning a later
+            # sibling without modifying the root or later directory.
+            remaining.execute("CREATE TABLE final_seen(path TEXT PRIMARY KEY,kind TEXT NOT NULL,identity TEXT NOT NULL) WITHOUT ROWID")
+            def remember(path,kind,info):
+                remaining.execute("INSERT INTO final_seen VALUES (?,?,?)",
+                                  (str(path.relative_to(root)),kind,json.dumps(info)))
+            def visit(path,depth,expected_state=None):
                 nonlocal observed
                 require(depth<=128 and path.resolve(strict=True)==path,"archive tree directory changed")
                 before=stage_observation(path.lstat())
+                require(expected_state is None or before==expected_state,"archive tree directory changed before traversal")
                 with os.scandir(path) as entries:
                     for entry in entries:
                         observed+=1;require(observed<=expected,"archive tree contains additional paths")
@@ -412,12 +420,24 @@ def verify_archive_tree(root,ledger,expected,observations=None,expected_observat
                             require(observed_identity is not None and json.loads(observed_identity[0])==list(stage_observation(st)),"archive tree payload or link observation changed")
                             remaining.execute("DELETE FROM observations WHERE path=?",(rel,))
                         remaining.execute("DELETE FROM paths WHERE path=?",(rel,))
-                        if kind=="directory":visit(item,depth+1)
+                        if kind=="directory":visit(item,depth+1,stage_observation(st))
+                        else:remember(item,kind,stage_observation(st))
                 require(stage_observation(path.lstat())==before,"archive tree directory changed during traversal")
+                remember(path,"directory",before)
             visit(root,0)
             if observations is not None:
                 require(remaining.execute("SELECT 1 FROM observations LIMIT 1").fetchone() is None,"archive tree observation coverage mismatch")
             require(observed==expected and remaining.execute("SELECT 1 FROM paths LIMIT 1").fetchone() is None,"archive tree missing paths")
+            final_count=0
+            for name,kind,identity in remaining.execute("SELECT path,kind,identity FROM final_seen"):
+                path=root/relative(name)
+                require(path.parent.resolve(strict=True)==path.parent,"archive tree parent changed after traversal")
+                st=path.lstat()
+                matches_type=(stat.S_ISDIR(st.st_mode) if kind=="directory" else stat.S_ISREG(st.st_mode) if kind=="regular" else stat.S_ISLNK(st.st_mode))
+                require(matches_type and list(stage_observation(st))==json.loads(identity),
+                        "archive tree observation changed after sibling traversal")
+                final_count+=1
+            require(final_count==expected+1,"archive tree final observation coverage mismatch")
     except OSError:raise Refusal("archive tree readback failed") from None
     return observed
 
