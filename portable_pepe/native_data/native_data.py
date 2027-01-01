@@ -1,9 +1,10 @@
-"""Eighty-six local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Eighty-seven local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "unit_csv.py": "7d658213759e24bf98ec2c1d4720f0bb9382d98505c1fdb1bdc096f10f92548d",
  "pair_units.py": "ebb91daca6398d2748a7aabb7df6f28976de344d6135ebdabb12e985b03040a4",
  "unit_coverage.py": "dd9a14e7188488ed21c6034a0943d8782f8ec028bdc2ff384474daeddc8dfe93",
  "roadmap_observation.py": "bdaca2cf7c902d1601dafd4c8abea093085a4745c38ddd54c399de84bd315979",
@@ -100,6 +101,7 @@ def verify_sources():
    raise ValueError("Reviewed source mismatch")
 verify_sources()
 sys.path.insert(0,str(HERE))
+from unit_csv import export_csv as unit_csv_export, verify_csv as unit_csv_verify
 from pair_units import compare as unit_compare
 from unit_coverage import inspect_pairs as unit_inspect
 from roadmap_observation import observe as roadmap_observe
@@ -185,6 +187,11 @@ from direct_adapters import rational_influence as rational_inf_eval, capacity_wo
 def bounded_coverage_result(r):
  if len(emit(r).encode("utf8"))>524288:raise ValueError("Coverage result exceeds 512 KiB encoded JSON bound")
  return r
+def study_unit_csv(a):
+ out=unit_csv_export(a);raw=out.encode("utf8")
+ if len(raw)>524288:raise ValueError("Unit CSV exceeds 512 KiB")
+ if not unit_csv_verify(a,out):raise ValueError("Unit CSV not exact")
+ return bounded_coverage_result({"csv":out,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"scope":"Typed ordinary paired unit coverage only; no auto-import, actual measurement or external action."})
 def study_unit_compare(a):return bounded_coverage_result(unit_compare(a))
 def study_unit_coverage(a):return bounded_coverage_result(unit_inspect(a))
 def study_roadmap_observation(a):return bounded_coverage_result(roadmap_observe(a))
@@ -434,6 +441,7 @@ OPS={
  "data.roadmap_observation_csv":(study_roadmap_csv,"Export an inert typed CSV summary of caller-reported roadmap effort, explicit unknowns and exact digest.",study_obj({"plan":study_plan_schema,"observations":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,24}$"},"reported_days":{}},("reported_days",)),0,40)})),
  "science.paired_ordinary_unit_compare":(study_unit_compare,"Compare two explicit ordinary compatible quantities using exact rational conversion and signed delta; separate absolute and difference temperatures, display eligibility only.",study_obj({"dimension":{"type":"string","enum":["length","mass","duration","temperature_absolute","temperature_difference"]},"before":study_obj({"value":{"type":"string","maxLength":48},"unit":{"type":"string","maxLength":16}}),"after":study_obj({"value":{"type":"string","maxLength":48},"unit":{"type":"string","maxLength":16}})})),
  "science.paired_unit_coverage":(study_unit_coverage,"Diagnose bounded explicit ordinary paired quantity coverage and exact comparable deltas; retain incomplete, invalid, exact-only and display-eligible pairs.",study_obj({"dimension":{"type":"string","enum":["length","mass","duration","temperature_absolute","temperature_difference"]},"pairs":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"before":{},"after":{}},("before","after")),0,500)})),
+ "data.paired_unit_coverage_csv":(study_unit_csv,"Export a typed inert CSV of explicit ordinary paired-unit coverage including exact rational strings, unknowns and receipt digest.",study_obj({"dimension":{"type":"string","enum":["length","mass","duration","temperature_absolute","temperature_difference"]},"pairs":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"before":{},"after":{}},("before","after")),0,500)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -466,7 +474,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"22.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"23.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
