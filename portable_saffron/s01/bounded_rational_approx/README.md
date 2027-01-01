@@ -1,0 +1,4 @@
+# Exact bounded-denominator approximation
+For everyday numerical representation, find the nearest reduced rational with denominator at most the provided integer (1–4096), and the exact enclosing lower and upper fractions. Input value: ASCII decimal/integer/fraction string, max 100 characters. No scientific notation. Tie: smaller reduced denominator, then closer to zero, then smaller value. Error is nearest minus original. Each denominator's floor and ceiling suffice because farther numerators cannot improve a bracket. Standard Python, no dependencies. Not a measurement uncertainty model or domain-specific estimator.
+
+Run `python3 -B approx.py < example.json` and `python3 -B -m unittest -v`. Expected output is in expected.json. Tests cover exact match, signed ties, large offsets, 1,560 independent candidate sets and six refusals. No native Pocket integration.
