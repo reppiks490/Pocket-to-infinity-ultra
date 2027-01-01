@@ -384,6 +384,8 @@ def check_registry(root, expected):
         require(db.execute("SELECT type FROM pragma_table_list "
                            "WHERE schema='main' AND name='records'").fetchone() == ("table",),
                 "missing records table")
+        columns={row[1] for row in db.execute("PRAGMA main.table_xinfo(records)") if row[6]==0}
+        require({"idx","kind"}<=columns,"ordinary stored registry count columns required")
         # Count agreement and a valid page layout do not establish index consistency.
         # Use the existing SQL instruction budget for full index verification.
         require(db.execute("PRAGMA integrity_check(1)").fetchall() == [("ok",)],
