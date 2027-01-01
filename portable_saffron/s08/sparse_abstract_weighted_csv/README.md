@@ -1,0 +1,3 @@
+# Typed abstract weighted-range CSV
+18 fixed columns; every data cell canonical JSON, explicit nulls/booleans/text. CRLF and escaped Unicode; 16 summary/range rows plus up to 64 declared records. Observed possible mean under independent closed boxes is distinct from unavailable complete range, conditional positive total and zero possibility; no imputation or actual mean inferred. 4096 encoded character cap, no truncation. Reader validates shape and canonical cells, not semantic truth or authenticity; no spreadsheet formulas executed.
+Run `python3 -B weighted_csv.py < example.json > result.csv`; tests `python3 -B -m unittest -v`.
