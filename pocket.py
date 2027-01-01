@@ -278,6 +278,22 @@ def active_overlap_bounds(rows,active,matched,metadata_valid):
     return max(0,active+matched+metadata_valid-2*rows),min(active,matched,metadata_valid)
 
 
+def joint_numeric_overlap_bounds(rows,active,matched,metadata_valid,numeric_bounds):
+    """Tight bounds for active ∩ metadata-valid ∩ numeric matched subset.
+
+    The numeric subset lies within the exact matched rows; its cardinality
+    may vary within the catalog-side interval. No claim of route resolution.
+    """
+    if active_overlap_bounds(rows,active,matched,metadata_valid) is None:
+        return None
+    if (type(numeric_bounds) is not tuple or len(numeric_bounds)!=2 or
+            not all(type(x) is int for x in numeric_bounds)):
+        return None
+    low,high=numeric_bounds
+    if not 0<=low<=high<=matched:return None
+    return max(0,active+metadata_valid+low-2*rows),min(active,metadata_valid,high)
+
+
 def main():
     a = parse()
     if hasattr(a, "handler"):
@@ -420,6 +436,13 @@ def main():
                 print("Active matched metadata-valid rows: unknown")
             else:
                 print(f"Active matched metadata-valid rows: {overlap[0]}–{overlap[1]} (aggregate bounds only)")
+            joint=(joint_numeric_overlap_bounds(row_count,classes.get("declared_active",0),matched,
+                                                 row_count-malformed,bounds)
+                   if overlap is not None and bounds is not None else None)
+            if joint is None:
+                print("Active matched metadata-valid IDs within numeric grammar: unknown")
+            else:
+                print(f"Active matched metadata-valid IDs within numeric grammar: {joint[0]}–{joint[1]} (aggregate bounds only)")
             # Current inventory is inspection-only and emits integer zero
             # dispatches. An explicit contradictory value cannot support
             # that claim; legacy omission remains accepted.
