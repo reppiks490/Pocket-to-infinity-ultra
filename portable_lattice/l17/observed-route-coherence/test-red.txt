@@ -1,0 +1,27 @@
+F
+======================================================================
+FAIL: test_route_pass_reached_change (test_coherence.Tests.test_route_pass_reached_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-source-root>/portable_lattice/l17/observed-route-coherence/test_coherence.py", line 38, in test_route_pass_reached_change
+    r=self.good(make());self.assertEqual(r['route_class_before'],'all_checked_pass');self.assertEqual(r['route_class_after'],'all_checked_pass');self.assertEqual(r['shared_resolved_reached_identity_changes'],dict(bridge=1,terminal=1,either=1,both=1))
+      ^^^^^^^^^^^^^^^^^
+  File "<isolated-source-root>/portable_lattice/l17/observed-route-coherence/test_coherence.py", line 34, in good
+    r=call(CLI,q);self.assertEqual((r.returncode,r.stderr),(0,b''));self.assertNotIn(b'synthetic-',r.stdout);return json.loads(r.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"<interpreter>[215 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'<interpreter>: ca'
+-  b"n't open file '<isolated-source-root>/portable_lattice/l17/observed-route-coherence/coherence.py': [Errno 2] N"
+-  b'o such file or directory\n')
+
+----------------------------------------------------------------------
+Ran 1 test in 1.783s
+
+FAILED (failures=1)
