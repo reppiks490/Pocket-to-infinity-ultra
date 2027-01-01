@@ -171,3 +171,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v52 — exact abstract category partition
 118 fixed local methods; all 117 previous descriptors preserved. Compare bounded disjoint labeled half-open intervals, with five exact coverage categories and conditional agreement only on jointly known intervals. Candidate #1245, review #1269, clean baseline #1275. All 52 transport suites and 168 source tests passed; 834 positives and 905 expected refusals. No external providers, physical inference, installation or deployment.
+
+## Native v53 — exact formal polynomial calculus
+119 fixed local methods; all 118 previous descriptors preserved. Formal rational polynomial derivative, primitive, endpoint values and oriented signed definite integral. Candidate #1261, review #1286, clean baseline #1295. All 53 transport suites and 174 source tests passed; 844 positives and 921 expected refusals. No physical inference, external providers, installation or deployment.
