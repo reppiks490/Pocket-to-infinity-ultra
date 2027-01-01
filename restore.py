@@ -360,7 +360,11 @@ def unpack(stream, root, links, max_bytes, max_members, link_receipts=None, file
     return result
 
 
-def verify_archive_tree(root,ledger,expected):
+def stage_observation(st):
+    return (st.st_dev,st.st_ino,st.st_size,stat.S_IMODE(st.st_mode),st.st_mtime_ns,st.st_ctime_ns)
+
+
+def verify_archive_tree(root,ledger,expected,observations=None,expected_observations=None):
     """Exact archive-defined path/type closure, including implicit directories.
 
     Disk-backed expected membership and depth-first bounded traversal. Existing
@@ -379,9 +383,21 @@ def verify_archive_tree(root,ledger,expected):
                 try:remaining.execute("INSERT INTO paths VALUES (?,?,?)",(str(rel),kind,json.dumps(ident)))
                 except sqlite3.IntegrityError:raise Refusal("duplicate archive tree receipt") from None
             require(count==expected,"archive tree receipt count mismatch")
+            if observations is not None:
+                require(type(expected_observations) is int and 0<=expected_observations<=expected,"archive tree observation count invalid")
+                remaining.execute("CREATE TABLE observations(path TEXT PRIMARY KEY,identity TEXT NOT NULL) WITHOUT ROWID")
+                observations.seek(0);n=0
+                for line in observations:
+                    n+=1;require(n<=expected_observations,"archive tree observation count mismatch")
+                    member,identity=json.loads(line);path=relative(member)
+                    require(path.parts,"archive tree observation path invalid")
+                    try:remaining.execute("INSERT INTO observations VALUES (?,?)",(str(path),json.dumps(identity)))
+                    except sqlite3.IntegrityError:raise Refusal("duplicate archive tree observation") from None
+                require(n==expected_observations,"archive tree observation count mismatch")
             def visit(path,depth):
                 nonlocal observed
                 require(depth<=128 and path.resolve(strict=True)==path,"archive tree directory changed")
+                before=stage_observation(path.lstat())
                 with os.scandir(path) as entries:
                     for entry in entries:
                         observed+=1;require(observed<=expected,"archive tree contains additional paths")
@@ -391,22 +407,29 @@ def verify_archive_tree(root,ledger,expected):
                         require(row is not None and row[0]==kind,"archive tree path or type changed")
                         if kind=="directory":
                             require(json.loads(row[1])==[st.st_dev,st.st_ino,stat.S_IMODE(st.st_mode)],"archive tree directory identity changed")
+                        elif observations is not None:
+                            observed_identity=remaining.execute("SELECT identity FROM observations WHERE path=?",(rel,)).fetchone()
+                            require(observed_identity is not None and json.loads(observed_identity[0])==list(stage_observation(st)),"archive tree payload or link observation changed")
+                            remaining.execute("DELETE FROM observations WHERE path=?",(rel,))
                         remaining.execute("DELETE FROM paths WHERE path=?",(rel,))
                         if kind=="directory":visit(item,depth+1)
+                require(stage_observation(path.lstat())==before,"archive tree directory changed during traversal")
             visit(root,0)
+            if observations is not None:
+                require(remaining.execute("SELECT 1 FROM observations LIMIT 1").fetchone() is None,"archive tree observation coverage mismatch")
             require(observed==expected and remaining.execute("SELECT 1 FROM paths LIMIT 1").fetchone() is None,"archive tree missing paths")
     except OSError:raise Refusal("archive tree readback failed") from None
     return observed
 
 
-def verify_regular_receipts(root,ledger,expected_count,expected_bytes):
+def verify_regular_receipts(root,ledger,expected_count,expected_bytes,observations=None):
     """Read every original regular archive payload once before publication.
 
     No full directory-tree or continuous/atomic claim; additional unmanifested
     paths require a complete external file manifest. Bounded by extraction size.
     """
     ledger.seek(0);count=size=0
-    def identity(st):return (st.st_dev,st.st_ino,st.st_size,stat.S_IMODE(st.st_mode),st.st_mtime_ns,st.st_ctime_ns)
+    identity=stage_observation
     try:
         with closing(sqlite3.connect(""))as seen:
             seen.execute("CREATE TABLE paths(path TEXT PRIMARY KEY) WITHOUT ROWID")
@@ -424,13 +447,14 @@ def verify_regular_receipts(root,ledger,expected_count,expected_bytes):
                     while block:=source.read(min(CHUNK,remaining+1)):
                         remaining-=len(block);require(remaining>=0,"regular payload changed during readback");h.update(block)
                     require(remaining==0 and h.hexdigest()==pin and identity(os.fstat(source.fileno()))==before and identity(item.lstat())==before,"regular payload changed during readback")
+                if observations is not None:observations.write(json.dumps([str(rel),before])+"\n")
                 size+=length
         require(count==expected_count and size==expected_bytes,"regular payload receipt coverage mismatch")
     except OSError:raise Refusal("regular payload changed after unpack") from None
     return count,size
 
 
-def verify_link_receipts(root, ledger, expected, max_bytes=128 << 30):
+def verify_link_receipts(root, ledger, expected, max_bytes=128 << 30, observations=None):
     """Rebind explicit link observations including source payload digests.
 
     Hash each distinct linked inode once under the original extraction byte
@@ -438,7 +462,7 @@ def verify_link_receipts(root, ledger, expected, max_bytes=128 << 30):
     This is a point-in-time private staging check, not a full tree certificate.
     """
     ledger.seek(0);count=hashed_bytes=0
-    def identity(st):return (st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns)
+    identity=stage_observation
     try:
         with closing(sqlite3.connect("")) as cache:
             cache.execute("CREATE TABLE measured(key TEXT PRIMARY KEY, state TEXT, digest TEXT) WITHOUT ROWID")
@@ -447,7 +471,8 @@ def verify_link_receipts(root, ledger, expected, max_bytes=128 << 30):
                 row=json.loads(raw);kind,name,target=row[:3];item=root/relative(name)
                 require(item.parent.resolve(strict=True)==item.parent,"link parent changed after unpack")
                 if kind=="symlink":
-                    require(len(row)==3 and item.is_symlink() and os.readlink(item)==target,"symlink changed after unpack")
+                    st=item.lstat();before=identity(st)
+                    require(len(row)==3 and stat.S_ISLNK(st.st_mode) and os.readlink(item)==target and identity(item.lstat())==before,"symlink changed after unpack")
                 elif kind=="hardlink":
                     require(len(row)==7,"invalid hardlink receipt");source=root/relative(target)
                     require(item.resolve(strict=True)==item and source.resolve(strict=True)==source,"hardlink path changed after unpack")
@@ -475,6 +500,7 @@ def verify_link_receipts(root, ledger, expected, max_bytes=128 << 30):
                         require(identity(os.fstat(f.fileno()))==before and identity(item.lstat())==before
                                 and identity(source.lstat())==before,"hardlink changed during readback")
                 else:raise Refusal("unknown link receipt")
+                if observations is not None:observations.write(json.dumps([str(relative(name)),before])+"\n")
             require(count==expected,"link receipt count mismatch")
     except OSError:
         raise Refusal("link changed after unpack") from None
@@ -698,7 +724,7 @@ def restore(a):
     require(dest.name not in ("", ".", "..") and not os.path.lexists(dest),
             "destination must be a new path")
     dest = dest.parent.resolve(strict=True) / dest.name
-    with tempfile.TemporaryDirectory(prefix=".pocket-stage-", dir=dest.parent) as work, tempfile.TemporaryFile("w+t",dir=work) as link_receipts, tempfile.TemporaryFile("w+t",dir=work) as file_receipts, tempfile.TemporaryFile("w+t",dir=work) as tree_receipts:
+    with tempfile.TemporaryDirectory(prefix=".pocket-stage-", dir=dest.parent) as work, tempfile.TemporaryFile("w+t",dir=work) as link_receipts, tempfile.TemporaryFile("w+t",dir=work) as file_receipts, tempfile.TemporaryFile("w+t",dir=work) as tree_receipts, tempfile.TemporaryFile("w+t",dir=work) as observations:
         root = Path(work) / "body"
         root.mkdir(mode=0o700)
         original_stage=stage_identity(root)
@@ -728,9 +754,11 @@ def restore(a):
         if registry_before is not None:
             require(registry_snapshot_identity(root)==registry_before,"registry changed across verification stages")
         report["registry_file_receipts_stage_rebound"]=registry_before is not None and bool(a.files_sums)
-        report["link_stage_readbacks"]=verify_link_receipts(root,link_receipts,report["links"],a.max_bytes)
-        report["regular_payload_stage_readbacks"],report["regular_payload_stage_bytes"]=verify_regular_receipts(root,file_receipts,report["regular_payloads"],report["file_bytes"])
-        report["archive_tree_path_stage_readbacks"]=verify_archive_tree(root,tree_receipts,report["archive_tree_path_count"])
+        report["link_stage_readbacks"]=verify_link_receipts(root,link_receipts,report["links"],a.max_bytes,observations=observations)
+        report["regular_payload_stage_readbacks"],report["regular_payload_stage_bytes"]=verify_regular_receipts(root,file_receipts,report["regular_payloads"],report["file_bytes"],observations=observations)
+        observation_count=report["regular_payloads"]+report["links"]
+        report["archive_tree_path_stage_readbacks"]=verify_archive_tree(root,tree_receipts,report["archive_tree_path_count"],observations=observations,expected_observations=observation_count)
+        report["archive_tree_non_directory_observations_rebound"]=observation_count
         require(stage_identity(root)==original_stage,"restore stage changed before publication")
         publish(root, dest)
     return {**report, "status": "RESTORED_QUARANTINED"}
