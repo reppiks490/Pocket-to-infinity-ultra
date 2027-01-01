@@ -1,0 +1,2 @@
+# Typed formal Bernstein enclosure CSV
+ASCII JSON cells in quoted CRLF CSV, 26 columns and 20–107 data rows. Preserve coefficient observation state, basis and midpoint subdivision values, exact/outward bounds, partial known query contributions and complete-only values. Explicit unavailable rows, literal Unicode raw, 4096 encoded characters per cell. No arbitrary formulas or actual Office behavior; no extrapolation or physical/targeting/prediction/finance. Run `python3 -B bernstein_csv.py <example.json >output.csv`.
