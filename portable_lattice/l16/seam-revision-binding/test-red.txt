@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_same_seam_different_binding (test_seam_binding.Tests.test_same_seam_different_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SOURCE_ROOT>/portable_lattice/l16/seam-revision-binding/test_seam_binding.py", line 65, in test_same_seam_different_binding
+    y,_=cli(J,request(raw,cuts,groups,ords));oracle(raw,cuts,groups,ords,y)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l16/seam-revision-binding/test_seam_binding.py", line 10, in cli
+    if ok:assert r.returncode==0,r.stderr;return json.loads(r.stdout),r.stdout
+                 ^^^^^^^^^^^^^^^
+AssertionError: b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '<SOURCE_ROOT>/portable_lattice/l16/seam-revision-binding/seam_binding.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.593s
+
+FAILED (failures=1)
