@@ -141,6 +141,19 @@ def catalog_counts_and_refs():
             (CATALOG_MAX_INVOCATION_ROWS+1,)).fetchone()[0]
         if invocation_rows>CATALOG_MAX_INVOCATION_ROWS:
             raise ValueError("Invocation row budget exceeded")
+        blocker_column = ",blocker" if "blocker" in invoke_columns else ""
+        # Refuse an oversized projection before unrelated identity/taxonomy
+        # scans. Bound the same-snapshot Python materialization before copying any
+        # metadata into Python. This is a projection payload/row cap, not a
+        # SQLite process-memory or total catalog-size guarantee.
+        projection = "idx,name,installed_path,invoke_status,entrypoint" + blocker_column
+        payload = "+".join("coalesce(length(CAST("+field+" AS BLOB)),0)" for field in projection.split(","))
+        projected_rows,projected_bytes=db.execute(
+            "SELECT count(*),coalesce(sum("+payload+"),0) FROM (SELECT "+projection+
+            " FROM invoke_registry LIMIT ?)",(CATALOG_MAX_INVOCATION_ROWS+1,)).fetchone()
+        if (projected_rows>CATALOG_MAX_INVOCATION_ROWS or
+                projected_bytes>CATALOG_MAX_INVOCATION_PAYLOAD_BYTES):
+            raise ValueError("Invocation materialization budget exceeded")
         # The identity UDFs and join also consume record names and invocation
         # kinds not included in the output projection. Bound their aggregate
         # stored byte input before invoking Python or materializing references.
@@ -163,18 +176,6 @@ def catalog_counts_and_refs():
         if category_count>CATALOG_MAX_CATEGORY_COUNT or category_bytes>CATALOG_MAX_CATEGORY_PAYLOAD_BYTES:
             raise ValueError("Catalog category projection budget exceeded")
         counts = {r["kind"]: r["n"] for r in db.execute("SELECT kind,count(*) n FROM records GROUP BY kind COLLATE BINARY")}
-        blocker_column = ",blocker" if "blocker" in invoke_columns else ""
-        # Bound the same-snapshot Python materialization before copying any
-        # metadata into Python. This is a projection payload/row cap, not a
-        # SQLite process-memory or total catalog-size guarantee.
-        projection = "idx,name,installed_path,invoke_status,entrypoint" + blocker_column
-        payload = "+".join("coalesce(length(CAST("+field+" AS BLOB)),0)" for field in projection.split(","))
-        projected_rows,projected_bytes=db.execute(
-            "SELECT count(*),coalesce(sum("+payload+"),0) FROM (SELECT "+projection+
-            " FROM invoke_registry LIMIT ?)",(CATALOG_MAX_INVOCATION_ROWS+1,)).fetchone()
-        if (projected_rows>CATALOG_MAX_INVOCATION_ROWS or
-                projected_bytes>CATALOG_MAX_INVOCATION_PAYLOAD_BYTES):
-            raise ValueError("Invocation materialization budget exceeded")
         refs = [dict(r) for r in db.execute("SELECT "+projection+" FROM invoke_registry")]
         identity_columns = {"idx", "kind", "name"}
         matched = None
