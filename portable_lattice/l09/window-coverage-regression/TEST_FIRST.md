@@ -1,0 +1,1 @@
+Before creating coverage_regression.py, ran `python -I -B test_regression.py Tests.test_recovery_reversed`. One method failed because the new entrypoint did not exist (child exit 2), after actual two J receipt bindings succeeded. Raw path-containing traceback retained privately. Initial five methods passed; expanded verification in VERIFICATION.md.
