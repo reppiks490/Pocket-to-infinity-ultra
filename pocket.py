@@ -185,16 +185,32 @@ def catalog_counts_and_refs():
 
 
 def active_entrypoint_metadata_valid(text):
+    # Match the route-entrypoint shape limits before inventory inspection.
+    # Bound decoder input and subsequent traversal without constructing a
+    # second escaped JSON representation; scalar and finite checks are explicit.
+    if type(text) is not str or len(text)>1024*1024:
+        return False
     def unique(pairs):
-        obj = dict(pairs)
-        if len(obj) != len(pairs):
-            raise ValueError("duplicate entrypoint key")
+        obj=dict(pairs)
+        if len(obj)!=len(pairs):raise ValueError("duplicate entrypoint key")
         return obj
     try:
-        value = json.loads(text, object_pairs_hook=unique)
-        json.dumps(value, allow_nan=False, ensure_ascii=False).encode("utf-8", errors="strict")
-        return isinstance(value, dict) or (isinstance(value, list) and all(isinstance(item, dict) for item in value))
-    except (ValueError, RecursionError):
+        if len(text.encode("utf-8"))>1024*1024:return False
+        value=json.loads(text,object_pairs_hook=unique)
+        stack=[(value,0)];seen=0
+        while stack:
+            item,depth=stack.pop();seen+=1
+            if seen>4096 or depth>64:return False
+            if type(item) is str:item.encode("utf-8")
+            elif type(item) is dict:
+                if len(item)*2+len(stack)+seen>4096:return False
+                for k,v in item.items():stack.extend(((k,depth+1),(v,depth+1)))
+            elif type(item) is list:
+                if len(item)+len(stack)+seen>4096:return False
+                stack.extend((v,depth+1)for v in item)
+            elif type(item) is float and not math.isfinite(item):return False
+        return type(value) is dict or (type(value) is list and all(type(item) is dict for item in value))
+    except (ValueError,TypeError,RecursionError):
         return False
 
 
