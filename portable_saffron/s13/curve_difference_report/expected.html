@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Common curve comparison</title><style>body{font:16px system-ui,sans-serif;background:#f4f7fb;color:#172b4d;margin:0}main{max-width:72rem;margin:auto;padding:1rem}section{background:#fff;border:1px solid #c6cfdb;border-radius:.6rem;padding:1rem;margin:1rem 0}h1,h2{line-height:1.25}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem}dt{font-weight:bold}dd{margin:0;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;padding:.5rem;overflow-wrap:anywhere;vertical-align:top;border-bottom:1px solid #66758a}th{background:#e9eff8}caption{text-align:left;font-weight:bold;padding:.5rem 0}.known{color:#0d603e}.unavailable{color:#70411b}@media(max-width:600px){main{padding:.5rem}section{padding:.6rem}th,td{padding:.2rem;font-size:.85rem}}</style><main><h1>Exact common-curve comparison</h1><p>Supplied abstract coordinates only. Adjacent valid knot pairs; no gap bridging, extrapolation, time or physical interpretation.</p><section><h2>Coverage and area</h2><dl>
+<div><dt>Overlap</dt><dd class="known">interval</dd></div>
+<div><dt>Declared common length</dt><dd class="known">7</dd></div>
+<div><dt>Known common length</dt><dd class="known">2</dd></div>
+<div><dt>Uncovered length</dt><dd class="known">5</dd></div>
+<div><dt>Complete interval</dt><dd class="known">False</dd></div>
+<div><dt>Known signed area</dt><dd class="known">4</dd></div>
+<div><dt>Known absolute area</dt><dd class="known">4</dd></div>
+<div><dt>Known mean absolute difference</dt><dd class="known">2</dd></div>
+<div><dt>Full signed area</dt><dd class="unavailable">Unavailable</dd></div>
+<div><dt>Full absolute area</dt><dd class="unavailable">Unavailable</dd></div>
+<div><dt>Full mean absolute difference</dt><dd class="unavailable">Unavailable</dd></div>
+</dl>
+</section><section><h2>Known comparison intervals</h2><p>Missing intervals are not represented here. Exact fractions are authoritative.</p><table><caption>Supported interval values</caption><thead><tr><th scope="col">Start</th><th scope="col">End</th><th scope="col">Left minus right at start</th><th scope="col">At end</th><th scope="col">Signed area</th><th scope="col">Absolute area</th></tr></thead><tbody>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1/2</td><td>1/2</td></tr>
+<tr><td>3</td><td>4</td><td>3</td><td>4</td><td>7/2</td><td>7/2</td></tr>
+</tbody></table></section><section><h2>Declared knots</h2><table><caption>Input presence and values</caption><thead><tr><th scope="col">Side</th><th scope="col">x</th><th scope="col">State</th><th scope="col">Raw y (JSON)</th><th scope="col">Exact y</th></tr></thead><tbody>
+<tr><td>left</td><td>0</td><td>observed</td><td>&quot;0&quot;</td><td>0</td></tr>
+<tr><td>left</td><td>1</td><td>observed</td><td>&quot;1&quot;</td><td>1</td></tr>
+<tr><td>left</td><td>2</td><td>absent</td><td>null</td><td>Unavailable</td></tr>
+<tr><td>left</td><td>3</td><td>observed</td><td>&quot;3&quot;</td><td>3</td></tr>
+<tr><td>left</td><td>4</td><td>observed</td><td>&quot;4&quot;</td><td>4</td></tr>
+<tr><td>left</td><td>5</td><td>null</td><td>null</td><td>Unavailable</td></tr>
+<tr><td>left</td><td>6</td><td>blank</td><td>&quot; &quot;</td><td>Unavailable</td></tr>
+<tr><td>left</td><td>7</td><td>invalid</td><td>false</td><td>Unavailable</td></tr>
+<tr><td>right</td><td>0</td><td>observed</td><td>&quot;0&quot;</td><td>0</td></tr>
+<tr><td>right</td><td>7</td><td>observed</td><td>&quot;0&quot;</td><td>0</td></tr>
+</tbody></table></section><p>Standalone static report. Use JSON and CSV for exact data exchange. Not a physical or predictive analysis.</p></main></html>
