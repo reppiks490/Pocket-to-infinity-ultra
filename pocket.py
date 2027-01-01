@@ -29,6 +29,7 @@ def catalog_identity_valid(value):
 
 
 SEARCH_RESULT_BYTES = 1024 * 1024
+SEARCH_WIRE_BYTES = 2 * 1024 * 1024
 SEARCH_SQLITE_CELL_BYTES = 4 * 1024 * 1024
 SEARCH_VM_INTERVAL = 1000
 SEARCH_VM_CALLBACKS = 50_000
@@ -251,7 +252,8 @@ def registry_search(a):
     # SQLite storage classes are not guaranteed by a declared TEXT affinity.
     # Preserve the result ID while masking malformed metadata instead of
     # emitting binary values or breaking the JSON discovery response.
-    for row in result:
+    wire_bytes = 2  # JSON array braces; count final escaped rows and separators.
+    for index, row in enumerate(result):
         invalid = []
         nul_fields = []
         for key in ("description", "origin", "url", "status", "ref_class",
@@ -264,6 +266,9 @@ def registry_search(a):
                 nul_fields.append(key)
         row["nontext_metadata_fields"] = invalid
         row["nul_metadata_fields"] = nul_fields
+        wire_bytes += len(json.dumps(row, ensure_ascii=True, allow_nan=False)) + (2 if index else 0)
+        if wire_bytes > SEARCH_WIRE_BYTES:
+            raise Refusal("CATALOG_QUERY_FAILED", "Registry search result exceeds JSON output budget.", 4)
     return result
 
 
