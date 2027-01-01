@@ -160,7 +160,9 @@ def local_rows(query="", kind=None):
     if kind not in (None, "local"):
         return []
     folded = query.casefold()
-    words = folded.split()
+    # Repetition cannot change conjunction eligibility or token tiers.
+    # Preserve the full folded phrase for the existing exact/prefix rules.
+    words = list(dict.fromkeys(folded.split()))
     matches = []
     manifest=core.manifest();tools=manifest.get("tools") if type(manifest) is dict else None
     # The manifest file-pin digest does not authenticate titles/descriptor
@@ -185,7 +187,9 @@ def local_rows(query="", kind=None):
         raise Refusal("COMPONENT_INVALID","Offline discovery descriptor inventory is malformed or oversized.",4) from None
     for t in descriptors:
         ident = t["id"].casefold()
-        if all(w in (ident + " " + t["title"].casefold()) for w in words):
+        title = t["title"].casefold()
+        haystack = ident + " " + title
+        if all(w in haystack for w in words):
             # Preserve the established token eligibility and blank browse
             # order. Ranked discovery must not depend on manifest ordering.
             if t["id"] == query: rank = 0
@@ -197,7 +201,9 @@ def local_rows(query="", kind=None):
             else: rank = 6
             matches.append((rank, {"name": t["id"], "kind": "local", "description": t["title"],
                             "origin": "ultra_offline", "permission": "local_compute",
-                            "discovery_matched_fields":[k for k,value in (("name",ident),("description",t["title"].casefold())) if words and any(w in value for w in words)],
+                            "discovery_matched_fields":[k for k,value in (("name",ident),("description",title)) if words and any(w in value for w in words)],
+                            "local_discovery_rank":rank if words else None,
+                            "local_discovery_basis":("exact_descriptor_id","casefold_exact_descriptor_id","descriptor_id_prefix","descriptor_id_infix","all_id_tokens","mixed_id_title_tokens","title_only_tokens")[rank] if words else "browse",
                             "descriptor_snapshot_sha256":snapshot,"source_file_manifest_sha256":source,
                             "selection_authority_verified":False,"runtime_verified":False}))
     if words:
