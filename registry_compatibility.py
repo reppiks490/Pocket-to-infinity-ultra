@@ -104,5 +104,6 @@ def compare_compatibility(files):
             "stages":stages,"schema_history":schema_history,"route_metadata_history":route_history,"reference_membership_history":reference_history,"reference_metadata_history":reference_metadata_history,"observed_history_status":observed["status"],
             "observed_history_counts":observed["counts"],"observed_identity_crosswalk":observed["identity_crosswalk"],
             "observed_adjacent_identity_move_topology":observed["adjacent_identity_move_topology"],
+            "observed_adjacent_identity_motion":observed["adjacent_identity_motion"],
             "scope":"supplied_observed_snapshots_only","chronology_authenticated":False,
             "execution_authorized":False,"cross_snapshot_invocation_authorized":False}

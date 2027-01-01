@@ -195,6 +195,9 @@ def compare_history(files):
     gap_same_ambiguous = set()
     gap_same_observations = 0
     adjacent_moves = 0
+    moves_per_identity=defaultdict(int)
+    previous_moves={}
+    consecutive_pairs=immediate_reversals=0
     topologies=[]
     ambiguous_snapshots = 0
     empty_snapshots = 0
@@ -219,6 +222,7 @@ def compare_history(files):
         ambiguous_snapshots += any(len(ids)>1 for ids in names.values())
         empty_snapshots += not current
         edges={}
+        current_moves={}
         for identity, ids in names.items():
             if len(ids)!=1:
                 ambiguous_stages.setdefault(identity,set()).add(stage)
@@ -232,6 +236,11 @@ def compare_history(files):
                         moved_unique.add(identity)
                         adjacent_moves+=1
                         edges[prior_idx]=idx
+                        moves_per_identity[identity]+=1
+                        current_moves[identity]=(prior_idx,idx)
+                        if identity in previous_moves:
+                            consecutive_pairs+=1
+                            immediate_reversals+=previous_moves[identity][0]==idx
                     else:
                         gap_changed.add(identity)
                         ambiguous=sum(prior<i<stage for i in ambiguous_stages.get(identity,()))
@@ -245,6 +254,7 @@ def compare_history(files):
                     if ambiguous<stage-prior-1:gap_same_absent.add(identity)
             last_unique[identity]=(stage,idx)
         if stage:topologies.append(move_topology(edges))
+        previous_moves=current_moves
         if stage == 0:
             first = current.copy()
         else:
@@ -289,9 +299,16 @@ def compare_history(files):
                         "gap_after_ambiguity_same_id_identities":len(gap_same_ambiguous),
                         "endpoint_restored_unique_identities":endpoint_restored,
                         "counts_may_overlap":True,"intervening_bindings_inferred":False}
+    motion={"scope":"consecutive_unique_adjacent_moves_only",
+            "identities_with_repeated_moves":sum(n>1 for n in moves_per_identity.values()),
+            "max_moves_per_identity":max(moves_per_identity.values(),default=0),
+            "consecutive_move_pairs":consecutive_pairs,
+            "immediate_reversal_pairs":immediate_reversals,
+            "nonreturn_move_pairs":consecutive_pairs-immediate_reversals,
+            "intervening_motion_inferred":False}
     review = bool(removed or changed or ambiguous_snapshots or empty_snapshots)
     return {"schema_version":1,"snapshots":receipts,"counts":counts,"identity_crosswalk":identity_crosswalk,
-            "adjacent_identity_move_topology":topologies,
+            "adjacent_identity_move_topology":topologies,"adjacent_identity_motion":motion,
             "status":"REVIEW" if review else "OBSERVED_BINDINGS_CONTINUOUS",
             "scope":"stored_record_identity_in_supplied_order_only",
             "counts_may_overlap":True,"chronology_authenticated":False,
