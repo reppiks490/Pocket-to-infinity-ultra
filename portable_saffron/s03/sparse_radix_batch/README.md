@@ -1,0 +1,2 @@
+# Sparse exact radix formatting batch
+1–64 unique IDs, shared declared base, maximum expansion digits, rounding places and mode. Raw absent/null/blank/invalid/observed zero distinct, only observed computed. Complete/repeating/truncated expansion status is independent of input completeness. Settings validated even with no observed values. Exact pinned S01/S02 composition. Python standard library: `python3 -B radix_sparse.py <example.json`; `python3 -B -m unittest -v`. Five methods and seven refusal inputs. Ordinary numeric formatting only.
