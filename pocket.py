@@ -332,6 +332,48 @@ def validate_bridge_data(value, depth=0, *, node_limit=None):
     return seen
 
 
+class BridgeWireBudget(ValueError):
+    pass
+
+
+def admit_bridge_request_wire(messages, limit):
+    """Measure default ASCII JSON plus LF frames before allocating the wire.
+
+    Called after ordinary-JSON validation. Escape only bounded scalar slices;
+    do not create a complete escaped string or request to discover overflow.
+    The existing final byte check remains authoritative.
+    """
+    if type(limit) is not int or limit<0:
+        raise ValueError("invalid bridge wire budget")
+    used=0
+    def charge(size):
+        nonlocal used
+        used+=size
+        if used>limit:raise BridgeWireBudget("bridge request wire budget")
+    def text_size(value):
+        charge(2)
+        for start in range(0,len(value),16384):
+            charge(len(json.encoder.encode_basestring_ascii(value[start:start+16384]))-2)
+    def visit(value):
+        kind=type(value)
+        if kind is dict:
+            charge(2+2*max(0,len(value)-1)+2*len(value))
+            for key,child in value.items():
+                text_size(key);visit(child)
+        elif kind is list:
+            charge(2+2*max(0,len(value)-1))
+            for child in value:visit(child)
+        elif kind is str:text_size(value)
+        elif kind is int:charge(len(str(value)))
+        elif kind is float:charge(len(repr(value)))
+        elif kind is bool:charge(4 if value else 5)
+        elif value is None:charge(4)
+        else:raise ValueError("unvalidated bridge wire value")
+    for message in messages:
+        charge(1);visit(message)
+    return used
+
+
 def bridge_protocol_label(value):
     if (type(value) is not str or not value.strip() or len(value)>4096
             or any(ord(c)<32 or 127<=ord(c)<=159 for c in value)):
@@ -369,9 +411,12 @@ def mcp_call(tool, arguments):
     ]
     try:
         validate_bridge_data(msgs)
+        admit_bridge_request_wire(msgs,core.LIMIT)
         data = "".join(json.dumps(m, allow_nan=False) + "\n" for m in msgs).encode("utf-8")
     except BridgeTextBudget:
         raise Refusal("INPUT_LIMIT", "Bridge scalar text budget exceeded.") from None
+    except BridgeWireBudget:
+        raise Refusal("INPUT_LIMIT", "Bridge request too large.") from None
     except (ValueError, TypeError, OverflowError, RecursionError):
         raise Refusal("INPUT_INVALID", "Bridge request must be finite serializable JSON.") from None
     if len(data) > core.LIMIT:
