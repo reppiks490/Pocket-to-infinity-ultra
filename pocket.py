@@ -61,7 +61,7 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
     # not leave an unbounded subprocess context waiting for exit.
     try:
         sel = selectors.DefaultSelector()
-    except OSError:
+    except (OSError,ValueError):
         raise Refusal("BRIDGE_UNAVAILABLE", "Pocket bridge pipe selector unavailable.", 4) from None
     if time.monotonic() >= deadline:
         sel.close()
@@ -70,7 +70,7 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
         process = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.PIPE,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    start_new_session=True)
-    except OSError:
+    except (OSError,ValueError):
         sel.close()
         raise Refusal("BRIDGE_UNAVAILABLE", "Pocket bridge process could not start.", 4) from None
     except BaseException:
@@ -130,7 +130,7 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
             if time.monotonic() >= deadline:
                 raise Refusal("DEADLINE_EXCEEDED", "Pocket bridge timed out.", 124)
             return subprocess.CompletedProcess(argv, code, bytes(stdout), b"")
-        except OSError:
+        except (OSError,ValueError,KeyError):
             # Post-spawn pipe/selector faults cannot certify a response.
             # Preserve cleanup below without exposing platform diagnostics.
             raise Refusal("BRIDGE_IO_FAILED", "Pocket bridge pipe I/O failed.", 4) from None
