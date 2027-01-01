@@ -203,6 +203,28 @@ def slot_lifecycle(presence, changed, stages, occurrences, reappeared):
             "automatic_remap_authorized":False}
 
 
+NAME_RESOLUTION_CLASSES=("absent","unique","ambiguous_same_kind","ambiguous_cross_kind")
+
+
+def name_resolution_states(by_identity):
+    """Exact stored name-only evidence; no normalization or route authority."""
+    grouped={}
+    for (kind,name),ids in by_identity.items():
+        count,prior_kind=grouped.get(name,(0,kind))
+        grouped[name]=(count+len(ids),kind if prior_kind==kind else None)
+    return {name:("unique" if count==1 else "ambiguous_cross_kind" if kind is None else "ambiguous_same_kind")
+            for name,(count,kind) in grouped.items()}
+
+
+def name_resolution_transition(before,after):
+    matrix={a:dict.fromkeys(NAME_RESOLUTION_CLASSES,0) for a in NAME_RESOLUTION_CLASSES}
+    distinct=before.keys()|after.keys()
+    for name in distinct:
+        matrix[before.get(name,"absent")][after.get(name,"absent")]+=1
+    require(sum(sum(row.values())for row in matrix.values())==len(distinct),"name transition partition mismatch")
+    return {"distinct_names_in_either_stage":len(distinct),"matrix":matrix}
+
+
 def compare_history(files):
     """Compare the supplied order, not an authenticated history.
 
@@ -243,6 +265,7 @@ def compare_history(files):
     consecutive_pairs=immediate_reversals=0
     topologies=[]
     slot_occupancy=[]
+    name_transitions=[];previous_name_states={}
     ambiguous_snapshots = 0
     empty_snapshots = 0
     total_records = 0
@@ -297,9 +320,12 @@ def compare_history(files):
                     if ambiguous:gap_same_ambiguous.add(identity)
                     if ambiguous<stage-prior-1:gap_same_absent.add(identity)
             last_unique[identity]=(stage,idx)
+        current_name_states=name_resolution_states(names)
         if stage:
+            name_transitions.append(name_resolution_transition(previous_name_states,current_name_states))
             topologies.append(move_topology(edges))
             slot_occupancy.append(move_slot_occupancy(edges,previous,current))
+        previous_name_states=current_name_states
         previous_moves=current_moves
         if stage == 0:
             first = current.copy()
@@ -358,6 +384,8 @@ def compare_history(files):
             "adjacent_identity_move_topology":topologies,"adjacent_identity_motion":motion,
             "adjacent_identity_move_slot_occupancy":slot_occupancy,
             "observed_slot_lifecycle":slot_lifecycle(presence,changed,len(initial),total_records,reappeared),
+            "observed_name_resolution_history":{"scope":"exact_name_only_adjacent_observations_not_numeric_binding_or_route_authority",
+                "adjacent_transitions":name_transitions,"automatic_remap_authorized":False,"chronology_authenticated":False},
             "status":"REVIEW" if review else "OBSERVED_BINDINGS_CONTINUOUS",
             "scope":"stored_record_identity_in_supplied_order_only",
             "counts_may_overlap":True,"chronology_authenticated":False,

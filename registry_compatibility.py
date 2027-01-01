@@ -125,5 +125,6 @@ def compare_compatibility(files, *, require_complete_metadata=False):
             "observed_adjacent_identity_motion":observed["adjacent_identity_motion"],
             "observed_adjacent_identity_move_slot_occupancy":observed["adjacent_identity_move_slot_occupancy"],
             "observed_slot_lifecycle":observed["observed_slot_lifecycle"],
+            "observed_name_resolution_history":observed["observed_name_resolution_history"],
             "scope":"supplied_observed_snapshots_only","chronology_authenticated":False,
             "execution_authorized":False,"cross_snapshot_invocation_authorized":False}
