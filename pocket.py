@@ -45,6 +45,12 @@ def route_label_valid(value):
 
 
 # Computed binding columns must never be supplied by the catalog schema.
+ROUTE_RESULT_ROWS = 512
+ROUTE_RESULT_BYTES = 2 * 1024 * 1024
+ROUTE_SQLITE_CELL_BYTES = 4 * 1024 * 1024
+ROUTE_VM_INTERVAL = 1000
+ROUTE_VM_CALLBACKS = 50_000
+
 ROUTE_RESULT_ALIASES = frozenset(("_present", "_record_count", "_identity_count",
                                   "_invoke_count", "_base_idx", "_base_kind", "_name_count"))
 
@@ -57,6 +63,11 @@ def rows(sql, args=(), *, required_tables=(), route_alias_guard=False):
     try:
         with_db.execute("PRAGMA trusted_schema=OFF")
         with_db.execute("PRAGMA query_only=ON")
+        if route_alias_guard:
+            with_db.execute("PRAGMA temp_store=MEMORY")
+            with_db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, ROUTE_SQLITE_CELL_BYTES)
+            steps = iter(range(ROUTE_VM_CALLBACKS))
+            with_db.set_progress_handler(lambda: next(steps, None) is None, ROUTE_VM_INTERVAL)
         if required_tables:
             with_db.execute("BEGIN")
             kinds = dict(with_db.execute("SELECT name,type FROM pragma_table_list WHERE schema='main'"))
@@ -74,6 +85,17 @@ def rows(sql, args=(), *, required_tables=(), route_alias_guard=False):
         with_db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
         with_db.create_function("pocket_route_label_valid", 1, route_label_valid, deterministic=True)
         with_db.create_function("pocket_entrypoint_admitted", 2, activation.entrypoint_admitted, deterministic=True)
+        if route_alias_guard:
+            result=[];size=0
+            for raw in with_db.execute(sql,args):
+                if len(result)>=ROUTE_RESULT_ROWS:
+                    raise sqlite3.DatabaseError("Route binding row budget exceeded")
+                row=dict(raw)
+                size+=sum(len(v.encode("utf-8")) if isinstance(v,str) else len(v) if isinstance(v,bytes) else 32 for v in row.values())
+                if size>ROUTE_RESULT_BYTES:
+                    raise sqlite3.DatabaseError("Route binding byte budget exceeded")
+                result.append(row)
+            return result
         return [dict(r) for r in with_db.execute(sql, args)]
     finally:
         with_db.close()
