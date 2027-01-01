@@ -147,6 +147,15 @@ def registry_search(a):
         raise Refusal("INPUT_INVALID", "Search query must be valid UTF-8 text.") from None
     if query_size > 4096:
         raise Refusal("INPUT_INVALID", "Search query exceeds 4096 UTF-8 bytes.")
+    # An explicit filter is never coerced into a broader unfiltered query.
+    if a.kind is not None:
+        if type(a.kind) is not str or len(a.kind)>4096 or not catalog_identity_valid(a.kind):
+            raise Refusal("INPUT_INVALID", "Search kind must be bounded nonblank UTF-8 text without controls.")
+        try:
+            if len(a.kind.encode("utf-8"))>4096:
+                raise ValueError("kind byte limit")
+        except (ValueError, UnicodeError):
+            raise Refusal("INPUT_INVALID", "Search kind must be bounded valid UTF-8 text.") from None
     # Search terms are literal text, not SQL LIKE patterns.
     q = "%" + a.query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
     prefix = q[1:]
@@ -168,8 +177,8 @@ def registry_search(a):
                       OR (typeof(r.description)='text' AND instr(r.description,char(0))=0 AND r.description LIKE ? ESCAPE char(92))
                       OR (typeof(r.origin)='text' AND instr(r.origin,char(0))=0 AND r.origin LIKE ? ESCAPE char(92)))"""
     args = [a.query, a.query, a.query, prefix, q, q, q, q]
-    if a.kind:
-        sql += " AND r.kind COLLATE BINARY=?"
+    if a.kind is not None:
+        sql += " AND typeof(r.kind)='text' AND r.kind COLLATE BINARY=?"
         args.append(a.kind)
     sql += """ GROUP BY r.idx ORDER BY rank,r.idx LIMIT ?
              ), r AS (
