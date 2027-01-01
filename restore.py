@@ -249,8 +249,8 @@ def check_symlink(path, target):
             depth -= 1
 
 
-def unpack(stream, root, links, max_bytes, max_members, link_receipts=None):
-    count = size = link_count = symlink_readbacks = hardlink_readbacks = 0
+def unpack(stream, root, links, max_bytes, max_members, link_receipts=None, file_receipts=None):
+    count = size = link_count = symlink_readbacks = hardlink_readbacks = regular_count = 0
     # One explicit member per normalized archive path. An implicit parent
     # created during unpack is not an explicit member and may appear later.
     # Keep the path ledger off the Python heap, in an auto-deleted SQLite DB.
@@ -303,11 +303,15 @@ def unpack(stream, root, links, max_bytes, max_members, link_receipts=None):
                 measured=hashlib.sha256()
                 with archive.extractfile(member) as data, dest.open("xb") as out:
                     while block := data.read(CHUNK):
-                        out.write(block);measured.update(block)
+                        require(out.write(block)==len(block),"short regular member write");measured.update(block)
                     require(out.tell() == member.size, "truncated member")
                 dest.chmod(0o700 if member.mode & 0o111 else 0o600)
+                payload_digest=measured.hexdigest();regular_count+=1
                 seen.execute("UPDATE members SET size=?,digest=? WHERE path=?",
-                             (member.size,measured.hexdigest(),str(path)))
+                             (member.size,payload_digest,str(path)))
+                if file_receipts is not None:
+                    st=dest.lstat();require(stat.S_ISREG(st.st_mode) and st.st_size==member.size,"regular member identity changed")
+                    file_receipts.write(json.dumps([str(path),st.st_dev,st.st_ino,stat.S_IMODE(st.st_mode),member.size,payload_digest])+"\n")
             else:
                 raise Refusal("unsupported member")
         # One zero header was consumed by next(). Require the second and drain
@@ -329,8 +333,39 @@ def unpack(stream, root, links, max_bytes, max_members, link_receipts=None):
         if link_receipts is not None:link_receipts.write(json.dumps(["symlink",name,target])+"\n")
         symlink_readbacks += 1
     require(symlink_readbacks + hardlink_readbacks == link_count, "link readback coverage mismatch")
-    return {"members": count, "unique_explicit_member_paths": count, "file_bytes": size, "links": link_count,
+    return {"members": count, "unique_explicit_member_paths": count, "file_bytes": size, "regular_payloads":regular_count, "links": link_count,
             "symlink_readbacks": symlink_readbacks, "hardlink_readbacks": hardlink_readbacks}
+
+
+def verify_regular_receipts(root,ledger,expected_count,expected_bytes):
+    """Read every original regular archive payload once before publication.
+
+    No full directory-tree or continuous/atomic claim; additional unmanifested
+    paths require a complete external file manifest. Bounded by extraction size.
+    """
+    ledger.seek(0);count=size=0
+    def identity(st):return (st.st_dev,st.st_ino,st.st_size,stat.S_IMODE(st.st_mode),st.st_mtime_ns,st.st_ctime_ns)
+    try:
+        with closing(sqlite3.connect(""))as seen:
+            seen.execute("CREATE TABLE paths(path TEXT PRIMARY KEY) WITHOUT ROWID")
+            for line in ledger:
+                count+=1;require(count<=expected_count,"regular payload count mismatch")
+                name,dev,ino,mode,length,pin=json.loads(line);rel=relative(name);item=root/rel
+                try:seen.execute("INSERT INTO paths VALUES (?)",(str(rel),))
+                except sqlite3.IntegrityError:raise Refusal("duplicate regular payload receipt") from None
+                require(type(length) is int and 0<=length<=expected_bytes-size and type(pin) is str and DIGEST.fullmatch(pin),"regular payload budget or pin mismatch")
+                require(item.resolve(strict=True)==item,"regular payload changed after unpack")
+                with regular(item)as source:
+                    before=identity(os.fstat(source.fileno()))
+                    require(before[:4]==(dev,ino,length,mode),"regular payload changed after unpack")
+                    h=hashlib.sha256();remaining=length
+                    while block:=source.read(min(CHUNK,remaining+1)):
+                        remaining-=len(block);require(remaining>=0,"regular payload changed during readback");h.update(block)
+                    require(remaining==0 and h.hexdigest()==pin and identity(os.fstat(source.fileno()))==before and identity(item.lstat())==before,"regular payload changed during readback")
+                size+=length
+        require(count==expected_count and size==expected_bytes,"regular payload receipt coverage mismatch")
+    except OSError:raise Refusal("regular payload changed after unpack") from None
+    return count,size
 
 
 def verify_link_receipts(root, ledger, expected, max_bytes=128 << 30):
@@ -601,7 +636,7 @@ def restore(a):
     require(dest.name not in ("", ".", "..") and not os.path.lexists(dest),
             "destination must be a new path")
     dest = dest.parent.resolve(strict=True) / dest.name
-    with tempfile.TemporaryDirectory(prefix=".pocket-stage-", dir=dest.parent) as work, tempfile.TemporaryFile("w+t",dir=work) as link_receipts:
+    with tempfile.TemporaryDirectory(prefix=".pocket-stage-", dir=dest.parent) as work, tempfile.TemporaryFile("w+t",dir=work) as link_receipts, tempfile.TemporaryFile("w+t",dir=work) as file_receipts:
         root = Path(work) / "body"
         root.mkdir(mode=0o700)
         original_stage=stage_identity(root)
@@ -610,7 +645,7 @@ def restore(a):
             verify_spool(archive, expected, report["archive_bytes"])
             report["archive_spool_readback_verified"] = True
             with decoded(archive, name) as stream, tempfile.TemporaryFile("w+t", dir=work) as links:
-                report.update(unpack(stream, root, links, a.max_bytes, a.max_members,link_receipts))
+                report.update(unpack(stream, root, links, a.max_bytes, a.max_members,link_receipts,file_receipts))
         require(stage_identity(root)==original_stage,"restore stage changed after unpack")
         registry_before=None
         report["registry_checks"] = {"integrity_check": "not_verified",
@@ -632,6 +667,7 @@ def restore(a):
             require(registry_snapshot_identity(root)==registry_before,"registry changed across verification stages")
         report["registry_file_receipts_stage_rebound"]=registry_before is not None and bool(a.files_sums)
         report["link_stage_readbacks"]=verify_link_receipts(root,link_receipts,report["links"],a.max_bytes)
+        report["regular_payload_stage_readbacks"],report["regular_payload_stage_bytes"]=verify_regular_receipts(root,file_receipts,report["regular_payloads"],report["file_bytes"])
         require(stage_identity(root)==original_stage,"restore stage changed before publication")
         publish(root, dest)
     return {**report, "status": "RESTORED_QUARANTINED"}
