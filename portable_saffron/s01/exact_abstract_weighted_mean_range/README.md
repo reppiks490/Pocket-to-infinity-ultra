@@ -1,0 +1,3 @@
+# Exact abstract weighted mean range
+1–64 independent closed rational value and nonnegative weight intervals. Exact attainable minimum and maximum of the descriptive weighted mean conditional on positive total weight. Sorted endpoint sweeps, no exponential enumeration. A zero total may be possible and is reported separately; when all weights zero the mean is undefined. No inferred actual value, distribution, dependence or uncertainty probability. Synthetic non-sensitive abstract inputs only; not physical, financial, medical or predictive use.
+Run `python3 -B weighted_range.py < example.json`; tests `python3 -B -m unittest -v`.
