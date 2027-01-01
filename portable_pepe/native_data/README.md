@@ -168,3 +168,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v51 — exact abstract scalar CDF distance
 117 fixed local methods; all 116 previous descriptors preserved. Exact CDF area and maximum cumulative difference from supplied ordered abstract scalars and nonnegative weights, explicitly undefined on zero totals. Candidate #1096, review #1251, clean baseline #1258. All 51 transport suites and 162 source tests passed; 824 positive calls and 889 expected refusals. No predictive inference, external providers, installation or deployment.
+
+## Native v52 — exact abstract category partition
+118 fixed local methods; all 117 previous descriptors preserved. Compare bounded disjoint labeled half-open intervals, with five exact coverage categories and conditional agreement only on jointly known intervals. Candidate #1245, review #1269, clean baseline #1275. All 52 transport suites and 168 source tests passed; 834 positives and 905 expected refusals. No external providers, physical inference, installation or deployment.

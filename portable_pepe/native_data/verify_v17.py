@@ -8,7 +8,7 @@ def call(n,a,m,refused=False):
         assert p.returncode==0,p.stderr;return json.loads(p.stdout)
     qs=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}},{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":n,"arguments":a}}]
     p=subprocess.run(BASE+["mcp"],input="".join(json.dumps(x)+"\n" for x in qs),text=True,capture_output=True,timeout=15,check=True)
-    i,z=map(json.loads,p.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="51.0.0"
+    i,z=map(json.loads,p.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="52.0.0"
     if refused:assert z["error"]["code"]==-32602;return
     return json.loads(z["result"]["content"][0]["text"])
 T="text.literal_anchored_tag_index";B="doc.logical_booklet_sheet_plan"
@@ -38,5 +38,5 @@ for mode in ("cli","stdio"):
     for n,a in bad:call(n,a,mode,True);neg+=1
     results.append(local)
 assert results[0]==results[1]
-print(json.dumps({"fixed_methods":117,"new_methods":2,"positive_transport_calls":pos,"refusals":neg,"cli_stdio_exact_parity":True,"scope":"Literal tags and logical booklet placement only."}))
+print(json.dumps({"fixed_methods":118,"new_methods":2,"positive_transport_calls":pos,"refusals":neg,"cli_stdio_exact_parity":True,"scope":"Literal tags and logical booklet placement only."}))
 
