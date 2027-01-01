@@ -93,3 +93,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v26 — exact ordinary craft pack count
 91 fixed local methods; all 90 v25 descriptors preserved exactly. One reviewed standard-library method calculates minimal whole packages, exact shortfall and remainder for supplied same-unit ordinary craft quantities. Exact source PR664 and independent review PR775; gateway explicitly refuses pack counts above 2^53−1 to preserve interoperable integer precision. No purchase, material advice, regulated use or host activation. Public Galaxy v74 contains native v25 separately.
+
+## Native v27 — ordinary craft pack coverage
+92 fixed local methods; all 91 prior descriptors preserved exactly. Reviewed standard-library method audits up to 500 supplied ordinary craft item plans, separating actual zero from missing, null, blank, invalid or mismatched stock. Exact rational quantities and bounded integer pack totals. PR665 source, PR791 independent review, 536 positive and 443 refusal transport checks, 49 source unit tests. No buying, sourcing, regulated use or host activation. Public Galaxy v74 remains separate.
