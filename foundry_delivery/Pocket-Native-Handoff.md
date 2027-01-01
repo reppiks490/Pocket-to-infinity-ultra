@@ -2,7 +2,7 @@
 
 Anyone can read these files, clone the public branch or download the ZIP without a GitHub account.
 
-The public documentation branch is `model/foundry/T-820` at commit `9fa67dad49ef6774798a76d9663e7ef20b9331dc`. The running app and source ZIP share runtime revision `d98aa80940450e40c948be9a46a86c7c047bee07`.
+The public documentation, source, ZIP and launcher are on the [`model/foundry/T-820` branch](https://github.com/reppiks490/Pocket-to-infinity-ultra/tree/model/foundry/T-820). The running app and source ZIP share runtime revision `d98aa80940450e40c948be9a46a86c7c047bee07`.
 
 | Deliverable | Link |
 | --- | --- |
