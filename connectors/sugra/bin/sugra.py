@@ -81,6 +81,12 @@ def declared_content_type(response):
     return value
 
 
+def bounded_response_label(value,limit):
+    if type(value) is not str or len(value)>limit or any(not (32<=ord(c)<127 or c=="\t") for c in value):
+        raise ResponseRefused("INVALID_RESPONSE")
+    return value.strip(" \t")
+
+
 def declared_content_encoding(response):
     # This wrapper does not own bounded decompression. Do not admit an
     # explicit compressed/unsupported representation based on encoded length.
@@ -89,7 +95,7 @@ def declared_content_encoding(response):
         return None
     if len(values) != 1 or type(values[0]) is not str:
         raise ResponseRefused("INVALID_RESPONSE")
-    if values[0].strip(" \t").lower() != "identity":
+    if bounded_response_label(values[0],128).lower() != "identity":
         raise ResponseRefused("UNSUPPORTED_CONTENT_ENCODING")
     return "identity"
 
@@ -105,7 +111,7 @@ def declared_transfer_encoding(response):
         return None
     if len(values) != 1 or type(values[0]) is not str:
         raise ResponseRefused("INVALID_RESPONSE")
-    if values[0].strip(" \t").lower() != "chunked":
+    if bounded_response_label(values[0],128).lower() != "chunked":
         raise ResponseRefused("UNSUPPORTED_TRANSFER_ENCODING")
     if chunked is not True:
         raise ResponseRefused("INVALID_RESPONSE")
@@ -120,7 +126,7 @@ def declared_length(response):
     if (len(lengths) != 1 or type(lengths[0]) is not str
             or response.headers.get_all("Transfer-Encoding", [])):
         raise ResponseRefused("INVALID_RESPONSE")
-    token = lengths[0].strip(" \t")
+    token = bounded_response_label(lengths[0],64)
     if re.fullmatch(r"[0-9]{1,20}", token) is None:
         raise ResponseRefused("INVALID_RESPONSE")
     return int(token)
