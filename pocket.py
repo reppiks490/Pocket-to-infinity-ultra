@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import json
 import math
+import re
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -197,6 +198,34 @@ def catalog_counts_and_refs():
         db.close()
 
 
+_ENTRY_STRING_MARK=re.compile(r'["\\]')
+
+
+def entrypoint_lexical_budget(text):
+    """Bound nodes and nesting before allocation; not JSON validation."""
+    n=depth=i=0;length=len(text);delimiters='{}[],: \t\r\n"'
+    while i<length:
+        ch=text[i];i+=1
+        if ch in ' \t\r\n,:':continue
+        if ch in '}]':
+            depth-=1
+            if depth<0:return False
+            continue
+        n+=1
+        if n>4096 or depth>64:return False
+        if ch in '{[':depth+=1
+        elif ch=='"':
+            while i<length:
+                mark=_ENTRY_STRING_MARK.search(text,i)
+                if mark is None:return False
+                i=mark.end()
+                if mark[0]=='"':break
+                i+=1
+        else:
+            while i<length and text[i] not in delimiters:i+=1
+    return depth==0
+
+
 def active_entrypoint_metadata_valid(text):
     # Match the route-entrypoint shape limits before inventory inspection.
     # Bound decoder input and subsequent traversal without constructing a
@@ -209,6 +238,7 @@ def active_entrypoint_metadata_valid(text):
         return obj
     try:
         if len(text.encode("utf-8"))>1024*1024:return False
+        if not entrypoint_lexical_budget(text):return False
         value=json.loads(text,object_pairs_hook=unique)
         stack=[(value,0)];seen=0
         while stack:
