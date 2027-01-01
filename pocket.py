@@ -175,6 +175,9 @@ def strict_bridge_json(data):
 
 MAX_BRIDGE_JSON_NODES = 50_000
 MAX_BRIDGE_TEXT_BYTES = core.LIMIT
+# Preserve exact Python JSON integers within the ordinary decimal conversion
+# envelope; cross-language consumers still need their own exact-number schema.
+MAX_BRIDGE_INTEGER_MAGNITUDE = 10**4300
 
 
 class BridgeTextBudget(ValueError):
@@ -217,7 +220,13 @@ def validate_bridge_data(value, depth=0):
             pending.extend((child,level+1) for child in item)
         elif type(item) is str:
             check_text(item)
-        elif type(item) not in (int,float,bool,type(None)):
+        elif type(item) is int:
+            if item>=MAX_BRIDGE_INTEGER_MAGNITUDE or item<=-MAX_BRIDGE_INTEGER_MAGNITUDE:
+                raise ValueError("request integer digit budget")
+        elif type(item) is float:
+            if not math.isfinite(item):
+                raise ValueError("nonfinite request number")
+        elif type(item) not in (bool,type(None)):
             raise ValueError("request type")
 
 
