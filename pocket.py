@@ -308,6 +308,19 @@ def main():
                 categories=[result.get(k,0) for k in ("local","remote")]
                 category_coherent=(all(type(n) is int and n>=0 for n in categories)
                                    and type(local_remote) is int and sum(categories)==local_remote)
+            # Under the current flattened inventory contract, additional
+            # non-reserved keys are explicit reference taxonomy counts.
+            # An entirely omitted reference taxonomy remains legacy evidence;
+            # a supplied taxonomy must reconcile to the declared denominator.
+            reserved={"offline","catalog_available","catalog_status","bridge_present",
+                      "total","executable","references","registry","local","remote"}
+            reference_categories={k:n for k,n in result.items() if k not in reserved}
+            if reference_categories:
+                category_coherent=(category_coherent and type(references) is int
+                    and all(type(k) is str and bool(k.strip()) and
+                            not any(ord(c)<32 or 127<=ord(c)<=159 for c in k)
+                            and type(n) is int and n>=0 for k,n in reference_categories.items())
+                    and sum(reference_categories.values())==references)
             if (catalog in ("ready", "present")
                     and all(type(n) is int and n >= 0 for n in (total, local_remote, references))
                     and total == local_remote + references and category_coherent):
