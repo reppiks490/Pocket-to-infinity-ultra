@@ -41,6 +41,22 @@ def verify_response_identity(response, expected_url):
     if type(actual) is not str or actual != expected_url:
         raise ResponseRefused("RESPONSE_TARGET_CHANGED")
 
+def declared_content_type(response):
+    # The wrapper accepts explicit JSON media labels only. Absence is
+    # legacy adapter-owned; a label is not a proof that bytes decode.
+    values=response.headers.get_all("Content-Type", [])
+    if not values:return None
+    if len(values)!=1 or type(values[0]) is not str:
+        raise ResponseRefused("INVALID_RESPONSE")
+    value=values[0]
+    if len(value)>1024 or any(not (32<=ord(c)<127 or c=="\t") for c in value):
+        raise ResponseRefused("INVALID_RESPONSE")
+    label=value.split(";",1)[0].strip(" \t").lower()
+    if label!="application/json" and re.fullmatch(r"application/[a-z0-9!#$%&'*+.^_`|~-]+\+json",label) is None:
+        raise ResponseRefused("UNSUPPORTED_CONTENT_TYPE")
+    return value
+
+
 def declared_content_encoding(response):
     # This wrapper does not own bounded decompression. Do not admit an
     # explicit compressed/unsupported representation based on encoded length.
@@ -220,6 +236,7 @@ def fetch(path, auth):
         payload = None
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
             verify_response_identity(r, BASE + path)
+            media_type = declared_content_type(r)
             encoding = declared_content_encoding(r)
             transfer_encoding = declared_transfer_encoding(r)
             length = declared_length(r)
@@ -231,7 +248,8 @@ def fetch(path, auth):
             verify_declared_length(r, length)
             candidate = encode_response(read_json_response(r))
             verify_response_identity(r, BASE + path)
-            if (declared_content_encoding(r) != encoding
+            if (declared_content_type(r) != media_type
+                    or declared_content_encoding(r) != encoding
                     or declared_transfer_encoding(r) != transfer_encoding):
                 raise ResponseRefused("INVALID_RESPONSE")
             verify_declared_length(r, length, consumed=True)
