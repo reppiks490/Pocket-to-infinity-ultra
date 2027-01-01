@@ -477,8 +477,14 @@ def mcp_call(tool, arguments):
     with tempfile.TemporaryDirectory(prefix=".pocket-", dir=ROOT) as home:
         env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": home, "TMPDIR": home, "LANG": "C.UTF-8"}
         p = bounded_bridge([sys.executable, "-I", "-B", str(path)], APP, env, data)
+    # Keep the receive boundary independently accountable even if the
+    # transport adapter returns a malformed completion or violates its cap.
+    if type(p.returncode) is not int or type(p.stdout) is not bytes:
+        raise Refusal("INVALID_RESPONSE","Bridge completion has an invalid receipt shape.",4)
     if p.returncode:
         raise Refusal("BRIDGE_FAILED", "No unique successful bridge reply.", 4)
+    if len(p.stdout)>core.LIMIT:
+        raise Refusal("OUTPUT_LIMIT","Pocket bridge aggregate output exceeds the byte limit.",4)
     node_budget=BridgeResponseNodeBudget()
     replies = []
     initialized = False
