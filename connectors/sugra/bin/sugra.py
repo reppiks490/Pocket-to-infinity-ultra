@@ -32,6 +32,11 @@ class ResponseRefused(ValueError):
 # for ordinary adapter faults, not protection from hostile in-process code.
 _VALIDATION_ORIGIN = object()
 
+def payload_limit():
+    error=PayloadLimit()
+    error.validation_origin=_VALIDATION_ORIGIN
+    return error
+
 def validation_refusal(code, status=None):
     error = ResponseRefused(code, status)
     error.validation_receipt = (_VALIDATION_ORIGIN, code, status)
@@ -173,8 +178,12 @@ def verify_declared_length(response, expected, *, consumed=False):
     if declared_length(response) != expected:
         raise validation_refusal("INVALID_RESPONSE")
     if expected is None:
-        # Legacy/lengthless responses remain adapter-owned; do not claim a
-        # verified body byte count or independently read the transport.
+        # Legacy/lengthless responses remain adapter-owned. A known
+        # integer parser length (including invalid boolean-as-integer)
+        # with no length declaration contradicts this response framing.
+        # Do not treat omitted/unknown adapter state as a verified count.
+        if type(getattr(response,"length",None)) in (int,bool):
+            raise validation_refusal("INVALID_RESPONSE")
         return
     remaining = getattr(response, "length", None)
     if type(remaining) is not int or not 0 <= remaining <= expected:
@@ -195,49 +204,49 @@ def encode_response(value):
             raise ValueError("response depth")
         budget -= 1
         if budget < 0:
-            raise PayloadLimit()
+            raise payload_limit()
         # JSON cannot encode these values in fewer characters than this
         # conservative lower bound (escaping/indentation only adds length).
         minimum_chars += 1
         if type(item) is str:
             minimum_chars += len(item) + 1
             if len(item) > 8000:
-                raise PayloadLimit()
+                raise payload_limit()
             item.encode("utf-8", errors="strict")
         elif type(item) is dict:
             if len(item) > budget - len(pending):
-                raise PayloadLimit()
+                raise payload_limit()
             for key, child in item.items():
                 if type(key) is not str:
                     raise ValueError("nontext response key")
                 if len(key) > 8000:
-                    raise PayloadLimit()
+                    raise payload_limit()
                 key.encode("utf-8", errors="strict")
                 minimum_chars += len(key) + 3
                 if minimum_chars > 8000:
-                    raise PayloadLimit()
+                    raise payload_limit()
                 pending.append((child, depth + 1))
         elif type(item) is list:
             if len(item) > budget - len(pending):
-                raise PayloadLimit()
+                raise payload_limit()
             pending.extend((child, depth + 1) for child in item)
         elif type(item) is int:
             # 2**26576 exceeds 10**8000; reject definitely oversized decimal
             # integers before requesting any string conversion.
             if item.bit_length() > 26576:
-                raise PayloadLimit()
+                raise payload_limit()
         elif type(item) is float:
             if not math.isfinite(item):
                 raise ValueError("nonfinite response number")
         elif type(item) not in (bool, type(None)):
             raise ValueError("non-JSON response value")
         if minimum_chars > 8000:
-            raise PayloadLimit()
+            raise payload_limit()
     parts=[]; length=0
     for part in json.JSONEncoder(indent=1, ensure_ascii=True, allow_nan=False).iterencode(value):
         length += len(part)
         if length > 8000:
-            raise PayloadLimit()
+            raise payload_limit()
         parts.append(part)
     return "".join(parts)
 
@@ -398,6 +407,7 @@ def fetch(path, auth):
                     or declared_transfer_encoding(r)!=transfer_encoding
                     or declared_length(r)!=length):
                 raise ValueError("response declaration changed")
+            if length is None:verify_declared_length(r,None)
         except (Exception,SystemExit):
             raise validation_refusal("INVALID_RESPONSE") from None
     except urllib.error.HTTPError as e:
@@ -461,8 +471,13 @@ def fetch(path, auth):
         # establish that the transport open failed.
         print(json.dumps({"error_code": "TRANSPORT_UNAVAILABLE" if opening_transport else "INVALID_RESPONSE"}))
         sys.exit(1)
-    except PayloadLimit:
-        print(json.dumps({"error_code": "OUTPUT_LIMIT", "detail": "Request a smaller result."}))
+    except PayloadLimit as e:
+        # A third-party adapter or cleanup failure cannot establish that
+        # our bounded output serializer actually exceeded its limit.
+        receipt=({"error_code":"OUTPUT_LIMIT","detail":"Request a smaller result."}
+                 if getattr(e,"validation_origin",None) is _VALIDATION_ORIGIN
+                 else {"error_code":"INVALID_RESPONSE"})
+        print(json.dumps(receipt))
         sys.exit(1)
     except (Exception, SystemExit):
         print(json.dumps({"error_code": "INVALID_RESPONSE"}))
