@@ -487,8 +487,27 @@ def main():
             return output((legacy + found)[:a.limit])
         return output((found + legacy)[:a.limit])
     if a.cmd == "routes":
-        if a.query.startswith("ultra.") or not (APP / "MCPLaunch.py").is_file():
+        if type(a.limit) is not int or not 1<=a.limit<=500:
+            raise Refusal("INVALID_LIMIT","Use a limit of 1 to 500.")
+        if type(a.query) is not str or "\x00" in a.query or len(a.query)>4096:
+            raise Refusal("INPUT_INVALID","Route discovery query must be bounded UTF-8 text without NUL.")
+        try:
+            if len(a.query.encode("utf-8"))>4096:raise ValueError("query byte limit")
+        except (ValueError,UnicodeError):
+            raise Refusal("INPUT_INVALID","Route discovery query must be bounded valid UTF-8 text.") from None
+        # Casefold is only a discovery preference; exact invocation
+        # namespace grammar is unchanged.
+        if a.query.casefold().startswith("ultra."):
             return output(local_rows(a.query)[:a.limit])
+        bridge=APP/"MCPLaunch.py"
+        try:
+            info=bridge.lstat()
+        except FileNotFoundError:
+            return output(local_rows(a.query)[:a.limit])
+        except OSError:
+            raise Refusal("BRIDGE_UNAVAILABLE","Bridge path is unavailable.",4) from None
+        if not stat.S_ISREG(info.st_mode) or bridge.resolve()!=bridge:
+            raise Refusal("BRIDGE_UNAVAILABLE","Bridge path is not an ordinary file.",4)
         return output(mcp_call("pocket_execution_routes", {"query": a.query, "limit": a.limit}))
     if a.cmd == "routes-list":
         # Explicit empty or malformed filters must not become an omitted
