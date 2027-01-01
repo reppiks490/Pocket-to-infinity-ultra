@@ -129,3 +129,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ### Native v38
 103 fixed local methods. Adds exact closed-interval decimal grid inner/outer bounds and inclusive count from reviewed PR 974 and review PR 980. Authoritative string count preserves values above JavaScript safe integer; optional numeric projection only when exact. 102 prior descriptors unchanged; 666 positives, 627 expected refusals across 38 transport suites, 94 source tests (including local Node parser). No installed-host or public deployment claim.
+
+### Native v39
+104 fixed local methods. Adds exact rational explicit-bin membership, including unequal edges, final closed edge and below/above counts from reviewed PR 991 and review PR 995. 103 prior descriptors unchanged; 678 positives, 647 expected refusals across 39 transport suites, 98 source tests. Pure evaluator only; no installed-host or public deployment claim.
