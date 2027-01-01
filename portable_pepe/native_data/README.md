@@ -183,3 +183,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v56 — exact abstract table window totals
 122 fixed local methods; all 121 prior descriptors preserved. Exact signed totals and arithmetic means of supplied rectangular abstract tables, overlapping selections independent. Candidate #1312, review #1322; 128 cases, 4096 windows and 30016 exact field checks. All 56 transport suites and 191 source tests passed; 874 positives and 969 expected refusals. No external providers, installation or deployment.
+
+## Native v57 — exact descriptive paired midrank agreement
+123 fixed local methods; all 122 prior descriptors preserved. Exact averaged ties, centered rank products, sign and squared magnitude on supplied abstract pairs, undefined when insufficient or constant. Candidate #1326, review #1336; 128 cases and 13120 exact checks. All 57 transport suites and 197 source tests passed; 886 positives and 985 expected refusals. No inference, prediction, consequential use, external providers, installation or deployment.

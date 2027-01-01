@@ -4,6 +4,7 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys, math
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "rank_agreement.py": "a6a7c4d4bf6ca3e56eee95e96fd4c41f64044a78b247bc31d4b8462332f4b715",
  "table_window.py": "5f951811f8acc57113be177255909365d01f130208406d846ff6697d31bdf987",
  "recurrence.py": "ed2b9d7d4da25f8332b6c98d00e2100a8c0de058da90551a83c4b7d074c6e6cb",
  "rebin_bounds.py": "5c8f914478ff6febacbf9c0339e95951dc6de94478c7de2cdb998622feac90d4",
@@ -156,6 +157,7 @@ from interval_sum import evaluate as interval_sum_evaluate
 from level_set import evaluate as level_set_evaluate
 from cdf_distance import evaluate as cdf_evaluate
 from category_partition import evaluate as category_partition_evaluate
+from rank_agreement import evaluate as rank_agreement_evaluate
 from table_window import evaluate as table_window_evaluate
 from recurrence import evaluate as recurrence_evaluate
 from rebin_bounds import evaluate as rebin_bounds_evaluate
@@ -165,6 +167,7 @@ from sparse_labels import evaluate as sparse_labels_evaluate
 from compatibility import evaluate as compatibility_evaluate
 from preimage import evaluate as preimage_evaluate
 def abstract_interval_sum(a):return bounded_coverage_result(interval_sum_evaluate(a))
+def abstract_paired_midrank_agreement(a):return bounded_coverage_result(rank_agreement_evaluate(a))
 def abstract_table_window_totals(a):return bounded_coverage_result(table_window_evaluate(a))
 def abstract_formal_recurrence(a):return bounded_coverage_result(recurrence_evaluate(a))
 def abstract_marginal_rebin_bounds(a):return bounded_coverage_result(rebin_bounds_evaluate(a))
@@ -671,6 +674,7 @@ OPS={
  "math.abstract_marginal_rebin_bounds":(abstract_marginal_rebin_bounds,"Exact per-target marginal mass bounds of supplied abstract histograms without an assumed within-bin distribution.",obj({"source_edges":array({"type":"string","maxLength":26},2,33),"target_edges":array({"type":"string","maxLength":26},2,33),"mass":array({"type":"string","maxLength":26},1,32)})),
  "math.abstract_formal_recurrence":(abstract_formal_recurrence,"Exact finite formal affine recurrence from supplied rational coefficients, seeds and bias; no prediction.",obj({"coefficients":array({"type":"string","maxLength":26},1,8),"seeds":array({"type":"string","maxLength":26},1,8),"bias":{"type":"string","maxLength":26},"terms":{"type":"integer","minimum":1,"maximum":32}})),
  "math.abstract_table_window_totals":(abstract_table_window_totals,"Exact totals and arithmetic means in up to 32 independently selected half-open rectangular windows of supplied abstract numbers.",obj({"table":array(array({"type":"string","maxLength":26},1,16),1,16),"windows":array(array({"type":"integer","minimum":0,"maximum":16},4,4),1,32)})),
+ "math.abstract_paired_midrank_agreement":(abstract_paired_midrank_agreement,"Descriptive exact midrank agreement for supplied abstract matched pairs; sign and squared magnitude; not predictive or inferential.",obj({"pairs":array(array({"type":"string","maxLength":26},2,2),1,64)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -703,7 +707,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"56.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"57.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":

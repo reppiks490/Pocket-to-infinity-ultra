@@ -31,8 +31,8 @@ req=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"
 for i,(name,args,*_) in enumerate(cases+bad,3):req.append({"jsonrpc":"2.0","id":i,"method":"tools/call","params":{"name":name,"arguments":args}})
 res=subprocess.run(base+["mcp"],input="".join(json.dumps(x)+"\n" for x in req),text=True,encoding="utf-8",capture_output=True,timeout=15,check=True)
 replies=list(map(json.loads,res.stdout.splitlines()))
-assert len(replies)==2+len(cases)+len(bad) and replies[0]["result"]["serverInfo"]["version"]=="56.0.0"
-names=[x["name"] for x in replies[1]["result"]["tools"]];assert len(names)==len(set(names))==122
+assert len(replies)==2+len(cases)+len(bad) and replies[0]["result"]["serverInfo"]["version"]=="57.0.0"
+names=[x["name"] for x in replies[1]["result"]["tools"]];assert len(names)==len(set(names))==123
 def cli(name,args):return subprocess.run(base+["call",name],input=json.dumps(args),text=True,encoding="utf-8",capture_output=True,timeout=5)
 for i,(name,args,expected) in enumerate(cases,2):
  c=cli(name,args);assert c.returncode==0,c.stderr
@@ -44,4 +44,4 @@ for i,(name,args,expected) in enumerate(cases,2):
   assert svg.find("s:title",ns).text==args["title"] and len([r for r in svg.findall("s:rect",ns) if "data-bin" in r.attrib])==2
 for i,(name,args) in enumerate(bad,2+len(cases)):
  assert cli(name,args).returncode!=0 and replies[i]["error"]["code"]==-32602
-print(json.dumps({"fixed_methods":122,"new_methods":9,"positive_transport_calls":2*len(cases),"refusals":2*len(bad)}))
+print(json.dumps({"fixed_methods":123,"new_methods":9,"positive_transport_calls":2*len(cases),"refusals":2*len(bad)}))
