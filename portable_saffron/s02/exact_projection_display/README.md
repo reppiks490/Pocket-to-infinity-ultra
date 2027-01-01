@@ -1,0 +1,2 @@
+# Exact vector decomposition display audit
+Round exact vector, axis, projected and residual coordinates for presentation (half-even/up, 0–32 places). Quantify reconstruction drift versus exact and displayed input, and rounded residual dot exact axis. Bounds are one quantum per reconstruction, half a quantum times the sum of absolute axis components for residual dot drift. Exact decomposition stays authoritative. Abstract math only. Run python3 -B display.py <example.json; tests python3 -B -m unittest -v.
