@@ -121,7 +121,7 @@ class ConnectorReceipts(unittest.TestCase):
     def test_http_error_cleanup_failure_stays_redacted(self):
         err=urllib.error.HTTPError(m.BASE+"/fixture",429,"fixture",None,io.BytesIO(b"private marker"))
         with patch.object(err,"close",side_effect=RuntimeError("private fixture")):
-            self.assertEqual(self.fake(error=err),(1,{"http_status":429,"error_code":"RATE_LIMITED"}))
+            self.assertEqual(self.fake(error=err),(1,{"error_code":"INVALID_RESPONSE"}))
     def test_success_is_not_published_before_response_cleanup(self):
         opener=fixture_opener()
         opener.open.return_value.__exit__.side_effect=SystemExit("private fixture")

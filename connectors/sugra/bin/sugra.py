@@ -376,19 +376,22 @@ def fetch(path, auth):
         # status unless the response target also exactly matches the request.
         # Do not expose either URL, error body, or accessor diagnostics.
         code=actual=None
+        cleanup_ok=False
         try:
             code=e.code
             if opening_transport:actual=e.geturl()
         except (Exception,SystemExit):
             pass
         finally:
-            try:e.close()
+            try:
+                e.close()
+                cleanup_ok=True
             except (Exception,SystemExit):pass
         # HTTPError is an error/redirect envelope, not a successful or
         # informational final response. Rebind the same status and target
         # after cleanup without reading or exposing its body.
         stable=False
-        if opening_transport and type(code) is int and 300<=code<=599 and type(actual) is str:
+        if cleanup_ok and opening_transport and type(code) is int and 300<=code<=599 and type(actual) is str:
             try:
                 after_code,after_url=e.code,e.geturl()
                 stable=type(after_code) is int and after_code==code and type(after_url) is str and after_url==actual
