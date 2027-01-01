@@ -1,0 +1,17 @@
+...E...
+======================================================================
+ERROR: test_runtime_all_dependency_gates (__main__.Test.test_runtime_all_dependency_gates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SOURCE_ROOT>/portable_lattice/l09/window-qualified-mask-ledger/test_ledger.py", line 83, in test_runtime_all_dependency_gates
+    x=root/p.relative_to(ROOT);x.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,x)
+                                                                          ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<SOURCE_ROOT>/portable_lattice/l03/uncertain_grid/uncertain_grid.py'
+
+----------------------------------------------------------------------
+Ran 7 tests in 21.767s
+
+FAILED (errors=1)
