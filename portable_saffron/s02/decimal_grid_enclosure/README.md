@@ -1,0 +1,2 @@
+# Decimal grid enclosure
+For an abstract exact closed rational interval, produce the smallest enclosing decimal grid interval and the extreme grid points inside the original range, if any. Grid point count is exact and inclusive. Precision 0–32 places, signed floor/ceil, expansion beyond each endpoint explicit. No statistical confidence or physical application. Run `python3 -B enclosure.py < example.json` and `python3 -B -m unittest -v`. Offline standalone.
