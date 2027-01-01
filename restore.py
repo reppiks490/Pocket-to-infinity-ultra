@@ -67,8 +67,19 @@ def sums_line(line):
 
 def manifest(directory, name, pin):
     require(ASSET.fullmatch(name), "use a manifest filename inside --parts-dir")
-    with regular(directory / name) as f:
+    # The digest must identify the same ordinary manifest descriptor and
+    # pathname throughout its read; substitution is not a clean receipt.
+    def identity(info):
+        return info.st_dev,info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns
+    path=directory/name
+    with regular(path) as f:
+        before=identity(os.fstat(f.fileno()))
         data = f.read(CHUNK + 1)
+        require(identity(os.fstat(f.fileno()))==before,"release manifest changed during read")
+    try:
+        require(identity(path.lstat())==before,"release manifest changed after read")
+    except OSError:
+        raise Refusal("release manifest changed after read") from None
     require(len(data) <= CHUNK, "oversized release manifest")
     digest = hashlib.sha256(data).hexdigest()
     if pin is not None:
