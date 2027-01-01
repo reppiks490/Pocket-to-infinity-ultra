@@ -1,0 +1,3 @@
+Preregistered reporting cut falsifier test ran before CLI existed: 1 test, failed as expected (entrypoint missing exit 2 vs expected 0). Raw local path-bearing traceback excluded. No production file written before observed failure.
+
+R2 review-only test extension after initial exact ZIP fresh replay: 6 methods passed in 106.703s and five CLI expected bytes matched. Preserve initial source ZIP unchanged. Added 3→4-window maximum nonidentity explicit injection, all 8 coarse/16 fine masks including nonempty complement, and valid overlaps/empty fibers. Duplicate injection and missing/duplicate projected mask refusals, one missing pin gate. No production or fixture bytes changed. Additional method is test coverage, not new functionality.
