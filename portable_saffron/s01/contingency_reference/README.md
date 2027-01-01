@@ -1,0 +1,2 @@
+# Exact descriptive count-table reference
+For an abstract 2–16 by 2–16 table of nonnegative integer counts (<10^12 each), compute row, column and grand totals, exact product-of-margins expected counts, signed residuals and sum of squared residuals divided by positive expected counts. Zero-expected cells are excluded with explicit unavailable contribution; all-zero reference is undefined. This is descriptive arithmetic only, never inference, significance, prediction, people ranking, physical or financial interpretation. Run `python3 -B contingency.py <example.json`.
