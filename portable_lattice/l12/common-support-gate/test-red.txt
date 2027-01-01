@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_joint_impossible (__main__.Tests.test_joint_impossible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-root>/portable_lattice/l12/common-support-gate/test_gate.py", line 27, in test_joint_impossible
+    o=self.ok(make());self.assertEqual((o['original_satisfying'],o['zero_common'],o['positive_common'],o['joint_passing']),(9,5,4,0))
+      ^^^^^^^^^^^^^^^
+  File "<isolated-root>/portable_lattice/l12/common-support-gate/test_gate.py", line 23, in ok
+    p=call(OWN,q);self.assertEqual(p.returncode,0,p.stderr);return json.loads(p.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '<isolated-root>/portable_lattice/l12/common-support-gate/support_gate.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.703s
+
+FAILED (failures=1)
