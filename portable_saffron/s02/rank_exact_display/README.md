@@ -1,0 +1,2 @@
+# Exact rounded abstract order comparison display
+0–6 decimal places, exact signed tau-b square root rounding by integer square root and exact midpoint square comparison. Half-even/half-away explicit, no float approximation. Five pair-category percentages conserve 100, largest remainder ties fixed category order; exact proportions retained. Undefined tau-b stays null. Python standard library: `python3 -B rank_round.py <example.json`; `python3 -B -m unittest -v`. Five tests, three invalid controls, exact tie and signed controls. No human ranking, prediction or decisions.
