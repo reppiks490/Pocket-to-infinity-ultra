@@ -1,0 +1,1 @@
+Before creating policy_comparison.py, ran python -I -B test_profiles.py Tests.test_incomparable_tradeoff. One method failed at missing new entrypoint (child exit 2, 10.644s) after exact actual N receipt binding. Raw path-containing traceback retained privately. Initial five methods passed; expanded width/4-profile and runtime-gate checks in VERIFICATION.md.
