@@ -1,0 +1,32 @@
+Actual first failing test; absolute paths sanitized.
+F
+======================================================================
+FAIL: test_opposite_and_receiver (__main__.Tests.test_opposite_and_receiver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<package>/portable_lattice/l06/triple-reference-table-handoff/test_handoff.py", line 21, in test_opposite_and_receiver
+    a,b=(self.good(fixture(n)) for n in ('left-heavy','right-heavy'));ta,tb=(self.tables(r) for r in (a,b))
+    ^^^
+  File "<package>/portable_lattice/l06/triple-reference-table-handoff/test_handoff.py", line 21, in <genexpr>
+    a,b=(self.good(fixture(n)) for n in ('left-heavy','right-heavy'));ta,tb=(self.tables(r) for r in (a,b))
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "<package>/portable_lattice/l06/triple-reference-table-handoff/test_handoff.py", line 16, in good
+    r=call(CLI,q);self.assertEqual((r.returncode,r.stderr),(0,b''),r.stderr);self.assertNotIn(b'synthetic-id-',r.stdout);x=json.loads(r.stdout);self.assertEqual(x['bundle_sha256'],sha(canon(x['bundle'])));return x
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[220 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'<python>: c'
+-  b"an't open file '<workspace>/pocket-lattice-l06-v4-n-2027"
+-  b"0101/portable_lattice/l06/triple-reference-table-handoff/handoff.py': [Errno"
+-  b' 2] No such file or directory\n') : b"<python>: can't open file '<package>/portable_lattice/l06/triple-reference-table-handoff/handoff.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.030s
+
+FAILED (failures=1)
