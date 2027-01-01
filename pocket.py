@@ -491,6 +491,14 @@ def main():
             return output(local_rows(a.query)[:a.limit])
         return output(mcp_call("pocket_execution_routes", {"query": a.query, "limit": a.limit}))
     if a.cmd == "routes-list":
+        # Explicit empty or malformed filters must not become an omitted
+        # filter; validate before either local fallback or catalog reads.
+        if a.kind is not None and not route_input_valid(a.kind):
+            raise Refusal("INPUT_INVALID", "Route kind must be bounded nonblank UTF-8 text without controls.")
+        if type(a.invocable) is not bool:
+            raise Refusal("INPUT_INVALID", "Route declaration filter must be an explicit boolean.")
+        if type(a.limit) is not int or not 1<=a.limit<=500:
+            raise Refusal("INVALID_LIMIT", "Use a limit of 1 to 500.")
         if not DB.is_file() or a.kind == "local":
             return output(local_rows(kind=a.kind)[:a.limit] if not a.invocable or core.node_runtime() else [])
         sql = "SELECT i.idx,i.kind,i.name,i.invoke_status,i.installed_path,i.blocker FROM invoke_registry i WHERE 1=1"
