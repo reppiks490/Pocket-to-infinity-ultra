@@ -1,0 +1,3 @@
+# Typed rational ledger CSV
+Offline, 16 fixed columns, 13 summary rows and 1–64 record rows. Every data cell is a canonical JSON value encoded inside CSV, including string quotes, so exact fractions, raw types, null and booleans survive. Record state distinguishes absent from explicit null. CRLF records, UTF-8; use the supplied read_rows parser to recover types. Not a spreadsheet formula workflow; do not use automatic type conversion. read_rows validates canonical cell structure, not numeric truth; regenerate from original JSON to verify accuracy. Run `python3 -B rational_csv.py < example.json` and `python3 -B -m unittest -v`. No native Office/Pocket verification.
+Each encoded cell is limited to 4096 ASCII characters; overlong cells refuse rather than truncate.
