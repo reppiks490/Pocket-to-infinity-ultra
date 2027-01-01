@@ -1,0 +1,2 @@
+# Exact formal Bernstein enclosure
+Convert supplied rational power coefficients to a declared Bernstein degree up to12, on abstract [0,1]. Bernstein convex hull bounds the value; midpoint subdivision tightens the enclosure, not generally exact extrema. Up to64 rational query points in the interval, exact values and half-specific bounds, degree elevation explicit. No extrapolation or physical/targeting/predictive/financial interpretation. Run `python3 -B bernstein.py <example.json`.
