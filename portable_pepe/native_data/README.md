@@ -99,3 +99,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v28 — typed ordinary craft coverage CSV
 93 fixed local methods; all 92 prior descriptors preserved exactly. One reviewed standard-library method exports canonical inert UTF-8 CRLF CSV, 15 columns and up to 502 data rows, typed stock values and exact arithmetic. PR669 and independent review PR809. Gateway preserves exact interoperable integer caps and 512 KiB result bound; refuses oversized Unicode output. No actual purchasing, sourcing, regulated use, external provider, automatic spreadsheet import or installed host activation. Public Galaxy v74 remains separate.
+
+## Native v29 — exact abstract polynomial interpolation
+94 fixed local methods; all 93 previous descriptors preserved exactly. Reviewed standard-library Newton interpolation for 2–12 unique abstract rational nodes, 0–64 queries, exact coefficients and degree; outside declared interval returns null, large-offset float collisions flagged. Source PR819 and independent reference review PR826. 560 positive and 475 refusal checks; 54 source tests. No prediction, physical-model or causal claims, external service or installed host activation. Public v74 separate.
