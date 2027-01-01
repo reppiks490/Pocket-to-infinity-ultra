@@ -1,0 +1,3 @@
+# Abstract disjoint category feasibility
+Given 1–64 declared disjoint exhaustive abstract category percentage labels, known positive denominator, and a declared rounding convention per label, determine whether integer counts could sum to the denominator. Check independent ranges and tighten each range under the exact total, without allocating or inferring actual counts. Uses exact rational arithmetic and integer bounds only, no enumeration. If categories overlap or do not exhaust the denominator, this rule does not apply. Synthetic non-sensitive aggregates only; not individual inference or physical/financial/predictive use.
+Run `python3 -B count_partition.py < example.json` and `python3 -B -m unittest -v`.
