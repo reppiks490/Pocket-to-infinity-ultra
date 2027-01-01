@@ -550,7 +550,10 @@ def main():
                 SELECT idx FROM invoke_registry
                 GROUP BY idx HAVING count(*)=1 AND min(typeof(idx))='integer' AND idx>=0
               )
-              SELECT i.idx,i.kind,i.name,i.invoke_status,i.installed_path,i.blocker FROM invoke_registry i
+              SELECT i.idx,i.kind,i.name,i.invoke_status,i.installed_path,i.blocker,
+                (SELECT count(*) FROM records x WHERE typeof(x.name)='text' AND x.name COLLATE BINARY=i.name COLLATE BINARY) AS _record_name_count,
+                (SELECT count(*) FROM invoke_registry x WHERE typeof(x.name)='text' AND x.name COLLATE BINARY=i.name COLLATE BINARY) AS _invoke_name_count
+              FROM invoke_registry i
               JOIN invoke_ids u ON u.idx=i.idx JOIN record_ids r ON r.idx=i.idx
                 AND typeof(r.kind)='text' AND typeof(r.name)='text'
                 AND typeof(i.kind)='text' AND typeof(i.name)='text'
@@ -567,7 +570,20 @@ def main():
         if a.kind:
             sql += " AND i.kind COLLATE BINARY=?"
             args.append(a.kind)
-        return output(route_rows(sql + " ORDER BY i.idx LIMIT ?", args + [a.limit]))
+        selected=route_rows(sql + " ORDER BY i.idx LIMIT ?", args + [a.limit])
+        if a.invocable:
+            for row in selected:
+                rc,ic=row.pop("_record_name_count",None),row.pop("_invoke_name_count",None)
+                unique_name=type(rc) is int and rc==1 and type(ic) is int and ic==1
+                name=row["name"]
+                literal=route_input_valid(name) and not name.startswith("ultra.") and unique_name
+                active=row["invoke_status"] in activation.ACTIVE
+                row["selector_evidence"]={"scope":"declared_catalog_selector_shape_only",
+                    "numeric_smoke_selector":active and row["idx"]<10**18,
+                    "literal_smoke_selector":active and literal and not name.isdecimal(),
+                    "bound_name_selector":literal and row["kind"] in ("local","remote"),
+                    "runtime_verified":False,"execution_authorized":False}
+        return output(selected)
     if a.cmd == "invoke":
         if not activation.smoke_timeout_valid(a.timeout):
             raise Refusal("TIMEOUT_INVALID", "Use a finite smoke timeout above zero up to 900 seconds.")
