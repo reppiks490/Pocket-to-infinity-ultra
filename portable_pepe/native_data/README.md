@@ -117,3 +117,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v34 — sparse abstract category count coverage
 99 fixed local methods; 98 prior descriptors exact. Source PR855 and independent review PR910. Typed unknowns and observed totals, separately normalized paired subset, full remains null unless complete positive totals. 620 positives and 563 expected refusals across 34 transport suites; 75 source tests. Bounded scalar input and result. No inference, personal classification, external host activation or public deployment.
+
+## Native v35 — literal sparse abstract category count CSV
+100 fixed local methods; 99 prior descriptors exact. Source PR858 and independent review PR927. Literal UTF-8/CRLF output, distinct observed totals, paired subset and missing values; 632 positive and 581 expected refusals across 35 transport suites; 79 source tests. No spreadsheet execution, inference, personal classification, external host activation or deployment.
