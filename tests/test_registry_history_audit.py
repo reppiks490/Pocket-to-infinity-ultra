@@ -79,8 +79,8 @@ class HistoryAudit(unittest.TestCase):
         b=self.make("b",[(1,"local","x")])
         c=self.make("c",[(1,"local","x")])
         real=audit.read_copy
-        def change(path):
-            result=real(path)
+        def change(path,**kwargs):
+            result=real(path,**kwargs)
             if path==c:
                 with closing(sqlite3.connect(a)) as db,db:
                     db.execute("UPDATE records SET name='changed'")

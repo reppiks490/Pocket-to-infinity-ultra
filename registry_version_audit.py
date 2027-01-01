@@ -20,7 +20,9 @@ MAX_IDENTITY_BYTES = 4096
 MAX_TOTAL_IDENTITY_BYTES = 16 * 1024 * 1024
 
 
-def read_copy(filename):
+def read_copy(filename,*,record_limit=None):
+    if record_limit is None:record_limit=MAX_RECORDS
+    require(type(record_limit) is int and 0<=record_limit<=MAX_RECORDS,"invalid record budget")
     path = Path(filename).absolute()
     try:
         before = snapshot(path)
@@ -40,8 +42,8 @@ def read_copy(filename):
             require({"idx","kind","name"} <= columns, "required record identity columns missing")
             require(db.execute("PRAGMA integrity_check(1)").fetchall()==[("ok",)],
                     "snapshot integrity check failed")
-            for idx,kind,name in db.execute("SELECT idx,kind,name FROM records LIMIT ?",(MAX_RECORDS+1,)):
-                require(len(identities) < MAX_RECORDS, "record budget exceeded")
+            for idx,kind,name in db.execute("SELECT idx,kind,name FROM records LIMIT ?",(record_limit+1,)):
+                require(len(identities) < record_limit, "record budget exceeded")
                 require(type(idx) is int and idx>=0 and idx not in identities,
                         "invalid or duplicate stored record ID")
                 require(valid_identity(kind) and valid_identity(name), "malformed stored identity")
@@ -144,7 +146,7 @@ def compare_history(files):
             raise AuditRefusal("history snapshot unavailable or malformed") from None
         require(expected[:2] not in physical, "history requires distinct physical copies")
         require(total_bytes + expected[2] <= MAX_HISTORY_BYTES, "history byte budget exceeded")
-        receipt,current,names,observed,path = read_copy(path)
+        receipt,current,names,observed,path = read_copy(path,record_limit=min(MAX_RECORDS,MAX_HISTORY_RECORDS-total_records))
         require(observed == expected, "history snapshot changed before read")
         total_bytes += receipt["bytes"]
         total_records += receipt["records"]
