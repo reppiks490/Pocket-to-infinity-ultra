@@ -1,0 +1,2 @@
+# Exact abstract rank-fraction display
+`python3 -B rank_display.py < example.json`. Fraction is (competition rank − 1)/(other supplied item count), not a population percentile. Singleton undefined. Directed outward decimal enclosure and nearest label certified only when exact endpoints round identically. Half-even or half-up, 0–32 decimal places. Independent closed rational intervals and marginal bounds only; no inferred actual order, people, investing or consequential decisions. `python3 -B -m unittest -v`.
