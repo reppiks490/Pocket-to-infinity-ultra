@@ -289,7 +289,11 @@ def run_ref(a):
             raise Refusal("TIMEOUT_INVALID", "Use a finite smoke timeout above zero up to 900 seconds.")
     act = activation.inspect(rec, ACTIVATED) if active else None
     runnable = bool(not ambiguous and act and not act.get("broken"))
-    out = {"record": rec, "invoke_command": f"pocket.py invoke {rec['idx']} --run",
+    command_status = ("AMBIGUOUS" if ambiguous else "NOT_RUNNABLE" if not runnable
+                      else "UNADDRESSABLE_ID" if rec["idx"]>=10**18 else "HEALTH_CHECK_ONLY")
+    out = {"record": rec,
+           "invoke_command": f"pocket.py invoke {rec['idx']} --run" if command_status=="HEALTH_CHECK_ONLY" else None,
+           "numeric_command_status": command_status,
            "exec": {"runnable": runnable, "entrypoint": act, "scope": "health_check_only"}}
     if ambiguous:
         out["name_matches"] = [{"idx": r["idx"], "invoke_status": r["invoke_status"]} for r in found]
