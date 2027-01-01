@@ -1,0 +1,2 @@
+# Sparse abstract curve difference
+`python3 -B sparse_difference.py < example.json`. Required strictly increasing rational x, optional y, distinct absent/null/blank/invalid/observed. Only adjacent valid knot pairs are available; compare intersection of those segments. Declared common interval and known/uncovered lengths separate. Full area only when entire positive common interval is covered, point-only and disjoint distinct. No inferred bridging, zero, physical or consequential interpretation. `python3 -B -m unittest -v`.
