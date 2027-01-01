@@ -159,6 +159,7 @@ from level_set import evaluate as level_set_evaluate
 from cdf_distance import evaluate as cdf_evaluate
 from category_partition import evaluate as category_partition_evaluate
 from linear_contrast import evaluate as linear_contrast_evaluate
+from sparse_run_length import sparse as sparse_rational_runs_evaluate
 from rank_agreement import evaluate as rank_agreement_evaluate
 from table_window import evaluate as table_window_evaluate
 from recurrence import evaluate as recurrence_evaluate
@@ -169,6 +170,15 @@ from sparse_labels import evaluate as sparse_labels_evaluate
 from compatibility import evaluate as compatibility_evaluate
 from preimage import evaluate as preimage_evaluate
 def abstract_interval_sum(a):return bounded_coverage_result(interval_sum_evaluate(a))
+def abstract_sparse_rational_runs(a):
+ if type(a) is not dict or set(a)!={"positions"} or type(a["positions"]) is not list or not 1<=len(a["positions"])<=256:raise ValueError("Position schema")
+ for r in a["positions"]:
+  if type(r) is not dict or set(r)-{"value"}:raise ValueError("Position schema")
+  v=r.get("value")
+  if v is not None and type(v) not in (str,int,bool):raise ValueError("Bounded literal scalars only")
+  if type(v) is str and len(v)>64:raise ValueError("Text too long")
+  if type(v) is int and abs(v)>9007199254740991:raise ValueError("Integer too large")
+ return bounded_coverage_result(sparse_rational_runs_evaluate(a))
 def abstract_signed_linear_contrasts(a):return bounded_coverage_result(linear_contrast_evaluate(a))
 def abstract_paired_midrank_agreement(a):return bounded_coverage_result(rank_agreement_evaluate(a))
 def abstract_table_window_totals(a):return bounded_coverage_result(table_window_evaluate(a))
@@ -679,6 +689,7 @@ OPS={
  "math.abstract_table_window_totals":(abstract_table_window_totals,"Exact totals and arithmetic means in up to 32 independently selected half-open rectangular windows of supplied abstract numbers.",obj({"table":array(array({"type":"string","maxLength":26},1,16),1,16),"windows":array(array({"type":"integer","minimum":0,"maximum":16},4,4),1,32)})),
  "math.abstract_paired_midrank_agreement":(abstract_paired_midrank_agreement,"Descriptive exact midrank agreement for supplied abstract matched pairs; sign and squared magnitude; not predictive or inferential.",obj({"pairs":array(array({"type":"string","maxLength":26},2,2),1,64)})),
  "math.abstract_signed_linear_contrasts":(abstract_signed_linear_contrasts,"Exact supplied abstract signed weighted contrasts with contribution cancellation and offset invariance; no fitted weights, scoring or prediction.",obj({"rows":array(obj({"id":{"type":"string","maxLength":32},"value":{"type":"string","maxLength":26}}),1,32),"contrasts":array(obj({"id":{"type":"string","maxLength":32},"weights":{"type":"object","maxProperties":32,"additionalProperties":{"type":"string","maxLength":26}}}),1,16)})),
+ "math.abstract_sparse_rational_runs":(abstract_sparse_rational_runs,"Exact contiguous runs and known adjacent transitions in supplied ordered rational observations; missing states stay unknown; no inference or prediction.",obj({"positions":array({"type":"object","properties":{"value":{"type":["string","integer","boolean","null"],"maxLength":64,"minimum":-9007199254740991,"maximum":9007199254740991}},"additionalProperties":False},1,256)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -711,7 +722,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"58.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"59.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
