@@ -1,0 +1,1 @@
+Inert canonical typed JSON CSV, 23 summary rows, up to 64 declared and 64 observed ranks, 13 ordered fields, 4096 encoded chars per cell. Rank table is only observed values sorted, not original ID order. No spreadsheet evaluation. python3 -B concentration_csv.py < example.json.
