@@ -1,0 +1,1 @@
+Before creating column_admission.py, ran `python -I -B test_columns.py Tests.test_explicit_permutation`. One method failed because the new entrypoint did not exist (child exit 2); original fixture/K receipt binding had succeeded. Raw path-containing traceback remains private; five initial tests subsequently passed, expanded suite in VERIFICATION.md.
