@@ -1,0 +1,20 @@
+F
+======================================================================
+FAIL: test_pairwise_not_triple (test_three.Tests.test_pairwise_not_triple)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SOURCE_ROOT>/portable_lattice/l12/three-wave-common-support/test_three.py", line 49, in test_pairwise_not_triple
+    a=self.check(['III','IOO','OIO','OOI']);b=self.check(['OOO','OII','IOI','IIO'])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l12/three-wave-common-support/test_three.py", line 47, in check
+    q=make(scenario(tr,groups,targets),ix);y,o=call(J,q);oracle(tr,groups,q,y);self.assertNotIn(b'synthetic-',o);return y
+                                               ^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l12/three-wave-common-support/test_three.py", line 9, in call
+    if ok:assert p.returncode==0,p.stderr;return json.loads(p.stdout),p.stdout
+                 ^^^^^^^^^^^^^^^
+AssertionError: b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '<SOURCE_ROOT>/portable_lattice/l12/three-wave-common-support/three_common.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.177s
+
+FAILED (failures=1)
