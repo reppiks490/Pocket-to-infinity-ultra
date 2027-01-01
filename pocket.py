@@ -517,9 +517,19 @@ def main():
             raise Refusal("CATALOG_UNAVAILABLE","Catalog path is not a regular file.",4)
         legacy = registry_search(a) if catalog_info is not None else []
         found = local_rows(a.query, a.kind)
-        if legacy and not a.query.casefold().startswith("ultra."):
+        if not legacy or a.query.casefold().startswith("ultra."):
+            return output((found + legacy)[:a.limit])
+        if not a.query.strip():
             return output((legacy + found)[:a.limit])
-        return output((found + legacy)[:a.limit])
+        # Preserve each surface's deterministic ordering and legacy-name
+        # preference, but do not let metadata-only or unverified catalog
+        # candidates starve a direct first-party descriptor-name hit.
+        legacy_name=[row for row in legacy if type(row.get("discovery_rank")) is int and row["discovery_rank"]<=7]
+        legacy_other=[row for row in legacy if not (type(row.get("discovery_rank")) is int and row["discovery_rank"]<=7)]
+        words=a.query.casefold().split()
+        local_name=[row for row in found if all(w in row["name"].casefold() for w in words)]
+        local_other=[row for row in found if not all(w in row["name"].casefold() for w in words)]
+        return output((legacy_name+local_name+legacy_other+local_other)[:a.limit])
     if a.cmd == "routes":
         if a.query.startswith("ultra.") or not (APP / "MCPLaunch.py").is_file():
             return output(local_rows(a.query)[:a.limit])
