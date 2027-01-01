@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_complement_not_duplicate (test_union.Tests.test_complement_not_duplicate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SOURCE_ROOT>/portable_lattice/l16/same-root-disclosure-union/test_union.py", line 51, in test_complement_not_duplicate
+    y=run(request(raw,groups));oracle(raw,groups,0,len(raw),y)
+      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l16/same-root-disclosure-union/test_union.py", line 24, in run
+    if ok: assert v.returncode==0,v.stderr;return json.loads(v.stdout)
+                  ^^^^^^^^^^^^^^^
+AssertionError: b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '<SOURCE_ROOT>/portable_lattice/l16/same-root-disclosure-union/disclosure_union.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.038s
+
+FAILED (failures=1)
