@@ -195,3 +195,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v60
 126 fixed local methods. Adds exact finite decimal representability with minimum required places and declared place fit; repeating decimals are explicitly unavailable as finite text. Exact bounded rational strings, 1–128 values and 0–40 places; no inferred precision, physical or financial interpretation. Original #1395, independent #1398 and #1419; pure derivative strips CLI block and sys import. All previous 125 descriptors identical; 60 transport suites, 924 successes, 1,039 expected refusals, 214 source tests. No external provider, installed host activation or public deployment.
+
+## Native v61
+127 fixed local methods. Adds exact descriptive directional reference-pair tolerance with signed/absolute/relative error, governing supplied limit and exact margin; zero reference has unavailable relative error. Bounded rational strings only, 1–128 pairs. Original #1410, independent #1413 and #1432; pure derivative strips CLI block and sys import. All previous 126 descriptors identical; 61 transport suites, 936 successes, 1,055 expected refusals, 220 source tests. No inferred tolerance, real-world safety/physical/financial interpretation, external provider, installed host activation or public deployment.
