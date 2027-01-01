@@ -33,13 +33,13 @@ def verify_response_identity(response, expected_url):
     code = response.status
     if type(code) is not int or not 100 <= code <= 599:
         raise ResponseRefused("INVALID_RESPONSE")
+    actual = response.geturl()
+    if type(actual) is not str or actual != expected_url:
+        raise ResponseRefused("RESPONSE_TARGET_CHANGED")
     if code == 206 or response.headers.get("Content-Range") is not None:
         raise ResponseRefused("PARTIAL_RESPONSE", code)
     if code != 200:
         raise ResponseRefused("RATE_LIMITED" if code == 429 else "HTTP_ERROR", code)
-    actual = response.geturl()
-    if type(actual) is not str or actual != expected_url:
-        raise ResponseRefused("RESPONSE_TARGET_CHANGED")
 
 def declared_content_type(response):
     # The wrapper accepts explicit JSON media labels only. Absence is
