@@ -1,0 +1,22 @@
+kind,id,state,weight,minimum,maximum,ideal_exact,allocated,remainder_award,delivered_type,delivered_json,observed_delivered,shortfall,surplus,detail_value
+plan,total,,,,,,,,,,,,,json:12
+plan,allocated_total,,,,,,,,,,,,,json:12
+plan,minimum_total,,,,,,,,,,,,,json:3
+plan,maximum_total,,,,,,,,,,,,,json:21
+plan,policy,,,,,,,,,,,,,"json:""reserve minima; redistribute weighted residual at caps; largest remainder, ASCII id tie"""
+plan,saturated,,,,,,,,,,,,,"json:[""A""]"
+plan,remainder_awards,,,,,,,,,,,,,"json:[""B""]"
+summary,declared_count,,,,,,,,,,,,,json:3
+summary,known_delivered,,,,,,,,,,,,,json:8
+summary,known_shortfall,,,,,,,,,,,,,json:3
+summary,known_surplus,,,,,,,,,,,,,json:1
+summary,observed_count,,,,,,,,,,,,,json:2
+summary,observed_plan_units,,,,,,,,,,,,,json:10
+summary,plan_unit_coverage,,,,,,,,,,,,,"json:""5/6"""
+summary,shortfall_max,,,,,,,,,,,,,json:5
+summary,shortfall_min,,,,,,,,,,,,,json:3
+summary,unobserved_plan_units,,,,,,,,,,,,,json:2
+digest,,,,,,,,,,,,,,sha256:6a85d9466345066bf37fd39bcdf24bd77692edb1ed0482dd1fc2a9303b1c1ad6
+item,A,observed,8,1,3,3,3,false,integer,json:0,0,3,0,
+item,B,observed,2,2,9,20/3,7,true,integer,json:8,8,0,1,
+item,C,absent,1,0,9,7/3,2,false,absent,,,,,
