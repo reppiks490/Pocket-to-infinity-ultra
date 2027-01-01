@@ -21,6 +21,8 @@ from offline_cli import Refusal
 DB = ROOT / "index" / "catalog.sqlite"
 APP = ROOT / "app"
 ACTIVATED = ROOT / "activated"
+CATALOG_MAX_INVOCATION_ROWS = 100_000
+CATALOG_MAX_INVOCATION_PAYLOAD_BYTES = 32 * 1024 * 1024
 
 
 def catalog_identity_valid(value):
@@ -120,7 +122,18 @@ def catalog_counts_and_refs():
             raise ValueError("Required ordinary catalog fields missing")
         counts = {r["kind"]: r["n"] for r in db.execute("SELECT kind,count(*) n FROM records GROUP BY kind COLLATE BINARY")}
         blocker_column = ",blocker" if "blocker" in invoke_columns else ""
-        refs = [dict(r) for r in db.execute("SELECT idx,name,installed_path,invoke_status,entrypoint" + blocker_column + " FROM invoke_registry")]
+        # Bound the same-snapshot Python materialization before copying any
+        # metadata into Python. This is a projection payload/row cap, not a
+        # SQLite process-memory or total catalog-size guarantee.
+        projection = "idx,name,installed_path,invoke_status,entrypoint" + blocker_column
+        payload = "+".join("coalesce(length(CAST("+field+" AS BLOB)),0)" for field in projection.split(","))
+        projected_rows,projected_bytes=db.execute(
+            "SELECT count(*),coalesce(sum("+payload+"),0) FROM (SELECT "+projection+
+            " FROM invoke_registry LIMIT ?)",(CATALOG_MAX_INVOCATION_ROWS+1,)).fetchone()
+        if (projected_rows>CATALOG_MAX_INVOCATION_ROWS or
+                projected_bytes>CATALOG_MAX_INVOCATION_PAYLOAD_BYTES):
+            raise ValueError("Invocation materialization budget exceeded")
+        refs = [dict(r) for r in db.execute("SELECT "+projection+" FROM invoke_registry")]
         identity_columns = {"idx", "kind", "name"}
         matched = None
         db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
