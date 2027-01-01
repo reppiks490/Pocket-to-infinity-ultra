@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exact abstract table window coverage</title><style>body{font:16px system-ui,sans-serif;background:#f4f7fb;color:#172b4d;margin:0}main{max-width:72rem;margin:auto;padding:1rem}section{background:#fff;border:1px solid #c6cfdb;border-radius:.6rem;padding:1rem;margin:1rem 0}h1,h2{line-height:1.25}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem}dt{font-weight:bold}dd{margin:0;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;padding:.5rem;overflow-wrap:anywhere;vertical-align:top;border-bottom:1px solid #66758a}th{background:#e9eff8}caption{text-align:left;font-weight:bold;padding:.5rem 0}.known{color:#0d603e}.unavailable{color:#70411b}@media(max-width:600px){main{padding:.5rem}section{padding:.6rem}th,td{padding:.2rem;font-size:.85rem}}</style><main><h1>Exact abstract table window coverage</h1><p>Half-open abstract row/column selections. Overlaps are independent. Observed-only and complete totals are distinct; no imputation.</p><section><h2>Table coverage</h2><dl>
+<div><dt>Rows</dt><dd class="known">2</dd></div>
+<div><dt>Columns</dt><dd class="known">3</dd></div>
+<div><dt>Observed cells</dt><dd class="known">2</dd></div>
+<div><dt>Declared cells</dt><dd class="known">6</dd></div>
+</dl></section>
+<section><h2>Window coverage</h2><table><caption>Window coverage</caption><thead><tr><th scope="col">Window index</th><th scope="col">Selection</th><th scope="col">Observed cells</th><th scope="col">Declared cells</th><th scope="col">Exact coverage</th><th scope="col">Complete</th></tr></thead><tbody>
+<tr><td>0</td><td>[0, 0, 2, 3]</td><td>2</td><td>6</td><td>1/3</td><td>False</td></tr>
+<tr><td>1</td><td>[0, 0, 1, 3]</td><td>0</td><td>3</td><td>0</td><td>False</td></tr>
+<tr><td>2</td><td>[1, 1, 2, 3]</td><td>2</td><td>2</td><td>1</td><td>True</td></tr>
+<tr><td>3</td><td>[1, 1, 2, 2]</td><td>1</td><td>1</td><td>1</td><td>True</td></tr>
+</tbody></table></section>
+<section><h2>Window aggregates</h2><table><caption>Window aggregates</caption><thead><tr><th scope="col">Window</th><th scope="col">Observed-only total</th><th scope="col">Observed-only mean</th><th scope="col">Full total</th><th scope="col">Full mean</th></tr></thead><tbody>
+<tr><td>0</td><td>2</td><td>1</td><td>Unavailable</td><td>Unavailable</td></tr>
+<tr><td>1</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td></tr>
+<tr><td>2</td><td>2</td><td>1</td><td>2</td><td>1</td></tr>
+<tr><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table></section>
+<section><h2>Observed rounding audit</h2><table><caption>Observed rounding audit</caption><thead><tr><th scope="col">Window</th><th scope="col">Independent displayed sum</th><th scope="col">Rounded exact subtotal</th><th scope="col">Difference</th></tr></thead><tbody>
+<tr><td>0</td><td>2.00</td><td>2.00</td><td>0</td></tr>
+<tr><td>1</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td></tr>
+<tr><td>2</td><td>2.00</td><td>2.00</td><td>0</td></tr>
+<tr><td>3</td><td>0.00</td><td>0.00</td><td>0</td></tr>
+</tbody></table></section>
+<section><h2>Window states</h2><table><caption>Window states</caption><thead><tr><th scope="col">Window</th><th scope="col">Absent</th><th scope="col">Null</th><th scope="col">Blank</th><th scope="col">Invalid</th><th scope="col">Observed</th></tr></thead><tbody>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
+<tr><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+</tbody></table></section>
+<section><h2>Cell observations</h2><table><caption>Cell observations</caption><thead><tr><th scope="col">Row</th><th scope="col">Column</th><th scope="col">State</th><th scope="col">Raw (JSON)</th><th scope="col">Exact</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>absent</td><td>null</td><td>Unavailable</td></tr>
+<tr><td>0</td><td>1</td><td>null</td><td>null</td><td>Unavailable</td></tr>
+<tr><td>0</td><td>2</td><td>blank</td><td>&quot; &quot;</td><td>Unavailable</td></tr>
+<tr><td>1</td><td>0</td><td>invalid</td><td>false</td><td>Unavailable</td></tr>
+<tr><td>1</td><td>1</td><td>observed</td><td>&quot;0&quot;</td><td>0</td></tr>
+<tr><td>1</td><td>2</td><td>observed</td><td>&quot;2&quot;</td><td>2</td></tr>
+</tbody></table></section>
+<p class="unavailable">Unavailable is not zero. The observed denominator is never the full window when missing cells exist; full totals require complete coverage. No physical, geographic, time, predictive or financial interpretation.</p></main></html>
