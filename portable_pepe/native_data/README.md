@@ -147,3 +147,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v44 — exact abstract rounding propagation
 109 fixed local methods; all 108 previous descriptors preserved exactly. Compare exact supplied sequence levels with rounding each result or rounding input first, retaining exact error and conservative error bounds. Candidate #1026 and review #1085; pure evaluator reuses reviewed v43 difference source and strict gateway. All 44 transport suites and 123 source tests passed; 738 positive and 741 expected refusals. No derivative interpretation, forecasting, physical data, provider calls, installation or deployment.
+
+## Native v45 — exact sparse abstract sequence coverage
+110 fixed local methods; all 109 prior descriptors preserved. Distinct typed absent, null, blank, invalid and observed items; a difference window is unavailable if any source is unavailable. Exact and rounded labels and error bounds retained only for complete windows. Canonical scalar JSON, not source bytes. Candidate #1027 and review #1102; pure evaluator with strict scalar gateway and prior reviewed dependencies. All 45 transport suites and 128 source tests passed; 750 positive and 765 expected refusals. No bridging, extrapolation, forecasting, physical interpretation, provider calls, installation or deployment.
