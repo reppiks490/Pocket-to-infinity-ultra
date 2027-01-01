@@ -4,8 +4,8 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 import registry_route_metadata as r
 
 def stages_for(width,missing_at):
-    old={1:tuple(b"a" for _ in range(width))}
-    revised={1:tuple(b"b" for _ in range(width)),2:tuple(b"a" for _ in range(width))}
+    old={1:tuple(b"a"*32 for _ in range(width))}
+    revised={1:tuple(b"b"*32 for _ in range(width)),2:tuple(b"a"*32 for _ in range(width))}
     stages=[("OBSERVED",old),("OBSERVED",revised),("OBSERVED",old)]
     stages[missing_at]=("READ_REFUSED",None)
     return stages
@@ -29,7 +29,7 @@ class EndpointEvidence(unittest.TestCase):
                 self.assertEqual(h["endpoint_observation_status"],"UNVERIFIED")
                 self.assertEqual(h["changed_adjacent_observations"],1)
     def test_observed_endpoint_positive_and_verified_zero(self):
-        rows={1:(b"a",)*4};changed={1:(b"b",)*4}
+        rows={1:(b"a"*32,)*4};changed={1:(b"b"*32,)*4}
         h=r.compare_metadata([("OBSERVED",rows),("OBSERVED",changed),("OBSERVED",rows)])
         self.assertEqual(h["endpoint_observation_status"],"OBSERVED")
         self.assertEqual(h["endpoint_restored_after_change_ids"],1)

@@ -72,7 +72,30 @@ def _read_metadata(path,expected,*,reference):
     finally:
         _unchanged(path,expected)
 
+def _validate_stages(stages,*,width=None):
+    # Compare only the bounded stage shapes returned by the readers. An
+    # inconsistent status/payload pair is not an observed zero or change.
+    structure.require(type(stages) in (tuple,list) and 2<=len(stages)<=8,"invalid metadata stage count")
+    invalid="INVALID_OR_BOUNDED_MEMBERSHIP" if width is None else "INVALID_OR_BOUNDED_METADATA"
+    unavailable={"STRUCTURE_UNVERIFIED","MISSING_ORDINARY_FIELDS",invalid,"READ_REFUSED"}
+    for stage in stages:
+        structure.require(type(stage) in (list,tuple) and len(stage)==2,"invalid metadata stage")
+        status,values=stage
+        structure.require(type(status) is str and (status=="OBSERVED" or status in unavailable),"unknown metadata stage status")
+        if status!="OBSERVED":
+            structure.require(values is None,"unobserved metadata stage has payload")
+            continue
+        structure.require(type(values) is (set if width is None else dict) and len(values)<=MAX_ROWS,
+                          "invalid observed metadata shape")
+        structure.require(all(type(idx) is int and idx>=0 for idx in values),"invalid observed storage identity")
+        if width is not None:
+            structure.require(all(type(v) is tuple and len(v)==width and
+                                  all(type(x) is bytes and len(x)==32 for x in v) for v in values.values()),
+                              "invalid observed metadata digest shape")
+
+
 def compare_metadata(stages,*,fields=FIELDS,scope="four_explicit_stored_route_metadata_fields_only"):
+    _validate_stages(stages,width=len(fields))
     field_ids={field:set() for field in fields}
     changed=set();added=set();removed=set();transitions=0
     for (_,a),(_,b) in zip(stages,stages[1:]):
@@ -180,6 +203,7 @@ def read_reference_membership(path,expected):
 
 
 def compare_reference_membership(stages):
+    _validate_stages(stages)
     # Count transitions separately across unverified gaps; never infer
     # membership during an unknown stage or interpret rows as installed.
     added=set();removed=set();gap_added=set();gap_removed=set()
