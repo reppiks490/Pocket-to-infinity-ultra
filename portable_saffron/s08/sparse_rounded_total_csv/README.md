@@ -1,0 +1,3 @@
+# Typed rounded-total coverage CSV
+15 fixed ordered columns; all data cells contain canonical JSON, including null, boolean, strings and raw invalid input. Header is literal CSV, CRLF records, ASCII-escaped Unicode. Rows: six metadata, five state counts, three interval rows (explicit available marker), then one record per declared ID. Maximum 78 data rows, 4096 encoded characters per cell; oversized inputs refuse, not truncate. Reader checks shape and canonical cells, not numerical semantics or authenticity. No spreadsheet formula evaluation or native Office claim. The abstract compatibility results do not imply actual values.
+Run `python3 -B total_csv.py < example.json > result.csv`; tests `python3 -B -m unittest -v`.
