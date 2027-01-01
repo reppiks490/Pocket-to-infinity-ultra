@@ -1,0 +1,1 @@
+Predeclared pooled pass/child fail assertion ran using actual fixed C, D and J receipts; one actual CLI test failed because refinement.py did not yet exist (exit2, missing file), not due to fixture/producer failure. After implementation the entire scoped suite and fixed fixture replay are recorded in VERIFICATION.md. Private traceback excluded.
