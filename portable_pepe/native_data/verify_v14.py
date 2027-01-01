@@ -10,7 +10,7 @@ def call(name,a,mode,refused=False):
         assert r.returncode==0,r.stderr;return json.loads(r.stdout)
     q=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}},{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":name,"arguments":a}}]
     r=subprocess.run(BASE+["mcp"],input="".join(json.dumps(x)+"\n" for x in q),text=True,capture_output=True,timeout=15,check=True)
-    i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="34.0.0"
+    i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="35.0.0"
     if refused:assert z["error"]["code"]==-32602;return
     return json.loads(z["result"]["content"][0]["text"])
 def arg(rows,t):return {"json_text":json.dumps({"trim_each_tail":t,"observations":[{"value":str(v),"weight":str(w)} for v,w in rows]},separators=(",",":"))}
@@ -35,4 +35,4 @@ for mode in ("cli","stdio"):
             call(name,bad,mode,True);negative+=1
     results.append(local)
 assert results[0]==results[1]
-print(json.dumps({"fixed_methods":99,"new_methods":2,"positive_transport_calls":positive,"refusals":negative,"exact_cli_stdio_parity":True,"typed_csv_roundtrip":True}))
+print(json.dumps({"fixed_methods":100,"new_methods":2,"positive_transport_calls":positive,"refusals":negative,"exact_cli_stdio_parity":True,"typed_csv_roundtrip":True}))
