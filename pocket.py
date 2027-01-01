@@ -303,8 +303,8 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
     if not route_input_valid(route):
         raise Refusal("INPUT_INVALID", "Bound route must have a nonblank text identity without controls.")
     if route.startswith("ultra."):
-        if expected_idx is not None:
-            raise Refusal("IDENTITY_CONFLICT", "Catalog ID cannot redirect to an offline operation.")
+        if expected_idx is not None or kind is not None:
+            raise Refusal("IDENTITY_CONFLICT", "Catalog selection cannot redirect to an offline operation.")
         if not run and arguments is None:
             return core.local("offline.describe", {"id": route})
         args = core.read_json(arguments) if arguments is not None else {}
