@@ -1,0 +1,2 @@
+# L10-N predeclared scope
+Actual M and original L10 survey reason counts. Explicit disjoint caller reason-code groups plus residual, external claimed excluded/all-observed counts, static eligible/ineligible/unknown denominator. Equal disposition totals do not authorize suppressing unmapped reasons or incorrect count. Strict residual withholds; disclosed residual check separate. No raw code/value/identity, report mutation, inference or action.
