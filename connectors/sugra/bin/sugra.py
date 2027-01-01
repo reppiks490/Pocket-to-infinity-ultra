@@ -254,11 +254,16 @@ def fetch(path, auth):
         if changed:
             print(json.dumps({"error_code":"REQUEST_CHANGED"}))
             sys.exit(1)
+    opening_transport = False
     try:
         # Publish only after successful context cleanup; an adapter's own exit
         # must never become a raw command diagnostic or a second receipt.
         payload = None
-        with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as r:
+        opener = urllib.request.build_opener(NoRedirect())
+        opening_transport = True
+        response = opener.open(req, timeout=60)
+        opening_transport = False
+        with response as r:
             verify_response_identity(r, BASE + path)
             media_type = declared_content_type(r)
             encoding = declared_content_encoding(r)
@@ -288,7 +293,7 @@ def fetch(path, auth):
             e.close()
         except (Exception, SystemExit):
             pass
-        if type(code) is not int or not 100 <= code <= 599:
+        if not opening_transport or type(code) is not int or not 100 <= code <= 599:
             print(json.dumps({"error_code": "INVALID_RESPONSE"}))
         else:
             print(json.dumps({"http_status": code, "error_code": "RATE_LIMITED" if code == 429 else "HTTP_ERROR"}))
@@ -300,7 +305,7 @@ def fetch(path, auth):
         print(json.dumps(receipt))
         sys.exit(1)
     except RedirectRefused:
-        print(json.dumps({"error_code": "REDIRECT_REFUSED"}))
+        print(json.dumps({"error_code": "REDIRECT_REFUSED" if opening_transport else "INVALID_RESPONSE"}))
         sys.exit(1)
     except (urllib.error.URLError, OSError):
         print(json.dumps({"error_code": "TRANSPORT_UNAVAILABLE"}))
