@@ -28,6 +28,8 @@ def compare_compatibility(files):
     reference_metadata_stages=[]
     route_rows=0
     reference_rows=0
+    reference_metadata_rows=0
+    metadata_budget=min(history.MAX_HISTORY_RECORDS,route.MAX_HISTORY_ROWS)
     review=observed["status"]!="OBSERVED_BINDINGS_CONTINUOUS"
     for path,receipt,before in zip(paths,observed["snapshots"],initial):
         stage={"sha256":receipt["sha256"],"bytes":receipt["bytes"],
@@ -56,14 +58,18 @@ def compare_compatibility(files):
             metadata=route.read_route_metadata(path,before)
             if metadata[1] is not None:
                 route_rows+=len(metadata[1])
-                structure.require(route_rows<=history.MAX_HISTORY_RECORDS,"route metadata history row budget exceeded")
+                structure.require(route_rows<=metadata_budget,"route metadata history row budget exceeded")
             route_stages.append(metadata)
             reference=route.read_reference_membership(path,before)
             if reference[1] is not None:
                 reference_rows+=len(reference[1])
-                structure.require(reference_rows<=history.MAX_HISTORY_RECORDS,"reference membership history row budget exceeded")
+                structure.require(reference_rows<=metadata_budget,"reference membership history row budget exceeded")
             reference_stages.append(reference)
-            reference_metadata_stages.append(route.read_reference_metadata(path,before))
+            reference_metadata=route.read_reference_metadata(path,before)
+            if reference_metadata[1] is not None:
+                reference_metadata_rows+=len(reference_metadata[1])
+                structure.require(reference_metadata_rows<=metadata_budget,"reference metadata history row budget exceeded")
+            reference_metadata_stages.append(reference_metadata)
         stages.append(stage)
     try:
         structure.require(all(structure.snapshot(path)==before for path,before in zip(paths,initial)),
