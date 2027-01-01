@@ -384,7 +384,16 @@ def fetch(path, auth):
         finally:
             try:e.close()
             except (Exception,SystemExit):pass
-        if not opening_transport or type(code) is not int or not 100 <= code <= 599 or type(actual) is not str:
+        # HTTPError is an error/redirect envelope, not a successful or
+        # informational final response. Rebind the same status and target
+        # after cleanup without reading or exposing its body.
+        stable=False
+        if opening_transport and type(code) is int and 300<=code<=599 and type(actual) is str:
+            try:
+                after_code,after_url=e.code,e.geturl()
+                stable=type(after_code) is int and after_code==code and type(after_url) is str and after_url==actual
+            except (Exception,SystemExit):pass
+        if not stable:
             print(json.dumps({"error_code": "INVALID_RESPONSE"}))
         elif actual!=BASE+path:
             print(json.dumps({"error_code":"RESPONSE_TARGET_CHANGED"}))
