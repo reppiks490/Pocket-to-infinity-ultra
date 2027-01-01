@@ -123,3 +123,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ### Native v36
 101 fixed local methods. Adds exact abstract rectangle union, overlap, depth and bounding-box coverage from reviewed source PR 870 and independent review PR 946. 100 previous descriptors preserved; 642 positives, 595 expected refusals across 36 transport suites, 84 source tests. No external provider, installed-host or public deployment claim.
+
+### Native v37
+102 fixed local methods. Adds exact closed independent interval arithmetic from reviewed PR 956 and review PR 962. Pure function only, standalone JSON entrypoint intentionally removed; native transport rejects duplicate keys. 101 previous descriptors unchanged; 654 positives, 611 expected refusals across 37 transport suites, 90 source tests. No installed-host or public deployment claim.
