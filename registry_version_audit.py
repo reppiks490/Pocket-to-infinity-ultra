@@ -29,13 +29,14 @@ class IdentityWorkBudget:
         self.remaining-=size
 
 
-def read_copy(filename,*,record_limit=None,identity_budget=None):
+def read_copy(filename,*,record_limit=None,identity_budget=None,expected_snapshot=None):
     if record_limit is None:record_limit=MAX_RECORDS
     require(type(record_limit) is int and 0<=record_limit<=MAX_RECORDS,"invalid record budget")
     require(identity_budget is None or type(identity_budget) is IdentityWorkBudget,"invalid identity work budget")
     path = Path(filename).absolute()
     try:
         before = snapshot(path)
+        require(expected_snapshot is None or before==expected_snapshot, "snapshot changed before comparison read")
         identities = {}
         by_identity = defaultdict(list)
         size = 0
@@ -94,8 +95,8 @@ def _preflight(files):
 def compare(before_file,after_file):
     initial=_preflight((before_file,after_file))
     budget=IdentityWorkBudget()
-    before,old,old_names,old_stat,old_path=read_copy(before_file,identity_budget=budget)
-    after,new,new_names,new_stat,new_path=read_copy(after_file,identity_budget=budget)
+    before,old,old_names,old_stat,old_path=read_copy(before_file,identity_budget=budget,expected_snapshot=initial[0][1])
+    after,new,new_names,new_stat,new_path=read_copy(after_file,identity_budget=budget,expected_snapshot=initial[1][1])
     # As with the history API, two observations must identify distinct
     # physical copies; byte-identical independently stored copies are valid.
     require(old_stat[:2]!=new_stat[:2],"comparison requires distinct physical copies")
@@ -177,7 +178,7 @@ def compare_history(files):
             raise AuditRefusal("history snapshot unavailable or changed") from None
         require(expected[:2] not in physical, "history requires distinct physical copies")
         require(total_bytes + expected[2] <= MAX_HISTORY_BYTES, "history byte budget exceeded")
-        receipt,current,names,observed,path = read_copy(path,record_limit=min(MAX_RECORDS,MAX_HISTORY_RECORDS-total_records),identity_budget=identity_budget)
+        receipt,current,names,observed,path = read_copy(path,record_limit=min(MAX_RECORDS,MAX_HISTORY_RECORDS-total_records),identity_budget=identity_budget,expected_snapshot=expected)
         require(observed == expected, "history snapshot changed before read")
         total_bytes += receipt["bytes"]
         total_records += receipt["records"]
