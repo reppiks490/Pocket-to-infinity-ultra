@@ -21,6 +21,8 @@ from offline_cli import Refusal
 DB = ROOT / "index" / "catalog.sqlite"
 APP = ROOT / "app"
 ACTIVATED = ROOT / "activated"
+CATALOG_MAX_CATEGORY_COUNT = 4096
+CATALOG_MAX_CATEGORY_PAYLOAD_BYTES = 1024 * 1024
 CATALOG_MAX_INVOCATION_ROWS = 100_000
 CATALOG_MAX_INVOCATION_PAYLOAD_BYTES = 32 * 1024 * 1024
 
@@ -120,6 +122,15 @@ def catalog_counts_and_refs():
         if ("kind" not in record_columns or not required_invocation<=invoke_columns or
                 ("blocker" in invocation_schema and "blocker" not in invoke_columns)):
             raise ValueError("Required ordinary catalog fields missing")
+        # Bound the distinct taxonomy projection before converting stored
+        # labels to Python dict keys. Repeated record rows charge their label
+        # once. This bounds output structure, not SQLite grouping work.
+        category_count,category_bytes=db.execute(
+            "SELECT count(*),coalesce(sum(coalesce(length(CAST(kind AS BLOB)),0)),0) "
+            "FROM (SELECT kind FROM records GROUP BY kind COLLATE BINARY LIMIT ?)",
+            (CATALOG_MAX_CATEGORY_COUNT+1,)).fetchone()
+        if category_count>CATALOG_MAX_CATEGORY_COUNT or category_bytes>CATALOG_MAX_CATEGORY_PAYLOAD_BYTES:
+            raise ValueError("Catalog category projection budget exceeded")
         counts = {r["kind"]: r["n"] for r in db.execute("SELECT kind,count(*) n FROM records GROUP BY kind COLLATE BINARY")}
         blocker_column = ",blocker" if "blocker" in invoke_columns else ""
         # Bound the same-snapshot Python materialization before copying any
