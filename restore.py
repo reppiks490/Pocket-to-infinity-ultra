@@ -46,6 +46,16 @@ def regular(path):
     return os.fdopen(fd, "rb")
 
 
+def physical_sum_line(raw):
+    # Interpret only LF, optionally preceded by one CR; never rstrip an
+    # arbitrary suffix of filename characters or split on alternate separators.
+    if raw.endswith(b"\n"):
+        raw=raw[:-1]
+        if raw.endswith(b"\r"):raw=raw[:-1]
+    require(b"\r" not in raw and b"\n" not in raw,"invalid physical checksum line")
+    return raw.decode("utf-8")
+
+
 def sums_line(line):
     # GNU SHA256SUMS uses one separator space and one explicit mode
     # character (space/text or */binary). Never greedily consume leading
@@ -64,7 +74,9 @@ def manifest(directory, name, pin):
     if pin is not None:
         require(DIGEST.fullmatch(pin) and pin.lower() == digest, "manifest SHA-256 mismatch")
     entries = {}
-    for line in data.decode("utf8").splitlines():
+    parts=data.split(b"\n")
+    for index,part in enumerate(parts):
+        line=physical_sum_line(part+(b"\n" if index<len(parts)-1 else b""))
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         asset, checksum = sums_line(line)
@@ -326,7 +338,7 @@ def check_files(directory, name, root, limit, pin=None, require_complete=False, 
             require(lines <= limit + 1024, "file manifest exceeds line budget")
             digest.update(raw)
             require(len(raw) < 4352, "oversized file manifest line")
-            line = raw.decode("utf-8").rstrip("\r\n")
+            line = physical_sum_line(raw)
             if not line.strip() or line.startswith("#"):
                 continue
             checks += 1
