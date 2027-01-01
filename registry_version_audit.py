@@ -75,13 +75,31 @@ def read_copy(filename,*,record_limit=None,identity_budget=None):
         raise AuditRefusal("snapshot unavailable, malformed, or comparison budget exceeded") from None
 
 
+def _preflight(files):
+    # Stat-only admission of the entire supplied set, before any digest/SQL.
+    # This is not a stable filesystem snapshot; subsequent reads rebind it.
+    states=[];physical=set();total=0
+    for filename in files:
+        try:
+            path=Path(filename).absolute();expected=snapshot(path)
+        except (OSError,ValueError,TypeError,RuntimeError):
+            raise AuditRefusal("history snapshot unavailable or malformed") from None
+        require(expected[:2] not in physical,"history requires distinct physical copies")
+        physical.add(expected[:2]);total+=expected[2]
+        require(total<=MAX_HISTORY_BYTES,"history byte budget exceeded")
+        states.append((path,expected))
+    return states
+
+
 def compare(before_file,after_file):
+    initial=_preflight((before_file,after_file))
     budget=IdentityWorkBudget()
     before,old,old_names,old_stat,old_path=read_copy(before_file,identity_budget=budget)
     after,new,new_names,new_stat,new_path=read_copy(after_file,identity_budget=budget)
     # As with the history API, two observations must identify distinct
     # physical copies; byte-identical independently stored copies are valid.
     require(old_stat[:2]!=new_stat[:2],"comparison requires distinct physical copies")
+    require((old_path,old_stat)==initial[0] and (new_path,new_stat)==initial[1],"snapshot changed after preflight")
     shared=old.keys()&new.keys()
     stable=sum(old[idx]==new[idx] for idx in shared)
     reassigned=len(shared)-stable
@@ -122,6 +140,7 @@ def compare_history(files):
     """
     require(type(files) in (tuple,list) and 2 <= len(files) <= MAX_HISTORY_SNAPSHOTS,
             "history requires two to eight explicitly ordered copies")
+    initial=_preflight(files)
     checks = []
     receipts = []
     physical = set()
@@ -151,12 +170,11 @@ def compare_history(files):
     total_records = 0
     total_bytes = 0
     identity_budget=IdentityWorkBudget()
-    for stage,filename in enumerate(files):
+    for stage,(path,expected) in enumerate(initial):
         try:
-            path = Path(filename).absolute()
-            expected = snapshot(path)
+            require(snapshot(path)==expected,"snapshot changed after preflight")
         except (OSError,ValueError,TypeError,RuntimeError):
-            raise AuditRefusal("history snapshot unavailable or malformed") from None
+            raise AuditRefusal("history snapshot unavailable or changed") from None
         require(expected[:2] not in physical, "history requires distinct physical copies")
         require(total_bytes + expected[2] <= MAX_HISTORY_BYTES, "history byte budget exceeded")
         receipt,current,names,observed,path = read_copy(path,record_limit=min(MAX_RECORDS,MAX_HISTORY_RECORDS-total_records),identity_budget=identity_budget)
