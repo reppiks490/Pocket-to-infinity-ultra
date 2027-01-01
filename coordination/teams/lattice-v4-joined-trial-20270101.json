@@ -1,0 +1,284 @@
+{
+  "schema": "lattice.v4.joined_source_only_admission_trial.v1",
+  "scope": "Prospective 225 exact indexed loose text paths in isolated tree; six selected previously reviewed literal suite replays and exact fixtures only. No archive, no main/host/native registration, no admission/merge/deployment, no new credit.",
+  "lead_index_commit": "95987b9093eb21782e690bab5978ca97c048bfbd",
+  "latest_lead": "7603cd356cace09c38a4aa8b1415f99e5503a49f",
+  "lead_index_blobs": [
+    {
+      "name": "lattice-v4-admission-20270101-batch1.json",
+      "blob": "bc0c055d50b8e83a67ea942b5861161e62512bdb",
+      "equal": true
+    },
+    {
+      "name": "lattice-v4-admission-20270101-batch2.json",
+      "blob": "1def25dfc4027b5201c36129df276a591c888249",
+      "equal": true
+    },
+    {
+      "name": "lattice-v4-e7-admission-20270101.json",
+      "blob": "82b86b0ee9585beb8aa14a29ae4b9e004a20a84a",
+      "equal": true
+    },
+    {
+      "name": "lattice-v4-prospective-followon-20270101.json",
+      "blob": "77784141c3c57d71234f5dba98ec55b10d535318",
+      "equal": true
+    }
+  ],
+  "lead_later_47_paths_excluded": true,
+  "main": {
+    "sha": "88fdfff24986585802eec985b99a2d196734fbea",
+    "tree": "2dfdc6a07311153f2df26d22c7d6e5c5c7c31c4d",
+    "blobs": 1512,
+    "truncated": false,
+    "targetMatches": [],
+    "aliases": [
+      {
+        "path": "portable_lattice/l03/grid_coverage.py",
+        "matches": [
+          "portable_pepe/native_data/grid_coverage.py"
+        ]
+      },
+      {
+        "path": "portable_lattice/l07/foreign_key_audit.py",
+        "matches": [
+          "portable_pepe/native_data/foreign_key_audit.py"
+        ]
+      },
+      {
+        "path": "portable_lattice/l08/crosswalk.py",
+        "matches": [
+          "portable_pepe/native_data/crosswalk.py"
+        ]
+      },
+      {
+        "path": "portable_lattice/l09/interval_ledger.py",
+        "matches": [
+          "portable_pepe/native_data/interval_ledger.py"
+        ]
+      },
+      {
+        "path": "portable_lattice/l18/reconcile.py",
+        "matches": [
+          "portable_pepe/native_data/reconcile.py"
+        ]
+      }
+    ]
+  },
+  "path_occurrences": 263,
+  "unique_paths": 225,
+  "dedup_identical_occurrences": 38,
+  "conflicts": 0,
+  "bytes": 1027229,
+  "local_prior_loose_reads": 189,
+  "remote_direct_loose_reads": 36,
+  "pre_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+  "post_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+  "fingerprint_definition": "SHA256 of concatenated sorted UTF8 path + NUL + raw SHA256 file digest; independently pre/post verify each byte length, SHA256 and Git blob SHA1",
+  "all_exact_pre_post": true,
+  "suites": [
+    {
+      "lane": "E7",
+      "methods": 7,
+      "elapsed_seconds": 28.762,
+      "fixtures": [
+        {
+          "path": "portable_lattice/l20/compositional-acceptance-v2/slice-e7/example-triple-common.expected.json",
+          "expected_sha256": "eee7e1a4ec93340ddb23834bc48d7b99e83325d04078ffc5de4af99777d4eb26",
+          "actual_stdout_byte_equal": true
+        },
+        {
+          "path": "portable_lattice/l20/compositional-acceptance-v2/slice-e7/example-unknown.expected.json",
+          "expected_sha256": "c6e870ddb909e169bb897eb4b2a47ddff233056587b7574b1088239875c7bd82",
+          "actual_stdout_byte_equal": true
+        }
+      ],
+      "commands": [
+        "python3 -B portable_lattice/l20/compositional-acceptance-v2/slice-e7/test_slice_e7.py -v",
+        "python3 -I -B portable_lattice/l20/compositional-acceptance-v2/slice-e7/slice_e7.py < portable_lattice/l20/compositional-acceptance-v2/slice-e7/example-triple-common.json | cmp - portable_lattice/l20/compositional-acceptance-v2/slice-e7/example-triple-common.expected.json",
+        "python3 -I -B portable_lattice/l20/compositional-acceptance-v2/slice-e7/slice_e7.py < portable_lattice/l20/compositional-acceptance-v2/slice-e7/example-unknown.json | cmp - portable_lattice/l20/compositional-acceptance-v2/slice-e7/example-unknown.expected.json"
+      ],
+      "log_sha256": "519120d247c197bb02f5b46e05936747b1d270996f6be28fd92dec3be89e6c24",
+      "tests_passed": true
+    },
+    {
+      "lane": "L07-J",
+      "methods": 9,
+      "elapsed_seconds": 18.644,
+      "fixtures": [
+        {
+          "path": "portable_lattice/l07/declared-binding-path-continuity/example-retained.expected.json",
+          "expected_sha256": "d6ecc6addcc5756ace2f70c0cc43c909430918f9cdceefc9d4e079336defda6b",
+          "actual_stdout_byte_equal": true
+        },
+        {
+          "path": "portable_lattice/l07/declared-binding-path-continuity/example-lost.expected.json",
+          "expected_sha256": "adac8ee432a22af28c94489844e71f371bc5970e63cb35e27944977e953bcc59",
+          "actual_stdout_byte_equal": true
+        },
+        {
+          "path": "portable_lattice/l07/declared-binding-path-continuity/example-withheld.expected.json",
+          "expected_sha256": "fad3c113856d80b5adc30d98e93df4b710e310ed4a9f85aa1ff3fb06a7f5e7f0",
+          "actual_stdout_byte_equal": true
+        }
+      ],
+      "commands": [
+        "python3 -B portable_lattice/l07/declared-binding-path-continuity/test_continuity.py -v",
+        "python3 -I -B portable_lattice/l07/declared-binding-path-continuity/continuity.py < portable_lattice/l07/declared-binding-path-continuity/example-retained.json | cmp - portable_lattice/l07/declared-binding-path-continuity/example-retained.expected.json",
+        "python3 -I -B portable_lattice/l07/declared-binding-path-continuity/continuity.py < portable_lattice/l07/declared-binding-path-continuity/example-lost.json | cmp - portable_lattice/l07/declared-binding-path-continuity/example-lost.expected.json",
+        "python3 -I -B portable_lattice/l07/declared-binding-path-continuity/continuity.py < portable_lattice/l07/declared-binding-path-continuity/example-withheld.json | cmp - portable_lattice/l07/declared-binding-path-continuity/example-withheld.expected.json"
+      ],
+      "log_sha256": "ce0f307273c7efe1b67c5e64f5f5f10df6cb15fd9c8347731d8b19d084d73e7a",
+      "tests_passed": true
+    },
+    {
+      "lane": "L08-C",
+      "methods": 9,
+      "elapsed_seconds": 11.345,
+      "fixtures": [
+        {
+          "path": "portable_lattice/l08/paired-mass-cancellation/after-cancel.expected.json",
+          "expected_sha256": "fe3bafd85fb997fff5ab172b085f41d84096737d708902518b5618a20f21a28d",
+          "actual_stdout_byte_equal": true
+        },
+        {
+          "path": "portable_lattice/l08/paired-mass-cancellation/before-cancel.expected.json",
+          "expected_sha256": "078e498c44033877f94c35bd55194e803d02d972c51e76a56bcd8815174a1a88",
+          "actual_stdout_byte_equal": true
+        },
+        {
+          "path": "portable_lattice/l08/paired-mass-cancellation/withheld.expected.json",
+          "expected_sha256": "c80a0fa3fbd9714d39fe359831474344274085d9856f56e55396ca9726c1f832",
+          "actual_stdout_byte_equal": true
+        }
+      ],
+      "commands": [
+        "python3 -B portable_lattice/l08/paired-mass-cancellation/test_cancellation.py -v",
+        "python3 -I -B portable_lattice/l08/paired-mass-cancellation/cancellation.py < portable_lattice/l08/paired-mass-cancellation/before-cancel.json | cmp - portable_lattice/l08/paired-mass-cancellation/before-cancel.expected.json",
+        "python3 -I -B portable_lattice/l08/paired-mass-cancellation/cancellation.py < portable_lattice/l08/paired-mass-cancellation/after-cancel.json | cmp - portable_lattice/l08/paired-mass-cancellation/after-cancel.expected.json",
+        "python3 -I -B portable_lattice/l08/paired-mass-cancellation/cancellation.py < portable_lattice/l08/paired-mass-cancellation/withheld.json | cmp - portable_lattice/l08/paired-mass-cancellation/withheld.expected.json"
+      ],
+      "log_sha256": "f2b626d0d84bb7ed88b13e75713092e6c491b42340ac795c1a3cde7cdf94f22d",
+      "tests_passed": true
+    },
+    {
+      "lane": "L10-I",
+      "methods": 10,
+      "elapsed_seconds": 22.091,
+      "fixtures": [
+        {
+          "path": "portable_lattice/l10/conditional-support-turnover/example.different_pairs.expected.json",
+          "expected_sha256": "954be54500e3515ffa6eaefaae648f3fe51ac13021818666d8e69ca7f56e2160",
+          "actual_stdout_byte_equal": true
+        },
+        {
+          "path": "portable_lattice/l10/conditional-support-turnover/example.same_pairs.expected.json",
+          "expected_sha256": "46fd20eae217557f2755342ccd65511b43e504b3dd566fc2bd03a0d4fab0aee4",
+          "actual_stdout_byte_equal": true
+        }
+      ],
+      "commands": [
+        "python3 -B portable_lattice/l10/conditional-support-turnover/test_window_turnover.py -v",
+        "python3 -I -B portable_lattice/l10/conditional-support-turnover/window_turnover.py < portable_lattice/l10/conditional-support-turnover/example.same_pairs.json | cmp - portable_lattice/l10/conditional-support-turnover/example.same_pairs.expected.json",
+        "python3 -I -B portable_lattice/l10/conditional-support-turnover/window_turnover.py < portable_lattice/l10/conditional-support-turnover/example.different_pairs.json | cmp - portable_lattice/l10/conditional-support-turnover/example.different_pairs.expected.json"
+      ],
+      "log_sha256": "2e8f9b3232f84719883c4ed13b745687ca77585cfeb7226ff395c5557289b0e9",
+      "tests_passed": true
+    },
+    {
+      "lane": "L12-J",
+      "methods": 8,
+      "elapsed_seconds": 9.398,
+      "fixtures": [
+        {
+          "path": "portable_lattice/l12/three-wave-common-support/pairwise-only.expected.json",
+          "expected_sha256": "d3f1eca15b9c17330081761aabacc54692a074265682543f9bfdf529f88e3fde",
+          "actual_stdout_byte_equal": true
+        },
+        {
+          "path": "portable_lattice/l12/three-wave-common-support/common-three.expected.json",
+          "expected_sha256": "50e2d6c4a02abb19e4a55aae343e70bb8f07368b886fc798ca21c5d00323c3c7",
+          "actual_stdout_byte_equal": true
+        },
+        {
+          "path": "portable_lattice/l12/three-wave-common-support/conditional.expected.json",
+          "expected_sha256": "d537e8fa6563c9d432815f21d9c32f6b094d99fbe9da03d2722997c99087c496",
+          "actual_stdout_byte_equal": true
+        }
+      ],
+      "commands": [
+        "python3 -B portable_lattice/l12/three-wave-common-support/test_three.py -v",
+        "python3 -I -B portable_lattice/l12/three-wave-common-support/three_common.py < portable_lattice/l12/three-wave-common-support/pairwise-only.json | cmp - portable_lattice/l12/three-wave-common-support/pairwise-only.expected.json",
+        "python3 -I -B portable_lattice/l12/three-wave-common-support/three_common.py < portable_lattice/l12/three-wave-common-support/common-three.json | cmp - portable_lattice/l12/three-wave-common-support/common-three.expected.json",
+        "python3 -I -B portable_lattice/l12/three-wave-common-support/three_common.py < portable_lattice/l12/three-wave-common-support/conditional.json | cmp - portable_lattice/l12/three-wave-common-support/conditional.expected.json"
+      ],
+      "log_sha256": "594307e6a0a79a07b24fb753db757a3033296fd7a981e201ec9e7b10851b9581",
+      "tests_passed": true
+    },
+    {
+      "lane": "L14-J",
+      "methods": 9,
+      "elapsed_seconds": 14.732,
+      "fixtures": [
+        {
+          "path": "portable_lattice/l14/detached-coverage-admission/example-exact.expected.json",
+          "expected_sha256": "5a4b253b07f44857cad3da35450691cee907885ff1538073677cbf395f8c81ac",
+          "actual_stdout_byte_equal": true
+        },
+        {
+          "path": "portable_lattice/l14/detached-coverage-admission/example-gap-extra.expected.json",
+          "expected_sha256": "377c69d04e36e086222ae6de27b016cdffc8411198c101ea209f3e8e51b84723",
+          "actual_stdout_byte_equal": true
+        },
+        {
+          "path": "portable_lattice/l14/detached-coverage-admission/example-overlap-refused-policy.expected.json",
+          "expected_sha256": "e09a7da78febb7a81f762b0cfa33b927223f75dbba2a171e6a4d15d7dbfdd6ec",
+          "actual_stdout_byte_equal": true
+        },
+        {
+          "path": "portable_lattice/l14/detached-coverage-admission/example-permitted-extra.expected.json",
+          "expected_sha256": "7325cf3db1baf5c752bf1cd763a1b4ea944301306fadbc92f516b365e3fc24f1",
+          "actual_stdout_byte_equal": true
+        }
+      ],
+      "commands": [
+        "python3 -B portable_lattice/l14/detached-coverage-admission/test_coverage.py -v",
+        "python3 -I -B portable_lattice/l14/detached-coverage-admission/coverage_admission.py < portable_lattice/l14/detached-coverage-admission/example-exact.json | cmp - portable_lattice/l14/detached-coverage-admission/example-exact.expected.json",
+        "python3 -I -B portable_lattice/l14/detached-coverage-admission/coverage_admission.py < portable_lattice/l14/detached-coverage-admission/example-gap-extra.json | cmp - portable_lattice/l14/detached-coverage-admission/example-gap-extra.expected.json",
+        "python3 -I -B portable_lattice/l14/detached-coverage-admission/coverage_admission.py < portable_lattice/l14/detached-coverage-admission/example-overlap-refused-policy.json | cmp - portable_lattice/l14/detached-coverage-admission/example-overlap-refused-policy.expected.json",
+        "python3 -I -B portable_lattice/l14/detached-coverage-admission/coverage_admission.py < portable_lattice/l14/detached-coverage-admission/example-permitted-extra.json | cmp - portable_lattice/l14/detached-coverage-admission/example-permitted-extra.expected.json"
+      ],
+      "log_sha256": "8b23f2467d1cb56e31353f2eadee88a59a4f5304dc595d7e9e36755d63c21cec",
+      "tests_passed": true
+    }
+  ],
+  "existing_methods_replayed": 52,
+  "existing_fixtures_replayed": 17,
+  "new_methods_credit": 0,
+  "new_fixtures_credit": 0,
+  "other_original_individually_reviewed_suites_not_replayed": 14,
+  "unrelated_paths_control": {
+    "baseline": "18 exact loose-source E7 closure",
+    "joined": "225 exact loose source files (207 additional paths)",
+    "existing_baseline_test_methods": 7,
+    "existing_joined_test_methods": 7,
+    "identical_fixture_sha256": [
+      "eee7e1a4ec93340ddb23834bc48d7b99e83325d04078ffc5de4af99777d4eb26",
+      "c6e870ddb909e169bb897eb4b2a47ddff233056587b7574b1088239875c7bd82"
+    ],
+    "positive_actual_families": [
+      "L12",
+      "L06"
+    ],
+    "unknown_actual_families": [
+      "L12"
+    ],
+    "limitation": "No guarantee for any arbitrary unrelated file or full main; actual controlled 207 extra indexed paths only."
+  },
+  "failure_count": 0,
+  "limitations": "No full main checkout, no all-225 execution, no integrated product or source activation. Exact selected six suites only; remaining original 14 not re-run. Earlier individual evidence remains independent. Later lead +47 paths excluded.",
+  "file_identity_map": "The four exact indexed blob maps at lead_index_commit specify the full 225 paths and hashes.",
+  "root_verification": "Recomputed all 225 Git blob/SHA256/bytes and complete path inventory independently after replay; exact joined fingerprint and six suite log counts, 17 expected fixture hashes matched. Worker exact stdout comparison receipt; not duplicated as new executions.",
+  "full_local_receipt_sha256": "9d70431054bfb28586f69f8c3df0e01380da87dec956a2eab7d9ba46fd2d2493",
+  "full_local_receipt_bytes": 119975
+}
