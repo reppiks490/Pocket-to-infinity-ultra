@@ -54,10 +54,10 @@ def rows(sql, args=(), *, required_tables=(), search_budget=False):
             if any(kinds.get(table) != "table" for table in required_tables):
                 raise sqlite3.DatabaseError("Required ordinary table missing")
             if search_budget:
-                for table,needed in (("records",{"idx","kind","name"}),("invoke_registry",{"idx","kind","name"}),("ref_install",{"idx"})):
+                for table,needed in (("records",{"idx","kind","name","description","origin","url","status"}),("invoke_registry",{"idx","kind","name","invoke_status","installed_path","blocker"}),("ref_install",{"idx","class","installed_status"})):
                     ordinary={row[1] for row in with_db.execute(f"PRAGMA main.table_xinfo({table})") if row[6]==0}
                     if not needed<=ordinary:
-                        raise sqlite3.DatabaseError("Required ordinary search identity columns missing")
+                        raise sqlite3.DatabaseError("Required ordinary search evidence columns missing")
         with_db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
         if search_budget:
             result = []
