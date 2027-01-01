@@ -11,7 +11,7 @@ This public repository contains the runnable app and complete Pocket source ZIP.
 - [Browse the current Foundry branch](../pocket_foundry/)
 - [Read the pull request](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/750)
 
-The ZIP has 269 files, including all 268 pinned app and source files plus SOURCE.json. It has SHA-256 `9474222bf876df8876edc64f2e3cc4aaaa187d6a4830dd5e9e60884929d616e7`. The download is about 548 KB. Extract it and open **Start-Pocket.cmd** on Windows. Other platforms need Python 3.11 or later. See the guide for the optional browser test requirements.
+The ZIP has 269 entries, including SOURCE.json and 268 first-party app and dependency files. These include all 218 pinned gateway files. It has SHA-256 `9474222bf876df8876edc64f2e3cc4aaaa187d6a4830dd5e9e60884929d616e7`. The download is about 548 KB. Extract it and open **Start-Pocket.cmd** on Windows. Other platforms need Python 3.11 or later. See the guide for the optional browser test requirements.
 
 The app uses local SQLite storage. It bundles no personal database, saved project, model weights, credentials, system Python or third-party packages. Optional on-device planners only work with an installed local Ollama model. The existing 226 gateway descriptors have individual platform and package requirements.
 

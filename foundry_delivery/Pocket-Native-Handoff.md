@@ -2,6 +2,8 @@
 
 Anyone can read these files, clone the public branch or download the ZIP without a GitHub account.
 
+The public documentation branch is `model/foundry/T-820` at commit `9fa67dad49ef6774798a76d9663e7ef20b9331dc`. The running app and source ZIP share runtime revision `d98aa80940450e40c948be9a46a86c7c047bee07`.
+
 | Deliverable | Link |
 | --- | --- |
 | Complete Pocket app and source | [Download ZIP](Pocket-Foundry-d98aa8094045.zip) |
@@ -27,4 +29,4 @@ The optional planners connect to an already installed Ollama model on loopback. 
 
 The shared Pocket main branch and hosted Galaxy remain as they were before this pull request. The branch and files above are publicly readable while the PR is open. Merging is the repository maintainer's next step. Gateway descriptors have varying local requirements. Cloud delivery, deployment, paid services and live trading are outside this handoff.
 
-The ZIP is 547,577 bytes. Its SHA-256 is `9474222bf876df8876edc64f2e3cc4aaaa187d6a4830dd5e9e60884929d616e7`.
+The ZIP is 547,577 bytes and contains all 268 first-party app and dependency files, including all 218 pinned gateway files. Its SHA-256 is `9474222bf876df8876edc64f2e3cc4aaaa187d6a4830dd5e9e60884929d616e7`.
