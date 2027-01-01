@@ -4,6 +4,8 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "score_round.py": "1366d051d8b09591711c2c4aba6513b6548fcb9abac5099ebc3eec83ef6e7618",
+ "score_coverage.py": "ef751bafb9c961d667b56cadbe1944bf639513cb9eb067ca50113b5f9664c604",
  "unit_csv.py": "7d658213759e24bf98ec2c1d4720f0bb9382d98505c1fdb1bdc096f10f92548d",
  "pair_units.py": "ebb91daca6398d2748a7aabb7df6f28976de344d6135ebdabb12e985b03040a4",
  "unit_coverage.py": "dd9a14e7188488ed21c6034a0943d8782f8ec028bdc2ff384474daeddc8dfe93",
@@ -101,6 +103,8 @@ def verify_sources():
    raise ValueError("Reviewed source mismatch")
 verify_sources()
 sys.path.insert(0,str(HERE))
+from score_round import evaluate as score_evaluate
+from score_coverage import audit as score_audit
 from unit_csv import export_csv as unit_csv_export, verify_csv as unit_csv_verify
 from pair_units import compare as unit_compare
 from unit_coverage import inspect_pairs as unit_inspect
@@ -187,6 +191,8 @@ from direct_adapters import rational_influence as rational_inf_eval, capacity_wo
 def bounded_coverage_result(r):
  if len(emit(r).encode("utf8"))>524288:raise ValueError("Coverage result exceeds 512 KiB encoded JSON bound")
  return r
+def synthetic_percentage(a):return bounded_coverage_result(score_evaluate(a))
+def synthetic_component_coverage(a):return bounded_coverage_result(score_audit(a))
 def study_unit_csv(a):
  out=unit_csv_export(a);raw=out.encode("utf8")
  if len(raw)>524288:raise ValueError("Unit CSV exceeds 512 KiB")
@@ -354,6 +360,9 @@ lane_cue=obj({"id":{"type":"string","maxLength":48},"start":{"type":"integer","m
 depth_interval=obj({"id":{"type":"string","maxLength":48},"series":{"type":"string","maxLength":48},"start":{"type":"integer","minimum":0,"maximum":31536000},"end":{"type":"integer","minimum":1,"maximum":31536000},"unit":{"type":"string","enum":["mm","in"]},"depth":{"type":["string","null"],"maxLength":16}})
 tag_anchor=obj({"tag":{"type":"string","maxLength":64},"start":{"type":"integer","minimum":0,"maximum":8192},"end":{"type":"integer","minimum":1,"maximum":8192},"quote":{"type":"string","maxLength":256}})
 anchored_note=obj({"id":{"type":"string","maxLength":48},"text":{"type":"string","maxLength":8192},"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"tags":array(tag_anchor,0,64)})
+score_policy={"threshold_percent":{"type":"string","maxLength":16},"places":{"type":"integer","minimum":0,"maximum":6},"mode":{"type":"string","enum":["half_even","half_up"]}}
+score_id={"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"}
+score_max={"type":"integer","minimum":1,"maximum":10**12}
 OPS={
  "math.rational_dot_exact":(rational_dot,"Compute an exact bounded fraction dot product.",obj({"left":array(fraction,1,32),"right":array(fraction,1,32)})),
  "data.header_paths":(header_paths,"Preserve literal multi-row header paths and explicit horizontal carry.",obj({"headers":array(array(label,1,64),1,4),"policy":policy})),
@@ -442,6 +451,8 @@ OPS={
  "science.paired_ordinary_unit_compare":(study_unit_compare,"Compare two explicit ordinary compatible quantities using exact rational conversion and signed delta; separate absolute and difference temperatures, display eligibility only.",study_obj({"dimension":{"type":"string","enum":["length","mass","duration","temperature_absolute","temperature_difference"]},"before":study_obj({"value":{"type":"string","maxLength":48},"unit":{"type":"string","maxLength":16}}),"after":study_obj({"value":{"type":"string","maxLength":48},"unit":{"type":"string","maxLength":16}})})),
  "science.paired_unit_coverage":(study_unit_coverage,"Diagnose bounded explicit ordinary paired quantity coverage and exact comparable deltas; retain incomplete, invalid, exact-only and display-eligible pairs.",study_obj({"dimension":{"type":"string","enum":["length","mass","duration","temperature_absolute","temperature_difference"]},"pairs":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"before":{},"after":{}},("before","after")),0,500)})),
  "data.paired_unit_coverage_csv":(study_unit_csv,"Export a typed inert CSV of explicit ordinary paired-unit coverage including exact rational strings, unknowns and receipt digest.",study_obj({"dimension":{"type":"string","enum":["length","mass","duration","temperature_absolute","temperature_difference"]},"pairs":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"before":{},"after":{}},("before","after")),0,500)})),
+ "math.synthetic_percentage_threshold":(synthetic_percentage,"Compare exact synthetic component-completion percentage with explicit display rounding; not a real grade or person score.",obj({"earned":{"type":"integer","minimum":0,"maximum":10**12},"maximum":score_max,**score_policy})),
+ "math.synthetic_weighted_component_coverage":(synthetic_component_coverage,"Compute exact observed-weight coverage and mathematical bounds for fictional non-personal components; unknown is not zero, no real grading or prediction.",obj({"items":array(obj({"id":score_id,"maximum":score_max,"weight":{"type":"integer","minimum":1,"maximum":10**9}}),0,500),"observations":array(study_obj({"id":score_id,"earned":{}},("earned",)),0,500),**score_policy})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -474,7 +485,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"23.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"24.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
