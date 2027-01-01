@@ -506,9 +506,26 @@ def mcp_call(tool, arguments):
     if len(data) > core.LIMIT:
         raise Refusal("INPUT_LIMIT", "Bridge request too large.")
     # Use a private disposable home, including when the host has cloud config files.
-    with tempfile.TemporaryDirectory(prefix=".pocket-", dir=ROOT) as home:
+    try:
+        temporary_home=tempfile.TemporaryDirectory(prefix=".pocket-", dir=ROOT)
+    except (OSError,ValueError):
+        raise Refusal("BRIDGE_UNAVAILABLE","Pocket bridge disposable home could not be created.",4) from None
+    try:
+        home=temporary_home.name
         env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": home, "TMPDIR": home, "LANG": "C.UTF-8"}
         p = bounded_bridge([sys.executable, "-I", "-B", str(path)], APP, env, data)
+    finally:
+        # A response cannot be published if disposal failed. Refusal does
+        # not prove complete cleanup or bound arbitrary directory contents.
+        try:
+            temporary_home.cleanup()
+            # Observe absence without following a replacement link. This
+            # remains a point-in-time check, not continuous filesystem proof.
+            try:Path(home).lstat()
+            except FileNotFoundError:pass
+            else:raise OSError("disposable home still present")
+        except (OSError,ValueError):
+            raise Refusal("BRIDGE_CLEANUP_UNVERIFIED","Pocket bridge disposable home cleanup could not be confirmed.",4) from None
     # Keep the receive boundary independently accountable even if the
     # transport adapter returns a malformed completion or violates its cap.
     if (type(p) is not subprocess.CompletedProcess or type(getattr(p,"returncode",None)) is not int
