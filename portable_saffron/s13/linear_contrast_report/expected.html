@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exact abstract signed contrasts</title><style>body{font:16px system-ui,sans-serif;background:#f4f7fb;color:#172b4d;margin:0}main{max-width:72rem;margin:auto;padding:1rem}section{background:#fff;border:1px solid #c6cfdb;border-radius:.6rem;padding:1rem;margin:1rem 0}h1,h2{line-height:1.25}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem}dt{font-weight:bold}dd{margin:0;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;padding:.5rem;overflow-wrap:anywhere;vertical-align:top;border-bottom:1px solid #66758a}th{background:#e9eff8}caption{text-align:left;font-weight:bold;padding:.5rem 0}.known{color:#0d603e}.unavailable{color:#70411b}@media(max-width:600px){main{padding:.5rem}section{padding:.6rem}th,td{padding:.2rem;font-size:.85rem}}</style><main><h1>Exact abstract signed contrasts</h1><p>Supplied signed weights and row values. A missing value with zero weight gives an exact zero contribution, not an observation. Known subtotal and full total are distinct.</p><section><h2>Input coverage</h2><dl>
+<div><dt>Rows</dt><dd class="known">3</dd></div>
+<div><dt>Contrasts</dt><dd class="known">3</dd></div>
+<div><dt>Observed rows</dt><dd class="known">2</dd></div>
+<div><dt>Absent rows</dt><dd class="known">1</dd></div>
+</dl></section>
+<section><h2>Contrast coverage</h2><table><caption>Contrast coverage</caption><thead><tr><th scope="col">Contrast</th><th scope="col">Known terms</th><th scope="col">Unknown terms</th><th scope="col">Observed nonzero weight</th><th scope="col">Zero weight</th><th scope="col">Full determined</th></tr></thead><tbody>
+<tr><td>Known</td><td>3</td><td>0</td><td>2</td><td>1</td><td>True</td></tr>
+<tr><td>Unknown</td><td>2</td><td>1</td><td>1</td><td>1</td><td>False</td></tr>
+<tr><td>Zero</td><td>3</td><td>0</td><td>0</td><td>3</td><td>True</td></tr>
+</tbody></table></section>
+<section><h2>Exact aggregates</h2><table><caption>Exact aggregates</caption><thead><tr><th scope="col">Contrast</th><th scope="col">Known subtotal</th><th scope="col">Full total</th><th scope="col">Positive</th><th scope="col">Negative</th><th scope="col">Cancellation fraction</th></tr></thead><tbody>
+<tr><td>Known</td><td>-2</td><td>-2</td><td>0</td><td>-2</td><td>0</td></tr>
+<tr><td>Unknown</td><td>0</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td></tr>
+<tr><td>Zero</td><td>0</td><td>0</td><td>0</td><td>0</td><td>Unavailable</td></tr>
+</tbody></table></section>
+<section><h2>Rounding audit</h2><table><caption>Rounding audit</caption><thead><tr><th scope="col">Contrast</th><th scope="col">Known displayed sum</th><th scope="col">Rounded known subtotal</th><th scope="col">Difference</th><th scope="col">Full difference</th></tr></thead><tbody>
+<tr><td>Known</td><td>-2.00</td><td>-2.00</td><td>0</td><td>0</td></tr>
+<tr><td>Unknown</td><td>0.00</td><td>0.00</td><td>0</td><td>Unavailable</td></tr>
+<tr><td>Zero</td><td>0.00</td><td>0.00</td><td>0</td><td>0</td></tr>
+</tbody></table></section>
+<section><h2>Contributions</h2><table><caption>Contributions</caption><thead><tr><th scope="col">Contrast</th><th scope="col">Row</th><th scope="col">Weight</th><th scope="col">State</th><th scope="col">Exact contribution</th><th scope="col">Display</th></tr></thead><tbody>
+<tr><td>Known</td><td>A</td><td>0</td><td>zero_weight</td><td>0</td><td>0.00</td></tr>
+<tr><td>Known</td><td>B</td><td>1</td><td>observed</td><td>0</td><td>0.00</td></tr>
+<tr><td>Known</td><td>C</td><td>-1</td><td>observed</td><td>-2</td><td>-2.00</td></tr>
+<tr><td>Unknown</td><td>A</td><td>1</td><td>undetermined</td><td>Unavailable</td><td>Unavailable</td></tr>
+<tr><td>Unknown</td><td>B</td><td>1</td><td>observed</td><td>0</td><td>0.00</td></tr>
+<tr><td>Unknown</td><td>C</td><td>0</td><td>zero_weight</td><td>0</td><td>0.00</td></tr>
+<tr><td>Zero</td><td>A</td><td>0</td><td>zero_weight</td><td>0</td><td>0.00</td></tr>
+<tr><td>Zero</td><td>B</td><td>0</td><td>zero_weight</td><td>0</td><td>0.00</td></tr>
+<tr><td>Zero</td><td>C</td><td>0</td><td>zero_weight</td><td>0</td><td>0.00</td></tr>
+</tbody></table></section>
+<section><h2>Input observations</h2><table><caption>Input observations</caption><thead><tr><th scope="col">Row</th><th scope="col">Present</th><th scope="col">State</th><th scope="col">Raw (JSON)</th><th scope="col">Exact</th></tr></thead><tbody>
+<tr><td>A</td><td>False</td><td>absent</td><td>null</td><td>Unavailable</td></tr>
+<tr><td>B</td><td>True</td><td>observed</td><td>&quot;0&quot;</td><td>0</td></tr>
+<tr><td>C</td><td>True</td><td>observed</td><td>&quot;2&quot;</td><td>2</td></tr>
+</tbody></table></section>
+<p class="unavailable">Unavailable is not zero. Zero-weight terms are structurally determined even if the row value is absent. No physical, time, predictive, people scoring or financial interpretation.</p></main></html>
