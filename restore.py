@@ -207,12 +207,21 @@ def check_symlink(path, target):
 
 def unpack(stream, root, links, max_bytes, max_members):
     count = size = link_count = symlink_readbacks = hardlink_readbacks = 0
-    with tarfile.open(mode="r|", fileobj=stream, tarinfo=StrictMember) as archive:
+    # One explicit member per normalized archive path. An implicit parent
+    # created during unpack is not an explicit member and may appear later.
+    # Keep the path ledger off the Python heap, in an auto-deleted SQLite DB.
+    with closing(sqlite3.connect("")) as seen, tarfile.open(mode="r|", fileobj=stream, tarinfo=StrictMember) as archive:
+        seen.execute("PRAGMA cache_size=-2048")
+        seen.execute("CREATE TABLE members(path TEXT PRIMARY KEY) WITHOUT ROWID")
         while member := archive.next():
             archive.members.clear()  # keep no in-memory directory of the body
             count += 1
             require(count <= max_members, "too many members")
             path = relative(member.name)
+            try:
+                seen.execute("INSERT INTO members VALUES (?)",(str(path),))
+            except sqlite3.IntegrityError:
+                raise Refusal("duplicate explicit archive member path") from None
             require(member.sparse is None and 0 <= member.size <= max_bytes - size,
                     "invalid size, sparse member or storage limit exceeded")
             require(member.isfile() or member.size == 0, "unexpected member payload")
@@ -262,7 +271,7 @@ def unpack(stream, root, links, max_bytes, max_members):
         require(dest.is_symlink() and os.readlink(dest) == target, "symlink readback mismatch")
         symlink_readbacks += 1
     require(symlink_readbacks + hardlink_readbacks == link_count, "link readback coverage mismatch")
-    return {"members": count, "file_bytes": size, "links": link_count,
+    return {"members": count, "unique_explicit_member_paths": count, "file_bytes": size, "links": link_count,
             "symlink_readbacks": symlink_readbacks, "hardlink_readbacks": hardlink_readbacks}
 
 
