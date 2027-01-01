@@ -1,0 +1,20 @@
+F
+======================================================================
+FAIL: test_same_topology_different_evidence (__main__.Integrity.test_same_topology_different_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-g-20270101/portable_lattice/l17/relationship-path-integrity/test_integrity.py", line 71, in test_same_topology_different_evidence
+    a=self.check(sample(True,False));b=self.check(sample(False,True));self.assertEqual(a['all_declared_path_count'],b['all_declared_path_count'])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-g-20270101/portable_lattice/l17/relationship-path-integrity/test_integrity.py", line 60, in check
+    x=get(CLI,q);n,full,c=oracle(q);self.assertEqual(x['path_counts'],n);self.assertEqual(x['all_declared_path_count'],str(sum(map(int,n.values()))))
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-g-20270101/portable_lattice/l17/relationship-path-integrity/test_integrity.py", line 12, in get
+    x=run(p,q);assert x.returncode==0 and not x.stderr,(x.returncode,x.stderr);return json.loads(x.stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2, b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l17-v3-g-20270101/portable_lattice/l17/relationship-path-integrity/relationship_path_integrity.py': [Errno 2] No such file or directory\n")
+
+----------------------------------------------------------------------
+Ran 1 test in 0.148s
+
+FAILED (failures=1)
