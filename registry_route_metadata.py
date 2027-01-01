@@ -78,6 +78,14 @@ def _read_metadata(path,expected,*,reference,row_limit=None,work_budget=None):
                 _aggregate_cap(row_limit,len(rows))
                 if type(idx) is not int or idx<0 or idx in rows or len(rows)>=cap:
                     return "INVALID_OR_BOUNDED_METADATA",None
+                # The reviewed CLI rejects C0/C1/DEL in invoke status and
+                # path labels. Stable malformed labels must not qualify as
+                # observed compatible metadata. Blocker prose and entrypoint
+                # syntax have separate contracts; this is not activation.
+                if not reference and any(type(value) is str and
+                        structure.IDENTITY_CONTROL.search(value) is not None
+                        for value in values[:2]):
+                    return "INVALID_OR_BOUNDED_METADATA",None
                 digests=[]
                 for value in values:
                     if value is None:data=b"\0"
