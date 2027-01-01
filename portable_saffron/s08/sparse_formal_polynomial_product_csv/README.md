@@ -1,0 +1,2 @@
+# Formal polynomial product CSV
+`python3 -B product_csv.py < example.json > report.csv`. 16 fixed columns and 24–148 data rows, canonical JSON cells, UTF-8/CRLF, literal 4096-character cell cap. Raw presence and state retained; known partial sums and complete coefficient display/residual remain separate. Reader verifies format, not authenticity: compare with producer inputs. No spreadsheet formula execution; abstract formal algebra only, no physical signal or consequential interpretation. `python3 -B -m unittest -v`.
