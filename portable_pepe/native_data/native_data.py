@@ -4,6 +4,7 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys, math
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "poly_csv.py": "bfa1a41b2820c7fa3d83e8364ce2bdd9e702ba9d8e7b72ad2d10fd50324363f5",
  "poly_coverage.py": "90f6215a4d794590878a23f41a0f6ab8e41e26e7cc3b7192026ff9d40030fd5b",
  "poly_round.py": "6e95a102c22605d4aee54d88d2ac79af37e7b0a94ac626a5981deeccdc307c20",
  "interval_round.py": "42507c920ce5e1802a915357a3dec47524159f6d99830f4d995af3603b38befd",
@@ -117,6 +118,7 @@ from material_csv import export as craft_csv_export, verify as craft_csv_verify
 from poly_interp import interpolate as abstract_interp
 from poly_round import report as poly_display
 from poly_coverage import audit as poly_sparse
+from poly_csv import export as poly_csv_export
 from score_csv import export as component_csv_export,verify as component_csv_verify
 from score_round import evaluate as score_evaluate
 from score_coverage import audit as score_audit
@@ -216,6 +218,11 @@ def abstract_polynomial_coverage(a):
    if type(v) is int and abs(v)>9007199254740991:raise ValueError("Point integer exceeds exact bound")
    if type(v) is float and not math.isfinite(v):raise ValueError("Point number must be finite")
  return bounded_coverage_result(poly_sparse(a))
+def abstract_polynomial_csv(a):
+ abstract_polynomial_coverage(a)
+ out=poly_csv_export(a);raw=out.encode("utf8")
+ if len(raw)>524288:raise ValueError("CSV exceeds bound")
+ return bounded_coverage_result({"csv":out,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"scope":"Literal abstract polynomial coverage ledger; no forecast, missing-node inference or spreadsheet import."})
 def abstract_polynomial_display(a):
  return bounded_coverage_result(poly_display(a))
 def abstract_polynomial_interpolation(a):
@@ -506,6 +513,7 @@ OPS={
  "math.abstract_polynomial_interpolation":(abstract_polynomial_interpolation,"Exact Newton polynomial interpolation of 2 to 12 supplied abstract rational nodes; queries outside declared interval return null. No forecasting, physical models or causal claims.",obj({"points":array(obj({"x":{"type":"string","maxLength":50},"y":{"type":"string","maxLength":50}}),2,12),"queries":array({"type":"string","maxLength":50},0,64)})),
  "math.abstract_polynomial_display":(abstract_polynomial_display,"Exact decimal display and signed residual of supplied abstract polynomial interpolation values; no extrapolation, forecasts or physical-model accuracy claim.",obj({"data":obj({"points":array(obj({"x":{"type":"string","maxLength":50},"y":{"type":"string","maxLength":50}}),2,12),"queries":array({"type":"string","maxLength":50},0,64)}),"digits":{"type":"integer","minimum":0,"maximum":18},"mode":{"type":"string","enum":["half_even","half_up"]},"tolerance":{"type":"string","maxLength":50}})),
  "math.abstract_polynomial_coverage":(abstract_polynomial_coverage,"Audit supplied sparse abstract rational nodes with typed unknowns. Known subset is separate; full polynomial stays null when incomplete. No prediction or extrapolation.",obj({"points":array(study_obj({"x":{"type":["string","number","boolean","null"],"maxLength":128},"y":{"type":["string","number","boolean","null"],"maxLength":128}},("x","y")),2,12),"queries":array({"type":"string","maxLength":50},0,64)})),
+ "data.abstract_polynomial_coverage_csv":(abstract_polynomial_csv,"Export literal CSV of supplied sparse abstract nodes, typed states and known-subset queries; no formula execution.",obj({"points":array(study_obj({"x":{"type":["string","number","boolean","null"],"maxLength":128},"y":{"type":["string","number","boolean","null"],"maxLength":128}},("x","y")),2,12),"queries":array({"type":"string","maxLength":50},0,64)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -538,7 +546,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"31.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"32.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
