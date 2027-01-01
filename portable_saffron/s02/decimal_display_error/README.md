@@ -1,0 +1,2 @@
+# Exact display conversion error
+Compare exact rational values against the selected fixed decimal scale with half-even or half-up (ties away from zero). Retain original exact fraction, minimum finite decimal places, exact signed and absolute display errors; canonical zero. Maximum 128 values, places 0–40; no inferred measurement precision. Run `python3 -B decimal_display.py <example.json`. Standard-library local standalone verification.
