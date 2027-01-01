@@ -4,6 +4,7 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "poly_interp.py": "db94100a897655e112e5c5b96168de777d1b228fa87fdab2ef1e2d964a2e99bf",
  "material_csv.py": "56c86d7fcce762b84db74141401ce8f310f2348a1508917170354f2424a22836",
  "material_batch.py": "b988e4d6ebbc6addf7eedb9ded005ea041c09611e733a3a25f778caed62f9e4c",
  "pack_plan.py": "2544ae70829cc7c0a1c5a89bec803637ad3dfb02193335b938452226ce59752d",
@@ -110,6 +111,7 @@ sys.path.insert(0,str(HERE))
 from pack_plan import plan as craft_pack_plan
 from material_batch import audit as craft_batch_audit
 from material_csv import export as craft_csv_export, verify as craft_csv_verify
+from poly_interp import interpolate as abstract_interp
 from score_csv import export as component_csv_export,verify as component_csv_verify
 from score_round import evaluate as score_evaluate
 from score_coverage import audit as score_audit
@@ -199,6 +201,8 @@ from direct_adapters import rational_influence as rational_inf_eval, capacity_wo
 def bounded_coverage_result(r):
  if len(emit(r).encode("utf8"))>524288:raise ValueError("Coverage result exceeds 512 KiB encoded JSON bound")
  return r
+def abstract_polynomial_interpolation(a):
+ return bounded_coverage_result(abstract_interp(a))
 def ordinary_craft_csv(a):
  ordinary_craft_coverage(a)
  out=craft_csv_export(a);raw=out.encode("utf8")
@@ -482,6 +486,7 @@ OPS={
  "math.ordinary_craft_pack_count":(ordinary_craft_packs,"Exact minimal packs and remainder for supplied same-unit ordinary craft supplies; exact interoperable pack count bound; no buying, material advice, unit inference or regulated use.",obj({"per_batch":{"type":"string","maxLength":61},"batches":{"type":"integer","minimum":0,"maximum":100000},"available":{"type":"string","maxLength":61},"pack_size":{"type":"string","maxLength":61}})),
  "math.ordinary_craft_pack_coverage":(ordinary_craft_coverage,"Exact coverage of supplied ordinary craft pack plans and known stock; unknown is not zero; no purchase, sourcing, regulated material or external action.",obj({"batches":{"type":"integer","minimum":0,"maximum":100000},"items":array(obj({"id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},"unit":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},"per_batch":{"type":"string","maxLength":61},"pack_size":{"type":"string","maxLength":61}}),0,500),"stock":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},"unit":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},"available":{}},("available",)),0,500)})),
  "data.ordinary_craft_pack_coverage_csv":(ordinary_craft_csv,"Export bounded inert UTF-8 CRLF CSV of supplied ordinary craft stock coverage; raw values remain literal typed JSON, no purchases or spreadsheet import.",obj({"batches":{"type":"integer","minimum":0,"maximum":100000},"items":array(obj({"id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},"unit":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},"per_batch":{"type":"string","maxLength":61},"pack_size":{"type":"string","maxLength":61}}),0,500),"stock":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},"unit":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},"available":{}},("available",)),0,500)})),
+ "math.abstract_polynomial_interpolation":(abstract_polynomial_interpolation,"Exact Newton polynomial interpolation of 2 to 12 supplied abstract rational nodes; queries outside declared interval return null. No forecasting, physical models or causal claims.",obj({"points":array(obj({"x":{"type":"string","maxLength":50},"y":{"type":"string","maxLength":50}}),2,12),"queries":array({"type":"string","maxLength":50},0,64)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -514,7 +519,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"28.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"29.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":

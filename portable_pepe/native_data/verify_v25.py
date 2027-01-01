@@ -9,7 +9,7 @@ def call(n,a,m,bad=False):
   assert r.returncode==0,r.stderr;return json.loads(r.stdout)
  qs=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}},{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":n,"arguments":a}}]
  r=subprocess.run(BASE+["mcp"],input="".join(json.dumps(q)+"\n" for q in qs),capture_output=True,text=True,timeout=30,check=True)
- init,z=map(json.loads,r.stdout.splitlines());assert init["result"]["serverInfo"]["version"]=="28.0.0"
+ init,z=map(json.loads,r.stdout.splitlines());assert init["result"]["serverInfo"]["version"]=="29.0.0"
  if bad:assert z["error"]["code"]==-32602;return
  return json.loads(z["result"]["content"][0]["text"])
 H="kind id status weight maximum earned_type earned_json percent_exact display_percent meets_exact meets_display rounding_changes_threshold detail_value".split()
@@ -47,5 +47,5 @@ for m in ("cli","stdio"):
  for args in bad:call(C,args,m,True);neg+=1
  both.append(result)
 assert both[0]==both[1]
-print(json.dumps({"fixed_methods":93,"new_methods":1,"positive_transport_calls":pos,"refusals":neg,"exact_cli_stdio_parity":True,"max_data_rows":520,"result_cap_bytes":524288}))
+print(json.dumps({"fixed_methods":94,"new_methods":1,"positive_transport_calls":pos,"refusals":neg,"exact_cli_stdio_parity":True,"max_data_rows":520,"result_cap_bytes":524288}))
 
