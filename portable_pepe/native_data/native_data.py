@@ -4,6 +4,7 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys, math
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "cdf_distance.py": "13dfa966edca920524558ba5722b4743549c9438a7bdb106711a45e1d29e9755",
  "interval_sum.py": "81a6e30580497d1803d542d3e29467533547cc6793c8bb2ae8071800d4accc26",
  "level_set.py": "d8af49b465ebac3dfc1a8d042351820cc4173df5121f47a3a85dd5e868e2d201",
  "label_csv.py": "a1c7896b5b4e737a0236c55b1304f5af1908be5096916182e77a481f2b24c454",
@@ -148,11 +149,13 @@ from interval_bounds import evaluate as interval_evaluate
 from portable_enclosure import evaluate as enclosure_evaluate
 from interval_sum import evaluate as interval_sum_evaluate
 from level_set import evaluate as level_set_evaluate
+from cdf_distance import evaluate as cdf_evaluate
 from label_csv import export as label_csv_export, read_rows as label_csv_read
 from sparse_labels import evaluate as sparse_labels_evaluate
 from compatibility import evaluate as compatibility_evaluate
 from preimage import evaluate as preimage_evaluate
 def abstract_interval_sum(a):return bounded_coverage_result(interval_sum_evaluate(a))
+def abstract_cdf_distance(a):return bounded_coverage_result(cdf_evaluate(a))
 def abstract_piecewise_linear_level_set(a):return bounded_coverage_result(level_set_evaluate(a))
 def abstract_rounded_label_coverage(a):
  if type(a) is not dict or type(a.get("items")) is not list or not 1<=len(a["items"])<=64:raise ValueError("Item schema/count")
@@ -647,6 +650,7 @@ OPS={
  "data.abstract_rounded_label_coverage_csv":(abstract_rounded_label_coverage_csv,"Generate bounded inert typed CSV preserving abstract sparse same-original label coverage; no spreadsheet execution.",obj({"items":array(study_obj({"id":{"type":"string","maxLength":40},"label":{"anyOf":[{"type":["string","number","boolean","null"],"maxLength":128},{"type":"object","properties":{"display":{"type":["string","number","boolean","null"],"maxLength":128},"places":{"type":["string","number","boolean","null"],"maxLength":128},"mode":{"type":["string","number","boolean","null"],"maxLength":128}},"additionalProperties":False}]}},("label",)),1,64)})),
  "math.abstract_interval_sum":(abstract_interval_sum,"Exact attainable sum of independent abstract scalar intervals; open/closed endpoints and target membership; no actual-value inference.",obj({"intervals":array(obj({"lower":{"type":"string","maxLength":64},"upper":{"type":"string","maxLength":64},"lower_closed":{"type":"boolean"},"upper_closed":{"type":"boolean"}}),1,64),"target":{"type":"string","maxLength":64}})),
  "math.abstract_piecewise_linear_level_set":(abstract_piecewise_linear_level_set,"Exact equality preimages of supplied abstract piecewise-linear scalar nodes; point and plateau unions, no extrapolation or prediction.",obj({"points":array(obj({"x":{"type":"string","maxLength":24},"y":{"type":"string","maxLength":24}}),1,64),"target":{"type":"string","maxLength":24}})),
+ "math.abstract_cdf_distance":(abstract_cdf_distance,"Exact descriptive CDF area and maximum cumulative difference for supplied abstract nonnegative weights; zero totals explicitly undefined.",obj({"items":array(obj({"point":{"type":"string","maxLength":24},"a":{"type":"string","maxLength":24},"b":{"type":"string","maxLength":24}}),1,64)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -679,7 +683,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"50.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"51.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
