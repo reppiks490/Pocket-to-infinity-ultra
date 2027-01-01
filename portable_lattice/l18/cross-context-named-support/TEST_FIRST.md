@@ -1,0 +1,1 @@
+Before creating cross_context.py, ran `python -I -B test_context.py Tests.test_equal_margins_shift`. One method failed at missing new entrypoint (child exit 2), after actual two L receipts were successfully bound. Raw path-containing traceback remains private. Initial four tests passed, expanded verification in VERIFICATION.md.
