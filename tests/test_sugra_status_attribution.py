@@ -16,7 +16,7 @@ class StatusAttribution(unittest.TestCase):
             try:m.fetch("/fixture",False);code=0
             except SystemExit as e:code=e.code
         return code,json.loads(out.getvalue())
-    def error(self):return urllib.error.HTTPError("https://example.invalid/fixture",429,"fixture",None,io.BytesIO(b"synthetic"))
+    def error(self):return urllib.error.HTTPError(m.BASE+"/fixture",429,"fixture",None,io.BytesIO(b"synthetic"))
     def test_http_status_only_at_transport_open(self):
         for stage in ("build","enter","read","exit"):
             with self.subTest(stage=stage):self.assertEqual(self.call(stage,self.error()),(1,{"error_code":"INVALID_RESPONSE"}))

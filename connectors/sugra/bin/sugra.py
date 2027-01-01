@@ -355,13 +355,22 @@ def fetch(path, auth):
         if payload is None:
             raise ValueError("missing response")
     except urllib.error.HTTPError as e:
-        code = e.code
+        # An opener HTTPError is not proof of the requested endpoint's
+        # status unless the response target also exactly matches the request.
+        # Do not expose either URL, error body, or accessor diagnostics.
+        code=actual=None
         try:
-            e.close()
-        except (Exception, SystemExit):
+            code=e.code
+            if opening_transport:actual=e.geturl()
+        except (Exception,SystemExit):
             pass
-        if not opening_transport or type(code) is not int or not 100 <= code <= 599:
+        finally:
+            try:e.close()
+            except (Exception,SystemExit):pass
+        if not opening_transport or type(code) is not int or not 100 <= code <= 599 or type(actual) is not str:
             print(json.dumps({"error_code": "INVALID_RESPONSE"}))
+        elif actual!=BASE+path:
+            print(json.dumps({"error_code":"RESPONSE_TARGET_CHANGED"}))
         else:
             print(json.dumps({"http_status": code, "error_code": "RATE_LIMITED" if code == 429 else "HTTP_ERROR"}))
         sys.exit(1)

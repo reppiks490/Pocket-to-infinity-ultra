@@ -28,7 +28,7 @@ class ConnectorReceipts(unittest.TestCase):
         self.assertEqual(code,1);self.assertEqual(value["error_code"],"OUTPUT_LIMIT")
         self.assertNotIn("data",value)
     def test_http_error_no_raw_payload(self):
-        err=urllib.error.HTTPError("https://example.invalid/fixture",429,"fixture",None,io.BytesIO(b"private fixture marker"))
+        err=urllib.error.HTTPError(m.BASE+"/fixture",429,"fixture",None,io.BytesIO(b"private fixture marker"))
         code,value=self.fake(error=err)
         self.assertEqual(code,1);self.assertEqual(value["http_status"],429)
         self.assertNotIn("body",value)
@@ -118,7 +118,7 @@ class ConnectorReceipts(unittest.TestCase):
             with self.subTest(error=type(error).__name__):
                 self.assertEqual(self.fake(error=error),(1,{"error_code":"INVALID_RESPONSE"}))
     def test_http_error_cleanup_failure_stays_redacted(self):
-        err=urllib.error.HTTPError("https://example.invalid",429,"fixture",None,io.BytesIO(b"private marker"))
+        err=urllib.error.HTTPError(m.BASE+"/fixture",429,"fixture",None,io.BytesIO(b"private marker"))
         with patch.object(err,"close",side_effect=RuntimeError("private fixture")):
             self.assertEqual(self.fake(error=err),(1,{"http_status":429,"error_code":"RATE_LIMITED"}))
     def test_success_is_not_published_before_response_cleanup(self):
@@ -175,9 +175,9 @@ class ConnectorReceipts(unittest.TestCase):
     def test_invalid_http_status_does_not_echo_adapter_data(self):
         for status in ("synthetic private marker",True,42,600,None):
             with self.subTest(status=status):
-                err=urllib.error.HTTPError("https://example.invalid",status,"fixture",None,io.BytesIO(b"private marker"))
+                err=urllib.error.HTTPError(m.BASE+"/fixture",status,"fixture",None,io.BytesIO(b"private marker"))
                 self.assertEqual(self.fake(error=err),(1,{"error_code":"INVALID_RESPONSE"}))
-        err=urllib.error.HTTPError("https://example.invalid",503,"fixture",None,io.BytesIO(b"private marker"))
+        err=urllib.error.HTTPError(m.BASE+"/fixture",503,"fixture",None,io.BytesIO(b"private marker"))
         self.assertEqual(self.fake(error=err),(1,{"http_status":503,"error_code":"HTTP_ERROR"}))
     def test_huge_integer_refuses_before_json_encoder(self):
         with patch.object(m.json,"JSONEncoder") as encoder:
