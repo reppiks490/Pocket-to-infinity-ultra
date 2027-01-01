@@ -150,3 +150,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v45 — exact sparse abstract sequence coverage
 110 fixed local methods; all 109 prior descriptors preserved. Distinct typed absent, null, blank, invalid and observed items; a difference window is unavailable if any source is unavailable. Exact and rounded labels and error bounds retained only for complete windows. Canonical scalar JSON, not source bytes. Candidate #1027 and review #1102; pure evaluator with strict scalar gateway and prior reviewed dependencies. All 45 transport suites and 128 source tests passed; 750 positive and 765 expected refusals. No bridging, extrapolation, forecasting, physical interpretation, provider calls, installation or deployment.
+
+## Native v46 — exact rounded decimal label preimage
+111 fixed local methods; all 110 prior descriptors preserved. Exact rational compatibility interval for a canonical abstract rounded decimal label with open/closed endpoints, half-even or half-up, 0–32 places. Candidate #1042 and review #1121; clean baseline #1126. All 46 transport suites and 133 source tests passed, 762 positive and 783 expected refusals. No source-value inference, physical or financial interpretation, installation or deployment.
