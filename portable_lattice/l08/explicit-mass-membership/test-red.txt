@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_same_total_distinct_group (test_membership.Tests.test_same_total_distinct_group)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SOURCE_ROOT>/portable_lattice/l08/explicit-mass-membership/test_membership.py", line 35, in test_same_total_distinct_group
+    y,_=run(CLI,bind(q,vals));direct(q,vals,y);self.assertTrue(y['joint_interval_member']);self.assertEqual(y['grouped_member'],m)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l08/explicit-mass-membership/test_membership.py", line 8, in run
+    if ok:assert p.returncode==0,p.stderr;return json.loads(p.stdout),p.stdout
+                 ^^^^^^^^^^^^^^^
+AssertionError: b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '<SOURCE_ROOT>/portable_lattice/l08/explicit-mass-membership/membership.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.212s
+
+FAILED (failures=1)
