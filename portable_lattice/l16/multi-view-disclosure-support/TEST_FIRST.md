@@ -1,0 +1,3 @@
+Preregistered star/triangle assertion invoked actual D/E/H/J/L to construct valid same-root fixture. The new CLI did not exist; the single test failed for the expected missing-file exit2, not fixture failure. Private traceback excluded. All scoped methods and exact CLI fixture replay are recorded after verification.
+
+R2: independently constructed malformed shared caller-root membership proofs for rows 1/2/3 at offsets 0/2/6 (length3 each), exact actual L receipts accepted. The new regression against copied original implementation failed because original CLI returned exit0 and union7 instead of refusal. R2 narrowly corrects cross-view combined metadata/bytes consistency; existing positive CLI outputs unchanged. All private tracebacks excluded.
