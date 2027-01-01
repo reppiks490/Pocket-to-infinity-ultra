@@ -147,6 +147,31 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
             p.wait()
 
 
+def preflight_bridge_nodes(text,limit):
+    """Count lexical value/key/container tokens before decoder allocation.
+
+    For valid JSON this equals the ordinary-tree node count. This is not a
+    syntax validator: malformed tokens still require the strict JSON decoder.
+    """
+    n=0;i=0;length=len(text);delimiters='{}[],: \t\r\n"'
+    while i<length:
+        ch=text[i]
+        if ch in ' \t\r\n,]}:':
+            i+=1;continue
+        n+=1
+        if n>limit:
+            raise Refusal("INVALID_RESPONSE","Bridge JSON node budget exceeded before decoding.",4)
+        i+=1
+        if ch=='"':
+            while i<length:
+                c=text[i];i+=1
+                if c=='\\':i+=1
+                elif c=='"':break
+        elif ch not in '{[':
+            while i<length and text[i] not in delimiters:i+=1
+    return n
+
+
 def strict_bridge_json(data, *, node_budget=None):
     def unique(pairs):
         value = dict(pairs)
@@ -181,6 +206,9 @@ def strict_bridge_json(data, *, node_budget=None):
             raise Refusal("INVALID_RESPONSE", "Bridge JSON integer literal exceeds the digit limit.", 4)
         return int(raw)
 
+    if type(data) is not str:
+        raise Refusal("INVALID_RESPONSE","Bridge response must be UTF-8 text.",4)
+    preflight_bridge_nodes(data,MAX_BRIDGE_JSON_NODES if node_budget is None else min(MAX_BRIDGE_JSON_NODES,node_budget.remaining))
     value = json.loads(data, object_pairs_hook=unique, parse_constant=constant,
                        parse_float=finite_decimal,parse_int=bounded_integer)
     try:
