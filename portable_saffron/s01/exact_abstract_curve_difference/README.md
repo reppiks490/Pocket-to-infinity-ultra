@@ -1,0 +1,2 @@
+# Exact abstract curve difference
+`python3 -B curve_difference.py < example.json`. Two supplied 2–32 knot rational piecewise-linear curves with strictly increasing x. Compare only common supported interval, partition at both sets of knots, exact signed and absolute difference areas, split at strict interior zero crossing; point-only overlap and disjoint domain explicit. No extrapolation, smoothing, prediction, physical or consequential use. `python3 -B -m unittest -v`.
