@@ -186,3 +186,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v57 — exact descriptive paired midrank agreement
 123 fixed local methods; all 122 prior descriptors preserved. Exact averaged ties, centered rank products, sign and squared magnitude on supplied abstract pairs, undefined when insufficient or constant. Candidate #1326, review #1336; 128 cases and 13120 exact checks. All 57 transport suites and 197 source tests passed; 886 positives and 985 expected refusals. No inference, prediction, consequential use, external providers, installation or deployment.
+
+## Native v58 — exact supplied abstract signed linear contrasts
+124 fixed local methods; all 123 previous descriptors preserved. Explicit row-indexed signed rational weights and exact contribution cancellation audit, with common-offset invariance for zero weight sums. Candidate #1340, review #1343; independent 128 cases and 79,936 field checks. All 58 transport suites and 203 source tests passed; 898 positives and 1,001 expected refusals. No fitted weights, consequential scoring, prediction, external providers, installation or deployment.
