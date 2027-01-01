@@ -51,9 +51,33 @@ def declared_content_type(response):
     value=values[0]
     if len(value)>1024 or any(not (32<=ord(c)<127 or c=="\t") for c in value):
         raise ResponseRefused("INVALID_RESPONSE")
-    label=value.split(";",1)[0].strip(" \t").lower()
+    base,separator,parameters=value.partition(";")
+    label=base.strip(" \t").lower()
     if label!="application/json" and re.fullmatch(r"application/[a-z0-9!#$%&'*+.^_`|~-]+\+json",label) is None:
         raise ResponseRefused("UNSUPPORTED_CONTENT_TYPE")
+    # Accept ordinary token or quoted-string parameters without assuming
+    # they prove decoding. Repeated or malformed labels cannot certify
+    # one representation; an explicit charset must be UTF-8.
+    token=r"[A-Za-z0-9!#$%&'*+.^_`|~-]+"
+    param=re.compile(r'[ \t]*('+token+r')[ \t]*=[ \t]*('+token+r'|"(?:[\x20-\x21\x23-\x5b\x5d-\x7e]|\\[\x20-\x7e])*")[ \t]*')
+    seen=set()
+    while separator:
+        match=param.match(parameters)
+        if match is None:
+            raise ResponseRefused("INVALID_RESPONSE")
+        name,raw=match.groups();name=name.lower()
+        if name in seen:
+            raise ResponseRefused("INVALID_RESPONSE")
+        seen.add(name)
+        if raw.startswith('"'):
+            raw=re.sub(r"\\(.)",r"\1",raw[1:-1])
+        if name=="charset" and raw.lower()!="utf-8":
+            raise ResponseRefused("UNSUPPORTED_CONTENT_TYPE")
+        rest=parameters[match.end():]
+        if rest and not rest.startswith(";"):
+            raise ResponseRefused("INVALID_RESPONSE")
+        separator=";" if rest else ""
+        parameters=rest[1:] if rest else ""
     return value
 
 
