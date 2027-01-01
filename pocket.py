@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Pocket ULTRA. Read-only catalog, approved smoke entrypoints and first-party offline calculations."""
 import argparse
+import hashlib
 from collections import Counter
 import json
 import re
@@ -161,7 +162,28 @@ def local_rows(query="", kind=None):
     folded = query.casefold()
     words = folded.split()
     matches = []
-    for t in core.manifest()["tools"]:
+    manifest=core.manifest();tools=manifest.get("tools") if type(manifest) is dict else None
+    # The manifest file-pin digest does not authenticate titles/descriptor
+    # labels. Validate shape and bind the exact discovery projection separately.
+    try:
+        if type(tools) is not list or len(tools)>10_000:raise ValueError()
+        descriptors=[];seen=set();size=0
+        for t in tools:
+            if type(t) is not dict:raise ValueError()
+            ident,title=t.get("id"),t.get("title")
+            if (type(ident) is not str or len(ident)>4096 or re.fullmatch(r"ultra\.[A-Za-z0-9_.-]+",ident) is None
+                    or ident in seen or type(title) is not str or not title.strip() or len(title)>4096
+                    or any(ord(c)<32 or 127<=ord(c)<=159 for c in title)):
+                raise ValueError()
+            size+=len(ident.encode("utf-8"))+len(title.encode("utf-8"))
+            if size>2*1024*1024:raise ValueError()
+            seen.add(ident);descriptors.append({"id":ident,"title":title})
+        snapshot=hashlib.sha256(json.dumps(sorted(descriptors,key=lambda t:t["id"]),sort_keys=True,separators=(",",":"),ensure_ascii=True).encode("ascii")).hexdigest()
+        source=manifest.get("digest")
+        source=source if type(source) is str and re.fullmatch(r"[a-f0-9]{64}",source) else None
+    except (ValueError,TypeError,UnicodeError):
+        raise Refusal("COMPONENT_INVALID","Offline discovery descriptor inventory is malformed or oversized.",4) from None
+    for t in descriptors:
         ident = t["id"].casefold()
         if all(w in (ident + " " + t["title"].casefold()) for w in words):
             # Preserve the established token eligibility and blank browse
@@ -174,7 +196,10 @@ def local_rows(query="", kind=None):
             elif any(w in ident for w in words): rank = 5
             else: rank = 6
             matches.append((rank, {"name": t["id"], "kind": "local", "description": t["title"],
-                            "origin": "ultra_offline", "permission": "local_compute"}))
+                            "origin": "ultra_offline", "permission": "local_compute",
+                            "discovery_matched_fields":[k for k,value in (("name",ident),("description",t["title"].casefold())) if words and any(w in value for w in words)],
+                            "descriptor_snapshot_sha256":snapshot,"source_file_manifest_sha256":source,
+                            "selection_authority_verified":False,"runtime_verified":False}))
     if words:
         matches.sort(key=lambda match: (match[0], match[1]["name"]))
     return [row for _, row in matches]
