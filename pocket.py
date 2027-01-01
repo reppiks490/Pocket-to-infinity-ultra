@@ -269,6 +269,15 @@ def matched_numeric_bounds(distinct,above,matched):
     return max(0,matched-above),min(matched,distinct-above)
 
 
+def active_overlap_bounds(rows,active,matched,metadata_valid):
+    """Tight three-set intersection bounds from aggregate cardinalities only."""
+    if not all(type(v) is int and 0<=v<2**63 for v in (rows,active,matched,metadata_valid)):
+        return None
+    if max(active,matched,metadata_valid)>rows:
+        return None
+    return max(0,active+matched+metadata_valid-2*rows),min(active,matched,metadata_valid)
+
+
 def main():
     a = parse()
     if hasattr(a, "handler"):
@@ -405,6 +414,12 @@ def main():
             class_checked=(type(classes) is dict and count_ok(row_count)
                            and all(type(k) is str and k in known_classes and count_ok(n)
                                    for k,n in classes.items()) and sum(classes.values())==row_count)
+            overlap=(active_overlap_bounds(row_count,classes.get("declared_active",0),matched,row_count-malformed)
+                     if class_checked and identity_checked and metadata_checked else None)
+            if overlap is None:
+                print("Active matched metadata-valid rows: unknown")
+            else:
+                print(f"Active matched metadata-valid rows: {overlap[0]}–{overlap[1]} (aggregate bounds only)")
             # Current inventory is inspection-only and emits integer zero
             # dispatches. An explicit contradictory value cannot support
             # that claim; legacy omission remains accepted.
