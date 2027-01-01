@@ -17,6 +17,11 @@ DENIED = {"evilginx2", "mlfinlab"}
 LIMIT = 1 << 20
 
 
+ENTRYPOINT_BYTES = 1024 * 1024
+ENTRYPOINT_NODES = 4096
+ENTRYPOINT_DEPTH = 64
+
+
 def strict_entrypoints(text):
     """Return object entries, or None for malformed nonempty metadata."""
     if text is None or text == "":
@@ -29,7 +34,29 @@ def strict_entrypoints(text):
             raise ValueError("duplicate entrypoint key")
         return obj
     try:
+        if len(text) > ENTRYPOINT_BYTES or len(text.encode("utf-8")) > ENTRYPOINT_BYTES:
+            return None
         ep = json.loads(text, object_pairs_hook=unique)
+        # Bound traversal before any inspection and refuse non-scalar strings.
+        # JSON escapes can introduce unpaired surrogates despite valid input bytes.
+        stack = [(ep, 0)]
+        seen = 0
+        while stack:
+            value, depth = stack.pop()
+            seen += 1
+            if seen > ENTRYPOINT_NODES or depth > ENTRYPOINT_DEPTH:
+                return None
+            if isinstance(value, str):
+                value.encode("utf-8")
+            elif isinstance(value, dict):
+                if len(value) * 2 + len(stack) + seen > ENTRYPOINT_NODES:
+                    return None
+                for k, v in value.items():
+                    stack.extend(((k, depth + 1), (v, depth + 1)))
+            elif isinstance(value, list):
+                if len(value) + len(stack) + seen > ENTRYPOINT_NODES:
+                    return None
+                stack.extend((v, depth + 1) for v in value)
         json.dumps(ep, allow_nan=False)
     except (ValueError, TypeError, RecursionError):
         return None
