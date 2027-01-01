@@ -1,0 +1,3 @@
+# Sparse path evidence CSV
+
+`python3 -B -m unittest -v`; `python3 -B path_csv.py < example.json > example.csv`. Fifteen ordered columns, summary, ordered vertex and segment rows; exact rational values use exact: prefix, original raw values use inert JSON: prefix (actual lowercase json:), absent distinct from null. Measured edges only; unavailable/invalid edges retain identity without fabricated bounds. Complete path length null on incomplete data. 21 sample rows, 4 methods after red 3 failures/1 error, one schema refusal and two tamper controls. Exact input/source hash, no spreadsheet formula evaluation. Abstract planar design only.
