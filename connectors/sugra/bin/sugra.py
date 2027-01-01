@@ -268,7 +268,14 @@ def fetch(path, auth):
                 found = values(name)
                 return len(found) == 1 and type(found[0]) is str and found[0] == expected
             host_headers = values("host")
-            changed = (target() != expected_target or len(host_headers) > 1
+            # Credential-only augmentation is not proxy/routing authority.
+            # Known forwarding identity and proxy credentials are not needed
+            # for the origin read contract. This is not an exhaustive header
+            # semantics allowlist; unrecognized ordinary metadata stays legacy.
+            forwarding = any(h=="forwarded" or h.startswith("x-forwarded-")
+                             or h in {"x-original-host","x-original-uri","x-original-method",
+                                      "x-real-ip","proxy-authorization"} for h in seen_headers)
+            changed = (forwarding or target() != expected_target or len(host_headers) > 1
                        or any(type(value) is not str or value.lower() != expected_target[2].lower()
                               for value in host_headers)
                        or not exact_value("accept", "application/json")
