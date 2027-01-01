@@ -141,3 +141,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v42 — sparse abstract layout coverage
 107 fixed local methods; all 106 prior descriptors preserved. Explicit typed absent, null, blank, invalid and observed coordinate values; transform only complete rows, including singular transforms. Rounded labels and canonical scalar serialization separate from exact coordinates. Candidate #1009 and independent review #1048; pure evaluator, strict scalar gateway (128-character input bound, safe integer limit; no arrays/objects), reused reviewed affine and display derivatives. All 42 transport suites and 113 source tests passed; 714 positive and 707 expected refusals. No physical inference, provider access, installation or Home Screen deployment.
+
+## Native v43 — exact abstract sequence difference table
+108 fixed local methods; all 107 prior descriptors preserved. Exact forward differences for 2–64 supplied rational values, up to order 8, with complete per-level count and constant flags. Candidate #1025 and independent review #1066; pure evaluator only and strict bounds. All 43 transport suites and 118 source tests passed; 726 positive and 725 expected refusals. No derivative interpretation, extrapolation, forecasting, physical data, provider access, installation or deployment.
