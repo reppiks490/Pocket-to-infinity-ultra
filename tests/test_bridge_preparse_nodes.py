@@ -77,3 +77,39 @@ class ConservativeAdmission(unittest.TestCase):
             with patch.object(pocket,'MAX_BRIDGE_JSON_NODES',10000),patch.object(pocket,'preflight_bridge_nodes',wraps=pocket.preflight_bridge_nodes) as scan:
                 with self.assertRaises((pocket.Refusal,ValueError)):pocket.strict_bridge_json(raw)
                 scan.assert_not_called()
+
+class LongStringScan(unittest.TestCase):
+    def test_escape_boundary_and_malformed_lexical_parity(self):
+        # Independent straightforward reference to the previous lexical
+        # contract, not a JSON syntax validator.
+        def reference(text):
+            n=i=0
+            while i<len(text):
+                ch=text[i];i+=1
+                if ch in ' \t\r\n,]}:':continue
+                n+=1
+                if ch=='"':
+                    while i<len(text):
+                        c=text[i];i+=1
+                        if c=='\\':i+=1
+                        elif c=='"':break
+                elif ch not in '{[':
+                    while i<len(text) and text[i] not in '{}[],: \t\r\n"':i+=1
+            return n
+        rng=random.Random(5105);alphabet='a0[]{}:, "\\\t\n😀'
+        cases=['"'+('x'*i)+suffix for i in range(25,40) for suffix in ('\\\"x",0','\\\\",0','\\','",0','😀",0')]
+        cases+=[''.join(rng.choice(alphabet) for _ in range(rng.randrange(1,350))) for _ in range(600)]
+        cases+=['"'+('\\\"'*5000)+'",0','"'+('x'*10000),'["'+('[,:]'*20000)+'",0]']
+        for raw in cases:
+            n=reference(raw);self.assertEqual(pocket.preflight_bridge_nodes(raw,n),n)
+            if n:
+                with self.assertRaises(pocket.Refusal):pocket.preflight_bridge_nodes(raw,n-1)
+
+    def test_long_quoted_value_strict_and_node_refusal(self):
+        value={'x':['[,:]'*2000+'\\\"😀'*130,0]}
+        raw=json.dumps(value,ensure_ascii=False);n=pocket.validate_bridge_data(value)
+        with patch.object(pocket,'MAX_BRIDGE_JSON_NODES',n):
+            self.assertEqual(pocket.strict_bridge_json(raw),value)
+        with patch.object(pocket,'MAX_BRIDGE_JSON_NODES',n-1),patch.object(pocket.json,'loads',wraps=json.loads) as loads:
+            with self.assertRaises(pocket.Refusal):pocket.strict_bridge_json(raw)
+            loads.assert_not_called()

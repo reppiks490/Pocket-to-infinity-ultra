@@ -6,6 +6,7 @@ from decimal import Decimal, InvalidOperation
 import json
 import math
 import os
+import re
 from pathlib import Path
 import selectors
 import signal
@@ -147,6 +148,9 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
             p.wait()
 
 
+_BRIDGE_STRING_MARK = re.compile(r'["\\]')
+
+
 def preflight_bridge_nodes(text,limit):
     """Count lexical value/key/container tokens before decoder allocation.
 
@@ -163,10 +167,32 @@ def preflight_bridge_nodes(text,limit):
             raise Refusal("INVALID_RESPONSE","Bridge JSON node budget exceeded before decoding.",4)
         i+=1
         if ch=='"':
-            while i<length:
+            # Short strings retain the simple scan. For long quoted spans,
+            # jump to the next quote/backslash with a linear disjoint marker
+            # search, without materializing tokens or backtracking.
+            short_end=min(i+32,length)
+            closed=False;escapes=0
+            while i<short_end:
                 c=text[i];i+=1
-                if c=='\\':i+=1
-                elif c=='"':break
+                if c=='\\':i+=1;escapes+=1
+                elif c=='"':
+                    closed=True;break
+            # Dense escaping makes per-marker calls more expensive than a
+            # simple character walk. The prefix is only a cost heuristic,
+            # never an admission or syntax decision.
+            if not closed and escapes>=4:
+                while i<length:
+                    c=text[i];i+=1
+                    if c=='\\':i+=1
+                    elif c=='"':break
+            elif not closed:
+                while i<length:
+                    marker=_BRIDGE_STRING_MARK.search(text,i)
+                    if marker is None:
+                        i=length;break
+                    i=marker.end()
+                    if marker[0]=='"':break
+                    i+=1
         elif ch not in '{[':
             while i<length and text[i] not in delimiters:i+=1
     return n
