@@ -74,10 +74,10 @@ def rows(sql, args=(), *, required_tables=(), route_alias_guard=False):
             if any(kinds.get(table) != "table" for table in required_tables):
                 raise sqlite3.DatabaseError("Required ordinary table missing")
             if route_alias_guard:
-                for table in ("records","invoke_registry"):
+                for table,needed in (("records",{"idx","kind","name"}),("invoke_registry",{"idx","kind","name","invoke_status","installed_path","blocker","entrypoint"})):
                     ordinary={r[1] for r in with_db.execute(f"PRAGMA main.table_xinfo({table})") if r[6]==0}
-                    if not {"idx","kind","name"}<=ordinary:
-                        raise sqlite3.DatabaseError("Required ordinary identity columns missing")
+                    if not needed<=ordinary:
+                        raise sqlite3.DatabaseError("Required ordinary route columns missing")
                 columns = {r[1].casefold() for r in with_db.execute("PRAGMA main.table_xinfo(invoke_registry)")}
                 if columns & ROUTE_RESULT_ALIASES:
                     raise sqlite3.DatabaseError("Reserved binding result alias")
