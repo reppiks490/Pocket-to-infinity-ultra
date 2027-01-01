@@ -228,7 +228,13 @@ def strict_bridge_json(data, *, node_budget=None):
     def constant(_):
         raise Refusal("INVALID_RESPONSE", "Bridge JSON contains a nonfinite number.", 4)
 
-    if isinstance(data, bytes):
+    # The direct helper also enforces a raw UTF-8 frame cap. The transport
+    # already caps its aggregate output, but callers may supply a string or
+    # a single standalone frame. Charge before JSON decoder allocation.
+    raw_bytes=type(data) is bytes
+    if raw_bytes:
+        if len(data)>MAX_BRIDGE_RAW_BYTES:
+            raise Refusal("INVALID_RESPONSE", "Bridge response exceeds the raw byte limit.", 4)
         try:
             data = data.decode("utf-8", errors="strict")
         except UnicodeError:
@@ -259,9 +265,23 @@ def strict_bridge_json(data, *, node_budget=None):
 
     if type(data) is not str:
         raise Refusal("INVALID_RESPONSE","Bridge response must be UTF-8 text.",4)
+    if len(data)>MAX_BRIDGE_RAW_BYTES:
+        raise Refusal("INVALID_RESPONSE","Bridge response exceeds the raw byte limit.",4)
+    if not raw_bytes and len(data)>MAX_BRIDGE_RAW_BYTES//4:
+        size=0
+        try:
+            for i in range(0,len(data),16384):
+                size+=len(data[i:i+16384].encode("utf-8",errors="strict"))
+                if size>MAX_BRIDGE_RAW_BYTES:
+                    raise Refusal("INVALID_RESPONSE","Bridge response exceeds the raw byte limit.",4)
+        except UnicodeError:
+            raise Refusal("INVALID_RESPONSE","Bridge response must be UTF-8.",4) from None
     bridge_node_admission(data,MAX_BRIDGE_JSON_NODES if node_budget is None else min(MAX_BRIDGE_JSON_NODES,node_budget.remaining))
-    value = json.loads(data, object_pairs_hook=unique, parse_constant=constant,
-                       parse_float=finite_decimal,parse_int=bounded_integer)
+    try:
+        value = json.loads(data, object_pairs_hook=unique, parse_constant=constant,
+                           parse_float=finite_decimal,parse_int=bounded_integer)
+    except (ValueError,TypeError,OverflowError,RecursionError):
+        raise Refusal("INVALID_RESPONSE","Bridge response is not an ordinary JSON receipt.",4) from None
     try:
         used=validate_bridge_data(value,node_limit=None if node_budget is None else node_budget.remaining)
         if node_budget is not None:node_budget.remaining-=used
@@ -273,6 +293,7 @@ def strict_bridge_json(data, *, node_budget=None):
     return value
 
 
+MAX_BRIDGE_RAW_BYTES = core.LIMIT
 MAX_BRIDGE_DECIMAL_LITERAL_BYTES = 4096
 MAX_BRIDGE_INTEGER_LITERAL_DIGITS = 4300
 MAX_BRIDGE_JSON_NODES = 50_000
