@@ -95,6 +95,6 @@ def compare_compatibility(files):
     review |= bool(reference_metadata_history["status"]=="REVIEW" or reference_metadata_history["invalid_or_refused_stages"])
     return {"schema_version":1,"status":"REVIEW" if review else "OBSERVED_STRUCTURE_AND_HISTORY_CHECKED",
             "stages":stages,"schema_history":schema_history,"route_metadata_history":route_history,"reference_membership_history":reference_history,"reference_metadata_history":reference_metadata_history,"observed_history_status":observed["status"],
-            "observed_history_counts":observed["counts"],
+            "observed_history_counts":observed["counts"],"observed_identity_crosswalk":observed["identity_crosswalk"],
             "scope":"supplied_observed_snapshots_only","chronology_authenticated":False,
             "execution_authorized":False,"cross_snapshot_invocation_authorized":False}

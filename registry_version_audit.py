@@ -119,6 +119,15 @@ def compare_history(files):
     reassigned = set()
     changed = set()
     removed = set()
+    # Compare unique identity observations separately from storage ID churn.
+    first_unique = {}
+    last_unique = {}
+    ambiguous_stages = {}
+    moved_unique = set()
+    gap_changed = set()
+    gap_absent = set()
+    gap_ambiguous = set()
+    adjacent_moves = 0
     ambiguous_snapshots = 0
     empty_snapshots = 0
     total_records = 0
@@ -141,6 +150,24 @@ def compare_history(files):
         checks.append((path,observed))
         ambiguous_snapshots += any(len(ids)>1 for ids in names.values())
         empty_snapshots += not current
+        for identity, ids in names.items():
+            if len(ids)!=1:
+                ambiguous_stages.setdefault(identity,set()).add(stage)
+                continue
+            idx=ids[0]
+            if stage==0:first_unique[identity]=idx
+            if identity in last_unique:
+                prior,prior_idx=last_unique[identity]
+                if idx!=prior_idx:
+                    if prior==stage-1:
+                        moved_unique.add(identity)
+                        adjacent_moves+=1
+                    else:
+                        gap_changed.add(identity)
+                        ambiguous=sum(prior<i<stage for i in ambiguous_stages.get(identity,()))
+                        if ambiguous:gap_ambiguous.add(identity)
+                        if ambiguous<stage-prior-1:gap_absent.add(identity)
+            last_unique[identity]=(stage,idx)
         if stage == 0:
             first = current.copy()
         else:
@@ -170,8 +197,19 @@ def compare_history(files):
               "endpoint_restored_after_change_ids":restored,
               "ambiguous_snapshots":ambiguous_snapshots,
               "empty_snapshots":empty_snapshots}
+    endpoint_restored=sum(identity in first_unique and identity in names and
+                          len(names[identity])==1 and names[identity][0]==first_unique[identity]
+                          for identity in moved_unique|gap_changed)
+    identity_crosswalk={"scope":"unique_identity_observations_in_supplied_order_only",
+                        "adjacent_moved_unique_identities":len(moved_unique),
+                        "adjacent_move_observations":adjacent_moves,
+                        "gap_changed_unique_identities":len(gap_changed),
+                        "gap_after_absence_changed_identities":len(gap_absent),
+                        "gap_after_ambiguity_changed_identities":len(gap_ambiguous),
+                        "endpoint_restored_unique_identities":endpoint_restored,
+                        "counts_may_overlap":True,"intervening_bindings_inferred":False}
     review = bool(removed or changed or ambiguous_snapshots or empty_snapshots)
-    return {"schema_version":1,"snapshots":receipts,"counts":counts,
+    return {"schema_version":1,"snapshots":receipts,"counts":counts,"identity_crosswalk":identity_crosswalk,
             "status":"REVIEW" if review else "OBSERVED_BINDINGS_CONTINUOUS",
             "scope":"stored_record_identity_in_supplied_order_only",
             "counts_may_overlap":True,"chronology_authenticated":False,
