@@ -1,0 +1,2 @@
+# Expected-count display drift
+Keep exact expected reference counts, round each independently at declared 0–40 places with half-even/half-up, and reconcile display row/column/grand totals against original integer margins. Explicit signed display discrepancy; no allocation or correction. All-zero reference stays unavailable. Abstract descriptive counts only, not statistical inference or physical/financial interpretation. Run `python3 -B contingency_display.py <example.json`.
