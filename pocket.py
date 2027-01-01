@@ -155,18 +155,18 @@ def registry_search(a):
     # identity or multiply results. Count equal INTEGER/REAL rows before
     # admitting only singleton INTEGER metadata; keep the selected integer ID.
     sql = """WITH selected AS (
-                 SELECT r.idx,min(CASE WHEN typeof(r.name)='text' AND r.name COLLATE BINARY=? THEN 0
-                             WHEN typeof(r.name)='text' AND r.name COLLATE NOCASE=?
+                 SELECT r.idx,min(CASE WHEN typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name COLLATE BINARY=? THEN 0
+                             WHEN typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name COLLATE NOCASE=?
                                AND length(CAST(r.name AS BLOB))=length(CAST(? AS BLOB)) THEN 1
-                             ELSE (CASE WHEN typeof(r.name)='text' AND r.name LIKE ? ESCAPE char(92) THEN 2
-                                        WHEN typeof(r.name)='text' AND r.name LIKE ? ESCAPE char(92) THEN 5 ELSE 8 END)
+                             ELSE (CASE WHEN typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name LIKE ? ESCAPE char(92) THEN 2
+                                        WHEN typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name LIKE ? ESCAPE char(92) THEN 5 ELSE 8 END)
                                + (CASE WHEN r.kind COLLATE BINARY='local' THEN 0
                                        WHEN r.kind COLLATE BINARY='remote' THEN 1 ELSE 2 END) END) AS rank
                  FROM records r
                  WHERE typeof(r.idx)='integer' AND r.idx>=0
-                 AND ((typeof(r.name)='text' AND r.name LIKE ? ESCAPE char(92))
-                      OR (typeof(r.description)='text' AND r.description LIKE ? ESCAPE char(92))
-                      OR (typeof(r.origin)='text' AND r.origin LIKE ? ESCAPE char(92)))"""
+                 AND ((typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name LIKE ? ESCAPE char(92))
+                      OR (typeof(r.description)='text' AND instr(r.description,char(0))=0 AND r.description LIKE ? ESCAPE char(92))
+                      OR (typeof(r.origin)='text' AND instr(r.origin,char(0))=0 AND r.origin LIKE ? ESCAPE char(92)))"""
     args = [a.query, a.query, a.query, prefix, q, q, q, q]
     if a.kind:
         sql += " AND r.kind COLLATE BINARY=?"
@@ -221,12 +221,17 @@ def registry_search(a):
     # emitting binary values or breaking the JSON discovery response.
     for row in result:
         invalid = []
+        nul_fields = []
         for key in ("description", "origin", "url", "status", "ref_class",
                     "installed_status", "invoke_status", "installed_path", "blocker"):
             if row[key] is not None and not isinstance(row[key], str):
                 row[key] = None
                 invalid.append(key)
+            elif isinstance(row[key], str) and "\x00" in row[key]:
+                row[key] = None
+                nul_fields.append(key)
         row["nontext_metadata_fields"] = invalid
+        row["nul_metadata_fields"] = nul_fields
     return result
 
 
