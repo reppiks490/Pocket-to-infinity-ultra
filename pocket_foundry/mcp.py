@@ -34,11 +34,13 @@ def respond(request, engine):
                                             "query": {"type": "string"}, "id": {"type": "string"},
                                             "steps": {"type": "array", "items": {"type": "object"}},
                                             "inputs": {"type": "object"}, "fresh": {"type": "boolean"},
-                                            "pack": {"type": "object"}, "cost": {"type": "number"},
+                                            "pack": {"type": "object"}, "cost": {"type": ["number", "string"]},
+                                            "simulate_timeout": {"type": "boolean"},
                                             "cases": {"type": "array", "items": {"type": "object"}},
                                             **{k: {"type": "string"} for k in
                                                ("name", "description", "version", "title", "text", "goal",
-                                                "baseline", "candidate", "destination", "audience", "fingerprint")}}}}]}
+                                                "baseline", "candidate", "destination", "audience", "fingerprint",
+                                                "model", "verdict")}}}}]}
     elif method == "tools/call":
         if params.get("name") != "pocket_foundry":
             return dict(base, error={"code": -32602, "message": "Unknown tool"})

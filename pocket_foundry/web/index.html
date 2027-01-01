@@ -42,6 +42,13 @@
         <label for="query" id="query-label">Tool library</label>
         <input id="query" type="search" placeholder="Find a tool" autocomplete="off">
         <button id="match">Find tools for this goal</button>
+        <details id="advisors">
+          <summary>Local AI planners</summary>
+          <p class="small">Optional. Two planners and a reviewer use one installed Ollama model. Only the goal and built-in catalog go to the local service.</p>
+          <button id="list-models">Check installed models</button>
+          <label id="use-model" hidden>Choose a local model<select id="model"></select></label>
+          <button id="council" hidden>Propose a workflow</button>
+        </details>
         <div id="filter" class="filters" aria-label="Filter tools">
           <button data-kind="all" aria-pressed="true">All</button>
           <button data-kind="native" aria-pressed="false">Built-in</button>

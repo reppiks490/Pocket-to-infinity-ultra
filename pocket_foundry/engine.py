@@ -249,6 +249,22 @@ class Engine:
         ensure(type(q) is dict, "Use a JSON object.")
         act = q["action"]
         st = self.store
+        if act in ("models", "council"):
+            from .council import models, council
+            return models() if act == "models" else council(self, q)
+        if act == "rate":
+            run = st.get(q["id"])
+            ensure(q["verdict"] in ("useful", "miss"), "Rate a run useful or miss.")
+            with st.db:
+                st.event("rating", run["id"], {"tools": sorted({s["tool"] for s in run["steps"]}),
+                                              "verdict": q["verdict"]})
+            return {"rated": run["id"], "verdict": q["verdict"]}
+        if act == "recall":
+            query = q["query"]
+            ensure(type(query) is str and 0 < len(query.strip()) <= 200, "Supply a search term.")
+            rows = st.db.execute("SELECT id,created,tools FROM runs WHERE instr(lower(record),lower(?))>0 "
+                                 "ORDER BY created DESC LIMIT 30", (query,))
+            return {"notes": st.search(query), "runs": [dict(r, tools=json.loads(r["tools"])) for r in rows]}
         if act == "catalog":
             return {"tools": list(self.catalog.listings(st)), "workflows": workflows()}
         if act == "discover":
@@ -295,6 +311,9 @@ class Engine:
             return self.compare(q)
         if act == "audit":
             return [dict(row) for row in st.db.execute("SELECT * FROM events ORDER BY created DESC LIMIT 200")]
+        if act == "deliver":
+            from .delivery import deliver
+            return deliver(st, q)
         if act in ("preview", "approve"):
             run = st.get(q["id"])
             ensure(isinstance(q["destination"], str) and 0 < len(q["destination"]) <= 240,

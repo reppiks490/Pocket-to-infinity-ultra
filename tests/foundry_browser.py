@@ -49,6 +49,10 @@ def check(url):
         button("Preview handoff").click()
         button("Record approval").click()
         expect(find("#results")).to_contain_text("Local approval recorded")
+        button("Test lost response").click()
+        expect(find("#results")).to_contain_text("Recovered after a simulated timeout")
+        button("Accept locally").click()
+        expect(find("#results")).to_contain_text("Already accepted locally")
         with page.expect_download() as download:
             button("Download run JSON").click()
         receipt = json.loads(download.value.path().read_text("utf8"))
@@ -98,6 +102,12 @@ def check(url):
         find("#query").fill("attendance")
         expect(find("#count")).to_have_text("1 item")
         print("PASS local notes, literal rendering and search")
+        button("Foundry").click()
+        find("#items button").filter(has_text="studio.orbit").click()
+        button("Run").click()
+        expect(find('#results a[download="orbit.obj"]')).to_have_count(1)
+        expect(page.frame_locator("#results iframe").locator("canvas").first).to_be_visible()
+        print("PASS 3D preview with separate OBJ attachment")
         for width in (320, 390, 820, 1360):
             page.set_viewport_size({"width": width, "height": 820})
             for tab in ("Foundry", "Workflows", "History", "Memory"):

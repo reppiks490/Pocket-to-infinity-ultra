@@ -39,6 +39,16 @@ class Runtime(unittest.TestCase):
                 self.assertFalse(result["steps"][0]["cached"])
                 self.assertEqual(result, self.e.store.get(result["id"]))
 
+    def test_whole_library(self):
+        for workflow in workflows():
+            with self.subTest(workflow=workflow["id"]):
+                run = self.e.execute(workflow["request"])
+                self.assertEqual(len(run["steps"]), len(workflow["request"]["steps"]))
+                if workflow["id"] == "forecast":
+                    self.assertEqual(run["steps"][0]["output"]["drift"]["available"], -40)
+                if workflow["id"] == "portfolio":
+                    self.assertTrue(run["result"]["passed"])
+
     def test_gateway(self):
         step = {"id": "paragraph", "tool": "text.paragraph_spans", "args": {"text": "Alpha\n\nBravo"}}
         check = {"id": "proof", "tool": "verify.equal",

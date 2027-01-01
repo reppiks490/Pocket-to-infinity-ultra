@@ -16,7 +16,7 @@ WEB = Path(__file__).resolve().parent / "web"
 LIMIT = 2_000_000
 ACTIONS = ("catalog", "discover", "task", "plan", "run", "get", "history", "note", "search", "save",
            "versions", "export", "import", "export_text", "import_text", "test", "rollback", "compare",
-           "audit", "preview", "approve")
+           "audit", "preview", "approve", "deliver", "models", "council", "rate", "recall")
 
 
 def decode(raw):
@@ -126,6 +126,7 @@ def configure(sub):
     p.add_argument("request", nargs="?", help="JSON object or - for stdin")
     p.add_argument("--db", type=Path, default=default_db(), help="Explicit local workspace database")
     p.add_argument("--port", type=int, default=8792)
+    p.add_argument("--open", action="store_true", help="Open the local app in the default browser when serving")
     p.set_defaults(handler=command)
 
 
@@ -134,6 +135,9 @@ def command(a):
     if a.operation == "serve":
         with server(a.db, a.port) as s:
             print(f"Pocket to Infinity http://127.0.0.1:{s.server_port}/", flush=True)
+            if a.open:
+                import webbrowser
+                webbrowser.open(f"http://127.0.0.1:{s.server_port}/")
             try:
                 s.serve_forever()
             except KeyboardInterrupt:

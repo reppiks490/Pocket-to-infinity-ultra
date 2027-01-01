@@ -119,6 +119,7 @@ async function navigate(next,preferred,request) {
   $('query').placeholder=page==='memory'?'Search saved text':'Search '+label.toLowerCase();
   $('filter').hidden=page!=='tools';
   $('match').hidden=page!=='tools';
+  $('advisors').hidden=page!=='tools';
   $('import').hidden=page!=='tools';
   for(const b of document.querySelectorAll('[data-page]')){
     if(b.dataset.page===page)b.setAttribute('aria-current','page');
@@ -307,6 +308,17 @@ function noteEditor(note) {
   title.input.oninput=text.input.oninput=()=>drafts.set('note',{title:title.input.value,text:text.input.value});
   editor.replaceChildren();
   if(note)editor.append(make('div',stamp(note.created),'eyebrow'),make('h2',note.title),make('pre',note.text));
+  const addFile=make('input');
+  addFile.type='file';
+  addFile.accept='.md,.txt,.csv,.json,text/plain';
+  addFile.onchange=()=>perform(async()=>{
+    const f=addFile.files[0];
+    if(!f)return;
+    if(f.size>100000)throw Error('Use a text file under 100 KB.');
+    text.input.value=await f.text();
+    title.input.value=f.name;
+    text.input.oninput();
+  });
   editor.append(group(note?'section':'',make('h2','Add a note'),group('grid',title.label,text.label),
     group('actions',button('Save note',async()=>{
       const data=await api('note',{title:title.input.value,text:text.input.value});
@@ -315,6 +327,17 @@ function noteEditor(note) {
       if(saved)await choose(saved,false);
       status('Note saved locally.');
     },'primary'))));
+  const related=group('section');
+  editor.append(disclosure('Load a local text file',make('p','Review the text before saving. It stays in this workspace.'),addFile),
+    button('Find matching runs',async()=>{
+      const query=$('query').value.trim()||note?.title;
+      if(!query)throw Error('Enter a term in Search memory first.');
+      const data=await api('recall',{query});
+      related.replaceChildren(make('h3',data.runs.length+' matching runs'));
+      for(const r of data.runs)related.append(button(stamp(r.created)+' · '+r.tools.join(' → '),async()=>{
+        const run=await api('get',{id:r.id});showRun(run);reveal();
+      }));
+    }),related);
 }
 
 const urls=[];
@@ -378,7 +401,15 @@ function reviewControls(run) {
       info.replaceChildren(make('pre',json(values)),make('p','Fingerprint · '+reviewed.fingerprint,'small'),
         group('actions',button('Record approval',async()=>{
           const approved=await api('approve',{...values,fingerprint:reviewed.fingerprint});
-          if(approved.reviewed)info.replaceChildren(make('p','Local approval recorded. Nothing was sent.'));
+          if(!approved.reviewed)return;
+          const receipt=make('p','Local approval recorded. Nothing was sent.');
+          const accept=async simulate_timeout=>{
+            const reply=await api('deliver',{...values,fingerprint:reviewed.fingerprint,simulate_timeout});
+            receipt.textContent=(reply.duplicate?'Already accepted locally. ':'Accepted locally. ')+
+              (reply.reconciled?'Recovered after a simulated timeout. ':'')+'Receipt · '+reply.receipt;
+          };
+          info.replaceChildren(receipt,group('actions',
+            button('Accept locally',()=>accept(false)),button('Test lost response',()=>accept(true))));
         },'primary')));
     })),info);
   details.oninput=()=>info.replaceChildren();
@@ -424,7 +455,18 @@ function showRun(run){
   for(const step of run.steps){
     const li=groupItem(step.id+' · '+step.tool,(step.cached?'Reused':'Computed')+' · '+step.ms+' ms');
     const fileForStep=outputFile(step.output);
-    if(fileForStep && step.id!==finalId)li.firstChild.append(artifactView(fileForStep,false));
+    if(step.id!==finalId) {
+      const path='/preview/'+encodeURIComponent(run.id)+'/'+encodeURIComponent(step.id);
+      if(fileForStep)li.firstChild.append(artifactView(fileForStep,step.output.artifact?path:false));
+      for(const extra of step.output.attachments||[]) {
+        if(outputFile({file:extra}))li.firstChild.append(artifactView(extra,false));
+      }
+    }
+    li.firstChild.append(disclosure('Inputs and dependencies',make('pre',json({
+      arguments:run.request.steps?.find(s=>s.id===step.id)?.args??run.request.args,
+      inputs:run.request.inputs,depends:step.depends,version:step.version,
+      input_hash:step.input_hash,output_hash:step.output_hash,children:step.children
+    }))));
     li.firstChild.append(disclosure('Step output',make('pre',json(step.output))));
     receipt.append(li);
   }
@@ -447,6 +489,11 @@ function showRun(run){
   }
   results.append(reviewControls(run),group('section',make('h3','Execution record'),receipt),
     group('actions',button('Download run JSON',()=>saveText('pocket-run-'+run.id+'.json',json(run)))));
+  const rate=async verdict=>{
+    await api('rate',{id:run.id,verdict});
+    status('Feedback saved. It breaks ties in future tool searches.');
+  };
+  results.append(group('actions',make('span','Did this help?'),button('Useful',()=>rate('useful')),button('Missed the goal',()=>rate('miss'))));
   results.hidden=false;
 }
 async function execute(request){
@@ -466,6 +513,20 @@ for(const b of document.querySelectorAll('[data-kind]')) b.onclick=()=>perform(a
   drawList();
 });
 let searchToken=0;
+$('list-models').onclick=()=>perform(async()=>{
+  const models=await api('models');
+  $('model').replaceChildren(...models.map(name=>make('option',name)));
+  $('use-model').hidden=$('council').hidden=!models.length;
+  status(models.length?'Select an installed model, then describe your goal in the search field.':'No local model found. Standard tools and deterministic planning are still available.');
+});
+$('council').onclick=()=>perform(async()=>{
+  const goal=$('query').value.trim();
+  if(!goal)throw Error('Enter a goal in the search field first.');
+  const data=await api('council',{goal,model:$('model').value});
+  await navigate('workflows',null,data.request);
+  editor.prepend(disclosure('Compare both proposals',make('pre',json(data.proposals))),make('p',data.summary));
+  status('Draft only. Replace the example inputs and review the steps before running.');
+});
 $('match').onclick=()=>perform(async()=>{
   const goal=$('query').value.trim();
   if(!goal)throw Error('Describe a goal in the search box first.');
