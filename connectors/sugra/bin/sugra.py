@@ -218,6 +218,13 @@ def fetch(path, auth):
             or re.search(r"%(?![0-9a-fA-F]{2})|%(?:[01][0-9a-fA-F]|7[fF])", path)):
         print(json.dumps({"error_code": "INVALID_PATH"}))
         sys.exit(1)
+    # Path-only ambiguity: a server may normalize dot segments or decoded
+    # separators differently. Do not rewrite or reject ordinary query values.
+    raw_path=path.split("?",1)[0]
+    dotted=re.sub(r"%2[eE]",".",raw_path)
+    if re.search(r"%(?:2[fF]|5[cC])",raw_path) or any(segment in (".","..") for segment in dotted.split("/")):
+        print(json.dumps({"error_code":"INVALID_PATH"}))
+        sys.exit(1)
     req = urllib.request.Request(BASE + path, headers={"Accept": "application/json", "Accept-Encoding": "identity"})
     if read_json_response is None or (auth and add_surrogate_to_request is None):
         print(json.dumps({"error_code": "ADAPTER_UNAVAILABLE"}))
