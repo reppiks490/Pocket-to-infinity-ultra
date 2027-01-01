@@ -133,6 +133,14 @@ def catalog_counts_and_refs():
             (CATALOG_MAX_RECORD_ROWS+1,)).fetchone()[0]
         if record_rows>CATALOG_MAX_RECORD_ROWS:
             raise ValueError("Catalog record row budget exceeded")
+        # The invocation projection limit used below is too late to bound
+        # the identity byte aggregate and taxonomy work above materialization.
+        # Admit its row count before either full-table scan in this snapshot.
+        invocation_rows=db.execute(
+            "SELECT count(*) FROM (SELECT 1 FROM invoke_registry LIMIT ?)",
+            (CATALOG_MAX_INVOCATION_ROWS+1,)).fetchone()[0]
+        if invocation_rows>CATALOG_MAX_INVOCATION_ROWS:
+            raise ValueError("Invocation row budget exceeded")
         # The identity UDFs and join also consume record names and invocation
         # kinds not included in the output projection. Bound their aggregate
         # stored byte input before invoking Python or materializing references.
