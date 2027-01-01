@@ -143,7 +143,7 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
             p.wait()
 
 
-def strict_bridge_json(data):
+def strict_bridge_json(data, *, node_budget=None):
     def unique(pairs):
         value = dict(pairs)
         if len(value) != len(pairs):
@@ -173,7 +173,8 @@ def strict_bridge_json(data):
     value = json.loads(data, object_pairs_hook=unique, parse_constant=constant,
                        parse_float=finite_decimal)
     try:
-        validate_bridge_data(value)
+        used=validate_bridge_data(value,node_limit=None if node_budget is None else node_budget.remaining)
+        if node_budget is not None:node_budget.remaining-=used
         json.dumps(value, allow_nan=False)
     except (ValueError, OverflowError, RecursionError):
         raise Refusal("INVALID_RESPONSE", "Bridge JSON is not a finite receipt.", 4) from None
@@ -181,6 +182,11 @@ def strict_bridge_json(data):
 
 
 MAX_BRIDGE_JSON_NODES = 50_000
+MAX_BRIDGE_RESPONSE_NODES = 100_000
+
+class BridgeResponseNodeBudget:
+    def __init__(self):
+        self.remaining=MAX_BRIDGE_RESPONSE_NODES
 MAX_BRIDGE_TEXT_BYTES = core.LIMIT
 # Preserve exact Python JSON integers within the ordinary decimal conversion
 # envelope; cross-language consumers still need their own exact-number schema.
@@ -191,10 +197,11 @@ class BridgeTextBudget(ValueError):
     pass
 
 
-def validate_bridge_data(value, depth=0):
+def validate_bridge_data(value, depth=0, *, node_limit=None):
     # Bound caller-owned traversal before serialization and parsed response
     # traversal before publication. Raw receive bytes are separately capped;
     # this does not claim a bound on json.loads allocation.
+    limit=MAX_BRIDGE_JSON_NODES if node_limit is None else min(MAX_BRIDGE_JSON_NODES,node_limit)
     pending=[(value,depth)]
     seen=0
     text_bytes=0
@@ -210,10 +217,10 @@ def validate_bridge_data(value, depth=0):
     while pending:
         item,level=pending.pop()
         seen+=1
-        if level>100 or seen>MAX_BRIDGE_JSON_NODES:
+        if level>100 or seen>limit:
             raise ValueError("request depth or node budget")
         if type(item) is dict:
-            if seen+len(pending)+2*len(item)>MAX_BRIDGE_JSON_NODES:
+            if seen+len(pending)+2*len(item)>limit:
                 raise ValueError("request node budget")
             for key,child in item.items():
                 if type(key) is not str:
@@ -222,7 +229,7 @@ def validate_bridge_data(value, depth=0):
                 seen+=1
                 pending.append((child,level+1))
         elif type(item) is list:
-            if seen+len(pending)+len(item)>MAX_BRIDGE_JSON_NODES:
+            if seen+len(pending)+len(item)>limit:
                 raise ValueError("request node budget")
             pending.extend((child,level+1) for child in item)
         elif type(item) is str:
@@ -235,6 +242,7 @@ def validate_bridge_data(value, depth=0):
                 raise ValueError("nonfinite request number")
         elif type(item) not in (bool,type(None)):
             raise ValueError("request type")
+    return seen
 
 
 def bridge_protocol_label(value):
@@ -287,6 +295,7 @@ def mcp_call(tool, arguments):
         p = bounded_bridge([sys.executable, "-I", "-B", str(path)], APP, env, data)
     if p.returncode:
         raise Refusal("BRIDGE_FAILED", "No unique successful bridge reply.", 4)
+    node_budget=BridgeResponseNodeBudget()
     replies = []
     initialized = False
     # Physical frames are LF-delimited, optionally CRLF. Keep the existing
@@ -303,7 +312,7 @@ def mcp_call(tool, arguments):
         if not line.strip(b" \t"):
             continue
         try:
-            msg = strict_bridge_json(line)
+            msg = strict_bridge_json(line,node_budget=node_budget)
         except (ValueError, TypeError, RecursionError):
             raise Refusal("INVALID_RESPONSE", "Bridge stdout contained an invalid JSON-RPC frame.", 4) from None
         if not isinstance(msg, dict) or msg.get("jsonrpc") != "2.0":
@@ -344,7 +353,7 @@ def mcp_call(tool, arguments):
                     or content[0].get("type", "text") != "text"
                     or not isinstance(content[0].get("text"), str)):
                 raise ValueError()
-            result = strict_bridge_json(content[0]["text"])
+            result = strict_bridge_json(content[0]["text"],node_budget=node_budget)
         except (ValueError, TypeError, KeyError, IndexError):
             raise Refusal("INVALID_RESPONSE", "Bridge returned malformed content.", 4) from None
     if not isinstance(result, (dict, list)):
@@ -369,7 +378,7 @@ def mcp_call(tool, arguments):
             if not raw.lstrip().startswith(("{", "[")):
                 continue
             try:
-                text_result = strict_bridge_json(raw)
+                text_result = strict_bridge_json(raw,node_budget=node_budget)
                 if json.dumps(text_result, sort_keys=True, separators=(",", ":"), allow_nan=False) != canonical:
                     raise ValueError()
             except (ValueError, TypeError, RecursionError, OverflowError):
