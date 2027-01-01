@@ -1,0 +1,2 @@
+# Exact arbitrary-radix fixed-place rounding
+Ordinary abstract rational numeric formatting in bases 2–36, 0–32 fractional digits. Exact half-even parity of the scaled integer or half-away. Signed carry, tie, raw negative zero preserved separately, exact rounded fraction and error. No encryption, hardware or domain application. Python 3 standard library: `python3 -B radix_round.py <example.json`; `python3 -B -m unittest -v`. Five methods/5 invalid controls, includes odd radix tie parity.
