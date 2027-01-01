@@ -1,0 +1,3 @@
+Preimplementation test_same_margins_changed_link_overlap ran after actual producer fixtures bound; one expected failure on unavailable CLI (exit2 vs required 0), no implementation present. Raw local path-containing traceback excluded. Preregistered counterexample retained.
+
+R2 review-only regression extension after initial exact archive fresh replay: 6 methods passed in 133.926s, five fixture stdout byte matches. Preserve initial ZIP unchanged. New method uses actual asymmetric OOU/UOO horizons, known-left/unknown-right and reverse, both exact absent+null analytic availability with two columns, partial links and independent exact sparse unmatched projection. No production or fixture change.

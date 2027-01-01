@@ -1,0 +1,3 @@
+Nine direct immutable per-path Git ref blob/byte/SHA matches confirmed. Test-first preregistered same-margins/changed-link overlap red→green. Six method suite and five fixed CLI fixtures replay from fresh deterministic ZIP with pre/post checksums. Original upstream tests not counted as new. Final exact observed results provided in review handoff. No public or native adoption.
+
+R2 test/docs only: initial exact 64,266B SHA256 b188d9fa2cc9b00035728a40df71ee4bb7dfd1ec835701d3fad49738d36cb46a archive preserved unchanged after fresh 6-method suite (133.926s), five exact CLI and checksum28 before/after. New seventh actual asymmetric horizon test verifies exact sparse linked and unmatched tuples, same production and existing fixture bytes. Final replay totals in review handoff.
