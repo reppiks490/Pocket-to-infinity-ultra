@@ -87,3 +87,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v24 — exact fictional component percentage and coverage
 89 fixed local methods; all 87 v23 descriptors preserved exactly. Two reviewed standard-library methods compare exact component percentage against explicitly rounded display, and compute mathematical bounds, observed weighting and missing/invalid distinctions for fictional non-personal components. Exact source PR679/680 and independent reviews PR727/741. 500 declared components subject to a 1000-digit exact aggregate and 512 KiB encoded output bound. No real people, grading, predictions, automatic decisions, external imports or installed-host claims. Public Galaxy v73 remains separate.
+
+## Native v25 — canonical fictional component coverage CSV
+90 fixed local methods; all 89 v24 descriptors preserved exactly. One reviewed standard-library method exports 13-column inert UTF-8 CRLF data with up to 520 data rows, explicit typed unknowns and exact percentage/display distinctions. Exact source PR682 and independent review PR758. Bounded 512 KiB encoded result and raw CSV; no formula evaluation, automatic import, actual gradebook, external service or host activation. Public Galaxy v73 is separate.

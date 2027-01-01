@@ -4,6 +4,7 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "score_csv.py": "7c5c5d658e897023f668890f675f024161d28ec94ac36449fc2bdb6e8f1b94de",
  "score_round.py": "1366d051d8b09591711c2c4aba6513b6548fcb9abac5099ebc3eec83ef6e7618",
  "score_coverage.py": "ef751bafb9c961d667b56cadbe1944bf639513cb9eb067ca50113b5f9664c604",
  "unit_csv.py": "7d658213759e24bf98ec2c1d4720f0bb9382d98505c1fdb1bdc096f10f92548d",
@@ -103,6 +104,7 @@ def verify_sources():
    raise ValueError("Reviewed source mismatch")
 verify_sources()
 sys.path.insert(0,str(HERE))
+from score_csv import export as component_csv_export,verify as component_csv_verify
 from score_round import evaluate as score_evaluate
 from score_coverage import audit as score_audit
 from unit_csv import export_csv as unit_csv_export, verify_csv as unit_csv_verify
@@ -191,6 +193,10 @@ from direct_adapters import rational_influence as rational_inf_eval, capacity_wo
 def bounded_coverage_result(r):
  if len(emit(r).encode("utf8"))>524288:raise ValueError("Coverage result exceeds 512 KiB encoded JSON bound")
  return r
+def synthetic_component_csv(a):
+ out=component_csv_export(a);raw=out.encode("utf8")
+ if len(raw)>524288 or not component_csv_verify(a,out):raise ValueError("Component CSV exceeds bound or differs from canonical result")
+ return bounded_coverage_result({"csv":out,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"scope":"Fictional non-personal component data; no grades, formulas, actual spreadsheet or automatic import."})
 def synthetic_percentage(a):return bounded_coverage_result(score_evaluate(a))
 def synthetic_component_coverage(a):return bounded_coverage_result(score_audit(a))
 def study_unit_csv(a):
@@ -453,6 +459,7 @@ OPS={
  "data.paired_unit_coverage_csv":(study_unit_csv,"Export a typed inert CSV of explicit ordinary paired-unit coverage including exact rational strings, unknowns and receipt digest.",study_obj({"dimension":{"type":"string","enum":["length","mass","duration","temperature_absolute","temperature_difference"]},"pairs":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"before":{},"after":{}},("before","after")),0,500)})),
  "math.synthetic_percentage_threshold":(synthetic_percentage,"Compare exact synthetic component-completion percentage with explicit display rounding; not a real grade or person score.",obj({"earned":{"type":"integer","minimum":0,"maximum":10**12},"maximum":score_max,**score_policy})),
  "math.synthetic_weighted_component_coverage":(synthetic_component_coverage,"Compute exact observed-weight coverage and mathematical bounds for fictional non-personal components; unknown is not zero, no real grading or prediction.",obj({"items":array(obj({"id":score_id,"maximum":score_max,"weight":{"type":"integer","minimum":1,"maximum":10**9}}),0,500),"observations":array(study_obj({"id":score_id,"earned":{}},("earned",)),0,500),**score_policy})),
+ "data.synthetic_weighted_component_csv":(synthetic_component_csv,"Export bounded canonical inert CSV of fictional component coverage; exact percentages, missing values and display policies, no actual grades or import.",obj({"items":array(obj({"id":score_id,"maximum":score_max,"weight":{"type":"integer","minimum":1,"maximum":10**9}}),0,500),"observations":array(study_obj({"id":score_id,"earned":{}},("earned",)),0,500),**score_policy})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -485,7 +492,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"24.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"25.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
