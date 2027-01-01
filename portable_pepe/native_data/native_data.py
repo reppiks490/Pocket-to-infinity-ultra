@@ -4,6 +4,7 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys, math
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "sparse_diff.py": "4c74b481397a317317831dbc76fe5d4879817c9cc07362cc184d495d0c6d568f",
  "rounding.py": "c97b74d87643dceb2173e0f5ded37d18cef4dc6568a9473fe7199405e0ca5199",
  "differences.py": "731486a39fee521c91260485a1101b03d9a1d66eddac7cd74c24c7c13cf4dc13",
  "sparse_affine.py": "e14fb09639d2b179ed55b099e128622b1bcb78d39a6a46903d5fb7a6fdffeef8",
@@ -139,12 +140,24 @@ from histogram_csv import export as histogram_csv_export
 from rectangle_coverage import measure as rectangle_measure
 from interval_bounds import evaluate as interval_evaluate
 from portable_enclosure import evaluate as enclosure_evaluate
+from sparse_diff import evaluate as sparse_diff_evaluate
 from rounding import evaluate as diff_rounding_evaluate
 from differences import evaluate as diff_evaluate
 from sparse_affine import evaluate as sparse_affine_evaluate
 from display import evaluate as affine_display_evaluate
 from affine import evaluate as affine_evaluate
 from binning import evaluate as bin_evaluate
+def abstract_difference_coverage(a):
+ if type(a) is not dict or type(a.get("items")) is not list:raise ValueError("Item schema")
+ for row in a["items"]:
+  if type(row) is not dict:raise ValueError("Item schema")
+  if "value" not in row:continue
+  v=row["value"]
+  if v is not None and type(v) not in (str,int,bool,float):raise ValueError("Value must be bounded scalar")
+  if type(v) is str and len(v)>128:raise ValueError("Value text exceeds bound")
+  if type(v) is int and abs(v)>9007199254740991:raise ValueError("Value integer exceeds exact bound")
+  if type(v) is float and not math.isfinite(v):raise ValueError("Value number must be finite")
+ return bounded_coverage_result(sparse_diff_evaluate(a))
 def abstract_difference_rounding(a):return bounded_coverage_result(diff_rounding_evaluate(a))
 def abstract_forward_differences(a):return bounded_coverage_result(diff_evaluate(a))
 def abstract_layout_coverage(a):
@@ -589,6 +602,7 @@ OPS={
  "math.abstract_layout_coverage":(abstract_layout_coverage,"Exact sparse abstract layout observations with canonical scalar states, complete points and separate rounded labels.",obj({"matrix":array(array({"type":"string","maxLength":100},3,3),2,2),"items":array(study_obj({"id":{"type":"string","maxLength":40},"x":{"type":["string","number","boolean","null"],"maxLength":128},"y":{"type":["string","number","boolean","null"],"maxLength":128}},("x","y")),1,64),"places":{"type":"integer","minimum":0,"maximum":32},"mode":{"type":"string","enum":["half_even","half_up"]}})),
  "math.abstract_forward_differences":(abstract_forward_differences,"Exact forward difference table of supplied abstract indexed rational values, no forecasting or physical interpretation.",obj({"values":array({"type":"string","maxLength":40},2,64),"order":{"type":"integer","minimum":1,"maximum":8}})),
  "math.abstract_difference_rounding":(abstract_difference_rounding,"Compare rounding inputs first with exact abstract indexed difference labels and error bounds.",obj({"values":array({"type":"string","maxLength":40},2,64),"order":{"type":"integer","minimum":1,"maximum":8},"places":{"type":"integer","minimum":0,"maximum":32},"mode":{"type":"string","enum":["half_even","half_up"]}})),
+ "math.abstract_difference_coverage":(abstract_difference_coverage,"Exact sparse abstract indexed sequence coverage preserving unavailable windows, scalar states and rounded labels.",obj({"items":array(study_obj({"id":{"type":"string","maxLength":40},"value":{"type":["string","number","boolean","null"],"maxLength":128}},("value",)),2,64),"order":{"type":"integer","minimum":1,"maximum":8},"places":{"type":"integer","minimum":0,"maximum":32},"mode":{"type":"string","enum":["half_even","half_up"]}})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -621,7 +635,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"44.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"45.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
