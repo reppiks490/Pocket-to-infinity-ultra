@@ -1,0 +1,1 @@
+Before implementation: python3 -I -B test_reconcile.py invoked original pinned synthetic producer chain, then failed 1/1 planned equality test due to absent reconcile.py entrypoint; observed exit1. After implementing, same test passed 1/1. No internal paths or trace output retained in distributable receipt.
