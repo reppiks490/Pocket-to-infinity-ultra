@@ -241,7 +241,7 @@ def registry_search(a):
                  FROM invoke_registry WHERE typeof(idx) IN ('integer','real') AND idx>=0
                    AND idx IN (SELECT idx FROM selected WHERE typeof(idx)='integer' AND idx>=0) GROUP BY idx
              )
-             SELECT s.idx,CASE WHEN r.valid=1 THEN r.kind END AS kind,CASE WHEN r.valid=1 THEN r.name END AS name,CASE WHEN r.valid=1 THEN r.description END AS description,CASE WHEN r.valid=1 THEN r.origin END AS origin,CASE WHEN r.valid=1 THEN r.url END AS url,CASE WHEN r.valid=1 THEN r.status END AS status,
+             SELECT s.idx,CASE WHEN r.valid=1 THEN s.rank END AS discovery_rank,CASE WHEN r.valid=1 THEN r.kind END AS kind,CASE WHEN r.valid=1 THEN r.name END AS name,CASE WHEN r.valid=1 THEN r.description END AS description,CASE WHEN r.valid=1 THEN r.origin END AS origin,CASE WHEN r.valid=1 THEN r.url END AS url,CASE WHEN r.valid=1 THEN r.status END AS status,
                     CASE WHEN r.valid=1 THEN f.ref_class END AS ref_class,
                     CASE WHEN r.valid=1 THEN f.installed_status END AS installed_status,
                     CASE WHEN r.valid=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN i.invoke_status END AS invoke_status,
@@ -273,6 +273,22 @@ def registry_search(a):
             elif isinstance(row[key], str) and "\x00" in row[key]:
                 row[key] = None
                 nul_fields.append(key)
+        rank=row["discovery_rank"]
+        if rank is None:
+            basis="unverified_identity"
+        elif not a.query:
+            basis="browse"
+        elif rank==0:
+            basis="exact_name"
+        elif rank==1:
+            basis="ascii_casefold_exact_name"
+        elif rank<=4:
+            basis="literal_name_prefix"
+        elif rank<=7:
+            basis="literal_name_infix"
+        else:
+            basis="literal_metadata_only"
+        row["discovery_match_basis"]=basis
         row["nontext_metadata_fields"] = invalid
         row["nul_metadata_fields"] = nul_fields
         wire_bytes += len(json.dumps(row, ensure_ascii=True, allow_nan=False)) + (2 if index else 0)
