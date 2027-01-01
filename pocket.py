@@ -216,6 +216,8 @@ def run_ref(a):
     select = """SELECT
       (SELECT count(*) FROM records r WHERE r.idx=i.idx) AS _record_count,
       (SELECT count(*) FROM records r WHERE typeof(r.idx)='integer' AND r.idx=i.idx
+       AND typeof(r.kind)='text' AND typeof(r.name)='text'
+       AND typeof(i.kind)='text' AND typeof(i.name)='text'
        AND r.kind COLLATE BINARY=i.kind AND r.name COLLATE BINARY=i.name) AS _identity_count,
       (SELECT count(*) FROM invoke_registry other WHERE other.idx=i.idx) AS _invoke_count, i.*
       FROM invoke_registry i WHERE """
@@ -455,6 +457,8 @@ def main():
               )
               SELECT i.idx,i.kind,i.name,i.invoke_status,i.installed_path,i.blocker FROM invoke_registry i
               JOIN invoke_ids u ON u.idx=i.idx JOIN record_ids r ON r.idx=i.idx
+                AND typeof(r.kind)='text' AND typeof(r.name)='text'
+                AND typeof(i.kind)='text' AND typeof(i.name)='text'
                 AND r.kind COLLATE BINARY=i.kind AND r.name COLLATE BINARY=i.name
               WHERE typeof(i.idx)='integer' AND i.idx>=0
                 AND pocket_identity_valid(i.kind)=1 AND pocket_identity_valid(i.name)=1
