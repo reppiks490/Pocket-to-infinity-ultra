@@ -1,4 +1,4 @@
-# Pocket native data kit v22
+# Pocket native data kit v23
 
 ## Prior v3 baseline
 
@@ -81,3 +81,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v22 — explicit ordinary paired units
 86 fixed local methods; all 84 v21 descriptors preserved exactly. Two new methods compare declared compatible ordinary quantities with exact rational scale and offset, and audit caller-declared pair coverage, missing/null/invalid, exact-only, and display-roundtrip eligible pairs. Exact unit conversion is separated from actual measurement or regulated use; absolute temperature and difference temperature are distinct. Reviewed source PR639 and PR640; independent reviews PR670 and PR684. Local bounded CLI and stdio only, no provider access or auto-import. Galaxy v73 is separately live at native kit v19; this release is not yet on the public site.
+
+## Native v23 — typed paired unit coverage CSV
+87 fixed local methods; all 86 v22 descriptors preserved exactly. One companion exports canonical UTF-8/CRLF coverage CSV, exact fraction strings, unknowns, zero and original receipt digest. Maximum 500 pairs and 527 records plus header, bounded output. Exact source PR643, independent review PR697 and independently predeclared maximal grid PR645/PR711. No automatic rounding/import, formula evaluation, real measurement/regulated use, provider access, or installed-host claim. Public Galaxy v73 is separate.
