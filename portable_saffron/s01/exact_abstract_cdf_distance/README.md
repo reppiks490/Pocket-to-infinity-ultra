@@ -1,0 +1,1 @@
+Exact descriptive CDF area and max difference on supplied abstract scalar coordinates; both distributions normalized independently, zero total undefined, duplicate rational points refused. No physical, financial, predictive or population inference. python3 -B cdf_distance.py < example.json
