@@ -1,0 +1,2 @@
+# Exact rounded-label preimage
+Return the rational interval of all mathematical numbers that produce a supplied canonical fixed decimal under half-even or half-up (ties away from zero) rounding. Exact open/closed endpoints retained. 0–32 decimal places, 128-character label, canonical zero (no negative zero); no inference about the actual original number, uncertainty distribution, physical measurement or financial use. Run python3 -B preimage.py <example.json; test python3 -B -m unittest -v.
