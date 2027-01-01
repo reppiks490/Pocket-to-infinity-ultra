@@ -1,0 +1,2 @@
+# Predeclared L15-D
+Exact actual C and D verify-only pins. Same whole nested counts and same selected accepted/rejected counts can hide proof-backed qualifying document support; require complete C-generated physical root and exact selected bytes. Full caller source already supplied, no selective privacy or hidden recovery. Anonymous counts, rejected and other supplied separate. Independent typed path and Merkle oracle, bounded synthetic only.
