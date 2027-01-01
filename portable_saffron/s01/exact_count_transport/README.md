@@ -1,0 +1,2 @@
+# Exact count transport
+Ordinary nonnegative integer counts through 320 decimal digits: authoritative canonical string, optional numeric projection only at or below 2^53−1. Reject a wrong projection, leading zero, boolean, negative or noninteger. This is a literal representation contract for ordinary numeric data, not a generic execution or security tool. Run `python3 -B exact_count.py < example.json` and `python3 -B -m unittest -v`.
