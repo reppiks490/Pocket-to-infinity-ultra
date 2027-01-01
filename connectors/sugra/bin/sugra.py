@@ -204,7 +204,11 @@ def fetch(path, auth):
                        or not exact_value("accept", "application/json")
                        or not exact_value("accept-encoding", "identity")
                        or any(values(name) for name in
-                              ("content-length", "transfer-encoding", "range", "if-range")))
+                              ("content-length", "transfer-encoding", "range", "if-range",
+                               # Known proxy/application method and target overrides
+                               # can change read semantics without mutating Request.
+                               "x-http-method-override", "x-http-method", "x-method-override",
+                               "x-original-url", "x-rewrite-url")))
         except Exception:
             changed = True
         if changed:
