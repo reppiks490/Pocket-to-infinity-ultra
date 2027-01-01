@@ -207,22 +207,36 @@ NAME_RESOLUTION_CLASSES=("absent","unique","ambiguous_same_kind","ambiguous_cros
 
 
 def name_resolution_states(by_identity):
-    """Exact stored name-only evidence; no normalization or route authority."""
+    """Exact stored name-only evidence; no normalization or route authority.
+
+    Track the sole observed (ID, kind) only for unique names; ambiguity must
+    not be collapsed into an arbitrary representative.
+    """
     grouped={}
     for (kind,name),ids in by_identity.items():
-        count,prior_kind=grouped.get(name,(0,kind))
-        grouped[name]=(count+len(ids),kind if prior_kind==kind else None)
-    return {name:("unique" if count==1 else "ambiguous_cross_kind" if kind is None else "ambiguous_same_kind")
-            for name,(count,kind) in grouped.items()}
+        count,prior_kind,sole=grouped.get(name,(0,kind,None))
+        grouped[name]=(count+len(ids),kind if prior_kind==kind else None,
+                       (ids[0],kind) if count==0 and len(ids)==1 else None)
+    return {name:("unique" if count==1 else "ambiguous_cross_kind" if kind is None else "ambiguous_same_kind",sole)
+            for name,(count,kind,sole) in grouped.items()}
 
 
 def name_resolution_transition(before,after):
     matrix={a:dict.fromkeys(NAME_RESOLUTION_CLASSES,0) for a in NAME_RESOLUTION_CLASSES}
+    partition=dict.fromkeys(("same_id_same_kind","same_id_changed_kind",
+                            "changed_id_same_kind","changed_id_changed_kind"),0)
     distinct=before.keys()|after.keys()
     for name in distinct:
-        matrix[before.get(name,"absent")][after.get(name,"absent")]+=1
+        a,at=before.get(name,("absent",None));b,bt=after.get(name,("absent",None))
+        matrix[a][b]+=1
+        if a==b=="unique":
+            require(at is not None and bt is not None,"unique name target missing")
+            key=("same_id" if at[0]==bt[0] else "changed_id")+("_same_kind" if at[1]==bt[1] else "_changed_kind")
+            partition[key]+=1
     require(sum(sum(row.values())for row in matrix.values())==len(distinct),"name transition partition mismatch")
-    return {"distinct_names_in_either_stage":len(distinct),"matrix":matrix}
+    require(sum(partition.values())==matrix["unique"]["unique"],"unique name target partition mismatch")
+    return {"distinct_names_in_either_stage":len(distinct),"matrix":matrix,
+            "unique_name_target_partition":partition}
 
 
 DECIMAL_SELECTOR_CLASSES=("absent","literal","decimal_rejected","numeric_same_id",
