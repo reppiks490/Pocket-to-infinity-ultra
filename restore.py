@@ -369,19 +369,21 @@ def check_files(directory, name, root, limit, pin=None, require_complete=False, 
     return result
 
 
+def registry_snapshot_identity(root):
+    """Point-in-time identity of a checkpointed regular staged registry."""
+    path=root/"index/catalog.sqlite"
+    try:
+        info=path.lstat()
+        require(stat.S_ISREG(info.st_mode) and path.resolve(strict=True)==path,"registry changed during readback")
+        require(not any(os.path.lexists(str(path)+suffix) for suffix in ("-wal","-journal","-shm")),"registry must be checkpointed")
+        return info.st_dev,info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns
+    except OSError:
+        raise Refusal("registry unavailable during readback") from None
+
+
 def check_registry(root, expected):
-    path = root / "index/catalog.sqlite"
-    require(path.resolve(strict=True) == path and path.is_file(), "not a regular registry")
-    require(not any(os.path.lexists(str(path) + suffix) for suffix in ("-wal", "-journal", "-shm")),
-            "snapshot registry must be checkpointed")
-    def registry_identity():
-        info = path.lstat()
-        require(stat.S_ISREG(info.st_mode) and path.resolve(strict=True) == path,
-                "registry changed during readback")
-        require(not any(os.path.lexists(str(path) + suffix) for suffix in ("-wal", "-journal", "-shm")),
-                "registry changed during readback")
-        return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
-    before = registry_identity()
+    path=root/"index/catalog.sqlite"
+    before=registry_snapshot_identity(root)
     require(before[2] <= 512 * CHUNK, "registry exceeds 512 MiB")
     with closing(sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)) as db:
         db.execute("PRAGMA trusted_schema=OFF")
@@ -414,7 +416,7 @@ def check_registry(root, expected):
         for key, value in expected.items():
             if value is not None:
                 require(result[key] == value, f"registry {key} count mismatch")
-    require(registry_identity() == before, "registry changed during readback")
+    require(registry_snapshot_identity(root) == before, "registry changed during readback")
     return result
 
 
@@ -470,16 +472,25 @@ def restore(a):
             with decoded(archive, name) as stream, tempfile.TemporaryFile("w+t", dir=work) as links:
                 report.update(unpack(stream, root, links, a.max_bytes, a.max_members))
         require(stage_identity(root)==original_stage,"restore stage changed after unpack")
-        if a.files_sums:
-            report.update(check_files(directory, a.files_sums, root, a.max_members, a.files_manifest_sha256, a.require_complete_files, a.max_bytes))
+        registry_before=None
         report["registry_checks"] = {"integrity_check": "not_verified",
                                      "foreign_key_check": "not_verified",
                                      "check_constraints": "not_verified"}
         if any(v is not None for v in counts.values()):
+            registry_before=registry_snapshot_identity(root)
             report["registry"] = check_registry(root, counts)
             # The immutable read-only SQLite integrity check is not a certificate
             # for arbitrary CHECK constraints, and no body code is executed.
             report["registry_checks"].update(integrity_check="ok", foreign_key_check="ok")
+        require(stage_identity(root)==original_stage,"restore stage changed before final file readback")
+        # File hashes must be verified after registry inspection, not before a
+        # later step can change the staged bytes. Rebind registry identity to
+        # its earlier count receipt after the final file reads.
+        if a.files_sums:
+            report.update(check_files(directory, a.files_sums, root, a.max_members, a.files_manifest_sha256, a.require_complete_files, a.max_bytes))
+        if registry_before is not None:
+            require(registry_snapshot_identity(root)==registry_before,"registry changed across verification stages")
+        report["registry_file_receipts_stage_rebound"]=registry_before is not None and bool(a.files_sums)
         require(stage_identity(root)==original_stage,"restore stage changed before publication")
         publish(root, dest)
     return {**report, "status": "RESTORED_QUARANTINED"}
