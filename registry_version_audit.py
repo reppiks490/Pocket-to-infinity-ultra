@@ -18,11 +18,21 @@ from registry_audit import AuditRefusal, require, snapshot, digest_snapshot, val
 MAX_RECORDS = 100_000
 MAX_IDENTITY_BYTES = 4096
 MAX_TOTAL_IDENTITY_BYTES = 16 * 1024 * 1024
+MAX_HISTORY_IDENTITY_BYTES = 64 * 1024 * 1024
+
+class IdentityWorkBudget:
+    def __init__(self):
+        self.remaining=MAX_HISTORY_IDENTITY_BYTES
+
+    def consume(self,size):
+        require(size<=self.remaining,"history identity byte budget exceeded")
+        self.remaining-=size
 
 
-def read_copy(filename,*,record_limit=None):
+def read_copy(filename,*,record_limit=None,identity_budget=None):
     if record_limit is None:record_limit=MAX_RECORDS
     require(type(record_limit) is int and 0<=record_limit<=MAX_RECORDS,"invalid record budget")
+    require(identity_budget is None or type(identity_budget) is IdentityWorkBudget,"invalid identity work budget")
     path = Path(filename).absolute()
     try:
         before = snapshot(path)
@@ -50,6 +60,7 @@ def read_copy(filename,*,record_limit=None):
                 require(len(kind)+len(name)<=MAX_IDENTITY_BYTES, "identity byte budget exceeded")
                 encoded_size=len(kind.encode("utf-8"))+len(name.encode("utf-8"))
                 require(encoded_size<=MAX_IDENTITY_BYTES, "identity byte budget exceeded")
+                if identity_budget is not None:identity_budget.consume(encoded_size)
                 size+=encoded_size
                 require(size<=MAX_TOTAL_IDENTITY_BYTES, "total identity byte budget exceeded")
                 identity=(kind,name)
@@ -65,8 +76,9 @@ def read_copy(filename,*,record_limit=None):
 
 
 def compare(before_file,after_file):
-    before,old,old_names,old_stat,old_path=read_copy(before_file)
-    after,new,new_names,new_stat,new_path=read_copy(after_file)
+    budget=IdentityWorkBudget()
+    before,old,old_names,old_stat,old_path=read_copy(before_file,identity_budget=budget)
+    after,new,new_names,new_stat,new_path=read_copy(after_file,identity_budget=budget)
     # As with the history API, two observations must identify distinct
     # physical copies; byte-identical independently stored copies are valid.
     require(old_stat[:2]!=new_stat[:2],"comparison requires distinct physical copies")
@@ -138,6 +150,7 @@ def compare_history(files):
     empty_snapshots = 0
     total_records = 0
     total_bytes = 0
+    identity_budget=IdentityWorkBudget()
     for stage,filename in enumerate(files):
         try:
             path = Path(filename).absolute()
@@ -146,7 +159,7 @@ def compare_history(files):
             raise AuditRefusal("history snapshot unavailable or malformed") from None
         require(expected[:2] not in physical, "history requires distinct physical copies")
         require(total_bytes + expected[2] <= MAX_HISTORY_BYTES, "history byte budget exceeded")
-        receipt,current,names,observed,path = read_copy(path,record_limit=min(MAX_RECORDS,MAX_HISTORY_RECORDS-total_records))
+        receipt,current,names,observed,path = read_copy(path,record_limit=min(MAX_RECORDS,MAX_HISTORY_RECORDS-total_records),identity_budget=identity_budget)
         require(observed == expected, "history snapshot changed before read")
         total_bytes += receipt["bytes"]
         total_records += receipt["records"]
