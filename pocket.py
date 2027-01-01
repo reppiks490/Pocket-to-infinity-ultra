@@ -157,13 +157,26 @@ def inventory():
 def local_rows(query="", kind=None):
     if kind not in (None, "local"):
         return []
-    words = query.casefold().split()
+    folded = query.casefold()
+    words = folded.split()
     matches = []
     for t in core.manifest()["tools"]:
-        if all(w in (t["id"] + " " + t["title"]).casefold() for w in words):
-            matches.append({"name": t["id"], "kind": "local", "description": t["title"],
-                            "origin": "ultra_offline", "permission": "local_compute"})
-    return matches
+        ident = t["id"].casefold()
+        if all(w in (ident + " " + t["title"].casefold()) for w in words):
+            # Preserve the established token eligibility and blank browse
+            # order. Ranked discovery must not depend on manifest ordering.
+            if t["id"] == query: rank = 0
+            elif ident == folded: rank = 1
+            elif ident.startswith(folded): rank = 2
+            elif folded in ident: rank = 3
+            elif all(w in ident for w in words): rank = 4
+            elif any(w in ident for w in words): rank = 5
+            else: rank = 6
+            matches.append((rank, {"name": t["id"], "kind": "local", "description": t["title"],
+                            "origin": "ultra_offline", "permission": "local_compute"}))
+    if words:
+        matches.sort(key=lambda match: (match[0], match[1]["name"]))
+    return [row for _, row in matches]
 
 
 def validate_search_input(a):
