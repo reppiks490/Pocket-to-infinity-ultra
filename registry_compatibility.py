@@ -105,5 +105,6 @@ def compare_compatibility(files):
             "observed_history_counts":observed["counts"],"observed_identity_crosswalk":observed["identity_crosswalk"],
             "observed_adjacent_identity_move_topology":observed["adjacent_identity_move_topology"],
             "observed_adjacent_identity_motion":observed["adjacent_identity_motion"],
+            "observed_adjacent_identity_move_slot_occupancy":observed["adjacent_identity_move_slot_occupancy"],
             "scope":"supplied_observed_snapshots_only","chronology_authenticated":False,
             "execution_authorized":False,"cross_snapshot_invocation_authorized":False}

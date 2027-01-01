@@ -120,6 +120,22 @@ def move_topology(edges):
             "automatic_remap_authorized":False,"identity_authenticated":False}
 
 
+def move_slot_occupancy(edges, before, after):
+    """Partition unique observed moves by numeric slot occupancy only.
+
+    Source occupied afterwards does not identify its new occupant; destination
+    occupied before does not imply overwrite, execution or a migration order.
+    """
+    require(all(a in before and b in after for a,b in edges.items()),"move slot observation mismatch")
+    counts={"source_vacated_destination_new":0,"source_vacated_destination_preexisting":0,
+            "source_occupied_destination_new":0,"source_occupied_destination_preexisting":0}
+    for a,b in edges.items():
+        key=("source_occupied" if a in after else "source_vacated")+("_destination_preexisting" if b in before else "_destination_new")
+        counts[key]+=1
+    return {"scope":"unique_adjacent_move_numeric_slot_occupancy_only","move_observations":len(edges),
+            "partition":counts,"migration_order_inferred":False,"automatic_remap_authorized":False}
+
+
 def compare(before_file,after_file):
     initial=_preflight((before_file,after_file))
     budget=IdentityWorkBudget()
@@ -150,7 +166,7 @@ def compare(before_file,after_file):
         raise AuditRefusal("snapshot changed across comparison") from None
     review=(not old or any(counts[k] for k in ("reassigned_ids","removed_ids",
             "moved_unique_identities","ambiguous_identity_groups_before","ambiguous_identity_groups_after")))
-    return {"schema_version":1,"before":before,"after":after,"counts":counts,"identity_move_topology":move_topology(edges),
+    return {"schema_version":1,"before":before,"after":after,"counts":counts,"identity_move_topology":move_topology(edges),"identity_move_slot_occupancy":move_slot_occupancy(edges,old,new),
             "status":"REVIEW" if review else "PREVIOUS_NUMERIC_BINDINGS_PRESERVED",
             "scope":"stored_record_identity_only","counts_may_overlap":True,
             "cross_snapshot_invocation_authorized":False}
@@ -199,6 +215,7 @@ def compare_history(files):
     previous_moves={}
     consecutive_pairs=immediate_reversals=0
     topologies=[]
+    slot_occupancy=[]
     ambiguous_snapshots = 0
     empty_snapshots = 0
     total_records = 0
@@ -253,7 +270,9 @@ def compare_history(files):
                     if ambiguous:gap_same_ambiguous.add(identity)
                     if ambiguous<stage-prior-1:gap_same_absent.add(identity)
             last_unique[identity]=(stage,idx)
-        if stage:topologies.append(move_topology(edges))
+        if stage:
+            topologies.append(move_topology(edges))
+            slot_occupancy.append(move_slot_occupancy(edges,previous,current))
         previous_moves=current_moves
         if stage == 0:
             first = current.copy()
@@ -309,6 +328,7 @@ def compare_history(files):
     review = bool(removed or changed or ambiguous_snapshots or empty_snapshots)
     return {"schema_version":1,"snapshots":receipts,"counts":counts,"identity_crosswalk":identity_crosswalk,
             "adjacent_identity_move_topology":topologies,"adjacent_identity_motion":motion,
+            "adjacent_identity_move_slot_occupancy":slot_occupancy,
             "status":"REVIEW" if review else "OBSERVED_BINDINGS_CONTINUOUS",
             "scope":"stored_record_identity_in_supplied_order_only",
             "counts_may_overlap":True,"chronology_authenticated":False,
