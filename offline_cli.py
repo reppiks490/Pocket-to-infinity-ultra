@@ -22,8 +22,17 @@ class Refusal(Exception):
 def read_json(data):
     if data == "-":
         data = sys.stdin.buffer.read(LIMIT + 1)
-    if len(data) > LIMIT:
-        raise Refusal("INPUT_LIMIT", "JSON exceeds 12 MB.")
+    if type(data) not in (str, bytes):
+        raise Refusal("INPUT_INVALID", "Use a UTF-8 JSON object.")
+    try:
+        size = len(data.encode("utf-8")) if isinstance(data, str) else len(data)
+        if size > LIMIT:
+            raise Refusal("INPUT_LIMIT", "JSON exceeds 12 MB.")
+        # The JS host accepts UTF-8 only; do not implicitly transcode UTF-16/32.
+        if isinstance(data, bytes):
+            data = data.decode("utf-8-sig")
+    except UnicodeError:
+        raise Refusal("INPUT_INVALID", "Use a UTF-8 JSON object.") from None
     def unique(pairs):
         out = dict(pairs)
         if len(out) != len(pairs):
@@ -33,7 +42,7 @@ def read_json(data):
         value = json.loads(data, object_pairs_hook=unique)
         if not isinstance(value, dict):
             raise ValueError("Object required")
-        json.dumps(value, allow_nan=False)
+        json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8")
         return value
     except (ValueError, OverflowError, RecursionError):
         raise Refusal("INPUT_INVALID", "Use a JSON object with unique keys and finite numbers.") from None
@@ -82,24 +91,42 @@ def local(name, args=None):
     env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "TZ": "UTC"}
     if name == "mcp":
         os.execve(node, cmd + ["mcp"], env)
-    request = json.dumps({"name": name, "args": args}, ensure_ascii=False, allow_nan=False).encode()
+    try:
+        request = json.dumps({"name": name, "args": args}, ensure_ascii=False, allow_nan=False).encode("utf-8")
+    except (ValueError, TypeError, OverflowError, RecursionError):
+        raise Refusal("INPUT_INVALID", "Use finite JSON with valid UTF-8 scalar text.") from None
     if len(request) > LIMIT:
         raise Refusal("INPUT_LIMIT", "Request exceeds 12 MB.")
     try:
         result = subprocess.run(cmd, cwd=CORE, env=env, input=request, capture_output=True, timeout=190)
-        output = json.loads(result.stdout)
-        if not isinstance(output, dict):
-            raise ValueError()
     except subprocess.TimeoutExpired:
         raise Refusal("DEADLINE_EXCEEDED", "Local runtime stopped.", 124) from None
     except (ValueError, OSError):
         raise Refusal("RUNTIME_UNAVAILABLE", "Check Node.js 22+ and the offline source manifest.", 4) from None
-    print(json.dumps(output, ensure_ascii=True, allow_nan=False))
-    return result.returncode if result.returncode in (0, 3) else 4
+    def unique_response(pairs):
+        out = dict(pairs)
+        if len(out) != len(pairs):
+            raise ValueError("Duplicate response key")
+        return out
+    try:
+        output = json.loads(result.stdout.decode("utf-8"), object_pairs_hook=unique_response)
+        if not isinstance(output, dict):
+            raise ValueError()
+        # Mirror the reviewed host's failure-status set. Descriptors and
+        # discovery may legitimately omit a status; no success is invented.
+        failed = output.get("status") in ("REFUSED", "PARTIAL", "FAILED", "STOPPED")
+        if result.returncode != (3 if failed else 0):
+            raise ValueError()
+        encoded = json.dumps(output, ensure_ascii=True, allow_nan=False)
+    except (ValueError, TypeError, OverflowError, RecursionError, AttributeError):
+        raise Refusal("RUNTIME_RESPONSE_INVALID", "Local runtime returned an inconsistent or invalid response.", 4) from None
+    print(encoded)
+    return result.returncode
 
 
 def configure(sub):
-    sub.add_parser("doctor", help="Read-only runtime and inventory check")
+    doctor = sub.add_parser("doctor", help="Read-only runtime and inventory check")
+    doctor.add_argument("--summary", action="store_true", help="Human-readable inventory summary (default JSON)")
     sub.add_parser("mcp", help="Serve only the first-party offline tools over stdio")
     sub.add_parser("describe").add_argument("id")
     finder = sub.add_parser("suggest")

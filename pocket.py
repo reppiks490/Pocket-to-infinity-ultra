@@ -23,7 +23,7 @@ APP = ROOT / "app"
 ACTIVATED = ROOT / "activated"
 
 
-def rows(sql, args=()):
+def rows(sql, args=(), *, required_tables=()):
     if not DB.is_file() or DB.resolve() != DB:
         raise Refusal("CATALOG_UNAVAILABLE", "Restore the verified body for registry records. Offline ULTRA tools remain available.", 4)
     with_db = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True, timeout=5)
@@ -31,6 +31,11 @@ def rows(sql, args=()):
     try:
         with_db.execute("PRAGMA trusted_schema=OFF")
         with_db.execute("PRAGMA query_only=ON")
+        if required_tables:
+            with_db.execute("BEGIN")
+            kinds = dict(with_db.execute("SELECT name,type FROM pragma_table_list WHERE schema='main'"))
+            if any(kinds.get(table) != "table" for table in required_tables):
+                raise sqlite3.DatabaseError("Required ordinary table missing")
         return [dict(r) for r in with_db.execute(sql, args)]
     finally:
         with_db.close()
@@ -113,7 +118,19 @@ def inventory():
     return result
 
 
+def validate_discovery_query(query):
+    if not isinstance(query, str) or "\x00" in query or len(query) > 4096:
+        raise Refusal("INPUT_INVALID", "Discovery query must be UTF-8 text of at most 4096 bytes without NUL.")
+    try:
+        size = len(query.encode("utf-8"))
+    except UnicodeError:
+        raise Refusal("INPUT_INVALID", "Discovery query must be valid UTF-8 text.") from None
+    if size > 4096:
+        raise Refusal("INPUT_INVALID", "Discovery query exceeds 4096 UTF-8 bytes.")
+
+
 def local_rows(query="", kind=None):
+    validate_discovery_query(query)
     if kind not in (None, "local"):
         return []
     words = query.casefold().split()
@@ -243,6 +260,65 @@ def parse():
     return a
 
 
+def matched_numeric_bounds(distinct,above,matched):
+    """Tight aggregate set-intersection bounds, not route addressability."""
+    if not all(type(v) is int and 0<=v<2**63 for v in (distinct,above,matched)):
+        return None
+    if above>min(distinct,2**63-10**18) or distinct-above>10**18 or matched>distinct:
+        return None
+    return max(0,matched-above),min(matched,distinct-above)
+
+
+def active_overlap_bounds(rows,active,matched,metadata_valid,*,inspected_paths=0):
+    """Tight three-set intersection bounds from aggregate cardinalities only."""
+    if not all(type(v) is int and 0<=v<2**63 for v in (rows,active,matched,metadata_valid)):
+        return None
+    if max(active,matched,metadata_valid)>rows:
+        return None
+    upper=min(active,matched,metadata_valid)
+    if type(inspected_paths) is not int or not 0<=inspected_paths<=upper:
+        return None
+    # Every distinct inspected smoke path was supported by at least one
+    # matched, active, metadata-valid row. Paths are not execution receipts.
+    return max(inspected_paths,active+matched+metadata_valid-2*rows),upper
+
+
+def active_blocker_partition_bounds(rows,active,matched,metadata_valid,*,inspected_paths=0):
+    """Tight marginal four-cell active partition, not joint endpoint evidence.
+
+    Reserve a coherent observed number of supporting rows, then solve exact
+    three-set cardinality bounds on the remaining population. Each cell
+    bound is individually attainable; their endpoints may not coexist.
+    """
+    if active_overlap_bounds(rows,active,matched,metadata_valid,inspected_paths=inspected_paths) is None:
+        return None
+    p=inspected_paths
+    n,a,m,v=rows-p,active-p,matched-p,metadata_valid-p
+    def cell(x,y,offset=0):
+        lo,hi=active_overlap_bounds(n,a,x,y)
+        return lo+offset,hi+offset
+    return {"supporting":cell(m,v,p),
+            "metadata_only":cell(m,n-v),
+            "identity_only":cell(n-m,v),
+            "both":cell(n-m,n-v)}
+
+
+def joint_numeric_overlap_bounds(rows,active,matched,metadata_valid,numeric_bounds,*,inspected_paths=0):
+    """Tight bounds for active ∩ metadata-valid ∩ numeric matched subset.
+
+    The numeric subset lies within the exact matched rows; its cardinality
+    may vary within the catalog-side interval. No claim of route resolution.
+    """
+    if active_overlap_bounds(rows,active,matched,metadata_valid,inspected_paths=inspected_paths) is None:
+        return None
+    if (type(numeric_bounds) is not tuple or len(numeric_bounds)!=2 or
+            not all(type(x) is int for x in numeric_bounds)):
+        return None
+    low,high=numeric_bounds
+    if not 0<=low<=high<=matched:return None
+    return max(0,active+metadata_valid+low-2*rows,inspected_paths-(matched-low)),min(active,metadata_valid,high)
+
+
 def main():
     a = parse()
     if hasattr(a, "handler"):
@@ -250,22 +326,212 @@ def main():
     if a.cmd == "queue":
         return output(readiness.audit(a.body))
     if a.cmd in ("counts", "doctor"):
-        return output(inventory())
+        result = inventory()
+        if a.cmd == "doctor" and a.summary:
+            # SQLite count() returns a signed 64-bit integer; reject
+            # impossible receipt counts before rendering derived claims.
+            def count_ok(value):return type(value) is int and 0<=value<2**63
+            offline = result.get("offline")
+            offline = offline if type(offline) is dict else {}
+            registered = offline.get("registered")
+            count_valid = count_ok(registered)
+            if "packs" in offline:
+                packs = offline["packs"]
+                count_valid = (count_valid and type(packs) is dict
+                               and all(type(k) is str and bool(k) and count_ok(n)
+                                       for k,n in packs.items())
+                               and sum(packs.values()) == registered)
+            count_label = f"{registered} registered" if count_valid else "unknown"
+            node_flag = offline.get("node_on_path")
+            node = ("Node on PATH (version not tested)" if node_flag is True else
+                    "Node unavailable" if node_flag is False else "Node status unknown")
+            catalog = result.get("catalog_status")
+            available = result.get("catalog_available")
+            # An absent status is a legacy shape; an explicit unrecognized
+            # status is not evidence of a present or missing catalog.
+            if "catalog_status" not in result:
+                catalog = "present" if available is True else "missing" if available is False else "unknown"
+            elif type(catalog) is not str or catalog not in {"ready", "invalid", "missing"}:
+                catalog = "unknown"
+            if ((catalog in ("ready", "present") and available is not True)
+                    or (catalog in ("invalid", "missing") and available is not False)):
+                catalog = "unknown"
+            bridge_flag = result.get("bridge_present")
+            bridge = ("present; not a connectivity test" if bridge_flag is True else
+                      "missing" if bridge_flag is False else "unknown")
+            print(f"Offline tools: {count_label}; {node}")
+            print(f"Catalog: {catalog}" + (" (structural inventory only)" if catalog == "ready" else ""))
+            total, local_remote, references = (result.get(k) for k in ("total", "executable", "references"))
+            # Exact inventory emits present local/remote counts and treats
+            # an absent category as zero. When both are absent, preserve
+            # legacy summary receipts rather than invent missing evidence.
+            category_coherent=True
+            if "local" in result or "remote" in result:
+                categories=[result.get(k,0) for k in ("local","remote")]
+                category_coherent=(all(count_ok(n) for n in categories)
+                                   and type(local_remote) is int and sum(categories)==local_remote)
+            # Under the current flattened inventory contract, additional
+            # non-reserved keys are explicit reference taxonomy counts.
+            # An entirely omitted reference taxonomy remains legacy evidence;
+            # a supplied taxonomy must reconcile to the declared denominator.
+            reserved={"offline","catalog_available","catalog_status","bridge_present",
+                      "total","executable","references","registry","local","remote"}
+            reference_categories={k:n for k,n in result.items() if k not in reserved}
+            if reference_categories:
+                category_coherent=(category_coherent and type(references) is int
+                    and all(type(k) is str and bool(k.strip()) and
+                            not any(ord(c)<32 or 127<=ord(c)<=159 for c in k)
+                            and count_ok(n) for k,n in reference_categories.items())
+                    and sum(reference_categories.values())==references)
+            if (catalog in ("ready", "present")
+                    and all(count_ok(n) for n in (total, local_remote, references))
+                    and total == local_remote + references and category_coherent):
+                print(f"Declared catalog: {total} records; {local_remote} local/remote; {references} references")
+            else:
+                print("Declared catalog: unknown")
+            registry = result.get("registry")
+            registry = registry if isinstance(registry, dict) else {}
+            valid_ids, distinct_ids, invalid_ids, surplus, malformed_records = (registry.get(k) for k in
+                ("record_valid_id_rows", "record_distinct_valid_ids", "record_invalid_id_rows",
+                 "record_duplicate_surplus_rows", "record_invalid_identity_rows"))
+            base_checked = (catalog in ("ready", "present") and registry.get("record_identity_status") == "checked"
+                            and all(count_ok(n) for n in
+                                    (total, valid_ids, distinct_ids, invalid_ids, surplus, malformed_records))
+                            and valid_ids + invalid_ids == total and distinct_ids + surplus == valid_ids
+                            and bool(valid_ids)==bool(distinct_ids)
+                            and malformed_records <= total)
+            if base_checked:
+                print(f"Record IDs: {distinct_ids} distinct valid; {invalid_ids} invalid rows; {surplus} duplicate surplus")
+                print(f"Malformed record identities: {malformed_records}")
+            else:
+                print("Record IDs: unknown")
+                print("Malformed record identities: unknown")
+            above = registry.get("record_ids_above_numeric_lookup")
+            digits = registry.get("numeric_lookup_max_ascii_digits")
+            # Nonnegative signed SQLite IDs occupy [0, 2**63-1];
+            # the decimal selector accepts only the first 10**18 IDs.
+            # A partition can reconcile arithmetically yet be impossible.
+            numeric_checked=(base_checked and type(digits) is int and digits == 18 and count_ok(above)
+                             and 0<=above<=min(distinct_ids,2**63-10**18)
+                             and distinct_ids-above<=10**18)
+            if numeric_checked:
+                print(f"Numeric lookup ({digits} digits): {above} distinct record IDs above limit")
+            else:
+                print("Numeric lookup: unknown")
+            row_count, matched, missing = (registry.get(k) for k in
+                ("rows", "identity_matched_rows", "identity_unmatched_or_ambiguous_rows"))
+            # A positive duplicate surplus proves at least one distinct stored
+            # integer ID cannot satisfy the exact unique-row match contract.
+            identity_checked = (catalog in ("ready", "present") and registry.get("identity_status") == "checked"
+                                and all(count_ok(n) for n in (row_count, matched, missing))
+                                and row_count == matched + missing
+                                and ("total" not in result or
+                                     (count_ok(total) and 0<=matched<=total))
+                                and ("record_identity_status" not in registry or
+                                     (base_checked and matched <= min(distinct_ids - int(surplus > 0), total - malformed_records))))
+            if identity_checked:
+                print(f"Registry identity: {matched} matched; {missing} unmatched/ambiguous")
+            else:
+                print("Registry identity: unknown")
+            bounds=matched_numeric_bounds(distinct_ids,above,matched) if numeric_checked and identity_checked else None
+            if bounds is None:
+                print("Matched IDs within numeric grammar: unknown")
+            else:
+                print(f"Matched IDs within numeric grammar: {bounds[0]}–{bounds[1]} (aggregate bounds only)")
+            malformed = registry.get("metadata_invalid_rows")
+            metadata_checked = (catalog in ("ready", "present") and count_ok(row_count)
+                                and count_ok(malformed) and malformed <= row_count)
+            if metadata_checked:
+                print(f"Malformed invocation metadata: {malformed} rows")
+            else:
+                print("Malformed invocation metadata: unknown")
+            paths = registry.get("distinct_valid_smoke_paths")
+            # Missing legacy fields are distinct from explicitly malformed
+            # evidence. When class totals are supplied, a smoke-path count
+            # cannot exceed the declared-active row denominator.
+            classes=registry.get("classes")
+            known_classes={"policy_blocked","declared_active","host_or_public","quarantined",
+                           "metadata_only","blocked_on_connect","other_or_unknown"}
+            class_checked=(type(classes) is dict and count_ok(row_count)
+                           and all(type(k) is str and k in known_classes and count_ok(n)
+                                   for k,n in classes.items()) and sum(classes.values())==row_count)
+            # Current inventory is inspection-only and emits integer zero
+            # dispatches. An explicit contradictory value cannot support
+            # that claim; legacy omission remains accepted.
+            dispatch_consistent=("dispatched" not in registry or
+                                 (type(registry["dispatched"]) is int and registry["dispatched"]==0))
+            inspection_checked = (identity_checked and dispatch_consistent and type(paths) is int and 0 <= paths <= matched
+                    and ("metadata_invalid_rows" not in registry or
+                         (metadata_checked and paths <= row_count - malformed))
+                    and ("classes" not in registry or
+                         (class_checked and paths <= classes.get("declared_active",0))))
+            inspected_paths=paths if inspection_checked else 0
+            overlap=(active_overlap_bounds(row_count,classes.get("declared_active",0),matched,row_count-malformed,inspected_paths=inspected_paths)
+                     if class_checked and identity_checked and metadata_checked else None)
+            if overlap is None:
+                print("Active matched metadata-valid rows: unknown")
+            else:
+                print(f"Active matched metadata-valid rows: {overlap[0]}–{overlap[1]} (aggregate bounds only)")
+            partition=(active_blocker_partition_bounds(row_count,classes.get("declared_active",0),matched,
+                                                      row_count-malformed,inspected_paths=inspected_paths)
+                       if overlap is not None else None)
+            if partition is None:
+                print("Active blocker ranges: unknown")
+            else:
+                def interval(key):
+                    lo,hi=partition[key];return f"{lo}–{hi}"
+                print(f"Active blocker ranges: identity only {interval('identity_only')}; metadata only {interval('metadata_only')}; both {interval('both')} (individual aggregate bounds only)")
+            joint=(joint_numeric_overlap_bounds(row_count,classes.get("declared_active",0),matched,
+                                                 row_count-malformed,bounds,inspected_paths=inspected_paths)
+                   if overlap is not None and bounds is not None else None)
+            if joint is None:
+                print("Active matched metadata-valid IDs within numeric grammar: unknown")
+            else:
+                print(f"Active matched metadata-valid IDs within numeric grammar: {joint[0]}–{joint[1]} (aggregate bounds only)")
+            if inspection_checked:
+                print(f"Matched smoke paths: {paths} (inspection only)")
+            else:
+                print("Matched smoke paths: unknown")
+            print(f"Bridge: {bridge}")
+            print("Registration is not a completed invocation.")
+            return 0
+        return output(result)
     if a.cmd == "refs":
         return output(rows("SELECT class,installed_status,count(*) n FROM ref_install GROUP BY class,installed_status"))
     if a.cmd == "get":
+        name = a.name
+        if (not isinstance(name, str) or not name.strip() or len(name) > 4096
+                or any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in name)):
+            raise Refusal("INPUT_INVALID", "Use a nonblank exact name without controls, at most 4096 UTF-8 bytes.")
+        try:
+            name_size = len(name.encode("utf-8"))
+        except UnicodeError:
+            raise Refusal("INPUT_INVALID", "Exact name must be valid UTF-8.") from None
+        if name_size > 4096:
+            raise Refusal("INPUT_INVALID", "Exact name exceeds 4096 UTF-8 bytes.")
         if a.name.startswith("ultra."):
             return core.local("offline.describe", {"id": a.name})
         if a.name.isdecimal():
-            return output(rows("SELECT * FROM records WHERE idx=?", (int(a.name),)))
-        return output(rows("SELECT * FROM records WHERE name=?", (a.name,)))
+            if not a.name.isascii() or len(a.name) > 18:
+                raise Refusal("INVALID_ID", "Use an ASCII registry ID of at most 18 digits.")
+            sql, key = "SELECT * FROM records WHERE typeof(idx)='integer' AND idx=?", int(a.name)
+        else:
+            sql, key = "SELECT * FROM records WHERE typeof(name)='text' AND name COLLATE BINARY=? ORDER BY idx", a.name
+        try:
+            payload = json.dumps(rows(sql, (key,), required_tables=("records",)), ensure_ascii=True, allow_nan=False)
+        except (sqlite3.Error, OSError, TypeError, ValueError):
+            raise Refusal("CATALOG_QUERY_FAILED", "Catalog record could not be represented as JSON.", 4) from None
+        print(payload)
+        return 0
     if a.cmd == "search":
+        validate_discovery_query(a.query)
         legacy = registry_search(a) if DB.is_file() else []
         found = local_rows(a.query, a.kind)
-        if legacy and not a.query.startswith("ultra."):
+        if legacy and not a.query.casefold().startswith("ultra."):
             return output((legacy + found)[:a.limit])
         return output((found + legacy)[:a.limit])
     if a.cmd == "routes":
+        validate_discovery_query(a.query)
         if a.query.startswith("ultra.") or not (APP / "MCPLaunch.py").is_file():
             return output(local_rows(a.query)[:a.limit])
         return output(mcp_call("pocket_execution_routes", {"query": a.query, "limit": a.limit}))
