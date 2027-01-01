@@ -53,6 +53,11 @@ def rows(sql, args=(), *, required_tables=(), search_budget=False):
             kinds = dict(with_db.execute("SELECT name,type FROM pragma_table_list WHERE schema='main'"))
             if any(kinds.get(table) != "table" for table in required_tables):
                 raise sqlite3.DatabaseError("Required ordinary table missing")
+            if search_budget:
+                for table,needed in (("records",{"idx","kind","name"}),("invoke_registry",{"idx","kind","name"}),("ref_install",{"idx"})):
+                    ordinary={row[1] for row in with_db.execute(f"PRAGMA main.table_xinfo({table})") if row[6]==0}
+                    if not needed<=ordinary:
+                        raise sqlite3.DatabaseError("Required ordinary search identity columns missing")
         with_db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
         if search_budget:
             result = []
