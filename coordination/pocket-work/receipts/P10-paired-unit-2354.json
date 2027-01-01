@@ -1,0 +1,49 @@
+{
+  "review": "P10",
+  "source_pr": 639,
+  "head": "87beb9cbc7e5fa4671b677b3be9c3a13aa4bde34",
+  "files": [
+    {
+      "path": "portable_saffron/s04/paired_ordinary_units/README.md",
+      "blob": "43cdc3d170215febaca952b8617c905f33a20d10"
+    },
+    {
+      "path": "portable_saffron/s04/paired_ordinary_units/VERIFICATION.json",
+      "blob": "5b3512232341f4ad3cc6aa9ca5ee399ed473a1e5"
+    },
+    {
+      "path": "portable_saffron/s04/paired_ordinary_units/example.expected.json",
+      "blob": "ab0e0ce3378c40e16975c980d8f038fe365c5b28"
+    },
+    {
+      "path": "portable_saffron/s04/paired_ordinary_units/example.json",
+      "blob": "083ade1ede2c88355d11ac6e1d3978f1f7b26eeb"
+    },
+    {
+      "path": "portable_saffron/s04/paired_ordinary_units/pair_units.py",
+      "blob": "64dcbee4ed0c8211683cf01b04261ccaa7cb0199"
+    },
+    {
+      "path": "portable_saffron/s04/paired_ordinary_units/test_pair_units.py",
+      "blob": "88c5f30f05502312efce5c98728baf2e75f5dda4"
+    }
+  ],
+  "source_sha256": {
+    "README.md": "2a27f1a20f36f5fcba5ef73d72097d3cd4d4716809fc3e3f04b9c4154e2a049a",
+    "example.expected.json": "e7d24be0ea70ef3564e5e09d2dce57ecc0e06fb7723c4b7882da723589da1375",
+    "example.json": "83ef5e955c05ea35a5aa2a65eeb19f6d23586044272c2e71407513f9ea4165a2",
+    "pair_units.py": "ebb91daca6398d2748a7aabb7df6f28976de344d6135ebdabb12e985b03040a4",
+    "test_pair_units.py": "59a0b9ce9d8cb538c9f2426312906e13ab607c81bf3792b25e58e64729292d11"
+  },
+  "verified": {
+    "declared_hashes": 5,
+    "source_tests": 3,
+    "exact_example": true,
+    "independent_cases": 376,
+    "field_checks": 2620,
+    "refusals": 7
+  },
+  "decision": "Qualified as original bounded offline ordinary paired-unit source; not installed host, native registration or regulated use",
+  "non_overlap": "science.measurement_claim_reconcile requires same explicit unit and time context; study.paired_measurements assumes supplied matched quantities; this source uses exact declared affine unit conversion and distinct absolute/difference temperatures.",
+  "scope": "Display roundtrip preflight is only a decimal-string equality check through float display, not exact binary storage or evidence of real measurement. No auto import or source inference."
+}
