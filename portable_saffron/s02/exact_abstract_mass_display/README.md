@@ -1,0 +1,2 @@
+# Abstract mass-reference display
+`python3 -B mass_display.py < example.json`. Explicit decimal mode (half-even or half-up, ties away from zero), 0–18 places. Independently rounded observed, reference and differences retain signed residuals; row/column displayed sums compared with rounded exact totals, never silently forced to agree. Zero reference stays undefined. Synthetic abstract labels only; no inference, population or consequential use. `python3 -B -m unittest -v`.
