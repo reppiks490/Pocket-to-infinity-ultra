@@ -4,6 +4,7 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys, math
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "display.py": "b7a48541cfe7b91347958b087890c79c112b746226a90fd0c5e451ea5a9ba587",
  "affine.py": "7856277fda55ebb2fbf1dbc80c4047fe47c1c3773b19f5c3a33b6573381c1e64",
  "binning.py": "9ee57924cf212c5b35c361cc883c1efa545bf45f6c3248a913906dbaafda3d28",
  "enclosure.py": "5c4ab111837e970b795175f7941f736e675a95c6ed02eca17d78d97646dc437e",
@@ -135,8 +136,10 @@ from histogram_csv import export as histogram_csv_export
 from rectangle_coverage import measure as rectangle_measure
 from interval_bounds import evaluate as interval_evaluate
 from portable_enclosure import evaluate as enclosure_evaluate
+from display import evaluate as affine_display_evaluate
 from affine import evaluate as affine_evaluate
 from binning import evaluate as bin_evaluate
+def abstract_layout_display(a):return bounded_coverage_result(affine_display_evaluate(a))
 def abstract_layout_affine(a):return bounded_coverage_result(affine_evaluate(a))
 def abstract_rational_binning(a):return bounded_coverage_result(bin_evaluate(a))
 def abstract_decimal_grid_enclosure(a):return bounded_coverage_result(enclosure_evaluate(a))
@@ -562,6 +565,7 @@ OPS={
  "math.abstract_decimal_grid_enclosure":(abstract_decimal_grid_enclosure,"Exact outer/inner decimal grid bounds and lossless inclusive count for a supplied abstract closed interval.",obj({"bounds":array({"type":"string","maxLength":256},2,2),"places":{"type":"integer","minimum":0,"maximum":32}})),
  "math.abstract_rational_binning":(abstract_rational_binning,"Exact rational explicit-bin membership and counts with below/above preserved.",obj({"edges":array({"type":"string","maxLength":256},2,65),"values":array({"type":"string","maxLength":100},1,64)})),
  "math.abstract_layout_affine":(abstract_layout_affine,"Exact rational 2-D abstract layout coordinate transform and inverse, no physical inference.",obj({"matrix":array(array({"type":"string","maxLength":100},3,3),2,2),"points":array(array({"type":"string","maxLength":100},2,2),1,64)})),
+ "math.abstract_layout_display":(abstract_layout_display,"Exact rational abstract layout transform with separate rounded decimal labels and label collisions.",obj({"matrix":array(array({"type":"string","maxLength":100},3,3),2,2),"points":array(array({"type":"string","maxLength":100},2,2),1,64),"places":{"type":"integer","minimum":0,"maximum":32},"mode":{"type":"string","enum":["half_even","half_up"]}})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -594,7 +598,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"40.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"41.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
