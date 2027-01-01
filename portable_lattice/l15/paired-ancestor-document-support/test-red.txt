@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_parent_existential_not_threshold_joint (__main__.Tests.test_parent_existential_not_threshold_joint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-root>/portable_lattice/l15/paired-ancestor-document-support/test_joint.py", line 38, in test_parent_existential_not_threshold_joint
+    o=self.ok(make());b,a=(o['sides'][s] for s in ('before','after'))
+      ^^^^^^^^^^^^^^^
+  File "<isolated-root>/portable_lattice/l15/paired-ancestor-document-support/test_joint.py", line 34, in ok
+    p=call(OWN,q);self.assertEqual(p.returncode,0,p.stderr);o=json.loads(p.stdout);self.assertEqual(o['request_sha256'],sha(canon(q)));return o
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '<isolated-root>/portable_lattice/l15/paired-ancestor-document-support/joint.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 3.360s
+
+FAILED (failures=1)
