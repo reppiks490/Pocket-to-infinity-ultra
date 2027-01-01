@@ -85,6 +85,10 @@ def bounded_bridge(argv, cwd, env, data, timeout=60, limit=core.LIMIT):
                 if left <= 0:
                     raise Refusal("DEADLINE_EXCEEDED", "Pocket bridge timed out.", 124)
                 for key, _ in sel.select(min(left, .1)):
+                    # Readiness can arrive after the monotonic deadline, or
+                    # processing an earlier ready pipe can exhaust the budget.
+                    if time.monotonic() >= deadline:
+                        raise Refusal("DEADLINE_EXCEEDED", "Pocket bridge timed out.", 124)
                     stream = key.fileobj
                     if key.data == "stdin":
                         try:
