@@ -377,10 +377,17 @@ def main():
             # evidence. When class totals are supplied, a smoke-path count
             # cannot exceed the declared-active row denominator.
             classes=registry.get("classes")
+            known_classes={"policy_blocked","declared_active","host_or_public","quarantined",
+                           "metadata_only","blocked_on_connect","other_or_unknown"}
             class_checked=(type(classes) is dict and type(row_count) is int and row_count>=0
-                           and all(type(k) is str and bool(k) and type(n) is int and n>=0
+                           and all(type(k) is str and k in known_classes and type(n) is int and n>=0
                                    for k,n in classes.items()) and sum(classes.values())==row_count)
-            if (identity_checked and type(paths) is int and 0 <= paths <= matched
+            # Current inventory is inspection-only and emits integer zero
+            # dispatches. An explicit contradictory value cannot support
+            # that claim; legacy omission remains accepted.
+            dispatch_consistent=("dispatched" not in registry or
+                                 (type(registry["dispatched"]) is int and registry["dispatched"]==0))
+            if (identity_checked and dispatch_consistent and type(paths) is int and 0 <= paths <= matched
                     and ("metadata_invalid_rows" not in registry or
                          (metadata_checked and paths <= row_count - malformed))
                     and ("classes" not in registry or
