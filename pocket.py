@@ -24,6 +24,7 @@ APP = ROOT / "app"
 ACTIVATED = ROOT / "activated"
 CATALOG_MAX_CATEGORY_COUNT = 4096
 CATALOG_MAX_CATEGORY_PAYLOAD_BYTES = 1024 * 1024
+CATALOG_MAX_RECORD_ROWS = 1_000_000
 CATALOG_MAX_INVOCATION_ROWS = 100_000
 CATALOG_MAX_INVOCATION_PAYLOAD_BYTES = 32 * 1024 * 1024
 CATALOG_MAX_IDENTITY_WORK_BYTES = 64 * 1024 * 1024
@@ -124,6 +125,14 @@ def catalog_counts_and_refs():
         if ("kind" not in record_columns or not required_invocation<=invoke_columns or
                 ("blocker" in invocation_schema and "blocker" not in invoke_columns)):
             raise ValueError("Required ordinary catalog fields missing")
+        # Bound row work independently of stored bytes. Empty or repeated
+        # labels cannot hide arbitrarily many identity/UDF/join inputs.
+        # A LIMIT admission query stops after the first excess row.
+        record_rows=db.execute(
+            "SELECT count(*) FROM (SELECT 1 FROM records LIMIT ?)",
+            (CATALOG_MAX_RECORD_ROWS+1,)).fetchone()[0]
+        if record_rows>CATALOG_MAX_RECORD_ROWS:
+            raise ValueError("Catalog record row budget exceeded")
         # The identity UDFs and join also consume record names and invocation
         # kinds not included in the output projection. Bound their aggregate
         # stored byte input before invoking Python or materializing references.
