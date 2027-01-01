@@ -245,7 +245,9 @@ def run_ref(a):
        AND typeof(r.kind)='text' AND typeof(r.name)='text'
        AND typeof(i.kind)='text' AND typeof(i.name)='text'
        AND r.kind COLLATE BINARY=i.kind AND r.name COLLATE BINARY=i.name) AS _identity_count,
-      (SELECT count(*) FROM invoke_registry other WHERE other.idx=i.idx) AS _invoke_count, i.*
+      (SELECT count(*) FROM invoke_registry other WHERE other.idx=i.idx) AS _invoke_count,
+      CASE WHEN ? THEN 0 ELSE (SELECT count(*) FROM records r
+        WHERE typeof(r.name)='text' AND r.name COLLATE BINARY=i.name COLLATE BINARY) END AS _name_count, i.*
       FROM invoke_registry i WHERE """
     if not route_input_valid(a.id):
         raise Refusal("INPUT_INVALID", "Registry route must have a nonblank text identity without controls.")
@@ -254,10 +256,10 @@ def run_ref(a):
         if not a.id.isascii() or len(a.id) > 18:
             raise Refusal("INVALID_ID", "Use an ASCII registry ID of at most 18 digits.")
         key = int(a.id)
-        found = route_rows(select + "i.idx=?", (key,))
+        found = route_rows(select + "i.idx=?", (1,key))
     else:
         key = a.id
-        found = route_rows(select + "i.name COLLATE BINARY=? ORDER BY i.idx", (key,))
+        found = route_rows(select + "i.name COLLATE BINARY=? ORDER BY i.idx", (0,key))
     if not found:
         col = "idx" if numeric else "name COLLATE BINARY"
         matches = route_rows("SELECT idx,kind,name FROM records WHERE " + col + "=? AND kind COLLATE BINARY IN ('local','remote')", (key,))
@@ -274,6 +276,11 @@ def run_ref(a):
         raise Refusal("IDENTITY_CONFLICT", "Invocation has a malformed catalog identity.")
     if any(not route_metadata_valid(row) for row in found):
         raise Refusal("IDENTITY_CONFLICT", "Invocation has malformed metadata.")
+    # One invocation row does not resolve an independently colliding base
+    # name. Exact numeric selection retains its separate unique-ID contract.
+    named_counts=[row.pop("_name_count") for row in found]
+    if not numeric and len(found)==1 and named_counts[0]>1:
+        raise Refusal("IDENTITY_CONFLICT", "Invocation name matches multiple stored records; select an exact numeric ID.")
     bindings = [(row.pop("_record_count"), row.pop("_identity_count"), row.pop("_invoke_count")) for row in found]
     rec = found[0]
     ambiguous = len(found) > 1
