@@ -153,3 +153,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v46 — exact rounded decimal label preimage
 111 fixed local methods; all 110 prior descriptors preserved. Exact rational compatibility interval for a canonical abstract rounded decimal label with open/closed endpoints, half-even or half-up, 0–32 places. Candidate #1042 and review #1121; clean baseline #1126. All 46 transport suites and 133 source tests passed, 762 positive and 783 expected refusals. No source-value inference, physical or financial interpretation, installation or deployment.
+
+## Native v47 — exact rounded decimal compatibility intersection
+112 fixed local methods; all 111 prior descriptors preserved. Exact intersection of canonical abstract labels under explicit same-original assumption; empty, point and interval distinguished with boundary flags and binding report IDs. Candidate #1043, review #1138, clean baseline #1146. All 47 transport suites and 138 source tests passed, 774 positive and 801 expected refusals. No real original inference, installation or deployment.

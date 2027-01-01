@@ -4,6 +4,7 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys, math
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "compatibility.py": "c5900087c1449cb640f67a889b5e10b60f416a0c7b03cf398b87b3d9260c09b5",
  "preimage.py": "30eddf5fa67547d4bcfacf80103d0e54c4e2ed7b5be9f347b559b39e479602df",
  "sparse_diff.py": "4c74b481397a317317831dbc76fe5d4879817c9cc07362cc184d495d0c6d568f",
  "rounding.py": "c97b74d87643dceb2173e0f5ded37d18cef4dc6568a9473fe7199405e0ca5199",
@@ -141,7 +142,9 @@ from histogram_csv import export as histogram_csv_export
 from rectangle_coverage import measure as rectangle_measure
 from interval_bounds import evaluate as interval_evaluate
 from portable_enclosure import evaluate as enclosure_evaluate
+from compatibility import evaluate as compatibility_evaluate
 from preimage import evaluate as preimage_evaluate
+def abstract_rounded_label_intersection(a):return bounded_coverage_result(compatibility_evaluate(a))
 from sparse_diff import evaluate as sparse_diff_evaluate
 from rounding import evaluate as diff_rounding_evaluate
 from differences import evaluate as diff_evaluate
@@ -606,6 +609,7 @@ OPS={
  "math.abstract_difference_rounding":(abstract_difference_rounding,"Compare rounding inputs first with exact abstract indexed difference labels and error bounds.",obj({"values":array({"type":"string","maxLength":40},2,64),"order":{"type":"integer","minimum":1,"maximum":8},"places":{"type":"integer","minimum":0,"maximum":32},"mode":{"type":"string","enum":["half_even","half_up"]}})),
  "math.abstract_difference_coverage":(abstract_difference_coverage,"Exact sparse abstract indexed sequence coverage preserving unavailable windows, scalar states and rounded labels.",obj({"items":array(study_obj({"id":{"type":"string","maxLength":40},"value":{"type":["string","number","boolean","null"],"maxLength":128}},("value",)),2,64),"order":{"type":"integer","minimum":1,"maximum":8},"places":{"type":"integer","minimum":0,"maximum":32},"mode":{"type":"string","enum":["half_even","half_up"]}})),
  "math.abstract_rounded_label_preimage":(preimage_evaluate,"Exact rational compatibility interval for a supplied canonical abstract decimal label with explicit open or closed endpoints; no source-value inference.",obj({"display":{"type":"string","maxLength":128},"places":{"type":"integer","minimum":0,"maximum":32},"mode":{"type":"string","enum":["half_even","half_up"]}})),
+ "math.abstract_rounded_label_intersection":(abstract_rounded_label_intersection,"Exact interval intersection of supplied canonical abstract decimal labels assuming one abstract original; no real source-value inference.",obj({"reports":array(obj({"id":{"type":"string","maxLength":40},"display":{"type":"string","maxLength":128},"places":{"type":"integer","minimum":0,"maximum":32},"mode":{"type":"string","enum":["half_even","half_up"]}}),1,64)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -638,7 +642,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"46.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"47.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
