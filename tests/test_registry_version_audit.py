@@ -71,11 +71,11 @@ class VersionAudit(unittest.TestCase):
         from unittest.mock import patch
         a=self.make("old.db",[(1,"local","a")]);b=self.make("new.db",[(1,"local","a")])
         real=audit.read_copy
-        def changing(path):
+        def changing(path,**kwargs):
             if Path(path)==b:
                 with closing(sqlite3.connect(a)) as db,db:
                     db.execute("UPDATE records SET name='changed'")
-            return real(path)
+            return real(path,**kwargs)
         with patch.object(audit,"read_copy",side_effect=changing):
             with self.assertRaises(audit.AuditRefusal):audit.compare(a,b)
     def test_empty_previous_snapshot_does_not_claim_meaningful_compatibility(self):
