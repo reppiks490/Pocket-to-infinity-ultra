@@ -62,6 +62,13 @@ def valid_identity(value):
                and IDENTITY_CONTROL.search(value) is None)
 
 
+def decimal_name_selector(value):
+    """Name-only grammar diagnostic; neither ID target existence nor permission."""
+    if not valid_identity(value) or not value.isdecimal():
+        return 0
+    return 1 if value.isascii() and len(value)<=18 else 2
+
+
 def scoped_schema(db):
     """Fingerprint exact stored DDL, not semantic equivalence or trust.
 
@@ -98,6 +105,7 @@ def audit(filename):
             db.execute("PRAGMA query_only=ON")
             db.execute("PRAGMA temp_store=MEMORY")
             db.create_function("valid_identity", 1, valid_identity, deterministic=True)
+            db.create_function("decimal_name_selector", 1, decimal_name_selector, deterministic=True)
             db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 16 * 1024 * 1024)
             budget = iter(range(1000))
             db.set_progress_handler(lambda: next(budget, None) is None, 50000)
@@ -197,6 +205,16 @@ def audit(filename):
                     f"SELECT count(*) FROM (SELECT CAST(name AS BLOB) FROM {table} "
                     f"WHERE {VALID} AND valid_identity(name){scope} "
                     f"GROUP BY CAST(name AS BLOB) HAVING count(DISTINCT idx)>1)").fetchone()[0]
+            name_selector = {"scope":"exact_stored_names_vs_decimal_cli_selector_grammar",
+                             "target_id_resolution_verified":False}
+            for table,label in (("records","record"),("invoke_registry","invoke")):
+                numeric,rejected=db.execute(
+                    f"""SELECT count(DISTINCT CASE WHEN decimal_name_selector(name)=1 THEN CAST(name AS BLOB) END),
+                               count(DISTINCT CASE WHEN decimal_name_selector(name)=2 THEN CAST(name AS BLOB) END)
+                        FROM {table} WHERE {VALID}""").fetchone()
+                name_selector[label+"_decimal_names_as_numeric_ids"]=numeric
+                name_selector[label+"_decimal_names_rejected"]=rejected
+            name_selector["status"]="limited" if any(v for k,v in name_selector.items() if k.endswith(("_numeric_ids","_rejected"))) else "within_decimal_grammar"
         measured = digest_snapshot(path, before)
         require(snapshot(path) == before, "snapshot changed during audit")
         issues = counts["records"]["rows"] == 0 or any(row.get(k,0) for row in counts.values()
@@ -206,7 +224,7 @@ def audit(filename):
         return {"schema_version": 1, "snapshot_sha256": measured, "snapshot_bytes": before[2], "status": "REVIEW" if issues else "CONSISTENT",
                 "tables": counts, "relations": relations, "coverage": coverage, "name_resolution": name_resolution, "execution_verified": False,
                 "scope": "structural_snapshot_only",
-                "numeric_lookup": numeric_lookup,
+                "numeric_lookup": numeric_lookup, "name_selector":name_selector,
                 "catalog_schema": schema,
                 "foreign_key_scope": {"declared_constraints": fk_constraints,
                                       "status": "checked" if fk_constraints else "none_declared"},

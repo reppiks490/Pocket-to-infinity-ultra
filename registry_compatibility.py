@@ -39,7 +39,7 @@ def compare_compatibility(files, *, require_complete_metadata=False):
         stage={"sha256":receipt["sha256"],"bytes":receipt["bytes"],
                "records":receipt["records"],"structural_status":"UNVERIFIED",
                "ambiguous_name_resolution":None,"numeric_lookup_limited":None,
-               "schema_sha256":None}
+               "schema_sha256":None,"name_selector_limited":None}
         try:
             result=structure.audit(path)
         except structure.AuditRefusal:
@@ -57,8 +57,9 @@ def compare_compatibility(files, *, require_complete_metadata=False):
             stage["schema_sha256"]=result["catalog_schema"]["sha256"]
             stage["ambiguous_name_resolution"]=any(result["name_resolution"].values())
             stage["numeric_lookup_limited"]=result["numeric_lookup"]["status"]!="within_limit"
+            stage["name_selector_limited"]=result["name_selector"]["status"]=="limited"
             review|=(result["status"]!="CONSISTENT" or stage["ambiguous_name_resolution"]
-                      or stage["numeric_lookup_limited"])
+                      or stage["numeric_lookup_limited"] or stage["name_selector_limited"])
             metadata=route.read_route_metadata(path,before,row_limit=metadata_budget-route_rows,work_budget=work_budget)
             if metadata[1] is not None:
                 route_rows+=len(metadata[1])
