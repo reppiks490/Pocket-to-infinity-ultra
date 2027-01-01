@@ -33,6 +33,10 @@ class Tests(unittest.TestCase):
             h=range_svg({"lower_percent":percent,"upper_percent":percent},"25")
             self.assertIn('<circle cx="'+x+'" cy="32" r="5"',h)
         self.assertNotIn("<circle",range_svg({"lower_percent":"25","upper_percent":"50"},"25"))
+    def test_threshold_outline(self):
+        h=range_svg({"lower_percent":"25","upper_percent":"75"},"50")
+        self.assertIn('stroke="#fff" stroke-width="7"',h)
+        self.assertIn('stroke="#172b3c" stroke-width="3"',h)
     def test_refusals(self):
         for a in ({},{"items":[],"observations":[],"threshold_percent":"101","places":2,"mode":"half_even"}):
             with self.assertRaises(ValueError):render(a)
