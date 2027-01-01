@@ -28,18 +28,36 @@ class ResponseRefused(ValueError):
         super().__init__(code)
 
 
+# Store only wrapper-issued refusal facts. This is exception provenance
+# for ordinary adapter faults, not protection from hostile in-process code.
+_VALIDATION_ORIGIN = object()
+
+def validation_refusal(code, status=None):
+    error = ResponseRefused(code, status)
+    error.validation_receipt = (_VALIDATION_ORIGIN, code, status)
+    return error
+
+def verified_refusal(error):
+    receipt = getattr(error, "validation_receipt", None)
+    return (type(receipt) is tuple and len(receipt)==3
+            and receipt[0] is _VALIDATION_ORIGIN
+            and type(error.code) is str and error.code==receipt[1]
+            and (error.status is None or type(error.status) is int)
+            and error.status==receipt[2])
+
+
 def verify_response_identity(response, expected_url):
     """Only a complete HTTP 200 response at the originally requested URL."""
     code = response.status
     if type(code) is not int or not 100 <= code <= 599:
-        raise ResponseRefused("INVALID_RESPONSE")
+        raise validation_refusal("INVALID_RESPONSE")
     actual = response.geturl()
     if type(actual) is not str or actual != expected_url:
-        raise ResponseRefused("RESPONSE_TARGET_CHANGED")
+        raise validation_refusal("RESPONSE_TARGET_CHANGED")
     if code == 206 or response.headers.get("Content-Range") is not None:
-        raise ResponseRefused("PARTIAL_RESPONSE", code)
+        raise validation_refusal("PARTIAL_RESPONSE", code)
     if code != 200:
-        raise ResponseRefused("RATE_LIMITED" if code == 429 else "HTTP_ERROR", code)
+        raise validation_refusal("RATE_LIMITED" if code == 429 else "HTTP_ERROR", code)
 
 def declared_content_type(response):
     # The wrapper accepts explicit JSON media labels only. Absence is
@@ -47,14 +65,14 @@ def declared_content_type(response):
     values=response.headers.get_all("Content-Type", [])
     if not values:return None
     if len(values)!=1 or type(values[0]) is not str:
-        raise ResponseRefused("INVALID_RESPONSE")
+        raise validation_refusal("INVALID_RESPONSE")
     value=values[0]
     if len(value)>1024 or any(not (32<=ord(c)<127 or c=="\t") for c in value):
-        raise ResponseRefused("INVALID_RESPONSE")
+        raise validation_refusal("INVALID_RESPONSE")
     base,separator,parameters=value.partition(";")
     label=base.strip(" \t").lower()
     if label!="application/json" and re.fullmatch(r"application/[a-z0-9!#$%&'*+.^_`|~-]+\+json",label) is None:
-        raise ResponseRefused("UNSUPPORTED_CONTENT_TYPE")
+        raise validation_refusal("UNSUPPORTED_CONTENT_TYPE")
     # Accept ordinary token or quoted-string parameters without assuming
     # they prove decoding. Repeated or malformed labels cannot certify
     # one representation; an explicit charset must be UTF-8.
@@ -64,18 +82,18 @@ def declared_content_type(response):
     while separator:
         match=param.match(parameters)
         if match is None:
-            raise ResponseRefused("INVALID_RESPONSE")
+            raise validation_refusal("INVALID_RESPONSE")
         name,raw=match.groups();name=name.lower()
         if name in seen:
-            raise ResponseRefused("INVALID_RESPONSE")
+            raise validation_refusal("INVALID_RESPONSE")
         seen.add(name)
         if raw.startswith('"'):
             raw=re.sub(r"\\(.)",r"\1",raw[1:-1])
         if name=="charset" and raw.lower()!="utf-8":
-            raise ResponseRefused("UNSUPPORTED_CONTENT_TYPE")
+            raise validation_refusal("UNSUPPORTED_CONTENT_TYPE")
         rest=parameters[match.end():]
         if rest and not rest.startswith(";"):
-            raise ResponseRefused("INVALID_RESPONSE")
+            raise validation_refusal("INVALID_RESPONSE")
         separator=";" if rest else ""
         parameters=rest[1:] if rest else ""
     return value
@@ -83,7 +101,7 @@ def declared_content_type(response):
 
 def bounded_response_label(value,limit):
     if type(value) is not str or len(value)>limit or any(not (32<=ord(c)<127 or c=="\t") for c in value):
-        raise ResponseRefused("INVALID_RESPONSE")
+        raise validation_refusal("INVALID_RESPONSE")
     return value.strip(" \t")
 
 
@@ -94,9 +112,9 @@ def declared_content_encoding(response):
     if not values:
         return None
     if len(values) != 1 or type(values[0]) is not str:
-        raise ResponseRefused("INVALID_RESPONSE")
+        raise validation_refusal("INVALID_RESPONSE")
     if bounded_response_label(values[0],128).lower() != "identity":
-        raise ResponseRefused("UNSUPPORTED_CONTENT_ENCODING")
+        raise validation_refusal("UNSUPPORTED_CONTENT_ENCODING")
     return "identity"
 
 
@@ -107,14 +125,14 @@ def declared_transfer_encoding(response):
     chunked = getattr(response, "chunked", None)
     if not values:
         if chunked is True:
-            raise ResponseRefused("INVALID_RESPONSE")
+            raise validation_refusal("INVALID_RESPONSE")
         return None
     if len(values) != 1 or type(values[0]) is not str:
-        raise ResponseRefused("INVALID_RESPONSE")
+        raise validation_refusal("INVALID_RESPONSE")
     if bounded_response_label(values[0],128).lower() != "chunked":
-        raise ResponseRefused("UNSUPPORTED_TRANSFER_ENCODING")
+        raise validation_refusal("UNSUPPORTED_TRANSFER_ENCODING")
     if chunked is not True:
-        raise ResponseRefused("INVALID_RESPONSE")
+        raise validation_refusal("INVALID_RESPONSE")
     return "chunked"
 
 
@@ -130,11 +148,11 @@ def verify_chunked_completion(response, *, consumed=False):
         connection_closed=response.isclosed()
         explicitly_closed=response.closed
     except (AttributeError,TypeError,ValueError):
-        raise ResponseRefused("INVALID_RESPONSE") from None
+        raise validation_refusal("INVALID_RESPONSE") from None
     if type(connection_closed) is not bool or type(explicitly_closed) is not bool:
-        raise ResponseRefused("INVALID_RESPONSE")
+        raise validation_refusal("INVALID_RESPONSE")
     if chunk_left is not None or connection_closed is not consumed or explicitly_closed:
-        raise ResponseRefused("INCOMPLETE_RESPONSE" if consumed else "INVALID_RESPONSE")
+        raise validation_refusal("INCOMPLETE_RESPONSE" if consumed else "INVALID_RESPONSE")
 
 
 def declared_length(response):
@@ -144,25 +162,25 @@ def declared_length(response):
         return None
     if (len(lengths) != 1 or type(lengths[0]) is not str
             or response.headers.get_all("Transfer-Encoding", [])):
-        raise ResponseRefused("INVALID_RESPONSE")
+        raise validation_refusal("INVALID_RESPONSE")
     token = bounded_response_label(lengths[0],64)
     if re.fullmatch(r"[0-9]{1,20}", token) is None:
-        raise ResponseRefused("INVALID_RESPONSE")
+        raise validation_refusal("INVALID_RESPONSE")
     return int(token)
 
 
 def verify_declared_length(response, expected, *, consumed=False):
     if declared_length(response) != expected:
-        raise ResponseRefused("INVALID_RESPONSE")
+        raise validation_refusal("INVALID_RESPONSE")
     if expected is None:
         # Legacy/lengthless responses remain adapter-owned; do not claim a
         # verified body byte count or independently read the transport.
         return
     remaining = getattr(response, "length", None)
     if type(remaining) is not int or not 0 <= remaining <= expected:
-        raise ResponseRefused("INVALID_RESPONSE")
+        raise validation_refusal("INVALID_RESPONSE")
     if remaining != (0 if consumed else expected):
-        raise ResponseRefused("INCOMPLETE_RESPONSE" if consumed else "INVALID_RESPONSE")
+        raise validation_refusal("INCOMPLETE_RESPONSE" if consumed else "INVALID_RESPONSE")
 
 
 def encode_response(value):
@@ -338,7 +356,7 @@ def fetch(path, auth):
             # urllib response context entry returns itself. A substitute
             # object cannot bind its metadata to the opened transport.
             if r is not response:
-                raise ResponseRefused("INVALID_RESPONSE")
+                raise validation_refusal("INVALID_RESPONSE")
             check_response_identity(r)
             media_type = declared_content_type(r)
             encoding = declared_content_encoding(r)
@@ -348,20 +366,20 @@ def fetch(path, auth):
             # declared transport read by the external adapter. Unknown
             # length remains adapter-owned, not verified within this cap.
             if length is not None and length > MAX_DECLARED_BODY_BYTES:
-                raise ResponseRefused("RESPONSE_BODY_LIMIT")
+                raise validation_refusal("RESPONSE_BODY_LIMIT")
             verify_declared_length(r, length)
             if transfer_encoding=="chunked":verify_chunked_completion(r)
             # An explicitly zero-byte HTTP 200 representation cannot contain
             # any JSON value. Refuse before the external decoding adapter;
             # unknown framing still remains adapter-owned.
             if length == 0:
-                raise ResponseRefused("EMPTY_RESPONSE")
+                raise validation_refusal("EMPTY_RESPONSE")
             candidate = encode_response(read_json_response(r))
             check_response_identity(r)
             if (declared_content_type(r) != media_type
                     or declared_content_encoding(r) != encoding
                     or declared_transfer_encoding(r) != transfer_encoding):
-                raise ResponseRefused("INVALID_RESPONSE")
+                raise validation_refusal("INVALID_RESPONSE")
             verify_declared_length(r, length, consumed=True)
             if transfer_encoding=="chunked":verify_chunked_completion(r,consumed=True)
             # A context manager may suppress an exception from the final
@@ -381,7 +399,7 @@ def fetch(path, auth):
                     or declared_length(r)!=length):
                 raise ValueError("response declaration changed")
         except (Exception,SystemExit):
-            raise ResponseRefused("INVALID_RESPONSE") from None
+            raise validation_refusal("INVALID_RESPONSE") from None
     except urllib.error.HTTPError as e:
         # An opener HTTPError is not proof of the requested endpoint's
         # status unless the response target also exactly matches the request.
@@ -415,6 +433,9 @@ def fetch(path, auth):
             print(json.dumps({"http_status": code, "error_code": "RATE_LIMITED" if code == 429 else "HTTP_ERROR"}))
         sys.exit(1)
     except ResponseRefused as e:
+        if not verified_refusal(e):
+            print(json.dumps({"error_code": "INVALID_RESPONSE"}))
+            sys.exit(1)
         receipt = {"error_code": e.code}
         if e.status is not None:
             # Only an actual identity check can establish a status. Rebind
