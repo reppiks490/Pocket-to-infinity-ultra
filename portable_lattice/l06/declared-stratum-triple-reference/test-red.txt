@@ -1,0 +1,29 @@
+Local actual first failing test output; absolute paths sanitized.
+F
+======================================================================
+FAIL: test_cancellation_weights (__main__.Tests.test_cancellation_weights)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<package>/portable_lattice/l06/declared-stratum-triple-reference/test_triple.py", line 40, in test_cancellation_weights
+    a=self.good(make(['OMO','MOM'],[('a',[0],3),('b',[1],1)]))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<package>/portable_lattice/l06/declared-stratum-triple-reference/test_triple.py", line 36, in good
+    r=call(CLI,q);self.assertEqual((r.returncode,r.stderr),(0,b''),r.stderr);self.assertNotIn(b'synthetic-id-',r.stdout);return json.loads(r.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[232 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'<python>: c'
+-  b"an't open file '<workspace>/pocket-lattice-l06-v4-m-2027"
+-  b'0101/portable_lattice/l06/declared-stratum-triple-reference/triple_reference'
+-  b".py': [Errno 2] No such file or directory\n") : b"<python>: can't open file '<package>/portable_lattice/l06/declared-stratum-triple-reference/triple_reference.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 3.747s
+
+FAILED (failures=1)
