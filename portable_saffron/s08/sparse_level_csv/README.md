@@ -1,0 +1,1 @@
+Inert typed canonical JSON CSV of abstract equality preimages, 23 summary rows, up to 64 original records, 63 edges and bounded 64 components, 24 fields; 4096 char/cell cap; exact versus displayed components distinct. No spreadsheet formula evaluation. python3 -B level_csv.py < example.json.
