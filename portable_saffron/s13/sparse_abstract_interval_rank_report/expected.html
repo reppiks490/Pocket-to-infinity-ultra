@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Abstract interval rank bounds</title><style>body{font:16px/1.5 system-ui,sans-serif;background:#f8fafc;color:#172b4d;margin:0}main{max-width:84rem;margin:auto;padding:1rem}h1{font-size:clamp(1.5rem,4vw,2.2rem)}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem}.card{border:1px solid #334155;background:#ffffff;padding:1rem;border-radius:.5rem;overflow-wrap:anywhere}.scroll{overflow-x:auto;background:#ffffff;border:1px solid #334155}.scroll:focus{outline:3px solid #0f766e}table{border-collapse:collapse;width:100%;min-width:62rem}th,td{text-align:left;padding:.6rem;vertical-align:top;border-bottom:1px solid #cbd5e1;overflow-wrap:anywhere}th{background:#172b4d;color:#ffffff}.muted{color:#475569}.ok{color:#0f766e}code{white-space:pre-wrap;overflow-wrap:anywhere}caption{text-align:left;font-weight:600;padding:.6rem}</style></head><body><main>
+<h1>Abstract interval rank bounds</h1>
+<p>Ascending competition rank is 1 plus the number of strictly lower values. Each bound is marginal; no actual or joint ordering, probability, or population percentile is inferred.</p>
+<div class="summary">
+<div class="card"><strong>declared count</strong><br>7</div>
+<div class="card"><strong>observed count</strong><br>3</div>
+<div class="card"><strong>unavailable count</strong><br>4</div>
+<div class="card"><strong>complete</strong><br>False</div>
+</div>
+<h2>Coverage and display</h2><p>Full-declared rank: unavailable; observed-subset ranks refer only to valid supplied intervals. Fraction means strictly lower among other observed values; singleton undefined. Display: 2 places, half_even.</p>
+<ul>
+<li>absent: 1</li>
+<li>null: 1</li>
+<li>blank: 1</li>
+<li>invalid: 1</li>
+<li>observed: 3</li>
+</ul>
+<h2>Marginal bounds, not a joint order</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Interval rank table"><table><caption>Declared items, observed-subset bounds and full availability</caption><thead><tr><th scope="col">Label</th><th scope="col">State</th><th scope="col">Input interval / literal record</th><th scope="col">Observed rank</th><th scope="col">Possible / certain ties</th><th scope="col">Exact lower fraction</th><th scope="col">Outward display / certified nearest</th><th scope="col">Full declared</th></tr></thead><tbody>
+<tr><th scope="row">a</th><td>absent</td><td><code>Absent</code></td><td>Unavailable</td><td>Unavailable</td><td>Undefined</td><td>Undefined</td><td>Unavailable</td></tr>
+<tr><th scope="row">b</th><td>null</td><td><code>null</code></td><td>Unavailable</td><td>Unavailable</td><td>Undefined</td><td>Undefined</td><td>Unavailable</td></tr>
+<tr><th scope="row">c</th><td>blank</td><td><code>&quot; &quot;</code></td><td>Unavailable</td><td>Unavailable</td><td>Undefined</td><td>Undefined</td><td>Unavailable</td></tr>
+<tr><th scope="row">d</th><td>invalid</td><td><code>true</code></td><td>Unavailable</td><td>Unavailable</td><td>Undefined</td><td>Undefined</td><td>Unavailable</td></tr>
+<tr><th scope="row">e</th><td>observed</td><td><code>[&quot;0&quot;, &quot;0&quot;]</code></td><td>1–1</td><td>1 / 0</td><td>0–0</td><td>0.00–0.00 / 0.00</td><td>Unavailable</td></tr>
+<tr><th scope="row">f</th><td>observed</td><td><code>[&quot;0&quot;, &quot;2&quot;]</code></td><td>1–2</td><td>2 / 0</td><td>0–1/2</td><td>0.00–0.50 / ambiguous</td><td>Unavailable</td></tr>
+<tr><th scope="row">g</th><td>observed</td><td><code>[&quot;2&quot;, &quot;3&quot;]</code></td><td>2–3</td><td>1 / 0</td><td>1/2–1</td><td>0.50–1.00 / ambiguous</td><td>Unavailable</td></tr>
+</tbody></table></div>
+<p class="muted">Synthetic abstract values only. No people ranking, consequential decisions, investment or physical interpretation. This is a static report, not a verified mobile or Office rendering.</p>
+</main></body></html>
