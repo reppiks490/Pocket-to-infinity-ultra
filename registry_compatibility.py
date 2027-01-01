@@ -61,6 +61,10 @@ def compare_compatibility(files, *, require_complete_metadata=False):
             pin=result["tables"]["records"]["id_set_sha256"]
             structure.require(pin is not None and receipt.get("id_set_sha256")==pin,
                               "history and structural ID sets disagree")
+            identity_pin=result["tables"]["records"]["identity_projection_sha256"]
+            structure.require(identity_pin is not None and receipt.get("identity_projection_sha256")==identity_pin,
+                              "history and structural identity projections disagree")
+            stage["identity_projection_sha256"]=identity_pin
             stage["structural_status"]=result["status"]
             stage["schema_sha256"]=result["catalog_schema"]["sha256"]
             stage["ambiguous_name_resolution"]=any(result["name_resolution"].values())

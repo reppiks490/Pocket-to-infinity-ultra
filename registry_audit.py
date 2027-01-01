@@ -72,6 +72,27 @@ def id_set_digest(ids):
     return h.hexdigest()
 
 
+def identity_projection_digest(rows):
+    """Bounded canonical sorted (ID, kind, name) observation; not authority."""
+    h=hashlib.sha256(b"pocket-registry-identity-projection-v1\0")
+    prior=-1
+    total=0
+    for count,(idx,kind,name) in enumerate(rows,1):
+        require(count<=MAX_ID_PIN_ROWS,"identity projection row budget exceeded")
+        require(type(idx) is int and prior<idx<2**63,"invalid or unordered projection ID")
+        require(valid_identity(kind) and valid_identity(name),"invalid projection identity")
+        require(len(kind)+len(name)<=4096,"projection identity byte budget exceeded")
+        a,b=kind.encode("utf-8"),name.encode("utf-8")
+        size=len(a)+len(b)
+        total+=size
+        require(size<=4096 and total<=16*1024*1024,"projection identity byte budget exceeded")
+        h.update(idx.to_bytes(8,"big"))
+        for value in (a,b):
+            h.update(len(value).to_bytes(4,"big"));h.update(value)
+        prior=idx
+    return h.hexdigest()
+
+
 def valid_identity(value):
     # Unlike SQLite trim(), str.strip() includes Unicode whitespace.
     return int(isinstance(value, str) and bool(value.strip())
@@ -170,6 +191,16 @@ def audit(filename):
                     row["invalid_identity_rows"] = db.execute(
                         f"SELECT count(*) FROM {table} WHERE NOT valid_identity(kind) "
                         "OR NOT valid_identity(name)").fetchone()[0]
+                if table=="records":
+                    row["identity_projection_sha256"]=None
+                    if row["id_set_sha256"] is not None and not row["invalid_identity_rows"]:
+                        # An individually valid structural observation may be
+                        # too large for the history-compatible identity pin.
+                        try:
+                            row["identity_projection_sha256"]=identity_projection_digest(
+                                db.execute("SELECT idx,kind,name FROM records ORDER BY idx LIMIT ?",(MAX_ID_PIN_ROWS+1,)))
+                        except AuditRefusal:
+                            pass
                 counts[table] = row
             # Current numeric CLI lookup accepts at most 18 ASCII digits.
             # SQLite can store larger valid IDs; report addressability without
