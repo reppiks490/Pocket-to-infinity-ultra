@@ -47,7 +47,10 @@ def regular(path):
 
 
 def sums_line(line):
-    match = re.fullmatch(r"([a-fA-F0-9]{64})[ \t]+\*?(.+)", line)
+    # GNU SHA256SUMS uses one separator space and one explicit mode
+    # character (space/text or */binary). Never greedily consume leading
+    # filename spaces or a literal asterisk in text-mode names.
+    match = re.fullmatch(r"([a-fA-F0-9]{64}) [ *](.+)", line)
     require(match, "invalid SHA256SUMS line")
     return match[2], match[1].lower()
 
