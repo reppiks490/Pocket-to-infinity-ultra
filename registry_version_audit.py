@@ -177,6 +177,32 @@ MAX_HISTORY_RECORDS = 200_000
 MAX_HISTORY_BYTES = 1024 * 1024 * 1024
 
 
+def slot_lifecycle(presence, changed, stages, occurrences, reappeared):
+    """Disjoint observed storage-slot lifecycle; no chronology or mapping claim."""
+    counts={key:0 for key in ("all_stages","retired","introduced_retained","transient","gapped")}
+    changed_counts=dict.fromkeys(counts,0)
+    observed=0;mask_all=(1<<stages)-1
+    for idx,mask in presence.items():
+        require(0<mask<=mask_all,"invalid slot presence mask")
+        observed+=mask.bit_count()
+        lowest=(mask&-mask).bit_length()-1
+        highest=mask.bit_length()-1
+        if mask.bit_count()!=highest-lowest+1:key="gapped"
+        elif lowest==0 and highest==stages-1:key="all_stages"
+        elif lowest==0:key="retired"
+        elif highest==stages-1:key="introduced_retained"
+        else:key="transient"
+        counts[key]+=1;changed_counts[key]+=idx in changed
+    require(observed==occurrences and sum(counts.values())==len(presence) and
+            sum(changed_counts.values())==len(changed) and counts["gapped"]==len(reappeared),
+            "slot lifecycle reconciliation failed")
+    return {"scope":"numeric_slots_in_supplied_observations_only","stage_count":stages,
+            "distinct_observed_ids":len(presence),"observed_record_occurrences":observed,
+            "partition":counts,"changed_identity_partition":changed_counts,
+            "counts_disjoint_within_each_partition":True,"chronology_authenticated":False,
+            "automatic_remap_authorized":False}
+
+
 def compare_history(files):
     """Compare the supplied order, not an authenticated history.
 
@@ -194,6 +220,7 @@ def compare_history(files):
     last = {}
     previous = {}
     reappeared = set()
+    presence = {}
     reused = set()
     reassigned = set()
     changed = set()
@@ -279,6 +306,7 @@ def compare_history(files):
         else:
             removed.update(previous.keys()-current.keys())
         for idx,identity in current.items():
+            presence[idx]=presence.get(idx,0)|(1<<stage)
             if idx in last:
                 if idx not in previous:
                     reappeared.add(idx)
@@ -329,6 +357,7 @@ def compare_history(files):
     return {"schema_version":1,"snapshots":receipts,"counts":counts,"identity_crosswalk":identity_crosswalk,
             "adjacent_identity_move_topology":topologies,"adjacent_identity_motion":motion,
             "adjacent_identity_move_slot_occupancy":slot_occupancy,
+            "observed_slot_lifecycle":slot_lifecycle(presence,changed,len(initial),total_records,reappeared),
             "status":"REVIEW" if review else "OBSERVED_BINDINGS_CONTINUOUS",
             "scope":"stored_record_identity_in_supplied_order_only",
             "counts_may_overlap":True,"chronology_authenticated":False,
