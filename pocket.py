@@ -108,14 +108,22 @@ def catalog_counts_and_refs():
         kinds = dict(db.execute("SELECT name,type FROM pragma_table_list WHERE schema='main'"))
         if any(kinds.get(table) != "table" for table in ("records", "invoke_registry")):
             raise ValueError("Required ordinary catalog table missing")
+        # Ordinary tables can still expose generated columns. Required
+        # count/metadata fields must be stored, and a generated optional
+        # blocker cannot be silently ignored while inspecting an active row.
+        record_columns = {r[1] for r in db.execute("PRAGMA main.table_xinfo(records)") if r[6]==0}
+        invocation_schema = {r[1]:r[6] for r in db.execute("PRAGMA main.table_xinfo(invoke_registry)")}
+        invoke_columns = {name for name,hidden in invocation_schema.items() if hidden==0}
+        required_invocation={"idx","name","installed_path","invoke_status","entrypoint"}
+        if ("kind" not in record_columns or not required_invocation<=invoke_columns or
+                ("blocker" in invocation_schema and "blocker" not in invoke_columns)):
+            raise ValueError("Required ordinary catalog fields missing")
         counts = {r["kind"]: r["n"] for r in db.execute("SELECT kind,count(*) n FROM records GROUP BY kind COLLATE BINARY")}
-        invoke_columns = {r[1] for r in db.execute("PRAGMA table_info(invoke_registry)")}
         blocker_column = ",blocker" if "blocker" in invoke_columns else ""
         refs = [dict(r) for r in db.execute("SELECT idx,name,installed_path,invoke_status,entrypoint" + blocker_column + " FROM invoke_registry")]
         identity_columns = {"idx", "kind", "name"}
         matched = None
         db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
-        record_columns = {r[1] for r in db.execute("PRAGMA table_info(records)")}
         record_health = {"record_identity_status": "unavailable",
                          "record_valid_id_rows": None, "record_distinct_valid_ids": None,
                          "record_invalid_id_rows": None, "record_duplicate_surplus_rows": None,
