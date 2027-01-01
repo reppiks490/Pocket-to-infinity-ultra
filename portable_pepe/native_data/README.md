@@ -102,3 +102,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v29 — exact abstract polynomial interpolation
 94 fixed local methods; all 93 previous descriptors preserved exactly. Reviewed standard-library Newton interpolation for 2–12 unique abstract rational nodes, 0–64 queries, exact coefficients and degree; outside declared interval returns null, large-offset float collisions flagged. Source PR819 and independent reference review PR826. 560 positive and 475 refusal checks; 54 source tests. No prediction, physical-model or causal claims, external service or installed host activation. Public v74 separate.
+
+## Native v30 — exact abstract polynomial decimal display
+95 fixed local methods; 94 prior descriptors exact. Reviewed standard-library display, signed residual and tolerance classification for supplied abstract interpolated values; 0–18 fractional places, half-even and half-up, outside queries return null. Source PR820 and independent review PR842. 572 positive and 491 refusal checks across 30 suites, 58 source tests. No extrapolation, forecasts or physical-model accuracy claims. Public Galaxy v74 remains separate.
