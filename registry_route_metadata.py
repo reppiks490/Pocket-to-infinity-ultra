@@ -123,6 +123,8 @@ def compare_metadata(stages,*,fields=FIELDS,scope="four_explicit_stored_route_me
     gap_field_ids={field:set() for field in fields}
     same_reobserved=set();same_after_absence=set();same_across_unknown=set()
     same_observations=0
+    gap_counts={category:{"same":0,"changed":0} for category in
+                ("verified_absence_only","unverified_only","mixed")}
     unknown_stages=set()
     for stage,(_,rows) in enumerate(stages):
         if rows is None:
@@ -131,6 +133,13 @@ def compare_metadata(stages,*,fields=FIELDS,scope="four_explicit_stored_route_me
         for idx,values in rows.items():
             if idx in last_seen:
                 previous_stage,previous_values=last_seen[idx]
+                if previous_stage<stage-1:
+                    # No intermediate stage can contain this ID, by construction.
+                    # Classify each pair once; do not infer its hidden changes.
+                    absent=previous_stage<last_verified_stage
+                    unknown=any(previous_stage<i<stage for i in unknown_stages)
+                    category="mixed" if absent and unknown else "verified_absence_only" if absent else "unverified_only"
+                    gap_counts[category]["same" if previous_values==values else "changed"]+=1
                 if previous_stage<stage-1 and previous_values!=values:
                     gap_changed.add(idx)
                     if previous_stage<last_verified_stage:
@@ -178,6 +187,7 @@ def compare_metadata(stages,*,fields=FIELDS,scope="four_explicit_stored_route_me
                 "after_verified_absence_changed_ids":len(gap_after_absence),
                 "same_value_reobserved_ids":len(same_reobserved),
                 "same_value_reobservations":same_observations,
+                "gap_observation_counts":gap_counts,
                 "after_verified_absence_same_value_ids":len(same_after_absence),
                 "across_unverified_same_value_ids":len(same_across_unknown),
                 "field_changed_ids":{field:len(gap_field_ids[field]) for field in fields},
