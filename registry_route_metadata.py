@@ -12,6 +12,7 @@ import registry_audit as structure
 FIELDS=("invoke_status","installed_path","entrypoint","blocker")
 REFERENCE_FIELDS=("class","installed_status")
 MAX_ROWS=100_000
+MAX_HISTORY_ROWS=200_000
 MAX_FIELD_BYTES=4096
 MAX_TOTAL_BYTES=16*1024*1024
 
@@ -78,6 +79,7 @@ def _validate_stages(stages,*,width=None):
     structure.require(type(stages) in (tuple,list) and 2<=len(stages)<=8,"invalid metadata stage count")
     invalid="INVALID_OR_BOUNDED_MEMBERSHIP" if width is None else "INVALID_OR_BOUNDED_METADATA"
     unavailable={"STRUCTURE_UNVERIFIED","MISSING_ORDINARY_FIELDS",invalid,"READ_REFUSED"}
+    total_rows=0
     for stage in stages:
         structure.require(type(stage) in (list,tuple) and len(stage)==2,"invalid metadata stage")
         status,values=stage
@@ -87,6 +89,8 @@ def _validate_stages(stages,*,width=None):
             continue
         structure.require(type(values) is (set if width is None else dict) and len(values)<=MAX_ROWS,
                           "invalid observed metadata shape")
+        total_rows+=len(values)
+        structure.require(total_rows<=MAX_HISTORY_ROWS,"aggregate metadata history row budget exceeded")
         structure.require(all(type(idx) is int and idx>=0 for idx in values),"invalid observed storage identity")
         if width is not None:
             structure.require(all(type(v) is tuple and len(v)==width and
