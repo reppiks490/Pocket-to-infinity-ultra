@@ -194,6 +194,16 @@ def validate_bridge_data(value, depth=0):
 
 
 def mcp_call(tool, arguments):
+    # A tools/call envelope has a named tool and an argument object.
+    if (type(tool) is not str or not tool.strip() or len(tool)>4096
+            or any(ord(c)<32 or 127<=ord(c)<=159 for c in tool)
+            or type(arguments) is not dict):
+        raise Refusal("INPUT_INVALID", "Bridge call requires a nonblank tool name and argument object.")
+    try:
+        if len(tool.encode("utf-8"))>4096:
+            raise ValueError("tool name byte limit")
+    except (ValueError, UnicodeError):
+        raise Refusal("INPUT_INVALID", "Bridge tool name must be bounded UTF-8.") from None
     # Original vetted, restored Pocket bridge only. Never forward proxies or account environment.
     path = APP / "MCPLaunch.py"
     if not path.is_file() or path.resolve() != path:
