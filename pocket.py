@@ -260,7 +260,9 @@ def strict_bridge_json(data, *, node_budget=None):
     try:
         used=validate_bridge_data(value,node_limit=None if node_budget is None else node_budget.remaining)
         if node_budget is not None:node_budget.remaining-=used
-        json.dumps(value, allow_nan=False)
+        # Ordinary finite JSON and Unicode scalar validity were checked in
+        # the bounded traversal. Do not allocate a complete escaped frame
+        # just to repeat that validation.
     except (ValueError, OverflowError, RecursionError):
         raise Refusal("INVALID_RESPONSE", "Bridge JSON is not a finite receipt.", 4) from None
     return value
@@ -372,6 +374,30 @@ def admit_bridge_request_wire(messages, limit):
     for message in messages:
         charge(1);visit(message)
     return used
+
+
+def same_bridge_json(left,right):
+    """Exact typed equality of already validated ordinary JSON values.
+
+    Preserve canonical JSON distinctions (including int/float/bool and
+    signed zero) without serializing both entire receipts.
+    """
+    pending=[(left,right)]
+    while pending:
+        a,b=pending.pop();kind=type(a)
+        if kind is not type(b):return False
+        if kind is dict:
+            if a.keys()!=b.keys():return False
+            pending.extend((a[key],b[key]) for key in a)
+        elif kind is list:
+            if len(a)!=len(b):return False
+            pending.extend(zip(a,b))
+        elif kind is float:
+            if repr(a)!=repr(b):return False
+        elif kind in (str,int,bool,type(None)):
+            if a!=b:return False
+        else:return False
+    return True
 
 
 def bridge_protocol_label(value):
@@ -490,12 +516,19 @@ def mcp_call(tool, arguments):
             raise Refusal("INVALID_RESPONSE", "Bridge returned malformed content.", 4) from None
     if not isinstance(result, (dict, list)):
         raise Refusal("INVALID_RESPONSE", "Expected a JSON object or list.", 4)
+    # The bounded raw receive cap does not bound ASCII escape expansion
+    # during CLI publication. Measure the complete result plus its newline
+    # before returning it to an output encoder, keeping the same wire cap.
+    try:admit_bridge_request_wire([result],core.LIMIT)
+    except BridgeWireBudget:
+        raise Refusal("OUTPUT_LIMIT", "Bridge result exceeds the JSON output byte limit.", 4) from None
+    except (ValueError,TypeError,OverflowError,RecursionError):
+        raise Refusal("INVALID_RESPONSE", "Bridge result cannot be represented as finite JSON.", 4) from None
     if "structuredContent" in value and "content" in value:
         # Backward-compatible JSON text must not contradict the structured
         # receipt. Human summaries are never treated as execution evidence.
         if not isinstance(value["content"], list):
             raise Refusal("INVALID_RESPONSE", "Bridge content envelope is malformed.", 4)
-        canonical = json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False)
         for item in value["content"]:
             if not isinstance(item, dict):
                 raise Refusal("INVALID_RESPONSE", "Bridge content envelope is malformed.", 4)
@@ -511,7 +544,7 @@ def mcp_call(tool, arguments):
                 continue
             try:
                 text_result = strict_bridge_json(raw,node_budget=node_budget)
-                if json.dumps(text_result, sort_keys=True, separators=(",", ":"), allow_nan=False) != canonical:
+                if not same_bridge_json(text_result,result):
                     raise ValueError()
             except (ValueError, TypeError, RecursionError, OverflowError):
                 raise Refusal("INVALID_RESPONSE", "Bridge structured and JSON text receipts disagree.", 4) from None
