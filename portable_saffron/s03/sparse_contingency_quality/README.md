@@ -1,0 +1,2 @@
+# Sparse descriptive count-table quality
+Supply a rectangular array of literal cell objects with optional value. Distinguish absent/null/blank/invalid/observed true zero. Report separate observed sums and full row/column margins only when complete. Expected-count reference and display drift require an entire observed table with positive total; incomplete results remain unavailable, never imputed. Abstract descriptive counts only, not inference, personal ranking, safety-critical, physical or financial use. Run `python3 -B sparse_contingency.py <example.json`.
