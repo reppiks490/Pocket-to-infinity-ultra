@@ -1,0 +1,2 @@
+# Sparse formal coefficient product coverage
+`python3 -B sparse_product.py < example.json`. Explicit declared length and sparse zero-based coefficient indices; absent/null/blank/invalid/observed separated. Each output lists required, observed and missing product terms; known sum is partial and null if none, full exact/displays only when every contributing pair is observed. No missing coefficient inferred zero even when the other factor is observed zero. Abstract algebra only, no physical, predictive, or consequential interpretation. `python3 -B -m unittest -v`.
