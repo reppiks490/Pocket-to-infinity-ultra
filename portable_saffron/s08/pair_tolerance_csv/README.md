@@ -1,0 +1,2 @@
+# Typed sparse pair tolerance CSV
+ASCII canonical JSON cells in quoted CRLF CSV, 30 columns, 31–158 data rows, 4096 encoded characters/cell. Separate reference/candidate presence and state, authoritative exact decision, counterfactual display, and observed/full summaries. No formula execution or actual Office behavior. `python3 -B tolerance_csv.py <example.json >output.csv`; read_rows checks canonical typed shape, not receipt authenticity. No inferred tolerance or physical/financial interpretation.
