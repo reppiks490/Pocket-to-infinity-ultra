@@ -230,6 +230,36 @@ def preflight_bridge_nodes(text,limit):
     return n
 
 
+_BRIDGE_DEPTH_MARK=re.compile(r'[{}\[\]"]')
+_BRIDGE_EMPTY_CLOSE=re.compile(r'[ \t\r\n]*[}\]]')
+
+def preflight_bridge_depth(text):
+    """Bound JSON container depth without decoding or copying scalar text.
+
+    A depth-100 container (101 open containers) can be empty; any child
+    would exceed the existing tree limit. Quoted delimiters and escaped
+    quotes do not affect depth. Full syntax validation remains downstream.
+    """
+    depth=0;i=0
+    while True:
+        mark=_BRIDGE_DEPTH_MARK.search(text,i)
+        if mark is None:return
+        i=mark.end();ch=mark[0]
+        if ch=='"':
+            while True:
+                q=_BRIDGE_STRING_MARK.search(text,i)
+                if q is None:return
+                i=q.end()
+                if q[0]=='"':break
+                i+=1
+        elif ch in '{[':
+            depth+=1
+            if depth>101 or (depth==101 and _BRIDGE_EMPTY_CLOSE.match(text,i) is None):
+                raise Refusal("INVALID_RESPONSE","Bridge JSON depth exceeds the predecode limit.",4)
+        else:
+            depth=max(0,depth-1)
+
+
 def bridge_node_admission(text,limit):
     """Skip exact lexical traversal only when a conservative bound fits.
 
@@ -240,11 +270,17 @@ def bridge_node_admission(text,limit):
     The same upper bound covers any prefix parsed before a syntax error.
     Neither bound validates syntax or replaces strict post-parse checking.
     """
+    # Even when node admission can use a conservative fast bound, an
+    # excessive nesting depth must not reach the decoder. Opening counts
+    # are a safe upper bound; only potentially deep input needs a scan.
+    openings=text.count('[')+text.count('{')
+    if openings>100:
+        preflight_bridge_depth(text)
     if len(text)<=limit:
         return
     upper=1+text.count(',')
     if upper<=limit:
-        upper+=text.count('[')+text.count('{')+text.count(':')
+        upper+=openings+text.count(':')
         if upper<=limit:
             return
     preflight_bridge_nodes(text,limit)
