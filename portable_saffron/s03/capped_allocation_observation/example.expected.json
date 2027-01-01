@@ -1,0 +1,94 @@
+{
+  "plan": {
+    "allocated_total": 12,
+    "maximum_total": 21,
+    "minimum_total": 3,
+    "policy": "reserve minima; redistribute weighted residual at caps; largest remainder, ASCII id tie",
+    "remainder_awards": [
+      "B"
+    ],
+    "rows": [
+      {
+        "allocated": 3,
+        "id": "A",
+        "ideal_exact": "3",
+        "maximum": 3,
+        "minimum": 1,
+        "remainder_award": false,
+        "weight": 8
+      },
+      {
+        "allocated": 7,
+        "id": "B",
+        "ideal_exact": "20/3",
+        "maximum": 9,
+        "minimum": 2,
+        "remainder_award": true,
+        "weight": 2
+      },
+      {
+        "allocated": 2,
+        "id": "C",
+        "ideal_exact": "7/3",
+        "maximum": 9,
+        "minimum": 0,
+        "remainder_award": false,
+        "weight": 1
+      }
+    ],
+    "saturated": [
+      "A"
+    ],
+    "total": 12
+  },
+  "rows": [
+    {
+      "allocated": 3,
+      "id": "A",
+      "maximum": 3,
+      "observation": {
+        "delivered": 0,
+        "id": "A"
+      },
+      "observed_delivered": 0,
+      "shortfall": 3,
+      "state": "observed",
+      "surplus": 0
+    },
+    {
+      "allocated": 7,
+      "id": "B",
+      "maximum": 9,
+      "observation": {
+        "delivered": 8,
+        "id": "B"
+      },
+      "observed_delivered": 8,
+      "shortfall": 0,
+      "state": "observed",
+      "surplus": 1
+    },
+    {
+      "allocated": 2,
+      "id": "C",
+      "maximum": 9,
+      "observed_delivered": null,
+      "shortfall": null,
+      "state": "absent",
+      "surplus": null
+    }
+  ],
+  "scope": "Conditional unknown delivery assumed between zero and declared maximum; no imputation, no actual inventory claim.",
+  "summary": {
+    "declared_count": 3,
+    "known_delivered": 8,
+    "known_shortfall": 3,
+    "known_surplus": 1,
+    "observed_count": 2,
+    "observed_plan_units": 10,
+    "plan_unit_coverage": "5/6",
+    "shortfall_max": 5,
+    "shortfall_min": 3,
+    "unobserved_plan_units": 2
+  }
+}
