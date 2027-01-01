@@ -1,0 +1,3 @@
+# Sparse rounded-total coverage
+Declare 1–64 unique IDs, supply optional records and one reported abstract total. Distinguish absent, null, blank, invalid, observed (including a label of zero). The observed subtotal is a possible interval only, not actual values; no observed labels yields null. Full compatibility remains unknown whenever any label is unavailable. No imputation or inference of hidden source values. Independent abstract scalars only, not dependent, financial, physical or predictive applications.
+Run `python3 -B sparse_total.py < example.json`; tests `python3 -B -m unittest -v`. Reviewed interval_sum, preimage and rounded_total dependencies.
