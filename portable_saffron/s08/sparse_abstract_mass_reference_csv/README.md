@@ -1,0 +1,2 @@
+# Abstract mass-table coverage CSV
+`python3 -B mass_csv.py < example.json > report.csv`. Canonical JSON literal cells; UTF-8 CRLF, 21 fixed columns, 19–96 data rows, max 4096 encoded characters per cell. Incomplete reference is null, zero mass is observed, known subtotal not a full total. Marginal availability means full marginal total exists; cell availability means reference exists. Reader validates format, not authenticity. No spreadsheet formula evaluation or statistical inference; synthetic abstract data only. `python3 -B -m unittest -v`.
