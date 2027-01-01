@@ -174,3 +174,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v53 — exact formal polynomial calculus
 119 fixed local methods; all 118 previous descriptors preserved. Formal rational polynomial derivative, primitive, endpoint values and oriented signed definite integral. Candidate #1261, review #1286, clean baseline #1295. All 53 transport suites and 174 source tests passed; 844 positives and 921 expected refusals. No physical inference, external providers, installation or deployment.
+
+## Native v54 — exact marginal abstract histogram rebin bounds
+120 fixed local methods; all 119 prior descriptors preserved. Marginal attainable lower and upper masses over supplied nonnegative source bins without assuming within-bin distribution or jointly attainable extrema. Candidate #1280, review #1283; independent enumeration 340 cases, 3946 placements, 3238 checks. All 54 transport suites and 180 source tests passed; 854 positives and 937 expected refusals. No physical inference, external providers, install or deployment.
