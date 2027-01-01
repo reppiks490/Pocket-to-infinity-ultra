@@ -4,6 +4,7 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys, math
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "recurrence.py": "ed2b9d7d4da25f8332b6c98d00e2100a8c0de058da90551a83c4b7d074c6e6cb",
  "rebin_bounds.py": "5c8f914478ff6febacbf9c0339e95951dc6de94478c7de2cdb998622feac90d4",
  "polynomial_calculus.py": "697abb5f7ee6c481c9dbe9c11c1078a15a0eea9b91f117c6638ddbb5ef20a5a9",
  "category_partition.py": "0420a6b4675abf9c9a8aadc236a5d796c27dd815bef51919e26450e0f3a8cae3",
@@ -154,6 +155,7 @@ from interval_sum import evaluate as interval_sum_evaluate
 from level_set import evaluate as level_set_evaluate
 from cdf_distance import evaluate as cdf_evaluate
 from category_partition import evaluate as category_partition_evaluate
+from recurrence import evaluate as recurrence_evaluate
 from rebin_bounds import evaluate as rebin_bounds_evaluate
 from polynomial_calculus import evaluate as polynomial_calculus_evaluate
 from label_csv import export as label_csv_export, read_rows as label_csv_read
@@ -161,6 +163,7 @@ from sparse_labels import evaluate as sparse_labels_evaluate
 from compatibility import evaluate as compatibility_evaluate
 from preimage import evaluate as preimage_evaluate
 def abstract_interval_sum(a):return bounded_coverage_result(interval_sum_evaluate(a))
+def abstract_formal_recurrence(a):return bounded_coverage_result(recurrence_evaluate(a))
 def abstract_marginal_rebin_bounds(a):return bounded_coverage_result(rebin_bounds_evaluate(a))
 def abstract_polynomial_calculus(a):return bounded_coverage_result(polynomial_calculus_evaluate(a))
 def abstract_category_partition(a):return bounded_coverage_result(category_partition_evaluate(a))
@@ -663,6 +666,7 @@ OPS={
  "math.abstract_category_partition":(abstract_category_partition,"Exact half-open abstract categorical interval comparison; uncovered states remain unknown.",obj({"domain":array({"type":"string","maxLength":26},2,2),"left":array(obj({"start":{"type":"string","maxLength":26},"end":{"type":"string","maxLength":26},"label":{"type":"string","maxLength":32}}),0,32),"right":array(obj({"start":{"type":"string","maxLength":26},"end":{"type":"string","maxLength":26},"label":{"type":"string","maxLength":32}}),0,32)})),
  "math.abstract_polynomial_calculus":(abstract_polynomial_calculus,"Exact derivative, zero-constant primitive, endpoint values and oriented definite integral of a supplied formal rational polynomial.",obj({"coefficients":array({"type":"string","maxLength":26},1,32),"bounds":array({"type":"string","maxLength":26},2,2)})),
  "math.abstract_marginal_rebin_bounds":(abstract_marginal_rebin_bounds,"Exact per-target marginal mass bounds of supplied abstract histograms without an assumed within-bin distribution.",obj({"source_edges":array({"type":"string","maxLength":26},2,33),"target_edges":array({"type":"string","maxLength":26},2,33),"mass":array({"type":"string","maxLength":26},1,32)})),
+ "math.abstract_formal_recurrence":(abstract_formal_recurrence,"Exact finite formal affine recurrence from supplied rational coefficients, seeds and bias; no prediction.",obj({"coefficients":array({"type":"string","maxLength":26},1,8),"seeds":array({"type":"string","maxLength":26},1,8),"bias":{"type":"string","maxLength":26},"terms":{"type":"integer","minimum":1,"maximum":32}})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -695,7 +699,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"54.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"55.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":

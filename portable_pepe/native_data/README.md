@@ -177,3 +177,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v54 — exact marginal abstract histogram rebin bounds
 120 fixed local methods; all 119 prior descriptors preserved. Marginal attainable lower and upper masses over supplied nonnegative source bins without assuming within-bin distribution or jointly attainable extrema. Candidate #1280, review #1283; independent enumeration 340 cases, 3946 placements, 3238 checks. All 54 transport suites and 180 source tests passed; 854 positives and 937 expected refusals. No physical inference, external providers, install or deployment.
+
+## Native v55 — exact finite formal affine recurrence
+121 fixed local methods; all 120 prior descriptors preserved. Finite formal supplied coefficients, seeds and affine bias with exact term contributions, no prediction or fitting. Candidate #1298, review #1301; independent lower-triangular solve, 128 cases and 12543 checks. All 55 transport suites and 186 source tests passed; 864 positives and 953 expected refusals. No external providers, installation or deployment.
