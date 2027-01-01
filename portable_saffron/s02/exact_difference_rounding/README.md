@@ -1,0 +1,2 @@
+# Exact difference rounding propagation
+Compare exact difference levels (authoritative), rounding each exact level for display, and computing differences after rounding original samples. Per-cell exact error and a conservative bound 2^order times half the display quantum; count where early result differs from late display. Half-even or half-up, 0–32 positions. Abstract indexed data only, no extrapolation or physical derivative. Run python3 -B rounding.py <example.json; tests python3 -B -m unittest -v.
