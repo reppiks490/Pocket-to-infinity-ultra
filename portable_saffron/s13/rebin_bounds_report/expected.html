@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exact marginal rebin bounds</title><style>body{font:16px system-ui,sans-serif;background:#f4f7fb;color:#172b4d;margin:0}main{max-width:72rem;margin:auto;padding:1rem}section{background:#fff;border:1px solid #c6cfdb;border-radius:.6rem;padding:1rem;margin:1rem 0}h1,h2{line-height:1.25}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem}dt{font-weight:bold}dd{margin:0;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;padding:.5rem;overflow-wrap:anywhere;vertical-align:top;border-bottom:1px solid #66758a}th{background:#e9eff8}caption{text-align:left;font-weight:bold;padding:.5rem 0}.known{color:#0d603e}.unavailable{color:#70411b}@media(max-width:600px){main{padding:.5rem}section{padding:.6rem}th,td{padding:.2rem;font-size:.85rem}}</style><main><h1>Exact marginal rebin bounds</h1><p>Half-open abstract bins. No assumed uniformity or joint upper vector. Missing nonnegative mass is not imputed; upper may be unbounded.</p><section><h2>Mass totals</h2><dl>
+<div><dt>Known total mass</dt><dd class="known">1</dd></div>
+<div><dt>Full total mass</dt><dd class="unavailable">Unavailable</dd></div>
+<div><dt>Total status</dt><dd class="unavailable">unbounded_above</dd></div>
+<div><dt>All targets exact</dt><dd class="known">False</dd></div>
+</dl></section>
+<section><h2>Marginal target bounds</h2><table><caption>Marginal target bounds</caption><thead><tr><th scope="col">Target</th><th scope="col">Known-only lower</th><th scope="col">Known-only upper</th><th scope="col">Full lower</th><th scope="col">Full upper</th><th scope="col">Certified display</th></tr></thead><tbody>
+<tr><td>[0, 2)</td><td>1</td><td>1</td><td>1</td><td>Unbounded</td><td>Unavailable</td></tr>
+<tr><td>[2, 5)</td><td>0</td><td>0</td><td>0</td><td>Unbounded</td><td>Unavailable</td></tr>
+<tr><td>[5, 6)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.00</td></tr>
+</tbody></table></section>
+<section><h2>Target support</h2><table><caption>Target support</caption><thead><tr><th scope="col">Target index</th><th scope="col">Possible sources</th><th scope="col">Forced sources</th><th scope="col">Unknown possible sources</th></tr></thead><tbody>
+<tr><td>0</td><td>[0, 1]</td><td>[0, 1]</td><td>[1]</td></tr>
+<tr><td>1</td><td>[2, 3, 4]</td><td>[2, 3, 4]</td><td>[2, 3, 4]</td></tr>
+<tr><td>2</td><td>[5]</td><td>[5]</td><td>[]</td></tr>
+</tbody></table></section>
+<section><h2>Source coverage</h2><table><caption>Source coverage</caption><thead><tr><th scope="col">Source</th><th scope="col">State</th><th scope="col">Raw mass (JSON)</th><th scope="col">Exact mass</th><th scope="col">Possible target indices</th></tr></thead><tbody>
+<tr><td>[0, 1)</td><td>observed</td><td>&quot;1&quot;</td><td>1</td><td>[0]</td></tr>
+<tr><td>[1, 2)</td><td>absent</td><td>null</td><td>Unavailable</td><td>[0]</td></tr>
+<tr><td>[2, 3)</td><td>null</td><td>null</td><td>Unavailable</td><td>[1]</td></tr>
+<tr><td>[3, 4)</td><td>blank</td><td>&quot; &quot;</td><td>Unavailable</td><td>[1]</td></tr>
+<tr><td>[4, 5)</td><td>invalid</td><td>false</td><td>Unavailable</td><td>[1]</td></tr>
+<tr><td>[5, 6)</td><td>observed</td><td>&quot;0&quot;</td><td>0</td><td>[2]</td></tr>
+</tbody></table></section>
+<p>Full lower is an attainable marginal bound under the nonnegative unknown-mass model; zero lower is never an observed zero. No physical, time, financial or predictive interpretation. Exact JSON is authoritative.</p></main></html>
