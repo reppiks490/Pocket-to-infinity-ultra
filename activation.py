@@ -17,12 +17,63 @@ DENIED = {"evilginx2", "mlfinlab"}
 LIMIT = 1 << 20
 
 
-def parse_entrypoints(rec):
-    try:
-        ep = json.loads(rec.get("entrypoint") or "[]")
-    except (ValueError, TypeError, RecursionError):
+ENTRYPOINT_BYTES = 1024 * 1024
+ENTRYPOINT_NODES = 4096
+ENTRYPOINT_DEPTH = 64
+
+
+def strict_entrypoints(text):
+    """Return object entries, or None for malformed nonempty metadata."""
+    if text is None or text == "":
         return []
-    return ep if isinstance(ep, list) else [ep] if isinstance(ep, dict) else []
+    if not isinstance(text, str):
+        return None
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("duplicate entrypoint key")
+        return obj
+    try:
+        if len(text) > ENTRYPOINT_BYTES or len(text.encode("utf-8")) > ENTRYPOINT_BYTES:
+            return None
+        ep = json.loads(text, object_pairs_hook=unique)
+        # Bound traversal before any inspection and refuse non-scalar strings.
+        # JSON escapes can introduce unpaired surrogates despite valid input bytes.
+        stack = [(ep, 0)]
+        seen = 0
+        while stack:
+            value, depth = stack.pop()
+            seen += 1
+            if seen > ENTRYPOINT_NODES or depth > ENTRYPOINT_DEPTH:
+                return None
+            if isinstance(value, str):
+                value.encode("utf-8")
+            elif isinstance(value, dict):
+                if len(value) * 2 + len(stack) + seen > ENTRYPOINT_NODES:
+                    return None
+                for k, v in value.items():
+                    stack.extend(((k, depth + 1), (v, depth + 1)))
+            elif isinstance(value, list):
+                if len(value) + len(stack) + seen > ENTRYPOINT_NODES:
+                    return None
+                stack.extend((v, depth + 1) for v in value)
+        json.dumps(ep, allow_nan=False)
+    except (ValueError, TypeError, RecursionError):
+        return None
+    if isinstance(ep, dict):
+        return [ep]
+    if isinstance(ep, list) and all(isinstance(item, dict) for item in ep):
+        return ep
+    return None
+
+
+def parse_entrypoints(rec):
+    return strict_entrypoints(rec.get("entrypoint")) or []
+
+
+def entrypoint_admitted(status, text):
+    # Empty means no smoke declaration, not a verified runnable entrypoint.
+    return int(status not in ACTIVE or strict_entrypoints(text) is not None)
 
 
 def blocked(rec):
@@ -106,10 +157,20 @@ def refuse(rec, message):
             "invoke_status": rec.get("invoke_status")}
 
 
+def smoke_flags_valid(extra):
+    return (isinstance(extra, (list, tuple)) and len(extra) <= 2
+            and all(isinstance(s, str) and s in {"--help", "--version", "--verbose", "-v", "--quiet", "-q"}
+                    for s in extra))
+
+
+def smoke_timeout_valid(timeout):
+    return type(timeout) in (int, float) and 0 < timeout <= 900
+
+
 def smoke(act, timeout, extra):
-    if not math.isfinite(timeout) or not 0 < timeout <= 900:
+    if not smoke_timeout_valid(timeout):
         raise ValueError("timeout")
-    if any(s not in {"--help", "--version", "--verbose", "-v", "--quiet", "-q"} for s in extra) or len(extra) > 2:
+    if not smoke_flags_valid(extra):
         return {"exit_code": 3, "refused": True, "reason": "Only reviewed smoke display flags are accepted."}
     unshare = shutil.which("unshare", path="/usr/bin:/bin")
     if not unshare:
