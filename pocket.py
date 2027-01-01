@@ -248,6 +248,11 @@ def strict_bridge_json(data, *, node_budget=None):
         raise Refusal("INVALID_RESPONSE", "Bridge JSON number is nonfinite or loses decimal precision.", 4)
 
     def bounded_integer(raw):
+        # Python int(-0) erases a wire distinction observable by other
+        # JSON consumers. Refuse rather than certify a changed receipt.
+        # Signed decimal zero remains a distinct float and is preserved.
+        if raw=="-0":
+            raise Refusal("INVALID_RESPONSE", "Bridge JSON integer negative zero cannot be preserved.", 4)
         if len(raw)-(raw.startswith("-"))>MAX_BRIDGE_INTEGER_LITERAL_DIGITS:
             raise Refusal("INVALID_RESPONSE", "Bridge JSON integer literal exceeds the digit limit.", 4)
         return int(raw)
