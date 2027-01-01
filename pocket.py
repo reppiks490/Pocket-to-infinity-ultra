@@ -363,11 +363,13 @@ def bound(route, arguments, run, kind=None, expected_idx=None):
         raise Refusal("CATALOG_UNAVAILABLE", "Selected route catalog no longer exists.", 4)
     if catalog_info is not None:
         # Base identity and all conflicting invocation rows come from one
-        # statement snapshot. The fallback ID must still designate this route.
+        # statement snapshot. The fallback ID must still designate this route;
+        # the bridge accepts a name, not the selected numeric ID or kind, so
+        # count exact stored names across all kinds before name-only dispatch.
         matches = route_rows("""SELECT r.idx AS _base_idx,r.kind AS _base_kind,
           (SELECT count(*) FROM records other WHERE other.idx=r.idx) AS _record_count,
-          (SELECT count(*) FROM records other WHERE other.name COLLATE BINARY=r.name
-            AND other.kind COLLATE BINARY IN ('local','remote')) AS _name_count,
+          (SELECT count(*) FROM records other WHERE typeof(other.name)='text'
+            AND other.name COLLATE BINARY=r.name COLLATE BINARY) AS _name_count,
           i.* FROM records r LEFT JOIN
             (SELECT 1 AS _present,* FROM invoke_registry) i
             ON i.idx=r.idx OR i.name COLLATE BINARY=r.name
