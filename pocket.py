@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Pocket ULTRA. Read-only catalog, approved smoke entrypoints and first-party offline calculations."""
 import argparse
+import hashlib
+import heapq
+from itertools import islice
 from collections import Counter
 import json
+import re
 import math
 from pathlib import Path
 import sqlite3
+import stat
 import subprocess
 import sys
 import tempfile
@@ -23,7 +28,19 @@ APP = ROOT / "app"
 ACTIVATED = ROOT / "activated"
 
 
-def rows(sql, args=()):
+def catalog_identity_valid(value):
+    return int(isinstance(value, str) and bool(value.strip())
+               and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value))
+
+
+SEARCH_RESULT_BYTES = 1024 * 1024
+SEARCH_WIRE_BYTES = 2 * 1024 * 1024
+SEARCH_SQLITE_CELL_BYTES = 4 * 1024 * 1024
+SEARCH_VM_INTERVAL = 1000
+SEARCH_VM_CALLBACKS = 50_000
+
+
+def rows(sql, args=(), *, required_tables=(), search_budget=False):
     if not DB.is_file() or DB.resolve() != DB:
         raise Refusal("CATALOG_UNAVAILABLE", "Restore the verified body for registry records. Offline ULTRA tools remain available.", 4)
     with_db = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True, timeout=5)
@@ -31,6 +48,34 @@ def rows(sql, args=()):
     try:
         with_db.execute("PRAGMA trusted_schema=OFF")
         with_db.execute("PRAGMA query_only=ON")
+        if search_budget:
+            with_db.execute("PRAGMA temp_store=MEMORY")
+            with_db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, SEARCH_SQLITE_CELL_BYTES)
+            steps = iter(range(SEARCH_VM_CALLBACKS))
+            with_db.set_progress_handler(lambda: next(steps, None) is None, SEARCH_VM_INTERVAL)
+        if required_tables:
+            with_db.execute("BEGIN")
+            kinds = dict(with_db.execute("SELECT name,type FROM pragma_table_list WHERE schema='main'"))
+            if any(kinds.get(table) != "table" for table in required_tables):
+                raise sqlite3.DatabaseError("Required ordinary table missing")
+            if search_budget:
+                for table,needed in (("records",{"idx","kind","name","description","origin","url","status"}),("invoke_registry",{"idx","kind","name","invoke_status","installed_path","blocker"}),("ref_install",{"idx","class","installed_status"})):
+                    ordinary={row[1] for row in with_db.execute(f"PRAGMA main.table_xinfo({table})") if row[6]==0}
+                    if not needed<=ordinary:
+                        raise sqlite3.DatabaseError("Required ordinary search evidence columns missing")
+        with_db.create_function("pocket_identity_valid", 1, catalog_identity_valid, deterministic=True)
+        if search_budget:
+            result = []
+            size = 0
+            for raw in with_db.execute(sql, args):
+                row = dict(raw)
+                size += sum(len(v.encode("utf-8")) if isinstance(v, str)
+                            else len(v) if isinstance(v, bytes) else 32
+                            for v in row.values())
+                if size > SEARCH_RESULT_BYTES:
+                    raise sqlite3.DatabaseError("Search candidate byte budget exceeded")
+                result.append(row)
+            return result
         return [dict(r) for r in with_db.execute(sql, args)]
     finally:
         with_db.close()
@@ -113,31 +158,282 @@ def inventory():
     return result
 
 
-def local_rows(query="", kind=None):
+def local_rows(query="", kind=None, *, limit=None):
+    if limit is not None and (type(limit) is not int or not 1<=limit<=500):
+        raise Refusal("INVALID_LIMIT","Use a limit of 1 to 500.")
     if kind not in (None, "local"):
         return []
-    words = query.casefold().split()
-    matches = []
-    for t in core.manifest()["tools"]:
-        if all(w in (t["id"] + " " + t["title"]).casefold() for w in words):
-            matches.append({"name": t["id"], "kind": "local", "description": t["title"],
-                            "origin": "ultra_offline", "permission": "local_compute"})
-    return matches
+    folded = query.casefold()
+    # Repetition cannot change conjunction eligibility or token tiers.
+    # Preserve the full folded phrase for the existing exact/prefix rules.
+    words = list(dict.fromkeys(folded.split()))
+    manifest=core.manifest();tools=manifest.get("tools") if type(manifest) is dict else None
+    # The manifest file-pin digest does not authenticate titles/descriptor
+    # labels. Validate shape and bind the exact discovery projection separately.
+    try:
+        if type(tools) is not list or len(tools)>10_000:raise ValueError()
+        descriptors=[];seen=set();size=0
+        for t in tools:
+            if type(t) is not dict:raise ValueError()
+            ident,title=t.get("id"),t.get("title")
+            if (type(ident) is not str or len(ident)>4096 or re.fullmatch(r"ultra\.[A-Za-z0-9_.-]+",ident) is None
+                    or ident in seen or type(title) is not str or not title.strip() or len(title)>4096
+                    or any(ord(c)<32 or 127<=ord(c)<=159 for c in title)):
+                raise ValueError()
+            size+=len(ident.encode("utf-8"))+len(title.encode("utf-8"))
+            if size>2*1024*1024:raise ValueError()
+            seen.add(ident);descriptors.append({"id":ident,"title":title})
+        snapshot=hashlib.sha256(json.dumps(sorted(descriptors,key=lambda t:t["id"]),sort_keys=True,separators=(",",":"),ensure_ascii=True).encode("ascii")).hexdigest()
+        source=manifest.get("digest")
+        source=source if type(source) is str and re.fullmatch(r"[a-f0-9]{64}",source) else None
+    except (ValueError,TypeError,UnicodeError):
+        raise Refusal("COMPONENT_INVALID","Offline discovery descriptor inventory is malformed or oversized.",4) from None
+    def ranked():
+        for t in descriptors:
+            ident=t["id"].casefold()
+            title=t["title"].casefold()
+            haystack=ident+" "+title
+            if all(w in haystack for w in words):
+                if t["id"]==query:rank=0
+                elif ident==folded:rank=1
+                elif ident.startswith(folded):rank=2
+                elif folded in ident:rank=3
+                elif all(w in ident for w in words):rank=4
+                elif any(w in ident for w in words):rank=5
+                else:rank=6
+                yield rank,t,ident,title
+    # Validate and hash the ENTIRE descriptor inventory above; bound only
+    # ranked candidates and expensive result dictionaries. Blank browsing
+    # preserves manifest order; all other ranks keep exact tie ordering.
+    key=lambda item:(item[0],item[1]["id"])
+    if words:
+        selected=sorted(ranked(),key=key) if limit is None else heapq.nsmallest(limit,ranked(),key=key)
+    else:
+        selected=ranked() if limit is None else islice(ranked(),limit)
+    return [{"name":t["id"],"kind":"local","description":t["title"],
+             "origin":"ultra_offline","permission":"local_compute",
+             "discovery_matched_fields":[k for k,value in (("name",ident),("description",title)) if words and any(w in value for w in words)],
+             "local_discovery_rank":rank if words else None,
+             "local_discovery_basis":("exact_descriptor_id","casefold_exact_descriptor_id","descriptor_id_prefix","descriptor_id_infix","all_id_tokens","mixed_id_title_tokens","title_only_tokens")[rank] if words else "browse",
+             "descriptor_snapshot_sha256":snapshot,"source_file_manifest_sha256":source,
+             "selection_authority_verified":False,"runtime_verified":False}
+            for rank,t,ident,title in selected]
+
+
+def search_output(selected):
+    """Bound the selected combined JSON array, including ASCII escaping."""
+    wire_bytes=2
+    for index,row in enumerate(selected):
+        wire_bytes+=len(json.dumps(row,ensure_ascii=True,allow_nan=False))+(2 if index else 0)
+        if wire_bytes>SEARCH_WIRE_BYTES:
+            raise Refusal("CATALOG_QUERY_FAILED","Combined search result exceeds JSON output budget.",4)
+    if wire_bytes>SEARCH_WIRE_BYTES:
+        raise Refusal("CATALOG_QUERY_FAILED","Combined search result exceeds JSON output budget.",4)
+    return output(selected)
+
+
+def validate_search_input(a):
+    if type(a.limit) is not int or not 1 <= a.limit <= 500:
+        raise Refusal("INVALID_LIMIT", "Use a limit of 1 to 500.")
+    if not isinstance(a.query, str) or "\x00" in a.query or len(a.query) > 4096:
+        raise Refusal("INPUT_INVALID", "Search query must be UTF-8 text of at most 4096 bytes without NUL.")
+    try:
+        query_size = len(a.query.encode("utf-8"))
+    except UnicodeError:
+        raise Refusal("INPUT_INVALID", "Search query must be valid UTF-8 text.") from None
+    if query_size > 4096:
+        raise Refusal("INPUT_INVALID", "Search query exceeds 4096 UTF-8 bytes.")
+    # An explicit filter is never coerced into a broader unfiltered query.
+    if a.kind is not None:
+        if type(a.kind) is not str or len(a.kind)>4096 or not catalog_identity_valid(a.kind):
+            raise Refusal("INPUT_INVALID", "Search kind must be bounded nonblank UTF-8 text without controls.")
+        try:
+            if len(a.kind.encode("utf-8"))>4096:
+                raise ValueError("kind byte limit")
+        except (ValueError, UnicodeError):
+            raise Refusal("INPUT_INVALID", "Search kind must be bounded valid UTF-8 text.") from None
 
 
 def registry_search(a):
-    q = "%" + a.query + "%"
-    sql = """SELECT r.idx,r.kind,r.name,r.description,r.origin,r.url,r.status,
-             f.class AS ref_class,f.installed_status,i.invoke_status,i.installed_path,i.blocker
-             FROM records r LEFT JOIN ref_install f ON f.idx=r.idx
-             LEFT JOIN invoke_registry i ON i.idx=r.idx
-             WHERE (r.name LIKE ? OR r.description LIKE ? OR r.origin LIKE ?)"""
-    args = [q, q, q]
-    if a.kind:
-        sql += " AND r.kind=?"
+    validate_search_input(a)
+    # Search terms are literal text, not SQL LIKE patterns.
+    q = "%" + a.query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+    prefix = q[1:]
+    # Rank distinct valid IDs, then inspect every matching identity for
+    # those IDs. Conflicts may explain a hit but cannot supply a chosen
+    # identity or multiply results. Count equal INTEGER/REAL rows before
+    # admitting only singleton INTEGER metadata; keep the selected integer ID.
+    sql = """WITH selected AS (
+                 SELECT r.idx,min(CASE WHEN typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name COLLATE BINARY=? THEN 0
+                             WHEN typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name COLLATE NOCASE=?
+                               AND length(CAST(r.name AS BLOB))=length(CAST(? AS BLOB)) THEN 1
+                             ELSE (CASE WHEN typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name LIKE ? ESCAPE char(92) THEN 2
+                                        WHEN typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name LIKE ? ESCAPE char(92) THEN 5
+                                        WHEN (typeof(r.description)='text' AND instr(r.description,char(0))=0 AND r.description LIKE ? ESCAPE char(92))
+                                          OR (typeof(r.origin)='text' AND instr(r.origin,char(0))=0 AND r.origin LIKE ? ESCAPE char(92)) THEN 8
+                                        WHEN (typeof(r.description)='text' AND instr(r.description,char(0))=0 AND r.description LIKE ? ESCAPE char(92))
+                                          OR (typeof(r.origin)='text' AND instr(r.origin,char(0))=0 AND r.origin LIKE ? ESCAPE char(92)) THEN 11
+                                        ELSE 14 END)
+                               + (CASE WHEN r.kind COLLATE BINARY='local' THEN 0
+                                       WHEN r.kind COLLATE BINARY='remote' THEN 1 ELSE 2 END) END) AS rank
+                 FROM records r
+                 WHERE typeof(r.idx)='integer' AND r.idx>=0
+                 AND ((typeof(r.name)='text' AND instr(r.name,char(0))=0 AND r.name LIKE ? ESCAPE char(92))
+                      OR (typeof(r.description)='text' AND instr(r.description,char(0))=0 AND r.description LIKE ? ESCAPE char(92))
+                      OR (typeof(r.origin)='text' AND instr(r.origin,char(0))=0 AND r.origin LIKE ? ESCAPE char(92)))"""
+    literal=q[1:-1]
+    args = [a.query, a.query, a.query, prefix, q, literal, literal, prefix, prefix, q, q, q]
+    if a.kind is not None:
+        sql += " AND typeof(r.kind)='text' AND r.kind COLLATE BINARY=?"
         args.append(a.kind)
-    sql += " ORDER BY CASE WHEN r.name=? THEN 0 WHEN r.kind='local' THEN 1 WHEN r.kind='remote' THEN 2 ELSE 3 END,r.idx LIMIT ?"
-    return rows(sql, [*args, a.query, a.limit])
+    sql += """ GROUP BY r.idx ORDER BY rank,r.idx LIMIT ?
+             ), r AS (
+                 SELECT idx,count(*) n,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(pocket_identity_valid(kind) AND pocket_identity_valid(name)) END AS valid,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(kind) END AS kind,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(name) END AS name,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(description) END AS description,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(origin) END AS origin,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(url) END AS url,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(status) END AS status
+                 FROM records WHERE typeof(idx) IN ('integer','real') AND idx>=0
+                   AND idx IN (SELECT idx FROM selected) GROUP BY idx
+             ), f AS (
+                 SELECT idx,count(*) n,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(class) END AS ref_class,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(installed_status) END AS installed_status
+                 FROM ref_install WHERE typeof(idx) IN ('integer','real') AND idx>=0
+                   AND idx IN (SELECT idx FROM selected WHERE typeof(idx)='integer' AND idx>=0) GROUP BY idx
+             ), i AS (
+                 SELECT idx,count(*) n,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(kind) END AS kind,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(name) END AS name,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(invoke_status) END AS invoke_status,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(installed_path) END AS installed_path,
+                        CASE WHEN count(*)=1 AND min(typeof(idx))='integer' THEN max(blocker) END AS blocker
+                 FROM invoke_registry WHERE typeof(idx) IN ('integer','real') AND idx>=0
+                   AND idx IN (SELECT idx FROM selected WHERE typeof(idx)='integer' AND idx>=0) GROUP BY idx
+             ), selected_names AS (
+                 SELECT DISTINCT CAST(name AS BLOB) AS key FROM r WHERE valid=1
+             ), rn AS (
+                 SELECT CAST(name AS BLOB) AS key,count(*) AS n FROM records
+                 WHERE typeof(name)='text' AND CAST(name AS BLOB) IN (SELECT key FROM selected_names)
+                 GROUP BY CAST(name AS BLOB)
+             ), iname AS (
+                 SELECT CAST(name AS BLOB) AS key,count(*) AS n FROM invoke_registry
+                 WHERE typeof(name)='text' AND CAST(name AS BLOB) IN (SELECT key FROM selected_names)
+                 GROUP BY CAST(name AS BLOB)
+             )
+             SELECT s.idx,CASE WHEN r.valid=1 THEN printf('%d,%d',rn.n,coalesce(iname.n,0)) ELSE '' END AS name_counts,
+                    CASE WHEN r.valid=1 THEN s.rank END AS discovery_rank,CASE WHEN r.valid=1 THEN r.kind END AS kind,CASE WHEN r.valid=1 THEN r.name END AS name,CASE WHEN r.valid=1 THEN r.description END AS description,CASE WHEN r.valid=1 THEN r.origin END AS origin,CASE WHEN r.valid=1 THEN r.url END AS url,CASE WHEN r.valid=1 THEN r.status END AS status,
+                    CASE WHEN r.valid=1 THEN f.ref_class END AS ref_class,
+                    CASE WHEN r.valid=1 THEN f.installed_status END AS installed_status,
+                    CASE WHEN r.valid=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN i.invoke_status END AS invoke_status,
+                    CASE WHEN r.valid=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN i.installed_path END AS installed_path,
+                    CASE WHEN r.valid=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN i.blocker END AS blocker,
+                    CASE WHEN r.n=1 AND i.n=1 THEN CASE WHEN r.valid=1 AND i.n=1 AND typeof(r.kind)='text' AND typeof(r.name)='text' AND typeof(i.kind)='text' AND typeof(i.name)='text' AND i.kind COLLATE BINARY=r.kind COLLATE BINARY AND i.name COLLATE BINARY=r.name COLLATE BINARY THEN 1 ELSE 0 END END AS invoke_identity_match,
+                    r.valid AS record_identity_valid,r.n AS record_match_count,coalesce(f.n,0) AS ref_match_count,coalesce(i.n,0) AS invoke_match_count
+             FROM selected s JOIN r ON r.idx=s.idx
+             LEFT JOIN f ON f.idx=r.idx LEFT JOIN i ON i.idx=r.idx
+             LEFT JOIN rn ON rn.key=CAST(r.name AS BLOB) LEFT JOIN iname ON iname.key=CAST(r.name AS BLOB)
+             ORDER BY s.rank,s.idx"""
+    try:
+        result = rows(sql, [*args, a.limit], required_tables=("records", "invoke_registry", "ref_install"), search_budget=True)
+    except (sqlite3.Error, UnicodeError):
+        # A malformed TEXT value or failed query cannot establish a clean
+        # discovery result. Do not echo catalog bytes or partial results.
+        raise Refusal("CATALOG_QUERY_FAILED", "Registry search could not read consistent text results.", 4) from None
+    # SQLite storage classes are not guaranteed by a declared TEXT affinity.
+    # Preserve the result ID while masking malformed metadata instead of
+    # emitting binary values or breaking the JSON discovery response.
+    # SQLite LIKE is ASCII-folded literal matching after escaping. The
+    # exact same singleton row values are available here; no extra SQL
+    # projection columns or enlarged raw row budget.
+    query_pattern=re.compile(re.escape(a.query),re.ASCII|re.IGNORECASE) if a.query else None
+    wire_bytes = 2  # JSON array braces; count final escaped rows and separators.
+    for index, row in enumerate(result):
+        invalid = []
+        nul_fields = []
+        for key in ("description", "origin", "url", "status", "ref_class",
+                    "installed_status", "invoke_status", "installed_path", "blocker"):
+            if row[key] is not None and not isinstance(row[key], str):
+                row[key] = None
+                invalid.append(key)
+            elif isinstance(row[key], str) and "\x00" in row[key]:
+                row[key] = None
+                nul_fields.append(key)
+        rank=row["discovery_rank"]
+        if rank is None:
+            basis="unverified_identity"
+        elif not a.query:
+            basis="browse"
+        elif rank==0:
+            basis="exact_name"
+        elif rank==1:
+            basis="ascii_casefold_exact_name"
+        elif rank<=4:
+            basis="literal_name_prefix"
+        elif rank<=7:
+            basis="literal_name_infix"
+        else:
+            basis="literal_metadata_only"
+        row["discovery_match_basis"]=basis
+        row["discovery_metadata_basis"]=(None if basis!="literal_metadata_only" else
+                                         "exact" if rank<=10 else "prefix" if rank<=13 else "infix")
+        row["discovery_matched_fields"]=None if rank is None else [key for key in ("name","description","origin") if query_pattern is not None and type(row[key]) is str and query_pattern.search(row[key]) is not None]
+        # Explain the existing run_ref selector grammar separately from
+        # literal relevance. Global exact-name counts include rows outside
+        # the search filter and are not a successful binding or permission.
+        name=row["name"]
+        counts=row.pop("name_counts")
+        if row["record_identity_valid"]==1:
+            record_count,invoke_count=map(int,counts.split(","))
+        else:
+            record_count=invoke_count=None
+        row["name_record_match_count"]=record_count
+        row["name_invoke_match_count"]=invoke_count
+        row["numeric_id_grammar"]="within_limit" if row["idx"]<10**18 else "above_limit"
+        selector=None
+        if row["record_identity_valid"]==1:
+            if len(name)>4096 or len(name.encode("utf-8"))>4096:
+                selector="name_input_rejected"
+            elif name.startswith("ultra."):
+                # This literal passes text grammar but is reserved by the
+                # CLI's case-sensitive offline dispatch boundary.
+                selector="offline_namespace_reserved"
+            elif name.isdecimal():
+                selector=("decimal_rejected" if not name.isascii() or len(name)>18 else
+                          "numeric_same_id" if int(name)==row["idx"] else "numeric_other_id")
+            else:
+                selector="literal_shape_only"
+        row["name_selector_grammar"]=selector
+        # Separate literal lookup structure from the search score, and
+        # distinguish a unique name from a matching invocation identity.
+        # None of these labels authenticates a route or grants permission.
+        if selector is None:
+            evidence="unverified_identity"
+        elif selector!="literal_shape_only":
+            evidence="nonliteral_selector_grammar"
+        elif record_count!=1:
+            evidence="ambiguous_record_name"
+        elif invoke_count>1:
+            evidence="ambiguous_invocation_name"
+        elif row["invoke_match_count"] and row["invoke_identity_match"]!=1:
+            evidence="conflicting_invocation_identity"
+        elif not invoke_count:
+            evidence="no_exact_invocation_observed"
+        elif row["invoke_identity_match"]!=1:
+            evidence="unverified_exact_invocation_identity"
+        else:
+            evidence="one_matching_stored_invocation_identity"
+        row["literal_selection_evidence"]=evidence
+        row["selection_authority_verified"]=False
+        row["nontext_metadata_fields"] = invalid
+        row["nul_metadata_fields"] = nul_fields
+        wire_bytes += len(json.dumps(row, ensure_ascii=True, allow_nan=False)) + (2 if index else 0)
+        if wire_bytes > SEARCH_WIRE_BYTES:
+            raise Refusal("CATALOG_QUERY_FAILED", "Registry search result exceeds JSON output budget.", 4)
+    return result
 
 
 def run_ref(a):
@@ -260,18 +556,39 @@ def main():
             return output(rows("SELECT * FROM records WHERE idx=?", (int(a.name),)))
         return output(rows("SELECT * FROM records WHERE name=?", (a.name,)))
     if a.cmd == "search":
-        legacy = registry_search(a) if DB.is_file() else []
-        found = local_rows(a.query, a.kind)
-        if legacy and not a.query.startswith("ultra."):
-            return output((legacy + found)[:a.limit])
-        return output((found + legacy)[:a.limit])
+        validate_search_input(a)
+        # Missing is an expected offline installation; a nonregular or
+        # unreadable catalog is not evidence of absence.
+        try:
+            catalog_info=DB.lstat()
+        except FileNotFoundError:
+            catalog_info=None
+        except OSError:
+            raise Refusal("CATALOG_UNAVAILABLE","Catalog path is unavailable.",4) from None
+        if catalog_info is not None and not stat.S_ISREG(catalog_info.st_mode):
+            raise Refusal("CATALOG_UNAVAILABLE","Catalog path is not a regular file.",4)
+        legacy = registry_search(a) if catalog_info is not None else []
+        found = local_rows(a.query, a.kind, limit=a.limit)
+        if not legacy or a.query.casefold().startswith("ultra."):
+            return search_output((found + legacy)[:a.limit])
+        if not a.query.strip():
+            return search_output((legacy + found)[:a.limit])
+        # Preserve each surface's deterministic ordering and legacy-name
+        # preference, but do not let metadata-only or unverified catalog
+        # candidates starve a direct first-party descriptor-name hit.
+        legacy_name=[row for row in legacy if type(row.get("discovery_rank")) is int and row["discovery_rank"]<=7]
+        legacy_other=[row for row in legacy if not (type(row.get("discovery_rank")) is int and row["discovery_rank"]<=7)]
+        words=list(dict.fromkeys(a.query.casefold().split()))
+        local_name=[row for row in found if all(w in row["name"].casefold() for w in words)]
+        local_other=[row for row in found if not all(w in row["name"].casefold() for w in words)]
+        return search_output((legacy_name+local_name+legacy_other+local_other)[:a.limit])
     if a.cmd == "routes":
         if a.query.startswith("ultra.") or not (APP / "MCPLaunch.py").is_file():
-            return output(local_rows(a.query)[:a.limit])
+            return output(local_rows(a.query, limit=a.limit))
         return output(mcp_call("pocket_execution_routes", {"query": a.query, "limit": a.limit}))
     if a.cmd == "routes-list":
         if not DB.is_file() or a.kind == "local":
-            return output(local_rows(kind=a.kind)[:a.limit] if not a.invocable or core.node_runtime() else [])
+            return output(local_rows(kind=a.kind, limit=a.limit) if not a.invocable or core.node_runtime() else [])
         sql = "SELECT idx,kind,name,invoke_status,installed_path,blocker FROM invoke_registry WHERE 1=1"
         args = []
         if a.invocable:
