@@ -25,6 +25,7 @@ CATALOG_MAX_CATEGORY_COUNT = 4096
 CATALOG_MAX_CATEGORY_PAYLOAD_BYTES = 1024 * 1024
 CATALOG_MAX_INVOCATION_ROWS = 100_000
 CATALOG_MAX_INVOCATION_PAYLOAD_BYTES = 32 * 1024 * 1024
+CATALOG_MAX_IDENTITY_WORK_BYTES = 64 * 1024 * 1024
 
 
 def catalog_identity_valid(value):
@@ -122,6 +123,18 @@ def catalog_counts_and_refs():
         if ("kind" not in record_columns or not required_invocation<=invoke_columns or
                 ("blocker" in invocation_schema and "blocker" not in invoke_columns)):
             raise ValueError("Required ordinary catalog fields missing")
+        # The identity UDFs and join also consume record names and invocation
+        # kinds not included in the output projection. Bound their aggregate
+        # stored byte input before invoking Python or materializing references.
+        # This is not a SQLite scan-time or total process-memory bound.
+        identity_bytes=0
+        for table,columns in (("records",record_columns),("invoke_registry",invoke_columns)):
+            if {"idx","kind","name"}<=columns:
+                identity_bytes+=db.execute(
+                    f"SELECT coalesce(sum(coalesce(length(CAST(kind AS BLOB)),0)+"
+                    f"coalesce(length(CAST(name AS BLOB)),0)),0) FROM {table}").fetchone()[0]
+                if identity_bytes>CATALOG_MAX_IDENTITY_WORK_BYTES:
+                    raise ValueError("Catalog identity payload budget exceeded")
         # Bound the distinct taxonomy projection before converting stored
         # labels to Python dict keys. Repeated record rows charge their label
         # once. This bounds output structure, not SQLite grouping work.
