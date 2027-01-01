@@ -1,0 +1,3 @@
+# Typed abstract count-label CSV
+16 fixed ordered columns, canonical JSON data cells, CRLF records and escaped Unicode. Fifteen metadata/state summary rows followed by one declared category row each; maximum 79 data rows. Distinguishes independent integer range, complete partition-constrained range, unavailable label and impossible observed label. Does not infer actual or absent counts. 4096 encoded characters per cell; oversized values refuse. Reader checks shape/canonical types, not numeric meaning or authenticity. Synthetic non-sensitive categories only, no spreadsheet formula execution.
+Run `python3 -B count_csv.py < example.json > result.csv`; tests `python3 -B -m unittest -v`.
