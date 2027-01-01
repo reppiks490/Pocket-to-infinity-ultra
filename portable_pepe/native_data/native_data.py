@@ -1,9 +1,11 @@
-"""Eighty-four local, fixed productivity and arithmetic operations. No network or subprocess.
+"""Eighty-six local, fixed productivity and arithmetic operations. No network or subprocess.
 MCP stdio for authorized local clients; no capability installation or host access grants.
 """
 import argparse, base64, hashlib, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "pair_units.py": "ebb91daca6398d2748a7aabb7df6f28976de344d6135ebdabb12e985b03040a4",
+ "unit_coverage.py": "dd9a14e7188488ed21c6034a0943d8782f8ec028bdc2ff384474daeddc8dfe93",
  "roadmap_observation.py": "bdaca2cf7c902d1601dafd4c8abea093085a4745c38ddd54c399de84bd315979",
  "roadmap_csv.py": "97bd419493ab8f5943647d84634e371915c40cfd1204a1fd791f4338fb66a034",
  "study_admission.py": "dd6d868df9968be2e4c0155089565efda4ffca70cd400d244f597cc567c37f6b",
@@ -98,6 +100,8 @@ def verify_sources():
    raise ValueError("Reviewed source mismatch")
 verify_sources()
 sys.path.insert(0,str(HERE))
+from pair_units import compare as unit_compare
+from unit_coverage import inspect_pairs as unit_inspect
 from roadmap_observation import observe as roadmap_observe
 from roadmap_csv import export_csv as roadmap_csv_export, verify_csv as roadmap_csv_verify
 from study_admission import inspect_runs as admission_inspect
@@ -181,6 +185,8 @@ from direct_adapters import rational_influence as rational_inf_eval, capacity_wo
 def bounded_coverage_result(r):
  if len(emit(r).encode("utf8"))>524288:raise ValueError("Coverage result exceeds 512 KiB encoded JSON bound")
  return r
+def study_unit_compare(a):return bounded_coverage_result(unit_compare(a))
+def study_unit_coverage(a):return bounded_coverage_result(unit_inspect(a))
 def study_roadmap_observation(a):return bounded_coverage_result(roadmap_observe(a))
 def study_roadmap_csv(a):
  out=roadmap_csv_export(a);raw=out.encode("utf8")
@@ -426,6 +432,8 @@ OPS={
  "data.paired_run_admission_csv":(study_admission_csv,"Generate an inert exact typed CSV of the paired-run admission diagnostic, with content hashes only and a bounded result.",study_obj({"before":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"value":{}},("value",)),0,500),"after":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"value":{}},("value",)),0,500)})),
  "study.roadmap_observation":(study_roadmap_observation,"Compare caller-reported effort to a bounded date-only model, preserve absent, null, invalid, zero and positive values; not an actual schedule or owner identity.",study_obj({"plan":study_plan_schema,"observations":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,24}$"},"reported_days":{}},("reported_days",)),0,40)})),
  "data.roadmap_observation_csv":(study_roadmap_csv,"Export an inert typed CSV summary of caller-reported roadmap effort, explicit unknowns and exact digest.",study_obj({"plan":study_plan_schema,"observations":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,24}$"},"reported_days":{}},("reported_days",)),0,40)})),
+ "science.paired_ordinary_unit_compare":(study_unit_compare,"Compare two explicit ordinary compatible quantities using exact rational conversion and signed delta; separate absolute and difference temperatures, display eligibility only.",study_obj({"dimension":{"type":"string","enum":["length","mass","duration","temperature_absolute","temperature_difference"]},"before":study_obj({"value":{"type":"string","maxLength":48},"unit":{"type":"string","maxLength":16}}),"after":study_obj({"value":{"type":"string","maxLength":48},"unit":{"type":"string","maxLength":16}})})),
+ "science.paired_unit_coverage":(study_unit_coverage,"Diagnose bounded explicit ordinary paired quantity coverage and exact comparable deltas; retain incomplete, invalid, exact-only and display-eligible pairs.",study_obj({"dimension":{"type":"string","enum":["length","mass","duration","temperature_absolute","temperature_difference"]},"pairs":array(study_obj({"id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},"before":{},"after":{}},("before","after")),0,500)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -458,7 +466,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"21.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"22.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
