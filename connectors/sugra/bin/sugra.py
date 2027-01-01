@@ -231,8 +231,22 @@ def fetch(path, auth):
             # response negotiation or turn the read into a framed/ranged request.
             # Examine both urllib header stores before their merge can hide
             # duplicate declarations.
+            stores=(req.headers,req.unredirected_hdrs)
+            # Bound broker-added metadata before repeatedly inspecting header
+            # labels. Never echo values or attempt to repair invalid metadata.
+            if any(type(mapping) is not dict for mapping in stores) or sum(map(len,stores))>128:
+                raise ValueError("header shape")
+            total=0
+            for mapping in stores:
+                for key,value in mapping.items():
+                    if type(key) is not str or type(value) is not str or len(key)>256 or len(value)>65536:
+                        raise ValueError("header shape")
+                    if not re.fullmatch(r"[A-Za-z0-9!#$%&'*+.^_`|~-]+",key) or any(not (32<=ord(c)<127 or c=="\t") for c in value):
+                        raise ValueError("header text")
+                    total+=len(key)+len(value)
+                    if total>65536:raise ValueError("header budget")
             def values(name):
-                return [value for mapping in (req.headers, req.unredirected_hdrs)
+                return [value for mapping in stores
                         for key, value in mapping.items() if key.casefold() == name]
             def exact_value(name, expected):
                 found = values(name)
