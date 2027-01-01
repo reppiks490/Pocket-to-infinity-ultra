@@ -344,8 +344,32 @@ def check_files(directory, name, root, limit, pin=None, require_complete=False, 
             # following or certifying symlinks or directory metadata.
             def walk_error(error):
                 raise error
+            # Record each ordinary directory BEFORE its listing (root here,
+            # descendants when observed in their parent's listing). A new
+            # unlisted member after enumeration changes directory identity.
+            # Use the existing disk-backed ledger, not an unbounded heap.
+            db.execute("CREATE TABLE dirs(path TEXT PRIMARY KEY, identity TEXT) WITHOUT ROWID")
+            def remember_dir(item):
+                info=item.lstat()
+                require(stat.S_ISDIR(info.st_mode) and item.resolve(strict=True)==item,
+                        "ordinary staged directory required")
+                db.execute("INSERT INTO dirs VALUES (?,?)", (str(item.relative_to(root)),identity(info)))
+            remember_dir(root)
+            dir_count=1;visited=0
             total = 0
-            for directory_path, _, filenames in os.walk(root, followlinks=False, onerror=walk_error):
+            for directory_path, dirnames, filenames in os.walk(root, followlinks=False, onerror=walk_error):
+                current=Path(directory_path)
+                expected=db.execute("SELECT identity FROM dirs WHERE path=?",(str(current.relative_to(root)),)).fetchone()
+                require(expected is not None and identity(current.lstat())==expected[0],"staged directory changed during coverage walk")
+                children=[]
+                for dirname in dirnames:
+                    item=current/dirname
+                    if stat.S_ISLNK(item.lstat().st_mode):continue
+                    dir_count+=1
+                    require(dir_count<=1+128*limit,"complete directory check exceeds member depth budget")
+                    remember_dir(item);children.append(dirname)
+                dirnames[:]=children
+                visited+=1
                 for filename in filenames:
                     item = Path(directory_path) / filename
                     mode = item.lstat().st_mode
@@ -357,7 +381,7 @@ def check_files(directory, name, root, limit, pin=None, require_complete=False, 
                     require(db.execute("SELECT 1 FROM seen WHERE path=?",
                                       (str(item.relative_to(root)),)).fetchone() is not None,
                             "unlisted regular file")
-            require(total == checks, "file manifest coverage mismatch")
+            require(total == checks and visited==dir_count, "file manifest coverage mismatch")
             result.update(regular_file_paths=total, complete_regular_files=True)
         # Revalidate each previously measured path after all reads. Hardlink
         # hash caching is safe only while the measured inode identity remains
@@ -366,6 +390,11 @@ def check_files(directory, name, root, limit, pin=None, require_complete=False, 
             item = root / member
             require(item.resolve(strict=True) == item and identity(item.lstat()) == key,
                     "file changed after readback")
+        if require_complete:
+            for member,key in db.execute("SELECT path,identity FROM dirs"):
+                item=root/member
+                require(item.resolve(strict=True)==item and identity(item.lstat())==key,
+                        "staged directory changed after coverage walk")
     return result
 
 
