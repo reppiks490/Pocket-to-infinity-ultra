@@ -344,6 +344,10 @@ def registry_search(a):
         if row["record_identity_valid"]==1:
             if len(name)>4096 or len(name.encode("utf-8"))>4096:
                 selector="name_input_rejected"
+            elif name.startswith("ultra."):
+                # This literal passes text grammar but is reserved by the
+                # CLI's case-sensitive offline dispatch boundary.
+                selector="offline_namespace_reserved"
             elif name.isdecimal():
                 selector=("decimal_rejected" if not name.isascii() or len(name)>18 else
                           "numeric_same_id" if int(name)==row["idx"] else "numeric_other_id")
@@ -482,7 +486,7 @@ def main():
         validate_search_input(a)
         legacy = registry_search(a) if DB.is_file() else []
         found = local_rows(a.query, a.kind)
-        if legacy and not a.query.startswith("ultra."):
+        if legacy and not a.query.casefold().startswith("ultra."):
             return output((legacy + found)[:a.limit])
         return output((found + legacy)[:a.limit])
     if a.cmd == "routes":
