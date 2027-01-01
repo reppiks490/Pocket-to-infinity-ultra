@@ -1,7 +1,7 @@
 from html.parser import HTMLParser
 import json,unittest
 from pathlib import Path
-from render_score import render
+from render_score import render,range_svg
 class Parser(HTMLParser):
     def __init__(self):super().__init__();self.table=None;self.row=None;self.cell=None;self.tables={};self.tags=[];self.heading=[]
     def handle_starttag(self,t,a):
@@ -28,6 +28,11 @@ class Tests(unittest.TestCase):
         a={"items":[{"id":f"i{i:03}","maximum":10,"weight":i+1} for i in range(500)],"observations":[{"id":f"i{i:03}","earned":"<example>雪"} for i in range(500)],"threshold_percent":"70","places":2,"mode":"half_even"}
         p=parse(a);self.assertEqual(len(p.tables["items"]),501);self.assertIn('json:"<example>\\u96ea"',p.tables["items"][1]);self.assertNotIn("example",p.tags)
         a["items"].reverse();a["observations"].reverse();self.assertEqual(render(a),render({"items":list(reversed(a["items"])),"observations":list(reversed(a["observations"])),"threshold_percent":"70","places":2,"mode":"half_even"}))
+    def test_point_interval_marker(self):
+        for percent,x in (("0","50"),("25","275"),("100","950"),("100/3","350")):
+            h=range_svg({"lower_percent":percent,"upper_percent":percent},"25")
+            self.assertIn('<circle cx="'+x+'" cy="32" r="5"',h)
+        self.assertNotIn("<circle",range_svg({"lower_percent":"25","upper_percent":"50"},"25"))
     def test_refusals(self):
         for a in ({},{"items":[],"observations":[],"threshold_percent":"101","places":2,"mode":"half_even"}):
             with self.assertRaises(ValueError):render(a)
