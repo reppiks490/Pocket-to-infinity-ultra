@@ -203,6 +203,9 @@ def bridge_protocol_label(value):
         return False
 
 
+MAX_BRIDGE_FRAMES = 4096
+
+
 def mcp_call(tool, arguments):
     # A tools/call envelope has a named tool and an argument object.
     if (type(tool) is not str or not tool.strip() or len(tool)>4096
@@ -240,13 +243,16 @@ def mcp_call(tool, arguments):
     initialized = False
     # Physical frames are LF-delimited, optionally CRLF. Keep the existing
     # final EOF frame compatibility, but never treat a bare CR as a delimiter.
+    frame_count = p.stdout.count(b"\n") + bool(p.stdout and not p.stdout.endswith(b"\n"))
+    if frame_count > MAX_BRIDGE_FRAMES:
+        raise Refusal("OUTPUT_LIMIT", "Pocket bridge output exceeds the frame limit.", 4)
     lines = p.stdout.split(b"\n")
     for index, line in enumerate(lines):
         if index < len(lines)-1 and line.endswith(b"\r"):
             line = line[:-1]
         if b"\r" in line:
             raise Refusal("INVALID_RESPONSE", "Bridge stdout had an invalid physical frame boundary.", 4)
-        if not line.strip():
+        if not line.strip(b" \t"):
             continue
         try:
             msg = strict_bridge_json(line)
