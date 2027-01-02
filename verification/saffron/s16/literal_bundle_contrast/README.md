@@ -1,0 +1,1 @@
+Reproduce fixed contrast pairs via node contrast.mjs. Actual JavaScript isolate computed same expression; node clean replay planned S19. Ten source pairs, minimum 5.403472 (graphic threshold 3); text minimum 13.031875. No browser, computed style, focus/zoom, actual fit or accessibility certification.
