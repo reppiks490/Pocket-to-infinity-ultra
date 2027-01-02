@@ -1,0 +1,1 @@
+Static 11 exact source contrast pairs across two reports and original SVG. node contrast.mjs. JS isolate computed actual values; Node replay at S19. Minimum graphic5.403472, text13.031875. Distinguishes states with labels, no browser/assistive tech or accessibility certification.
