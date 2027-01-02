@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_equal_all_paths_different_disjoint (__main__.Test.test_equal_all_paths_different_disjoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l17/edge-disjoint-path-certificates/test_certificates.py", line 55, in test_equal_all_paths_different_disjoint
+    x=self.check(bind(before,after))["pairs"][0];self.assertEqual(x["before"]["all_path_count"],"3");self.assertEqual(x["after"]["all_path_count"],"3");self.assertEqual(x["before"]["edge_disjoint_path_count"],"2");self.assertEqual(x["after"]["edge_disjoint_path_count"],"3")
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l17/edge-disjoint-path-certificates/test_certificates.py", line 42, in check
+    p=call(r);self.assertEqual(p.returncode,0,p.stderr);x=json.loads(p.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"python: can't open file '<extracted-root>/portable_lattice/l17/edge-disjoint-path-certificates/edge_disjoint.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.027s
+
+FAILED (failures=1)

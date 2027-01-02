@@ -1,0 +1,2 @@
+# L17-H predeclared
+Exact G4 and original G twice, same literal graph topology/endpoints/nominations and threshold, same shared ordered key contracts. Independent finite common syntactic path universe and joint class/nomination DP. Equal aggregate passing count can hide anonymous declared-path evidence turnover. No route selection, lineage, physical identity, authority or action. Tiny path enumeration only tests.

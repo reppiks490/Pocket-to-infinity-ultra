@@ -1,0 +1,39 @@
+{
+  "datasets": [
+    {
+      "dataset_id": "raw",
+      "kind": "external",
+      "sha256": "d7439bee24773bcbfa2d0a97947ee36227b10d1022b1a55847e928965bb6bfde"
+    },
+    {
+      "dataset_id": "clean",
+      "kind": "generated",
+      "sha256": "3b066804f6d1d077173cfe4d06002e6a61e6f21c2b2e648417962115f1afcd8e"
+    },
+    {
+      "dataset_id": "summary",
+      "kind": "generated",
+      "sha256": "761b7ad8ad439b2855fcbb611331c646ef0870b0631247bba3f3025cb6df5a53"
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "A",
+      "inputs": [
+        "raw"
+      ],
+      "outputs": [
+        "clean"
+      ]
+    },
+    {
+      "step_id": "B",
+      "inputs": [
+        "clean"
+      ],
+      "outputs": [
+        "summary"
+      ]
+    }
+  ]
+}

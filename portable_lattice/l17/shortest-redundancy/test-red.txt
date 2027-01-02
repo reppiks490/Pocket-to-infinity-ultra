@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_same_forward_witness_alternate_path (__main__.Shortest.test_same_forward_witness_alternate_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "portable_lattice/l17/shortest-redundancy/test_shortest.py", line 63, in test_same_forward_witness_alternate_path
+    x=self.check(bind(graph(),graph(True),[pair('p','T')]))['pairs'][0]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "portable_lattice/l17/shortest-redundancy/test_shortest.py", line 47, in check
+    p=run(CLI,q);self.assertEqual((p.returncode,p.stderr),(0,b''),p.stderr);self.assertTrue(p.stdout,'missing shortest multiplicity receipt')
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'' is not true : missing shortest multiplicity receipt
+
+----------------------------------------------------------------------
+Ran 1 test in 0.199s
+
+FAILED (failures=1)

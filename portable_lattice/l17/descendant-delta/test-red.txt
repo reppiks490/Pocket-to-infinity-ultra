@@ -1,0 +1,18 @@
+test_diamond (test_delta.Tests.test_diamond) ... FAIL
+
+======================================================================
+FAIL: test_diamond (test_delta.Tests.test_diamond)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-source>/portable_lattice/l17/descendant-delta/test_delta.py", line 46, in test_diamond
+    x=result(diamond());rows={r['producer_id']:r for r in x['producers']}
+      ^^^^^^^^^^^^^^^^^
+  File "<isolated-source>/portable_lattice/l17/descendant-delta/test_delta.py", line 10, in result
+    if r.returncode:raise AssertionError(r.stderr)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b"python3: can't open file '<isolated-source>/portable_lattice/l17/descendant-delta/descendant_delta.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.046s
+
+FAILED (failures=1)

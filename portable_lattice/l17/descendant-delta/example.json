@@ -1,0 +1,90 @@
+{
+  "after": {
+    "datasets": [
+      {
+        "dataset_id": "p",
+        "kind": "generated",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "dataset_id": "q",
+        "kind": "generated",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "dataset_id": "out",
+        "kind": "generated",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "steps": [
+      {
+        "inputs": [],
+        "outputs": [
+          "q"
+        ],
+        "step_id": "root"
+      },
+      {
+        "inputs": [],
+        "outputs": [
+          "p"
+        ],
+        "step_id": "alternate"
+      },
+      {
+        "inputs": [
+          "p",
+          "q"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "step_id": "middle"
+      }
+    ]
+  },
+  "before": {
+    "datasets": [
+      {
+        "dataset_id": "p",
+        "kind": "generated",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "dataset_id": "q",
+        "kind": "generated",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "dataset_id": "out",
+        "kind": "generated",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "steps": [
+      {
+        "inputs": [],
+        "outputs": [
+          "p",
+          "q"
+        ],
+        "step_id": "root"
+      },
+      {
+        "inputs": [
+          "p",
+          "q"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "step_id": "middle"
+      }
+    ]
+  },
+  "changed_producer_ids": [
+    "root",
+    "alternate"
+  ]
+}
