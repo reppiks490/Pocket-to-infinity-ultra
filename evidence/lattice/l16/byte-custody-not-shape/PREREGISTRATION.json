@@ -1,0 +1,12 @@
+{
+  "expected": {
+    "original_accepted": 2,
+    "reserialized_accepted": 2,
+    "duplicate_key_accepted": 1,
+    "duplicate_key_rejected": 1,
+    "same_shape_receipt": true,
+    "raw_hashes_different": true,
+    "wrong_source_pin_exit": 2
+  },
+  "falsifier": "Strict decoding of admitted line receipts alone produces same typed documents and actual nested shape receipt for reserialization, but exact source/line hashes must differ. Duplicate key must be rejected, not silently normalized into a full shape receipt. Alternate raw bytes under old source hash refuse."
+}

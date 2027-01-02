@@ -1,0 +1,4 @@
+# Byte custody is not shape equality — L16 × L15
+Actual streaming quarantine accepts the same two scalar synthetic JSON objects from distinct whitespace/key order/line-ending serializations. A strict independent line decoder checks every actual receipt and only hands admitted complete documents to L15. Actual nested-shape output is byte-identical, but source and line hashes differ. A duplicate object key is rejected and the full shape handoff withheld; alternate bytes under the old source pin refuse. L16's scalar-only input domain is explicit; no nested JSONL claim. Three existing exact runtime paths, six actual CLI calls, no new product-method/fixture credit, no actual archive data or recovery claim.
+
+Retrieve pinned paths, verify exact bytes, place these seven evidence files in a clean tree. Run python -I -B evidence/lattice/l16/byte-custody-not-shape/verify.py; compare stdout exactly to actual.json.
