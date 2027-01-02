@@ -12,7 +12,7 @@ def call(name,args,mode,refused=False):
  q=[{'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-11-25'}},{'jsonrpc':'2.0','id':2,'method':'tools/call','params':{'name':name,'arguments':args}}]
  r=subprocess.run(BASE+['mcp'],input=''.join(json.dumps(x)+'\n' for x in q),text=True,capture_output=True,timeout=10,check=True)
  x,y=map(json.loads,r.stdout.splitlines())
- assert x['result']['serverInfo']['version']=='62.0.0'
+ assert x['result']['serverInfo']['version']=='63.0.0'
  if refused:
   assert y['error']['code']==-32602
   return

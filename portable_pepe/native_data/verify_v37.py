@@ -9,7 +9,7 @@ def call(a,m,bad=False):
   assert r.returncode==0,r.stderr;return json.loads(r.stdout)
  q=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}},{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":name,"arguments":a}}]
  r=subprocess.run(base+["mcp"],input="".join(json.dumps(x).replace("Infinity","1e999")+"\n" for x in q),capture_output=True,text=True,timeout=30,check=True)
- i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="62.0.0"
+ i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="63.0.0"
  if bad:assert z["error"]["code"]==-32602;return
  return json.loads(z["result"]["content"][0]["text"])
 def p(op,a,b):return dict(op=op,left=a,right=b)
