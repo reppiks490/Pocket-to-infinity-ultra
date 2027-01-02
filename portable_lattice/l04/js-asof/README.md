@@ -1,0 +1,9 @@
+# L04-D pure ECMAScript complete point-in-time retrieval
+Fixed strict JSON text {revisions,effective_at,known_at}. Validate all rows before selection, including future/excluded. Explicit Gregorian UTC-second dates from 0001 through 9999, leap-year correctness, no timezone inference. Unique revision IDs globally and unique entity/effective/recorded coordinates, choose max effective then max recorded among rows at or before both cutoffs, exact Python Unicode-codepoint entity ordering. Full selected record payload plus disjoint excluded effective/recorded/both, superseded and selected counts. Bound 4 MiB raw, 10,000 rows, 64 flat payload fields, 256 codepoint IDs/field names, 4096 codepoint scalar strings. Payload restricted to Unicode strings, null, bool, safe JSON integer tokens; normalize integer -0 as Python does, explicitly refuse decimal/exponent tokens (even 1.0 or 1e0), unsafe integers, malformed UTF8, duplicate keys, nested values. Pure core consumes strict JSON text to preserve lexical numeric validation, fixed Node stdin CLI. No provenance/authentication/completeness, provider, arbitrary execution, browser/device or live claim. Synthetic only.
+Exact #84 source f807a490f98d886a92443f8d79a1b87e99813807 portable_lattice/l04/bitemporal.py blob 8d529e9e41b9537ab762a3f0dfe96eaef3d7b465 SHA aee211baa6714029fd29f1aa7c62335d99ccf89831cbafb8b08fec8e9095a3f0. Claim #1 8249349459.
+From extracted root:
+```
+node portable_lattice/l04/js-asof/cli.mjs < portable_lattice/l04/js-asof/example.json
+PYTHONDONTWRITEBYTECODE=1 python -B portable_lattice/l04/js-asof/test_asof.py
+```
+Four methods, 118 paired valid CLI cases (110 seeded +7 boundaries + sample), each against independent max effective/recorded oracle; 17 paired invalid, 4 intentional unsupported real lexical inputs including excluded rows; exact sample. Full semantic parity on supported subset, raw JSON order not claimed.
