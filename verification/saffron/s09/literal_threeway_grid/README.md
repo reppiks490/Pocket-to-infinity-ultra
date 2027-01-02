@@ -1,0 +1,1 @@
+Maximum typed three-way review projection. Copy #1567 threeway_csv.py plus declared dependencies. python3 threeway_grid.py > observed.json. Three 256×16 snapshots each, common/disjoint fixtures: 4353/13057 projected records, total226330 positions; independent statuses and counts, 256 known row conflicts common and zero disjoint but not a merged outcome. Actual isolated.
