@@ -1,0 +1,15 @@
+test_falsifier (__main__.Tests.test_falsifier) ... FAIL
+
+======================================================================
+FAIL: test_falsifier (__main__.Tests.test_falsifier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l07/distinct-terminal-feasibility/test_feasibility.py", line 68, in test_falsifier
+    r=self.good(example(),(a,b));self.assertEqual(r['snapshots']['before']['full_injective_count'],0);self.assertEqual(r['snapshots']['after']['full_injective_count'],6)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l07/distinct-terminal-feasibility/test_feasibility.py", line 51, in good
+    p=cli(P/'feasibility.py',q);self.assertEqual((p.returncode,p.stderr),(0,b''));r=json.loads(p.stdout)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[222 chars]y\n") != (0, b'')
+
+Expected success; actual exit2 (entrypoint absent).

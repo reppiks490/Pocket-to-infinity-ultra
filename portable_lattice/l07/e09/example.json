@@ -1,0 +1,136 @@
+{
+  "a_to_b": {
+    "cardinality": "many_to_one",
+    "edges": [
+      {
+        "source": true,
+        "target": "a",
+        "version": "chosen"
+      },
+      {
+        "source": 1,
+        "target": "b",
+        "version": "chosen"
+      },
+      {
+        "source": 1.0,
+        "target": "c",
+        "version": "chosen"
+      },
+      {
+        "source": "1",
+        "target": "d",
+        "version": "chosen"
+      },
+      {
+        "source": "alias",
+        "target": "d",
+        "version": "chosen"
+      }
+    ],
+    "selected_version": "chosen",
+    "source_vocab": [
+      true,
+      1,
+      1.0,
+      "1",
+      "alias"
+    ],
+    "target_vocab": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ]
+  },
+  "b_to_c": {
+    "cardinality": "one_to_one",
+    "edges": [
+      {
+        "source": "a",
+        "target": true,
+        "version": "chosen"
+      },
+      {
+        "source": "b",
+        "target": 1,
+        "version": "chosen"
+      },
+      {
+        "source": "c",
+        "target": 1.0,
+        "version": "chosen"
+      },
+      {
+        "source": "d",
+        "target": "1",
+        "version": "chosen"
+      }
+    ],
+    "selected_version": "chosen",
+    "source_vocab": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "target_vocab": [
+      true,
+      1,
+      1.0,
+      "1"
+    ]
+  },
+  "children": [
+    {
+      "payload": "private-looking-value",
+      "source": true
+    },
+    {
+      "payload": "private-looking-value",
+      "source": 1
+    },
+    {
+      "payload": "private-looking-value",
+      "source": 1.0
+    },
+    {
+      "payload": "private-looking-value",
+      "source": "1"
+    },
+    {
+      "payload": "private-looking-value",
+      "source": "alias"
+    }
+  ],
+  "parents_after": [
+    {
+      "code": 1
+    },
+    {
+      "code": 1.0
+    },
+    {
+      "code": 1.0
+    },
+    {
+      "code": "1"
+    }
+  ],
+  "parents_before": [
+    {
+      "code": true
+    },
+    {
+      "code": 1
+    },
+    {
+      "code": 1
+    },
+    {
+      "code": 1.0
+    }
+  ],
+  "source_field": "source",
+  "target_field": "code"
+}

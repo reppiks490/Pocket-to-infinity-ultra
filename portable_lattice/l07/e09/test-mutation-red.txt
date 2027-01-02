@@ -1,0 +1,21 @@
+test_source_mutation_gate (portable_lattice.l07.e09.test_crosswalk_impact.ImpactTests.test_source_mutation_gate) ... FAIL
+
+======================================================================
+FAIL: test_source_mutation_gate (portable_lattice.l07.e09.test_crosswalk_impact.ImpactTests.test_source_mutation_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "portable_lattice/l07/e09/test_crosswalk_impact.py", line 163, in test_source_mutation_gate
+    impact.assert_not_called()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 910, in assert_not_called
+    raise AssertionError(msg)
+AssertionError: Expected '_impact' to not have been called. Called 1 times.
+Calls: [call({'parents_before': [{'code': True}, {'code': 1}, {'code': 1}, {'code': 1.0}], 'parents_after': [{'code': 1}, {'code': 1.0}, {'code': 1.0}, {'code': '1'}], 'children': [{'source': True, 'payload': 'private-looking-value', 'code': True}, {'source': 1, 'payload': 'private-looking-value', 'code': 1}, {'source': 1.0, 'payload': 'private-looking-value', 'code': 1.0}, {'source': '1', 'payload': 'private-looking-value', 'code': '1'}, {'source': 'alias', 'payload': 'private-looking-value', 'code': '1'}], 'parent_keys': ['code'], 'child_keys': ['code']}),
+ call().__getitem__('before'),
+ call().__getitem__().__getitem__('receipt'),
+ call().__getitem__('before'),
+ call().__getitem__().__getitem__('sha256')].
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

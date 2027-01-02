@@ -1,0 +1,73 @@
+FFFE
+======================================================================
+ERROR: test_invalid_arity (__main__.Test.test_invalid_arity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l07-v3-a-20261231/portable_lattice/l07/typed-chain/test_typed_chain.py", line 68, in test_invalid_arity
+    r=fixture();r["child_keys"]=["a"];self.refuse(r)
+                                      ^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l07-v3-a-20261231/portable_lattice/l07/typed-chain/test_typed_chain.py", line 39, in refuse
+    q=call(r,raw);self.assertEqual(q.returncode,2);self.assertEqual(q.stdout,b"");self.assertEqual(json.loads(q.stderr)["error"],"INVALID_INPUT")
+                                                                                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_typed_fixture (__main__.Test.test_typed_fixture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l07-v3-a-20261231/portable_lattice/l07/typed-chain/test_typed_chain.py", line 49, in test_typed_fixture
+    q=self.check(fixture());self.assertEqual(q["counts"]["terminal_resolved"],5)
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l07-v3-a-20261231/portable_lattice/l07/typed-chain/test_typed_chain.py", line 41, in check
+    q=self.ok(r);f,s,t=oracle(r)
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l07-v3-a-20261231/portable_lattice/l07/typed-chain/test_typed_chain.py", line 37, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l07-v3-a-20261231/portable_lattice/l07/typed-chain/typed_chain.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_duplicate_bridge_diff_targets_blocks (__main__.Test.test_duplicate_bridge_diff_targets_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l07-v3-a-20261231/portable_lattice/l07/typed-chain/test_typed_chain.py", line 52, in test_duplicate_bridge_diff_targets_blocks
+    q=self.check(req([child(1,2)],[bridge(1,2,4,5),bridge(1,2,6,7)],[parent(4,5),parent(6,7)]))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l07-v3-a-20261231/portable_lattice/l07/typed-chain/test_typed_chain.py", line 41, in check
+    q=self.ok(r);f,s,t=oracle(r)
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l07-v3-a-20261231/portable_lattice/l07/typed-chain/test_typed_chain.py", line 37, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l07-v3-a-20261231/portable_lattice/l07/typed-chain/typed_chain.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_duplicate_terminal (__main__.Test.test_duplicate_terminal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l07-v3-a-20261231/portable_lattice/l07/typed-chain/test_typed_chain.py", line 55, in test_duplicate_terminal
+    q=self.check(req([child(1,2)],[bridge(1,2,4,5)],[parent(4,5),parent(4,5)]));self.assertEqual(q["child_traces"][0]["terminal_status"],"ambiguous");self.assertIsNone(q["child_traces"][0]["terminal_parent_index"])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l07-v3-a-20261231/portable_lattice/l07/typed-chain/test_typed_chain.py", line 41, in check
+    q=self.ok(r);f,s,t=oracle(r)
+      ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l07-v3-a-20261231/portable_lattice/l07/typed-chain/test_typed_chain.py", line 37, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l07-v3-a-20261231/portable_lattice/l07/typed-chain/typed_chain.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.080s
+
+FAILED (failures=3, errors=1)
