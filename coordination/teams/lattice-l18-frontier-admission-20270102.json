@@ -1,0 +1,171 @@
+{
+  "literal_control": {
+    "hypothetical_surviving_maximum": {
+      "a": 3,
+      "b": 2,
+      "c": 3,
+      "d": 2
+    },
+    "input_sha256": "3c22abdafee7bea92f2c99870e3a3b6e77e236ac8c58cde29032a20405bff768",
+    "maximum": 3,
+    "regions": [
+      {
+        "lower": "1",
+        "source_ids": [
+          "a",
+          "b",
+          "d"
+        ],
+        "upper": "1"
+      },
+      {
+        "lower": "2",
+        "source_ids": [
+          "b",
+          "c",
+          "d"
+        ],
+        "upper": "2"
+      }
+    ],
+    "stdout_sha256": "5521b620682f07dc868974f61285bfb8c3eb3f9ec726ff510619104061f61395",
+    "literal_synthetic_input": {
+      "claims": [
+        {
+          "lower": "0",
+          "measurement_id": "m",
+          "revision_id": "r-a",
+          "source_id": "a",
+          "unit": "declared-u",
+          "upper": "1",
+          "window_end": "2026-01-02T00:00:00Z",
+          "window_start": "2026-01-01T00:00:00Z"
+        },
+        {
+          "lower": "1",
+          "measurement_id": "m",
+          "revision_id": "r-b",
+          "source_id": "b",
+          "unit": "declared-u",
+          "upper": "2",
+          "window_end": "2026-01-02T00:00:00Z",
+          "window_start": "2026-01-01T00:00:00Z"
+        },
+        {
+          "lower": "2",
+          "measurement_id": "m",
+          "revision_id": "r-c",
+          "source_id": "c",
+          "unit": "declared-u",
+          "upper": "3",
+          "window_end": "2026-01-02T00:00:00Z",
+          "window_start": "2026-01-01T00:00:00Z"
+        },
+        {
+          "lower": "1",
+          "measurement_id": "m",
+          "revision_id": "r-d",
+          "source_id": "d",
+          "unit": "declared-u",
+          "upper": "2",
+          "window_end": "2026-01-02T00:00:00Z",
+          "window_start": "2026-01-01T00:00:00Z"
+        }
+      ],
+      "group_id": "synthetic-four-source-ties"
+    }
+  },
+  "negative": {
+    "case": "incompatible declared unit",
+    "exit": 2,
+    "stderr": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Expected one bounded explicit synthetic interval group.\"}}\n",
+    "stdout_bytes": 0
+  },
+  "new_functional_credit": 0,
+  "original_exact_cli": {
+    "input_sha256": "12fdbdaf07505d0717e54ac6aa82419dd1cf2b2c4a4d26122ee3b1652630fd50",
+    "stdout_bytes": 1877,
+    "stdout_sha256": "e9a7e6c588057262d63683ca3a699700f673415b1afb60f58f21df8ee704142e"
+  },
+  "pins": {
+    "fixtures": [
+      {
+        "blob": "3e72d49922d34afdfa286ff9b1b79ab1419506ae",
+        "bytes": 572,
+        "path": "portable_lattice/l18/frontier/example.json",
+        "ref": "719224307ef326a97a67162a9f448459f1543976",
+        "sha256": "12fdbdaf07505d0717e54ac6aa82419dd1cf2b2c4a4d26122ee3b1652630fd50"
+      },
+      {
+        "blob": "ff983fe35cf64ceac0eea8f82b5b13fcabdbe52b",
+        "bytes": 1877,
+        "path": "portable_lattice/l18/frontier/example.expected.json",
+        "ref": "719224307ef326a97a67162a9f448459f1543976",
+        "sha256": "e9a7e6c588057262d63683ca3a699700f673415b1afb60f58f21df8ee704142e"
+      }
+    ],
+    "runtime": [
+      {
+        "blob": "4c071cf54c0c90d4ff053d69a4339b881e282a0e",
+        "bytes": 5828,
+        "path": "portable_lattice/l18/frontier/frontier.py",
+        "ref": "57cfd2ace3302a26a1d5a1f98075a682603fbefc",
+        "sha256": "12459756e223d8971ee047c888820ee762b8168b49bf43a1d6e213b51668d6c0"
+      },
+      {
+        "blob": "32a1c041f3055903865a1efc725a37fcd1206519",
+        "bytes": 6536,
+        "path": "portable_lattice/l18/intervals/bounds_audit.py",
+        "ref": "57cfd2ace3302a26a1d5a1f98075a682603fbefc",
+        "sha256": "2d2b5c13d83fc82d2ff1873639a2c9ed9ee9f6c1decb132b9fb154911e3e1cf8"
+      },
+      {
+        "blob": "993fb32a81eb24ce5671811774df0b292cf19227",
+        "bytes": 5846,
+        "path": "portable_lattice/l18/reconcile.py",
+        "ref": "57cfd2ace3302a26a1d5a1f98075a682603fbefc",
+        "sha256": "d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8"
+      }
+    ]
+  },
+  "pre_post_source_exact": true,
+  "runtime_bytes": 18210,
+  "runtime_paths": 3,
+  "schema": "lattice.l18.three-file-frontier-admission.v1",
+  "scope": "Exact source-only declared closed interval compatibility, no actual removal or source truth.",
+  "canonical_comparison": [
+    {
+      "path": "portable_lattice/l18/frontier/frontier.py",
+      "blob": "4c071cf54c0c90d4ff053d69a4339b881e282a0e",
+      "canonical": null,
+      "identical_aliases": []
+    },
+    {
+      "path": "portable_lattice/l18/intervals/bounds_audit.py",
+      "blob": "32a1c041f3055903865a1efc725a37fcd1206519",
+      "canonical": null,
+      "identical_aliases": []
+    },
+    {
+      "path": "portable_lattice/l18/reconcile.py",
+      "blob": "993fb32a81eb24ce5671811774df0b292cf19227",
+      "canonical": null,
+      "identical_aliases": [
+        "portable_pepe/native_data/reconcile.py"
+      ]
+    }
+  ],
+  "main_commit": "6c6fdb8a32dbf6683f566aaaf3958d6adffa7e6a",
+  "main_tree": "1f17bb6a685f61425de862a7502e8f5cf0c5204f",
+  "exact_trees": {
+    "57cfd2ace3302a26a1d5a1f98075a682603fbefc": {
+      "tree": "eda6758f69baf6677d241a97c0b9de405f145228",
+      "verified": 3
+    },
+    "719224307ef326a97a67162a9f448459f1543976": {
+      "tree": "89c3ae3c06960b88e98c5de9e28eebab5d4532ac",
+      "verified": 2
+    }
+  },
+  "reproduction": "Copy exact three runtime paths to an isolated source root; execute python -I -B portable_lattice/l18/frontier/frontier.py < fixture.json. Compare exact original, independently enumerate every nonempty source subset to find closed intersections, compare max sets and hypothetical maximum after omitting each one (no actual removal), change one literal unit to incompatible-unit and verify refusal."
+}
