@@ -4,6 +4,7 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys, math
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "typed_row_sort.py": "ba4bc3c496f0f9b62e0cdfe233fad6b529b814e49221d66f001b47f9ed9ca6fb",
  "convex_hull.py": "e65c38a19198e6632e4e07b0f2bef1c244c58d0207d2af8300d1c62e4cce1a8a",
  "functional_dependency.py": "7302ff4c1f63f113ec0026e1aad7a06de212e8b94a87c452d214aa9866f8a903",
  "rank_factorization.py": "34636b4d45cc154b10ccb5d09c82b15ed11f70294be0c5ad44d40a2f570edec0",
@@ -178,6 +179,7 @@ from polynomial_resultant import evaluate as polynomial_resultant_evaluate
 from rank_factorization import evaluate as rank_factorization_evaluate
 from functional_dependency import evaluate as functional_dependency_evaluate
 from convex_hull import evaluate as convex_hull_evaluate
+from typed_row_sort import evaluate as typed_row_sort_evaluate
 from rank_agreement import evaluate as rank_agreement_evaluate
 from table_window import evaluate as table_window_evaluate
 from recurrence import evaluate as recurrence_evaluate
@@ -192,6 +194,7 @@ def abstract_polynomial_resultant(a):return bounded_coverage_result(polynomial_r
 def abstract_rational_rank_factorization(a):return bounded_coverage_result(rank_factorization_evaluate(a))
 def observed_functional_dependency(a):return bounded_coverage_result(functional_dependency_evaluate(a))
 def abstract_rational_convex_hull(a):return bounded_coverage_result(convex_hull_evaluate(a))
+def literal_typed_row_sort(a):return bounded_coverage_result(typed_row_sort_evaluate(a))
 def abstract_absolute_dispersion(a):return bounded_coverage_result(dispersion_evaluate(a))
 def abstract_planar_path_signature(a):return bounded_coverage_result(path_signature_evaluate(a))
 def literal_grid_coordinates(a):return bounded_coverage_result(grid_coordinates_evaluate(a))
@@ -732,6 +735,7 @@ OPS={
  "math.abstract_rational_rank_factorization":(abstract_rational_rank_factorization,"Exact rank factorization and certificate of a bounded abstract rectangular rational matrix; no physical or predictive interpretation.",obj({"matrix":array(array({"type":"string","maxLength":20},1,8),1,8)})),
  "data.observed_functional_dependency":(observed_functional_dependency,"Audit observed typed within-table dependencies, incomplete fields, conflicting classes and exact pair counts; no inferred rule or external action.",obj({"records":array({"type":"object","maxProperties":32,"additionalProperties":{"type":["string","integer","boolean","null"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991}},0,256),"determinant":array({"type":"string","maxLength":128},1,8),"dependent":array({"type":"string","maxLength":128},1,8)})),
  "math.abstract_rational_convex_hull":(abstract_rational_convex_hull,"Exact convex hull and rational area of up to 64 supplied abstract planar points, with degenerate dimensions; no physical or predictive interpretation.",obj({"points":array(array({"type":"string","maxLength":20},2,2),1,64)})),
+ "data.literal_typed_row_sort":(literal_typed_row_sort,"Reversible stable typed literal row sort with explicit missing/null state order, no coercion or external spreadsheet actions.",obj({"records":array({"type":"object","maxProperties":32,"additionalProperties":{"type":["string","integer","boolean","null"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991}},0,256),"keys":array(obj({"field":{"type":"string","maxLength":128},"type":{"type":"string","enum":["integer","string","boolean"]},"direction":{"type":"string","enum":["asc","desc"]},"state_order":array({"type":"string","enum":["value","null","missing"]},3,3)}),1,8)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -764,7 +768,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"71.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"72.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
