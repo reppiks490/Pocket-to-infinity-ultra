@@ -1,0 +1,80 @@
+{
+  "deltas": [
+    {
+      "claimed": 999,
+      "computed": 1000,
+      "delta": -1,
+      "part": 1,
+      "relative_percent": {
+        "actual_zero": false,
+        "display": "0",
+        "exact": "-1/10",
+        "rounded_zero": true
+      }
+    },
+    {
+      "claimed": 1001,
+      "computed": 1000,
+      "delta": 1,
+      "part": 2,
+      "relative_percent": {
+        "actual_zero": false,
+        "display": "0",
+        "exact": "1/10",
+        "rounded_zero": true
+      }
+    }
+  ],
+  "known_claimed_units": 2000,
+  "known_computed_units": 2000,
+  "known_delta": 0,
+  "known_receipts": 2,
+  "known_relative_percent": {
+    "actual_zero": true,
+    "display": "0",
+    "exact": "0",
+    "rounded_zero": true
+  },
+  "mode": "half-even",
+  "places": 0,
+  "reconciliation": {
+    "canonical_match": false,
+    "coverage_complete": true,
+    "covered_rows": 2,
+    "expected_parts": 2,
+    "feasible_ordered": false,
+    "missing_rows": [],
+    "observed_parts": 2,
+    "overlapping_rows": [],
+    "receipts": [
+      {
+        "computed_literal_units": 1000,
+        "issues": [
+          "literal_count"
+        ],
+        "observed": {
+          "data_rows": 1,
+          "end_exclusive": 1,
+          "literal_units": 999,
+          "part": 1,
+          "start": 0
+        }
+      },
+      {
+        "computed_literal_units": 1000,
+        "issues": [
+          "literal_count"
+        ],
+        "observed": {
+          "data_rows": 1,
+          "end_exclusive": 2,
+          "literal_units": 1001,
+          "part": 2,
+          "start": 1
+        }
+      }
+    ],
+    "scope": "Numeric receipt reconciliation only. Counts and intervals are not proof of literal content or workbook integrity. Noncanonical feasible partitions remain distinct from the minimum contiguous plan."
+  },
+  "scope": "Claimed minus computed. Relative percent unavailable at computed zero; aggregate over computable receipt occurrences only, not unique source rows. Exact mismatch remains even if rounded zero; opposing deltas can cancel."
+}
