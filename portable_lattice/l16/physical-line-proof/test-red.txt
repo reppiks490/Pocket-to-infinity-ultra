@@ -1,0 +1,18 @@
+test_membership (test_proof.Tests.test_membership) ... FAIL
+
+======================================================================
+FAIL: test_membership (test_proof.Tests.test_membership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-source>/portable_lattice/l16/physical-line-proof/test_proof.py", line 57, in test_membership
+    q,lines,levels=fixture();y=actual(CLI,q);p=y['proof']
+                               ^^^^^^^^^^^^^
+  File "<isolated-source>/portable_lattice/l16/physical-line-proof/test_proof.py", line 11, in actual
+    if r.returncode:raise AssertionError(r.stderr)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b"python3: can't open file '<isolated-source>/portable_lattice/l16/physical-line-proof/physical_proof.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.703s
+
+FAILED (failures=1)
