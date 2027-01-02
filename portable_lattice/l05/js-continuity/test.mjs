@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {continuity,parseRequest} from './continuity.mjs';
+const A='a'.repeat(64), B='b'.repeat(64);
+const e=(sequence,revision_id='r'+sequence,payload_sha256=A,entity_id='x')=>({entity_id,sequence,revision_id,payload_sha256});
+const w=(start,end,entity_id='x')=>({entity_id,start,end});
+const q=(before,after,before_windows=[w(1,4)],after_windows=[w(1,4)])=>({before,after,before_windows,after_windows});
+test('partition and conflicts',()=>{const r=continuity(q([e(1),e(1),e(3)],[e(1),e(2),e(3,'r3',B)]));assert.equal(r.counts.retained,1);assert.equal(r.counts.missing_in_overlap,1);assert.equal(r.counts.prior_gap_newly_observed,1);assert.equal(r.counts.coordinate_conflicts,1);assert.equal(r.counts.revision_identity_conflicts,1);assert.equal(r.counts.duplicate_copy_changes,1)});
+test('boundary compact and explicit windows',()=>{const n=Number.MAX_SAFE_INTEGER;const r=continuity(q([e(1)],[e(n)],[w(1,n)],[w(n,n)]));assert.deepEqual(r.before_audit.entities[0].missing_ranges,[[2,n]]);assert.equal(r.counts.outside_later_window,1)});
+test('repeat then revert; gap breaks proof',()=>{const a=[e(1),e(2),e(3,'r3',B),e(4),e(6)];const r=continuity(q(a,a,[w(1,6)],[w(1,6)]));assert.deepEqual(r.before_audit.entities[0].repeated_digest_sequences,[2]);assert.equal(r.before_audit.entities[0].reversions[0].prior_sequence,2)});
+test('strict refusals',()=>{for(const s of ['{"x":1,"x":2}','{"a":1.0}','{"a":1e0}','{"a":9007199254740992}','{"a":NaN}','{} x'])assert.throws(()=>parseRequest(s));for(const x of [q([e(true)],[]),q([e(5)],[]),q([],[],[w(2,1)],[]),q([],[],[w(1,2),w(1,2)],[]),q([e(1,'\ud800')],[])])assert.throws(()=>continuity(x))});

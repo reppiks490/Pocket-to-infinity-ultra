@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_overlap_selection_distinct (test_windows.Tests.test_overlap_selection_distinct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SOURCE_ROOT>/portable_lattice/l05/detached-window-coherence/test_windows.py", line 44, in test_overlap_selection_distinct
+    q=bind(a,window(x,2,6,sel));y,_=cli(J,q);oracle(q,y);self.assertEqual(y['metadata_window_status'],'linked_overlap');self.assertEqual(y['common_selected_count'],n)
+                                    ^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l05/detached-window-coherence/test_windows.py", line 8, in cli
+    if ok:assert r.returncode==0,r.stderr;return json.loads(r.stdout),r.stdout
+                 ^^^^^^^^^^^^^^^
+AssertionError: b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '<SOURCE_ROOT>/portable_lattice/l05/detached-window-coherence/window_coherence.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.142s
+
+FAILED (failures=1)

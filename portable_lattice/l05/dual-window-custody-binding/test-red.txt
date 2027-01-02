@@ -1,0 +1,27 @@
+F
+======================================================================
+FAIL: test_different_full_payloads_same_own_clips (test_dual.Tests.test_different_full_payloads_same_own_clips)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-source-root>/portable_lattice/l05/dual-window-custody-binding/test_dual.py", line 57, in test_different_full_payloads_same_own_clips
+    q=make(a={2:b'{x\n'},b={2:b'x}\n'});r=self.good(q)
+                                          ^^^^^^^^^^^^
+  File "<isolated-source-root>/portable_lattice/l05/dual-window-custody-binding/test_dual.py", line 53, in good
+    r=call(CLI,q);self.assertEqual((r.returncode,r.stderr),(0,b''));self.assertNotIn(b'payload_base64',r.stdout);self.assertNotIn(b'"sequence":',r.stdout);return json.loads(r.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"<interpreter>[221 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'<interpreter>: ca'
+-  b"n't open file '<isolated-source-root>/portable_lattice/l05/dual-window-custody-binding/dual_binding.py': [Errn"
+-  b'o 2] No such file or directory\n')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.505s
+
+FAILED (failures=1)

@@ -1,0 +1,15 @@
+test_exact_selected (__main__.Binding.test_exact_selected) ... FAIL
+
+======================================================================
+FAIL: test_exact_selected (__main__.Binding.test_exact_selected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l05/physical-chain-binding/test_binding.py", line 31, in test_exact_selected
+    q=example();r=self.positive(q)
+                  ^^^^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l05/physical-chain-binding/test_binding.py", line 27, in positive
+    p=bind(q);self.assertEqual((p.returncode,p.stderr),(0,b''));return json.loads(p.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[211 chars]y\n") != (0, b'')
+
+Representative red: expected successful fixed CLI; entrypoint absent (exit 2).

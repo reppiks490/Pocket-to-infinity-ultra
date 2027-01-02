@@ -1,0 +1,51 @@
+{
+  "claim_comment": 8254528157,
+  "dependencies": {
+    "a": {
+      "git_blob": "ff8d54c5762786ab343e4450d26a6aded63244b7",
+      "path": "portable_lattice/l05/payload-chain/payload_chain.py",
+      "remote_zip_sha256": "417b11f31b9606b1c44eefbcf4c85a9273e34f7216c2d61d6fdaaf7344ff9586",
+      "sha256": "eb98640ca3d664e1fb3c44fededbf97a95d62caba27485c4fe877beecf9de710"
+    },
+    "root": {
+      "git_blob": "4eac213dc3d6184688b74c96226310ffaf300994",
+      "path": "portable_lattice/l05/revision_audit.py",
+      "sha256": "d5816edccc7fc71006387f957174c8565157c07d0adf86ade8ae879f996711e5"
+    }
+  },
+  "exact_parent": "935adc5d8cd1cde0fd3a049c513fc3ec1bd5381a",
+  "fixtures": {
+    "example.broken-link.expected.json": "f2af44b1b382c43eb491b20c16542f6342534f1154fd8e735b3a06fe81e25ac4",
+    "example.broken-link.json": "532419cb0de23997518b2975457aebaef6c44f2896c058c2ae18b533f75ba36b",
+    "example.complete.expected.json": "29e64054e13573c930a0ba69f3fe364ff12376f9d67dc2665506c58824655cdd",
+    "example.complete.json": "2a3861e0fb93852c4c08aeec2e7d35820f0ccbfbe5973bdccbc73dc8f519d0a7",
+    "example.conflicting-overlap.expected.json": "2bf6ac73da3d4ea0a9dde6243476c87fafc0e027a0ddf1594e6cfec0dab5c163",
+    "example.conflicting-overlap.json": "6ed84b75bae029dd6bffeba4eafea77136bef3068d9eff406fd16433d4edc2f3"
+  },
+  "independent_seeded_consistent_coverage_cases": 100,
+  "limitations": [
+    "synthetic offline only",
+    "local caller anchor not authenticity",
+    "no bridge or source completeness/deletion inference",
+    "no native/registry/deployment"
+  ],
+  "new_cli_fixture_matches": 3,
+  "new_methods": 13,
+  "observed_main": "68e2d01c6b83d4d72a7ea6c371ce943fd99c47b9",
+  "permutation_followups": 100,
+  "red_first": "11 initial tests failed due missing source before implementation; final 13 methods after added cap/conflict controls",
+  "repeated_a_cli_fixture_matches": 1,
+  "repeated_a_methods": 10,
+  "repeated_root_cli_fixture_matches": 1,
+  "repeated_root_methods": 11,
+  "runtime": "3.12.16",
+  "samples": {
+    "broken_link": "two independently valid equal-payload adjacent segments, predecessor mismatch at 2 and missing 3; anchored prefix 1; disjoint local span 2",
+    "complete": "1..4 full anchored, exact overlap",
+    "conflicting_overlap": "coordinate2 contested, no choose; anchored span1 and unanchored3..4"
+  },
+  "schema": "L05-V3-C verification v1",
+  "seeded_conflicting_overlap_cases": 40,
+  "source_sha256": "3b82031605db30555cb9ed8630fa074aa4a48fb2d6e0a7175c10e786378b76f1",
+  "tamper_control": "both authored harmless synthetic mismatched dependency markers absent before A activation"
+}
