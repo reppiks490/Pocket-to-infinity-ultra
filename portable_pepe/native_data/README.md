@@ -264,3 +264,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v83
 149 fixed local methods. Literal typed sparse unpivot preserves projected row order and exact types. Original #1612, independent #1629: 384 pivots, 50,449 projected rows, 33,524 cells, nine refusals and two source tests. All 148 prior descriptors preserved; 83 suites, 1,202 successes, 1,411 expected refusals, 284 tests. No installed host or deployment.
+
+## Native v84
+150 fixed local methods. Exact rational square-free polynomial decomposition. Original #1615, independent #1633: 384 polynomials, 1,380 known components including 483 quadratics; eight refusals and three tests. All 149 prior descriptors preserved; 84 suites, 1,214 successes, 1,427 expected refusals, 287 tests. No installed host or deployment.
