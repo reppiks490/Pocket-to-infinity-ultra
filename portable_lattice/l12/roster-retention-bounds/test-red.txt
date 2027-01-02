@@ -1,0 +1,73 @@
+FFFE
+======================================================================
+ERROR: test_contradiction (__main__.Test.test_contradiction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l12-v3-a-20261231/portable_lattice/l12/roster-retention-bounds/test_retention.py", line 76, in test_contradiction
+    r=req(["O"]);r["records"][0]["eligible"]=False;self.reject(r)
+                                                   ^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l12-v3-a-20261231/portable_lattice/l12/roster-retention-bounds/test_retention.py", line 28, in reject
+    q=call(r,raw);self.assertEqual(q.returncode,2);self.assertEqual(q.stdout,b"");self.assertEqual(json.loads(q.stderr)["error"],"INVALID_INPUT")
+                                                                                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_return_not_continuous (__main__.Test.test_return_not_continuous)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l12-v3-a-20261231/portable_lattice/l12/roster-retention-bounds/test_retention.py", line 62, in test_return_not_continuous
+    x=self.check(["OMO","OIO","OUO"]);m=x["horizons"][-1]["metrics"]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l12-v3-a-20261231/portable_lattice/l12/roster-retention-bounds/test_retention.py", line 39, in check
+    x=self.ok(req(vectors))
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l12-v3-a-20261231/portable_lattice/l12/roster-retention-bounds/test_retention.py", line 26, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l12-v3-a-20261231/portable_lattice/l12/roster-retention-bounds/retention_bounds.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_all_missing (__main__.Test.test_all_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l12-v3-a-20261231/portable_lattice/l12/roster-retention-bounds/test_retention.py", line 66, in test_all_missing
+    def test_all_missing(self):self.check(["MMM","MMM"])
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l12-v3-a-20261231/portable_lattice/l12/roster-retention-bounds/test_retention.py", line 39, in check
+    x=self.ok(req(vectors))
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l12-v3-a-20261231/portable_lattice/l12/roster-retention-bounds/test_retention.py", line 26, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l12-v3-a-20261231/portable_lattice/l12/roster-retention-bounds/retention_bounds.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_all_unknown_defined_and_undefined (__main__.Test.test_all_unknown_defined_and_undefined)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l12-v3-a-20261231/portable_lattice/l12/roster-retention-bounds/test_retention.py", line 71, in test_all_unknown_defined_and_undefined
+    x=self.check(["U"]);m=x["horizons"][0]["metrics"]["repeat"]
+      ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l12-v3-a-20261231/portable_lattice/l12/roster-retention-bounds/test_retention.py", line 39, in check
+    x=self.ok(req(vectors))
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l12-v3-a-20261231/portable_lattice/l12/roster-retention-bounds/test_retention.py", line 26, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l12-v3-a-20261231/portable_lattice/l12/roster-retention-bounds/retention_bounds.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.099s
+
+FAILED (failures=3, errors=1)

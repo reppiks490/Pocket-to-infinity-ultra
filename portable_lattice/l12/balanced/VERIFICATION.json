@@ -1,0 +1,59 @@
+{
+  "base_sha": "b5a2ec877391b710e84a3487b6f91e3673b2d107",
+  "claim": "https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8244764743",
+  "commands": [
+    {
+      "command": "python3 -B -m unittest -v portable_lattice.l12.balanced.test_balanced_panel",
+      "exit_code": 1,
+      "observed": "ModuleNotFoundError: No module named portable_lattice.l12.balanced.balanced_panel",
+      "phase": "red"
+    },
+    {
+      "command": "python3 -B -m unittest -v portable_lattice.l12.balanced.test_balanced_panel",
+      "exit_code": 0,
+      "phase": "green",
+      "tests": 16,
+      "transcript": "test-transcript.txt"
+    },
+    {
+      "command": "python3 -B -m portable_lattice.l12.balanced.balanced_panel < portable_lattice/l12/balanced/example.json > portable_lattice/l12/balanced/example.expected.json",
+      "exit_code": 0
+    }
+  ],
+  "example_classification_counts": {
+    "balanced_observed": 1,
+    "ineligible": 1,
+    "known_eligible_missing": 1,
+    "unknown_eligibility": 3
+  },
+  "example_counts": {
+    "all_eligible": 2,
+    "all_observed": 1,
+    "excluded": 5,
+    "never_reported_ids": 1,
+    "reported_ids": 5,
+    "reported_records": 15,
+    "roster": 6
+  },
+  "example_output": {
+    "path": "portable_lattice/l12/balanced/example.expected.json",
+    "sha256": "969681bd41e7d4c24546f068b6701c43c1a1afbd0eaf756646d009ad58a58f1a",
+    "size": 5417
+  },
+  "independent_exhaustive_small_state_cases": 256,
+  "limitations": [
+    "supplied declared roster only",
+    "no imputation or permanence",
+    "no selection-bias correction or training",
+    "no registry/deployment"
+  ],
+  "manifest": {
+    "path": "portable_lattice/l12/balanced/MANIFEST.json",
+    "sha256": "772a10d2bd3fc960fed716261cd41f4889da0c1d21301a70f7340be5bccdce09",
+    "size": 1690
+  },
+  "mission": "L12-B",
+  "python": "3.12.16",
+  "schema": "pocket.lattice.verification.v1",
+  "scope": "standalone selected-wave explicit-roster intersection, pinned actual L12 validation and selected-wave counts + never-reported addition"
+}

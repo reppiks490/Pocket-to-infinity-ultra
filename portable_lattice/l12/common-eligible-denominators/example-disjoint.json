@@ -1,0 +1,68 @@
+{
+  "joint_request": {
+    "coupled_request": {
+      "equality_groups": [],
+      "panel": {
+        "baseline_roster": [
+          "secret-0",
+          "secret-1"
+        ],
+        "later_waves": [
+          "w0",
+          "w1"
+        ],
+        "records": [
+          {
+            "eligible": true,
+            "id": "secret-0",
+            "observed": true,
+            "wave": "w0"
+          },
+          {
+            "eligible": false,
+            "id": "secret-0",
+            "observed": false,
+            "wave": "w1"
+          },
+          {
+            "eligible": false,
+            "id": "secret-1",
+            "observed": false,
+            "wave": "w0"
+          },
+          {
+            "eligible": true,
+            "id": "secret-1",
+            "observed": true,
+            "wave": "w1"
+          }
+        ],
+        "selected_waves": [
+          "w0",
+          "w1"
+        ]
+      }
+    },
+    "targets": [
+      {
+        "measure": "observed_count",
+        "mode": "repeat",
+        "op": ">=",
+        "value": "0",
+        "wave": "w0"
+      },
+      {
+        "measure": "eligible_count",
+        "mode": "repeat",
+        "op": ">=",
+        "value": "0",
+        "wave": "w1"
+      }
+    ]
+  },
+  "joint_stdout_sha256": "a636dff5c260e6d43bdd1d41544a959da4d53e38936b021caa67c79cd9d24530",
+  "target_indices": [
+    0,
+    1
+  ]
+}
