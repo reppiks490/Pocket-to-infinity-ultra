@@ -1,0 +1,2505 @@
+{
+  "schema": "lattice.v4.expanded_joined_source_only.v1",
+  "scope": "Exact co-location across independently materialized identical indexed source-only trees; no main/host/native/admission/merge/deploy claim. No held materials or archives.",
+  "original_first_14_replayed": 14,
+  "original_first_14_methods": 149,
+  "original_first_14_exact_fixtures": 31,
+  "prior_six_joined_methods": 52,
+  "prior_six_joined_fixtures": 17,
+  "prior_225_trial_ref": "4b71fb5a20c81ab37a21a6c88d3233c83f1521cf",
+  "scope_225_existing_methods": 201,
+  "scope_225_exact_cli_fixtures": 48,
+  "scope_225_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+  "scope_272_followon_existing_methods": 34,
+  "scope_272_followon_exact_fixtures": 12,
+  "scope_272_fingerprint": "0809a974cbc10f7792b32a3281f83cb9ceb2dc33d73227b1c52932fc0d1929fd",
+  "new_method_credit": 0,
+  "new_fixture_credit": 0,
+  "notes": [
+    "The original L05 standalone fixed CLI passed; optional producer tests excluded by index were not rerun. Exact first 14 scope only. L07 root standalone and other nonindexed test suites not credited.",
+    "Local auxiliary synthetic boundary scripts are checks described by receipts, not additional published executable fixtures; the indexed fixed tests and fixture pairs are reproducible from literal sources.",
+    "Scope 272 contains 225 plus 47 paths, only four additional followon suites replayed there; no claim all 225 suites reran in 272.",
+    "The existing first L15-A admission is pending; six nonindexed paths excluded. No claims on actual records, provider availability, external authenticity or real system execution.",
+    "328 is separate later exact source tree; only four incremental followon3 suites executed there, not every prior 225/272 suite.",
+    "Dedup counts differ by normalization starting point (225 normalized +62+92 gives51; 272 normalized +92 gives36); exact 328 fingerprint and path hashes identical."
+  ],
+  "records": [
+    {
+      "scope": "L03/L04/L05",
+      "exact_tree_paths": 225,
+      "receipt_bytes": 4360,
+      "receipt_sha256": "d15efbfef6ae58f17e22a5cf83df4c494703fd5f111c06afe985942ce898f1de",
+      "existing_methods": 40,
+      "existing_exact_fixtures": 5,
+      "receipt": {
+        "schema": "lattice.v4.joined_original_l03_l04_l05_replay.v1",
+        "scope": "Fresh isolated exact 225-path loose source-only copy; only original batch1 indexed L03/L04/L05 scopes, no held material or archive, public write, deployment, integration or new test credit.",
+        "base_joined_receipt_sha256": "9d70431054bfb28586f69f8c3df0e01380da87dec956a2eab7d9ba46fd2d2493",
+        "indexed_lead": "95987b9093eb21782e690bab5978ca97c048bfbd",
+        "latest_lead": "10f00608008a326c7c0c8124dd90cfd635530e3c",
+        "original_four_map_blob_identity_unchanged": true,
+        "latest_main": {
+          "sha": "2e6b82edf644ebcad591192ad16859cde8ac65fb",
+          "tree": "dd93ec7ce97cf2713c6c03f49574306d0519e611",
+          "blob_count": 1527,
+          "truncated": false,
+          "targets": []
+        },
+        "paths": 225,
+        "bytes": 1027229,
+        "pre_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "post_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "all_exact_git_sha_size_pre_post": true,
+        "complete_inventory_unchanged": true,
+        "suites": [
+          {
+            "lane": "L03",
+            "origin": "0bcec6ee7feffa31f869d670d604b10f206753f4",
+            "closure_paths": 5,
+            "methods": 16,
+            "seconds": 8.108,
+            "log_sha256": "8175fe15f13f7f25f0d3b994ef01666977d24b42e509ab36b1aa119111363503",
+            "fixtures": {
+              "example": "192cac551bb97f104cfa1b8a131c17b6b97faedd99c97498756347bb8b9c515b"
+            },
+            "commands": [
+              "python3 -I -B portable_lattice/l03/uncertain-grid/test_uncertain_grid.py -v",
+              "python3 -I -B portable_lattice/l03/uncertain-grid/uncertain_grid.py < portable_lattice/l03/uncertain-grid/example.json | cmp - portable_lattice/l03/uncertain-grid/example.expected.json"
+            ],
+            "limits": "Original loader hash then import; not hostile runtime or native."
+          },
+          {
+            "lane": "L04",
+            "origin": "4da107946dc4a3db8f502d2b37633a16d000db6a",
+            "closure_paths": 12,
+            "methods": 24,
+            "root_methods": 12,
+            "surface_methods": 12,
+            "root_seconds": 0.417,
+            "surface_seconds": 2.189,
+            "root_log_sha256": "98caed8a2098b7ad355f39f92a9e66906f9dc58d091075c808d8f74b7d8e2434",
+            "surface_log_sha256": "8087feecb1e87afc0557c7a8f27d19ab79548125f1fd43e1a74d0b9cb0764e43",
+            "fixtures": {
+              "root": "4b66cf47a4ad79927fff1baf1d27691ab85fb05040613ebe53b395787aa87546",
+              "surface": "9ebc8a5346d32ab28768126e1c453de17e25c5a100cc4afb43d9069fb3db671c",
+              "lookup": "a106429fef1e1fe26450c5ef8a11d8dcea130014ade52d65a8ad0d5b8335f4af"
+            },
+            "commands": [
+              "python3 -B portable_lattice/l04/test_bitemporal.py -v",
+              "python3 -B portable_lattice/l04/asof-surface/test_surface.py -v",
+              "python3 -I -B portable_lattice/l04/bitemporal.py < portable_lattice/l04/example.json | cmp - portable_lattice/l04/example.expected.json",
+              "python3 -I -B portable_lattice/l04/asof-surface/surface.py < portable_lattice/l04/asof-surface/example.json | cmp - portable_lattice/l04/asof-surface/example.expected.json",
+              "python3 -I -B portable_lattice/l04/asof-surface/surface.py --lookup 2026-01-01T00:00:02Z 2026-01-01T00:00:03Z < portable_lattice/l04/asof-surface/example.json | cmp - portable_lattice/l04/asof-surface/lookup.expected.json"
+            ],
+            "limits": "Documented script-mode -B tests; no held L04-H."
+          },
+          {
+            "lane": "L05",
+            "origin": "db6f2e9b55997616e1f896356043c3e402dcf157",
+            "closure_paths": 4,
+            "methods": 0,
+            "fixtures": {
+              "verify": "774267b4f569f637a15f29bc81ac66681d8cb707a5b0f46a62af7eb564c3b84a"
+            },
+            "commands": [
+              "python3 -I -B portable_lattice/l05/detached-payload-membership/verify_witness.py < portable_lattice/l05/detached-payload-membership/verify.json | cmp - portable_lattice/l05/detached-payload-membership/verify.expected.json"
+            ],
+            "limits": "Detached verifier-only primary 4 files. Optional full producer/tests not indexed, not added or run. No hidden payload recovery."
+          }
+        ],
+        "existing_methods_replayed": 40,
+        "existing_exact_cli_fixtures": 5,
+        "new_method_credit": 0,
+        "new_fixture_credit": 0,
+        "failure_count": 0,
+        "all_cli_equal_prior_isolated": true,
+        "limitations": "Three residual original scoped closures only. No new tests, full product/main/host activation, no held files, no archive or competing PR."
+      }
+    },
+    {
+      "scope": "L06/L07/L08",
+      "exact_tree_paths": 225,
+      "receipt_bytes": 19270,
+      "receipt_sha256": "c2a0cbb78d6f72b92dff312957c6d281cad2fbb30e904770da521bc08ecb8610",
+      "existing_methods": 37,
+      "existing_exact_fixtures": 4,
+      "receipt": {
+        "exact_225_unchanged": true,
+        "existing_fixed_fixtures_replayed": 4,
+        "existing_methods_replayed": 37,
+        "joined_bytes": 1027229,
+        "joined_index_commit": "95987b9093eb21782e690bab5978ca97c048bfbd",
+        "joined_main": "88fdfff24986585802eec985b99a2d196734fbea",
+        "joined_unique_paths": 225,
+        "lanes": {
+          "L06": {
+            "checksums_verified": 10,
+            "closure_count": 11,
+            "commands": [
+              "sha256sum -c portable_lattice/l06/paired-outcome-denominators/SHA256SUMS",
+              "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -B portable_lattice/l06/paired-outcome-denominators/test_denominators.py",
+              "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -I -B portable_lattice/l06/paired-outcome-denominators/denominators.py < each_fixture.json | cmp - each_fixture.expected.json"
+            ],
+            "elapsed_seconds": 6.573,
+            "existing_fixed_fixtures_replayed": 2,
+            "existing_methods_replayed": 8,
+            "fixture_comparison": {
+              "L06-common": {
+                "actual_stdout_sha256": "4cebb8373abc9b2f1314ca378acdf720e8121bfa4b252b3d31bec8bfcce5623d",
+                "details": {
+                  "common_denominator": 1,
+                  "common_difference": "-1",
+                  "own_difference": "0"
+                },
+                "prior_isolated_expected_exact": true
+              },
+              "L06-disjoint": {
+                "actual_stdout_sha256": "fbf29be47a98346345eaf608ffb3ad9f8b03299161d791bf0cc2da6b84ade8c1",
+                "details": {
+                  "common_denominator": 0,
+                  "common_difference": null,
+                  "own_difference": "-1"
+                },
+                "prior_isolated_expected_exact": true
+              }
+            },
+            "indexed_source_paths": [
+              {
+                "bytes": 2904,
+                "canonical_main_target": "absent",
+                "git_blob": "cb1add9fc1629deb3f80ecc849c4f6ce92491b22",
+                "path": "portable_lattice/l06/paired-outcome-denominators/MANIFEST.json",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "6189240e26563baa4cbd741cb5c61c8b14083bca296b749da33a56a78b46e287",
+                "source_commit": "81cae9801fd17b4279f1f1d837260b845a954b82"
+              },
+              {
+                "bytes": 5882,
+                "canonical_main_target": "absent",
+                "git_blob": "292131f1821520073fbf82f0f7f1ce0c8894f4c7",
+                "path": "portable_lattice/l06/paired-outcome-denominators/README.md",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "cd030726f314f10480052cec6427ab257bf0fe5ca13522d2df581eac8dc00d07",
+                "source_commit": "81cae9801fd17b4279f1f1d837260b845a954b82"
+              },
+              {
+                "bytes": 1311,
+                "canonical_main_target": "absent",
+                "git_blob": "c9de70b3a84cf898310d4cbc4c0ef8f61aabe907",
+                "path": "portable_lattice/l06/paired-outcome-denominators/SHA256SUMS",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "b6001d4853062e98e944a0209fbe87dcdc8a969bd71750389e8d60ec63404f65",
+                "source_commit": "81cae9801fd17b4279f1f1d837260b845a954b82"
+              },
+              {
+                "bytes": 9840,
+                "canonical_main_target": "absent",
+                "git_blob": "ea6676ba8eb5b22f24c238e1592d138e0fee7706",
+                "path": "portable_lattice/l06/paired-outcome-denominators/denominators.py",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "24214f5ad3ade0d9e2bb47b94821972c8a998bc5e1c07af6722f44a6812c2497",
+                "source_commit": "81cae9801fd17b4279f1f1d837260b845a954b82"
+              },
+              {
+                "bytes": 1890,
+                "canonical_main_target": "absent",
+                "git_blob": "e70709f854d36187a76ae362a60d649f1f3a9fca",
+                "path": "portable_lattice/l06/paired-outcome-denominators/example-common.expected.json",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "4cebb8373abc9b2f1314ca378acdf720e8121bfa4b252b3d31bec8bfcce5623d",
+                "source_commit": "81cae9801fd17b4279f1f1d837260b845a954b82"
+              },
+              {
+                "bytes": 1060,
+                "canonical_main_target": "absent",
+                "git_blob": "db7b645fc02e96255430aa8c78886ea1f21dc716",
+                "path": "portable_lattice/l06/paired-outcome-denominators/example-common.json",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "0b062a29f16cf62e994af3aeef396594d0d0baf14aaf634a110e74905780469d",
+                "source_commit": "81cae9801fd17b4279f1f1d837260b845a954b82"
+              },
+              {
+                "bytes": 1896,
+                "canonical_main_target": "absent",
+                "git_blob": "24b037e6f7ead39a52b04c0d83051d1064c9960b",
+                "path": "portable_lattice/l06/paired-outcome-denominators/example-disjoint.expected.json",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "fbf29be47a98346345eaf608ffb3ad9f8b03299161d791bf0cc2da6b84ade8c1",
+                "source_commit": "81cae9801fd17b4279f1f1d837260b845a954b82"
+              },
+              {
+                "bytes": 933,
+                "canonical_main_target": "absent",
+                "git_blob": "33ee51fae62c0aef6df9da523faa505715d8c8f4",
+                "path": "portable_lattice/l06/paired-outcome-denominators/example-disjoint.json",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "7990b46c26a565fc6f89c36215483c730c6ac7f8518fb2c61510ed4632dbdcad",
+                "source_commit": "81cae9801fd17b4279f1f1d837260b845a954b82"
+              },
+              {
+                "bytes": 6443,
+                "canonical_main_target": "absent",
+                "git_blob": "8f2f616a4643af1e92e9efc82bcb544dd99221d5",
+                "path": "portable_lattice/l06/paired-outcome-denominators/test_denominators.py",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "8d2f0756a7c1bb66bbec5c94a3c171e251626fa34fb748c760ab5a9b54438086",
+                "source_commit": "81cae9801fd17b4279f1f1d837260b845a954b82"
+              },
+              {
+                "bytes": 6459,
+                "canonical_main_target": "absent",
+                "git_blob": "5480f583f5a1188ffa47b9cbc346a259677da936",
+                "path": "portable_lattice/l06/missingness.py",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "ab767b1a0ea1605628f94c576a640d07e498dcffb30c07e2f020a4b934b936a7",
+                "source_commit": "81cae9801fd17b4279f1f1d837260b845a954b82"
+              },
+              {
+                "bytes": 8842,
+                "canonical_main_target": "absent",
+                "git_blob": "8656165fdf1dadb0ec93febbdee6c7414e33d269",
+                "path": "portable_lattice/l06/observed-frontier/observed_frontier.py",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "dcbe2e69008415d6f51a960e7ff0dad069be6f469476d25d0ecb1aad717a68ce",
+                "source_commit": "81cae9801fd17b4279f1f1d837260b845a954b82"
+              }
+            ],
+            "origin_pr": 124,
+            "origin_ref": "81cae9801fd17b4279f1f1d837260b845a954b82",
+            "prior_isolated_receipt_sha256": "386846414d56717c296d94c84f25034b3d8fdab0b2c9f7d771a51b6f891e63f4",
+            "suite_sha256": "1766a1fe994d3f1cb13c9b0cb30dbd1e799f526adc45651dd19bfb6679b55a0f"
+          },
+          "L07": {
+            "checksums_verified": 12,
+            "closure_count": 13,
+            "commands": [
+              "sha256sum -c portable_lattice/l07/typed-chain/SHA256SUMS",
+              "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -B portable_lattice/l07/typed-chain/test_typed_chain.py",
+              "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -I -B portable_lattice/l07/typed-chain/typed_chain.py < example.json | cmp - example.expected.json"
+            ],
+            "elapsed_seconds": 6.264,
+            "existing_fixed_fixtures_replayed": 1,
+            "existing_methods_replayed": 19,
+            "fixture_comparison": {
+              "L07": {
+                "actual_stdout_sha256": "5caca45d86d03dfb9d0fbc174b797ecce14977e790539178f12d6891ce18af7d",
+                "details": {
+                  "counts": {
+                    "terminal_resolved": 5,
+                    "terminal_status": {
+                      "absent": 0,
+                      "ambiguous": 0,
+                      "blocked_upstream": 4,
+                      "null": 0,
+                      "orphan": 1,
+                      "valid": 5
+                    },
+                    "terminal_unresolved": 5,
+                    "total_children": 10
+                  }
+                },
+                "prior_isolated_expected_exact": true
+              }
+            },
+            "indexed_source_paths": [
+              {
+                "bytes": 5004,
+                "canonical_main_target": "absent",
+                "git_blob": "fc6fa769b88e99ec56abb55683e0e599ffc0813f",
+                "path": "portable_lattice/l07/foreign_key_audit.py",
+                "scoped_main_exact_blob_matches": [
+                  "portable_pepe/native_data/foreign_key_audit.py"
+                ],
+                "sha256": "38e610a730148306577e502015fc400eda5f2a4f2f3d9e866e4a22c81e3fbc17",
+                "source_commit": "4a2aac0ad218f49db96cb1ca5ed93835c0856e96"
+              },
+              {
+                "bytes": 2557,
+                "canonical_main_target": "absent",
+                "git_blob": "959e3029b18fe9c5007dc25c35ff10751a2206b9",
+                "path": "portable_lattice/l07/typed-chain/PACKAGE_INDEX.json",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "c68984960f4acaf15613411e94af8b7a17837428b1e6d21e631cc25fe1f68c3d",
+                "source_commit": "4a2aac0ad218f49db96cb1ca5ed93835c0856e96"
+              },
+              {
+                "bytes": 4712,
+                "canonical_main_target": "absent",
+                "git_blob": "36c9dabf55ae9469e9f412d981b0209418aefac9",
+                "path": "portable_lattice/l07/typed-chain/README.md",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "8c3b6d0d71a4220fc95625bd1e0ea6e71c4e9308dd6686a46c25f09edd7b1b70",
+                "source_commit": "4a2aac0ad218f49db96cb1ca5ed93835c0856e96"
+              },
+              {
+                "bytes": 1378,
+                "canonical_main_target": "absent",
+                "git_blob": "a3297d3583b0373a8a97c043a3b5018106f925f5",
+                "path": "portable_lattice/l07/typed-chain/SHA256SUMS",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "9169ad8a68cc1d69aad10624dabb034f15a337682e347ba24323d1b95278fb5d",
+                "source_commit": "4a2aac0ad218f49db96cb1ca5ed93835c0856e96"
+              },
+              {
+                "bytes": 345,
+                "canonical_main_target": "absent",
+                "git_blob": "679ee5138667478aeb0703f0eb088d10fd3e1941",
+                "path": "portable_lattice/l07/typed-chain/SOURCE_PINS.json",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "ca74b89ed80cfbf6f66c1178f45f121fdbb971e8b4123a02e0283df90b1e1e2f",
+                "source_commit": "4a2aac0ad218f49db96cb1ca5ed93835c0856e96"
+              },
+              {
+                "bytes": 796,
+                "canonical_main_target": "absent",
+                "git_blob": "2d4372bccc3a73273631e88a4002a37a748d3f06",
+                "path": "portable_lattice/l07/typed-chain/VERIFICATION.json",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "1130a38ea0436994a3ffaa70c40323f7aca3dff1845aa33ac73277123828ebb9",
+                "source_commit": "4a2aac0ad218f49db96cb1ca5ed93835c0856e96"
+              },
+              {
+                "bytes": 691,
+                "canonical_main_target": "absent",
+                "git_blob": "bddd1fd2ef8c09102bd4b5e4b4d0853cc7d49115",
+                "path": "portable_lattice/l07/typed-chain/example.json",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "0648adba8a7862991c5073e7a615e00ed3d9005dbeecab6818d15808825ddfa5",
+                "source_commit": "4a2aac0ad218f49db96cb1ca5ed93835c0856e96"
+              },
+              {
+                "bytes": 3718,
+                "canonical_main_target": "absent",
+                "git_blob": "451a2a10b52c151c4a4aba295c343a04fab8a432",
+                "path": "portable_lattice/l07/typed-chain/example.expected.json",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "5caca45d86d03dfb9d0fbc174b797ecce14977e790539178f12d6891ce18af7d",
+                "source_commit": "4a2aac0ad218f49db96cb1ca5ed93835c0856e96"
+              },
+              {
+                "bytes": 8388,
+                "canonical_main_target": "absent",
+                "git_blob": "aafca43670f468c7a74e9a0bd9e0caa45bf71134",
+                "path": "portable_lattice/l07/typed-chain/test_typed_chain.py",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "c306ae872fff6aca681d47140337329d128587aff1b00882b044bba52a0da326",
+                "source_commit": "4a2aac0ad218f49db96cb1ca5ed93835c0856e96"
+              },
+              {
+                "bytes": 5222,
+                "canonical_main_target": "absent",
+                "git_blob": "24fcd22511f45f9df4d075584ebecb419bf6561d",
+                "path": "portable_lattice/l07/typed-chain/typed_chain.py",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "5a426c804f5c880bb1639dd5dc4667d3ddfb4229676ce3d33a21a14fadc4ecc9",
+                "source_commit": "4a2aac0ad218f49db96cb1ca5ed93835c0856e96"
+              },
+              {
+                "bytes": 4489,
+                "canonical_main_target": "absent",
+                "git_blob": "1dabc6a9a2e2f02aca4dfc9f1655173f9fdc1d11",
+                "path": "portable_lattice/l07/typed-chain/test-cache-red.txt",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "6a4e05ccf812016399de59dba76bb40e6afda738a93a8d173f83b0aa1d180bbb",
+                "source_commit": "4a2aac0ad218f49db96cb1ca5ed93835c0856e96"
+              },
+              {
+                "bytes": 119,
+                "canonical_main_target": "absent",
+                "git_blob": "227b5dcc445edbeb96d8483d6e26661ef6e6683f",
+                "path": "portable_lattice/l07/typed-chain/test-green.txt",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "8f95a30f3f5d00f2240c75b587dfa69b19673b55602a792f118443e28f24e859",
+                "source_commit": "4a2aac0ad218f49db96cb1ca5ed93835c0856e96"
+              },
+              {
+                "bytes": 5913,
+                "canonical_main_target": "absent",
+                "git_blob": "ba4457a6228a97a5ea6f871cef89ecfc8bc12a4f",
+                "path": "portable_lattice/l07/typed-chain/test-red.txt",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "9f823a99e999e769d8ee84a9ec14147895b47f0110302f7f1bf0b6115f219a0d",
+                "source_commit": "4a2aac0ad218f49db96cb1ca5ed93835c0856e96"
+              }
+            ],
+            "origin_pr": 123,
+            "origin_ref": "4a2aac0ad218f49db96cb1ca5ed93835c0856e96",
+            "prior_isolated_receipt_sha256": "b64895a88a901277fef904e538457584ff7700d878ded9721fe5e2e643822e75",
+            "suite_sha256": "5a755d41c9968dc64dc39211df43157281508bacc5f3798b34f5a7258288eceb"
+          },
+          "L08": {
+            "checksums_verified": 0,
+            "closure_count": 5,
+            "commands": [
+              "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -B portable_lattice/l08/version-mass/test_version_mass.py",
+              "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -I -B portable_lattice/l08/version-mass/version_mass.py < example.json | cmp - example.expected.json"
+            ],
+            "elapsed_seconds": 0.775,
+            "existing_fixed_fixtures_replayed": 1,
+            "existing_methods_replayed": 10,
+            "fixture_comparison": {
+              "L08": {
+                "actual_stdout_sha256": "20c8e8f1c8c80e1a0975cc49459a5b1dd70fe74912b4235f93a054c62aa8ecf4",
+                "details": {
+                  "after_invertible": false,
+                  "before_invertible": false,
+                  "moved_mass": 5,
+                  "relocation_matrix_rows": 4,
+                  "stable_mass": 5,
+                  "total_mass": 10
+                },
+                "prior_isolated_expected_exact": true
+              }
+            },
+            "indexed_source_paths": [
+              {
+                "bytes": 6323,
+                "canonical_main_target": "absent",
+                "git_blob": "a056da58b33ca8ba78f856244b30877be5b51a52",
+                "path": "portable_lattice/l08/crosswalk.py",
+                "scoped_main_exact_blob_matches": [
+                  "portable_pepe/native_data/crosswalk.py"
+                ],
+                "sha256": "c59e0b6c08d0a091e56973577ba83f6c73815799a64ab385aa1d91d557259bee",
+                "source_commit": "1751dab1aeda050b2432acd41f6d10a7ed5193a1"
+              },
+              {
+                "bytes": 7739,
+                "canonical_main_target": "absent",
+                "git_blob": "e238c9ca7020b380a2486fe84739aa1269c450d2",
+                "path": "portable_lattice/l08/version-mass/version_mass.py",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "c04c887231aa8a8b64ec11b576ef840269bb01d950f06f51ebf29d083ab37a72",
+                "source_commit": "1751dab1aeda050b2432acd41f6d10a7ed5193a1"
+              },
+              {
+                "bytes": 607,
+                "canonical_main_target": "absent",
+                "git_blob": "9e79f51db14d320ebab35afbb48be026d699ef95",
+                "path": "portable_lattice/l08/version-mass/example.json",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "06c9edaca54fc9f697302b2e87b10612ccb05ece9dfd6a5085875e2b5f602f16",
+                "source_commit": "1751dab1aeda050b2432acd41f6d10a7ed5193a1"
+              },
+              {
+                "bytes": 2488,
+                "canonical_main_target": "absent",
+                "git_blob": "3436baba02d6ad1a887ce9fc1bffc3e530211974",
+                "path": "portable_lattice/l08/version-mass/example.expected.json",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "20c8e8f1c8c80e1a0975cc49459a5b1dd70fe74912b4235f93a054c62aa8ecf4",
+                "source_commit": "1751dab1aeda050b2432acd41f6d10a7ed5193a1"
+              },
+              {
+                "bytes": 10359,
+                "canonical_main_target": "absent",
+                "git_blob": "b4230c82226a49389c5e46a36a5ae180122f8489",
+                "path": "portable_lattice/l08/version-mass/test_version_mass.py",
+                "scoped_main_exact_blob_matches": [],
+                "sha256": "f6abc03431a4d88e8b64fe7e11d8082c194dfb2fbc2243ea41bf3b0b370667c7",
+                "source_commit": "1751dab1aeda050b2432acd41f6d10a7ed5193a1"
+              }
+            ],
+            "origin_pr": 122,
+            "origin_ref": "1751dab1aeda050b2432acd41f6d10a7ed5193a1",
+            "prior_isolated_receipt_sha256": "c5d434c5c1e2149b22cdf74ae3397096b7cf4691baee9668db878a2c6cf43358",
+            "suite_sha256": "1db2326f2eba5e59708ea98a4deb89ebdc38e7c1d6c1a1a72fded371c7e55db4"
+          }
+        },
+        "limitations": [
+          "No L06-L, L07-K, L08-D, L07 root standalone ten-method suite, L08 root suite or other lane executions; all source paths immutable only.",
+          "L06 exact Boolean complete-case denominator differences are supplied-row mathematical comparisons, no population/causal/selection/imputation.",
+          "L07 exact typed child→bridge→terminal resolution status, index-only evidence; no payload join/real identity.",
+          "L08 exact typed declared two-version mass, no inferred mappings/actual allocation; historical native lexical discrepancy not retested or claimed fixed.",
+          "No actual archives/held source, arbitrary dispatch, main/registry/native activation, merge/deployment/public writes."
+        ],
+        "new_fixture_credit": 0,
+        "new_method_credit": 0,
+        "original_suites_replayed": 3,
+        "path_inventory_post_sha256": "8c5af7b1b69daafc1081a7fb3efea3825122c8c1d762eaaa808bedcc8ff495d3",
+        "path_inventory_pre_sha256": "8c5af7b1b69daafc1081a7fb3efea3825122c8c1d762eaaa808bedcc8ff495d3",
+        "post_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "pre_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "prior_joined_receipt_sha256": "9d70431054bfb28586f69f8c3df0e01380da87dec956a2eab7d9ba46fd2d2493",
+        "python": "3.13.5",
+        "schema": "lattice.v4.original_l06_l07_l08.joined_source_only_continuation.v1",
+        "scope": "Original batch1 L06-H, L07 typed-chain, L08 version-mass existing indexed suites only in isolated exact 225-path joined snapshot. No new product credit or source/index paths."
+      }
+    },
+    {
+      "scope": "L09/E4",
+      "exact_tree_paths": 225,
+      "receipt_bytes": 7448,
+      "receipt_sha256": "d3f4ccad5203253bf31d5188d121368ca77f04046d0f9420c2d0119359e99758",
+      "existing_methods": 18,
+      "existing_exact_fixtures": 8,
+      "receipt": {
+        "all_exact_git_sha_size_pre_post": true,
+        "all_source_paths_same": true,
+        "bytes": 1027229,
+        "existing_fixtures_replayed": 8,
+        "existing_methods_replayed": 18,
+        "fresh_exact_source_paths": 225,
+        "indexed_union_lead": "95987b9093eb21782e690bab5978ca97c048bfbd",
+        "joined_base_receipt_sha256": "9d70431054bfb28586f69f8c3df0e01380da87dec956a2eab7d9ba46fd2d2493",
+        "later_index_paths_excluded": true,
+        "latest_l09": "af17e5252f147e6ad7143ee2e977cff7d29ac12d",
+        "latest_l20": "8e83e67adb6424094477ab9789b9ff7260079a5e",
+        "latest_lead": "10f00608008a326c7c0c8124dd90cfd635530e3c",
+        "lead_index_blobs": [
+          {
+            "name": "lattice-v4-admission-20270101-batch1.json",
+            "sha": "bc0c055d50b8e83a67ea942b5861161e62512bdb"
+          },
+          {
+            "name": "lattice-v4-admission-20270101-batch2.json",
+            "sha": "1def25dfc4027b5201c36129df276a591c888249"
+          },
+          {
+            "name": "lattice-v4-e7-admission-20270101.json",
+            "sha": "82b86b0ee9585beb8aa14a29ae4b9e004a20a84a"
+          },
+          {
+            "name": "lattice-v4-prospective-followon-20270101.json",
+            "sha": "77784141c3c57d71234f5dba98ec55b10d535318"
+          }
+        ],
+        "limitations": "Only two literal reviewed original suites, no all-225 execution, no L17-C/L07-K/held lane or archive inspection or execution. Timestamp membership not full-bucket observation; E4 known panel projection only, unknown downstream withheld. No actual relationship/eligibility inference, deployment, source authenticity or lead adoption.",
+        "main": "2e6b82edf644ebcad591192ad16859cde8ac65fb",
+        "main_ahead": 5,
+        "main_behind": 0,
+        "main_drift_paths": [
+          "coordination/pocket-work/receipts/P03-v26-craft-pack-bench.json",
+          "coordination/pocket-work/receipts/P03-v26-craft-pack-bench.py",
+          "coordination/pocket-work/receipts/P10-craft-coverage-review.json",
+          "coordination/pocket-work/receipts/P10-craft-coverage-review.py",
+          "coordination/pocket-work/receipts/P17-v26-stdio.json",
+          "coordination/pocket-work/receipts/P17-v26-stdio.py",
+          "coordination/pocket-work/receipts/P19-v26-clean.json",
+          "coordination/pocket-work/receipts/P19-v26-clean.py",
+          "portable_saffron/s03/material_planning_coverage/README.md",
+          "portable_saffron/s03/material_planning_coverage/VERIFICATION.json",
+          "portable_saffron/s03/material_planning_coverage/example.expected.json",
+          "portable_saffron/s03/material_planning_coverage/example.json",
+          "portable_saffron/s03/material_planning_coverage/material_batch.py",
+          "portable_saffron/s03/material_planning_coverage/pack_plan.py",
+          "portable_saffron/s03/material_planning_coverage/test_material_batch.py"
+        ],
+        "main_prior": "88fdfff24986585802eec985b99a2d196734fbea",
+        "new_fixture_credit": 0,
+        "new_method_credit": 0,
+        "post_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "pre_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "prior_e4_source_map_sha256": "ef7e5059ada5891e1d23a499e383b142d2dbfed92ea91a8ddb53ba40c95d68a1",
+        "prior_l09_admission_sha256": "4a63e258979c2fce79a454bef64cb49578e850ca6a58ac90a22c0ff82865e8ec",
+        "schema": "lattice.v4.joined_original_l09_e4_replay.v1",
+        "scope": "Original indexed L09-H and L20-E4 fixed source-only suites in fresh exact 225-path tree; no source changes, no new credit, no publication or integration.",
+        "suites": [
+          {
+            "all_225_exact_after": true,
+            "checksums_passed": 20,
+            "commands": [
+              "sha256sum -c portable_lattice/l09/grid-envelope-alignment/SHA256SUMS",
+              "python -I -B portable_lattice/l09/grid-envelope-alignment/test_alignment.py -v",
+              "python -I -B portable_lattice/l09/grid-envelope-alignment/grid_envelope_alignment.py < portable_lattice/l09/grid-envelope-alignment/example.json | cmp - portable_lattice/l09/grid-envelope-alignment/example.expected.json",
+              "python -I -B portable_lattice/l09/grid-envelope-alignment/grid_envelope_alignment.py < portable_lattice/l09/grid-envelope-alignment/example.empty.json | cmp - portable_lattice/l09/grid-envelope-alignment/example.empty.expected.json",
+              "python -I -B portable_lattice/l09/grid-envelope-alignment/grid_envelope_alignment.py < portable_lattice/l09/grid-envelope-alignment/example.nonoverload.json | cmp - portable_lattice/l09/grid-envelope-alignment/example.nonoverload.expected.json",
+              "python -I -B portable_lattice/l09/grid-envelope-alignment/grid_envelope_alignment.py < portable_lattice/l09/grid-envelope-alignment/example.partial.json | cmp - portable_lattice/l09/grid-envelope-alignment/example.partial.expected.json",
+              "python -I -B portable_lattice/l09/grid-envelope-alignment/grid_envelope_alignment.py < portable_lattice/l09/grid-envelope-alignment/example.unknown.json | cmp - portable_lattice/l09/grid-envelope-alignment/example.unknown.expected.json"
+            ],
+            "elapsed_seconds": 5.364,
+            "existing_methods": 10,
+            "fixture_sha256": {
+              "example": "04adce455ca9f546e8d7397f798fab851e4dd4df7a972972c04b8799d87cb244",
+              "example.empty": "c21de36a60b5643517e38b3d032010dfbebe3175723ede9d27668f36d8915394",
+              "example.nonoverload": "7e5d2f97850215e41176315cd75e963d9f272908f5cad3f6d89417edac949c9c",
+              "example.partial": "e3d7cde8ee3f827536cde0f97c8920911174806c5355aeceb7ab1b5a9bc0899d",
+              "example.unknown": "2164f03a6bb26a478ff2c72bc773757ce31c9a3d299a3a5c2f5c4f58c0a8c041"
+            },
+            "lane": "L09-H",
+            "log_sha256": "a14c7308b518c0cf040481a444b723ce5fd9abfa86fce465f77eee38bccc1840",
+            "original_origin": "5aeca544bb94af81cc89edd8a7ee7ad337a93299",
+            "prior_isolated_fixture_exact_equal": true,
+            "source_closure_paths": 21
+          },
+          {
+            "all_225_exact_after": true,
+            "checksums_passed": 18,
+            "commands": [
+              "sha256sum -c portable_lattice/l20/compositional-acceptance-v2/slice-e4/SHA256SUMS",
+              "python -I -B portable_lattice/l20/compositional-acceptance-v2/slice-e4/test_slice_e4.py -v",
+              "python -I -B portable_lattice/l20/compositional-acceptance-v2/slice-e4/slice_e4.py < portable_lattice/l20/compositional-acceptance-v2/slice-e4/example-common.json | cmp - portable_lattice/l20/compositional-acceptance-v2/slice-e4/example-common.expected.json",
+              "python -I -B portable_lattice/l20/compositional-acceptance-v2/slice-e4/slice_e4.py < portable_lattice/l20/compositional-acceptance-v2/slice-e4/example-disjoint.json | cmp - portable_lattice/l20/compositional-acceptance-v2/slice-e4/example-disjoint.expected.json",
+              "python -I -B portable_lattice/l20/compositional-acceptance-v2/slice-e4/slice_e4.py < portable_lattice/l20/compositional-acceptance-v2/slice-e4/example-unknown.json | cmp - portable_lattice/l20/compositional-acceptance-v2/slice-e4/example-unknown.expected.json"
+            ],
+            "elapsed_seconds": 25.255,
+            "existing_methods": 8,
+            "fixture_sha256": {
+              "example-common": "7ae3319aa3a8d0bcc1eae02df3de8839a9be941225e2c2452016715ef62537a2",
+              "example-disjoint": "4eea265dd76998117d90ccf2bc86d9212733411fc4a564ef7c9f992c4a331071",
+              "example-unknown": "d8b7e878fe9a7b54a51bcb922325edd4c8270f4760abbd3a8adf8dd13829a42f"
+            },
+            "lane": "L20-E4",
+            "log_sha256": "a3154004b1d416672a761819685638fc3b9e5ca107fb6b826480d561b12155e0",
+            "original_origin": "8c98d23792dae06ed9ce956fd8a342a623239572",
+            "prior_isolated_fixture_exact_equal": true,
+            "source_closure_paths": 19
+          }
+        ]
+      }
+    },
+    {
+      "scope": "L10-F",
+      "exact_tree_paths": 225,
+      "receipt_bytes": 11599,
+      "receipt_sha256": "13df437ea84d7e34fa03ec698645261c1adc181ed21dffe0babf778c0209dae8",
+      "existing_methods": 10,
+      "existing_exact_fixtures": 2,
+      "receipt": {
+        "checksums_verified": 14,
+        "commands": [
+          "sha256sum -c portable_lattice/l10/eligibility-count-profile/SHA256SUMS",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -B portable_lattice/l10/eligibility-count-profile/test_profile.py",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -I -B portable_lattice/l10/eligibility-count-profile/profile.py < example.{diagonal,adjacent}.json | cmp - corresponding.expected.json",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -I -B BOUNDARY.py"
+        ],
+        "elapsed_seconds": 13.404,
+        "exact_225_unchanged": true,
+        "existing_fixed_fixtures_replayed": 2,
+        "existing_methods_replayed": 10,
+        "fixture_comparison": {
+          "adjacent": {
+            "actual_stdout_sha256": "5d313b33cd5e07e63fafad88e00dee58d7cfa485799a480fbcec202b4911c0be",
+            "joint_counts": {
+              "fail": 2,
+              "pass": 2,
+              "undefined": 0
+            },
+            "prior_isolated_fixture_exact": true,
+            "strata_mass": [
+              1,
+              2,
+              1
+            ],
+            "strata_pass": [
+              1,
+              1,
+              0
+            ]
+          },
+          "diagonal": {
+            "actual_stdout_sha256": "0feda6b7fa8554dbc5ea7f38ece4d7da5e0f1faabe0d5e0f46df5990614fa7d1",
+            "joint_counts": {
+              "fail": 2,
+              "pass": 2,
+              "undefined": 0
+            },
+            "prior_isolated_fixture_exact": true,
+            "strata_mass": [
+              1,
+              2,
+              1
+            ],
+            "strata_pass": [
+              1,
+              0,
+              1
+            ]
+          }
+        },
+        "independent_control": {
+          "known_invited": {
+            "actual_c_stdout_sha256": "b0ea852bb1b43f2f96c27b2741bba5cb96df539ef9c23a77842d3ea6234cdaf9",
+            "actual_f_stdout_sha256": "48f03098f1279c55f196309898575df03dc0461db10a1393d3cf63238834a1a2",
+            "actual_joint_counts": {
+              "fail": 1,
+              "pass": 1,
+              "undefined": 0
+            },
+            "direct_strata": [
+              {
+                "count": 1,
+                "denominators": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "hypothetical_unknown_eligible_count": 0,
+                "joint": "fail",
+                "known_eligible_count": 1,
+                "metric2": "pass",
+                "stratum": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "count": 1,
+                "denominators": [
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "hypothetical_unknown_eligible_count": 1,
+                "joint": "pass",
+                "known_eligible_count": 1,
+                "metric2": "pass",
+                "stratum": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "request_sha256": "a1bbca73dc87d5d381a54777f5c6a613dcb05ffe18a58988fa58c300bdfea55e"
+          },
+          "known_not_invited": {
+            "actual_c_stdout_sha256": "2cd75fda2993451bcf3569483b0ec1dd3d03e091a2837a6aa825094242f466a6",
+            "actual_f_stdout_sha256": "02a29979bd21306101f2947d0e8d1c721318f3d6351f19a0a5a41a61a918d1f8",
+            "actual_joint_counts": {
+              "fail": 1,
+              "pass": 0,
+              "undefined": 1
+            },
+            "direct_strata": [
+              {
+                "count": 1,
+                "denominators": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "hypothetical_unknown_eligible_count": 0,
+                "joint": "undefined",
+                "known_eligible_count": 1,
+                "metric2": "pass",
+                "stratum": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "count": 1,
+                "denominators": [
+                  1,
+                  1,
+                  2,
+                  2
+                ],
+                "hypothetical_unknown_eligible_count": 1,
+                "joint": "fail",
+                "known_eligible_count": 1,
+                "metric2": "pass",
+                "stratum": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "request_sha256": "709034831a625e0db501152b944ebff714f0066c32a0f7f17358c4c9e69d867e"
+          }
+        },
+        "independent_control_script_sha256": "bde6aa7323483d2c08426c405a1a77ac07a16ff633ad759b21c3c64437269fb3",
+        "independent_control_sha256": "644061484bb15f9ac7cd1aef9dc280f0d2d61705d15f4f804469415ba9f022cc",
+        "joined_bytes": 1027229,
+        "joined_index_commit": "95987b9093eb21782e690bab5978ca97c048bfbd",
+        "joined_main": "88fdfff24986585802eec985b99a2d196734fbea",
+        "joined_unique_paths": 225,
+        "l10_f_exact_closure": [
+          {
+            "blob": "89ba9a9e5dd169368e1f46f500e5c78d179489b2",
+            "bytes": 5831,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/bounds/eligibility_bounds.py",
+            "pr_blob": "89ba9a9e5dd169368e1f46f500e5c78d179489b2",
+            "sha256": "cb301dbca836d3400b0cd1126a0c5ea8de277a681de68089f2832dd82950e4f8"
+          },
+          {
+            "blob": "f9f9c817c8b54f6b12b10e9de5ef3ac93a24d9dd",
+            "bytes": 8236,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/coupled-wave-bounds/coupled_bounds.py",
+            "pr_blob": "f9f9c817c8b54f6b12b10e9de5ef3ac93a24d9dd",
+            "sha256": "eb9037cbdd40d1346bb7a0df74d79064eeb4a12416a33021b2ccc5f13413667b"
+          },
+          {
+            "blob": "d8bb29dc9d539d818df8727fc9c8208a661cfa2a",
+            "bytes": 1398,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/eligibility-count-profile/MANIFEST.json",
+            "pr_blob": "d8bb29dc9d539d818df8727fc9c8208a661cfa2a",
+            "sha256": "2936d9de3beff29f2282cb33dae9095f54ddaa0d7779937af147e9cd885cd03b"
+          },
+          {
+            "blob": "6000996c372a6ea83a164700663fd6979dd22f40",
+            "bytes": 5794,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/eligibility-count-profile/README.md",
+            "pr_blob": "6000996c372a6ea83a164700663fd6979dd22f40",
+            "sha256": "e8f8e8ce637d2a505e6c8d9c1bed4fe7bdc7a13fba3c65d662992e036342ca18"
+          },
+          {
+            "blob": "04ae86de270f149104ff54584f32a8512433f625",
+            "bytes": 1774,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/eligibility-count-profile/SHA256SUMS",
+            "pr_blob": "04ae86de270f149104ff54584f32a8512433f625",
+            "sha256": "4755b1343613fe32056b345e873c1668e25d1945070eb7d60f6d5fc1c8fbab06"
+          },
+          {
+            "blob": "1d9652726c42047592029f28ea38c2fbc722f686",
+            "bytes": 3391,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/eligibility-count-profile/example.adjacent.expected.json",
+            "pr_blob": "1d9652726c42047592029f28ea38c2fbc722f686",
+            "sha256": "5d313b33cd5e07e63fafad88e00dee58d7cfa485799a480fbcec202b4911c0be"
+          },
+          {
+            "blob": "6b35887b70c67cddf9a9b4c4c719620ef5cef0c8",
+            "bytes": 2655,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/eligibility-count-profile/example.adjacent.json",
+            "pr_blob": "6b35887b70c67cddf9a9b4c4c719620ef5cef0c8",
+            "sha256": "0f1dffa0eb037fb56f59bb4095b6083385ec361158540f864ba23765f7248730"
+          },
+          {
+            "blob": "a19ca3cc9e03fc484845a780729681015971058b",
+            "bytes": 3391,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/eligibility-count-profile/example.diagonal.expected.json",
+            "pr_blob": "a19ca3cc9e03fc484845a780729681015971058b",
+            "sha256": "0feda6b7fa8554dbc5ea7f38ece4d7da5e0f1faabe0d5e0f46df5990614fa7d1"
+          },
+          {
+            "blob": "455a866e3f0b858b34b8777df83eaf5bd5b2f631",
+            "bytes": 2653,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/eligibility-count-profile/example.diagonal.json",
+            "pr_blob": "455a866e3f0b858b34b8777df83eaf5bd5b2f631",
+            "sha256": "db59381cb606227c99c2520ae89343ceb0b452897d1c2b6dcdf8a319fd7fd068"
+          },
+          {
+            "blob": "0f3ae5695ce09adfcce8fdc09bda9895ff954418",
+            "bytes": 9012,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/eligibility-count-profile/profile.py",
+            "pr_blob": "0f3ae5695ce09adfcce8fdc09bda9895ff954418",
+            "sha256": "b5dd6addefe0d419b379c92e7f0bea6ebf10ab367919ad627e1188143f6e0783"
+          },
+          {
+            "blob": "6ae761baaea7160db49653c439445c30494a9257",
+            "bytes": 8310,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/eligibility-count-profile/test_profile.py",
+            "pr_blob": "6ae761baaea7160db49653c439445c30494a9257",
+            "sha256": "26a657c5846df04f568bb9b82c001adf63f93532c71210b591912ba96ea1a36c"
+          },
+          {
+            "blob": "758421405723919affe3de0dd0ede04842ac7934",
+            "bytes": 10217,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/joint-feasibility/joint_feasibility.py",
+            "pr_blob": "758421405723919affe3de0dd0ede04842ac7934",
+            "sha256": "e3f2376b9b06db85822ae390b4175057bd04f25b3f7bf05b3ee93bdb2a9d9f05"
+          },
+          {
+            "blob": "596bbbef28dfddca8f1b8065775c22876d07e8a4",
+            "bytes": 11602,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/multi-metric-joint/multi_metric.py",
+            "pr_blob": "596bbbef28dfddca8f1b8065775c22876d07e8a4",
+            "sha256": "4ecabdaa7bde3d810e5da1006733dec812662138d49ed447b21742d09fd0c80b"
+          },
+          {
+            "blob": "36b67af4aad72ff9454a06e98ba5526d2fadc7d9",
+            "bytes": 12398,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/one-bit-sensitivity/sensitivity.py",
+            "pr_blob": "36b67af4aad72ff9454a06e98ba5526d2fadc7d9",
+            "sha256": "ba3f0ae9f429ec146fac2ba196c8edc0b69f3c1a6dc53782dbff071a59a8056c"
+          },
+          {
+            "blob": "c04be7d289505f6c86545db117d8557c6eb651fe",
+            "bytes": 6051,
+            "exact": true,
+            "main_blob": null,
+            "path": "portable_lattice/l10/survey_flow.py",
+            "pr_blob": "c04be7d289505f6c86545db117d8557c6eb651fe",
+            "sha256": "de6f35043d1be235e4e1d0e700ddac82a908e9851766ac534fb3b5b28291db5d"
+          }
+        ],
+        "limits": [
+          "All exact 225 loose paths copied by immutable receipt path/size/blob/SHA; fingerprint sorted UTF8 path + NUL + raw SHA256. No extra paths in replay, later lead paths excluded.",
+          "Original F suites only, not all other indexed suites or new L10-I repeat; independent two-case direct exact Fraction denominator check distinct from I conditional overlap.",
+          "Known eligible not invited is a zero invited denominator in stratum0; second metric remains defined. Shared unknown counts hypothetical, no chosen eligibility.",
+          "No L12 projection, source authenticity, actual survey response or population estimates, native/registry/adoption/merge/deploy."
+        ],
+        "new_fixture_credit": 0,
+        "new_method_credit": 0,
+        "origin_pr": 138,
+        "origin_ref": "dc6382bf2d4ee4c28a09aaa5c663d8dd85180e1a",
+        "original_suites_replayed": 1,
+        "path_inventory_post_sha256": "8c5af7b1b69daafc1081a7fb3efea3825122c8c1d762eaaa808bedcc8ff495d3",
+        "path_inventory_pre_sha256": "8c5af7b1b69daafc1081a7fb3efea3825122c8c1d762eaaa808bedcc8ff495d3",
+        "post_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "pre_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "prior_isolated_receipt_sha256": "60b89e8a21a98412d2c266991cb07108b00743ac79421a3d23c536c9439814c5",
+        "prior_joined_receipt_sha256": "9d70431054bfb28586f69f8c3df0e01380da87dec956a2eab7d9ba46fd2d2493",
+        "python": "3.13.5",
+        "schema": "lattice.v4.l10_f.joined_source_only_continuation.v1",
+        "scope": "Original L10-F previously reviewed indexed eligibility-count-profile suite re-executed within exact 225-path joined source-only isolated snapshot. No new product method credit, no new source or index paths, no actual eligibility or population inference.",
+        "suite_sha256": "11d55e296c75309d40dbfcdfefda94b6f92de1e005e15814a0c5ff277cd51626"
+      }
+    },
+    {
+      "scope": "L12-G",
+      "exact_tree_paths": 225,
+      "receipt_bytes": 10433,
+      "receipt_sha256": "2c86f972e0d07140be3c01d46c5192f6bf9b4cefa1bbc71af43b7d51ed7b8429",
+      "existing_methods": 8,
+      "existing_exact_fixtures": 2,
+      "receipt": {
+        "commands": [
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -B portable_lattice/l12/common-eligible-denominators/test_common.py",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -I -B portable_lattice/l12/common-eligible-denominators/common_eligible.py < example-{common,disjoint}.json | cmp - corresponding.expected.json",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -I -B BOUNDARY.py"
+        ],
+        "elapsed_seconds": 7.077,
+        "exact_225_unchanged": true,
+        "existing_fixed_fixtures_replayed": 2,
+        "existing_methods_replayed": 8,
+        "fixture_comparison": {
+          "common": {
+            "actual_stdout_sha256": "7dcd062a840daa2619c88167c7df6432981e13ba845d1bd960d2f4fa79649eb4",
+            "common_denominator": 1,
+            "common_difference": "0",
+            "left_own_denominator": 1,
+            "own_difference": "0",
+            "prior_isolated_fixture_exact": true,
+            "right_own_denominator": 1
+          },
+          "disjoint": {
+            "actual_stdout_sha256": "4f64f051af138943611259d251663bdb2a38e0462bca8bf720b2834ccde95d46",
+            "common_denominator": 0,
+            "common_difference": null,
+            "left_own_denominator": 1,
+            "own_difference": "0",
+            "prior_isolated_fixture_exact": true,
+            "right_own_denominator": 1
+          }
+        },
+        "independent_comparison_note": "known_observed_false and unreported support equal prior isolated; known_ineligible new audit comparator has no prior matching input, prior_isolated_support_equal=false means not compared, not mismatch. No product method credit.",
+        "independent_control": {
+          "known_ineligible": {
+            "actual_c_stdout_sha256": "c64119e3a44b3e32efabbaf7b0b69cf12fc00b81074c0b770bf84965b4894d47",
+            "actual_g_stdout_sha256": "1d886ca3fd86c258cf1956f3bbd12b7989332306cb99bdc21546e06ffc5193ae",
+            "completion_count": 1,
+            "direct_profiles": [
+              {
+                "common_denominator": 0,
+                "common_difference": null,
+                "count": 1,
+                "left_common_observed": 0,
+                "left_own_denominator": 1,
+                "left_own_observed": 1,
+                "right_common_observed": 0,
+                "right_own_denominator": 0,
+                "right_own_observed": 0
+              }
+            ],
+            "prior_isolated_support_equal": false,
+            "request_sha256": "4e485bf3c6bcfc34539389f325e69c329b1a59b332a38475954e4fe07903fbca",
+            "unknown_cell_count": 0
+          },
+          "known_observed_false": {
+            "actual_c_stdout_sha256": "930400e07cc4a5297490b87d63190f9670213b28b9bdfabd3312569cdf4db6b5",
+            "actual_g_stdout_sha256": "749fdcd4218ca0c6d97dd0f7f0fbb1a7ff841171139f67c446b954ed3e12c644",
+            "completion_count": 1,
+            "direct_profiles": [
+              {
+                "common_denominator": 1,
+                "common_difference": "-1",
+                "count": 1,
+                "left_common_observed": 1,
+                "left_own_denominator": 1,
+                "left_own_observed": 1,
+                "right_common_observed": 0,
+                "right_own_denominator": 1,
+                "right_own_observed": 0
+              }
+            ],
+            "prior_isolated_support_equal": true,
+            "request_sha256": "1ace5f76d8984cd70661a2a27d966b37a1b3a8827a30f307996493242da89f25",
+            "unknown_cell_count": 0
+          },
+          "unreported": {
+            "actual_c_stdout_sha256": "b03347c3785f043051cafc8d76fbf8c869cf8b461af391fd4356f64564e99712",
+            "actual_g_stdout_sha256": "d105c5926217ef9a3347a81db65ab90a838854350dc8c16b85d62e81fa77ccf6",
+            "completion_count": 3,
+            "direct_profiles": [
+              {
+                "common_denominator": 1,
+                "common_difference": "0",
+                "count": 1,
+                "left_common_observed": 1,
+                "left_own_denominator": 1,
+                "left_own_observed": 1,
+                "right_common_observed": 1,
+                "right_own_denominator": 1,
+                "right_own_observed": 1
+              },
+              {
+                "common_denominator": 1,
+                "common_difference": "-1",
+                "count": 1,
+                "left_common_observed": 1,
+                "left_own_denominator": 1,
+                "left_own_observed": 1,
+                "right_common_observed": 0,
+                "right_own_denominator": 1,
+                "right_own_observed": 0
+              },
+              {
+                "common_denominator": 0,
+                "common_difference": null,
+                "count": 1,
+                "left_common_observed": 0,
+                "left_own_denominator": 1,
+                "left_own_observed": 1,
+                "right_common_observed": 0,
+                "right_own_denominator": 0,
+                "right_own_observed": 0
+              }
+            ],
+            "prior_isolated_support_equal": true,
+            "request_sha256": "349555d97e20ec3d4b1bff25b0cb7b579abd61b5a33569130a87941d7067c43a",
+            "unknown_cell_count": 1
+          }
+        },
+        "independent_control_script_sha256": "1514ca77816715f5c31f1ef325e09cbf8f30983c5ab4c676f7e68b1d4a0dedb4",
+        "independent_control_sha256": "fc9f14af4a06db3f655c9212177c36617d7081003c2102471a563ea6e3bf18af",
+        "joined_bytes": 1027229,
+        "joined_index_commit": "95987b9093eb21782e690bab5978ca97c048bfbd",
+        "joined_main": "88fdfff24986585802eec985b99a2d196734fbea",
+        "joined_unique_paths": 225,
+        "l12_g_exact_closure": [
+          {
+            "blob": "293130072bd9e0c9f5b5d7aa350657fd004d8f83",
+            "main": "NOT_FOUND",
+            "native": "NOT_FOUND",
+            "native_flat": "NOT_FOUND",
+            "path": "portable_lattice/l12/attrition.py",
+            "sha256": "036540b91bf501e853363fd10a128d40b427af7064208d80e003a787409b4427",
+            "size": 4857
+          },
+          {
+            "blob": "c5caab8d4d9447bb38b24e101610223d2df11862",
+            "main": "NOT_FOUND",
+            "native": "NOT_FOUND",
+            "native_flat": "NOT_FOUND",
+            "path": "portable_lattice/l12/roster-retention-bounds/retention_bounds.py",
+            "sha256": "9301093878f1ea62cc729e48123c8d1823df8a9d6bccc7643c7f9795f9333e48",
+            "size": 6774
+          },
+          {
+            "blob": "1708ba86e935489b5682d878c6f1c1b19b155a4b",
+            "main": "NOT_FOUND",
+            "native": "NOT_FOUND",
+            "native_flat": "NOT_FOUND",
+            "path": "portable_lattice/l12/coupled-retention/coupled_retention.py",
+            "sha256": "303f31b0b159228785216342304d3e50057290c3e4052fa27305418d26ac79df",
+            "size": 8367
+          },
+          {
+            "blob": "129f8e571948414d27c81c2fa7f38dcda05b23f6",
+            "main": "NOT_FOUND",
+            "native": "NOT_FOUND",
+            "native_flat": "NOT_FOUND",
+            "path": "portable_lattice/l12/cross-horizon-joint/cross_horizon.py",
+            "sha256": "b369d3f7b513fb8916eaf11b30e801788838c9473a353dccf853f839b8db98cc",
+            "size": 9990
+          },
+          {
+            "blob": "b6bb2d536223266f196bda0b92ff604cbceadddd",
+            "main": "NOT_FOUND",
+            "native": "NOT_FOUND",
+            "native_flat": "NOT_FOUND",
+            "path": "portable_lattice/l12/common-eligible-denominators/common_eligible.py",
+            "sha256": "3c3d2c1e8da8193a54ae66477c2f292a5cd97566e88021dd7fdb63fd7b92fed2",
+            "size": 9917
+          },
+          {
+            "blob": "98d465837c3fa4238758ac9bff05f8337910340e",
+            "main": "NOT_FOUND",
+            "native": "NOT_FOUND",
+            "native_flat": "NOT_FOUND",
+            "path": "portable_lattice/l12/common-eligible-denominators/test_common.py",
+            "sha256": "e861da6a95a90ac7332ed9399b054c2f63e28908ec02704c4843abf375839ca9",
+            "size": 7021
+          },
+          {
+            "blob": "c8f9eaeaed2bdd2b5bc8d6931bc1f5176746f716",
+            "main": "NOT_FOUND",
+            "native": "NOT_FOUND",
+            "native_flat": "NOT_FOUND",
+            "path": "portable_lattice/l12/common-eligible-denominators/example-common.json",
+            "sha256": "a0b44440c08bd4ef044ce4d45b7f11ad458989dfa48198fb4114733c63416c84",
+            "size": 1370
+          },
+          {
+            "blob": "f1e28d89874d0e515d83b869ca5a9e76186ef1eb",
+            "main": "NOT_FOUND",
+            "native": "NOT_FOUND",
+            "native_flat": "NOT_FOUND",
+            "path": "portable_lattice/l12/common-eligible-denominators/example-common.expected.json",
+            "sha256": "7dcd062a840daa2619c88167c7df6432981e13ba845d1bd960d2f4fa79649eb4",
+            "size": 1625
+          },
+          {
+            "blob": "503aad85e20ece887c00c264a0e8f1e56a04cf20",
+            "main": "NOT_FOUND",
+            "native": "NOT_FOUND",
+            "native_flat": "NOT_FOUND",
+            "path": "portable_lattice/l12/common-eligible-denominators/example-disjoint.json",
+            "sha256": "a6e9e25e7db961825930623b53e6f6dc44475150c6be7ffd47c83abfd9099464",
+            "size": 1370
+          },
+          {
+            "blob": "5fdd58091ecfe13c1d62c8b4dc29b3016f8e394e",
+            "main": "NOT_FOUND",
+            "native": "NOT_FOUND",
+            "native_flat": "NOT_FOUND",
+            "path": "portable_lattice/l12/common-eligible-denominators/example-disjoint.expected.json",
+            "sha256": "4f64f051af138943611259d251663bdb2a38e0462bca8bf720b2834ccde95d46",
+            "size": 1629
+          }
+        ],
+        "limits": [
+          "225 exact loose indexed files copied by immutable path/size/blob/SHA; no extra paths in candidate; later indices excluded; held L13 never read/executed.",
+          "One original G existing suite, existing 12 seeded oracle cases/6561 completion boundary/changed-missing pins rechecked, not L12-J or E7 repeat.",
+          "Only explicit known supplied state vs absent hypothetical O/M/I; common denominator zero means unavailable, never imputed zero difference or actual response. Known false not unknown.",
+          "No actual eligibility/assignment, dropout, population/causal inference, source authenticity, source completeness, activation/registry/native/merge/deploy."
+        ],
+        "new_fixture_credit": 0,
+        "new_method_credit": 0,
+        "origin_pr": 139,
+        "origin_ref": "3463fec42e9315b55d645e80c7ce7c0ca04ef5c9",
+        "original_suites_replayed": 1,
+        "path_inventory_post_sha256": "8c5af7b1b69daafc1081a7fb3efea3825122c8c1d762eaaa808bedcc8ff495d3",
+        "path_inventory_pre_sha256": "8c5af7b1b69daafc1081a7fb3efea3825122c8c1d762eaaa808bedcc8ff495d3",
+        "post_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "pre_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "prior_isolated_description_sha256": "7aedbe2789c5097217a392b053c3b3705c7ecaa816666370a19569ac9fbbf6e2",
+        "prior_isolated_file_index_sha256": "c5df20c798a1444f323381593d9ec2f783ff7752bf1987263b9d6949a2dde4bb",
+        "prior_joined_receipt_sha256": "9d70431054bfb28586f69f8c3df0e01380da87dec956a2eab7d9ba46fd2d2493",
+        "python": "3.13.5",
+        "schema": "lattice.v4.l12_g.joined_source_only_continuation.v1",
+        "scope": "Original L12-G common eligible denominators source-only admission suite from batch1 (not batch2, L12-J or E7) re-executed within exact 225-path joined snapshot. No new product credit or source/index paths.",
+        "suite_sha256": "b58b58c99cc303bbe6622fc424429508f011d37da7d7fbb78bb429b2d7c4ea4d"
+      }
+    },
+    {
+      "scope": "L14-G",
+      "exact_tree_paths": 225,
+      "receipt_bytes": 2877,
+      "receipt_sha256": "dadb119290135bd78e8c5dba8ca6719b0f20592f70dc50ca28441148cb3c287f",
+      "existing_methods": 8,
+      "existing_exact_fixtures": 2,
+      "receipt": {
+        "schema": "lattice.v4.joined_original_l14_replay.v1",
+        "scope": "Original L14 G selected-proof partition, fixed source-only replay inside fresh exact 225-path tree. No source change, no new test credit, no archive, no integration or public write.",
+        "main": "88fdfff24986585802eec985b99a2d196734fbea",
+        "latest_lead": "4b71fb5a20c81ab37a21a6c88d3233c83f1521cf",
+        "indexed_union_lead": "95987b9093eb21782e690bab5978ca97c048bfbd",
+        "later_index_paths_excluded": true,
+        "original_l14_origin": "0a8740231b8a6e9b319118947ccbc87adf769410",
+        "prior_isolated_admission_sha256": "c2f668896b469cc540a4a2426fcc1ee4ae1f2926664e08a7cd65df8c07ae060c",
+        "joined_base_receipt_sha256": "9d70431054bfb28586f69f8c3df0e01380da87dec956a2eab7d9ba46fd2d2493",
+        "fresh_exact_source_paths": 225,
+        "bytes": 1027229,
+        "pre_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "post_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "all_exact_git_sha_size_pre_post": true,
+        "all_source_paths_same": true,
+        "original_l14_closure_paths": 12,
+        "original_l14_checksums_passed": 11,
+        "existing_methods_replayed": 8,
+        "elapsed_seconds": 9.259,
+        "log_sha256": "3722a1e3a86a4892a2f740b603e0c2c146f4d5a4ce4d0a94df7361b5e5a0827f",
+        "existing_exact_cli_fixtures": {
+          "partial": "c9c73204d3190bb771c5a1d59af1a8704c0d5b30a7045b4863ca836f06cea651",
+          "full": "cc8b31a26605e5dabc2bcc2d51235c24a5438afec71810ede710421b0f0ae996"
+        },
+        "new_method_credit": 0,
+        "new_fixture_credit": 0,
+        "prior_isolated_fixture_exact_equal": true,
+        "unrelated_path_control": "213 additional indexed paths compared with 12-path original source-only admission did not affect these actual L14 output bytes.",
+        "independent_falsifier": {
+          "actual_valid_parent_selected": 3,
+          "covered": 2,
+          "residual": 1,
+          "original_hidden": 2,
+          "actual_wrong_caller_root_refusal_exit": 2,
+          "actual_omitted_residual_refusal_exit": 2,
+          "no_stdout_on_refusal": true,
+          "raw_tokens_disclosed": false,
+          "valid_pristine_repeat_exact": true
+        },
+        "commands": [
+          "sha256sum -c portable_lattice/l14/proof-partition/SHA256SUMS",
+          "(cd portable_lattice/l14/proof-partition && python3 -B -m unittest -v test_partition)",
+          "python3 -I -B portable_lattice/l14/proof-partition/proof_partition.py < portable_lattice/l14/proof-partition/partial.json | cmp - portable_lattice/l14/proof-partition/partial.expected.json",
+          "python3 -I -B portable_lattice/l14/proof-partition/proof_partition.py < portable_lattice/l14/proof-partition/full.json | cmp - portable_lattice/l14/proof-partition/full.expected.json"
+        ],
+        "limitations": "Only original L14 fixed suite and fixtures on exact union, not full 225 execution or main/host integration. No hidden row recovery, source authenticity, actual sharing or private data; all fixtures synthetic."
+      }
+    },
+    {
+      "scope": "L16-A",
+      "exact_tree_paths": 225,
+      "receipt_bytes": 7633,
+      "receipt_sha256": "824a03dff861253a95914107e6f79d539be7597a506ab4330632c225959b8f89",
+      "existing_methods": 7,
+      "existing_exact_fixtures": 1,
+      "receipt": {
+        "checksums_pre_post_equal": true,
+        "checksums_verified": 7,
+        "commands": [
+          "sha256sum -c portable_lattice/l16/chunk-stream/SHA256SUMS",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -B -m unittest -v portable_lattice.l16.chunk-stream.test_stream",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -B -m portable_lattice.l16.chunk-stream.stream_quarantine < example.json | cmp - example.expected.json",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3 -I -B BOUNDARY.py"
+        ],
+        "elapsed_seconds": 3.477,
+        "exact_225_unchanged": true,
+        "existing_fixed_fixtures_replayed": 1,
+        "existing_methods_replayed": 7,
+        "fixture_comparison": {
+          "actual_stdout_sha256": "fe78fc57e1e8599c6c57c4ca70106048b044eb2a1e12307ca4a0d0c8588ca9e6",
+          "counts": {
+            "accepted": 2,
+            "lines": 5,
+            "rejected": 3
+          },
+          "prior_isolated_fixture_exact": true,
+          "total_bytes": 63
+        },
+        "independent_control": {
+          "actual_missing_bytes_recovered": false,
+          "altered_whole_digest_refusal": {
+            "error": "source_sha256_mismatch"
+          },
+          "bytewise_stdout_sha256": "17dabc89e11f2854e23ce5076a7e999a8aad57e2b741ca8e01b35be99810a448",
+          "exact_source_digest": "fb1db0e2c63d6b34d07c1afdaa96ffdf5808c5cdfa6bee545fd9997755e742f3",
+          "exact_source_length": 29,
+          "final_line_unterminated": true,
+          "independent_line_receipts": [
+            {
+              "length": 16,
+              "line": 1,
+              "offset": 0,
+              "sha256": "322a26e73328bc83e3b2ee7fb4b600d6062fa84e4a6f1200291ecb2a0c8c8808",
+              "status": "accepted"
+            },
+            {
+              "length": 13,
+              "line": 2,
+              "offset": 16,
+              "sha256": "eca7b72652b668aba240e2a6af8d5d1b95a97b49e4d7ea7c3c67e1eab6c69b50",
+              "status": "accepted"
+            }
+          ],
+          "literal_crlf_split_offset": 15,
+          "literal_utf8_split_offset": 11,
+          "missing_tail_error": {
+            "error": "total_bytes_mismatch"
+          },
+          "missing_tail_exit": 2,
+          "scope": "New audit-only synthetic comparator, no product credit or actual archive",
+          "shorter_separately_declared_count": {
+            "accepted": 1,
+            "lines": 1,
+            "rejected": 0
+          },
+          "shorter_separately_declared_stdout_sha256": "a0db02c6128e31b80ee7055f18df29f44de6cc79c8558028025f7809655c0aed",
+          "source_completeness_verified": false,
+          "split_stdout_sha256": "17dabc89e11f2854e23ce5076a7e999a8aad57e2b741ca8e01b35be99810a448",
+          "whole_stdout_sha256": "17dabc89e11f2854e23ce5076a7e999a8aad57e2b741ca8e01b35be99810a448"
+        },
+        "independent_control_script_sha256": "6900db72288887b798778a02dd57d1f31cb14e22c404db1a051ffc97d352fbe2",
+        "independent_control_sha256": "ad9f6fc0cbdf650972cd1070891063c6cd876e7bdeb93de6147fef751d59e82c",
+        "joined_bytes": 1027229,
+        "joined_index_commit": "95987b9093eb21782e690bab5978ca97c048bfbd",
+        "joined_main": "88fdfff24986585802eec985b99a2d196734fbea",
+        "joined_unique_paths": 225,
+        "l16_a_exact_closure": [
+          {
+            "blob": "f6801b1ca49257694e1cf31d2d2ab918148e76dd",
+            "main_blob_matches": [],
+            "main_path_matches": [],
+            "old_exact": true,
+            "path": "portable_lattice/l16/chunk-stream/MANIFEST.json",
+            "remote_exact": true,
+            "sha256": "74c4edeaccaae23819ad2864ee35bc5346c68dac02ee4a9922d7b6d6a21f97a2",
+            "size": 2065
+          },
+          {
+            "blob": "9c657672af3620e4d2d7a6191afb78b8d4b88279",
+            "main_blob_matches": [],
+            "main_path_matches": [],
+            "old_exact": true,
+            "path": "portable_lattice/l16/chunk-stream/README.md",
+            "remote_exact": true,
+            "sha256": "526e17fa1d4bdad403bc5af9616c5330c9a1d07429504d61a93df88d0ded6204",
+            "size": 3241
+          },
+          {
+            "blob": "df424747aa041a07a7ae4bc451a69e329809665c",
+            "main_blob_matches": [],
+            "main_path_matches": [],
+            "old_exact": true,
+            "path": "portable_lattice/l16/chunk-stream/SHA256SUMS",
+            "remote_exact": true,
+            "sha256": "a34adc8bfca658d1fb9aa36209464527cc99e81aa388b033339375c7fb8ae1c2",
+            "size": 796
+          },
+          {
+            "blob": "db3dc7bc41b7c37abdc30bd759c8a5b734f55e43",
+            "main_blob_matches": [],
+            "main_path_matches": [],
+            "old_exact": true,
+            "path": "portable_lattice/l16/chunk-stream/example.expected.json",
+            "remote_exact": true,
+            "sha256": "fe78fc57e1e8599c6c57c4ca70106048b044eb2a1e12307ca4a0d0c8588ca9e6",
+            "size": 891
+          },
+          {
+            "blob": "4adc51dafe3793da44de2f7e837ca32970f51a44",
+            "main_blob_matches": [],
+            "main_path_matches": [],
+            "old_exact": true,
+            "path": "portable_lattice/l16/chunk-stream/example.json",
+            "remote_exact": true,
+            "sha256": "710ec8a7573ec7c68c66ecda55b43702d3a7918b3ea141a83f10fe185f70bb40",
+            "size": 655
+          },
+          {
+            "blob": "66d6403d0ba7f8df6ca238ab052a6c3d2c13e22a",
+            "main_blob_matches": [],
+            "main_path_matches": [],
+            "old_exact": true,
+            "path": "portable_lattice/l16/chunk-stream/stream_quarantine.py",
+            "remote_exact": true,
+            "sha256": "9ff18bcfa6cbbc21635a06cb04b23c9db17de11fc3363837a3194747ebbc7c0d",
+            "size": 6403
+          },
+          {
+            "blob": "602cd14ff62042b875badc22cb85000fa00913dc",
+            "main_blob_matches": [],
+            "main_path_matches": [],
+            "old_exact": true,
+            "path": "portable_lattice/l16/chunk-stream/test_stream.py",
+            "remote_exact": true,
+            "sha256": "bcbcfbfdc532817ec7fe02a6279c2e039377d4c3372651c31cab62c636574260",
+            "size": 8658
+          },
+          {
+            "blob": "a079c03bc89dfa470a80cede7d726d7414058ee0",
+            "main_blob_matches": [],
+            "main_path_matches": [],
+            "old_exact": true,
+            "path": "portable_lattice/l16/quarantine.py",
+            "remote_exact": true,
+            "sha256": "7a2b8adf7b84f3d2524ff91167b00931bce8c7445e5af7b178d98ad2e25e5bd0",
+            "size": 4694
+          }
+        ],
+        "limits": [
+          "225 exact loose indexed files copied by immutable path/size/blob/SHA; no extra paths; later indices and held material excluded.",
+          "Bounded decoded chunk/current line scanner not streaming wire transport; root classifier parity existing tests only; root standalone CLI not repeated.",
+          "Synthetic literal UTF8/CRLF split and final unterminated line byte receipts match; omitted committed tail refuses, separately declared shorter input accepted as itself; no source completeness or missing-byte recovery.",
+          "No actual archive access, retention edits, reconstruction, source authenticity, hidden recovery, registry/native, activation/merge/deploy or public writes."
+        ],
+        "new_fixture_credit": 0,
+        "new_method_credit": 0,
+        "origin_pr": 83,
+        "origin_ref": "4e9857e4ec9c80b0f3d439f28ec44edc32237c7c",
+        "original_suites_replayed": 1,
+        "path_inventory_post_sha256": "8c5af7b1b69daafc1081a7fb3efea3825122c8c1d762eaaa808bedcc8ff495d3",
+        "path_inventory_pre_sha256": "8c5af7b1b69daafc1081a7fb3efea3825122c8c1d762eaaa808bedcc8ff495d3",
+        "post_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "pre_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "prior_isolated_receipt_sha256": "bca8a587a1f47ce0ee3749457b0f5a5e3b6b15109a72b3547bc48bb202001f87",
+        "prior_joined_receipt_sha256": "9d70431054bfb28586f69f8c3df0e01380da87dec956a2eab7d9ba46fd2d2493",
+        "python": "3.13.5",
+        "schema": "lattice.v4.l16_a.joined_source_only_continuation.v1",
+        "scope": "Original L16-A ordered chunk-stream JSONL quarantine admission from batch2, existing suite in isolated exact 225-path joined snapshot; not L16-J, L15-C or actual archive recovery. No new product credit, index paths or source writes.",
+        "suite_sha256": "9cd26d9cdc5941bcf0ab3ebf9daa044f02bea0657b7f159adf5dff4d702d17a7"
+      }
+    },
+    {
+      "scope": "L17-G",
+      "exact_tree_paths": 225,
+      "receipt_bytes": 6058,
+      "receipt_sha256": "6872323d2c6bd489579a3c72d2ba7d7a5f057c8ca07c3af9bfc0dfbf33ac175f",
+      "existing_methods": 11,
+      "existing_exact_fixtures": 5,
+      "receipt": {
+        "all_exact_git_sha_size_pre_post": true,
+        "all_source_paths_same": true,
+        "bytes": 1027229,
+        "commands": [
+          "sha256sum -c portable_lattice/l17/relationship-path-integrity/SHA256SUMS",
+          "python -I -B portable_lattice/l17/relationship-path-integrity/test_integrity.py -v",
+          "python -I -B portable_lattice/l17/relationship-path-integrity/relationship_path_integrity.py < portable_lattice/l17/relationship-path-integrity/example.json | cmp - portable_lattice/l17/relationship-path-integrity/example.expected.json",
+          "python -I -B portable_lattice/l17/relationship-path-integrity/relationship_path_integrity.py < portable_lattice/l17/relationship-path-integrity/example.passing.json | cmp - portable_lattice/l17/relationship-path-integrity/example.passing.expected.json",
+          "python -I -B portable_lattice/l17/relationship-path-integrity/relationship_path_integrity.py < portable_lattice/l17/relationship-path-integrity/example.unreviewed.json | cmp - portable_lattice/l17/relationship-path-integrity/example.unreviewed.expected.json",
+          "python -I -B portable_lattice/l17/relationship-path-integrity/relationship_path_integrity.py < portable_lattice/l17/relationship-path-integrity/example.empty-child.json | cmp - portable_lattice/l17/relationship-path-integrity/example.empty-child.expected.json",
+          "python -I -B portable_lattice/l17/relationship-path-integrity/relationship_path_integrity.py < portable_lattice/l17/relationship-path-integrity/example.unreachable.json | cmp - portable_lattice/l17/relationship-path-integrity/example.unreachable.expected.json"
+        ],
+        "current_origin": "a98dfe9369ef539aa15e8527635862999deb362a",
+        "elapsed_seconds": 6.188,
+        "existing_exact_cli_fixtures": {
+          "example": "0421813d6edc8f80d19869dbe2ac5f721f6098904a67782bd2a9d8348dc3162d",
+          "example.empty-child": "e5037ba1aa5cf5c4b9174c4f51f5187950c50797c8b56788cc895d36f13563e3",
+          "example.passing": "e0824c01044e1b21229877c82c205c3fa2018c24aad7210af25d8971fdb5a9fc",
+          "example.unreachable": "fd678109e59df8c9c6474a5b69eb79560c67ce229ad6cde069abda69668e777e",
+          "example.unreviewed": "379641bb1af3c72963a838a9f05d1f5231aede84b4459e9e841cd2f70d1a4afb"
+        },
+        "existing_methods_replayed": 11,
+        "fresh_exact_source_paths": 225,
+        "independent_falsifier": {
+          "actual_execution_performed": false,
+          "actual_lineage_verified": false,
+          "actual_same_graph_receipt_sha256": "be3bb3931525747229185f79755b95b5aa457ffd1c21b9645cf1c5162b7b1e2e",
+          "bound_actual_fk_receipts": 4,
+          "bound_all_checked_pass": 2,
+          "bound_datasets": 4,
+          "bound_stdout_sha256": "e0824c01044e1b21229877c82c205c3fa2018c24aad7210af25d8971fdb5a9fc",
+          "declared_paths": 2,
+          "no_stdout_on_refusal": true,
+          "stale_nonkey_row_digest_refused_exit": 2,
+          "unbound_actual_fk_receipts": 0,
+          "unbound_datasets": 0,
+          "unbound_stdout_sha256": "b5679fb26edce8566b4e3d81b45c8957953fb116380f64080eddff3d6232d85b",
+          "unbound_unreviewed_only": 2
+        },
+        "indexed_union_lead": "95987b9093eb21782e690bab5978ca97c048bfbd",
+        "joined_base_receipt_sha256": "9d70431054bfb28586f69f8c3df0e01380da87dec956a2eab7d9ba46fd2d2493",
+        "later_index_paths_excluded": true,
+        "latest_lead": "10f00608008a326c7c0c8124dd90cfd635530e3c",
+        "lead_index_blobs": [
+          {
+            "name": "lattice-v4-admission-20270101-batch1.json",
+            "sha": "bc0c055d50b8e83a67ea942b5861161e62512bdb"
+          },
+          {
+            "name": "lattice-v4-admission-20270101-batch2.json",
+            "sha": "1def25dfc4027b5201c36129df276a591c888249"
+          },
+          {
+            "name": "lattice-v4-e7-admission-20270101.json",
+            "sha": "82b86b0ee9585beb8aa14a29ae4b9e004a20a84a"
+          },
+          {
+            "name": "lattice-v4-prospective-followon-20270101.json",
+            "sha": "77784141c3c57d71234f5dba98ec55b10d535318"
+          }
+        ],
+        "limitations": "Only original L17-G fixed suite/fixtures, not L17-C or L07-K or all 225 paths executed; no inferred actual lineage, actual join, deployment, admission or source authenticity. Later 47 indexed paths not in tree. No public write.",
+        "log_sha256": "084437fc7462ede903886d77920b94a36b458b90d4d4be5de137ddb8932cfc3d",
+        "main": "b81352e3a1d05b0636831b8cc8924342661410fd",
+        "main_drift_paths": [
+          "coordination/pocket-work/receipts/P03-v26-craft-pack-bench.json",
+          "coordination/pocket-work/receipts/P03-v26-craft-pack-bench.py",
+          "coordination/pocket-work/receipts/P10-craft-coverage-review.json",
+          "coordination/pocket-work/receipts/P10-craft-coverage-review.py",
+          "coordination/pocket-work/receipts/P17-v26-stdio.json",
+          "coordination/pocket-work/receipts/P17-v26-stdio.py",
+          "portable_saffron/s03/material_planning_coverage/README.md",
+          "portable_saffron/s03/material_planning_coverage/VERIFICATION.json",
+          "portable_saffron/s03/material_planning_coverage/example.expected.json",
+          "portable_saffron/s03/material_planning_coverage/example.json",
+          "portable_saffron/s03/material_planning_coverage/material_batch.py",
+          "portable_saffron/s03/material_planning_coverage/pack_plan.py",
+          "portable_saffron/s03/material_planning_coverage/test_material_batch.py"
+        ],
+        "main_prior": "88fdfff24986585802eec985b99a2d196734fbea",
+        "new_fixture_credit": 0,
+        "new_method_credit": 0,
+        "original_l17_checksums_passed": 19,
+        "original_l17_closure_paths": 20,
+        "original_l17_origin": "4e0c9dd34af82f0e4e94c393990115c7f105cbef",
+        "post_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "pre_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "prior_isolated_admission_sha256": "2efb3422db3df4f0c19943eeb69521b49dd7dd4f576f6b26eb4ec05e42ed997d",
+        "prior_isolated_fixture_exact_equal": true,
+        "schema": "lattice.v4.joined_original_l17_replay.v1",
+        "scope": "Original indexed L17-G fixed relationship-path-integrity suite in exact isolated 225-path source-only tree. No new credit, no integration/activation/public write.",
+        "unrelated_path_control": "205 additional indexed paths beyond original 20-source closure did not alter any of the five actual CLI fixture byte outputs."
+      }
+    },
+    {
+      "scope": "L18-H",
+      "exact_tree_paths": 225,
+      "receipt_bytes": 5952,
+      "receipt_sha256": "062360e2bb9b2ce64c971d4ecb4d2d8366ec4215d24a41e9be90a3342c950740",
+      "existing_methods": 10,
+      "existing_exact_fixtures": 2,
+      "receipt": {
+        "all_exact_git_sha_size_pre_post": true,
+        "all_source_paths_same": true,
+        "bytes": 1027229,
+        "checked_tree_scopes": [
+          {
+            "blob_count": 8,
+            "path": "portable_lattice",
+            "tree_sha": "d2b44b88a3180c4738502406873fcd0df4b842a4",
+            "truncated": false
+          },
+          {
+            "blob_count": 17,
+            "path": "portable_native",
+            "tree_sha": "eb8d911f9f132214a3f0b3bd77f327691b7d22fa",
+            "truncated": false
+          },
+          {
+            "blob_count": 280,
+            "path": "portable_pepe",
+            "tree_sha": "0d900d5be51a868d94e28862724540978f5dcf2c",
+            "truncated": false
+          }
+        ],
+        "commands": [
+          "sha256sum -c portable_lattice/l18/named-pair-support/SHA256SUMS",
+          "python -I -B portable_lattice/l18/named-pair-support/test_named.py -v",
+          "python -I -B portable_lattice/l18/named-pair-support/named.py < portable_lattice/l18/named-pair-support/example.aligned.json | cmp - portable_lattice/l18/named-pair-support/example.aligned.expected.json",
+          "python -I -B portable_lattice/l18/named-pair-support/named.py < portable_lattice/l18/named-pair-support/example.crossed.json | cmp - portable_lattice/l18/named-pair-support/example.crossed.expected.json"
+        ],
+        "current_main_canonical_target_matches": 0,
+        "current_origin": "876b684efc111e0b165d568d79183fe21b7f7352",
+        "current_origin_l18_tree": "7286c175c85a1b9d7c4e26338416a53ad0a7a863",
+        "current_scoped_exact_blob_aliases": [
+          {
+            "matches": [
+              "portable_pepe/native_data/grid_coverage.py"
+            ],
+            "path": "portable_lattice/l03/grid_coverage.py"
+          },
+          {
+            "matches": [
+              "portable_pepe/native_data/foreign_key_audit.py"
+            ],
+            "path": "portable_lattice/l07/foreign_key_audit.py"
+          },
+          {
+            "matches": [
+              "portable_pepe/native_data/crosswalk.py"
+            ],
+            "path": "portable_lattice/l08/crosswalk.py"
+          },
+          {
+            "matches": [
+              "portable_pepe/native_data/interval_ledger.py"
+            ],
+            "path": "portable_lattice/l09/interval_ledger.py"
+          },
+          {
+            "matches": [
+              "portable_pepe/native_data/reconcile.py"
+            ],
+            "path": "portable_lattice/l18/reconcile.py"
+          }
+        ],
+        "elapsed_seconds": "3.580",
+        "existing_exact_cli_fixtures": {
+          "aligned": "3f83f0587ec12aadcf4df39a91c122d42d764c17f727cb6297c8d19c45924010",
+          "crossed": "4b1f2ae59b0587863fd19f039a0460307adbe3a968b907dd101673b5e2da7184"
+        },
+        "existing_methods_replayed": 10,
+        "fresh_exact_source_paths": 225,
+        "independent_falsifier": {
+          "actual_all_query_singleton": {
+            "coordinate_width": "0",
+            "open_span_atoms": 0,
+            "point_atoms": 1,
+            "regions": [
+              {
+                "lower": "1",
+                "lower_closed": true,
+                "upper": "1",
+                "upper_closed": true
+              }
+            ],
+            "singleton_count": 1
+          },
+          "actual_false_open_span_atoms": 2,
+          "actual_false_open_span_coordinate_width": "2",
+          "actual_true_open_span_atoms": 0,
+          "different_context_E_exit": 2,
+          "different_context_E_stdout_bytes": 0,
+          "different_context_H_exit": 2,
+          "different_context_H_stdout_bytes": 0,
+          "different_literal_context_new_C_genuinely_recomputed": true,
+          "new_fixture_credit": 0,
+          "new_methods_credit": 0,
+          "unknown_nominated_pair_exit": 2,
+          "unknown_nominated_pair_stdout_bytes": 0
+        },
+        "indexed_union_lead": "95987b9093eb21782e690bab5978ca97c048bfbd",
+        "joined_base_receipt_sha256": "9d70431054bfb28586f69f8c3df0e01380da87dec956a2eab7d9ba46fd2d2493",
+        "later_index_paths_excluded": true,
+        "latest_lead": "10f00608008a326c7c0c8124dd90cfd635530e3c",
+        "lead_index_blobs": [
+          {
+            "blob": "bc0c055d50b8e83a67ea942b5861161e62512bdb",
+            "equal": true,
+            "name": "lattice-v4-admission-20270101-batch1.json"
+          },
+          {
+            "blob": "1def25dfc4027b5201c36129df276a591c888249",
+            "equal": true,
+            "name": "lattice-v4-admission-20270101-batch2.json"
+          },
+          {
+            "blob": "82b86b0ee9585beb8aa14a29ae4b9e004a20a84a",
+            "equal": true,
+            "name": "lattice-v4-e7-admission-20270101.json"
+          },
+          {
+            "blob": "77784141c3c57d71234f5dba98ec55b10d535318",
+            "equal": true,
+            "name": "lattice-v4-prospective-followon-20270101.json"
+          }
+        ],
+        "limitations": [
+          "Original H only, not later K or 272-path tree; no source rewriting or invocation of unrelated indexed paths.",
+          "Prior exact remote-loose tree copied after independent full precheck; no archives used to materialize.",
+          "Actual named support at closed singleton width zero, open spans known false, unknown query and separately valid incompatible measurement context refuse rather than false support.",
+          "No actual source truth, measurements, ranking, group identity inference, selection, deployment, registry/native activation, merge or new credit."
+        ],
+        "log_sha256": "75fad5bedef7a871a7d82aaa1b5318bfa53c2a49978059fde65ac54327ce5e5c",
+        "main": "2e6b82edf644ebcad591192ad16859cde8ac65fb",
+        "main_tree": "dd93ec7ce97cf2713c6c03f49574306d0519e611",
+        "new_fixture_credit": 0,
+        "new_method_credit": 0,
+        "original_l18_checksums_passed": 14,
+        "original_l18_closure_paths": 15,
+        "original_l18_current_origin_all_exact": true,
+        "original_l18_origin": "196e49e5b4d20efb596c12cad2ea03158b3baeb2",
+        "post_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "pre_fingerprint": "a23c8978157c86fa281f7377b345a4f9510c7473655e9b22a4262a1641c1c56b",
+        "prior_isolated_admission_sha256": "efab9e87e3fbf30717466e97dc574ce4dd5a53d24d1ebb2745def00010c8661f",
+        "prior_isolated_fixture_exact_equal": true,
+        "schema": "lattice.v4.joined_original_l18_replay.v1",
+        "scope": "Original L18-H named paired conjunction fixed source-only replay in fresh isolated exact 225-path prospective tree. No archive, source change, new credits or main/host admission.",
+        "unrelated_path_control": "210 additional indexed exact paths compared with original 15-path admission do not alter original H actual fixture bytes."
+      }
+    },
+    {
+      "scope": "L15-C/L16-J",
+      "exact_tree_paths": 272,
+      "receipt_bytes": 6539,
+      "receipt_sha256": "b245abd2ce5b42f91c0de064b04c5a07eb116c199b993bd422d87db641f8a24d",
+      "existing_methods": 17,
+      "existing_exact_fixtures": 5,
+      "receipt": {
+        "all_exact_pre_post": true,
+        "all_fixtures_equal_expected_and_isolated": true,
+        "archive_materialization": false,
+        "bytes": 1324094,
+        "commands": [
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3.13 -B portable_lattice/l15/paired-ancestor-document-support/test_joint.py -v",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3.13 -I -B portable_lattice/l15/paired-ancestor-document-support/joint.py < $fixture.json",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3.13 -B portable_lattice/l16/multi-window-seam-custody/test_windows.py -v",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3.13 -I -B portable_lattice/l16/multi-window-seam-custody/window_custody.py < $fixture.json"
+        ],
+        "dedup_identical_occurrences": 15,
+        "existing_exact_fixture_replayed": 5,
+        "existing_methods_replayed": 17,
+        "first_L15_A_request": {
+          "all_absent_main": true,
+          "comment": 8257893825,
+          "current_origin": "f54dc5b7192ee9a26470e445b5d51dfba0cdc4ab",
+          "eight_paths": [
+            {
+              "blob": "b67be5d6328c52fdd5c56bb6767262ce7e739ae4",
+              "main_aliases": [],
+              "path": "portable_lattice/l15/nested_shape.py",
+              "unchanged": true
+            },
+            {
+              "blob": "4dfe7d1f85094f5c328399c698f403ab1080d8fa",
+              "main_aliases": [],
+              "path": "portable_lattice/l15/parent-context/MANIFEST.json",
+              "unchanged": true
+            },
+            {
+              "blob": "0ce2f5b7d01610ffc856e1935cf4044c658d1137",
+              "main_aliases": [],
+              "path": "portable_lattice/l15/parent-context/README.md",
+              "unchanged": true
+            },
+            {
+              "blob": "20951bddb68e766323811311eada7980767ac0e5",
+              "main_aliases": [],
+              "path": "portable_lattice/l15/parent-context/SHA256SUMS",
+              "unchanged": true
+            },
+            {
+              "blob": "2298519e7ec505d3daa2f5a01de476758478557b",
+              "main_aliases": [],
+              "path": "portable_lattice/l15/parent-context/example.expected.json",
+              "unchanged": true
+            },
+            {
+              "blob": "e7e28100a585a6faf12ac2dd38bf49195704e8d1",
+              "main_aliases": [],
+              "path": "portable_lattice/l15/parent-context/example.json",
+              "unchanged": true
+            },
+            {
+              "blob": "9cb43118d4750717fdd29bd37e42a3b1c9ed809c",
+              "main_aliases": [],
+              "path": "portable_lattice/l15/parent-context/parent_context.py",
+              "unchanged": true
+            },
+            {
+              "blob": "76ba923f04b2db5755fbe8b8ec922515f7f540c0",
+              "main_aliases": [],
+              "path": "portable_lattice/l15/parent-context/test_context.py",
+              "unchanged": true
+            }
+          ],
+          "no_new_public_request": true,
+          "six_unindexed_excluded": true,
+          "source_pin": "e7bf981731d0280ffc8162f81fa49eea53f3557c",
+          "two_existing_in_272": true
+        },
+        "followon2_47": 47,
+        "limitations": "Only two fixed suites replayed in 272 exact loose-source co-location tree, not entire main joined execution/adoption. No new credit, source authenticity, external custody, recovered bytes, cross-snapshot identity inference, activation or deployment. Earlier first L15-A eight-file review still outstanding; do not supersede.",
+        "logs": [
+          {
+            "bytes": 1414,
+            "path": "L15-C.disjoint-common.actual.json",
+            "sha256": "ac53586d56b468e7cb9264522be41fa252fb84e510b22c3b02ffdbdc5e766814"
+          },
+          {
+            "bytes": 1360,
+            "path": "L15-C.no-eligible.actual.json",
+            "sha256": "7d625968fd001b6f7e58b2ee849e7a13e22abdcf56ebb1a9832f2688c163d538"
+          },
+          {
+            "bytes": 653,
+            "path": "L15-C.tests.txt",
+            "sha256": "9ddffa129a6fd40b8f4892bab5b53e61f51ddba2a14b413d2bbc76d7f1ffda9c"
+          },
+          {
+            "bytes": 2134,
+            "path": "L16-J.adjacent.actual.json",
+            "sha256": "cdd02d452eefe6c6594600e78def65613ce0f33b15bae97f76a6bfbbeac43b05"
+          },
+          {
+            "bytes": 2126,
+            "path": "L16-J.gap.actual.json",
+            "sha256": "1addffe2bf08ad49065b1acd6e38b2d4d17c20c3f95cae3182e0aa47f641b562"
+          },
+          {
+            "bytes": 776,
+            "path": "L16-J.tests.txt",
+            "sha256": "3445582a168f2cc4541444d457fe8281a31f97babb0b2edfba91327eaf6fbd8e"
+          },
+          {
+            "bytes": 2072,
+            "path": "L16-J.withheld.actual.json",
+            "sha256": "8c7df81b2447b416e5109e8984b140b0227e4ab5ce87367dd9ea91e3a6167bf9"
+          }
+        ],
+        "new_fixtures_credit": 0,
+        "new_methods_credit": 0,
+        "paths": 272,
+        "post_fingerprint": "0809a974cbc10f7792b32a3281f83cb9ceb2dc33d73227b1c52932fc0d1929fd",
+        "pre_fingerprint": "0809a974cbc10f7792b32a3281f83cb9ceb2dc33d73227b1c52932fc0d1929fd",
+        "prior_225": 225,
+        "schema": "lattice.source_only.joined_272.v1",
+        "scope": {
+          "excluded": "prospective-followon3 56 paths and six unindexed first admission paths",
+          "lead": "10f00608008a326c7c0c8124dd90cfd635530e3c",
+          "main": "4d9eda9d4a6b0475f667c5a8ea4e755ab16c2b0d",
+          "main_conflicts": [],
+          "maps": [
+            {
+              "blob": "bc0c055d50b8e83a67ea942b5861161e62512bdb",
+              "name": "lattice-v4-admission-20270101-batch1.json"
+            },
+            {
+              "blob": "1def25dfc4027b5201c36129df276a591c888249",
+              "name": "lattice-v4-admission-20270101-batch2.json"
+            },
+            {
+              "blob": "82b86b0ee9585beb8aa14a29ae4b9e004a20a84a",
+              "name": "lattice-v4-e7-admission-20270101.json"
+            },
+            {
+              "blob": "77784141c3c57d71234f5dba98ec55b10d535318",
+              "name": "lattice-v4-prospective-followon-20270101.json"
+            },
+            {
+              "blob": "24dca1d6c5f464450b4f3e50ffc9cb3420c19d70",
+              "name": "lattice-v4-prospective-followon2-20270101.json"
+            }
+          ]
+        },
+        "shared_exact_l15_l16": [
+          {
+            "blob": "66d6403d0ba7f8df6ca238ab052a6c3d2c13e22a",
+            "bytes": 6403,
+            "path": "portable_lattice/l16/chunk-stream/stream_quarantine.py",
+            "sha256": "9ff18bcfa6cbbc21635a06cb04b23c9db17de11fc3363837a3194747ebbc7c0d"
+          },
+          {
+            "blob": "a079c03bc89dfa470a80cede7d726d7414058ee0",
+            "bytes": 4694,
+            "path": "portable_lattice/l16/quarantine.py",
+            "sha256": "7a2b8adf7b84f3d2524ff91167b00931bce8c7445e5af7b178d98ad2e25e5bd0"
+          },
+          {
+            "blob": "c1322bd2fe0e837cbdca06d6e3c24a04b3601682",
+            "bytes": 9453,
+            "path": "portable_lattice/l16/stream-resume/stream_resume.py",
+            "sha256": "88e3b9738787dd3783e1f3c6ef8b241e8bf662b90a8def5d500ccca0ed2c15a0"
+          }
+        ],
+        "suites": [
+          {
+            "fixtures": 2,
+            "lane": "L15-C",
+            "methods": 7,
+            "seconds": 47.454
+          },
+          {
+            "fixtures": 3,
+            "lane": "L16-J",
+            "methods": 10,
+            "seconds": 11.319
+          }
+        ]
+      }
+    },
+    {
+      "scope": "L17-C/L18-K",
+      "exact_tree_paths": 272,
+      "receipt_bytes": 3847,
+      "receipt_sha256": "6ad954fff3da1dfb713c3f55328f069f0e4ddbbc6bf25663af833f76996d39d7",
+      "existing_methods": 17,
+      "existing_exact_fixtures": 7,
+      "receipt": {
+        "all_exact_pre_post": true,
+        "archive_materialization": false,
+        "bytes": 1324094,
+        "commands": [
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3.13 -B portable_lattice/l17/nominated-route-revalidation/test_revalidation.py -v",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3.13 -I -B portable_lattice/l17/nominated-route-revalidation/revalidation.py < example-$fixture.json",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3.13 -B portable_lattice/l18/named-interval-containment/test_interval.py -v",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3.13 -I -B portable_lattice/l18/named-interval-containment/containment.py < example.$fixture.json"
+        ],
+        "existing_exact_fixture_replayed": 7,
+        "existing_methods_replayed": 17,
+        "lead": "10f00608008a326c7c0c8124dd90cfd635530e3c",
+        "limitations": "Only requested two fixed suites replayed in exact co-location copy, no L15/L16 or prior225 suites rerun; no main adoption/activation/real lineage/dispatch, applied truth or source ranking. No additional files, no held material.",
+        "logs": [
+          {
+            "bytes": 2269,
+            "path": "L17-C.content.actual.json",
+            "sha256": "d9319fed6244f5b6f933497018fb7bf701e4e64c8e40f99d4c39d3fa56b1bd3f"
+          },
+          {
+            "bytes": 2269,
+            "path": "L17-C.contract.actual.json",
+            "sha256": "3acb43fa216d6cfca04280da2b9f4371b184e7fac7b3fe3c4e5b29c5b0c487ee"
+          },
+          {
+            "bytes": 855,
+            "path": "L17-C.tests.txt",
+            "sha256": "c24ec10afc4f8a66eb2faabb0fad0fe6d8962e77c3f17261ce1d498fbb9f3805"
+          },
+          {
+            "bytes": 2267,
+            "path": "L17-C.unbound.actual.json",
+            "sha256": "abf4b02b2822d580c8eaa371d4ca6fe90c7e2682233c38bd94845cd58c954bc1"
+          },
+          {
+            "bytes": 1422,
+            "path": "L18-K.closed_span.actual.json",
+            "sha256": "2d936f0a553c060db0676fc900c0e0a49f4866a69fcf76a0b3982403d2c5fe09"
+          },
+          {
+            "bytes": 1424,
+            "path": "L18-K.open_span.actual.json",
+            "sha256": "c98e678935dd479e058f44eca1f7f1ec6588b83e94bccb5a000c6e46e635746a"
+          },
+          {
+            "bytes": 1420,
+            "path": "L18-K.partial_outside.actual.json",
+            "sha256": "a9a8f8fa44fe5ea9e930da3ddd4bc20e7fc165e71788f1631b4bfb3701a32104"
+          },
+          {
+            "bytes": 1416,
+            "path": "L18-K.singleton.actual.json",
+            "sha256": "120ded835d721027f5861ea9ccad9ff102e7b6d5aff5befe1eee59b21f18d301"
+          },
+          {
+            "bytes": 744,
+            "path": "L18-K.tests.txt",
+            "sha256": "6f78feafdb3b33711f613da4318de8d6a67d36c4c37bc19851060beef01f95dd"
+          }
+        ],
+        "main": "2e6b82edf644ebcad591192ad16859cde8ac65fb",
+        "new_fixtures_credit": 0,
+        "new_methods_credit": 0,
+        "paths": 272,
+        "post_fingerprint": "0809a974cbc10f7792b32a3281f83cb9ceb2dc33d73227b1c52932fc0d1929fd",
+        "pre_fingerprint": "0809a974cbc10f7792b32a3281f83cb9ceb2dc33d73227b1c52932fc0d1929fd",
+        "prior_l15_l16_joined_receipt_sha256": "b245abd2ce5b42f91c0de064b04c5a07eb116c199b993bd422d87db641f8a24d",
+        "schema": "lattice.source_only.joined_272.continuation.v1",
+        "scope": "same exact 225+47 source-only map, fresh independent copy; only L17-C and L18-K original fixed suites",
+        "source_index_sha256": "d67a8a291c217d79a9b518505a73c117e9f7d48679935597a9b618f26c4e1ce2",
+        "suites": [
+          {
+            "comparison": "byte-identical to isolated retained actual outputs AND frozen expected files",
+            "fixtures": 3,
+            "lane": "L17-C",
+            "methods": 8,
+            "origin": "a98dfe9369ef539aa15e8527635862999deb362a",
+            "seconds": 22.131
+          },
+          {
+            "comparison": "byte-identical to isolated candidate frozen expected files whose prior replay was documented exact; prior isolated raw stdout not separately retained",
+            "fixtures": 4,
+            "lane": "L18-K",
+            "methods": 9,
+            "origin": "876b684efc111e0b165d568d79183fe21b7f7352",
+            "seconds": 12.196
+          }
+        ]
+      }
+    },
+    {
+      "scope": "L03-D/L09-D",
+      "exact_tree_paths": 328,
+      "receipt_bytes": 9829,
+      "receipt_sha256": "7a0cbda3af5e48f221f4275f301e449e2bc456c3e3896398b0919204b631355d",
+      "existing_methods": 16,
+      "existing_exact_fixtures": 9,
+      "receipt": {
+        "all_exact_pre_post": true,
+        "archive_materialization": false,
+        "bytes": 1638374,
+        "commands": [
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3.13 -B portable_lattice/l03/partial-known-window-handoff/test_handoff.py -v",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3.13 -I -B portable_lattice/l03/partial-known-window-handoff/handoff.py < example.$fixture.json",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3.13 -B portable_lattice/l09/window-ledger-transport/test_transport.py -v",
+          "env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC /usr/bin/python3.13 -I -B portable_lattice/l09/window-ledger-transport/transport.py < $fixture.json"
+        ],
+        "comparison": "all exact byte-identical to frozen expected fixtures and identical isolated candidate fixture bytes whose prior actual replays documented exact; raw isolated stdout not separately retained",
+        "dedup_identical_occurrences": 36,
+        "existing_exact_fixture_replayed": 9,
+        "existing_methods_replayed": 16,
+        "followon3_map_blob": "1f5ed600985b47291e29fbb5e65b2e427ca31049",
+        "lead": "10f00608008a326c7c0c8124dd90cfd635530e3c",
+        "limits": "Co-location proof for only these two fixed suites, no main execution/adoption, earlier 272 suites or L05-K/L06-L not rerun in this tree, no actual point/duration/capacity inference, held materials or public writes.",
+        "logs": [
+          {
+            "bytes": 10494,
+            "path": "L03-D.all_unresolved.actual.json",
+            "sha256": "634a54ca1f3f7a3d4bda1986b7a5c2729a28e0dc32508cfffe69d67aa61f96c7"
+          },
+          {
+            "bytes": 10793,
+            "path": "L03-D.residual_blocked.actual.json",
+            "sha256": "f0bef50ea389c43eae826969f8e9c28780308398275e275e3d264af7640c418a"
+          },
+          {
+            "bytes": 10793,
+            "path": "L03-D.residual_possible.actual.json",
+            "sha256": "0cf87d70d9be44531b0c87402020ed8809828395fb1630ee5b38b6e19c5a4d2c"
+          },
+          {
+            "bytes": 786,
+            "path": "L03-D.tests.txt",
+            "sha256": "909b542d0bcfc9530572cae24811f261aa314717139a67c310666e37c0c3b91b"
+          },
+          {
+            "bytes": 6470,
+            "path": "L09-D.control-missing.actual.json",
+            "sha256": "2a03a8713661b5429c218d29663907b6b2bb29d1398da7492e855e723161ada5"
+          },
+          {
+            "bytes": 6470,
+            "path": "L09-D.control-unknown.actual.json",
+            "sha256": "8f26cef3b7fd6d31137f0f2fdd139ba678e656b8a4cbbb4b6ab213ff8599f017"
+          },
+          {
+            "bytes": 9232,
+            "path": "L09-D.example-complement.actual.json",
+            "sha256": "ea0e9d7ce1fbd67b54ad0c215dbeb671b52d074eccfd994d2fadbe55e6540d99"
+          },
+          {
+            "bytes": 3869,
+            "path": "L09-D.example-empty.actual.json",
+            "sha256": "a75b05f56f371226726ce858f30f915675a194757a1c5891bd9fea7ff56923eb"
+          },
+          {
+            "bytes": 7839,
+            "path": "L09-D.example-large.actual.json",
+            "sha256": "088eb11c5652da41a858e4ec1860207b2189b45922ac66a3fa34698ae7b63b11"
+          },
+          {
+            "bytes": 6470,
+            "path": "L09-D.example-unknown.actual.json",
+            "sha256": "6e72d1a0edb99a534875462db6f5350bbead89c6432f37d9d85038f836b9f554"
+          },
+          {
+            "bytes": 650,
+            "path": "L09-D.tests.txt",
+            "sha256": "5fc41cf67c80834ebcf60a9e758eea5851006c125ddf71005c0b9a1ff66fd549"
+          }
+        ],
+        "main": "90fc7d9dbdce837ab321786b80ae2fe474077a29",
+        "new_fixtures_credit": 0,
+        "new_methods_credit": 0,
+        "paths": 328,
+        "post_fingerprint": "18e663416561763db967f81d72c7ded0a2be82078291ed7723baddd8fa52a27d",
+        "pre_fingerprint": "18e663416561763db967f81d72c7ded0a2be82078291ed7723baddd8fa52a27d",
+        "schema": "lattice.source_only.joined_328.v1",
+        "scope": "exact 272+56 map; only L03-D and L09-D fixed suites replayed",
+        "shared_l03_l09_all": [
+          {
+            "blob": "4c1f1d1ab22752cfadf81a7676f7c11cc3334362",
+            "bytes": 5739,
+            "occurrences": [
+              "existing272",
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l03/grid_coverage.py",
+            "ref": "0bcec6ee7feffa31f869d670d604b10f206753f4",
+            "sha256": "eaabd97615949c59808ada2d2c5e8a46a05a9d7432e96376df65b6c9d4696868"
+          },
+          {
+            "blob": "f0ee4a06292896c31129998eb088cf2984aa5a1c",
+            "bytes": 9532,
+            "occurrences": [
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l03/range-point-reconciliation/reconcile.py",
+            "ref": "6e7f2c69fe6178a434c579967f2ed96f6e02ef11",
+            "sha256": "d1fe81d98b2c4f14b821a6f9dff42282c036d2e4688bba960ab2a228db820a5a"
+          },
+          {
+            "blob": "007b9d6a1d4c63708da65200a5f74989d72555bb",
+            "bytes": 5617,
+            "occurrences": [
+              "existing272",
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l03/uncertain-grid/uncertain_grid.py",
+            "ref": "0bcec6ee7feffa31f869d670d604b10f206753f4",
+            "sha256": "a7e58dac28f4e411748331f876db8c039bb73307838145ab890f5ae6e68f3f22"
+          },
+          {
+            "blob": "0057b20e5ea2b908a260afee3a8f8df512b5ecb4",
+            "bytes": 2840,
+            "occurrences": [
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l03/verified-grid-entry/verified_entry.py",
+            "ref": "6e7f2c69fe6178a434c579967f2ed96f6e02ef11",
+            "sha256": "7d95b7733f0fff2569232aa0830ee1cb252928dec30ca9525f479716c8820be8"
+          },
+          {
+            "blob": "922750342c40be3cf0104061e720fa830bc04564",
+            "bytes": 9560,
+            "occurrences": [
+              "existing272",
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l09/capacity-envelope/envelope.py",
+            "ref": "5aeca544bb94af81cc89edd8a7ee7ad337a93299",
+            "sha256": "787855d000eb5aae2b61aef1f2a330a9ea8aa6397724c2bb4cf3898d1d9eeb89"
+          },
+          {
+            "blob": "d33356505bb3e229c7ec1cc9a1f852ac361b2943",
+            "bytes": 12731,
+            "occurrences": [
+              "existing272",
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l09/grid-envelope-alignment/grid_envelope_alignment.py",
+            "ref": "5aeca544bb94af81cc89edd8a7ee7ad337a93299",
+            "sha256": "9e387e51dad3521b2e50b38f471807972b8550658b9e098c8ed9d483bbc5b512"
+          },
+          {
+            "blob": "a7d0f73e66c06206987357a5f4493b047e4a4299",
+            "bytes": 6380,
+            "occurrences": [
+              "existing272",
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l09/interval_ledger.py",
+            "ref": "5aeca544bb94af81cc89edd8a7ee7ad337a93299",
+            "sha256": "8df39a633a64d242854058cd0f004b2c0f708e3bd6f6c40b4a55ea3da1b98309"
+          },
+          {
+            "blob": "61c4a838425b9f00d9a66653514de232df7298e7",
+            "bytes": 8824,
+            "occurrences": [
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l09/masked-envelope-runs/masked_runs.py",
+            "ref": "a52a3b14f39bb776fcab312b4e83cd126ca3fc65",
+            "sha256": "4fc4d3a2cd171db00f6fc07baa8049bb891ea03eb1341b092004e98a5cec3366"
+          },
+          {
+            "blob": "57a637953d68b505015a7ae50d5b1c2ccab7715f",
+            "bytes": 11291,
+            "occurrences": [
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l09/range-qualified-mask-runs/qualified_runs.py",
+            "ref": "a52a3b14f39bb776fcab312b4e83cd126ca3fc65",
+            "sha256": "2305b5271c2fd88131e65a7cc237a53eff562c5edde16e9ce5b78ddce2b2376c"
+          },
+          {
+            "blob": "b8be1456e44d008f47282e579fc3c274613d1f14",
+            "bytes": 11864,
+            "occurrences": [
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l09/window-qualified-mask-ledger/window_ledger.py",
+            "ref": "a52a3b14f39bb776fcab312b4e83cd126ca3fc65",
+            "sha256": "c19d5945b611d2cff62079f2939cc20bdbd61bdd1615a166373740e7c53b32f5"
+          }
+        ],
+        "shared_l03_l09_incremental": [
+          {
+            "blob": "f0ee4a06292896c31129998eb088cf2984aa5a1c",
+            "bytes": 9532,
+            "occurrences": [
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l03/range-point-reconciliation/reconcile.py",
+            "ref": "6e7f2c69fe6178a434c579967f2ed96f6e02ef11",
+            "sha256": "d1fe81d98b2c4f14b821a6f9dff42282c036d2e4688bba960ab2a228db820a5a"
+          },
+          {
+            "blob": "0057b20e5ea2b908a260afee3a8f8df512b5ecb4",
+            "bytes": 2840,
+            "occurrences": [
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l03/verified-grid-entry/verified_entry.py",
+            "ref": "6e7f2c69fe6178a434c579967f2ed96f6e02ef11",
+            "sha256": "7d95b7733f0fff2569232aa0830ee1cb252928dec30ca9525f479716c8820be8"
+          },
+          {
+            "blob": "61c4a838425b9f00d9a66653514de232df7298e7",
+            "bytes": 8824,
+            "occurrences": [
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l09/masked-envelope-runs/masked_runs.py",
+            "ref": "a52a3b14f39bb776fcab312b4e83cd126ca3fc65",
+            "sha256": "4fc4d3a2cd171db00f6fc07baa8049bb891ea03eb1341b092004e98a5cec3366"
+          },
+          {
+            "blob": "57a637953d68b505015a7ae50d5b1c2ccab7715f",
+            "bytes": 11291,
+            "occurrences": [
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l09/range-qualified-mask-runs/qualified_runs.py",
+            "ref": "a52a3b14f39bb776fcab312b4e83cd126ca3fc65",
+            "sha256": "2305b5271c2fd88131e65a7cc237a53eff562c5edde16e9ce5b78ddce2b2376c"
+          },
+          {
+            "blob": "b8be1456e44d008f47282e579fc3c274613d1f14",
+            "bytes": 11864,
+            "occurrences": [
+              "L03-D",
+              "L09-D"
+            ],
+            "path": "portable_lattice/l09/window-qualified-mask-ledger/window_ledger.py",
+            "ref": "a52a3b14f39bb776fcab312b4e83cd126ca3fc65",
+            "sha256": "c19d5945b611d2cff62079f2939cc20bdbd61bdd1615a166373740e7c53b32f5"
+          }
+        ],
+        "source_index_sha256": "92be2755375de90a9c35a5b8c0ebe6bc55477a24150f6f1165def64a3f57a345",
+        "suites": [
+          {
+            "fixtures": 3,
+            "lane": "L03-D",
+            "methods": 9,
+            "origin": "d655baf190f83de6a43872bd41f55bf624cd2394",
+            "seconds": 32.258
+          },
+          {
+            "fixtures": 6,
+            "lane": "L09-D",
+            "methods": 7,
+            "origin": "af17e5252f147e6ad7143ee2e977cff7d29ac12d",
+            "seconds": 8.52
+          }
+        ]
+      }
+    },
+    {
+      "scope": "L05-K/L06-L",
+      "exact_tree_paths": 328,
+      "receipt_bytes": 7313,
+      "receipt_sha256": "ee94ae699abcae6379ed16f5a47c63743450ab71bf89c243eeac89df74ed7d21",
+      "existing_methods": 16,
+      "existing_exact_fixtures": 8,
+      "receipt": {
+        "all_sha_git_size_inventory_pre_post_equal": true,
+        "bytes": 1638374,
+        "dedup_exact_after_prior225_normalization": 51,
+        "existing_fixtures_replayed": 8,
+        "existing_methods_replayed": 16,
+        "failure_count": 0,
+        "file_map_sha256": "de4ba40d8c1ed9bf872c36f946f2240ce8c043ae422f5b8f3cfaa57ae633d2cb",
+        "fixture_results": [
+          {
+            "command": [
+              "/usr/bin/python3",
+              "-I",
+              "-B",
+              "portable_lattice/l05/dual-window-custody-binding/dual_binding.py"
+            ],
+            "exact": true,
+            "exit": 0,
+            "expected": "portable_lattice/l05/dual-window-custody-binding/different-full-same-clips.expected.json",
+            "fixture": "portable_lattice/l05/dual-window-custody-binding/different-full-same-clips.json",
+            "lane": "L05-K",
+            "same_as_prior_isolated_receipt": true,
+            "stdout_sha256": "b82e7f963f215e93e54e21c2795bd83cabd041360b47f11d37dc807eee164137"
+          },
+          {
+            "command": [
+              "/usr/bin/python3",
+              "-I",
+              "-B",
+              "portable_lattice/l05/dual-window-custody-binding/dual_binding.py"
+            ],
+            "exact": true,
+            "exit": 0,
+            "expected": "portable_lattice/l05/dual-window-custody-binding/known-outside.expected.json",
+            "fixture": "portable_lattice/l05/dual-window-custody-binding/known-outside.json",
+            "lane": "L05-K",
+            "same_as_prior_isolated_receipt": true,
+            "stdout_sha256": "81e304a2697fe9e3771c158012002a47f0a7b6aaf4b9ce7ed5748a1fe2985729"
+          },
+          {
+            "command": [
+              "/usr/bin/python3",
+              "-I",
+              "-B",
+              "portable_lattice/l05/dual-window-custody-binding/dual_binding.py"
+            ],
+            "exact": true,
+            "exit": 0,
+            "expected": "portable_lattice/l05/dual-window-custody-binding/missing-own-clip.expected.json",
+            "fixture": "portable_lattice/l05/dual-window-custody-binding/missing-own-clip.json",
+            "lane": "L05-K",
+            "same_as_prior_isolated_receipt": true,
+            "stdout_sha256": "03f1654cae8a108f13f3b8ba11521a0c1a98aec71fdea3e801f07595174c9980"
+          },
+          {
+            "command": [
+              "/usr/bin/python3",
+              "-I",
+              "-B",
+              "portable_lattice/l05/dual-window-custody-binding/dual_binding.py"
+            ],
+            "exact": true,
+            "exit": 0,
+            "expected": "portable_lattice/l05/dual-window-custody-binding/partial-and-length-mismatch.expected.json",
+            "fixture": "portable_lattice/l05/dual-window-custody-binding/partial-and-length-mismatch.json",
+            "lane": "L05-K",
+            "same_as_prior_isolated_receipt": true,
+            "stdout_sha256": "226a250199876d0b47fc7dd2b80650128d51b791e3889fe009ddbdd1b80b0659"
+          },
+          {
+            "command": [
+              "/usr/bin/python3",
+              "-I",
+              "-B",
+              "portable_lattice/l06/declared-stratum-panel-reference/reference.py"
+            ],
+            "exact": true,
+            "exit": 0,
+            "expected": "portable_lattice/l06/declared-stratum-panel-reference/left-heavy.expected.json",
+            "fixture": "portable_lattice/l06/declared-stratum-panel-reference/left-heavy.json",
+            "lane": "L06-L",
+            "same_as_prior_isolated_receipt": true,
+            "stdout_sha256": "5f30303ddf8d489d9e06d55ed64a9fa49cda2afd175db6e11006418e4406c5f0"
+          },
+          {
+            "command": [
+              "/usr/bin/python3",
+              "-I",
+              "-B",
+              "portable_lattice/l06/declared-stratum-panel-reference/reference.py"
+            ],
+            "exact": true,
+            "exit": 0,
+            "expected": "portable_lattice/l06/declared-stratum-panel-reference/positive-empty.expected.json",
+            "fixture": "portable_lattice/l06/declared-stratum-panel-reference/positive-empty.json",
+            "lane": "L06-L",
+            "same_as_prior_isolated_receipt": true,
+            "stdout_sha256": "cb1daab585e6d1b974facb0f130cf47d1da55643f3c3e078258e01f802f6914a"
+          },
+          {
+            "command": [
+              "/usr/bin/python3",
+              "-I",
+              "-B",
+              "portable_lattice/l06/declared-stratum-panel-reference/reference.py"
+            ],
+            "exact": true,
+            "exit": 0,
+            "expected": "portable_lattice/l06/declared-stratum-panel-reference/right-heavy.expected.json",
+            "fixture": "portable_lattice/l06/declared-stratum-panel-reference/right-heavy.json",
+            "lane": "L06-L",
+            "same_as_prior_isolated_receipt": true,
+            "stdout_sha256": "619aa61bfa05d3f541a5b40af9d94cb16bea68ed8db2bd2c1e49b156417598eb"
+          },
+          {
+            "command": [
+              "/usr/bin/python3",
+              "-I",
+              "-B",
+              "portable_lattice/l06/declared-stratum-panel-reference/reference.py"
+            ],
+            "exact": true,
+            "exit": 0,
+            "expected": "portable_lattice/l06/declared-stratum-panel-reference/unknown.expected.json",
+            "fixture": "portable_lattice/l06/declared-stratum-panel-reference/unknown.json",
+            "lane": "L06-L",
+            "same_as_prior_isolated_receipt": true,
+            "stdout_sha256": "aa59680ac95e528d21649824fddcfde6d1d82a84e4fddac14044e41ea0a27d25"
+          }
+        ],
+        "followon2_followon3_remote_normalized_occurrences_equal": [
+          62,
+          92
+        ],
+        "lead": "10f00608008a326c7c0c8124dd90cfd635530e3c",
+        "lead_index_blobs": [
+          "bc0c055d50b8e83a67ea942b5861161e62512bdb",
+          "1def25dfc4027b5201c36129df276a591c888249",
+          "82b86b0ee9585beb8aa14a29ae4b9e004a20a84a",
+          "77784141c3c57d71234f5dba98ec55b10d535318",
+          "24dca1d6c5f464450b4f3e50ffc9cb3420c19d70",
+          "1f5ed600985b47291e29fbb5e65b2e427ca31049"
+        ],
+        "limits": [
+          "Only two reviewed suites, original source-only minimal indexed closure, not omitted archive manifest/checksum files.",
+          "L05-K clip equality does not establish full/hidden payload or line equality; no borrowed missing clips.",
+          "L06-L exact caller-declared reference weights only, no grouping inference, imputation, population or source authority.",
+          "Other 328 paths co-located, not all exercised; fixture bytes match previous isolated trials."
+        ],
+        "main": "90fc7d9dbdce837ab321786b80ae2fe474077a29",
+        "main_blob_count": 1530,
+        "main_tree": "6ab1b7af2233acb58e10929a20f70e1dfdc05be4",
+        "main_tree_complete": true,
+        "new_fixture_credit": 0,
+        "new_method_credit": 0,
+        "path_occurrences_after_prior225_normalization": 379,
+        "paths": 328,
+        "post_fingerprint": "18e663416561763db967f81d72c7ded0a2be82078291ed7723baddd8fa52a27d",
+        "pre_fingerprint": "18e663416561763db967f81d72c7ded0a2be82078291ed7723baddd8fa52a27d",
+        "prior225_unique_plus_followons": [
+          225,
+          47,
+          56
+        ],
+        "schema": "lattice.v4.joined.328.l05k-l06l.review.v1",
+        "scope": "Prospective exact reviewed source-only co-location trial, two fixed suites only. No full execution, archive, main admission, deployment or new credit.",
+        "suite_results": [
+          {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "portable_lattice/l05/dual-window-custody-binding/test_dual.py"
+            ],
+            "elapsed_seconds": 15.622,
+            "exit": 0,
+            "lane": "L05-K",
+            "log_sha256": "ab982adabc63634e34198f05cafb7831b0cb79e83269d79a5f030ee0e5496c46",
+            "methods": 8
+          },
+          {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "portable_lattice/l06/declared-stratum-panel-reference/test_reference.py",
+              "-v"
+            ],
+            "elapsed_seconds": 32.908,
+            "exit": 0,
+            "lane": "L06-L",
+            "log_sha256": "a48eec3bad22c4aca6121e935338b6087112ce93cb8570c36725f748454669c6",
+            "methods": 8
+          }
+        ],
+        "target_canonical_paths_present": 0
+      }
+    }
+  ],
+  "scope_328_followon_existing_methods": 32,
+  "scope_328_followon_exact_cli_fixtures": 17,
+  "scope_328_fingerprint": "18e663416561763db967f81d72c7ded0a2be82078291ed7723baddd8fa52a27d",
+  "combined_existing_methods_replayed": 267,
+  "combined_existing_exact_cli_fixtures": 77,
+  "root_independent_post_verification": "All 9 additional 225 copies, both 272 copies and both 328 copies independently reread all bytes, Git blobs, SHA256s, sizes and complete path inventories following worker executions. Fingerprints match. Prior initial six also root checked earlier; actual suite/fixture receipts attached. No new method credit.",
+  "latest_main_recheck": {
+    "commit": "90fc7d9dbdce837ab321786b80ae2fe474077a29",
+    "tree": "6ab1b7af2233acb58e10929a20f70e1dfdc05be4",
+    "all_328_canonical_targets_absent": true
+  },
+  "latest_lead_recheck": "10f00608008a326c7c0c8124dd90cfd635530e3c"
+}

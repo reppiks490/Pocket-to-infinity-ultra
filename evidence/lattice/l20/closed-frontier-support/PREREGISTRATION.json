@@ -1,0 +1,76 @@
+{
+  "expected": {
+    "bad_boolean_encoding_maximum": 4,
+    "closed_maximum": 3,
+    "closed_regions": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ]
+    ],
+    "full_grid_feasible_subsets": 12,
+    "incompatible_unit_exit": 2,
+    "incompatible_unit_stdout_bytes": 0,
+    "maximal_region_projection_feasible_subsets": 12,
+    "source_count": 4,
+    "tied_sets": [
+      [
+        "a",
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "c",
+        "d"
+      ]
+    ]
+  },
+  "falsifier": "Encoding noncoverage as observed False makes every source present and nonnull, creating false four-way support; correct projection uses absent cells only. Incompatible unit must refuse before any downstream consumer call.",
+  "oracle": "Enumerate all 16 source subsets and exact Fraction intersections independently; nonempty all-member intersection iff subset feasible. Two disjoint singleton maxima. Independently enumerate endpoint and intervening midpoint witness rows; no real observations.",
+  "purpose": "Fixed four-source closed interval compatibility to complete-case subset support; no inference, source removal, or general routing.",
+  "second_case_preregistered_before_second_execution": {
+    "expected": {
+      "full_grid_feasible": 13,
+      "full_grid_profile": [
+        1,
+        5,
+        5,
+        2,
+        0,
+        0
+      ],
+      "lost_feasible_subset": [
+        "e"
+      ],
+      "maximum": 3,
+      "region_profile": [
+        1,
+        4,
+        5,
+        2,
+        0,
+        0
+      ],
+      "region_projection_feasible": 12,
+      "tied_sets": [
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "b",
+          "c",
+          "d"
+        ]
+      ]
+    },
+    "falsifier": "Maximal-cardinality region projection is NOT a lossless feasible-subset representation; isolated e is omitted even though [4,4] qualifies. Same maximum and ties do not certify all feasible subsets.",
+    "literal_change": "Append e, same context, closed singleton [4,4], independent revision r-e."
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "lattice.l16.resume.admission.v1",
+  "scope": "Three exact existing runtime files; supplied-prefix rehash and synthetic physical line custody, not lost-byte recovery or source authentication. No new method/fixture credit.",
+  "origin_commit": "bb9b2125583c36e5b7ab8f013d5e218bededd377",
+  "origin_tree": "f9abe2b45f6cc476f8133894a8b3fe3cfd072261",
+  "board_head": "088e738383c3c600fb8662bf1c529e8717939ac8",
+  "board_branch": "model/lattice/coordination-20261231-refresh",
+  "main_commit": "79185736d63167579ed81ed809d1306aa3c8d9cb",
+  "main_tree": "b27ef14a013149af5acb88456f89d8c9499be2e6",
+  "runtime_paths": 3,
+  "runtime_bytes": 20550,
+  "pins": [
+    {
+      "path": "portable_lattice/l16/quarantine.py",
+      "ref": "bb9b2125583c36e5b7ab8f013d5e218bededd377",
+      "blob": "a079c03bc89dfa470a80cede7d726d7414058ee0",
+      "sha256": "7a2b8adf7b84f3d2524ff91167b00931bce8c7445e5af7b178d98ad2e25e5bd0",
+      "bytes": 4694
+    },
+    {
+      "path": "portable_lattice/l16/chunk-stream/stream_quarantine.py",
+      "ref": "bb9b2125583c36e5b7ab8f013d5e218bededd377",
+      "blob": "66d6403d0ba7f8df6ca238ab052a6c3d2c13e22a",
+      "sha256": "9ff18bcfa6cbbc21635a06cb04b23c9db17de11fc3363837a3194747ebbc7c0d",
+      "bytes": 6403
+    },
+    {
+      "path": "portable_lattice/l16/stream-resume/stream_resume.py",
+      "ref": "bb9b2125583c36e5b7ab8f013d5e218bededd377",
+      "blob": "c1322bd2fe0e837cbdca06d6e3c24a04b3601682",
+      "sha256": "88e3b9738787dd3783e1f3c6ef8b241e8bf662b90a8def5d500ccca0ed2c15a0",
+      "bytes": 9453
+    },
+    {
+      "path": "portable_lattice/l16/stream-resume/example.checkpoint.json",
+      "ref": "bb9b2125583c36e5b7ab8f013d5e218bededd377",
+      "blob": "7f70d75b79d95ef0b10ef55f9d28c29b169fc311",
+      "sha256": "10926e86501918e8d31817b67cb28982c097ea544c6b309237c8b6d15bc343c4",
+      "bytes": 613
+    },
+    {
+      "path": "portable_lattice/l16/stream-resume/example.checkpoint.expected.json",
+      "ref": "bb9b2125583c36e5b7ab8f013d5e218bededd377",
+      "blob": "59a5eed9bceeb60f7a6e3653814ed8f422d9765d",
+      "sha256": "b641efc2788df0d2d1682169da9de510d9fa63d91fe8fa029eba94b8c1b76912",
+      "bytes": 635
+    },
+    {
+      "path": "portable_lattice/l16/stream-resume/example.resume.json",
+      "ref": "bb9b2125583c36e5b7ab8f013d5e218bededd377",
+      "blob": "5cec9f6382998766fd042306806c29c8bc08fd4f",
+      "sha256": "15a51d5456ef0156baa40a5e8eae8897fcfb8261c26bd8246360ed0f83313919",
+      "bytes": 2763
+    },
+    {
+      "path": "portable_lattice/l16/stream-resume/example.resume.expected.json",
+      "ref": "bb9b2125583c36e5b7ab8f013d5e218bededd377",
+      "blob": "9de0650cabb25e358e844997d97f376f72f0b8cb",
+      "sha256": "5b073217a39b1463e0e2d8677a7ce73555e09d204c72eee1ff1257bffc68b469",
+      "bytes": 1160
+    }
+  ],
+  "canonical_comparison": [
+    {
+      "path": "portable_lattice/l16/quarantine.py",
+      "blob": "a079c03bc89dfa470a80cede7d726d7414058ee0",
+      "canonical": null,
+      "exact_aliases": []
+    },
+    {
+      "path": "portable_lattice/l16/chunk-stream/stream_quarantine.py",
+      "blob": "66d6403d0ba7f8df6ca238ab052a6c3d2c13e22a",
+      "canonical": null,
+      "exact_aliases": []
+    },
+    {
+      "path": "portable_lattice/l16/stream-resume/stream_resume.py",
+      "blob": "c1322bd2fe0e837cbdca06d6e3c24a04b3601682",
+      "canonical": null,
+      "exact_aliases": []
+    }
+  ],
+  "preregistration": {
+    "expected": {
+      "bytes": 45,
+      "cuts": 46,
+      "lines": 6,
+      "accepted": 3,
+      "rejected": 3,
+      "tampered_checkpoint_exit": 2
+    },
+    "falsifier": "Actual reviewed checkpoint/resume for every byte cut of the original synthetic 45-byte fixture, including UTF-8 and CR/LF and final unterminated line, must equal exact actual stream receipt. Intermediate checkpoint cannot credit partial line. Direct physical-line strict decoder and hashes plus tampered checkpoint refusal."
+  },
+  "receipt": {
+    "counts": {
+      "accepted": 3,
+      "lines": 6,
+      "rejected": 3
+    },
+    "cut_receipt_ledger_sha256": "82edd7ece259f0dcef552b814fee26d44e02bac033a8d0e7895f8d4abde4d77b",
+    "independent_line_receipt_sha256": "b3da4b51d572e50964b18ffe9c1184b9d9c0bde741661289a5626ded8dede06c",
+    "new_product_method_or_fixture_credit": 0,
+    "original_exact_cli": {
+      "checkpoint": {
+        "input_sha256": "10926e86501918e8d31817b67cb28982c097ea544c6b309237c8b6d15bc343c4",
+        "stdout_sha256": "b641efc2788df0d2d1682169da9de510d9fa63d91fe8fa029eba94b8c1b76912"
+      },
+      "resume": {
+        "input_sha256": "15a51d5456ef0156baa40a5e8eae8897fcfb8261c26bd8246360ed0f83313919",
+        "stdout_sha256": "5b073217a39b1463e0e2d8677a7ce73555e09d204c72eee1ff1257bffc68b469"
+      }
+    },
+    "pre_post_source_exact": true,
+    "scope": "Three exact existing runtime files. Original synthetic bytes, all possible byte cuts, exact supplied-prefix replay not lost-byte recovery.",
+    "source_bytes": 45,
+    "stream_receipt_sha256": "f4e61bcfc0186ded22b53ef3683a91722119823162ba190509bef745d5bfce88",
+    "tampered_checkpoint_refusal": {
+      "exit": 2,
+      "stderr": "{\"error\":{\"code\":\"INVALID_INPUT\"}}\n",
+      "stdout_bytes": 0
+    },
+    "verified_cuts": 46
+  },
+  "local_replay_zip": {
+    "bytes": 16772,
+    "members": 16,
+    "sha256": "8bc7f1e83d1473c0ff14c5767652c5efb16fc34dcca3bd322de598bfe4e8cfd7",
+    "not_published": true
+  },
+  "verification_script_sha256": "e131be36748c0e68db155ed9bbe62428978eea5e2476f556c3e773d29433a679",
+  "reproduction": "Retrieve three exact runtime files and original checkpoint/resume fixture pairs. Verify SHA/length/blob. Fixed Python -B -s -m portable_lattice.l16.stream-resume.stream_resume with original fixture and all 46 cuts of reconstructed original 45 bytes; one-byte chunks, actual checkpoint→actual resume, compare nested audit with actual stream and direct physical-line hashes/classification. Tampered cursor refuses. Prefix bytes re-supplied, not O(1) persisted state.",
+  "new_functional_credit": 0
+}
