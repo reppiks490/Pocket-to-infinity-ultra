@@ -4,7 +4,54 @@ import assert from 'node:assert/strict'
 import {create} from '../engine.mjs'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
-import {check,canonical} from '../engine.mjs'
+import {check,canonical,hash} from '../engine.mjs'
+import {checkPlanReceipt} from './composer.mjs'
+import {createGuide} from './guide.mjs'
+import {exactID,workflowSchema} from './mcp-schemas.mjs'
+check('ultra.validation.point',exactID)
+assert.throws(()=>check('bad route',exactID),/pattern/)
+assert.throws(()=>check({steps:[{name:'BAD',tool:'ultra.validation.point',args:{}}]},workflowSchema),/pattern/)
+assert.throws(()=>check({steps:[{name:'ok',tool:'ultra.validation.point',args:{}}],idempotencyKey:'bad key'},workflowSchema),/pattern/)
+check('prefix abc suffix',{type:'string',pattern:'abc'})
+console.log('Declared string-pattern controls PASS')
+const alternatives={oneOf:[
+ {type:'object',properties:{sheet:{type:'string'}},required:['sheet'],additionalProperties:false},
+ {type:'object',properties:{rows:{type:'array',items:{type:'number'}}},required:['rows'],additionalProperties:false}
+]}
+check({sheet:'fixture'},alternatives)
+check({rows:[1,2]},alternatives)
+assert.throws(()=>check({},alternatives),/exactly one/)
+assert.throws(()=>check({sheet:'fixture',rows:[1]},alternatives),/exactly one/)
+assert.throws(()=>check('x',{oneOf:[{type:'string'},{type:'string',minLength:1}]}),/exactly one/)
+assert.throws(()=>check('x',{type:'number',oneOf:[{type:'string'},{type:'integer'}]}),/must be/)
+assert.throws(()=>check({}, {oneOf:[]}),/invalid oneOf/)
+const objectBounds={type:'object',minProperties:1,maxProperties:2}
+check({a:1},objectBounds)
+check({a:1,b:2},objectBounds)
+assert.throws(()=>check({},objectBounds),/property count/)
+assert.throws(()=>check({a:1,b:2,c:3},objectBounds),/property count/)
+assert.throws(()=>check({},{type:'object',maxProperties:-1}),/invalid property bounds/)
+assert.throws(()=>check({},{type:'object',minProperties:3,maxProperties:2}),/invalid property bounds/)
+console.log('Object property count controls PASS')
+console.log('Exclusive schema branch controls PASS')
+const planTool={id:'ultra.fixture',pack:'fixture',input:{type:'object'},output:{type:'object'}}
+const planArgs={x:1}
+const planReceipt={status:'SHAPE_CHECKED',route:planTool.id,pack:planTool.pack,mode:'plan',permission:'local_compute',offline:true,attempt_count:0,retry_count:0,request_id:'fixture',input_sha256:await hash(planArgs)}
+await checkPlanReceipt(planReceipt,planTool,planArgs)
+for(const changed of [{input_sha256:'0'.repeat(64)},{route:'ultra.other'},{mode:'execute'},{attempt_count:1},{result:{}},{result_sha256:'0'.repeat(64)},{validated_output:true},{bytes:0}]){
+ await assert.rejects(()=>checkPlanReceipt({...planReceipt,...changed},planTool,planArgs),/could not be verified/)
+}
+console.log('Plan receipt binding controls PASS')
+const guideFixture=createGuide([{id:'ultra.fixture.one',title:'Fixture',pack:'fixture',permission:'local_compute',
+ input:{type:'object',properties:{left:{type:'number'},right:{type:'number'}},oneOf:[{required:['left']},{required:['right']}],maxProperties:1},
+ output:{type:'object'}}])
+const gf=args=>guideFixture.suggest({query:'ultra.fixture.one',args}).candidates[0]
+assert.equal(gf({left:1}).fit,'shape_checked')
+for(const args of [{},{left:1,right:2}]){
+ assert.equal(gf(args).fit,'invalid')
+ assert.equal(gf(args).contract_invalid,true)
+}
+console.log('Discovery root-contract controls PASS')
 const root=fileURLToPath(new URL('../',import.meta.url))
 globalThis.fetch=()=>{throw Error('Unexpected network access')}
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')

@@ -1,12 +1,34 @@
 // A pack exposes only its own local tools. No registry entry can register code.
 const badKey = k => ['prototype','__proto__','constructor'].includes(k)
+class SchemaMismatch extends Error {}
 export function check(v,s={},path='input',depth=0) {
- const fail=msg=>{throw Error(path+' '+msg)}
+ const fail=msg=>{throw new SchemaMismatch(path+' '+msg)}
  if(depth>40)fail('too deeply nested')
+ const minProps=s.minProperties??0,maxProps=s.maxProperties??Infinity
+ if((s.minProperties!==undefined&&(!Number.isSafeInteger(s.minProperties)||s.minProperties<0))||
+    (s.maxProperties!==undefined&&(!Number.isSafeInteger(s.maxProperties)||s.maxProperties<0))||
+    minProps>maxProps)throw Error(path+' invalid property bounds')
+ // Restricted exact-one alternative semantics for reviewed schemas only.
+ // Invalid schemas are faults, not a silently nonmatching alternative.
+ if(s.oneOf!==undefined){
+  const choices=s.oneOf
+  if(!Array.isArray(choices)||!choices.length||choices.length>16||choices.some(x=>!x||typeof x!=='object'||Array.isArray(x)))
+   throw Error(path+' invalid oneOf schema')
+  let matches=0
+  for(const choice of choices){
+   try{check(v,choice,path,depth+1);matches++}
+   catch(e){if(!(e instanceof SchemaMismatch))throw e}
+  }
+  if(matches!==1)fail('must match exactly one schema alternative')
+ }
  if(s.enum&&!s.enum.includes(v))fail('is outside the available choices')
  const type=Array.isArray(v)?'array':v===null?'null':typeof v
  if(s.type && ![s.type].flat().includes(type) && !([s.type].flat().includes('integer')&&Number.isSafeInteger(v)))fail('must be '+s.type)
- if(type==='string'&&(v.length<(s.minLength??0)||v.length>(s.maxLength??16000000)))fail('has invalid length')
+ if(type==='string'){
+  if(v.length<(s.minLength??0)||v.length>(s.maxLength??16000000))fail('has invalid length')
+  // Patterns come only from reviewed first-party schemas, not caller data.
+  if(s.pattern!==undefined&&(typeof s.pattern!=='string'||!new RegExp(s.pattern).test(v)))fail('does not match declared pattern')
+ }
  if(type==='number'&&(!Number.isFinite(v)||v<s.minimum||v>s.maximum||v<=s.exclusiveMinimum||v>=s.exclusiveMaximum))fail('is outside numeric bounds')
  if(type==='array'){
    if(v.length<(s.minItems??0)||v.length>(s.maxItems??100000))fail('has invalid item count')
@@ -14,6 +36,8 @@ export function check(v,s={},path='input',depth=0) {
  }
  if(type==='object'){
    if(Object.getPrototypeOf(v)!==Object.prototype&&Object.getPrototypeOf(v)!==null)fail('must be a plain JSON object')
+   const count=Object.keys(v).length
+   if(count<minProps||count>maxProps)fail('has invalid property count')
    for(const k of s.required||[])if(!Object.hasOwn(v,k))fail('is missing '+k)
    for(const [k,x] of Object.entries(v)){
      if(badKey(k))fail('contains a reserved property')

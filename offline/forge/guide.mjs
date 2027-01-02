@@ -96,14 +96,21 @@ function fit(t,args){
  const missing=(input.required||[]).filter(k=>!Object.hasOwn(args||{},k))
  const outputs=Object.keys(t.output?.properties||{}).slice(0,16)
  const invalid=[]
- let extra=false
+ let extra=false,contract_invalid=false
  if(args!==undefined){
   for(const [k,v] of Object.entries(args)){
    if(!Object.hasOwn(props,k)){if(input.additionalProperties===false)extra=true;continue}
    try{check(v,props[k])}catch{invalid.push(k)}
   }
  }
- return {missing,invalid,extra,outputs,fit:invalid.length||extra?'invalid':missing.length?'incomplete':args===undefined?'unprovided':'shape_checked'}
+ // Field checks are insufficient for root-level constraints (such as
+ // exclusive alternatives or property counts). Never advertise a full shape
+ // check without validating the complete reviewed input schema.
+ if(args!==undefined&&!missing.length&&!invalid.length&&!extra){
+  try{check(args,input)}catch{contract_invalid=true}
+ }
+ return {missing,invalid,extra,outputs,...(contract_invalid?{contract_invalid:true}:{}),
+  fit:invalid.length||extra||contract_invalid?'invalid':missing.length?'incomplete':args===undefined?'unprovided':'shape_checked'}
 }
 function handOff(query){
  const ts=normalize(query).replace(/\s+/g,' ')
@@ -190,7 +197,7 @@ export function createGuide(tools){
   const best=candidates[0]
   if(!best)return {...empty('clarify'),advice:'Name the desired output or supply an exact tool ID.'}
   const action=best.fit==='invalid'?'correct_inputs':best.missing.length?'collect_inputs':'review'
-  const advice={correct_inputs:'Read the input contract. Correct invalid fields and remove unrecognized keys.',collect_inputs:'Collect required fields and confirm the selected tool before planning.',review:'Review the exact contract, then request a plan. Argument checks do not guarantee execution.'}[action]
+  const advice={correct_inputs:'Read the input contract. Correct invalid fields, root constraints and unrecognized keys.',collect_inputs:'Collect required fields and confirm the selected tool before planning.',review:'Review the exact contract, then request a plan. Argument checks do not guarantee execution.'}[action]
   return {action,dispatches:0,candidates,advice}
  }
  function compact(input){

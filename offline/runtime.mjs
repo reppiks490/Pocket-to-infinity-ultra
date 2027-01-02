@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto'
 import {isMainThread, parentPort, Worker, workerData} from 'node:worker_threads'
 import {create,check,hash} from './engine.mjs'
 import {createGuide,briefSchema} from './forge/guide.mjs'
-import {compose,checkReceipt,verifyChain} from './forge/composer.mjs'
+import {compose,checkReceipt,checkPlanReceipt,verifyChain} from './forge/composer.mjs'
 import {batch,batchTool} from './forge/batch.mjs'
 import {closed,workflowMcp,exactID} from './forge/mcp-schemas.mjs'
 import {register as calculus} from './forge/packs/calculus.mjs'
@@ -32,7 +32,8 @@ for(const [pack,register] of Object.entries(modules)){
 }
 const byId=new Map(tools.map(t=>[t.id,t]))
 if(tools.length!==byId.size||tools.some(t=>t.permission!=='local_compute'||!t.output))throw Error('Invalid component inventory')
-export const catalog={digest,files,tools:tools.map(({id,title,pack})=>({id,title,pack}))}
+const inventory=tools.map(({id,title,pack})=>({id,title,pack}))
+export const catalog={digest,files,tools:inventory,inventory_digest:await hash(inventory)}
 
 if(!isMainThread){
  const {request,expected}=workerData
@@ -92,6 +93,11 @@ export async function dispatch(name,args,options={}){
  if(!t)throw Error('Unknown local tool')
  if(name==='offline.describe')return {...t,example:await packs.get(t.pack).call({id:t.id,mode:'example'})}
  const r=await invoke(t,args,options)
- if(r.status==='EXECUTED')await checkReceipt(r,t,args.args)
+ if(r.status==='EXECUTED'||r.status==='SHAPE_CHECKED'){
+  if(args.mode==='execute')await checkReceipt(r,t,args.args)
+  else await checkPlanReceipt(r,t,args.args)
+ }else if(!['STOPPED','FAILED','REFUSED','PARTIAL'].includes(r.status)){
+  throw Object.assign(Error('Unrecognized worker receipt status'),{code:'RECEIPT_INVALID'})
+ }
  return {...r,bundle_sha256:hashes[t.pack+'.bin']}
 }

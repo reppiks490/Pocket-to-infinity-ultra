@@ -163,6 +163,15 @@ export function preflight(input,tools,externalOutput=undefined){
  }
  return {status:'PREFLIGHTED',dispatches:0,steps,retries:input.retries??0,timeout_ms:input.timeoutMs??90000}
 }
+export async function checkPlanReceipt(r,t,args){
+ const ok=x=>requireThat(x,'The local plan receipt could not be verified','RECEIPT_INVALID')
+ ok(safeRecord(r)&&r.offline===true&&r.pack===t.pack&&r.route===t.id&&r.permission==='local_compute'&&r.mode==='plan')
+ ok(r.status==='SHAPE_CHECKED'&&typeof r.request_id==='string'&&r.request_id.length>0&&r.attempt_count===0&&r.retry_count===0)
+ ok(!['result','result_sha256','validated_output','file_sha256','bytes'].some(k=>Object.hasOwn(r,k)))
+ ok(digest.test(r.input_sha256)&&await hash(args)===r.input_sha256)
+ check(args,t.input||{},'input')
+ return true
+}
 export async function checkReceipt(r,t,args){
  const ok=(x)=>requireThat(x,'The local receipt could not be verified','RECEIPT_INVALID')
  ok(safeRecord(r)&&r.offline===true&&r.pack===t.pack&&r.route===t.id&&r.permission==='local_compute'&&r.mode==='execute')
