@@ -219,3 +219,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v68
 134 fixed local methods. Exact formal rational polynomial resultant via bounded Sylvester determinant, degrees 0–8, nonzero polynomials; low-to-high coefficients. Original #1547 and independent #1549, 304 Euclidean reference cases and 1,216 checks, eight expected refusals. Candidate local digest corrected for trailing blank line. All 133 previous descriptors preserved; 68 transport suites, 1,022 successes, 1,169 refusals, 247 source tests. No physical, predictive or financial interpretation, no installed host activation or public deployment.
+
+## Native v69
+135 fixed local methods. Exact bounded rectangular rational rank factorization and certificate A=C*T, L*C=I, pivot columns of T identity; original #1566, independent #1568. 259 independent cases, 14,154 field checks, eight expected refusals, two source tests. All 134 prior descriptors preserved; 69 transport suites, 1,034 successes, 1,185 expected refusals, 249 source tests. No installed host activation or deployment.
