@@ -1,0 +1,221 @@
+{
+  "existing_exact_cli": {
+    "input_sha256": "0648adba8a7862991c5073e7a615e00ed3d9005dbeecab6818d15808825ddfa5",
+    "stdout_bytes": 3718,
+    "stdout_sha256": "5caca45d86d03dfb9d0fbc174b797ecce14977e790539178f12d6891ce18af7d"
+  },
+  "independent_typed_control": {
+    "actual": {
+      "parent_indices": [
+        0,
+        1,
+        null,
+        4,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "resolved": 3,
+      "terminal_states": [
+        "valid",
+        "valid",
+        "ambiguous",
+        "valid",
+        "orphan",
+        "blocked_upstream",
+        "blocked_upstream",
+        "blocked_upstream",
+        "blocked_upstream"
+      ],
+      "unresolved": 6
+    },
+    "expected": {
+      "parent_indices": [
+        0,
+        1,
+        null,
+        4,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "resolved": 3,
+      "terminal_states": [
+        "valid",
+        "valid",
+        "ambiguous",
+        "valid",
+        "orphan",
+        "blocked_upstream",
+        "blocked_upstream",
+        "blocked_upstream",
+        "blocked_upstream"
+      ],
+      "unresolved": 6
+    },
+    "input_sha256": "490a4eaa8edab0449b7829161aa88d648cd5091a83ccb1e5d0001cc6cde0f656",
+    "stdout_sha256": "142b357283209587c5ecde26ba7ba4f068910b39637d497ddeb5985d5b2a4f84",
+    "literal_synthetic_input": {
+      "bridge_keys": [
+        "b"
+      ],
+      "bridge_parent_keys": [
+        "p"
+      ],
+      "bridges": [
+        {
+          "b": 1,
+          "p": 10
+        },
+        {
+          "b": true,
+          "p": true
+        },
+        {
+          "b": 1,
+          "p": 20
+        },
+        {
+          "b": 0,
+          "p": 0
+        },
+        {
+          "b": 0,
+          "p": 0
+        },
+        {
+          "b": "duplicate",
+          "p": 10
+        },
+        {
+          "b": "duplicate",
+          "p": true
+        }
+      ],
+      "child_keys": [
+        "c"
+      ],
+      "children": [
+        {
+          "c": 1
+        },
+        {
+          "c": true
+        },
+        {
+          "c": 1
+        },
+        {
+          "c": 0
+        },
+        {
+          "c": 0
+        },
+        {
+          "c": "duplicate"
+        },
+        {
+          "c": "orphan"
+        },
+        {},
+        {
+          "c": null
+        }
+      ],
+      "parent_keys": [
+        "k"
+      ],
+      "parents": [
+        {
+          "k": 10
+        },
+        {
+          "k": true
+        },
+        {
+          "k": 20
+        },
+        {
+          "k": 20
+        },
+        {
+          "k": 0
+        }
+      ]
+    }
+  },
+  "negative": {
+    "exit": 2,
+    "stderr": "{\"error\":\"DEPENDENCY_MISMATCH\"}\n",
+    "stdout_bytes": 0
+  },
+  "new_functional_credit": 0,
+  "pins": [
+    {
+      "blob": "fc6fa769b88e99ec56abb55683e0e599ffc0813f",
+      "bytes": 5004,
+      "path": "portable_lattice/l07/foreign_key_audit.py",
+      "ref": "db6afb3e6136988f44ca00ed41395ed6f67e0f6a",
+      "sha256": "38e610a730148306577e502015fc400eda5f2a4f2f3d9e866e4a22c81e3fbc17"
+    },
+    {
+      "blob": "24fcd22511f45f9df4d075584ebecb419bf6561d",
+      "bytes": 5222,
+      "path": "portable_lattice/l07/typed-chain/typed_chain.py",
+      "ref": "e84fdd4a31d7bca77f8f52db63ef4f59d1895992",
+      "sha256": "5a426c804f5c880bb1639dd5dc4667d3ddfb4229676ce3d33a21a14fadc4ecc9"
+    },
+    {
+      "blob": "bddd1fd2ef8c09102bd4b5e4b4d0853cc7d49115",
+      "bytes": 691,
+      "path": "portable_lattice/l07/typed-chain/example.json",
+      "ref": "e84fdd4a31d7bca77f8f52db63ef4f59d1895992",
+      "sha256": "0648adba8a7862991c5073e7a615e00ed3d9005dbeecab6818d15808825ddfa5"
+    },
+    {
+      "blob": "451a2a10b52c151c4a4aba295c343a04fab8a432",
+      "bytes": 3718,
+      "path": "portable_lattice/l07/typed-chain/example.expected.json",
+      "ref": "e84fdd4a31d7bca77f8f52db63ef4f59d1895992",
+      "sha256": "5caca45d86d03dfb9d0fbc174b797ecce14977e790539178f12d6891ce18af7d"
+    }
+  ],
+  "pre_post_source_exact": true,
+  "runtime_bytes": 10226,
+  "runtime_paths": 2,
+  "schema": "lattice.l07.two-file-typed-chain-admission.v1",
+  "scope": "Source-only admission; no actual identity, payload join, mutation, host or deployment.",
+  "canonical_comparison": [
+    {
+      "path": "portable_lattice/l07/foreign_key_audit.py",
+      "blob": "fc6fa769b88e99ec56abb55683e0e599ffc0813f",
+      "canonical": null,
+      "identical_aliases": [
+        "portable_pepe/native_data/foreign_key_audit.py"
+      ]
+    },
+    {
+      "path": "portable_lattice/l07/typed-chain/typed_chain.py",
+      "blob": "24fcd22511f45f9df4d075584ebecb419bf6561d",
+      "canonical": null,
+      "identical_aliases": []
+    }
+  ],
+  "main_commit": "ec9490786c7a82742452bc1f245bc613b2c663b8",
+  "main_tree": "1ec2b98b21a2b0b24ea67889d51138062fb325f5",
+  "exact_trees": {
+    "db6afb3e6136988f44ca00ed41395ed6f67e0f6a": {
+      "tree": "bb1ccc8bb5db2a4a47043c0f362b5e756f636bf0",
+      "verified": 1
+    },
+    "e84fdd4a31d7bca77f8f52db63ef4f59d1895992": {
+      "tree": "e6cfd911811e19f97ef2bb3ba0a568789bd00d68",
+      "verified": 3
+    }
+  },
+  "reproduction": "Copy only two pinned runtime paths into isolated tree. python -I -B portable_lattice/l07/typed-chain/typed_chain.py < fixture.json. Compare exact original fixture and canonical literal synthetic input SHA; verify explicit predicted states and parent indices. Remove disposable FK dependency and verify refusal, restore and rehash."
+}
