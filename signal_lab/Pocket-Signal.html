@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; connect-src 'none'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0d0e14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Signal Lab · Pocket to Infinity</title>
+<style>
+:root{color-scheme:dark;--ink:#f6f5fc;--dim:#a5a6b7;--line:#2b2e3b;--panel:#171921;--accent:#c5b2ff;--mint:#86e8cc;--orange:#ffac92;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#0d0e14;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+body,button,input,select,textarea{-webkit-text-size-adjust:100%}button,input,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer;touch-action:manipulation}
+button,select,input,textarea,.pick{background:#21232f;border:1px solid #343744;border-radius:12px;min-height:44px;padding:9px 14px;max-width:100%;min-width:0}
+button,.pick{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:650}
+button:active,.pick:active{filter:brightness(1.24)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}button.primary{background:var(--accent);color:#251940;border:0}
+button.flat{border:0;background:none;padding-inline:8px;color:var(--dim)}button.flat[aria-pressed=true]{color:var(--accent)}
+svg{flex:none;width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1060px;margin:auto;padding:0 max(18px,env(safe-area-inset-right)) 30px max(18px,env(safe-area-inset-left))}
+.top,.row,.flex,.actions,.right{display:flex;align-items:center;gap:10px}.row,.top{justify-content:space-between}.actions{flex-wrap:wrap}.right{justify-content:flex-end}
+.top{min-height:67px;border-bottom:1px solid var(--line);margin-bottom:22px;padding-top:env(safe-area-inset-top)}
+.top strong{font-size:16px;letter-spacing:-.4px}.brand{width:38px;height:30px;color:var(--accent)}.local{font-size:12px;color:var(--mint);display:flex;gap:7px;align-items:center;white-space:nowrap}
+.local:before{content:"";background:currentColor;width:7px;height:7px;border-radius:50%;box-shadow:0 0 11px #86e8cc80}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-1.5px;font-weight:680}h2{font-size:19px;letter-spacing:-.4px}h3{font-size:16px}
+.heading{margin-bottom:20px}small,.sub{color:var(--dim);font-size:13px}.sub{line-height:1.55}.muted{color:var(--dim)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.track{padding:16px;gap:12px}.track>div:nth-child(2){min-width:0;flex:1}.track b{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.symbol{display:grid;place-items:center;width:44px;height:44px;flex:none;background:#30283f;border-radius:13px;color:var(--accent)}
+.symbol svg{width:26px;height:26px}.icon{padding:0;width:44px;flex:none}
+.switcher{display:grid;grid-template-columns:1fr 1fr 1.3fr;margin:0 15px;background:#0e1017;padding:4px;border-radius:13px}
+.switcher button{background:none;border:0;border-radius:10px;color:var(--dim);font-size:13px;padding:6px 2px;min-height:39px}
+.switcher [aria-pressed=true]{background:#303140;color:#fff;box-shadow:0 2px 4px #0004}
+figure{margin:0;padding:10px 11px 0}canvas{width:100%;height:clamp(216px,33vh,370px);display:block;touch-action:pan-y}
+.readout{padding:0 16px 12px;color:var(--accent);font:12px/1.5 var(--mono);min-height:32px}.readout span{overflow-wrap:anywhere}
+.adjust{padding:12px 16px;border-top:1px solid var(--line)}.adjust strong{font-size:14px}
+.adjust input{width:45px;flex:none;appearance:none;border-radius:25px;padding:3px;margin:6px 0;min-height:26px;background:#3b3d4c;cursor:pointer}
+.adjust input:before{content:"";display:block;border-radius:50%;background:white;width:18px;height:18px;transition:transform .16s}
+.adjust input:checked{background:var(--accent)}.adjust input:checked:before{background:#231836;transform:translateX(19px)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.metric{padding:14px 16px;background:#181922;border:1px solid var(--line);border-radius:16px;min-width:0}
+.metric strong{display:block;font-size:clamp(21px,4vw,30px);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.8px;overflow-wrap:anywhere}
+.metric:first-child strong{color:var(--mint)}
+#status,#error,#feedback{color:var(--orange);font-size:14px;overflow-wrap:anywhere}
+#status:not(:empty),#feedback:not(:empty){margin:12px 0}#cancel{color:var(--orange)}
+#sample,#toolbox{flex:1}details{border-top:1px solid var(--line);margin:16px 0;padding:12px 0}
+summary{font-weight:650;padding:6px 0}details p{margin-top:10px;color:var(--dim);font-size:14px}
+dialog{background:var(--panel);border:1px solid #414455;color:var(--ink);border-radius:22px;padding:18px;width:min(96%,520px);max-height:90dvh;overflow-y:auto}
+dialog::backdrop{background:#05050acf}
+.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.stack label{display:grid;gap:6px;font-size:14px;color:#d2d3e1;min-width:0}.stack input,.stack select,.stack textarea{width:100%;font-size:16px;color:#fff;background:#10121b}
+.stack textarea{font-family:var(--mono);resize:vertical;white-space:pre;overflow:auto}.stack .tick{display:flex;align-items:center;gap:9px;min-height:44px}
+.tick input{width:20px;min-height:20px;accent-color:var(--accent)}
+#args{height:28vh}#output,pre{font:13px/1.6 var(--mono);padding:14px;background:#0e1017;border-radius:10px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;max-height:44vh}
+#tools{margin-top:20px;padding:18px}.stack h3{margin-top:4px}#toolHelp{min-height:42px}
+#clock{padding:8px 1px;color:var(--dim);font-size:13px}#notes{margin:14px 0}.chip{color:var(--mint);font:12px var(--mono)}
+[hidden]{display:none!important}
+@media(min-width:760px){
+ .wrap{padding-inline:38px}.heading{margin:32px 0 24px}
+ .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,27%);align-items:stretch;gap:18px}
+ .metrics{grid-template-columns:1fr;margin:0}.metric{display:flex;flex-direction:column;justify-content:center;padding:14px 20px}
+ .track,.adjust{padding-inline:22px}.actions{margin-top:12px}
+ #sample,#toolbox{flex:initial}.switcher{max-width:460px;margin-left:22px}.readout{padding-left:22px}
+}
+@media(max-width:355px){.wrap{padding-inline:12px}.top strong{font-size:14px}.top .flex{gap:5px}.track{gap:8px;padding-inline:11px}.track small{font-size:11px}.metric{padding:12px}.switcher{margin-inline:9px}.switcher button{font-size:12px}.actions{gap:6px}.actions button{padding-inline:9px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+ <div class="flex"><svg class="brand" viewBox="0 0 44 32" aria-hidden="true"><path stroke-width="3" d="M22 16C15 4 4 4 4 16S15 28 22 16 40 4 40 16 29 28 22 16Z"/><path stroke="#86e8cc" stroke-width="2.4" d="M12 16h4l2-5 4 10 3-8 2 3h5"/></svg><strong>Pocket to Infinity</strong></div>
+ <span class="local">On device</span>
+</header>
+<div class="row heading">
+ <h1>Signal Lab</h1>
+ <button class="primary" id="import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Import CSV</button>
+</div>
+<p role="status" id="status"></p>
+<button class="flat" id="cancel" hidden>Cancel calculation</button>
+<noscript>Open this file in a browser with JavaScript enabled. A file preview cannot run the analysis.</noscript>
+<div class="workspace">
+ <section class="panel" aria-label="Recording">
+  <div class="track flex">
+   <div class="symbol"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 13v2m4-6v10m5-15v20m5-15v10m4-13v16m4-10v4"/></svg></div>
+   <div><b id="title">Loading recording…</b><small id="summary"></small></div>
+   <button class="icon" id="save" aria-label="Export results" disabled><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg></button>
+  </div>
+  <nav class="switcher" aria-label="Plot">
+   <button data-view="trace" aria-pressed="true">Trace</button>
+   <button data-view="spectrum" aria-pressed="false">Spectrum</button>
+   <button data-view="map" aria-pressed="false">Spectrogram</button>
+  </nav>
+  <figure><canvas id="chart" role="img" tabindex="0" aria-label="Measurement trace. Drag or use arrow keys to inspect samples."></canvas></figure>
+  <div class="row readout"><span id="cursor">Drag to inspect</span><span id="unit"></span></div>
+  <label class="row adjust">
+   <div><strong>Repair spikes</strong><div class="sub" id="repairInfo">Median filter for isolated outliers</div></div>
+   <input type="checkbox" id="repair" role="switch" disabled>
+  </label>
+ </section>
+ <div class="metrics">
+  <div class="metric"><small>Dominant tone</small><strong id="tone">—</strong></div>
+  <div class="metric"><small>RMS level</small><strong id="rms">—</strong></div>
+  <div class="metric"><small>Peak to peak</small><strong id="range">—</strong></div>
+  <div class="metric"><small>Duration</small><strong id="duration">—</strong></div>
+ </div>
+</div>
+<div id="clock"></div>
+<div id="pair" class="panel stack" style="padding:15px;margin-bottom:12px" hidden>
+ <h3 id="pairTitle"></h3><p id="delay"></p><p class="sub" id="coherence"></p>
+</div>
+<div class="actions">
+ <button id="sample">Try a sample</button>
+ <button id="toolbox" aria-controls="tools" aria-expanded="false">All tools</button>
+</div>
+<section id="tools" class="panel stack" hidden>
+ <div class="row"><h2>Tool bench</h2><button class="flat" id="closeTools">Close</button></div>
+ <label>Find a calculation<input type="search" id="search" placeholder="Try energy, peaks or alignment"></label>
+ <select id="tool" aria-label="Select a tool"></select>
+ <p class="sub" id="toolHelp"></p>
+ <div class="actions"><button id="example">Load example</button><button id="bind">Use trace</button></div>
+ <label>Input JSON<textarea id="args" maxlength="1000000" spellcheck="false" autocomplete="off" autocapitalize="none"></textarea></label>
+ <p class="sub" id="hint">Review all values and units before running.</p>
+ <button id="run" class="primary">Run locally</button>
+ <p role="status" id="feedback"></p>
+ <div id="result" hidden>
+  <div class="row"><h3>Result</h3><button id="saveTool">Save JSON</button></div>
+  <pre id="output"></pre>
+ </div>
+ <details><summary>Input and output schemas</summary><pre id="schema"></pre></details>
+</section>
+<details id="notes">
+ <summary>How to read the charts</summary>
+ <p>Drag across the plot or focus it and use the arrow keys. The trace uses timestamps in seconds and your signal’s units. Coral markers show readings replaced by the spike filter. Import a new file to change the time or signal column.</p>
+ <p>The spectrum shows one-sided power density in decibels relative to its strongest bin. The spectrogram uses that same scale relative to its brightest cell. Dark areas are at least 80 dB down. Brighter colors show stronger frequencies as time passes. Times on the map are relative to the start.</p>
+ <p>The dominant tone is an estimated nonzero frequency. Review the trace and clock before drawing conclusions. Interpolation changes the data. Repair can remove real events, so compare with the original.</p>
+ <p>Everything runs on this device. Closing the page clears its working memory. Only files you choose to save persist. The tool bench includes editable examples and input limits.</p>
+</details>
+</main>
+<dialog id="loadDialog" aria-labelledby="loadTitle">
+ <div class="stack">
+  <div class="row"><h2 id="loadTitle">Import a recording</h2><button class="flat" data-close>Close</button></div>
+  <label>Choose a CSV or TSV file<input type="file" id="file" accept=".csv,.tsv,.txt,text/plain,text/csv"></label>
+  <label>Or paste data<textarea id="table" rows="4" maxlength="1000000" placeholder="seconds,reading&#10;0,1.54&#10;0.1,1.38" spellcheck="false"></textarea></label>
+  <div class="two">
+   <label>Separator<select id="sep"><option value="comma">Comma</option><option value="tab">Tab</option><option value="semicolon">Semicolon</option></select></label>
+   <label class="tick"><input type="checkbox" id="header" checked>Header row</label>
+   <label>Signal column<input id="channel" type="number" min="1" max="32" value="2" inputmode="numeric"></label>
+   <label>Timing<select id="timing"><option value="clock">Time column</option><option value="hz">Sample rate</option></select></label>
+   <label id="timeLabel">Seconds column<input id="time" type="number" min="1" max="32" value="1" inputmode="numeric"></label>
+   <label id="rateLabel" hidden>Rate in Hz<input id="rate" type="number" value="100" inputmode="decimal"></label>
+   <label>Reference column<input id="reference" type="number" min="1" max="32" placeholder="Optional" inputmode="numeric"></label>
+   <label id="gapLabel">Max gap (s)<input id="gap" type="number" placeholder="No filling" inputmode="decimal"></label>
+  </div>
+  <p class="sub">Count columns from 1. Choose a second synchronized channel in the same units to compare both traces. Use 16–8,192 readings. Set a maximum gap only to allow linear interpolation of irregular readings onto an evenly spaced grid.</p>
+  <p role="alert" id="error"></p>
+  <button id="analyze" class="primary">Analyze recording</button>
+ </div>
+</dialog>
+<dialog id="samples" aria-labelledby="sampleTitle">
+ <div class="stack">
+  <div class="row"><h2 id="sampleTitle">Sample recordings</h2><button class="flat" data-close>Close</button></div>
+  <p class="sub">Generated locally with known signals.</p>
+  <button data-demo="0">Vibration · 12 Hz with two spikes</button>
+  <button data-demo="1">Sweep · 8 to 96 Hz</button>
+  <button data-demo="2">Beats · 24 and 26 Hz</button>
+  <button data-demo="3">Two sensors · 5 samples apart</button>
+ </div>
+</dialog>
+<dialog id="exports" aria-labelledby="exportTitle">
+ <div class="stack">
+  <div class="row"><h2 id="exportTitle">Save results</h2><button class="flat" data-close>Close</button></div>
+  <p class="sub">Exports contain measurements. The JSON report also includes calculation receipts. Keep your original recording for replay.</p>
+  <button id="savePage" class="primary">Shareable report · HTML</button>
+  <button id="saveCSV">Trace data · CSV</button>
+  <button id="saveJSON">Full report · JSON</button>
+  <button id="saveImage">Current chart · PNG</button>
+ </div>
+</dialog>
+<script>
+const WORKER_SOURCE="'use strict';\nconst sensor=(()=>{\n// Explicit units. Every operation accepts supplied data only, with no filesystem access.\nconst real={type:'number'}, num=(minimum,maximum)=>({type:'number',minimum,maximum})\nconst int=(minimum,maximum)=>({type:'integer',minimum,maximum}), flag={type:'boolean'}\nconst arr=(items,minItems=1,maxItems=8192)=>({type:'array',items,minItems,maxItems})\nconst obj=(properties,optional=[])=>({type:'object',properties,required:Object.keys(properties).filter(k=>!optional.includes(k)),additionalProperties:false})\nconst choice=(...values)=>({type:'string',enum:values})\nconst values=arr(num(-1e9,1e9),2), rate=num(1e-6,1e8), times=arr(num(-1e12,1e12),2)\nconst need=(ok,msg)=>{if(!ok)throw Error(msg)}\nconst sum=a=>a.reduce((s,v)=>s+v,0)\nconst index=int(0,8192), col=int(0,31)\nconst requireTimes=t=>need(t.every((v,i)=>!i||v>t[i-1]),'Times must be strictly increasing seconds.')\nfunction timing(t){\n requireTimes(t)\n const d=t.slice(1).map((v,i)=>v-t[i]),dt=(t.at(-1)-t[0])/d.length\n const sorted=[...d].sort((x,y)=>x-y)\n const median=(sorted[Math.floor(d.length/2)]+sorted[Math.floor((d.length-1)/2)])/2\n const jitter=d.map(v=>Math.abs(v/dt-1))\n return {sampleRate:1/dt,medianStep:median,span:t.at(-1)-t[0],maxRelativeJitter:Math.max(...jitter),\n  rmsRelativeJitter:Math.sqrt(sum(jitter.map(x=>x*x))/d.length),uniform:jitter.every(e=>e\u003c=.001),\n  gapAfter:d.map((v,i)=>v>1.5*median?i:-1).filter(i=>i>=0)}\n}\nconst timeOutput={sampleRate:real,medianStep:real,span:real,maxRelativeJitter:real,rmsRelativeJitter:real,uniform:flag,gapAfter:arr(index,0)}\nfunction readTable(text,separator){\n const rows=[]\n let row=[],s='',quoted=false,after=false\n function field(){\n  row.push(s.trim());s='';after=false\n  need(row.length\u003c=32,'Maximum 32 columns.')\n }\n function end(){\n  field()\n  need(row.length>1||row[0],'Empty row in recording.')\n  {\n   need(!rows.length||row.length===rows[0].length,'Inconsistent column count at data record '+(rows.length+1)+'.')\n   rows.push(row)\n   need(rows.length\u003c=8193,'Use a recording with at most 8,192 samples.')\n  }\n  row=[]\n }\n const input=text.replace(/^\\uFEFF/,'').replace(/\\r\\n?/g,'\\n')\n for(let i=0;i\u003cinput.length;i++){\n  const ch=input[i]\n  if(quoted){\n   if(ch==='\"'){\n    if(input[i+1]==='\"'){s+='\"';i++}else{quoted=false;after=true}\n   }else s+=ch\n  }else if(ch===separator)field()\n  else if(ch==='\\n')end()\n  else if(ch==='\"'&&!s&&!after)quoted=true\n  else{\n   need(ch!=='\"'&&!after,'Unexpected character in quoted table.')\n   s+=ch\n  }\n  need(s.length\u003c=256,'A table cell exceeds 256 characters.')\n }\n need(!quoted,'Unclosed quoted field.')\n if(s||row.length||after)end()\n return rows\n}\nfunction parse({csv,separator,header,channel,timeColumn,sampleRate}){\n const rows=readTable(csv,{comma:',',tab:'\\t',semicolon:';'}[separator])\n const names=header?rows.shift():null\n need(rows.length>=2&&rows.length\u003c=8192,'Provide two to 8,192 samples.')\n need(channel\u003crows[0].length,'Select an existing signal column.')\n need((timeColumn===undefined)!==(sampleRate===undefined),'Supply either a column of times in seconds or a sampling rate in Hz.')\n need(timeColumn===undefined||timeColumn!==channel&&timeColumn\u003crows[0].length,'Signal and time columns must be different and present.')\n const read=(k,i)=>{\n  const cell=rows[i][k]\n  need(/^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?$/.test(cell)&&Number.isFinite(Number(cell)),\n   'Invalid or missing number at data row '+(i+1)+', column '+(k+1)+'.')\n  return Number(cell)\n }\n const y=rows.map((_,i)=>read(channel,i))\n const t=rows.map((_,i)=>timeColumn===undefined?i/sampleRate:read(timeColumn,i))\n need(y.every(v=>Math.abs(v)\u003c=1e9)&&t.every(v=>Math.abs(v)\u003c=1e12),'Measurement or time outside supported range.')\n const clock=timing(t)\n if(sampleRate!==undefined)clock.sampleRate=sampleRate\n for(const boundary of [1e-6,1e8]){\n  if(Math.abs(clock.sampleRate/boundary-1)\u003c=8*Number.EPSILON)clock.sampleRate=boundary\n }\n need(clock.sampleRate>=1e-6&&clock.sampleRate\u003c=1e8,'Sample rate outside supported range.')\n return {values:y,times:t,columns:names||rows[0].map((_,i)=>'Column '+(i+1)),...clock}\n}\nfunction summarize({values:x}){\n const n=x.length,avg=x[0]+sum(x.map(v=>v-x[0]))/n,sorted=[...x].sort((a,b)=>a-b)\n const at=p=>{const i=(n-1)*p,j=Math.floor(i);return sorted[j]+(i-j)*(sorted[Math.ceil(i)]-sorted[j])}\n const rms=Math.sqrt(sum(x.map(v=>v*v))/n),peak=Math.max(...x.map(Math.abs))\n const acRms=Math.sqrt(sum(x.map(v=>(v-avg)**2))/n)\n return {samples:n,mean:avg,median:at(.5),p05:at(.05),p95:at(.95),min:sorted[0],max:sorted.at(-1),rms,acRms,peakToPeak:sorted.at(-1)-sorted[0],crestDefined:rms>0,crestFactor:rms?peak/rms:0}\n}\nfunction allan({values:x,sampleRate}){\n const prefix=[0],result=[]\n for(const v of x)prefix.push(prefix.at(-1)+(v-x[0]))\n for(let m=1;2*m\u003c=x.length;m*=2){\n  const pairs=x.length-2*m+1\n  let s=0\n  for(let i=0;i\u003cpairs;i++)s+=((prefix[i+2*m]-2*prefix[i+m]+prefix[i])/m)**2\n  result.push({blockSamples:m,tauSeconds:m/sampleRate,pairs,deviation:Math.sqrt(s/(2*pairs))})\n }\n return {levels:result}\n}\nfunction rainflow({values:x}){\n const turns=[],stack=[],cycles=[]\n let previous\n for(const v of x){\n  if(v===previous)continue\n  const n=turns.length\n  if(n>=2&&(v-previous)*(previous-turns[n-2])>0)turns.pop()\n  turns.push(v);previous=v\n }\n const cycle=(a,b,count)=>cycles.push({range:Math.abs(a-b),mean:(a+b)/2,count})\n for(const v of turns){\n  stack.push(v)\n  while(stack.length>=3){\n   const [a,b,c]=stack.slice(-3)\n   if(Math.abs(c-b)\u003cMath.abs(b-a))break\n   if(stack.length===3){cycle(a,b,.5);stack.shift()}\n   else{cycle(a,b,1);stack.splice(-3,2)}\n  }\n }\n for(let i=1;i\u003cstack.length;i++)cycle(stack[i-1],stack[i],.5)\n return {turns:turns.length,cycles,total:sum(cycles.map(c=>c.count))}\n}\nfunction power({values:x,times:t,maxGap}){\n requireTimes(t);need(t.length===x.length,'Use one time per power value.')\n let delivered=0,returned=0,covered=0,excluded=0\n for(let i=1;i\u003ct.length;i++){\n  const dt=t[i]-t[i-1],a=x[i-1],b=x[i]\n  const tolerance=Math.min(1e-4*maxGap,2*Number.EPSILON*Math.max(Math.abs(t[i]),Math.abs(t[i-1]),maxGap))\n  if(dt>maxGap+tolerance){excluded+=dt;continue}\n  covered+=dt\n  if(a>=0&&b>=0)delivered+=(a+b)*dt/2\n  else if(a\u003c=0&&b\u003c=0)returned-=(a+b)*dt/2\n  else{\n   const scale=dt/(2*Math.abs(b-a))\n   delivered+=Math.max(a,b)**2*scale\n   returned+=Math.min(a,b)**2*scale\n  }\n }\n need(covered>0,'No interval within maxGap.')\n return {deliveredWh:delivered/3600,returnedWh:returned/3600,netWh:(delivered-returned)/3600,coveredSeconds:covered,excludedSeconds:excluded}\n}\nfunction axes({x,y,z}){\n need(x.length===y.length&&y.length===z.length,'Align all three axes first.')\n const v=x.map((a,i)=>Math.hypot(a,y[i],z[i])),peak=Math.max(...v)\n const means=[x,y,z].map(c=>c[0]+sum(c.map(v=>v-c[0]))/c.length)\n return {values:v,peak,peakIndex:v.indexOf(peak),vectorRms:Math.sqrt(sum(v.map(a=>a*a))/v.length),\n  dynamicRms:Math.sqrt(sum([x,y,z].map((a,j)=>sum(a.map(b=>(b-means[j])**2))))/v.length),axisMeans:means}\n}\nfunction clipping({values:x,low,high,minRun}){\n need(high>low,'Upper rail must exceed lower rail.')\n const runs=[]\n let count=0\n for(let i=0;i\u003cx.length;){\n  const rail=x[i]\u003c=low?'low':x[i]>=high?'high':null\n  if(!rail){i++;continue}\n  const start=i\n  while(i\u003cx.length&&(rail==='low'?x[i]\u003c=low:x[i]>=high))i++\n  if(i-start>=minRun){count+=i-start;runs.push({rail,start,endExclusive:i})}\n }\n return {runs,affected:count,fraction:count/x.length}\n}\nfunction monitor({values:x,baseline,scale,allowance,limit}){\n let high=0,low=0\n const crossings=[]\n x.forEach((v,i)=>{\n  const z=(v-baseline)/scale\n  high=Math.max(0,high+z-allowance);low=Math.min(0,low+z+allowance)\n  if(high>=limit||low\u003c=-limit){\n   crossings.push({index:i,direction:high>=limit?'up':'down',score:high>=limit?high:low})\n   high=low=0\n  }\n })\n return {crossings,remainingHigh:high,remainingLow:low}\n}\nconst entry=(name,title,description,input,output,example,run)=>({id:'sensor.'+name,title,description,input,output:obj(output),example,run})\nconst sensor=[\n entry('read','Read sensor CSV','Parse quoted delimited data, select zero-based columns and diagnose the sample clock. Supply timeColumn in seconds or a sampleRate in Hz. Only selected columns must be numeric.',\n obj({csv:{type:'string',minLength:1,maxLength:1000000},separator:choice('comma','tab','semicolon'),header:flag,channel:col,timeColumn:col,sampleRate:rate},['timeColumn','sampleRate']),\n {values,times,columns:arr({type:'string',maxLength:256},1,32),...timeOutput},\n {csv:'time,force\\n0,12\\n0.25,16\\n0.5,9',separator:'comma',header:true,channel:1,timeColumn:0},parse),\n entry('clock','Check sample timing','Seconds, strictly increasing. Uniform requires every step within 0.1% of the average. Gaps exceed 1.5 times the median interval.',obj({times}),timeOutput,{times:[0,.2,.4,.8,1]},({times})=>timing(times)),\n entry('levels','Measure vibration and signal levels','Population statistics with linearly interpolated percentiles. AC RMS removes the mean. Zero-energy crest factor uses 0 with crestDefined false.',obj({values}),\n {samples:index,mean:real,median:real,p05:real,p95:real,min:real,max:real,rms:real,acRms:real,peakToPeak:real,crestDefined:flag,crestFactor:real},{values:[1,2,5,4,3]},summarize),\n entry('allan','Measure stability over averaging times','Overlapping Allan deviation of uniformly sampled rate measurements for powers-of-two block sizes. Adjacent block averages are compared at every start.',obj({values,sampleRate:rate}),{levels:arr(obj({blockSamples:index,tauSeconds:real,pairs:index,deviation:real}))},{values:[1,3,2,4,1,3,2,4],sampleRate:4},allan),\n entry('rainflow','Count load cycles','Rainflow range and mean counts for a finite non-repeating load record. Open residual ranges count as half cycles. No fatigue life assumption.',obj({values}),{turns:index,cycles:arr(obj({range:real,mean:real,count:real}),0),total:real},{values:[0,4,2,3,0]},rainflow),\n entry('energy','Integrate signed power','Integrate linearly interpolated watts over seconds. Separate positive and negative areas at exact zero crossings and exclude intervals longer than maxGap.',obj({values,times,maxGap:num(1e-9,1e12)}),{deliveredWh:real,returnedWh:real,netWh:real,coveredSeconds:real,excludedSeconds:real},{values:[6,0,-4,7],times:[0,900,1800,7200],maxGap:1800},power),\n entry('triaxial','Combine three synchronized axes','Calculate resultant magnitude, peak and dynamic RMS after removing each axis mean. Axes must share units, rates and alignment.',obj({x:values,y:values,z:values}),{values:arr(real),peak:real,peakIndex:index,vectorRms:real,dynamicRms:real,axisMeans:arr(real,3,3)},{x:[0,3,1],y:[0,4,0],z:[1,0,1]},axes),\n entry('clipping','Find saturation runs','Find runs at or beyond either known instrument rail. Run indexes are zero-based and end-exclusive.',obj({values,low:num(-1e9,1e9),high:num(-1e9,1e9),minRun:int(1,8192)}),{runs:arr(obj({rail:choice('low','high'),start:index,endExclusive:index}),0),affected:index,fraction:real},{values:[0,3,3,1,-3,-3,-3],low:-3,high:3,minRun:2},clipping),\n entry('cusum','Detect persistent shifts','Two-sided tabular CUSUM. Supply a reference baseline and positive scale from stable data. Allowance and alarm limit are standardized. Both sums reset after an alarm.',obj({values,baseline:num(-1e9,1e9),scale:num(1e-9,1e9),allowance:num(0,100),limit:num(.01,1e6)}),{crossings:arr(obj({index,direction:choice('up','down'),score:real}),0),remainingHigh:real,remainingLow:real},{values:[0,1,2,3,4,3,0],baseline:0,scale:1,allowance:.5,limit:5},monitor)\n]\n\nreturn sensor})();\nconst temporal=(()=>{\n// First-party, deterministic time-domain operations. Units are samples, Hz and seconds.\n// The dispatcher validates both closed contracts. Kernels check cross-field constraints.\nconst LIMIT = 8192\nconst num = (minimum = -1e300, maximum = 1e300) => ({ type: 'number', minimum, maximum })\nconst int = (minimum, maximum) => ({ type: 'integer', minimum, maximum })\nconst choice = (...options) => ({ type: 'string', enum: options, minLength: 1, maxLength: 20 })\nconst array = (items, minItems = 0) => ({ type: 'array', items, minItems, maxItems: LIMIT })\nconst schema = (properties, required = Object.keys(properties)) =>\n  ({ type: 'object', properties, required, additionalProperties: false })\nconst samples = (min = 2) => array(num(-1e50, 1e50), min)\nconst values = samples()\nconst sampleRate = num(1e-6, 1e9)\nconst times = array(num(-1e12, 1e12), 2)\nconst series = array(num(), 1)\nconst indices = array(int(0, LIMIT - 1))\nconst decimal = array(num())\nconst wave = [0, 1, 0, -1, 0, 1, 0, -1, 0]\nconst seq = (n, fn) => Array.from({ length: n }, (_, i) => fn(i))\nconst check = (ok, message) => { if (!ok) throw new RangeError(message) }\nconst square = x => x * x\nconst clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x))\nfunction median(xs) {\n  xs.sort((a, b) => a - b)\n  const mid = xs.length >> 1\n  return xs.length % 2 ? xs[mid] : (xs[mid - 1] + xs[mid]) / 2\n}\nfunction checkTimes(xs, ts, maxGap = Infinity) {\n  check(xs.length === ts.length, 'times and values must have the same length')\n  for (let i = 1; i \u003c ts.length; i++) {\n    const dt = ts[i] - ts[i - 1]\n    check(dt > 0, 'times must strictly increase')\n    // Allow at most a timestamp rounding interval, capped at 0.01% of maxGap.\n    const rounding = Math.min(maxGap * 1e-4, 2 * Number.EPSILON * (Math.abs(ts[i]) + Math.abs(ts[i - 1]) + dt))\n    check(dt \u003c= maxGap + rounding, 'gap exceeds maxGap')\n  }\n}\n\n// Orthogonal polynomials on a symmetric grid. Reuse the full window at each boundary,\n// evaluating the fit off center so the same low-order polynomial is preserved there.\nfunction localPolynomial({ values: x, radius: r, degree, derivative, sampleRate: fs }) {\n  const width = 2 * r + 1\n  check(width \u003c= x.length, 'polynomial window exceeds signal length')\n  const u = seq(width, j => (j - r) / r)\n  const sum = a => a.reduce((s, v) => s + v, 0)\n  const m2 = sum(u.map(square)) / width\n  const c3 = sum(u.map(v => v ** 4)) / (width * m2)\n  const basis = [u, u.map(v => v * v - m2), u.map(v => v * (v * v - c3))]\n  const norm = basis.map(p => sum(p.map(square)))\n  const weights = seq(width, j => {\n    const t = u[j]\n    const terms = derivative === 0 ? [t, t * t - m2, t ** 3 - c3 * t]\n      : derivative === 1 ? [1, 2 * t, 3 * t * t - c3] : [0, 2, 6 * t]\n    return seq(width, k => {\n      let w = derivative ? 0 : 1 / width\n      for (let p = 0; p \u003c degree; p++) w += terms[p] * basis[p][k] / norm[p]\n      return w * (fs / r) ** derivative\n    })\n  })\n  return { values: seq(x.length, i => {\n    const start = clamp(i - r, 0, x.length - width)\n    const row = weights[i - start]\n    let total = derivative === 0 ? x[i] : 0\n    for (let j = 0; j \u003c width; j++) total += row[j] * (x[start + j] - x[i])\n    return total\n  }) }\n}\n\n// Windowed sinc. Normalize each low-pass to unity at DC before spectral inversion.\n// A high-pass or band-pass also gets unity gain at its chosen test frequency.\nfunction design(taps, kind, lower, upper) {\n  const r = (taps - 1) / 2\n  function low(f) {\n    const h = seq(taps, j => {\n      const k = j - r, a = Math.PI * k / r\n      return (k ? Math.sin(2 * f * Math.PI * k) / (Math.PI * k) : 2 * f)\n        * (0.42 + 0.5 * Math.cos(a) + 0.08 * Math.cos(2 * a))\n    })\n    const dc = h.reduce((s, v) => s + v, 0)\n    return h.map(v => v / dc)\n  }\n  const base = low(lower)\n  if (kind === 'lowpass') return base\n  const top = kind === 'highpass' ? seq(taps, j => Number(j === r)) : low(upper)\n  const h = top.map((v, j) => v - base[j])\n  const center = kind === 'highpass' ? 0.5 : (lower + upper) / 2\n  const gain = h.reduce((s, v, j) => s + v * Math.cos(2 * Math.PI * center * (j - r)), 0)\n  check(gain >= 0.25, 'passband too narrow for taps')\n  return h.map(v => v / gain)\n}\n\nfunction convolve(x, h, step = 1) {\n  const period = 2 * (x.length - 1), r = (h.length - 1) / 2\n  return seq(Math.ceil(x.length / step), i => {\n    let y = 0\n    for (let j = 0; j \u003c h.length; j++) {\n      const k = Math.abs(i * step + j - r) % period\n      y += h[j] * x[k \u003c x.length ? k : period - k]\n    }\n    return y\n  })\n}\n\n// Stack blocks track each point's minimum back to the nearest strictly taller point.\n// Merging equal heights allows plateaus and equal-height neighbors to share a basin.\nfunction sideMin(x, direction) {\n  const stack = [], mins = new Array(x.length)\n  for (let i = direction > 0 ? 0 : x.length - 1; i >= 0 && i \u003c x.length; i += direction) {\n    let m = x[i]\n    while (stack.length && x[stack[stack.length - 1]] \u003c= x[i]) {\n      m = Math.min(m, mins[stack.pop()])\n    }\n    mins[i] = m\n    stack.push(i)\n  }\n  return mins\n}\nfunction pick(candidates, scores, minDistance) {\n  const blocked = new Uint8Array(scores.length), accepted = []\n  candidates.sort((a, b) => scores[b] - scores[a] || a - b)\n  for (const i of candidates) {\n    if (blocked[i]) continue\n    accepted.push(i)\n    blocked.fill(1, Math.max(0, i - minDistance + 1), i + minDistance)\n  }\n  accepted.sort((a, b) => a - b)\n  return accepted\n}\nfunction peaks({ values: x, sampleRate: fs, minProminence, minDistance }) {\n  const left = sideMin(x, 1), right = sideMin(x, -1)\n  const prominence = i => x[i] - Math.max(left[i], right[i])\n  const candidates = []\n  for (let i = 1; i \u003c x.length - 1; i++) {\n    if (x[i] \u003c= x[i - 1]) continue\n    const start = i\n    while (x[i + 1] === x[start]) i++\n    const mid = Math.floor((start + i) / 2)\n    if (x[i + 1] \u003c x[i] && prominence(mid) >= minProminence) candidates.push(mid)\n  }\n  const accepted = pick(candidates, x, minDistance)\n  return { indices: accepted, times: accepted.map(i => i / fs),\n    heights: accepted.map(i => x[i]), prominences: accepted.map(prominence) }\n}\n\n// Center before taking dot products and scale differences relative to each window.\nfunction pearson(x, y, a, b, k) {\n  let sx = 0, sy = 0, ax = 0, ay = 0\n  for (let i = 0; i \u003c k; i++) {\n    sx += x[a + i] - x[a]\n    sy += y[b + i] - y[b]\n    ax = Math.max(ax, Math.abs(x[a + i] - x[a]))\n    ay = Math.max(ay, Math.abs(y[b + i] - y[b]))\n  }\n  if (!ax || !ay) return null\n  const mx = sx / k, my = sy / k\n  let xx = 0, yy = 0, xy = 0\n  for (let i = 0; i \u003c k; i++) {\n    const u = (x[a + i] - x[a] - mx) / ax, v = (y[b + i] - y[b] - my) / ay\n    xx += u * u\n    yy += v * v\n    xy += u * v\n  }\n  if (!xx || !yy) return null\n  return clamp(xy / Math.sqrt(xx) / Math.sqrt(yy), -1, 1)\n}\n\n// Positive lag means a later observation in x.\nfunction delay({ values: x, reference: y, sampleRate: fs, maxLag }) {\n  const n = x.length\n  check(n === y.length, 'reference length must equal values length')\n  check(maxLag \u003c= Math.min(n - 3, n / 2), 'maxLag must leave half the samples and at least three')\n  let best\n  for (let lag = -maxLag; lag \u003c= maxLag; lag++) {\n    const a = Math.max(lag, 0), b = Math.max(-lag, 0), k = n - Math.abs(lag)\n    const correlation = pearson(x, y, a, b, k)\n    if (correlation === null) continue\n    if (!best || correlation > best.correlation + 1e-12 ||\n      (Math.abs(correlation - best.correlation) \u003c= 1e-12 && Math.abs(lag) \u003c Math.abs(best.lag))) {\n      best = { lag, seconds: lag / fs, correlation, overlap: k }\n    }\n  }\n  check(best, 'no varying overlap available for correlation')\n  return best\n}\n\nfunction match({ values: x, reference: y, sampleRate: fs, minCorrelation, minDistance }) {\n  check(y.length \u003c= x.length, 'template exceeds signal length')\n  check(y.some(v => v !== y[0]), 'template must vary')\n  const scores = seq(x.length - y.length + 1, i => {\n    const r = pearson(x, y, i, 0, y.length)\n    return r === null ? -Infinity : r > 1 - 8 * Number.EPSILON ? 1 : r\n  })\n  const candidates = []\n  for (let i = 0; i \u003c scores.length; i++) {\n    const start = i, score = scores[i]\n    while (scores[i + 1] === score) i++\n    if (score >= minCorrelation && !(scores[start - 1] > score || scores[i + 1] > score)) {\n      candidates.push(Math.floor((start + i) / 2))\n    }\n  }\n  const indices = pick(candidates, scores, minDistance)\n  return { indices, times: indices.map(i => i / fs), correlations: indices.map(i => scores[i]) }\n}\n\n// Dynamic time warping with an index corridor. In row i, slot d = j - i + radius.\n// A diagonal predecessor has the same slot, a vertical one the next slot.\n// Store only two cost rows plus a byte per visited slot to recover the path.\nfunction warp({ values: x, reference: y, radius }) {\n  const n = x.length, m = y.length, width = 2 * radius + 1\n  check(Math.abs(n - m) \u003c= radius, 'radius cannot reach the final sample')\n  let previous = new Float64Array(width).fill(Infinity), row = new Float64Array(width)\n  const links = new Uint8Array(n * width)\n  const peak = a => a.reduce((s, v) => Math.max(s, Math.abs(v)), 0)\n  const scale = Math.max(peak(x), peak(y)) || 1\n  previous[radius] = 0\n  for (let i = 0; i \u003c n; i++) {\n    row.fill(Infinity)\n    for (let j = Math.max(0, i - radius); j \u003c= Math.min(m - 1, i + radius); j++) {\n      const d = j - i + radius\n      let cost = previous[d], move = 0\n      if (d + 1 \u003c width && previous[d + 1] \u003c cost) {\n        cost = previous[d + 1]\n        move = 1\n      }\n      if (d > 0 && row[d - 1] \u003c cost) {\n        cost = row[d - 1]\n        move = 2\n      }\n      links[i * width + d] = move\n      row[d] = cost + square((x[i] - y[j]) / scale)\n    }\n    const temp = previous\n    previous = row\n    row = temp\n  }\n  const values = Array(m).fill(0), mapping = Array(m).fill(0), count = new Uint16Array(m)\n  let i = n - 1, j = m - 1, steps = 0\n  while (i >= 0 && j >= 0) {\n    const move = links[i * width + j - i + radius]\n    steps++\n    values[j] += x[i]\n    mapping[j] += i\n    count[j]++\n    if (move !== 2) i--\n    if (move !== 1) j--\n  }\n  for (let k = 0; k \u003c m; k++) {\n    values[k] /= count[k]\n    mapping[k] /= count[k]\n  }\n  return { values, mapping, steps, rmse: scale * Math.sqrt(previous[m - n + radius] / steps) }\n}\n\nconst temporal = [\n  {\n    id: 'signal.hampel', title: 'Hampel spike repair',\n    description: 'Replace outliers using a centered median and MAD scaled by 1.4826. Return corrected samples and changed indices.',\n    input: schema({ values: samples(3), radius: int(1, 64), threshold: num(0.1, 100) }),\n    output: schema({ values: series, indices }),\n    example: { values: [1, 1, 1, 30, 1, 1, 1], radius: 2, threshold: 3 },\n    run({ values: x, radius, threshold }) {\n      check(2 * radius + 1 \u003c= x.length, 'Hampel window exceeds signal length')\n      const indices = []\n      const values = x.map((v, i) => {\n        const window = x.slice(Math.max(0, i - radius), i + radius + 1)\n        const m = median(window)\n        const mad = median(window.map(t => Math.abs(t - m)))\n        if (Math.abs(v - m) \u003c= threshold * 1.4826 * mad) return v\n        indices.push(i)\n        return m\n      })\n      return { values, indices }\n    }\n  },\n  {\n    id: 'signal.detrend', title: 'Remove linear baseline',\n    description: 'Remove a least-squares trend in sample index. Return residuals, slope per sample and intercept at index zero.',\n    input: schema({ values }), output: schema({ values: series, slope: num(), intercept: num() }),\n    example: { values: [2, 3, 5, 5, 6] },\n    run({ values: x }) {\n      const n = x.length, center = (n - 1) / 2\n      const meanOffset = x.reduce((s, v) => s + (v - x[0]), 0) / n\n      const slope = 12 * x.reduce((s, v, i) => s + (i - center) * (v - x[0]), 0) / (n * (n * n - 1))\n      return { values: x.map((v, i) => (v - x[0]) - meanOffset - slope * (i - center)),\n        slope, intercept: x[0] + (meanOffset - slope * center) }\n    }\n  },\n  {\n    id: 'signal.resample', title: 'Regularize irregular sampling',\n    description: 'Interpolate onto a uniform grid from the first timestamp. Refuse gaps longer than maxGap seconds or oversized grids.',\n    input: schema({ values, times, sampleRate, maxGap: num(1e-12, 2e12) }),\n    output: schema({ values: array(num(), 2), times: array(num(), 2) }),\n    example: { values: [1, 2, 7], times: [0, 0.2, 0.7], sampleRate: 10, maxGap: 0.5 },\n    run({ values: x, times: ts, sampleRate: fs, maxGap }) {\n      checkTimes(x, ts, maxGap)\n      const start = ts[0], end = ts[ts.length - 1], span = (end - start) * fs\n      const rounding = Math.min(1e-4, 2 * Number.EPSILON * (Math.abs(start) + Math.abs(end)) * fs)\n      const n = Math.floor(span + rounding + 8 * Number.EPSILON * span) + 1\n      check(n >= 2, 'requested grid must have at least two observations')\n      check(n \u003c= LIMIT, 'requested grid exceeds 8192 samples')\n      const times = [], values = []\n      let k = 1\n      for (let j = 0; j \u003c n; j++) {\n        const t = Math.min(end, start + j / fs)\n        check(!j || t > times[j - 1], 'timestamp precision too low for requested grid')\n        check(!j || Math.abs((t - times[j - 1]) * fs - 1) \u003c= .001, 'grid precision too low, subtract start time')\n        times.push(t)\n        while (ts[k] \u003c t) k++\n        const w = (t - ts[k - 1]) / (ts[k] - ts[k - 1])\n        values.push((1 - w) * x[k - 1] + w * x[k])\n      }\n      return { values, times }\n    }\n  },\n  {\n    id: 'signal.peaks', title: 'Find prominent peaks',\n    description: 'Identify local maxima with topographic prominence and a minimum separation in samples. Resolve plateaus at the earlier midpoint.',\n    input: schema({ values: samples(3), sampleRate, minProminence: num(0, 2e50), minDistance: int(1, LIMIT) }),\n    output: schema({ indices, times: decimal, heights: decimal, prominences: decimal }),\n    example: { values: [0, 4, 2, 3, 3, 0], sampleRate: 10, minProminence: 1, minDistance: 1 },\n    run: peaks\n  },\n  {\n    id: 'signal.savgol', title: 'Savitzky\u2013Golay smoothing and derivatives',\n    description: 'Fit local quadratic or cubic polynomials. Derivative order 0 smooths, 1 gives units per second, 2 gives units per second squared.',\n    input: schema({ values: samples(5), radius: int(2, 64), degree: int(2, 3), derivative: int(0, 2), sampleRate }),\n    output: schema({ values: series }),\n    example: { values: [0, 1, 4, 9, 16, 25], radius: 2, degree: 2, derivative: 1, sampleRate: 1 },\n    run: localPolynomial\n  },\n  {\n    id: 'signal.fir', title: 'Zero-phase FIR filtering',\n    description: 'Filter an offline trace with a Blackman-windowed sinc kernel and reflected boundaries. Set upperCutoff in Hz only for bandpass.',\n    input: schema({ values, sampleRate, kind: choice('lowpass', 'highpass', 'bandpass'),\n      cutoff: sampleRate, upperCutoff: sampleRate, taps: int(7, 255) }, ['values', 'sampleRate', 'kind', 'cutoff', 'taps']),\n    output: schema({ values: series, coefficients: array(num(), 7) }),\n    example: { values: wave, kind: 'lowpass', sampleRate: 100, cutoff: 15, taps: 9 },\n    run({ values: x, kind, sampleRate: fs, cutoff, upperCutoff, taps }) {\n      check(taps % 2 === 1, 'taps must be odd')\n      check(cutoff \u003c fs / 2, 'cutoff must be below Nyquist')\n      if (kind === 'bandpass') {\n        check(cutoff \u003c upperCutoff && upperCutoff \u003c fs / 2, 'bandpass requires cutoff \u003c upperCutoff \u003c Nyquist')\n      } else check(upperCutoff === undefined, 'upperCutoff is only valid for bandpass')\n      const coefficients = design(taps, kind, cutoff / fs, upperCutoff / fs)\n      return { values: convolve(x, coefficients), coefficients }\n    }\n  },\n  {\n    id: 'signal.notch', title: 'Reject a narrow interference tone',\n    description: 'Apply a causal second-order notch at frequency in Hz with specified quality factor. Initialize at the first sample.',\n    input: schema({ values, sampleRate, frequency: sampleRate, quality: num(0.1, 1000) }),\n    output: schema({ values: series }),\n    example: { values: wave, sampleRate: 200, frequency: 50, quality: 5 },\n    run({ values: x, sampleRate: fs, frequency, quality }) {\n      const f = frequency / fs\n      check(f >= 1e-6 && f \u003c= 0.5 - 1e-6, 'frequency must lie safely between DC and Nyquist')\n      const angle = 2 * Math.PI * f, a = Math.sin(angle) / (2 * quality), b = -2 * Math.cos(angle)\n      let x1 = 0, x2 = 0, y1 = 0, y2 = 0\n      return { values: x.map(v => {\n        const u = v - x[0], y = (u + b * (x1 - y1) + x2 - (1 - a) * y2) / (1 + a)\n        x2 = x1\n        x1 = u\n        y2 = y1\n        y1 = y\n        return y + x[0]\n      }) }\n    }\n  },\n  {\n    id: 'signal.decimate', title: 'Anti-aliased rate reduction',\n    description: 'Reduce sample rate by an integer factor using a centered anti-alias low-pass and reflected boundaries. Keep index zero.',\n    input: schema({ values, sampleRate, factor: int(2, 16) }),\n    output: schema({ values: series, sampleRate: num(0, 1e9) }),\n    example: { values: wave, sampleRate: 100, factor: 2 },\n    run({ values: x, sampleRate: fs, factor }) {\n      check(factor \u003c x.length, 'factor must leave at least two observations')\n      return { values: convolve(x, design(24 * factor + 1, 'lowpass', 0.38 / factor), factor),\n        sampleRate: fs / factor }\n    }\n  },\n  {\n    id: 'signal.events', title: 'Hysteresis event intervals',\n    description: 'Start on values at or above high, end at or below low. Return zero-based starts, exclusive ends and maxima for sustained events.',\n    input: schema({ values, high: num(-1e50, 1e50), low: num(-1e50, 1e50), minSamples: int(1, LIMIT) }),\n    output: schema({ starts: indices, ends: array(int(1, LIMIT)), maxima: decimal }),\n    example: { values: [0, 4, 3, 2, 1, 0, 4, 4], high: 4, low: 1, minSamples: 2 },\n    run({ values: x, high, low, minSamples }) {\n      check(high > low, 'high must exceed low')\n      const starts = [], ends = [], maxima = []\n      for (let i = 0; i \u003c x.length; i++) {\n        if (x[i] \u003c high) continue\n        const start = i\n        let peak = x[i]\n        while (i \u003c x.length && x[i] > low) peak = Math.max(peak, x[i++])\n        if (i - start >= minSamples) {\n          starts.push(start)\n          ends.push(i)\n          maxima.push(peak)\n        }\n      }\n      return { starts, ends, maxima }\n    }\n  },\n  {\n    id: 'signal.delay', title: 'Estimate inter-sensor lag',\n    description: 'Maximize overlap Pearson correlation over integer lags. A positive lag means values trails reference. Reject flat traces.',\n    input: schema({ values: samples(4), reference: samples(4), sampleRate, maxLag: int(1, 1024) }),\n    output: schema({ lag: int(-1024, 1024), seconds: num(), correlation: num(-1, 1), overlap: int(3, LIMIT) }),\n    example: { values: [0, 0, 1, 4, -2, 1, 2], reference: [0, 1, 4, -2, 1, 2, 0], sampleRate: 20, maxLag: 2 },\n    run: delay\n  },\n  {\n    id: 'signal.rms', title: 'Rolling RMS envelope',\n    description: 'Measure local root-mean-square amplitude over a trailing sample window. Warm up using the observations available.',\n    input: schema({ values, window: int(1, 512) }),\n    output: schema({ values: series }),\n    example: { values: [3, -4, 0, 5], window: 2 },\n    run({ values: x, window }) {\n      check(window \u003c= x.length, 'window exceeds signal length')\n      // Recompute bounded windows to avoid retaining cancellation errors after large peaks.\n      return { values: seq(x.length, i => {\n        let scale = 0, sum = 0\n        const start = Math.max(0, i + 1 - window)\n        for (let j = start; j \u003c= i; j++) {\n          const v = Math.abs(x[j])\n          if (v > scale) {\n            sum = 1 + sum * square(scale / v)\n            scale = v\n          } else if (v > 0) sum += square(v / scale)\n        }\n        return scale * Math.sqrt(sum / (i - start + 1))\n      }) }\n    }\n  },\n  {\n    id: 'signal.crossings', title: 'Interpolate level crossings',\n    description: 'Locate true threshold crossings to sub-sample precision. Ignore tangencies and time flat runs at their midpoint. Return +1 rising and -1 falling.',\n    input: schema({ values, sampleRate, level: num(-1e50, 1e50) }),\n    output: schema({ times: decimal, directions: array(int(-1, 1)) }),\n    example: { values: [-1, 1, 2, 0, 0, -1], sampleRate: 2, level: 0 },\n    run({ values: x, level, sampleRate: fs }) {\n      let previous = -1\n      const times = [], directions = []\n      for (let i = 0; i \u003c x.length; i++) {\n        if (x[i] === level) continue\n        if (previous >= 0 && (x[previous] \u003c level) !== (x[i] \u003c level)) {\n          const q = i - previous === 1\n            ? previous + (level - x[previous]) / (x[i] - x[previous]) : (previous + i) / 2\n          times.push(q / fs)\n          directions.push(x[i] > level ? 1 : -1)\n        }\n        previous = i\n      }\n      return { times, directions }\n    }\n  },\n  {\n    id: 'signal.integrate', title: 'Integrate irregular samples',\n    description: 'Compute signed cumulative trapezoidal area and total absolute area. Split line segments at zero crossings before taking magnitudes.',\n    input: schema({ values, times }),\n    output: schema({ values: series, area: num(), absoluteArea: num(0) }),\n    example: { values: [1, -1, 2], times: [0, 1, 3] },\n    run({ values: x, times: ts }) {\n      checkTimes(x, ts)\n      const values = [0]\n      let area = 0, absoluteArea = 0\n      for (let i = 1; i \u003c x.length; i++) {\n        const a = x[i - 1], b = x[i], dt = ts[i] - ts[i - 1]\n        area += dt * (a + b) / 2\n        values.push(area)\n        if ((a \u003c 0 && b > 0) || (b \u003c 0 && a > 0)) {\n          const t = Math.abs(a) / (Math.abs(a) + Math.abs(b))\n          absoluteArea += dt * (t * Math.abs(a) + (1 - t) * Math.abs(b)) / 2\n        } else absoluteArea += dt * Math.abs(a + b) / 2\n      }\n      return { values, area, absoluteArea }\n    }\n  },\n  {\n    id: 'signal.calibrate', title: 'Calibrate a linear sensor',\n    description: 'Fit a paired affine calibration to reference observations. Return calibrated values, gain, offset and in-sample root mean square error.',\n    input: schema({ values, reference: samples() }),\n    output: schema({ values: series, gain: num(), offset: num(), rmse: num(0) }),\n    example: { values: [1, 3, 5, 7], reference: [7, 11, 15, 19] },\n    run({ values: x, reference: y }) {\n      check(x.length === y.length, 'reference and values must have equal length')\n      const meanOffset = a => a.reduce((s, v) => s + (v - a[0]), 0) / a.length\n      const mx = meanOffset(x), my = meanOffset(y)\n      const scale = a => a.reduce((s, v) => Math.max(s, Math.abs(v - a[0])), 0)\n      const ax = scale(x), ay = scale(y) || 1\n      check(ax > 0, 'calibration requires measurable variation')\n      let sx = 0, sxy = 0\n      for (let i = 0; i \u003c x.length; i++) {\n        const dx = (x[i] - x[0] - mx) / ax\n        sx += dx * dx\n        sxy += dx * ((y[i] - y[0] - my) / ay)\n      }\n      check(sx > 0, 'calibration requires measurable variation')\n      const gain = sxy / sx * ay / ax\n      check(Math.abs(gain) \u003c= 1e300 && (gain !== 0 || sxy === 0), 'calibration gain exceeds numerical range')\n      const offset = y[0] + my - gain * (x[0] + mx)\n      const values = x.map(v => y[0] + (my + gain * (v - x[0] - mx)))\n      const rmse = Math.hypot(...values.map((v, i) => v - y[i])) / Math.sqrt(x.length)\n      return { values, gain, offset, rmse }\n    }\n  },\n  {\n    id: 'signal.match', title: 'Detect a waveform template',\n    description: 'Find local maxima of sliding normalized cross-correlation against a reference waveform. Return match starts separated by minDistance samples.',\n    input: schema({ values: samples(3), reference: { ...samples(3), maxItems: 1024 }, sampleRate,\n      minCorrelation: num(0, 1), minDistance: int(1, LIMIT) }),\n    output: schema({ indices, times: decimal, correlations: array(num(0, 1)) }),\n    example: { values: [1, 3, 1, 0, 0, 2, 9, 2], reference: [0, 1, 0], sampleRate: 10, minCorrelation: 0.99, minDistance: 3 },\n    run: match\n  },\n  {\n    id: 'signal.warp', title: 'Dynamic time warping',\n    description: 'Align a full trace to a reference within a sample radius. Return averaged values and input indices for each reference index plus path length and path RMSE.',\n    input: schema({ values, reference: samples(), radius: int(0, 128) }),\n    output: schema({ values: series, mapping: array(num(0, LIMIT - 1), 2), steps: int(2, 2 * LIMIT - 1), rmse: num(0) }),\n    example: { values: [0, 1, 1, 2, 3], reference: [0, 1, 2, 3], radius: 1 },\n    run: warp\n  }\n]\n\nreturn temporal})();\nconst spectral=(()=>{\n// Pocket Signal Lab \u2022 offline, real-valued sensor measurements. See SPECTRAL.md.\nconst TAU = Math.PI * 2\nconst limit = 16384\nconst nBins = n => 1 + Math.floor(n / 2)\nconst sequence = (n, f) => Array.from({length:n}, (_, i) => f(i))\nconst total = a => a.reduce((s,x) => s+x, 0)\nconst dot = (a,b) => a.reduce((s,x,i) => s+x*b[i], 0)\nconst squared = a => dot(a,a)\nconst mean = a => a[0] + a.reduce((s,x) => s+(x-a[0]), 0)/a.length\nconst clamp = x => Math.max(0,Math.min(1,x))\nconst zeros = n => new Float64Array(n)\nconst powerOfTwo = n => 2 ** Math.ceil(Math.log2(n))\nfunction check(ok,message) {\n  if (!ok) throw new Error(message)\n}\n\n// Iterative, decimation-in-time transform with bit-reverse permutation.\n// Inverse scaling is 1/N. Inputs are scratch buffers, never caller arrays.\nfunction radix(re,im,inverse=false) {\n  const n = re.length\n  for (let i=1,j=0; i\u003cn; i++) {\n    let bit = n >> 1\n    while (j & bit) {\n      j ^= bit\n      bit >>= 1\n    }\n    j ^= bit\n    if (i\u003cj) {\n      const r=re[i], s=im[i]\n      re[i]=re[j]; im[i]=im[j]; re[j]=r; im[j]=s\n    }\n  }\n  for (let span=2; span\u003c=n; span*=2) {\n    const half=span/2, step=(inverse ? TAU : -TAU)/span\n    for (let k=0; k\u003chalf; k++) {\n      const c=Math.cos(step*k), s=Math.sin(step*k)\n      for (let i=k; i\u003cn; i+=span) {\n        const j=i+half, a= c*re[j]-s*im[j], b=s*re[j]+c*im[j]\n        re[j]=re[i]-a; im[j]=im[i]-b\n        re[i]+=a; im[i]+=b\n      }\n    }\n  }\n  if (inverse) for (let i=0; i\u003cn; i++) {\n    re[i]/=n; im[i]/=n\n  }\n}\n\n// Bluestein's identity converts an exact N-point DFT to a padded convolution.\n// Reuse the chirp and its spectrum for all frames of the same analysis.\nfunction transform(n) {\n  if ((n & (n-1)) === 0) return radix\n  const m=powerOfTwo(2*n-1)\n  const c=zeros(n), s=zeros(n), kr=zeros(m), ki=zeros(m)\n  for (let i=0; i\u003cn; i++) {\n    const a=Math.PI*((i*i)%(2*n))/n\n    kr[i]=c[i]=Math.cos(a)\n    ki[i]=s[i]=Math.sin(a)\n    if (i) { kr[m-i]=c[i]; ki[m-i]=s[i] }\n  }\n  radix(kr,ki)\n  return (re,im,inverse=false) => {\n    const r=zeros(m), t=zeros(m), sign=inverse ? -1 : 1\n    for (let i=0; i\u003cn; i++) {\n      r[i]=re[i]*c[i]+sign*im[i]*s[i]\n      t[i]=sign*im[i]*c[i]-re[i]*s[i]\n    }\n    radix(r,t)\n    for (let i=0; i\u003cm; i++) {\n      const x=r[i]*kr[i]-t[i]*ki[i]\n      t[i]=r[i]*ki[i]+t[i]*kr[i]\n      r[i]=x\n    }\n    radix(r,t,true)\n    const scale=inverse ? 1/n : 1\n    for (let i=0; i\u003cn; i++) {\n      re[i]=scale*(r[i]*c[i]+t[i]*s[i])\n      im[i]=sign*scale*(t[i]*c[i]-r[i]*s[i])\n    }\n  }\n}\n\nfunction analyzer(n,{sampleRate,window='hann',detrend=true}) {\n  const fft=transform(n), bins=nBins(n), binWidth=sampleRate/n\n  const w=sequence(n,i => {\n    const angle=TAU*i/n\n    switch (window) {\n      case 'hann': return .5-.5*Math.cos(angle)\n      case 'hamming': return .54-.46*Math.cos(angle)\n      case 'blackman': return .42-.5*Math.cos(angle)+.08*Math.cos(2*angle)\n      case 'rectangular': return 1\n      default: throw new Error('Unknown window')\n    }\n  })\n  const norm=1/(sampleRate*squared(w))\n  const factors=sequence(bins,i => (i===0 || i*2===n) ? norm : 2*norm)\n  const frequencies=sequence(bins,i=>i*binWidth)\n  function frame(values) {\n    const offset=detrend ? mean(values) : 0\n    const re=Float64Array.from(values,(x,i)=>(x-offset)*w[i]), im=zeros(n)\n    fft(re,im)\n    return {re,im}\n  }\n  function density({re,im}) {\n    return factors.map((factor,i)=>factor*(re[i]**2+im[i]**2))\n  }\n  return {frame,density,frequencies,binWidth,bins}\n}\n\nfunction psd(a) {\n  const h=analyzer(a.values.length,a)\n  const density=h.density(h.frame(a.values))\n  return {frequencies:h.frequencies,density,binWidth:h.binWidth,power:total(density)*h.binWidth}\n}\n\nfunction framing(a,paired=false) {\n  const n=a.values.length\n  const frameSize=a.frameSize ?? Math.min(256,paired ? Math.floor(n/2) : n)\n  const hopSize=a.hopSize ?? Math.floor(frameSize/2)\n  check(frameSize>=8 && frameSize\u003c=n,'Use a frame of 8 samples or more that fits the record')\n  check(hopSize>=1 && hopSize\u003c=frameSize,'Hop must be between one sample and the frame size')\n  const frames=1+Math.floor((n-frameSize)/hopSize)\n  check(frames*nBins(frameSize)\u003c=60000,'Too many time-frequency cells. Use a larger hop')\n  if (paired) {\n    check(a.reference.length===n,'Provide equal length signals')\n    check(frames>=2,'Coherence needs at least two complete frames')\n  }\n  const h=analyzer(frameSize,a)\n  const get=(x,i)=>h.frame(x.slice(i*hopSize,i*hopSize+frameSize))\n  const info={frequencies:h.frequencies,binWidth:h.binWidth,frameSize,hopSize}\n  return {h,frames,get,info}\n}\n\nfunction spectrogram(a) {\n  const {h,frames,get,info}=framing(a)\n  const times=sequence(frames,i=>(i*info.hopSize+(info.frameSize-1)/2)/a.sampleRate)\n  const density=sequence(frames,i=>h.density(get(a.values,i)))\n  return {...info,times,density}\n}\n\nfunction welch(a) {\n  const {h,frames,get,info}=framing(a)\n  const density=Array(h.bins).fill(0)\n  for (let i=0; i\u003cframes; i++) {\n    h.density(get(a.values,i)).forEach((x,j)=>density[j]+=x/frames)\n  }\n  return {...info,frames,density,power:total(density)*h.binWidth}\n}\n\n// S_yx = Y conj(X). Reference X is the input and Y is the response.\nfunction coherence(a) {\n  const {h,frames,get,info}=framing(a,true)\n  const xx=zeros(h.bins), yy=zeros(h.bins), re=zeros(h.bins), im=zeros(h.bins)\n  for (let i=0; i\u003cframes; i++) {\n    const x=get(a.reference,i), y=get(a.values,i)\n    for (let k=0; k\u003ch.bins; k++) {\n      xx[k]+=x.re[k]**2+x.im[k]**2\n      yy[k]+=y.re[k]**2+y.im[k]**2\n      re[k]+=y.re[k]*x.re[k]+y.im[k]*x.im[k]\n      im[k]+=y.im[k]*x.re[k]-y.re[k]*x.im[k]\n    }\n  }\n  const floorX=Math.max(...xx)*1e-24, floorY=Math.max(...yy)*1e-24\n  const valid=sequence(h.bins,i=>xx[i]>floorX && yy[i]>floorY)\n  const coherence=[],phase=[],gain=[]\n  for (let i=0; i\u003ch.bins; i++) {\n    const cross=Math.hypot(re[i],im[i])\n    coherence.push(valid[i] ? clamp((cross/Math.sqrt(xx[i])/Math.sqrt(yy[i]))**2) : 0)\n    gain.push(valid[i] ? cross/xx[i] : 0)\n    phase.push(valid[i] ? Math.atan2(im[i],re[i]) : 0)\n  }\n  return {...info,frames,valid,coherence,phase,gain}\n}\n\nfunction bands(a) {\n  const {frequencies,density,power,binWidth}=psd(a)\n  const powers=a.bands.map(([low,high])=>{\n    check(low\u003chigh && high\u003c=a.sampleRate/2,'Each band must increase and stay within Nyquist')\n    // Clip the edge cells to the physical domain. Each still owns a full bin of power.\n    let acc=0\n    for (let i=0; i\u003cdensity.length; i++) {\n      const left=Math.max(0,frequencies[i]-binWidth/2)\n      const right=Math.min(a.sampleRate/2,frequencies[i]+binWidth/2)\n      const overlap=Math.max(0,Math.min(high,right)-Math.max(low,left))\n      acc+=density[i]*binWidth*overlap/(right-left)\n    }\n    return acc\n  })\n  return {power,powers,fractions:powers.map(p=>power>0 ? clamp(p/power) : 0)}\n}\n\nfunction features(a) {\n  const {frequencies:f,density:d,power}=psd(a)\n  const sum=total(d)\n  check(sum>0,'Spectral descriptors need nonzero power')\n  const p=d.map(x=>x/sum), centroid=dot(p,f)\n  const bandwidth=Math.sqrt(total(p.map((x,i)=>x*(f[i]-centroid)**2)))\n  let cumulative=0, rolloff=f.at(-1)\n  for (let i=0; i\u003cp.length; i++) {\n    cumulative+=p[i]\n    if (cumulative>=(a.fraction ?? .85)) { rolloff=f[i]; break }\n  }\n  const entropy=-total(p.map(x=>x>0 ? x*Math.log(x) : 0))/Math.log(p.length)\n  const flatness=Math.exp(total(p.map(x=>Math.log(x*p.length)))/p.length)\n  return {power,centroid,bandwidth,rolloff,entropy:clamp(entropy),flatness:clamp(flatness)}\n}\n\nfunction peakOffset(l,c,r) {\n  const curvature=l-2*c+r\n  return curvature ? Math.max(-.5,Math.min(.5,.5*(l-r)/curvature)) : 0\n}\nfunction peaks(a) {\n  const {density:d,binWidth}=psd(a), candidates=[]\n  const threshold=Math.max(...d)*(a.relativeFloor ?? .001)\n  for (let k=1; k\u003cd.length; k++) {\n    if (d[k]\u003cthreshold || d[k]\u003c=d[k-1] || d[k]\u003c(d[k+1] ?? 0)) continue\n    const offset=d[k-1]>0 && d[k+1]>0 ?\n      peakOffset(Math.log(d[k-1]),Math.log(d[k]),Math.log(d[k+1])) : 0\n    candidates.push({frequency:(k+offset)*binWidth,density:d[k],bin:k})\n  }\n  candidates.sort((a,b)=>b.density-a.density)\n  const selected=[]\n  for (const p of candidates) {\n    if (selected.every(q=>Math.abs(p.frequency-q.frequency)>=(a.separation ?? 0))) selected.push(p)\n    if (selected.length===(a.count ?? 5)) break\n  }\n  return {binWidth,peaks:selected}\n}\n\n// Fit a floating offset plus a cosine and a sine at every trial frequency.\n// Center both columns before solving the two-by-two normal equations.\nfunction lomb({values,times,minFrequency,maxFrequency,steps=256}) {\n  const n=values.length\n  check(times.length===n && times.every((x,i)=>!i || x>times[i-1]),'Supply one strictly increasing time per observation')\n  check(minFrequency\u003cmaxFrequency,'Use an increasing frequency range')\n  check(steps*n\u003c=4000000,'Reduce trial frequencies or observations')\n  const t=times.map(x=>x-times[0])\n  check(t[n-1]*maxFrequency\u003c=1e8,'Frequency and span exceed the phase precision limit')\n  const base=mean(values), y=values.map(x=>x-base), variance=squared(y)\n  check(variance>0,'Uneven-period search needs varying observations')\n  const frequencies=sequence(steps,i=>minFrequency+i/(steps-1)*(maxFrequency-minFrequency))\n  check(frequencies.every((x,i)=>!i || x>frequencies[i-1]),'Trial frequencies are indistinguishable')\n  const power=[], valid=[]\n  let best=-1, model\n  for (const frequency of frequencies) {\n    let cc=0, ss=0, cs=0, yc=0, ys=0, C=0, S=0\n    for (let i=0; i\u003cn; i++) {\n      const angle=TAU*frequency*t[i], c=Math.cos(angle), s=Math.sin(angle)\n      C+=c; S+=s; cc+=c*c; ss+=s*s; cs+=c*s; yc+=y[i]*c; ys+=y[i]*s\n    }\n    cc-=C*C/n; ss-=S*S/n; cs-=C*S/n\n    const det=cc*ss-cs*cs\n    if (det\u003c=1e-12*n*n) {\n      power.push(0); valid.push(false)\n      continue\n    }\n    const a=(yc*ss-ys*cs)/det, b=(ys*cc-yc*cs)/det\n    const score=clamp((a*yc+b*ys)/variance)\n    valid.push(true); power.push(score)\n    if (score>best) {\n      best=score\n      model={frequency,amplitude:Math.hypot(a,b),phase:Math.atan2(-b,a),offset:base-(C*a+S*b)/n}\n    }\n  }\n  check(model,'No identifiable frequency. Broaden the range or vary sample times')\n  return {frequencies,power,valid,bestPower:best,...model}\n}\n\n// Linear, non-circular autocorrelation via a zero-padded power spectrum.\n// Compare shifted samples using mean squared difference per overlapping pair,\n// then divide by its running average to reject the trivial near-zero minimum.\nfunction pitch({values,sampleRate,minFrequency,maxFrequency,threshold=.15}) {\n  const n=values.length, maxLag=Math.floor(n/2)\n  const low=minFrequency ?? sampleRate/maxLag, high=maxFrequency ?? sampleRate/2\n  check(low\u003chigh && high\u003c=sampleRate/2 && low>=sampleRate/maxLag,'Select a range with at least two cycles and at most Nyquist')\n  const m=powerOfTwo(2*n), r=zeros(m), s=zeros(m), energy=zeros(n+1)\n  const base=mean(values)\n  for (let i=0; i\u003cn; i++) {\n    r[i]=values[i]-base\n    energy[i+1]=energy[i]+r[i]**2\n  }\n  const missing={detected:false,frequency:0,periodSamples:0,clarity:0}\n  if (!energy[n]) return missing\n  radix(r,s)\n  for (let i=0; i\u003cm; i++) { r[i]=r[i]**2+s[i]**2; s[i]=0 }\n  radix(r,s,true)\n  const curve=[1]\n  let acc=0\n  for (let k=1; k\u003c=maxLag+1; k++) {\n    const d=Math.max(0,energy[n-k]+energy[n]-energy[k]-2*r[k])/(n-k)\n    acc+=d\n    curve[k]=acc ? d*k/acc : 1\n  }\n  for (let k=Math.max(2,Math.floor(sampleRate/high)); k\u003c=Math.min(maxLag,Math.ceil(sampleRate/low)); k++) {\n    if (curve[k]>threshold || curve[k]>curve[k-1] || curve[k]>=curve[k+1]) continue\n    const delta=curve[k]\u003c1e-12 ? 0 : peakOffset(curve[k-1],curve[k],curve[k+1])\n    const periodSamples=k+delta, frequency=sampleRate/periodSamples\n    if (frequency>=low && frequency\u003c=high) return {detected:true,periodSamples,frequency,clarity:1-curve[k]}\n  }\n  return missing\n}\n\nfunction cepstrum({values,sampleRate}) {\n  const n=values.length, fft=transform(n)\n  const re=Float64Array.from(values), im=zeros(n)\n  fft(re,im)\n  const mag=sequence(n,i=>Math.hypot(re[i],im[i])), peak=Math.max(...mag)\n  check(peak>0,'Log magnitude needs a nonzero signal')\n  const floor=Math.max(Number.MIN_VALUE,peak*1e-12)\n  for (let i=0; i\u003cn; i++) {\n    re[i]=Math.log(Math.max(floor,mag[i]))\n    im[i]=0\n  }\n  fft(re,im,true)\n  return {quefrency:sequence(nBins(n),i=>i/sampleRate),cepstrum:Array.from(re.slice(0,nBins(n))),floor}\n}\n\n// Keep DC and even-length Nyquist unchanged. Positive frequencies double,\n// negative frequencies vanish, so the real component recovers the input.\nfunction analytic({values,sampleRate}) {\n  const n=values.length, fft=transform(n)\n  const re=Float64Array.from(values), im=zeros(n)\n  fft(re,im)\n  for (let k=1; k\u003cn; k++) {\n    const scale=2*k\u003cn ? 2 : 2*k===n ? 1 : 0\n    re[k]*=scale; im[k]*=scale\n  }\n  fft(re,im,true)\n  const envelope=sequence(n,i=>Math.hypot(re[i],im[i])), floor=Math.max(...envelope)*1e-12\n  const valid=envelope.map(x=>x>floor)\n  const phase=sequence(n,i=>valid[i] ? Math.atan2(im[i],re[i]) : 0)\n  const frequency=sequence(n-1,i=>{\n    if (!valid[i] || !valid[i+1]) return 0\n    const d=phase[i+1]-phase[i]\n    return Math.atan2(Math.sin(d),Math.cos(d))*sampleRate/TAU\n  })\n  return {quadrature:Array.from(im),envelope,phase,valid,frequency}\n}\n\n// Fit harmonics jointly even when the record contains fractional cycles.\n// Reorthogonalized modified Gram-Schmidt avoids squaring the condition number.\nfunction harmonics({values,sampleRate,fundamental,count=3}) {\n  const n=values.length\n  check(2*count+1\u003cn && fundamental*count\u003csampleRate/2,'Use fewer harmonics below Nyquist with a longer record')\n  check(fundamental*n>=sampleRate,'Record at least one complete fundamental period')\n  const p=2*count+1, q=[], R=sequence(p,()=>zeros(p)), coeff=zeros(p)\n  const base=mean(values), y=values.map(x=>x-base)\n  const scale=TAU*fundamental/sampleRate\n  for (let j=0; j\u003cp; j++) {\n    const v=zeros(n), k=Math.ceil(j/2)\n    for (let i=0; i\u003cn; i++) v[i]=j%2 ? Math.cos(i*k*scale) : j ? Math.sin(i*k*scale) : 1\n    for (let pass=0; pass\u003c2; pass++) for (let l=0; l\u003cj; l++) {\n      const u=q[l], d=dot(u,v)\n      R[l][j]+=d\n      for (let i=0; i\u003cn; i++) v[i]-=d*u[i]\n    }\n    const norm=Math.sqrt(squared(v))\n    check(norm>1e-7*Math.sqrt(n),'Harmonic basis is ill conditioned')\n    R[j][j]=norm\n    for (let i=0; i\u003cn; i++) v[i]/=norm\n    q.push(v)\n    coeff[j]=dot(v,y)\n  }\n  const residual=y.slice()\n  for (let j=0; j\u003cp; j++) for (let i=0; i\u003cn; i++) residual[i]-=coeff[j]*q[j][i]\n  for (let j=p-1; j>=0; j--) {\n    for (let l=j+1; l\u003cp; l++) coeff[j]-=R[j][l]*coeff[l]\n    coeff[j]/=R[j][j]\n  }\n  const amplitudes=sequence(count,i=>Math.hypot(coeff[2*i+1],coeff[2*i+2]))\n  const floor=Math.sqrt(squared(y)/n)*1e-10\n  check(amplitudes[0]>floor,'Fundamental below the numerical threshold')\n  const phases=amplitudes.map((a,i)=>a>floor ? Math.atan2(-coeff[2*i+2],coeff[2*i+1]) : 0)\n  return {amplitudes,phases,offset:base+coeff[0],thd:Math.hypot(...amplitudes.slice(1))/amplitudes[0],\n    residualRms:Math.sqrt(squared(residual)/n)}\n}\n\n// One tachometer pulse per turn. Linearly interpolate in time to get an\n// equally spaced angular series before folding and measuring the spectrum.\nfunction orders({values,sampleRate,pulseTimes,samplesPerTurn=32,window,detrend}) {\n  const turns=pulseTimes.length-1, n=turns*samplesPerTurn\n  check(n\u003c=limit,'Reduce samples per turn or the number of turns')\n  check(pulseTimes[turns]\u003c=(values.length-1)/sampleRate,'Keep pulses inside the sampled interval')\n  const rpm=[], angular=[], synchronous=Array(samplesPerTurn).fill(0)\n  for (let k=0; k\u003cturns; k++) {\n    const dt=pulseTimes[k+1]-pulseTimes[k]\n    check(dt*sampleRate>=2-1e-9,'Each turn must span at least two sample intervals')\n    rpm.push(60/dt)\n    for (let j=0; j\u003csamplesPerTurn; j++) {\n      const t=sampleRate*(pulseTimes[k]+dt*j/samplesPerTurn)\n      const i=Math.min(values.length-2,Math.floor(t))\n      const x=values[i]+(t-i)*(values[i+1]-values[i])\n      angular.push(x)\n      synchronous[j]+=x/turns\n    }\n  }\n  const {frequencies,density,binWidth}=psd({values:angular,sampleRate:samplesPerTurn,window,detrend})\n  return {rpm,synchronous,orders:frequencies,density,binWidth}\n}\n\n// Constant-Q Morlet analysis. Each sampled Gaussian atom has a vanishing\n// discrete DC term. Normalize in-phase and quadrature gains separately so a\n// real sinusoid at the center frequency reports its physical peak amplitude.\nfunction wavelet({values,sampleRate,frequencies,cycles=6,hopSize}) {\n  const n=values.length\n  const hop=hopSize ?? Math.ceil(n*frequencies.length/30000)\n  const count=Math.ceil(n/hop)\n  check(hop\u003c=n && count*frequencies.length\u003c=30000,'Use a hop that fits the record and at most 30000 wavelet cells')\n  let cost=0\n  const atoms=frequencies.map((f,k)=>{\n    check((!k || f>frequencies[k-1]) && f\u003c=.45*sampleRate,'Increase trial frequencies up to 45% of the sample rate')\n    const omega=TAU*f/sampleRate, sigma=cycles/omega, radius=Math.ceil(4*sigma)\n    check(Math.ceil(radius/hop)*hop+radius\u003cn,'No full wavelet support. Use a longer record, smaller hop or higher frequency')\n    cost+=count*(2*radius+1)\n    return {omega,sigma,radius}\n  })\n  check(cost\u003c=8000000,'Reduce the number of frequencies or increase the wavelet hop')\n  const times=sequence(count,i=>i*hop/sampleRate)\n  const amplitude=[], phase=[], valid=[]\n  for (const {omega,sigma,radius} of atoms) {\n    const width=2*radius+1\n    const w=sequence(width,j=>Math.exp(-.5*((j-radius)/sigma)**2))\n    const c=sequence(width,j=>Math.cos(omega*(j-radius)))\n    const s=sequence(width,j=>Math.sin(omega*(j-radius)))\n    const offset=dot(w,c)/total(w)\n    const real=w.map((v,j)=>v*(c[j]-offset)), imag=w.map((v,j)=>v*s[j])\n    const realGain=dot(real,c), imagGain=dot(imag,s)\n    const a=[], p=[], mask=[]\n    for (let i=0; i\u003cn; i+=hop) {\n      const full=i>=radius && i+radius\u003cn\n      mask.push(full)\n      if (!full) { a.push(0); p.push(0); continue }\n      let x=0, y=0\n      for (let j=0; j\u003cwidth; j++) {\n        const value=values[i+j-radius]-values[i]\n        x+=real[j]*value; y-=imag[j]*value\n      }\n      x/=realGain; y/=imagGain\n      a.push(Math.hypot(x,y))\n      p.push(x===0 && y===0 ? 0 : Math.atan2(y,x))\n    }\n    amplitude.push(a); phase.push(p); valid.push(mask)\n  }\n  return {frequencies:frequencies.slice(),times,hopSize:hop,\n    halfWidths:atoms.map(x=>x.radius),amplitude,phase,valid}\n}\n\nconst real={type:'number'}, flag={type:'boolean'}\nconst num=(minimum,maximum)=>({type:'number',minimum,maximum})\nconst int=(minimum,maximum)=>({type:'integer',minimum,maximum})\nconst arr=(items,minItems=1,maxItems=limit)=>({type:'array',items,minItems,maxItems})\nconst obj=(properties,optional=[])=>({type:'object',properties,\n  required:Object.keys(properties).filter(k=>!optional.includes(k)),additionalProperties:false})\nconst unit=num(0,1), rate=num(1e-9,1e12), hz=num(0,1e12)\nconst size=int(1,limit), frame=int(8,limit), values=arr(num(-1e12,1e12),8)\nconst uniform={values,sampleRate:rate}\nconst taper={window:{type:'string',enum:['hann','rectangular','hamming','blackman']},detrend:flag}\nconst segments={...taper,frameSize:frame,hopSize:size}\nconst sampled=(extra={},options=taper)=>obj({...uniform,...extra,...options},Object.keys(options))\nconst bins=arr(real,5,nBins(limit)), flags=arr(flag,5,nBins(limit))\nconst axis={frequencies:bins,binWidth:real}, spectrum={...axis,density:bins,power:real}\nconst shape={frameSize:frame,hopSize:size}\nconst example={values:[1,0,-1,0,1,0,-1,0,1,0,-1,0,1,0,-1,0],sampleRate:16}\nconst stack={...example,frameSize:8,hopSize:4}\nconst tool=(name,title,description,input,output,example,run)=>({\n  id:'spectrum.'+name,title,description,input,output:obj(output),example,run\n})\n\nconst spectral=[\n  tool('psd','Measure power spectral density',\n    'One-sided periodogram in squared units per Hz. Exact record length. Default periodic Hann with mean removal.',\n    sampled(),spectrum,example,psd),\n  tool('welch','Average power spectra over time',\n    'Welch estimate from complete windows with independent mean removal. Defaults to 256 samples or less and half-frame hops.',\n    sampled({},segments),{...spectrum,...shape,frames:size},stack,welch),\n  tool('spectrogram','Locate changing frequencies in time',\n    'Time-frequency density by window. Row times are sample midpoints in seconds. Up to 60000 cells.',\n    sampled({},segments),{...axis,...shape,times:arr(real),density:arr(bins)},\n    {...stack,values:[1,0,-1,0,1,0,-1,0,1,-1,1,-1,1,-1,1,-1]},spectrogram),\n  tool('coherence','Compare synchronized input and response',\n    'Welch magnitude-squared coherence, transfer gain and response phase in radians relative to reference. At least two complete frames.',\n    sampled({reference:values},segments),{...axis,...shape,frames:size,valid:flags,coherence:bins,phase:bins,gain:bins},\n    {...stack,reference:example.values,values:example.values.map(x=>-2*x)},coherence),\n  tool('bands','Integrate power in frequency bands',\n    'Provide [low, high] Hz pairs up to Nyquist. Fractional bin overlaps include DC and Nyquist energy.',\n    sampled({bands:arr(arr(hz,2,2),1,128)}),{power:real,powers:arr(real,1,128),fractions:arr(unit,1,128)},\n    {...example,bands:[[0,2],[2,6],[6,8]]},bands),\n  tool('features','Describe spectral shape',\n    'Power-weighted centroid, bandwidth, rolloff frequency at fraction (default 0.85), normalized entropy and flatness.',\n    sampled({},{...taper,fraction:num(.001,1)}),{power:real,centroid:real,bandwidth:real,rolloff:real,entropy:unit,flatness:unit},\n    example,features),\n  tool('peaks','Find dominant frequencies',\n    'Rank local maxima above a relative power density floor. Excludes DC. Optional minimum separation in Hz. Frequencies use local log interpolation.',\n    sampled({},{...taper,count:int(1,64),separation:hz,relativeFloor:unit}),\n    {binWidth:real,peaks:arr(obj({frequency:real,density:real,bin:size}),0,64)},example,peaks),\n  tool('lomb_scargle','Search periods in irregular observations',\n    'Floating-mean Lomb\u2013Scargle. Increasing times in seconds. Power gives the variance explained at each evenly spaced trial frequency in Hz.',\n    obj({values,times:arr(num(-1e12,1e12),8),minFrequency:rate,maxFrequency:rate,steps:int(2,4096)},['steps']),\n    {frequencies:arr(real,2,4096),power:arr(unit,2,4096),valid:arr(flag,2,4096),bestPower:unit,frequency:real,amplitude:real,phase:real,offset:real},\n    {values:[1,0,-1,0,1,-1,0,1],times:[0,.25,.5,.75,1,1.5,1.75,2],minFrequency:.5,maxFrequency:1.5,steps:21},lomb),\n  tool('pitch','Estimate a repeating cycle',\n    'First reliable minimum of normalized lag difference. Needs two cycles. A missing period has detected false. Threshold defaults to 0.15.',\n    sampled({},{minFrequency:rate,maxFrequency:rate,threshold:num(.001,.99)}),\n    {detected:flag,frequency:real,periodSamples:real,clarity:unit},example,pitch),\n  tool('cepstrum','Detect echoes with the real cepstrum',\n    'Inverse transform of natural log magnitude. Nonnegative quefrencies in seconds with a relative amplitude floor of 1e-12.',\n    obj(uniform),{quefrency:bins,cepstrum:bins,floor:real},\n    {values:[1,0,0,.4,0,0,0,0,0,0,0,0,0,0,0,0],sampleRate:16},cepstrum),\n  tool('analytic','Extract envelope and instantaneous frequency',\n    'Periodic Hilbert quadrature, amplitude, wrapped phase in radians and adjacent phase differences in Hz. Use on narrow-band signals.',\n    obj(uniform),{quadrature:arr(real,8),envelope:arr(real,8),phase:arr(real,8),valid:arr(flag,8),frequency:arr(real,7,limit-1)},\n    example,analytic),\n  tool('harmonics','Fit harmonics and measure distortion',\n    'Joint least-squares fit with DC offset. Provide fundamental Hz and harmonic count including the fundamental. THD is an amplitude ratio.',\n    sampled({fundamental:rate},{count:int(2,16)}),\n    {amplitudes:arr(real,2,16),phases:arr(real,2,16),offset:real,thd:real,residualRms:real},\n    {...example,sampleRate:32,fundamental:4,count:2,values:[1.25,1,-.25,-1,-.75,-1,-.25,1,1.25,1,-.25,-1,-.75,-1,-.25,1]},harmonics),\n  tool('wavelet','Localize transient oscillations',\n    'Morlet analysis with variable-width Gaussian windows. Rows are trial frequencies in Hz. Columns are times in seconds. Validity requires full support.',\n    sampled({frequencies:arr(rate,1,64)},{cycles:num(4,12),hopSize:size}),\n    {frequencies:arr(rate,1,64),times:arr(real),hopSize:size,halfWidths:arr(size,1,64),\n      amplitude:arr(arr(real),1,64),phase:arr(arr(real),1,64),valid:arr(arr(flag),1,64)},\n    {values:[...example.values,...example.values],sampleRate:32,frequencies:[8,12],cycles:4,hopSize:2},wavelet),\n  tool('order_tracking','Track vibrations through speed changes',\n    'Give one tachometer pulse per turn in seconds. Angular interpolation yields shaft-synchronous averages, RPM and power density by rotational order.',\n    sampled({pulseTimes:arr(hz,3,2049)},{...taper,samplesPerTurn:int(8,4096)}),\n    {rpm:arr(real,2,2048),synchronous:arr(real,8,4096),orders:bins,density:bins,binWidth:real},\n    {values:[1,0,-1,0,1,0,-1,0,1,0,-1,0,1,0,-1,0,1],sampleRate:16,pulseTimes:[0,.5,1],samplesPerTurn:8},orders)\n]\n\nreturn spectral})();\n\n// Closed, data-only boundary shared by the browser worker, API, CLI and MCP host.\nconst plain=x=>x!==null&&typeof x==='object'&&Object.getPrototypeOf(x)===Object.prototype\nconst requireValue=(ok,message)=>{if(!ok)throw Error(message)}\nconst own=(o,k)=>Object.hasOwn(o,k)\nfunction deepFreeze(x){\n if(x&&typeof x==='object'&&!Object.isFrozen(x)){\n  Object.freeze(x)\n  Object.values(x).forEach(deepFreeze)\n }\n return x\n}\nfunction validate(schema,value,at='input'){\n const s=schema,v=value\n switch(s.type){\n  case 'object':\n   requireValue(plain(v),at+' must be an object.')\n   for(const k of s.required)requireValue(own(v,k),at+'.'+k+' is required.')\n   for(const k of Object.keys(v)){\n    requireValue(own(s.properties,k),at+' has an unknown field.')\n    validate(s.properties[k],v[k],at+'.'+k)\n   }\n   break\n  case 'array':\n   requireValue(Array.isArray(v)&&v.length>=s.minItems&&v.length\u003c=s.maxItems,\n     at+' requires '+s.minItems+'\u2013'+s.maxItems+' entries.')\n   for(let i=0;i\u003cv.length;i++)validate(s.items,v[i],at+'['+i+']')\n   break\n  case 'number':\n  case 'integer':\n   requireValue((s.type==='integer'?Number.isSafeInteger(v):Number.isFinite(v))&&\n    !(v\u003cs.minimum||v>s.maximum),at+' must be a finite '+s.type+' within bounds.')\n   break\n  case 'boolean': requireValue(typeof v==='boolean',at+' must be a boolean.');break\n  case 'string':\n   requireValue(typeof v==='string'&&!(v.length\u003cs.minLength||v.length>s.maxLength),at+' must be a string within bounds.')\n   break\n  default: throw Error('Unsupported schema.')\n }\n if(s.enum)requireValue(s.enum.includes(v),at+' is outside its choices.')\n}\nfunction canonical(x){\n if(Array.isArray(x))return '['+x.map(canonical).join(',')+']'\n if(plain(x))return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}'\n return JSON.stringify(x)\n}\nasync function digest(x){\n const bytes=new TextEncoder().encode(canonical(x))\n const hash=await crypto.subtle.digest('SHA-256',bytes)\n return Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')\n}\nconst entries=new Map()\nfunction register(d){\n requireValue(!entries.has(d.id),'Duplicate operation.')\n entries.set(d.id,deepFreeze(d))\n}\nfor(const d of [...sensor,...temporal,...spectral])register(d)\nfunction describe(id){\n const entry=entries.get(id)\n requireValue(entry,'Unknown Signal Lab tool.')\n const {run,...publicFields}=entry\n return publicFields\n}\nconst fields=id=>describe(id).output.properties\nconst closed=(properties,optional=[])=>({type:'object',properties,required:Object.keys(properties).filter(k=>!optional.includes(k)),additionalProperties:false})\nconst boolean={type:'boolean'},number={type:'number'}\nconst receiptSchema=closed({id:{type:'string',maxLength:64},inputHash:{type:'string',minLength:64,maxLength:64},\n outputHash:{type:'string',minLength:64,maxLength:64},version:{type:'string',enum:['signal-lab/1']}})\nconst trail={type:'array',items:receiptSchema,minItems:1,maxItems:13}\nfunction plan(id,args){\n const tool=describe(id)\n validate(tool.input,args)\n return {id,permission:'local-compute',network:false,writes:false,checked:'schema',output:tool.output}\n}\nasync function dispatch(id,args){\n plan(id,args)\n const input=structuredClone(args)\n const tool=entries.get(id)\n const inputHash=await digest(input)\n const result=await tool.run(input)\n validate(tool.output,result,'output')\n const outputHash=await digest(result)\n return {result,receipt:{id,inputHash,outputHash,version:'signal-lab/1'}}\n}\n\n// Keep the clock provenance with the signal. Never put unapproved interpolations on a spectrum.\nasync function analyze({source,repair=false,maxGap,referenceColumn}){\n const steps=[]\n const use=async(id,args)=>{\n  const {result,receipt}=await dispatch(id,args)\n  steps.push(receipt)\n  return result\n }\n requireValue(referenceColumn!==source.channel,'Choose a different column as the reference.')\n const {values:raw,times:original,columns,...clock}=await use('sensor.read',source)\n requireValue(raw.length>=16,'Use at least 16 samples for a chart. Smaller tables work in sensor.read.')\n const {sampleRate}=clock\n let times=original,before=raw\n if(!clock.uniform){\n  requireValue(maxGap!==undefined,'Irregular timing. Set a maximum gap in seconds to allow interpolation or use spectrum.lomb_scargle.')\n  const grid=await use('signal.resample',{values:raw,times:original,sampleRate,maxGap})\n  const timing=await use('sensor.clock',{times:grid.times})\n  requireValue(timing.uniform&&grid.values.length===raw.length,'Insufficient time precision. Subtract the start time first.')\n  before=grid.values;times=grid.times\n }\n const {values,indices}=repair?await use('signal.hampel',{values:before,radius:4,threshold:5}):{values:before,indices:[]}\n const levels=await use('sensor.levels',{values})\n const input={values,sampleRate}\n const psd=await use('spectrum.psd',input)\n const {peaks}=await use('spectrum.peaks',{...input,count:6,relativeFloor:1e-5})\n const frameSize=Math.min(256,2**Math.max(3,Math.floor(Math.log2(values.length/4))))\n const map=await use('spectrum.spectrogram',{...input,frameSize,hopSize:frameSize/4})\n const report={times,before,values,indices,clock,interpolated:!clock.uniform,levels,psd,peaks,map,steps}\n if(referenceColumn!==undefined){\n  const secondary=await use('sensor.read',{...source,channel:referenceColumn})\n  let reference=secondary.values\n  if(!clock.uniform){\n   const grid=await use('signal.resample',{values:reference,times:secondary.times,sampleRate,maxGap})\n   requireValue(grid.times.length===times.length&&grid.times.every((v,i)=>v===times[i]),'Reference alignment failed.')\n   reference=grid.values\n  }\n  const ref=repair?await use('signal.hampel',{values:reference,radius:4,threshold:5}):{values:reference,indices:[]}\n  const pairInput={...input,reference:ref.values}\n  const coherence=await use('spectrum.coherence',{...pairInput,frameSize,hopSize:frameSize/2})\n  const maxLag=Math.min(256,Math.floor(values.length/4))\n  report.pair={referenceColumn,reference:ref.values,replaced:ref.indices,coherence,maxLag}\n  if(levels.peakToPeak>0&&ref.values.some(v=>v!==ref.values[0]))\n   report.pair.delay=await use('signal.delay',{...pairInput,maxLag})\n }\n return report\n}\nconst {values,times,columns,...timing}=fields('sensor.read')\nregister({\n id:'lab.report',title:'Analyze a recording',\n description:'Analyze a CSV channel with an optional second, zero-based referenceColumn for lag and coherence. Check timing, optionally interpolate irregular data onto the mean-rate grid when maxGap (seconds) is supplied, optionally repair spikes, then measure levels, dominant frequencies and a spectrogram. Use at least 16 samples. Map times are relative to the start.',\n input:closed({source:describe('sensor.read').input,repair:boolean,referenceColumn:describe('sensor.read').input.properties.channel,\n  maxGap:{...number,minimum:1e-12,maximum:2e12}},['repair','maxGap','referenceColumn']),\n output:closed({times,before:values,values,indices:fields('signal.hampel').indices,clock:closed(timing),interpolated:boolean,\n  levels:describe('sensor.levels').output,psd:describe('spectrum.psd').output,peaks:fields('spectrum.peaks').peaks,\n  map:describe('spectrum.spectrogram').output,steps:trail,\n  pair:closed({referenceColumn:describe('sensor.read').input.properties.channel,reference:values,replaced:fields('signal.hampel').indices,\n   coherence:describe('spectrum.coherence').output,maxLag:{type:'integer',minimum:1,maximum:256},delay:describe('signal.delay').output},['delay'])\n },['pair']),\n example:{source:{csv:'1\\n0\\n-1\\n0\\n'.repeat(8),channel:0,separator:'comma',header:false,sampleRate:32}},run:analyze\n})\nconst catalog=deepFreeze([...entries.keys()].map(describe))\n\n// Static type and topological checks before any kernel runs. References may only\n// address one entire declared result field of an earlier numbered step.\nfunction compatible(from,to){\n return from.type===to.type?(to.type!=='array'||compatible(from.items,to.items)):\n  from.type==='integer'&&to.type==='number'\n}\nfunction compile(steps){\n requireValue(Array.isArray(steps)&&steps.length>=1&&steps.length\u003c=12,'Use 1\u201312 steps.')\n const outputs=[]\n return steps.map((s,i)=>{\n  requireValue(plain(s)&&Object.keys(s).length===2&&own(s,'id')&&own(s,'args')&&plain(s.args),'Each step requires id and args.')\n  const {input,output}=describe(s.id)\n  const links=[]\n  for(const k of input.required)requireValue(own(s.args,k),'Missing required step input.')\n  for(const [k,v] of Object.entries(s.args)){\n   requireValue(own(input.properties,k),'Unknown step input.')\n   const target=input.properties[k]\n   if(plain(v)&&own(v,'from')){\n    requireValue(Object.keys(v).length===2&&Number.isInteger(v.from)&&v.from>=0&&v.from\u003ci&&\n     typeof v.field==='string'&&own(outputs[v.from],v.field),'Invalid step reference.')\n    requireValue(compatible(outputs[v.from][v.field],target),'Incompatible step types.')\n    links.push({k,from:v.from,field:v.field})\n   }else validate(target,v,k)\n  }\n  outputs.push(output.properties)\n  return {id:s.id,args:structuredClone(s.args),links}\n })\n}\nasync function workflow(steps){\n const program=compile(steps)\n const results=[],memo=new Map(),receipts=[],clocks=[]\n let bytes=0\n for(const {id,args,links} of program){\n  for(const {k,from,field} of links){\n   const r=results[from]\n   args[k]=r[field]\n  }\n  plan(id,args)\n  const clockByKey=Object.fromEntries(links.filter(l=>l.field==='values'||l.field==='before').map(l=>[l.k,clocks[l.from]]))\n  const incoming=Object.values(clockByKey).filter(Boolean)\n  if(['sensor.triaxial','signal.calibrate','signal.delay','spectrum.coherence'].includes(id)){\n   for(const other of incoming.slice(1)){\n    const first=incoming[0]\n    requireValue(Math.abs(first.sampleRate/other.sampleRate-1)\u003c=1e-6 &&\n      (!first.times||!other.times||first.times.length===other.times.length&&first.times.every((v,i)=>v===other.times[i])),\n      'Synchronize linked recordings before comparison.')\n   }\n  }\n  for(const clock of incoming){\n   if(id!=='signal.resample'&&own(args,'sampleRate')){\n    requireValue(clock.uniform,'Regularize the recording before using a uniform sample rate.')\n    requireValue(Math.abs(args.sampleRate/clock.sampleRate-1)\u003c=1e-6,'Sample rate differs from linked recording.')\n   }\n   if(own(args,'times')&&clock.times)\n    requireValue(args.times.length===clock.times.length&&args.times.every((v,i)=>v===clock.times[i]),'Timestamps differ from linked recording.')\n  }\n  const key=id+':'+await digest(args)\n  const prior=memo.get(key)\n  const {result,receipt}=prior??await dispatch(id,args)\n  bytes+=new TextEncoder().encode(JSON.stringify(result)).length\n  requireValue(bytes\u003c=8_000_000,'Workflow exceeds 8 MB. Split the steps.')\n  let clock=id==='signal.warp'?clockByKey.reference:clockByKey.values??incoming[0]\n  if(!clock&&args.sampleRate&&result.values)clock={uniform:true,sampleRate:args.sampleRate}\n  if(id==='sensor.read')clock=result\n  if(id==='lab.report')clock={uniform:true,sampleRate:result.clock.sampleRate,times:result.times}\n  if(id==='signal.resample')clock={uniform:true,sampleRate:args.sampleRate,times:result.times}\n  if(id==='signal.integrate')clock={...entries.get('sensor.clock').run({times:args.times}),times:args.times}\n  if(id==='signal.decimate')clock={uniform:true,sampleRate:result.sampleRate,times:clock?.times?.filter((_,i)=>i%args.factor===0)}\n  clocks.push(clock)\n  results.push(result)\n  receipts.push({...receipt,reused:Boolean(prior)})\n  if(!prior)memo.set(key,{result,receipt})\n }\n return {result:results.at(-1),receipts}\n}\n\n\nself.onmessage=async event=>{\n const {id,args}=event.data\n try{\n  const value=id==='catalog'?catalog:await dispatch(id,args)\n  self.postMessage({value})\n }catch(error){self.postMessage({error:error.message})}\n}\n";
+</script>
+<script>
+// Handoff to the existing Pocket html.report_create input contract. No original
+// filenames, headings or unselected table cells are transferred to this document.
+function reportDocument({result,receipt}){
+ const {levels,clock,psd,peaks,indices,interpolated,steps}=result
+ const f=n=>String(Number(n.toPrecision(8)))
+ const repaired=steps.some(s=>s.id==='signal.hampel')
+ const measurementRows=[
+  ['Samples',String(levels.samples)],['Sample rate (Hz)',f(clock.sampleRate)],
+  ['Span (seconds)',f(clock.span)],['Mean',f(levels.mean)],
+  ['Root mean square',f(levels.rms)],['AC root mean square',f(levels.acRms)],
+  ['Minimum',f(levels.min)],['Maximum',f(levels.max)],['Peak to peak',f(levels.peakToPeak)],
+  ['Crest factor',levels.crestDefined?f(levels.crestFactor):'Undefined for zero RMS']
+ ]
+ const sections=[
+  {heading:'Recording quality',
+   paragraphs:[interpolated?'Irregular sample times were linearly interpolated to the mean rate. The results describe the interpolated recording.':
+    'Sample intervals were within 0.1% of the mean interval.'],
+   bullets:['Maximum relative timing deviation of the source was '+f(100*clock.maxRelativeJitter)+'%.',
+    'The original clock had '+clock.gapAfter.length+' gaps above 1.5 times its median interval.',
+    repaired?'A radius-four Hampel filter replaced '+indices.length+' values at a threshold of five scaled median deviations. Check the original trace before interpreting events.':'Spike repair was off.']},
+  {heading:'Signal levels',paragraphs:['Amplitudes use the source measurement unit.'],bullets:[],
+   table:{caption:'Analyzed channel',headers:['Measurement','Value'],rows:measurementRows}},
+  {heading:'Dominant frequencies',
+   paragraphs:[peaks.length?'The highest detected nonzero peak was near '+f(peaks[0].frequency)+' Hz.':'No nonzero spectral peaks were detected.',
+    'Mean removed, periodic Hann window, '+f(psd.binWidth)+' Hz per bin. Interpolated frequencies are estimates. Density is measured at the peak bin in squared input units per Hz.'],bullets:[],
+   ...(peaks.length?{table:{caption:'Up to six spectral peaks',headers:['Hz','Density','Bin'],
+    rows:peaks.map(p=>[f(p.frequency),f(p.density),String(p.bin)])}}:{})},
+  {heading:'Reproducibility',paragraphs:['Retain the original CSV, import settings and report JSON for replay. A digest checks content. It cannot establish origin.'],
+   bullets:['Analysis version '+receipt.version,'Input SHA-256 '+receipt.inputHash,'Result SHA-256 '+receipt.outputHash,
+    'Operations in order · '+steps.map(s=>s.id).join(' → ')]}
+ ]
+ if(result.pair){
+  const {referenceColumn,delay,maxLag,replaced,coherence}=result.pair
+  const bin=peaks.length?Math.round(peaks[0].frequency/coherence.binWidth):-1
+  const bullets=['The reference had '+replaced.length+' repaired readings.']
+  if(coherence.valid[bin]){
+   bullets.push('At the nearest valid analysis bin of '+f(coherence.frequencies[bin])+' Hz, magnitude-squared coherence was '+
+    f(coherence.coherence[bin])+', gain was '+f(coherence.gain[bin])+' and phase was '+f(coherence.phase[bin])+' radians.')
+  }
+  sections.splice(-1,0,{heading:'Comparison with column '+(referenceColumn+1),bullets,
+   paragraphs:[delay?'The best correlation was '+f(delay.correlation)+' at a lag of '+delay.lag+' samples ('+f(delay.seconds)+
+    ' seconds). Positive lag means the signal trails the reference.':'Lag is undefined for a constant channel.',
+    'The search covered ±'+maxLag+' samples. Repeating patterns can have multiple plausible lags. Coherence alone cannot establish cause.']})
+ }
+ return {title:'Pocket to Infinity · Signal report',
+  subtitle:levels.samples+' samples at '+f(clock.sampleRate)+' Hz over '+f(clock.span)+' seconds',sections}
+}
+
+// Parse JSON with duplicate field detection, including equivalent escaped keys.
+// JSON.parse owns syntax. The second scan sees only structurally valid tokens.
+function strictJSON(text){
+ let data
+ try{data=JSON.parse(text)}catch{throw Error('Invalid JSON.')}
+ const stack=[]
+ for(let i=0;i<text.length;i++){
+  const ch=text[i]
+  if(ch==='{')stack.push(new Set())
+  else if(ch==='[')stack.push(null)
+  else if(ch==='}'||ch===']')stack.pop()
+  else if(ch==='"'){
+   const start=i++
+   for(;text[i]!=='"';i++)if(text[i]==='\\')i++
+   let j=i+1
+   while(' \t\r\n'.includes(text[j])&&j<text.length)j++
+   if(text[j]===':'){
+    const key=JSON.parse(text.slice(start,i+1)),keys=stack.at(-1)
+    if(keys.has(key))throw Error('Duplicate JSON field.')
+    keys.add(key)
+   }
+  }
+  if(stack.length>32)throw Error('JSON nesting exceeds 32 levels.')
+ }
+ return data
+}
+
+'use strict'
+const $=id=>document.getElementById(id)
+const set=(id,s)=>{$(id).textContent=s}
+const each=(query,fn)=>document.querySelectorAll(query).forEach(fn)
+const format=(x,d=4)=>Number(x.toPrecision(d)).toString()
+const fmt=(x,d)=>Math.abs(x)<1e-14?'0':format(x,d)
+const canvas=$('chart'),ctx=canvas.getContext('2d')
+const workURL=URL.createObjectURL(new Blob([WORKER_SOURCE],{type:'text/javascript'}))
+const names=['Vibration sample','Frequency sweep','Two-tone beats','Paired sensors']
+let packet,record,tools=[],worker,deadline,toolPacket,plotted,view='trace',cursor=null,busy=false
+function setBusy(on){
+ busy=on
+ for(const k of ['import','repair','analyze','run','sample','tool','args','bind','search','example'])$(k).disabled=on
+ $('repair').disabled=on||!packet
+ $('save').disabled=on||!packet
+ $('cancel').hidden=!on
+ if(!on){
+  $('run').disabled=$('example').disabled=$('args').disabled=!selected()
+  updateBinding()
+ }
+}
+function stop(){
+ clearTimeout(deadline)
+ if(worker)worker.terminate()
+ worker=null;setBusy(false)
+ $('repair').checked=!!record?.args.repair
+}
+function calculate(id,args,success,errField='status'){
+ if(busy)return
+ setBusy(true)
+ set(errField,'Calculating on this device…')
+ const fail=message=>{stop();set(errField,message)}
+ try{
+  const w=worker=new Worker(workURL)
+  w.onerror=()=>{if(w===worker)fail('This browser could not start the offline calculation worker.')}
+  w.onmessage=({data})=>{
+   if(w!==worker)return
+   if(data.error)return fail(data.error)
+   stop();set(errField,'');success(data.value)
+  }
+  deadline=setTimeout(()=>fail('Time limit reached. Try fewer samples.'),15000)
+  w.postMessage({id,args})
+ }catch{fail('Open the file in a browser with local worker support.')}
+}
+$('cancel').onclick=()=>{
+ stop();set('status','Cancelled. The previous recording is unchanged.');set('feedback','');set('error','')
+}
+function demo(index){
+ if(index===3){
+  const wave=i=>Math.sin(.12*i+.0006*i*i)+.35*Math.cos(.031*i)
+  const csv=Array.from({length:512},(_,i)=>[.75*wave(i-5),wave(i)].join(',')).join('\n')
+  return analyze({source:{csv,channel:0,sampleRate:256,header:false,separator:'comma'},referenceColumn:1},names[index])
+ }
+ const n=index===0?256:1024
+ const samples=Array.from({length:n},(_,i)=>{
+  const t=i/256,s=h=>Math.sin(2*Math.PI*t*h)
+  const x=[
+   (.68+.22*s(2))*s(12)+.14*Math.sin(2*Math.PI*t*37+.8)+(i===82?2.25:i===184?-2.25:0),
+   Math.sin(2*Math.PI*(8*t+11*t*t)),
+   .5*s(24)+.5*s(26)
+  ][index]
+  return x.toFixed(8)
+ })
+ analyze({source:{csv:samples.join('\n'),channel:0,sampleRate:256,header:false,separator:'comma'}},names[index])
+}
+function analyze(args,name,field='status'){
+ calculate('lab.report',args,reply=>{
+  packet=reply;record={args,name};cursor=null
+  const {levels,clock,peaks,interpolated,indices}=reply.result
+  $('loadDialog').close();$('repair').disabled=false;$('repair').checked=Boolean(args.repair)
+  $('save').disabled=false
+  set('title',name)
+  set('summary',levels.samples.toLocaleString('en-US')+' samples  ·  '+format(clock.sampleRate)+' Hz')
+  set('tone',peaks.length?format(peaks[0].frequency)+' Hz':'None')
+  set('rms',format(levels.rms));set('range',format(levels.peakToPeak));set('duration',format(clock.span)+' s')
+  set('clock',(interpolated?'Interpolated · original jitter '+format(clock.maxRelativeJitter*100,3)+'%':'Uniform timing')+
+   '  ·  '+format(reply.result.psd.binWidth,3)+' Hz per bin')
+  set('repairInfo',args.repair?indices.length+' readings replaced · radius 4, threshold 5':'Filter isolated outliers')
+  const pair=reply.result.pair
+  $('pair').hidden=!pair
+  if(pair){
+   const {referenceColumn,delay,maxLag,coherence}=pair
+   set('pairTitle','Reference · column '+(referenceColumn+1)+' in mint')
+   set('delay',delay?'Signal '+(delay.lag>0?'trails by ':delay.lag<0?'leads by ':'offset ')+
+    Math.abs(delay.lag)+' samples · r = '+format(delay.correlation):'Lag unavailable for a flat channel.')
+   const bin=peaks.length?Math.round(peaks[0].frequency/coherence.binWidth):-1
+   const note=coherence.valid[bin]?'Coherence '+format(coherence.coherence[bin])+' at '+format(coherence.frequencies[bin])+' Hz. ':''
+   set('coherence',note+'Searched ±'+maxLag+' samples. Repeated patterns may give ambiguous delays.')
+  }
+  set('status','');set('error','');resetOutput()
+  if(tools.length)updateBinding()
+  draw()
+ },field)
+}
+function draw(){
+ if(!packet)return
+ const result=packet.result,trace=view==='trace',heat=view==='map'
+ const {times,values,psd,map,indices}=result
+ const xs=trace?times:heat?map.times:psd.frequencies
+ const density=heat?map.density:psd.density
+ const peak=trace?1:heat?Math.max(...density.map(a=>Math.max(...a))):Math.max(...density)
+ const dB=x=>x&&peak?Math.max(-80,10*Math.log10(x/peak)):-80
+ const ys=trace?values:heat?map.frequencies:density.map(dB)
+ const dpr=Math.min(devicePixelRatio||1,3),W=canvas.clientWidth,H=canvas.clientHeight
+ if(!W||!H)return
+ canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)
+ ctx.setTransform(dpr,0,0,dpr,0,0)
+ ctx.fillStyle='#171921';ctx.fillRect(0,0,W,H)
+ const left=W<320?40:49,top=16,right=W-15,bottom=H-32,width=right-left,height=bottom-top
+ let min=trace?Math.min(...ys):heat?0:-80,max=trace?Math.max(...ys):heat?ys.at(-1):0
+ if(trace&&result.pair){min=Math.min(min,...result.pair.reference);max=Math.max(max,...result.pair.reference)}
+ if(trace){const pad=(max-min)*.12||Math.abs(max)*.1||1;min-=pad;max+=pad}
+ const x=i=>left+width*(heat?(i+.5)/xs.length:(xs[i]-xs[0])/(xs.at(-1)-xs[0]))
+ const y=v=>bottom-height*(heat?(v/map.binWidth+.5)/ys.length:(v-min)/(max-min))
+ const label=(v,n)=>fmt(v,n).replace('e+','e')
+ function line(x1,y1,x2,y2,color,weight=1){
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=weight;ctx.stroke()
+ }
+ function point(px,py,size,color){
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(px,py,size,0,2*Math.PI);ctx.fill()
+ }
+ if(heat){
+  const colors=[[22,22,41],[58,43,110],[113,77,190],[191,147,250],[111,233,205],[240,254,171]]
+  const ramp=Array.from({length:81},(_,i)=>{
+   const u=i/80*5,j=Math.min(4,Math.floor(u))
+   return 'rgb('+colors[j].map((v,k)=>Math.round(v+(colors[j+1][k]-v)*(u-j))).join(',')+')'
+  })
+  const dw=width/xs.length,dh=height/ys.length
+  density.forEach((row,i)=>row.forEach((v,j)=>{
+   ctx.fillStyle=ramp[Math.round(80+dB(v))]
+   ctx.fillRect(left+i*dw,bottom-(j+1)*dh,dw+.45,dh+.45)
+  }))
+ }
+ ctx.font='11px ui-monospace,monospace';ctx.fillStyle='#a5a6b7'
+ const grid=heat?'#ffffff17':'#313440',ticks=width<305?3:4
+ for(let j=0;j<=4;j++){
+  const v=max-(max-min)*j/4,py=y(v)
+  ctx.textAlign='right';ctx.fillText(label(v,3),left-7,py+3,left-7)
+  line(left,py,right,py,grid)
+ }
+ for(let j=0;j<=ticks;j++){
+  const i=Math.round(j/ticks*(xs.length-1)),px=x(i)
+  ctx.textAlign=j===0?'left':j===ticks?'right':'center'
+  const tick=trace&&Math.abs(xs[0])>10*(xs.at(-1)-xs[0])?xs[i]-xs[0]:xs[i]
+  const offset=trace&&tick!==xs[i]?'+':''
+  ctx.fillText(offset+label(tick,3),px,bottom+20,width/ticks-3)
+  line(px,top,px,bottom,grid)
+ }
+ if(!heat){
+  if(min<0&&max>0)line(left,y(0),right,y(0),'#56556c')
+  if(trace&&result.pair){
+   ctx.beginPath()
+   result.pair.reference.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)))
+   ctx.strokeStyle='#86e8cc';ctx.lineWidth=1.25;ctx.stroke()
+  }
+  const gradient=ctx.createLinearGradient(0,top,0,bottom)
+  gradient.addColorStop(0,trace?'#b19bff55':'#83f0cf66');gradient.addColorStop(1,'#8882ff00')
+  ctx.beginPath()
+  ys.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)))
+  ctx.lineJoin='round';ctx.strokeStyle=trace?'#c5afff':'#8ef0d3';ctx.lineWidth=1.8;ctx.stroke()
+  ctx.lineTo(right,bottom);ctx.lineTo(left,bottom);ctx.closePath();ctx.fillStyle=gradient;ctx.fill()
+  if(trace)indices.forEach(i=>point(x(i),y(ys[i]),3.5,'#ffac92'))
+  else result.peaks.forEach(p=>point(x(p.bin),y(ys[p.bin]),3.5,'#f3fac6'))
+ }
+ plotted={left,top,bottom,width,height,xs,ys,heat}
+ let text='Drag to inspect'
+ if(cursor){
+  const i=Math.max(0,Math.min(xs.length-1,cursor.i)),j=Math.max(0,Math.min(ys.length-1,cursor.j))
+  const px=x(i),py=y(ys[heat?j:i])
+  line(px,top,px,bottom,'#f7f7ff88')
+  if(heat)line(left,py,right,py,'#f7f7ff88')
+  point(px,py,5,'#121421');point(px,py,3.5,'#fff')
+  text=fmt(xs[i],6)+(trace||heat?' s':' Hz')+' · '+(heat?fmt(ys[j])+' Hz · '+fmt(dB(density[i][j]))+' dB':fmt(ys[i],5)+(trace?'':' dB'))
+ }
+ set('cursor',text)
+ set('unit',cursor?'':trace?'Time (s)':heat?'Time (s) · Hz':'Hz · dB')
+ canvas.setAttribute('aria-label',view+' plot. '+text+'. Use arrow keys to inspect readings.')
+}
+function inspect(event){
+ if(!plotted)return
+ const {left,top,bottom,width,height,xs,ys,heat}=plotted
+ const box=canvas.getBoundingClientRect()
+ const u=(event.clientX-box.left-left)/width,v=(bottom-(event.clientY-box.top))/height
+ cursor={i:Math.min(xs.length-1,Math.max(0,heat?Math.floor(u*xs.length):Math.round(u*(xs.length-1)))),
+  j:Math.min(ys.length-1,Math.max(0,Math.floor(v*ys.length)))}
+ draw()
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);inspect(e)}
+canvas.onpointermove=e=>{if(e.buttons||e.pointerType==='mouse')inspect(e)}
+canvas.onkeydown=e=>{
+ if(!plotted||!e.key.startsWith('Arrow'))return
+ const {xs,ys}=plotted
+ e.preventDefault();cursor??={i:0,j:0}
+ cursor.i=Math.max(0,Math.min(xs.length-1,cursor.i+(e.key==='ArrowRight')-(e.key==='ArrowLeft')))
+ cursor.j=Math.max(0,Math.min(ys.length-1,cursor.j+(e.key==='ArrowUp')-(e.key==='ArrowDown')))
+ draw()
+}
+each('[data-view]',button=>button.onclick=()=>{
+ each('[data-view]',b=>b.setAttribute('aria-pressed',String(button===b)))
+ view=button.dataset.view;cursor=null;draw()
+})
+window.addEventListener('resize',draw)
+$('repair').onchange=()=>analyze({...record.args,repair:$('repair').checked},record.name)
+$('import').onclick=()=>{$('loadDialog').showModal();set('error','')}
+$('sample').onclick=()=>$('samples').showModal()
+each('[data-demo]',b=>b.onclick=()=>{$('samples').close();demo(Number(b.dataset.demo))})
+each('[data-close]',b=>b.onclick=()=>b.closest('dialog').close())
+$('timing').onchange=()=>{
+ const hz=$('timing').value==='hz'
+ $('timeLabel').hidden=$('gapLabel').hidden=hz;$('rateLabel').hidden=!hz
+}
+let fileVersion=0
+$('table').oninput=()=>{fileVersion++;$('file').value='';$('analyze').disabled=false;set('error','')}
+$('file').onchange=async()=>{
+ const file=$('file').files[0]
+ if(!file)return
+ const token=++fileVersion
+ $('table').value=''
+ $('analyze').disabled=true
+ try{
+  if(file.size>1000000)throw Error()
+  const text=await file.text()
+  if(fileVersion!==token)return
+  if(!text.trim()||text.includes('\0'))throw Error()
+  $('table').value=text
+  const first=text.split(/\r?\n/,1)[0]
+  $('sep').value=first.includes('\t')?'tab':first.includes(';')?'semicolon':'comma'
+  set('error','')
+ }catch{if(fileVersion===token)set('error','Choose a plain text recording up to 1 MB.')}
+ finally{if(fileVersion===token)$('analyze').disabled=false}
+}
+$('analyze').onclick=()=>{
+ const hz=$('timing').value==='hz'
+ const source={csv:$('table').value,header:$('header').checked,channel:$('channel').valueAsNumber-1,separator:$('sep').value}
+ if(hz)source.sampleRate=$('rate').valueAsNumber
+ else source.timeColumn=$('time').valueAsNumber-1
+ const args={source}
+ if($('reference').value!=='')args.referenceColumn=$('reference').valueAsNumber-1
+ if(!hz&&$('gap').value!=='')args.maxGap=$('gap').valueAsNumber
+ analyze(args,'Recording · column '+(source.channel+1),'error')
+}
+function download(filename,content,type){
+ const link=document.createElement('a')
+ const blob=content instanceof Blob?content:new Blob([content],{type})
+ link.href=URL.createObjectURL(blob);link.download='pocket-'+filename
+ document.body.append(link);link.click();link.remove()
+ setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+}
+$('save').onclick=()=>$('exports').showModal()
+$('saveCSV').onclick=()=>{
+ const {times,before,values,indices}=packet.result,marked=new Set(indices)
+ const pair=packet.result.pair,refMarked=new Set(pair?.replaced)
+ const rows=times.map((v,i)=>[v,before[i],values[i],Number(marked.has(i)),
+  ...(pair?[pair.reference[i],Number(refMarked.has(i))]:[])].join(','))
+ download('trace.csv','time_s,before_repair,value,repaired'+(pair?',reference,reference_repaired':'')+'\r\n'+rows.join('\r\n')+'\r\n','text/csv')
+ $('exports').close()
+}
+$('saveJSON').onclick=()=>{
+ const {source:{csv,...settings},...options}=record.args
+ download('report.json',JSON.stringify({settings:{source:settings,...options},...packet}),'application/json')
+ $('exports').close()
+}
+$('saveImage').onclick=()=>{
+ const image=document.createElement('canvas')
+ const scale=canvas.width/canvas.clientWidth
+ image.width=canvas.width;image.height=canvas.height+Math.round(84*scale)
+ const g=image.getContext('2d')
+ g.fillStyle='#171921';g.fillRect(0,0,image.width,image.height)
+ g.drawImage(canvas,0,Math.round(56*scale));g.scale(scale,scale)
+ g.fillStyle='#fafaff';g.font='bold 15px system-ui';g.fillText(record.name+' · '+view,15,23,canvas.clientWidth-30)
+ g.font='12px system-ui';g.fillStyle='#b8b0ce';g.fillText($('summary').textContent,15,43)
+ g.fillText(view==='trace'?'Time (s) · Amplitude':view==='map'?'Time (s) · Hz · Relative power (−80 to 0 dB)':'Frequency (Hz) · Relative density (dB)',15,canvas.clientHeight+72,canvas.clientWidth-30)
+ image.toBlob(b=>{if(b)download(view+'.png',b)},'image/png');$('exports').close()
+}
+function selected(){return tools.find(t=>t.id===$('tool').value)}
+function resetOutput(){
+ toolPacket=null;$('result').hidden=true;set('feedback','');set('output','')
+}
+function updateBinding(){
+ const t=selected()
+ $('bind').disabled=!packet||!t||!t.input.properties.values
+}
+function choose(){
+ resetOutput()
+ const t=selected()
+ $('example').disabled=$('run').disabled=$('args').disabled=!t
+ $('args').value=t?JSON.stringify(t.example,null,2):''
+ set('toolHelp',t?t.description:'No matches. Clear the search or try another term.')
+ set('schema',t?JSON.stringify({input:t.input,output:t.output},null,2):'')
+ updateBinding()
+}
+function search(){
+ const q=$('search').value.trim().toLowerCase()
+ const found=tools.filter(t=>[t.id,t.title,t.description].join(' ').toLowerCase().includes(q))
+ $('tool').replaceChildren(...found.map(t=>new Option(t.title+' · '+t.id,t.id)))
+ choose()
+}
+$('toolbox').onclick=()=>{
+ $('tools').hidden=!$('tools').hidden
+ $('toolbox').setAttribute('aria-expanded',String(!$('tools').hidden))
+ if(!$('tools').hidden)$('tools').scrollIntoView({block:'start'})
+}
+$('closeTools').onclick=()=>{$('toolbox').click();$('toolbox').focus()}
+$('search').oninput=search;$('tool').onchange=choose;$('example').onclick=choose;$('args').oninput=resetOutput
+$('bind').onclick=()=>{
+ resetOutput()
+ const t=selected(),input=t.input.properties,{times,values,clock}=packet.result
+ const args={...t.example,values}
+ if(input.sampleRate)args.sampleRate=clock.sampleRate
+ if(input.times)args.times=times
+ for(const key of ['reference','pulseTimes'])if(input[key])delete args[key]
+ $('args').value=JSON.stringify(args)
+ set('feedback','Trace loaded. Check parameters and supply any missing reference data.')
+}
+$('run').onclick=()=>{
+ resetOutput()
+ let args
+ if($('args').value.length>1000000){set('feedback','Input exceeds one million characters.');return}
+ try{args=strictJSON($('args').value)}catch(e){set('feedback',e.message+' Edit the input or reload the example.');return}
+ calculate(selected().id,args,reply=>{
+  toolPacket=reply;$('result').hidden=false
+  const output=JSON.stringify(reply.result,null,2)
+  set('output',output.length>24000?output.slice(0,24000)+'\n… Save JSON for the complete result.':output)
+  set('feedback','Verified output · SHA-256 '+reply.receipt.outputHash.slice(0,12)+'…')
+  $('result').scrollIntoView({block:'nearest'});updateBinding()
+ },'feedback')
+}
+$('saveTool').onclick=()=>download(selected().id+'.json',JSON.stringify(toolPacket),'application/json')
+calculate('catalog',{},entries=>{
+ tools=entries;set('toolbox',tools.length+' tools');search();demo(0)
+})
+
+// Static, script-free report for a recipient without the analysis workbench.
+$('savePage').onclick=()=>{
+ const documentData=reportDocument(packet)
+ const doc=document.implementation.createHTMLDocument(documentData.title)
+ doc.documentElement.lang='en'
+ function add(parent,tag,text,attrs={}){
+  const el=doc.createElement(tag)
+  if(text!==null)el.textContent=text
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)
+  parent.append(el)
+  return el
+ }
+ add(doc.head,'meta',null,{charset:'utf-8'})
+ add(doc.head,'meta',null,{name:'viewport',content:'width=device-width, initial-scale=1'})
+ add(doc.head,'meta',null,{'http-equiv':'Content-Security-Policy',content:"default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"})
+ add(doc.head,'style','body{font:16px/1.55 system-ui;color:#1e1c30;max-width:720px;margin:auto;padding:20px;overflow-wrap:anywhere}h1{line-height:1.16}h2{font-size:21px;color:#584493}figure{margin:18px 0;break-inside:avoid}img{width:100%;border-radius:12px}figcaption,caption{font-size:14px;color:#47445a}table{border-collapse:collapse;width:100%}td,th,caption{text-align:left;padding:7px}td,th{border-bottom:1px solid #deddec;font-variant-numeric:tabular-nums}ul{padding-left:22px}section{break-inside:avoid;border-top:1px solid #deddec;padding-bottom:14px}')
+ const main=add(doc.body,'main',null)
+ add(main,'h1',documentData.title)
+ add(main,'p',documentData.subtitle)
+ const old={view,cursor}
+ try{
+  cursor=null
+  for(const [name,label] of [
+   ['trace','Amplitude by time in seconds. Coral markers indicate repaired samples.'+(packet.result.pair?' Mint shows the reference.':'')],
+   ['spectrum','Relative density in dB by frequency in Hz.'],
+   ['map','Frequency in Hz by elapsed seconds. Bright cells have higher power.']
+  ]){
+   view=name;draw()
+   const fig=add(main,'figure',null)
+   add(fig,'img',null,{alt:label,src:canvas.toDataURL('image/png')})
+   add(fig,'figcaption',label)
+  }
+ }finally{view=old.view;cursor=old.cursor;draw()}
+ for(const {heading,paragraphs,bullets,table} of documentData.sections){
+  const section=add(main,'section',null)
+  add(section,'h2',heading)
+  paragraphs.forEach(p=>add(section,'p',p))
+  if(bullets.length){
+   const ul=add(section,'ul',null)
+   bullets.forEach(v=>add(ul,'li',v))
+  }
+  if(table){
+   const t=add(section,'table',null)
+   add(t,'caption',table.caption)
+   const head=add(add(t,'thead',null),'tr',null)
+   table.headers.forEach(v=>add(head,'th',v,{scope:'col'}))
+   const body=add(t,'tbody',null)
+   table.rows.forEach(row=>{
+    const tr=add(body,'tr',null)
+    row.forEach(v=>add(tr,'td',v))
+   })
+  }
+ }
+ download('signal.html','<!doctype html>'+doc.documentElement.outerHTML,'text/html;charset=utf-8')
+ $('exports').close()
+}
+
+</script>
+</body>
+</html>
