@@ -246,3 +246,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v77
 143 fixed local methods. Exact rational least-squares projection, residual, rank and canonical coefficients. Original #1597, independent #1602: 384 cases, eight refusals and three tests. All 142 prior descriptors preserved; 77 suites, 1,130 successes, 1,313 expected refusals, 268 tests. No installed host or deployment.
+
+## Native v78
+144 fixed local methods. Sparse literal typed pivot preserving missing, null, typed value and collisions. Original #1601, independent #1609: 384 cases, 18,920 rows, 2,985 collision cells, eight refusals and two tests. All 143 prior descriptors preserved; 78 suites, 1,142 successes, 1,329 expected refusals, 270 tests. No installed host or deployment.
