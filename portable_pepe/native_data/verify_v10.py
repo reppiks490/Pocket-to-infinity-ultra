@@ -12,7 +12,7 @@ def call(name,args,mode,refuse=False):
         return json.loads(r.stdout)
     q=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}},{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":name,"arguments":args}}]
     r=subprocess.run(BASE+["mcp"],input="".join(json.dumps(x)+"\n" for x in q),text=True,capture_output=True,timeout=10,check=True)
-    i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="68.0.0"
+    i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="69.0.0"
     if refuse:
         assert z["error"]["code"]==-32602
         return
@@ -68,4 +68,4 @@ for mode in ("cli","stdio"):
       ("project.civil_date_coverage",{"json_text":empty,"extra":True}),
       ("doc.logical_pages_html",{"title":title+"x","receipt":receipt})]:
         call(name,args,mode,True);neg+=1
-print(json.dumps({"fixed_methods":134,"new_methods":3,"positive_transport_calls":pos,"refusals":neg,"scope":"local CLI and MCP stdio, not installed host or browser"}))
+print(json.dumps({"fixed_methods":135,"new_methods":3,"positive_transport_calls":pos,"refusals":neg,"scope":"local CLI and MCP stdio, not installed host or browser"}))
