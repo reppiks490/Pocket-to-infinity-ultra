@@ -1,0 +1,1 @@
+Before creating windows.py, ran `python -I -B test_windows.py Tests.test_same_margins_different_joint`. One method failed at missing new entrypoint (child exit 2); actual C fixture binding had succeeded. Raw path-containing traceback remains private. Initial five methods passed, expanded checks in VERIFICATION.md.

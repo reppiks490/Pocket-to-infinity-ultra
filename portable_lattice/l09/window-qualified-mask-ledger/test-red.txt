@@ -1,0 +1,31 @@
+F
+======================================================================
+FAIL: test_whole_vs_fragment_threshold (__main__.Test.test_whole_vs_fragment_threshold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SOURCE_ROOT>/portable_lattice/l09/window-qualified-mask-ledger/test_ledger.py", line 50, in test_whole_vs_fragment_threshold
+    r=self.verify([(i,i+1) for i in range(4)],list(range(4)),4,1,[span(0,4,0,1)],[(0,2),(2,4)])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l09/window-qualified-mask-ledger/test_ledger.py", line 41, in verify
+    q=bind(rg,pts,n,step,spans,windows=windows);r=self.good(q);oracle=dense(rg,pts,n,step,spans)
+                                                  ^^^^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l09/window-qualified-mask-ledger/test_ledger.py", line 37, in good
+    r=call(CLI,q);self.assertEqual((r.returncode,r.stderr),(0,b''));return json.loads(r.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[224 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: c'
+-  b"an't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l09-v4-c-2027"
+-  b"0101/portable_lattice/l09/window-qualified-mask-ledger/window_ledger.py': [E"
+-  b'rrno 2] No such file or directory\n')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.898s
+
+FAILED (failures=1)

@@ -1,0 +1,18 @@
+test_falsifier (test_paired.Tests.test_falsifier) ... FAIL
+
+======================================================================
+FAIL: test_falsifier (test_paired.Tests.test_falsifier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-source>/portable_lattice/l09/paired-coupled-overload/test_paired.py", line 68, in test_falsifier
+    a=actual(CLI,fixture());b=actual(CLI,fixture(True))
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-source>/portable_lattice/l09/paired-coupled-overload/test_paired.py", line 12, in actual
+    if r.returncode:raise AssertionError(r.stderr)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b"python3: can't open file '<isolated-source>/portable_lattice/l09/paired-coupled-overload/paired_overload.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.823s
+
+FAILED (failures=1)

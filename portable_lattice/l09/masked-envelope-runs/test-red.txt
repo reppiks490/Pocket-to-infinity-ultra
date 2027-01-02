@@ -1,0 +1,15 @@
+test_equal_cross_totals_different_runs (__main__.Tests.test_equal_cross_totals_different_runs) ... FAIL
+
+======================================================================
+FAIL: test_equal_cross_totals_different_runs (__main__.Tests.test_equal_cross_totals_different_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l09/masked-envelope-runs/test_runs.py", line 74, in test_equal_cross_totals_different_runs
+    x=self.good(a);y=self.good(b);self.assertEqual(x['guaranteed_runs']['thresholds'][1]['qualifying_run_count'],1);self.assertEqual(y['guaranteed_runs']['thresholds'][1]['qualifying_run_count'],0)
+      ^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l09/masked-envelope-runs/test_runs.py", line 59, in good
+    x=run(CLI,q);self.assertEqual((x.returncode,x.stderr),(0,b''));r=json.loads(x.stdout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[216 chars]y\n") != (0, b'')
+
+Expected success; actual exit2 (entrypoint absent).

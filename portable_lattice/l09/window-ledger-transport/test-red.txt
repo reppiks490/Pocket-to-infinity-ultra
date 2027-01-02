@@ -1,0 +1,31 @@
+F
+======================================================================
+FAIL: test_unknown_mixed (__main__.Tests.test_unknown_mixed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l09-v4-d-20270101/portable_lattice/l09/window-ledger-transport/test_transport.py", line 52, in test_unknown_mixed
+    def test_unknown_mixed(self):self.check_dense('example-unknown')
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l09-v4-d-20270101/portable_lattice/l09/window-ledger-transport/test_transport.py", line 44, in check_dense
+    q=load(name);r=self.good(q);rows=self.decoded(r);oracle=dense(q);bands=len(q['ledger_request']['windows'])
+                   ^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l09-v4-d-20270101/portable_lattice/l09/window-ledger-transport/test_transport.py", line 34, in good
+    r=call(CLI,q);self.assertEqual((r.returncode,r.stderr),(0,b''),r.stderr);return json.loads(r.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[215 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: c'
+-  b"an't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l09-v4-d-2027"
+-  b"0101/portable_lattice/l09/window-ledger-transport/transport.py': [Errno 2] N"
+-  b'o such file or directory\n') : b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l09-v4-d-20270101/portable_lattice/l09/window-ledger-transport/transport.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.028s
+
+FAILED (failures=1)

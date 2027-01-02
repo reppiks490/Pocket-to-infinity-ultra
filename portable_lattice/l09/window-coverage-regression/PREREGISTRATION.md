@@ -1,0 +1,2 @@
+# L09-K preregistration
+Two actual J receipts independently supplied, exact same caller policy, required bands, units, grid coordinate origin/step/end and reporting window geometry. Compare independent mathematical label-coverage reasons by common elementary cells, retain before/after declared demand mass separately. PASS→FAIL definite regression, reverse recovery, PASS→WITHHELD lost qualification not failure. Synthetic declared coverage labels only, not actual source/time continuity, observed quality, allocation, dispatch or causation.
