@@ -13,7 +13,7 @@ def call(name,args,mode,refused=False):
         return json.loads(r.stdout)
     q=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}},{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":name,"arguments":args}}]
     r=subprocess.run(BASE+["mcp"],input="".join(json.dumps(x)+"\n" for x in q),text=True,capture_output=True,check=True,timeout=10)
-    i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="82.0.0"
+    i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="83.0.0"
     if refused:
         assert z["error"]["code"]==-32602
         return
@@ -42,7 +42,7 @@ def wav_check(b,r,c,s,f):
     assert len(b)==44+f*c*s+(f*c*s)%2
 positive=negative=0;results=[]
 names=subprocess.run(BASE+["list"],capture_output=True,text=True,check=True)
-assert len({x["name"] for x in json.loads(names.stdout)})==148
+assert len({x["name"] for x in json.loads(names.stdout)})==149
 for mode in ("cli","stdio"):
     result=[]
     for values in (["3","4"],["1e300","1e-300"],["0"]):
@@ -77,4 +77,4 @@ for mode in ("cli","stdio"):
     for n,a in bad:call(n,a,mode,True);negative+=1
     results.append(result)
 assert results[0]==results[1]
-print(json.dumps({"fixed_methods":148,"new_methods":4,"positive_transport_calls":positive,"refusals":negative,"cli_stdio_exact_parity":True,"original_png_and_silent_wav_verified":True}))
+print(json.dumps({"fixed_methods":149,"new_methods":4,"positive_transport_calls":positive,"refusals":negative,"cli_stdio_exact_parity":True,"original_png_and_silent_wav_verified":True}))
