@@ -198,3 +198,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v61
 127 fixed local methods. Adds exact descriptive directional reference-pair tolerance with signed/absolute/relative error, governing supplied limit and exact margin; zero reference has unavailable relative error. Bounded rational strings only, 1–128 pairs. Original #1410, independent #1413 and #1432; pure derivative strips CLI block and sys import. All previous 126 descriptors identical; 61 transport suites, 936 successes, 1,055 expected refusals, 220 source tests. No inferred tolerance, real-world safety/physical/financial interpretation, external provider, installed host activation or public deployment.
+
+## Native v62
+128 fixed local methods. Adds exact descriptive product-of-margins reference for 2–16 by 2–16 abstract integer count tables, zero-expected contributions unavailable and all-zero table has no expected reference. Original #1426, independent #1429 and #1448; pure derivative strips CLI block and sys import. All previous 127 descriptors identical; 62 transport suites, 948 successes, 1,071 expected refusals, 226 source tests. No statistical significance, p-values, population inference, personal evaluation, external provider, installed host activation or public deployment.
