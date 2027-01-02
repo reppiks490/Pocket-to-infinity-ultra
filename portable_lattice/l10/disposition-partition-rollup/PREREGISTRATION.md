@@ -1,0 +1,2 @@
+# Falsifier before implementation
+Two disjoint one-row cohorts, one complete and one not, have a correct parent claim of 1/2. Swapping the two cohort numerator claims leaves the pooled claim unchanged but individual errors +1 and -1 have absolute sum 2. The report must distinguish aggregate agreement from cohort accuracy. Complete disjoint explicit ordinal cover in both arrays and exact typed commuting pairs are mandatory; no inferred links. Separate unknown and outside ledgers, undefined ratios, and raw claim arithmetic.

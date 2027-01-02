@@ -1,0 +1,1 @@
+Preimplementation manual actual producer parity test ran before compiler entrypoint existed: actual upstream receipt assembly completed, one expected failure (CLI missing exit2 vs expected0), 13.992 seconds. Raw local traceback omitted. Preregistered test and complete fixture inputs retained.

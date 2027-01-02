@@ -1,0 +1,8 @@
+Representative initial CLI failure: valid input returned static refusal.
+Direct API on exact synthetic fixture succeeded and exact F/parity output
+matched. Root cause: original F.E.number intentionally rejects all JSON
+numeric tokens (F input contains no JSON integers); new explicit count
+intervals require a literal bounded integer parser. Retain inherited
+float/constant refusal, accept only exact lexical integers 0..12,
+shape-bound intervals; test valid CLI and invalid tokens. No upstream
+source modification.

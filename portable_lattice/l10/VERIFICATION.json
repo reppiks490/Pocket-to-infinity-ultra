@@ -1,0 +1,68 @@
+{
+  "base_sha": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "claim": "https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8243656270",
+  "commands": [
+    {
+      "command": "python3 -B test_survey_flow.py",
+      "exit_code": 1,
+      "observed": "ModuleNotFoundError: No module named 'survey_flow'",
+      "phase": "red"
+    },
+    {
+      "command": "python3 -B -m unittest -v test_survey_flow",
+      "exit_code": 0,
+      "phase": "green",
+      "tests": 15,
+      "transcript": "test-transcript.txt"
+    },
+    {
+      "command": "python3 -I -B survey_flow.py < example.json > example.expected.json",
+      "exit_code": 0
+    }
+  ],
+  "files": [
+    {
+      "path": "survey_flow.py",
+      "sha256": "de6f35043d1be235e4e1d0e700ddac82a908e9851766ac534fb3b5b28291db5d",
+      "size": 6051
+    },
+    {
+      "path": "test_survey_flow.py",
+      "sha256": "cfa73c2653c60481152faa92f294a4a3e1f29ddf04e667cdc84f081daeceb0f8",
+      "size": 8655
+    },
+    {
+      "path": "example.json",
+      "sha256": "01859b3db425076f54db292c828e5e440c87be9c900ed3b76dfe2c5164f216b8",
+      "size": 850
+    },
+    {
+      "path": "example.expected.json",
+      "sha256": "2b07f863d8f75fc20f6a0be762bfc077f071455d0d01f54f64bfcf38844c1e0e",
+      "size": 1705
+    },
+    {
+      "path": "README.md",
+      "sha256": "0cd677e1df6c3edf64695278d261d3e9c214399fe9aadbf3bd15eb41ef33ea90",
+      "size": 5438
+    },
+    {
+      "path": "test-transcript.txt",
+      "sha256": "b234a16ad7e09909ba73bb90a6ffbaacedda09273ec2e697c50dd851e1c2f35f",
+      "size": 2075
+    }
+  ],
+  "inputs": "synthetic",
+  "limitations": [
+    "no survey representativeness, standardized response rate or statistical inference",
+    "unknown eligibility remains separate",
+    "no temporal event history",
+    "no registry integration or deployment"
+  ],
+  "mission": "L10",
+  "python": "3.12.16",
+  "schema": "pocket.lattice.verification.v1",
+  "scope": "standalone offline CLI and direct API only",
+  "source_origin": "original project-specific implementation; no external code or dependency",
+  "team": "Lattice"
+}
