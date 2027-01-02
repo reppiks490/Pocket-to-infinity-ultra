@@ -1,0 +1,108 @@
+{
+  "eligibility_projection": {
+    "cells": [
+      {
+        "column": 0,
+        "observations": [
+          {
+            "source_index": 0,
+            "state": "value",
+            "value": "eligible"
+          }
+        ],
+        "row": 0,
+        "status": "unique"
+      },
+      {
+        "column": 0,
+        "observations": [
+          {
+            "source_index": 1,
+            "state": "value",
+            "value": "ineligible"
+          }
+        ],
+        "row": 1,
+        "status": "unique"
+      }
+    ],
+    "column_axis": [
+      {
+        "state": "value",
+        "value": true
+      }
+    ],
+    "column_field": "invited",
+    "row_axis": [
+      {
+        "state": "value",
+        "value": "a"
+      },
+      {
+        "state": "value",
+        "value": "b"
+      }
+    ],
+    "row_field": "id",
+    "source_rows": 2,
+    "value_field": "eligibility"
+  },
+  "operation": "consume",
+  "receipt": {
+    "eligibility_projection_sha256": "841ae2a11ef8acefcf3563820190ff778f582f5b81b94ab2d9ec01073029d72a",
+    "schema": "pocket.lattice.l06.survey_projection_receipt.v1",
+    "source_rows": 2,
+    "source_sha256": "1e12cb8561255e941138ce6c3108faf0a95e8f109172e4c0bd61e7ae9793a097",
+    "status_projection_sha256": "b3a37854d934368627150292c70d7a0bec28f66ef1330eac32e206a40a80107b",
+    "survey_report_sha256": "872210a3b2963adcc62dc55810046889bb0a202995bf4ce8e88cd719bdec942e"
+  },
+  "receipt_sha256": "09c315edba70ff6f2edbbfa15b2ac45f59abd89b6ed9994106c96ec3632b69c0",
+  "status_projection": {
+    "cells": [
+      {
+        "column": 0,
+        "observations": [
+          {
+            "source_index": 0,
+            "state": "value",
+            "value": "complete"
+          }
+        ],
+        "row": 0,
+        "status": "unique"
+      },
+      {
+        "column": 0,
+        "observations": [
+          {
+            "source_index": 1,
+            "state": "value",
+            "value": "partial"
+          }
+        ],
+        "row": 1,
+        "status": "unique"
+      }
+    ],
+    "column_axis": [
+      {
+        "state": "value",
+        "value": true
+      }
+    ],
+    "column_field": "invited",
+    "row_axis": [
+      {
+        "state": "value",
+        "value": "a"
+      },
+      {
+        "state": "value",
+        "value": "b"
+      }
+    ],
+    "row_field": "id",
+    "source_rows": 2,
+    "value_field": "response_status"
+  }
+}
