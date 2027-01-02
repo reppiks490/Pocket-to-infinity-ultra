@@ -1,0 +1,2 @@
+# P03 v64 static civil-date transport benchmark
+Pinned b28ad675d0aa2d749a4cd83e66b38f2be7def70e; SHA256SUMS verified. Six independent ordinal-based workloads including 1096-day maximum, explicit exceptions and year 1/9999 boundaries. 12 fresh process successes, 12 expected refusals, 20,360 exact fields and identical CLI/stdio results. No actual calendar writes, scheduled actions or host activation.
