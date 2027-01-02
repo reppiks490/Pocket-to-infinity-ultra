@@ -1,0 +1,4 @@
+# Ordered selection is not multiset identity — L14 × L02
+Reconcile a supplied synthetic table with duplicate typed rows and signed zero/Boolean distinctions. Actual original L02 keyed multiset reports four unchanged rows, no added/removed rows; independent canonical row Counter agrees. Actual L14 inert encoding and ordered range proof generate different roots and selected token digests after reorder; both exact caller-root proofs verify their own selection and reject substituted root/selection. A multiset equality receipt must not authorize positional evidence reuse. Three existing exact runtime paths; no new product credit, authentication, actual data exposure or live integration claim.
+
+Retrieve source paths at exact SOURCE_PINS refs; verify raw SHA-256, length and Git blob, place with these evidence files in a clean tree. Run python -I -B evidence/lattice/l14/ordered-selection-not-multiset/verify.py and compare stdout exactly with actual.json.
