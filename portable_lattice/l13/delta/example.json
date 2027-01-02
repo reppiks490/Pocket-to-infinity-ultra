@@ -1,0 +1,72 @@
+{
+  "after": {
+    "column_counts": [
+      {
+        "absent": 0,
+        "column": "temperature",
+        "denominator": 8,
+        "null": 2,
+        "observed": 6,
+        "unobserved": 2
+      },
+      {
+        "absent": 8,
+        "column": "new",
+        "denominator": 8,
+        "null": 0,
+        "observed": 0,
+        "unobserved": 8
+      }
+    ],
+    "fields": [
+      {
+        "description": "After temperature",
+        "name": "temperature",
+        "required": false,
+        "type": "number",
+        "unit": "\u00b0C"
+      },
+      {
+        "description": "New flag",
+        "name": "new",
+        "required": true,
+        "type": "boolean"
+      }
+    ]
+  },
+  "before": {
+    "column_counts": [
+      {
+        "absent": 1,
+        "column": "temperature",
+        "denominator": 4,
+        "null": 1,
+        "observed": 2,
+        "unobserved": 2
+      },
+      {
+        "absent": 2,
+        "column": "old",
+        "denominator": 4,
+        "null": 0,
+        "observed": 2,
+        "unobserved": 2
+      }
+    ],
+    "fields": [
+      {
+        "description": "Before temperature",
+        "name": "temperature",
+        "required": true,
+        "type": "integer",
+        "unit": "C"
+      },
+      {
+        "description": "Legacy",
+        "name": "old",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  }
+}

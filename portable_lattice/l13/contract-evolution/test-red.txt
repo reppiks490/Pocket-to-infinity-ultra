@@ -1,0 +1,31 @@
+F
+======================================================================
+FAIL: test_equal_valid_margins_opposite_rows (__main__.Evolution.test_equal_valid_margins_opposite_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l13-v3-b-20261231/portable_lattice/l13/contract-evolution/test_evolution.py", line 63, in test_equal_valid_margins_opposite_rows
+    r=self.check([{'x':1},{'x':True}],contract([f('x')]),contract([f('x',('boolean',))]))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l13-v3-b-20261231/portable_lattice/l13/contract-evolution/test_evolution.py", line 51, in check
+    r=self.ok(bind(wire(rows),old,new));trans,events,changed=oracle(rows,old,new)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l13-v3-b-20261231/portable_lattice/l13/contract-evolution/test_evolution.py", line 47, in ok
+    x=call(CLI,q);self.assertEqual((x.returncode,x.stderr),(0,b''),x.stderr);return json.loads(x.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[219 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: c'
+-  b"an't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l13-v3-b-2026"
+-  b"1231/portable_lattice/l13/contract-evolution/contract_evolution.py': [Errno "
+-  b'2] No such file or directory\n') : b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l13-v3-b-20261231/portable_lattice/l13/contract-evolution/contract_evolution.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.230s
+
+FAILED (failures=1)
