@@ -1,0 +1,2 @@
+# P03 v65 independent typed grid workload
+Pinned 39cfc8cca043481a27e831bb8a0a9c49e2ba6788; manifest verified. Six bounded original grids including 4096 literal mixed-type cells, zero dimensions, Unicode and inert strings. 24 fresh success calls and 12 expected refusals, 34,352 exact field checks, reversed-coordinate restoration and identical CLI/stdio results. No file or formula execution, external host, or deployment.
