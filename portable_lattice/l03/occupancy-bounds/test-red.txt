@@ -1,0 +1,73 @@
+FFFE
+======================================================================
+ERROR: test_invalid_range (__main__.Test.test_invalid_range)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/test_occupancy.py", line 49, in test_invalid_range
+    def test_invalid_range(self):self.reject(req([(1,1)]))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/test_occupancy.py", line 18, in reject
+    q=call(r,raw);self.assertEqual(q.returncode,2);self.assertEqual(q.stdout,b"");self.assertEqual(json.loads(q.stderr)["error"],"INVALID_INPUT")
+                                                                                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_overlapping (__main__.Test.test_overlapping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/test_occupancy.py", line 39, in test_overlapping
+    def test_overlapping(self):self.check([(0,3),(1,4),(2,5)],5,1)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/test_occupancy.py", line 20, in check
+    x=self.ok(req(ranges,n,step));edges,bounds=oracle(ranges,n,step)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/test_occupancy.py", line 16, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/occupancy_bounds.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_hall_bottleneck (__main__.Test.test_hall_bottleneck)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/test_occupancy.py", line 41, in test_hall_bottleneck
+    x=self.check([(0,1),(0,1),(0,1),(1,4)],4,1);self.assertEqual(x["conditional_distinct_occupancy_bounds"],[2,2]);self.assertEqual(x["upstream"]["hall_bottleneck"]["deficiency"],2)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/test_occupancy.py", line 20, in check
+    x=self.ok(req(ranges,n,step));edges,bounds=oracle(ranges,n,step)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/test_occupancy.py", line 16, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/occupancy_bounds.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_offgrid_or_outside_infeasible (__main__.Test.test_offgrid_or_outside_infeasible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/test_occupancy.py", line 45, in test_offgrid_or_outside_infeasible
+    x=self.check([(1,2),(0,1),(6,7)],6,2);self.assertFalse(x["conditional_feasible"]);self.assertGreater(x["upstream"]["maximum_distinct_coverage"],0)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/test_occupancy.py", line 20, in check
+    x=self.ok(req(ranges,n,step));edges,bounds=oracle(ranges,n,step)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/test_occupancy.py", line 16, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l03-v3-b-20261231/portable_lattice/l03/occupancy-bounds/occupancy_bounds.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.143s
+
+FAILED (failures=3, errors=1)

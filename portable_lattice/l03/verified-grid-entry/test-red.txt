@@ -1,0 +1,15 @@
+test_fixture (__main__.Tests.test_fixture) ... FAIL
+
+======================================================================
+FAIL: test_fixture (__main__.Tests.test_fixture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l03/verified-grid-entry/test_verified.py", line 26, in test_fixture
+    r=self.parity((P/'example.json').read_bytes());self.assertEqual(r.stdout,(P/'example.expected.json').read_bytes())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l03/verified-grid-entry/test_verified.py", line 24, in parity
+    self.assertEqual((b.returncode,b.stdout,b.stderr),(a.returncode,a.stdout,a.stderr));return b
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b'', b"/opt/codex/runtimes/codex-prima[224 chars]y\n") != (0, b'{"actual_timestamps_inferred":false,[2079 chars] b'')
+
+Expected parity; direct verified entrypoint absent (exit2).
