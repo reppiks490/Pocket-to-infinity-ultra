@@ -1,0 +1,1 @@
+Static canonical numeric slot coverage SVG. Copy #1526 sparse_part_coverage.py and dependencies from #1524; python3 slot_svg.py < example.json > observed.svg; python3 -m unittest -v test_slot_svg.py. Two test methods, six exact state bars; display geometry floors <0.001px, explicit all-missing case, numeric evidence only. No external assets or render proof.
