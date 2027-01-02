@@ -222,3 +222,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v69
 135 fixed local methods. Exact bounded rectangular rational rank factorization and certificate A=C*T, L*C=I, pivot columns of T identity; original #1566, independent #1568. 259 independent cases, 14,154 field checks, eight expected refusals, two source tests. All 134 prior descriptors preserved; 69 transport suites, 1,034 successes, 1,185 expected refusals, 249 source tests. No installed host activation or deployment.
+
+## Native v70
+136 fixed local methods. Observed typed within-table dependency audit preserving explicit null, missing, boolean, integer and Unicode distinctions. Original #1571, independent #1574; 323 reviewed cases, 2,261 checks, eight refusals, three source tests. All 135 prior descriptors preserved; 70 suites, 1,046 successes, 1,201 refusals, 252 tests. No inferred dependency, external action, installed host or deployment.
