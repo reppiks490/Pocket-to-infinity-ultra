@@ -252,3 +252,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v79
 145 fixed local methods. Exact rational characteristic polynomial, trace and determinant. Original #1605, independent #1613: 384 matrices, 7,932 principal minors, 102 singular cases, eight refusals, three tests. Candidate receipt-only newline correction verified. All 144 prior descriptors preserved; 79 suites, 1,154 successes, 1,345 expected refusals, 273 tests. No installed host or deployment.
+
+## Native v80
+146 fixed local methods. Explicit 4-4-5 reporting calendar, 52/53 weeks, literal day mappings. Original #1606, independent #1617: 384 calendars, 26,723 dates, eight refusals and three tests. All 145 prior descriptors preserved; 80 suites, 1,166 successes, 1,361 expected refusals, 276 tests. No installed host or deployment.
