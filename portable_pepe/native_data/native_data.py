@@ -4,6 +4,7 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys, math
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "typed_group.py": "76c0f6a335e77568a4852ce3b1cfc16fab3796cbdb5138e8acef74e9cb85040f",
  "symmetric_inertia.py": "3c959f6d77a1c4caf6e0b082fe630c8d9707ae676f4d0298531b1e6b3966ea67",
  "typed_lookup.py": "88bbf42c1580d6069f8d3fd4cc57226df4724444a7e4ab8f7fb117a7816c26b1",
  "sturm_count.py": "c021c60668fbe6166a81197b8ee90bc26a3cc73704cb404ab4ff7c57b2d1397e",
@@ -183,6 +184,7 @@ from rank_factorization import evaluate as rank_factorization_evaluate
 from functional_dependency import evaluate as functional_dependency_evaluate
 from convex_hull import evaluate as convex_hull_evaluate
 from typed_row_sort import evaluate as typed_row_sort_evaluate
+from typed_group import evaluate as typed_group_evaluate
 from symmetric_inertia import evaluate as symmetric_inertia_evaluate
 from typed_lookup import evaluate as typed_lookup_evaluate
 from sturm_count import evaluate as sturm_count_evaluate
@@ -201,6 +203,7 @@ def abstract_rational_rank_factorization(a):return bounded_coverage_result(rank_
 def observed_functional_dependency(a):return bounded_coverage_result(functional_dependency_evaluate(a))
 def abstract_rational_convex_hull(a):return bounded_coverage_result(convex_hull_evaluate(a))
 def literal_typed_row_sort(a):return bounded_coverage_result(typed_row_sort_evaluate(a))
+def literal_typed_group_partition(a):return bounded_coverage_result(typed_group_evaluate(a))
 def abstract_symmetric_rational_inertia(a):return bounded_coverage_result(symmetric_inertia_evaluate(a))
 def literal_typed_lookup_preview(a):return bounded_coverage_result(typed_lookup_evaluate(a))
 def abstract_rational_sturm_count(a):return bounded_coverage_result(sturm_count_evaluate(a))
@@ -748,6 +751,7 @@ OPS={
  "math.abstract_rational_sturm_count":(abstract_rational_sturm_count,"Exact distinct real-root count of a formal rational polynomial of degree up to eight on supplied non-root endpoints; no physical or predictive interpretation.",obj({"coefficients":array({"type":"string","maxLength":20},1,9),"lo":{"type":"string","maxLength":20},"hi":{"type":"string","maxLength":20}})),
  "data.literal_typed_lookup_preview":(literal_typed_lookup_preview,"Bounded literal typed left lookup with unique right projection, explicit missing/null and ambiguity; no inferred mapping or external write.",obj({"left":array({"type":"object","maxProperties":32,"additionalProperties":{"type":["string","integer","boolean","null"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991}},0,256),"right":array({"type":"object","maxProperties":32,"additionalProperties":{"type":["string","integer","boolean","null"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991}},0,256),"left_keys":array({"type":"string","maxLength":128},1,8),"right_keys":array({"type":"string","maxLength":128},1,8),"right_fields":array({"type":"string","maxLength":128},1,8),"null_policy":{"type":"string","enum":["literal","never"]}})),
  "math.abstract_symmetric_rational_inertia":(abstract_symmetric_rational_inertia,"Exact positive, negative and zero inertia for a bounded formal symmetric rational matrix under congruence; no physical or predictive interpretation.",obj({"matrix":array(array({"type":"string","maxLength":20},1,8),1,8)})),
+ "data.literal_typed_group_partition":(literal_typed_group_partition,"Exact literal typed composite grouping with stable row membership and field-presence counts; missing/null distinct; no external write.",obj({"records":array({"type":"object","maxProperties":32,"additionalProperties":{"type":["string","integer","boolean","null"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991}},0,256),"keys":array({"type":"string","maxLength":128},1,8),"summarize":array({"type":"string","maxLength":128},1,8)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -780,7 +784,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"75.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"76.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
