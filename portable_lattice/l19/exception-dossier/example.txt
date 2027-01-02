@@ -1,0 +1,63 @@
+Evidence exception dossier
+Supplied synthetic evidence only. Point counts, duration units, and measurement bounds have separate meanings. No combined score, source truth, actual completeness, source removal, or deployment is established. Hashes bind supplied content, not authenticity.
+
+UTC grid observation evidence
+Source: Points & <X> | Dimension: utc_grid_points | Status: missing grid points
+Binding SHA-256: 4ae3d242034656b3e33570d5a12ac3d9c6ac2bb21d7c5ee7f9973e770d9c0c92 | Receipt SHA-256: 059723892e4f02b28b4ec5f944df6c91c498e1596bbea5326903179342ba4f98
+UTC grid metrics (point counts, not duration)
+Metric	Value	Meaning
+Window start	2026-01-01T00:00:00Z	Inclusive UTC second
+Window end	2026-01-01T00:00:06Z	Exclusive UTC second
+Step seconds	2	Grid spacing only
+Expected points	3	Declared UTC grid points
+Observed points	2	Distinct supplied on-grid points
+Missing points	1	Expected points with no supplied observation
+Observed fraction	{"denominator":3,"numerator":2}	Unavailable if no expected points
+Duplicates	1	Extra supplied on-grid observations
+Off-grid	1	Supplied misaligned observations
+Outside window	0	Supplied outside observations
+Gap witness groups omitted	0	Bounded display, all counts retained
+Missing grid ranges (UTC boundaries, point counts)
+Start	End	Missing points
+2026-01-01T00:00:04Z	2026-01-01T00:00:06Z	1
+
+Half-open interval coverage evidence
+Source: Durations | Dimension: caller_integer_duration_units | Status: gaps or overlaps
+Binding SHA-256: 894c0de5e3c653c11e1a4484b3385a1d6a8bfd7cecfb8ba325d7e7e356691bc5 | Receipt SHA-256: e18c5b1014c34e66d7e8653a02b73f4a1ee532f738b71faf85621a2b0b294ef3
+Interval metrics (caller integer duration units)
+Metric	Value	Meaning
+Window	[0,8]	Half-open caller supplied integer bounds
+Window duration	8	Caller integer units, not UTC points
+Union duration	5	Supplied covered duration
+Gap duration	3	No supplied active interval
+Overlap duration	2	Duration with at least two active intervals
+Multiplicity duration	7	Duration weighted by active interval count
+Covered fraction	{"denominator":8,"numerator":5}	Unavailable if zero duration
+Peak concurrency	2	Maximum active interval count
+Exception segments omitted	0	Bounded display, all durations retained
+Interval exception segments (half-open)
+Start	End	Status	Active count	Witness IDs	Omitted IDs
+2	4	overlap	2	["a","b"]	0
+5	8	gap	0	[]	0
+
+Closed measurement compatibility evidence
+Source: Bounds | Dimension: closed_measurement_bounds | Status: no full intersection some compatible
+Binding SHA-256: 059cff6a4971c7ff1d9a7a5351448c1e1ebfbab2fd2b77bb65893ac5e7a1ebb0 | Receipt SHA-256: a3797e4350f8d8727b3de03f44ec66bbabf09e76ab64abb6bc03c773df0bd0af
+Measurement compatibility metrics (closed bounds)
+Metric	Value	Meaning
+Group	test <group>	Caller-declared group
+Measurement	m	Literal supplied identity
+Window start	2026-01-01T00:00:00Z	Declared UTC measurement context
+Window end	2026-01-01T00:00:06Z	Declared UTC measurement context
+Declared measurement unit	µm <x> & quoted	Literal unit, no conversion or equivalence inferred
+Supplied sources	3	Distinct literal source IDs
+Maximum compatible sources	2	Largest simultaneous closed-bound support
+Hypothetical minimum exclusions	1	Mathematical cardinality only; no source removed
+Tied maximum regions	2	All mathematical ties counted
+Full intersection	Unavailable	Unavailable when supplied bounds have no full intersection
+Pair counts	{"disjoint":1,"overlap":0,"total":3,"touching":2}	Mathematical overlap/touch/disjoint; not source truth
+Maximum regions omitted	0	Bounded display, all region counts retained
+Maximum support regions (closed bounds, declared measurement unit)
+Region	Lower	Upper	Member IDs	Omitted member IDs
+1	1	1	["a <script>alert(1)</script>","b & c"]	0
+2	2	2	["b & c","c \"quote\""]	0

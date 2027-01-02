@@ -1,0 +1,17 @@
+# L19-B — comparative static evidence dashboard
+
+Original offline static rendering of two independent recomputed synthetic evidence envelopes. Exact reviewed L03-B coverage and L09-B capacity ZIP sources and their base modules pinned and verified before imports. No script, dynamic markup, assets, storage, network, registry, browser launch or live claim. The high-contrast responsive layout, inline SVG numeric bars, semantic tables and text companion are tested structurally with Python HTMLParser and XML parser; no actual device visual or assistive-technology test is claimed.
+
+From clean extracted ZIP root:
+```sh
+python3 -m portable_lattice.l19.comparative.dashboard < portable_lattice/l19/comparative/example.json
+python3 -m unittest portable_lattice.l19.comparative.test_dashboard -v
+sha256sum -c portable_lattice/l19/comparative/SHA256SUMS
+```
+
+API `render(spec:dict)->dict` in `portable_lattice.l19.comparative.dashboard`. Exact request keys: `title`, `duration_unit`, `capacity_unit` (nonblank exact labels ≤128 UTF-8 bytes/no controls), `grid` (actual L03-B request: start/end/step_seconds/sources) and `capacity` (actual L09-B request: window/intervals/capacity). Both fixed underlying auditors execute first, not caller-supplied receipts. The report contains the complete independently recomputed exact JSON evidence side by side and explicit separate units. No rate conversion or combined score. UTC observation count bars use expected grid points as denominator; declared over/at/under duration bars use only supplied integer window duration. Zero expected points/no duration prominently explicit and no percentage inferred. No source completeness, independence, actual capacity, substitution, or timing assertion.
+
+Report tables show exact expected, union, common, uncovered, per-source observed/missing/exclusive, duplicate/off-grid/outside, pairwise intersection, multiplicity and all-source gaps. Separate capacity panel reports declared over/at/under, idle/empty/zero-weight-only durations, weighted demand/capacity/overload/unused unit-time and peak/declared capacity. Exact integer values visibly labeled in SVG and tables; bar geometry scaled to a fixed viewport, labels and data remain available textually rather than requiring color perception. HTML uses escaped user labels, semantic caption and row/column table headers, SVG title/description, viewport and system-font CSS. Full text alternative mirrors all visibly rendered fields and all chart numerator/denominator labels. Complete detailed recomputed receipt (including segments, witnesses, original source receipts) is in JSON; not concealed in HTML or input attributes.
+
+CLI returns one deterministic JSON object containing `report`, `html`, `text`, `hashes`. The report hash is compact sorted-key ASCII JSON without final newline; HTML and text SHA-256 over exact UTF-8 bytes; source SHA over implementation bytes. Report also includes all four component/parent ZIP digests and request canonical hash. Example files include independently extractable exact report JSON, HTML and text, with hash receipts in the CLI response. Bounds: 2 MiB input, underlying audited limits (16 sources, 20,000 observations, 10,000 grid buckets, 2,000 intervals), 32 MiB total output. Strict UTF-8, duplicate JSON fields, noninteger numeric values rejected. Completed exit 0, invalid request exit 2; API ValueError for invalid input. Hashes are integrity, not source authenticity. Publish only `portable_lattice/l19/comparative/`; ZIP includes unchanged four reviewed module dependencies.
+

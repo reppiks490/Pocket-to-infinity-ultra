@@ -1,0 +1,134 @@
+{
+  "panel": {
+    "dimension": "panel_retention_completion_support",
+    "receipt_sha256": "364b254598f95509c8cd2be25248ae3cc9f98392d0f99e3e5cd5b49ac92e41f3",
+    "request": {
+      "equality_groups": [
+        {
+          "cells": [
+            {
+              "id": "id1",
+              "wave": "w2"
+            },
+            {
+              "id": "id2",
+              "wave": "w2"
+            }
+          ],
+          "group_id": "g0"
+        }
+      ],
+      "panel": {
+        "baseline_roster": [
+          "id0",
+          "id1",
+          "id2"
+        ],
+        "later_waves": [
+          "w1",
+          "w2"
+        ],
+        "records": [
+          {
+            "eligible": true,
+            "id": "id0",
+            "observed": true,
+            "wave": "w1"
+          },
+          {
+            "eligible": true,
+            "id": "id0",
+            "observed": false,
+            "wave": "w2"
+          },
+          {
+            "eligible": true,
+            "id": "id1",
+            "observed": true,
+            "wave": "w1"
+          },
+          {
+            "eligible": true,
+            "id": "id2",
+            "observed": false,
+            "wave": "w1"
+          }
+        ],
+        "selected_waves": [
+          "w1",
+          "w2"
+        ]
+      }
+    },
+    "request_sha256": "a142bcf9f2870f1446ba3c4091431c6c7542089649078caca7f4af2d99e2733d",
+    "source_binding_sha256": "23af9cb316acb5571c4936314390e1f146018220d5014b87ce75af5a20978434",
+    "source_id": "Synthetic panel equality"
+  },
+  "survey": {
+    "dimension": "survey_joint_threshold_assignments",
+    "receipt_sha256": "b445739c2b053c9e2b3d303bf0f9b5bac1132aec427cf4ff52c50b20db18dd3b",
+    "request": {
+      "constraints": [
+        {
+          "op": "==",
+          "target": "before_rate",
+          "value": "0"
+        },
+        {
+          "op": "==",
+          "target": "after_rate",
+          "value": "1/2"
+        }
+      ],
+      "coupled_request": {
+        "roster_ids": [
+          "x",
+          "k"
+        ],
+        "shared_unknown_ids": [
+          "x"
+        ],
+        "waves": [
+          {
+            "records": [
+              {
+                "eligibility": "unknown",
+                "id": "x",
+                "invited": true,
+                "response_status": "complete"
+              },
+              {
+                "eligibility": "eligible",
+                "id": "k",
+                "invited": true,
+                "response_status": "none"
+              }
+            ],
+            "wave_id": "before"
+          },
+          {
+            "records": [
+              {
+                "eligibility": "unknown",
+                "id": "x",
+                "invited": true,
+                "response_status": "complete"
+              },
+              {
+                "eligibility": "eligible",
+                "id": "k",
+                "invited": true,
+                "response_status": "none"
+              }
+            ],
+            "wave_id": "after"
+          }
+        ]
+      },
+      "metric": "eligible_complete"
+    },
+    "request_sha256": "ee5f4f741f4b427599bf7a8bfe61924ac110806999cb2103f06682a18af7765d",
+    "source_binding_sha256": "0743214b959bdd0e25dd45295fead38d329db96ad727a4590c8c1c4acd6fd76b",
+    "source_id": "Synthetic survey threshold"
+  }
+}
