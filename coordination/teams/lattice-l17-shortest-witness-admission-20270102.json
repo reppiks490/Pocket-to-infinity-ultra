@@ -1,0 +1,193 @@
+{
+  "schema": "lattice.l17.shortest-witness.admission.v1",
+  "scope": "Two exact existing runtime files; original CLI and fixed synthetic shortest-path control, no actual execution, no new feature or test credit.",
+  "origin_commit": "fcef03d7fef28f7a4b1dc9ca9deee244cb0df08f",
+  "origin_tree": "43d0e2ef46d063d32a846bf0106d631856b1c044",
+  "board_head": "8a85b60316b03ad5e199c5ac78f8bcc43bb19e80",
+  "board_branch": "model/lattice/coordination-20261231-refresh",
+  "main_commit": "79185736d63167579ed81ed809d1306aa3c8d9cb",
+  "main_tree": "b27ef14a013149af5acb88456f89d8c9499be2e6",
+  "runtime_paths": 2,
+  "runtime_bytes": 15378,
+  "pins": [
+    {
+      "path": "portable_lattice/l17/provenance_dag.py",
+      "ref": "fcef03d7fef28f7a4b1dc9ca9deee244cb0df08f",
+      "blob": "6b6100c5eb0b08bcdd89bfd02e95250de1eddbe2",
+      "sha256": "ae966054e98e7fceaee2b89630af0ea2c84164eec0397fdefc7c7ad7778289a6",
+      "bytes": 8332
+    },
+    {
+      "path": "portable_lattice/l17/graph-delta/graph_delta.py",
+      "ref": "fcef03d7fef28f7a4b1dc9ca9deee244cb0df08f",
+      "blob": "d54172d7d44492f153a0f597fb670270d5eb2f68",
+      "sha256": "37f20be9220487cfa24211cffe968e4cd05a82abd2b0cee66cb93e190fcd0d3d",
+      "bytes": 7046
+    },
+    {
+      "path": "portable_lattice/l17/graph-delta/example.json",
+      "ref": "fcef03d7fef28f7a4b1dc9ca9deee244cb0df08f",
+      "blob": "2cb15c091fe89a69168e6ec1e7c478456227129f",
+      "sha256": "c8436720902e1a880c9398ce674147726a8bb665f0295c4990a18c95e8f35cf5",
+      "bytes": 1929
+    },
+    {
+      "path": "portable_lattice/l17/graph-delta/example.expected.json",
+      "ref": "fcef03d7fef28f7a4b1dc9ca9deee244cb0df08f",
+      "blob": "e7ecdb81266b5f33d198f513474a13ae270b7b26",
+      "sha256": "5d700677676f7f2611e6eadd0304df28cca1ee894e18cbbce0ac933b37d167c0",
+      "bytes": 5851
+    }
+  ],
+  "canonical_comparison": [
+    {
+      "path": "portable_lattice/l17/provenance_dag.py",
+      "blob": "6b6100c5eb0b08bcdd89bfd02e95250de1eddbe2",
+      "canonical": null,
+      "exact_aliases": []
+    },
+    {
+      "path": "portable_lattice/l17/graph-delta/graph_delta.py",
+      "blob": "d54172d7d44492f153a0f597fb670270d5eb2f68",
+      "canonical": null,
+      "exact_aliases": []
+    }
+  ],
+  "preregistration": {
+    "expected": {
+      "ancestor_sets_equal": true,
+      "root_before_distance": 4,
+      "root_after_distance": 2,
+      "added_edges": 1,
+      "removed_edges": 0,
+      "changed_step": "second",
+      "changed_dataset_count": 0,
+      "cycle_exit": 2
+    },
+    "falsifier": "Identical ancestor membership and input digests can conceal shorter declared dependency path. Direct independent reverse BFS from terminal establishes distance; cycle refuses. No actual execution or inference."
+  },
+  "literal_request": {
+    "before": {
+      "datasets": [
+        {
+          "dataset_id": "root",
+          "kind": "external",
+          "sha256": "4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+        },
+        {
+          "dataset_id": "middle",
+          "kind": "generated",
+          "sha256": "a4888af4e46c129c695ee32775a8c233f113c82e7cd4e6fd3cbb1fda5659f36a"
+        },
+        {
+          "dataset_id": "terminal",
+          "kind": "generated",
+          "sha256": "4e686af7bdcc5ae005a247624fd8c7283257c2514f6b3ad2ff5d4cb6d95196e6"
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "first",
+          "inputs": [
+            "root"
+          ],
+          "outputs": [
+            "middle"
+          ]
+        },
+        {
+          "step_id": "second",
+          "inputs": [
+            "middle"
+          ],
+          "outputs": [
+            "terminal"
+          ]
+        }
+      ]
+    },
+    "after": {
+      "datasets": [
+        {
+          "dataset_id": "root",
+          "kind": "external",
+          "sha256": "4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+        },
+        {
+          "dataset_id": "middle",
+          "kind": "generated",
+          "sha256": "a4888af4e46c129c695ee32775a8c233f113c82e7cd4e6fd3cbb1fda5659f36a"
+        },
+        {
+          "dataset_id": "terminal",
+          "kind": "generated",
+          "sha256": "4e686af7bdcc5ae005a247624fd8c7283257c2514f6b3ad2ff5d4cb6d95196e6"
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "first",
+          "inputs": [
+            "root"
+          ],
+          "outputs": [
+            "middle"
+          ]
+        },
+        {
+          "step_id": "second",
+          "inputs": [
+            "middle",
+            "root"
+          ],
+          "outputs": [
+            "terminal"
+          ]
+        }
+      ]
+    },
+    "targets": [
+      {
+        "type": "dataset",
+        "id": "terminal"
+      }
+    ]
+  },
+  "receipt": {
+    "actual_shortest_witness": {
+      "added_edges": 1,
+      "ancestor_sets_equal": true,
+      "changed_dataset_count": 0,
+      "changed_step": "second",
+      "direct_bfs_ancestors": 4,
+      "input_sha256": "c845611bae264e62666a9eb8b4dbb1e7fe340c64edf4407cee82946325b4639b",
+      "removed_edges": 0,
+      "root_after_distance": 2,
+      "root_before_distance": 4,
+      "stdout_bytes": 3046,
+      "stdout_sha256": "b5b502c7e60c52b6b299eb65fdfa8482f914758ef95797d3cec7e1763056330b"
+    },
+    "cycle_refusal": {
+      "exit": 2,
+      "stderr": "{\"error\":\"INVALID_GRAPH\"}\n",
+      "stdout_bytes": 0
+    },
+    "new_product_method_or_fixture_credit": 0,
+    "original_exact_cli": {
+      "input_sha256": "c8436720902e1a880c9398ce674147726a8bb665f0295c4990a18c95e8f35cf5",
+      "stdout_bytes": 5851,
+      "stdout_sha256": "5d700677676f7f2611e6eadd0304df28cca1ee894e18cbbce0ac933b37d167c0"
+    },
+    "pre_post_source_exact": true,
+    "scope": "Two-file existing declared graph delta source admission; no inferred execution or source truth."
+  },
+  "local_replay_zip": {
+    "bytes": 12424,
+    "members": 13,
+    "sha256": "3fbdea4f6ccd9dbc5a4b237c85ae510f0b6a395aff338b389bf0f7e40be0a0d6",
+    "not_published": true
+  },
+  "verification_script_sha256": "39382f0b1f20f70e282dcb91cd600e870d15f300260779ed9d51789c740dd3f9",
+  "reproduction": "Retrieve exact four pinned files; run graph_delta.py under Python -I -B from clean root with original example and compare exact expected. Run fixed literal_request; direct reverse BFS validates ancestor distance. Add terminal as input to first step to test cycle refusal.",
+  "new_functional_credit": 0
+}
