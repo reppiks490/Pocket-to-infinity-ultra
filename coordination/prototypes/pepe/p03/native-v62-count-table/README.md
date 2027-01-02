@@ -1,0 +1,3 @@
+# P03 native v62 independent count-table workload
+
+Pinned 392f1c3d82f5a1f1822362278b8280f360726554; local source SHA256SUMS verified. Six full-size 16×16 synthetic integer tables test zero, diagonal, full-size counts, rank-one, random and zero margins. Independent exact rational product-of-margins and sum-of-squares formulas. 12 fresh-process successes, 12 expected schema refusals, 18,528 exact field checks; CLI and stdio results identical. Run `python -I -B benchmark.py /path/to/native_data.py`. This is descriptive abstract mathematics, not statistics inference, model evaluation, external host activation or deployment.
