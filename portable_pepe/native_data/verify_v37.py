@@ -9,7 +9,7 @@ def call(a,m,bad=False):
   assert r.returncode==0,r.stderr;return json.loads(r.stdout)
  q=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}},{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":name,"arguments":a}}]
  r=subprocess.run(base+["mcp"],input="".join(json.dumps(x).replace("Infinity","1e999")+"\n" for x in q),capture_output=True,text=True,timeout=30,check=True)
- i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="80.0.0"
+ i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="81.0.0"
  if bad:assert z["error"]["code"]==-32602;return
  return json.loads(z["result"]["content"][0]["text"])
 def p(op,a,b):return dict(op=op,left=a,right=b)
@@ -33,4 +33,4 @@ raw='{"op":"add","op":"subtract","left":["1","2"],"right":["3","4"]}'
 r=subprocess.run(base+["call",name],input=raw,capture_output=True,text=True,timeout=30);assert r.returncode and not r.stdout;neg+=1
 req='{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"'+name+'","arguments":'+raw+'}}'
 r=subprocess.run(base+["mcp"],input=json.dumps({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}})+"\n"+req+"\n",capture_output=True,text=True,timeout=30,check=True);assert "error" in json.loads(r.stdout.splitlines()[-1]);neg+=1
-print(json.dumps(dict(fixed_methods=146,new_methods=1,positive_transport_calls=pos,refusals=neg,exact_cli_stdio_parity=True,duplicate_key_refused=True,standalone_removed=True)))
+print(json.dumps(dict(fixed_methods=147,new_methods=1,positive_transport_calls=pos,refusals=neg,exact_cli_stdio_parity=True,duplicate_key_refused=True,standalone_removed=True)))

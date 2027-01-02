@@ -255,3 +255,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v80
 146 fixed local methods. Explicit 4-4-5 reporting calendar, 52/53 weeks, literal day mappings. Original #1606, independent #1617: 384 calendars, 26,723 dates, eight refusals and three tests. All 145 prior descriptors preserved; 80 suites, 1,166 successes, 1,361 expected refusals, 276 tests. No installed host or deployment.
+
+## Native v81
+147 fixed local methods. Literal bibliography reference coverage and cycle membership. Original #1607, independent #1621: 384 graphs, 5,163 roots, 28,122 edges, seven refusals and three tests. All 146 prior descriptors preserved; 81 suites, 1,178 successes, 1,377 expected refusals, 279 tests. No installed host or deployment.
