@@ -201,3 +201,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v62
 128 fixed local methods. Adds exact descriptive product-of-margins reference for 2–16 by 2–16 abstract integer count tables, zero-expected contributions unavailable and all-zero table has no expected reference. Original #1426, independent #1429 and #1448; pure derivative strips CLI block and sys import. All previous 127 descriptors identical; 62 transport suites, 948 successes, 1,071 expected refusals, 226 source tests. No statistical significance, p-values, population inference, personal evaluation, external provider, installed host activation or public deployment.
+
+## Native v63
+129 fixed local methods. Adds exact formal Bernstein basis conversion and midpoint convex-hull enclosure of supplied rational polynomials on abstract [0,1], degree 0–12 and up to 64 queries. Original #1442, independent #1446 and #1465; pure derivative strips CLI block and sys import. All previous 128 descriptors identical; 63 transport suites, 960 successes, 1,087 expected refusals, 232 source tests. Independent 204 polynomials, 84,732 checks, 10 refusal controls. Enclosure not generally exact extrema; no external provider, installed host activation, prediction or public deployment.
