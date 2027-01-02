@@ -213,3 +213,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v66
 132 fixed local methods. Exact first and second signature levels and signed area for supplied abstract rational polygonal paths. Original #1385 and independent #1514. 194 independent cases, 193 concatenations, 5,038 field checks, eight refusals; two source tests include 256 shoelace comparisons. All 131 previous descriptors identical; 66 transport suites, 996 successes, 1,137 refusals and 239 source tests. No physical, time, prediction or external provider inference; no installed host activation or public deployment.
+
+## Native v67
+133 fixed local methods. Exact descriptive mean, median and unscaled absolute deviations for 1–128 supplied abstract rational values. Original #1474 and independent #1531. 197 independent cases, 52,791 fields, eight refusals; six source tests. All 132 previous descriptors identical; 67 transport suites, 1,008 successes, 1,153 refusals, 245 source tests. Native encoded-result cap 512 KiB. No physical/financial interpretation, anomaly classification, inference, prediction or public deployment.

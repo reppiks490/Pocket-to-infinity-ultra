@@ -4,6 +4,7 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys, math
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "dispersion.py": "5003bf506da1c6bafd7cb365595f59fd5659ba5f5573c375e3290d0d8616cef1",
  "path_signature.py": "26ca9c50e76b6dfc3496551aa460c67f87bb3196471a518ec3ce85ca4fab9eb9",
  "linear_contrast.py": "ce022676beb306876fc6f9f249f4ae6f3d580859663752c30a59018602f64536",
  "rank_agreement.py": "a6a7c4d4bf6ca3e56eee95e96fd4c41f64044a78b247bc31d4b8462332f4b715",
@@ -168,6 +169,7 @@ from bernstein import evaluate as bernstein_midpoint_evaluate
 from civil_recurrence_preview import evaluate as civil_recurrence_preview_evaluate
 from grid_coordinates import evaluate as grid_coordinates_evaluate
 from path_signature import evaluate as path_signature_evaluate
+from dispersion import evaluate as dispersion_evaluate
 from rank_agreement import evaluate as rank_agreement_evaluate
 from table_window import evaluate as table_window_evaluate
 from recurrence import evaluate as recurrence_evaluate
@@ -178,6 +180,7 @@ from sparse_labels import evaluate as sparse_labels_evaluate
 from compatibility import evaluate as compatibility_evaluate
 from preimage import evaluate as preimage_evaluate
 def abstract_interval_sum(a):return bounded_coverage_result(interval_sum_evaluate(a))
+def abstract_absolute_dispersion(a):return bounded_coverage_result(dispersion_evaluate(a))
 def abstract_planar_path_signature(a):return bounded_coverage_result(path_signature_evaluate(a))
 def literal_grid_coordinates(a):return bounded_coverage_result(grid_coordinates_evaluate(a))
 def static_civil_recurrence_preview(a):return bounded_coverage_result(civil_recurrence_preview_evaluate(a))
@@ -712,6 +715,7 @@ OPS={
  "calendar.static_civil_recurrence_preview":(static_civil_recurrence_preview,"Static bounded weekly Gregorian civil-date occurrence preview with explicit inclusion/exclusion and editable CSV; no alarms, calendar writes or dispatch.",obj({"anchor":{"type":"string","maxLength":10},"start":{"type":"string","maxLength":10},"end":{"type":"string","maxLength":10},"interval_weeks":{"type":"integer","minimum":1,"maximum":52},"weekdays":array({"type":"integer","minimum":1,"maximum":7},1,7),"exclude":array({"type":"string","maxLength":10},0,256),"include":array({"type":"string","maxLength":10},0,256)})),
  "data.literal_grid_coordinates":(literal_grid_coordinates,"Reversible literal typed rectangular grid to positional coordinate/value cells and back; complete cells only, no formulas or external file. Encoded result capped at 512 KiB.",{"type":"object","properties":{"mode":{"type":"string","enum":["long","wide"]},"rows":{"type":"integer","minimum":0,"maximum":64},"columns":{"type":"integer","minimum":0,"maximum":64},"grid":array(array({"type":["null","boolean","integer","string"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991},0,64),0,64),"cells":array(obj({"row":{"type":"integer","minimum":0,"maximum":63},"column":{"type":"integer","minimum":0,"maximum":63},"value":{"type":["null","boolean","integer","string"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991}}),0,4096)},"required":["mode","rows","columns"],"additionalProperties":False}),
  "math.abstract_planar_path_signature":(abstract_planar_path_signature,"Exact first and second level signature and oriented signed area for an abstract rational polygonal path; no physical or temporal inference.",obj({"points":array(array({"type":"string","maxLength":20},2,2),2,64)})),
+ "math.abstract_absolute_dispersion":(abstract_absolute_dispersion,"Exact descriptive mean, median and unscaled absolute deviations of supplied abstract rational data, no inference or decision.",obj({"values":array({"type":"string","maxLength":26},1,128)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -744,7 +748,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"66.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"67.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
