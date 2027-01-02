@@ -1,0 +1,26 @@
+{
+  "expected": {
+    "resolved": 4,
+    "terminal_projection_same": true,
+    "changed_child": 2,
+    "before_bridge_index": 1,
+    "after_bridge_index": 0,
+    "before_degree_histogram": {
+      "2": 2
+    },
+    "after_degree_histogram": {
+      "1": 1,
+      "3": 1
+    },
+    "before_contract_satisfied": 2,
+    "after_contract_satisfied": 0,
+    "ancestry_added": [
+      "bridge-false"
+    ],
+    "ancestry_removed": [
+      "bridge-zero"
+    ],
+    "wrong_impact_pin_exit": 2
+  },
+  "falsifier": "Same terminal per-child resolution must not imply identical route or intermediate degree contract. Actual typed False/0 route substitution changes one bridge association, independent typed counts 2+2\u21923+1, same terminal projection. Actual declared row-level lineage changes only selected bridge ancestor for changed child. No inferred identity, payload mutation or actual graph execution."
+}
