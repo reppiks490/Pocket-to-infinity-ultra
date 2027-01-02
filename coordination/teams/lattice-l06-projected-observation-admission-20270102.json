@@ -1,0 +1,114 @@
+{
+  "schema": "pocket.lattice.source_admission_closure.v1",
+  "scope": "Minimal source-only runtime closure for review; no integration approval, source publication beyond existing exact locators, or deployment.",
+  "origin_pr": 124,
+  "product_commit": "babcd44455496ad68d40bc09c2c525dbd5973018",
+  "product_tree": "984791d79d88a119e239418db8aa8a2d7e9f38d5",
+  "recorded_remote_replay_comment": 8305764881,
+  "main_commit": "7946e3495179fc5666eb095eea051de89458fe30",
+  "main_tree": "24ccea7a89a167e37ec8bc1595f4adfb32d58cb1",
+  "board_parent": "bb6a3a6a7da9f62661bb9f6c7a46ac168523f3d5",
+  "runtime_paths": [
+    {
+      "path": "portable_pepe/native_data/typed_unpivot.py",
+      "commit": "4c6fcdd5867d35e869230dc8c26f07595895e2a2",
+      "sha": "09607deb5f1f56e176f03991f4aa8ae558e708fb",
+      "size": 2546,
+      "sha256": "2474fa72fefb9bf92cfcb0b85aa97238073f4176ab346010c5a02d7d9313e1a0",
+      "canonical_blob": "09607deb5f1f56e176f03991f4aa8ae558e708fb",
+      "exact_alternate_paths": []
+    },
+    {
+      "path": "portable_lattice/l06/missingness.py",
+      "commit": "2bf38288a9a94bd79df134acbe3b27c138b5d58a",
+      "sha": "5480f583f5a1188ffa47b9cbc346a259677da936",
+      "size": 6459,
+      "sha256": "ab767b1a0ea1605628f94c576a640d07e498dcffb30c07e2f020a4b934b936a7",
+      "canonical_blob": null,
+      "exact_alternate_paths": []
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/admit.py",
+      "commit": "babcd44455496ad68d40bc09c2c525dbd5973018",
+      "sha": "1c12fa11c901a8d97b0430616639594b77d0773f",
+      "size": 3954,
+      "sha256": "fb44f1ece74801e183672da8b457a85482b06134c58170bc99024ad767a672d2",
+      "canonical_blob": null,
+      "exact_alternate_paths": []
+    }
+  ],
+  "distinct_runtime_files": 3,
+  "total_runtime_bytes": 12959,
+  "canonical_exact_count": 1,
+  "additive_source_paths": [
+    {
+      "path": "portable_lattice/l06/projected-observation/PACKAGE_INDEX.json",
+      "blob": "faeed6b9cc2a1cd75e2f54af68c28cdb17bea2ab"
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/PLAN.md",
+      "blob": "26a4b7f7d4037e141a657389a0220ac1bbfdca9f"
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/README.md",
+      "blob": "83fede26a09050f009d45268321c9ad41a44849c"
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/SHA256SUMS",
+      "blob": "95752f7ecbc744ee738d2b5bf584bd3637f98f35"
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/SOURCE_PINS.json",
+      "blob": "b0fe76726415210eaacc4d9daebf5aadce775e05"
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/admit.py",
+      "blob": "1c12fa11c901a8d97b0430616639594b77d0773f"
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/empty.expected.json",
+      "blob": "ac197a7a3d8f6bd4e8fece9c71d3209377e3bbb1"
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/empty.json",
+      "blob": "9ec5cf1dbadeb25ab79cd8b68914cef0e5ead6c5"
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/mixed.expected.json",
+      "blob": "4983a445238357bcd3ef48eb9421c2c886ac780f"
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/mixed.json",
+      "blob": "e9183d88aa42972a731afdfb1ac4f5a689a949d6"
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/selected.expected.json",
+      "blob": "df5e8e4bcfeb51ccc37ef902815fb2f194b1836d"
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/selected.json",
+      "blob": "71c876c372e20a84f39449d2c531dc8bdc69d63f"
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/test_admission.py",
+      "blob": "76b825c44095595be6969cc3e5c31a4fa4305069"
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/withheld.expected.json",
+      "blob": "e7923040c260ac435d89d8870515519bcbc92c67"
+    },
+    {
+      "path": "portable_lattice/l06/projected-observation/withheld.json",
+      "blob": "317b155bb0b4575a9d1daf6fbf26b7e3e6c0119d"
+    }
+  ],
+  "verification": {
+    "new_methods": 10,
+    "exact_cli_fixtures": 4,
+    "subset_oracle_controls": 15,
+    "dependency_perturbations": 2,
+    "clean_zip_sha256": "b0470e574149b73d88702d73385f400427ed9980e2c2dc11cc06e7dd76db1f0d",
+    "fresh_remote_replay": true
+  },
+  "limitation": "Native unpivot source already exact in main; own L06 runtime and admission code are branch-source candidates; caller-declared labels not attested, excluded columns unknown, no registry, host or deployment proof."
+}
