@@ -240,3 +240,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v75
 141 fixed local methods. Formal symmetric rational inertia, positive/negative/zero counts and pivot evidence. Original #1589, independent #1594: 384 matrices, 1,920 checks, eight refusals and three tests. All 140 prior descriptors preserved; 75 suites, 1,106 successes and 1,281 expected refusals, 263 tests. No installed host or deployment.
+
+## Native v76
+142 fixed local methods. Typed composite grouping with exact field-presence counts and stable row membership. Original #1593, independent #1598: 385 cases, 11,396 rows, eight refusals and two tests. All 141 prior descriptors preserved; 76 suites, 1,118 successes and 1,297 expected refusals, 265 tests. No installed host or deployment.
