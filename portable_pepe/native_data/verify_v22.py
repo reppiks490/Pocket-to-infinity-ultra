@@ -9,7 +9,7 @@ def call(n,a,m,refused=False):
         assert p.returncode==0,p.stderr;return json.loads(p.stdout)
     qs=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}},{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":n,"arguments":a}}]
     p=subprocess.run(BASE+["mcp"],input="".join(json.dumps(x)+"\n" for x in qs),text=True,capture_output=True,timeout=30,check=True)
-    i,z=map(json.loads,p.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="84.0.0"
+    i,z=map(json.loads,p.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="85.0.0"
     if refused:assert z["error"]["code"]==-32602;return
     return json.loads(z["result"]["content"][0]["text"])
 S="science.paired_ordinary_unit_compare";C="science.paired_unit_coverage"
@@ -39,4 +39,4 @@ for m in ("cli","stdio"):
     for bad in badC:call(C,bad,m,True);neg+=1
     reports.append(got)
 assert reports[0]==reports[1]
-print(json.dumps({"fixed_methods":150,"new_methods":2,"positive_transport_calls":pos,"refusals":neg,"exact_cli_stdio_parity":True,"max_pairs":500,"result_cap_bytes":524288}))
+print(json.dumps({"fixed_methods":151,"new_methods":2,"positive_transport_calls":pos,"refusals":neg,"exact_cli_stdio_parity":True,"max_pairs":500,"result_cap_bytes":524288}))

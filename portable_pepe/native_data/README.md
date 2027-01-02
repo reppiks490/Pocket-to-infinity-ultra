@@ -267,3 +267,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v84
 150 fixed local methods. Exact rational square-free polynomial decomposition. Original #1615, independent #1633: 384 polynomials, 1,380 known components including 483 quadratics; eight refusals and three tests. All 149 prior descriptors preserved; 84 suites, 1,214 successes, 1,427 expected refusals, 287 tests. No installed host or deployment.
+
+## Native v85
+151 fixed local methods. Static monthly civil recurrence preview, explicit skip/clamp. Original #1620, independent #1637: 384 calendars, 638,877 scanned days, 2,962 occurrences, 168 skipped months, eight refusals and three tests. All 150 prior descriptors preserved; 85 suites, 1,226 successes, 1,443 expected refusals, 290 tests. No installed host or deployment.

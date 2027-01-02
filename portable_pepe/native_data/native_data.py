@@ -8,6 +8,7 @@ PINS = {
  "reference_coverage.py": "fe4b1bffc48b4317f174ce2ad15ce3d06c78fa82f38a53670d3ab8987d33ba37",
  "retail_calendar.py": "43df2922e1950827181ba2094c8e5c5740e495c9212f958ec8192c03bc8bdc1a",
  "characteristic_polynomial.py": "65db6759301c2dadca531de4371f7bf665f9bad67281462202faf81a73b80b02",
+ "monthly_recurrence.py": "bd139b6a4f37283400444a83a3f9b4b2046d688f6b31c0d54e788f50518d7ea8",
  "squarefree.py": "abf171f72490f00237eba32c643ba3a916ea8321dce6179a675653cfdb0053e9",
  "typed_unpivot.py": "2474fa72fefb9bf92cfcb0b85aa97238073f4176ab346010c5a02d7d9313e1a0",
  "typed_pivot.py": "8b7a40a5c0c18b32bc425ddae3356fce6348e84eb7372ca7e824516fec013e7a",
@@ -196,6 +197,7 @@ from rational_least_squares import evaluate as rational_least_squares_evaluate
 from typed_pivot import evaluate as typed_pivot_evaluate
 from typed_unpivot import evaluate as typed_unpivot_evaluate
 from squarefree import evaluate as squarefree_evaluate
+from monthly_recurrence import evaluate as monthly_recurrence_evaluate
 from characteristic_polynomial import evaluate as characteristic_polynomial_evaluate
 from retail_calendar import evaluate as retail_calendar_evaluate
 from reference_coverage import evaluate as reference_coverage_evaluate
@@ -220,6 +222,7 @@ def observed_functional_dependency(a):return bounded_coverage_result(functional_
 def abstract_rational_convex_hull(a):return bounded_coverage_result(convex_hull_evaluate(a))
 def literal_typed_row_sort(a):return bounded_coverage_result(typed_row_sort_evaluate(a))
 def abstract_rational_least_squares(a):return bounded_coverage_result(rational_least_squares_evaluate(a))
+def static_monthly_civil_recurrence_preview(a):return bounded_coverage_result(monthly_recurrence_evaluate(a))
 def abstract_rational_polynomial_squarefree(a):return bounded_coverage_result(squarefree_evaluate(a))
 def literal_typed_sparse_unpivot(a):return bounded_coverage_result(typed_unpivot_evaluate(a))
 def literal_typed_sparse_pivot(a):return bounded_coverage_result(typed_pivot_evaluate(a))
@@ -784,6 +787,7 @@ OPS={
  "science.literal_daily_precipitation_spells":(literal_daily_precipitation_spells,"Bounded literal daily precipitation measurements and contiguous wet/dry/missing spells, exact totals; no forecast.",obj({"start":{"type":"string","maxLength":10},"end":{"type":"string","maxLength":10},"threshold_mm":{"type":"string","maxLength":20},"records":array(obj({"date":{"type":"string","maxLength":10},"mm":{"type":["string","null"],"maxLength":20}}),0,366)})),
  "data.literal_typed_sparse_unpivot":(literal_typed_sparse_unpivot,"Restore selected literal row, column and value fields from a supplied sparse pivot; preserve source order and types; no external writes.",obj({"row_axis":array(obj({"state":{"type":"string","enum":["missing","null","value"]},"value":{"type":["null","boolean","integer","string"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991}}),0,64),"column_axis":array(obj({"state":{"type":"string","enum":["missing","null","value"]},"value":{"type":["null","boolean","integer","string"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991}}),0,64),"cells":array(obj({"row":{"type":"integer","minimum":0,"maximum":63},"column":{"type":"integer","minimum":0,"maximum":63},"status":{"type":"string","enum":["unique","collision"]},"observations":array(obj({"source_index":{"type":"integer","minimum":0,"maximum":255},"state":{"type":"string","enum":["missing","null","value"]},"value":{"type":["null","boolean","integer","string"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991}}),1,256)}),0,256),"source_rows":{"type":"integer","minimum":0,"maximum":256},"row_field":{"type":"string","maxLength":128},"column_field":{"type":"string","maxLength":128},"value_field":{"type":"string","maxLength":128}})),
  "math.abstract_rational_polynomial_squarefree":(abstract_rational_polynomial_squarefree,"Exact bounded rational formal polynomial square-free decomposition by repeated multiplicity; not numeric roots or irreducible factorization.",obj({"coefficients_ascending":array({"type":"string","maxLength":20},1,9)})),
+ "calendar.static_monthly_civil_recurrence_preview":(static_monthly_civil_recurrence_preview,"Static monthly civil-date schedule with explicit skip/clamp policy; skipped grid months touched by the window; no calendar writes or alarms.",obj({"anchor":{"type":"string","maxLength":10},"start":{"type":"string","maxLength":10},"end":{"type":"string","maxLength":10},"interval_months":{"type":"integer","minimum":1,"maximum":24},"missing_day_policy":{"type":"string","enum":["skip","clamp"]}})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -816,7 +820,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"84.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"85.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
