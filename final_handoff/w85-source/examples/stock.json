@@ -1,0 +1,63 @@
+{
+  "mode": "plan",
+  "job": {
+    "rows": [
+      {
+        "scenarios": [
+          {
+            "demand": 100,
+            "weight": 2
+          },
+          {
+            "demand": 150,
+            "weight": 5
+          },
+          {
+            "demand": 230,
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "scenarios": [
+          {
+            "demand": 70,
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "scenarios": [
+          {
+            "demand": 100,
+            "weight": 2
+          },
+          {
+            "demand": 150,
+            "weight": 5
+          },
+          {
+            "demand": 230,
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "name": "stock",
+        "tool": "ultra.logistics.newsvendor",
+        "args": {
+          "price": 15,
+          "unit": 7,
+          "salvage": 2,
+          "shortage": 3,
+          "capacity": 190,
+          "scenarios": {
+            "$row": "/scenarios"
+          }
+        }
+      }
+    ]
+  }
+}

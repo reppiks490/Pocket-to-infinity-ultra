@@ -1,0 +1,74 @@
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+import {create} from '../engine.mjs'
+import {fileURLToPath} from 'node:url'
+import {join} from 'node:path'
+import {check,canonical} from '../engine.mjs'
+const root=fileURLToPath(new URL('../',import.meta.url))
+globalThis.fetch=()=>{throw Error('Unexpected network access')}
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
+const packs=process.argv.slice(2).length ? process.argv.slice(2) : readdirSync(join(root,'forge/packs')).filter(f=>f.endsWith('.mjs')).map(f=>f.slice(0,-4))
+const log=[]
+for(const pack of packs){
+ assert.match(pack,/^[a-z][a-z0-9_]+$/)
+ const bytes=readFileSync(join(root,'forge/packs/'+pack+'.mjs'))
+ const {register}=await import('./packs/'+pack+'.mjs')
+ const {call}=create(register,pack)
+ const tools=await call({mode:'list'})
+ const known=new Map(tools.map(t=>[t.id,t]))
+ const covered=new Set()
+ async function run(id,args){
+  assert(known.has(id),'No binding '+id)
+  const plan=await call({mode:'plan',id,args})
+  assert.equal(plan.status,'SHAPE_CHECKED',id+' plan '+plan.detail)
+  assert.equal(plan.attempt_count,0)
+  const r=await call({mode:'execute',id,args})
+  assert.equal(r.status,'EXECUTED',id+' execution '+r.detail)
+  assert.equal(r.validated_output,true,id)
+  check(r.result,known.get(id).output)
+  assert.equal(sha(canonical(args)),r.input_sha256,id+' input')
+  assert.equal(sha(canonical(r.result)),r.result_sha256,id+' result')
+  if(r.result.file){
+   const payload=Buffer.from(r.result.file.base64,'base64')
+   assert.ok(payload.length>0,id+' empty file')
+   assert.equal(sha(payload),r.file_sha256,id)
+   assert.equal(payload.length,r.bytes,id)
+  }
+  return r
+ }
+ async function rejects(id,args,code='REFUSED'){
+  const r=await call({mode:'execute',id,args})
+  assert.equal(r.status,code,id+' should refuse invalid input. '+r.detail)
+  assert.ok(!('result' in r)&&!('result_sha256' in r))
+  return r
+ }
+ const near=(a,b,epsilon=1e-7)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=epsilon*Math.max(1,Math.abs(b)),String(a)+' expected '+String(b))
+ const body=r=>Buffer.from(r.file.base64,'base64')
+ for(const t of tools){
+  const args=await call({mode:'example',id:t.id})
+  await run(t.id,args)
+  await rejects(t.id,null)
+  const extra=await rejects(t.id,{...args,unknownFieldInTest:true})
+  assert.equal(extra.attempt_count,0)
+ }
+ async function test(id,args,expected,bad){
+  const r=await run(id,args)
+  assert.notDeepEqual(args,await call({mode:'example',id}),id+' needs an independent case')
+  if(typeof expected==='function'){
+    const v=await expected(r.result)
+    assert.notEqual(v,false,id+' result predicate')
+  }else assert.deepEqual(r.result,expected,id)
+  if(bad===undefined){const key=known.get(id).input.required[0];assert.ok(key);bad={...args,[key]:null}}
+  const invalid=await rejects(id,bad)
+  covered.add(id)
+  const {result,...receipt}=r
+  log.push({...receipt,independent:true,implementation_sha256:sha(bytes),negative_status:invalid.status})
+  return r.result
+ }
+ const suite=await import('./tests/'+pack+'.mjs')
+ await suite.default({test,run,rejects,near,body,assert,call})
+ assert.deepEqual([...known.keys()].filter(id=>!covered.has(id)),[],'Unverified routes in '+pack)
+ console.log(pack,tools.length,'examples, independent checks, null, unknown-field and negative cases PASS')
+}
+if(process.env.POCKET_CASE_LEDGER)writeFileSync(process.env.POCKET_CASE_LEDGER,JSON.stringify(log,null,2)+'\n')

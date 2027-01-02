@@ -1,0 +1,126 @@
+{
+  "steps": [
+    {
+      "name": "last",
+      "tool": "ultra.validation.rolling",
+      "args": {
+        "values": [
+          20,
+          23,
+          19,
+          22,
+          25,
+          28,
+          24,
+          27,
+          31,
+          30,
+          29,
+          34,
+          28,
+          31,
+          35,
+          33,
+          32,
+          35,
+          40,
+          41
+        ],
+        "initial": 6,
+        "horizon": 1,
+        "gap": 0,
+        "stride": 1,
+        "model": "last"
+      }
+    },
+    {
+      "name": "drift",
+      "tool": "ultra.validation.rolling",
+      "args": {
+        "values": [
+          20,
+          23,
+          19,
+          22,
+          25,
+          28,
+          24,
+          27,
+          31,
+          30,
+          29,
+          34,
+          28,
+          31,
+          35,
+          33,
+          32,
+          35,
+          40,
+          41
+        ],
+        "initial": 6,
+        "horizon": 1,
+        "gap": 0,
+        "stride": 1,
+        "model": "drift"
+      }
+    },
+    {
+      "name": "last_score",
+      "tool": "ultra.validation.point",
+      "args": {
+        "actual": {
+          "$ref": "last",
+          "pointer": "/result/actual"
+        },
+        "predicted": {
+          "$ref": "last",
+          "pointer": "/result/predicted"
+        }
+      }
+    },
+    {
+      "name": "drift_score",
+      "tool": "ultra.validation.point",
+      "args": {
+        "actual": {
+          "$ref": "drift",
+          "pointer": "/result/actual"
+        },
+        "predicted": {
+          "$ref": "drift",
+          "pointer": "/result/predicted"
+        }
+      }
+    },
+    {
+      "name": "compare",
+      "tool": "ultra.validation.paired",
+      "args": {
+        "actual": {
+          "$ref": "last",
+          "pointer": "/result/actual"
+        },
+        "a": {
+          "$ref": "last",
+          "pointer": "/result/predicted"
+        },
+        "b": {
+          "$ref": "drift",
+          "pointer": "/result/predicted"
+        },
+        "lags": 2,
+        "loss": "absolute"
+      },
+      "expect": [
+        {
+          "pointer": "/result/n",
+          "op": "equals",
+          "value": 14
+        }
+      ]
+    }
+  ],
+  "timeoutMs": 30000
+}
