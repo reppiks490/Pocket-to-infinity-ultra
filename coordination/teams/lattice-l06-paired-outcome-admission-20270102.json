@@ -1,0 +1,319 @@
+{
+  "board_branch": "model/lattice/coordination-20261231-refresh",
+  "board_checks": 0,
+  "board_head": "2e08adca5bc936e2ccdd5518327aad0504844ecd",
+  "canonical_comparison": [
+    {
+      "blob": "5480f583f5a1188ffa47b9cbc346a259677da936",
+      "canonical": null,
+      "exact_aliases": [],
+      "path": "portable_lattice/l06/missingness.py"
+    },
+    {
+      "blob": "8656165fdf1dadb0ec93febbdee6c7414e33d269",
+      "canonical": null,
+      "exact_aliases": [],
+      "path": "portable_lattice/l06/observed-frontier/observed_frontier.py"
+    },
+    {
+      "blob": "ea6676ba8eb5b22f24c238e1592d138e0fee7706",
+      "canonical": null,
+      "exact_aliases": [],
+      "path": "portable_lattice/l06/paired-outcome-denominators/denominators.py"
+    }
+  ],
+  "exact_tree_checks": [
+    {
+      "blob": "5480f583f5a1188ffa47b9cbc346a259677da936",
+      "bytes": 6459,
+      "path": "portable_lattice/l06/missingness.py"
+    },
+    {
+      "blob": "8656165fdf1dadb0ec93febbdee6c7414e33d269",
+      "bytes": 8842,
+      "path": "portable_lattice/l06/observed-frontier/observed_frontier.py"
+    },
+    {
+      "blob": "ea6676ba8eb5b22f24c238e1592d138e0fee7706",
+      "bytes": 9840,
+      "path": "portable_lattice/l06/paired-outcome-denominators/denominators.py"
+    },
+    {
+      "blob": "db7b645fc02e96255430aa8c78886ea1f21dc716",
+      "bytes": 1060,
+      "path": "portable_lattice/l06/paired-outcome-denominators/example-common.json"
+    },
+    {
+      "blob": "e70709f854d36187a76ae362a60d649f1f3a9fca",
+      "bytes": 1890,
+      "path": "portable_lattice/l06/paired-outcome-denominators/example-common.expected.json"
+    },
+    {
+      "blob": "33ee51fae62c0aef6df9da523faa505715d8c8f4",
+      "bytes": 933,
+      "path": "portable_lattice/l06/paired-outcome-denominators/example-disjoint.json"
+    },
+    {
+      "blob": "24b037e6f7ead39a52b04c0d83051d1064c9960b",
+      "bytes": 1896,
+      "path": "portable_lattice/l06/paired-outcome-denominators/example-disjoint.expected.json"
+    }
+  ],
+  "literal_requests": {
+    "analyses": [
+      {
+        "analysis_id": "left",
+        "optional_columns": [
+          "a"
+        ],
+        "outcome_column": "left_y"
+      },
+      {
+        "analysis_id": "right",
+        "optional_columns": [
+          "b"
+        ],
+        "outcome_column": "right_y"
+      }
+    ],
+    "first": {
+      "candidates": [
+        {
+          "column": "a",
+          "cost": 1
+        },
+        {
+          "column": "b",
+          "cost": 0
+        }
+      ],
+      "required_columns": [
+        "left_y",
+        "right_y"
+      ],
+      "strata": [
+        {
+          "minimum_complete": 0,
+          "rows": [
+            {
+              "a": 0,
+              "b": false,
+              "left_y": true,
+              "right_y": false
+            },
+            {
+              "a": "",
+              "left_y": false,
+              "right_y": false
+            },
+            {
+              "b": 1,
+              "left_y": false,
+              "right_y": true
+            }
+          ],
+          "stratum_id": "s"
+        }
+      ]
+    },
+    "second": {
+      "candidates": [
+        {
+          "column": "a",
+          "cost": 1
+        },
+        {
+          "column": "b",
+          "cost": 0
+        }
+      ],
+      "required_columns": [
+        "left_y",
+        "right_y"
+      ],
+      "strata": [
+        {
+          "minimum_complete": 0,
+          "rows": [
+            {
+              "a": 0,
+              "b": false,
+              "left_y": false,
+              "right_y": true
+            },
+            {
+              "a": "",
+              "left_y": true,
+              "right_y": true
+            },
+            {
+              "b": 1,
+              "left_y": true,
+              "right_y": false
+            }
+          ],
+          "stratum_id": "s"
+        }
+      ]
+    }
+  },
+  "local_replay_zip": {
+    "bytes": 17697,
+    "members": 12,
+    "not_published": true,
+    "sha256": "25dec447fa07735e36ca5bfec4e8068c8facd9caf3f9eaf69affcf9accb64349"
+  },
+  "main_commit": "2ca5d7166d431a9c98b58072252169e7f341020e",
+  "main_tree": "454a84e4cb9f44439203185ed22b5ff7ba3f2074",
+  "new_functional_credit": 0,
+  "origin_commit": "110f0e00ba5c72dfa6482bbbb9eb5c9c4fddbd32",
+  "origin_tree": "585c4c995a97b9f0aa003b4169f4273a34dbc2eb",
+  "pins": [
+    {
+      "blob": "5480f583f5a1188ffa47b9cbc346a259677da936",
+      "bytes": 6459,
+      "path": "portable_lattice/l06/missingness.py",
+      "ref": "110f0e00ba5c72dfa6482bbbb9eb5c9c4fddbd32",
+      "sha256": "ab767b1a0ea1605628f94c576a640d07e498dcffb30c07e2f020a4b934b936a7"
+    },
+    {
+      "blob": "8656165fdf1dadb0ec93febbdee6c7414e33d269",
+      "bytes": 8842,
+      "path": "portable_lattice/l06/observed-frontier/observed_frontier.py",
+      "ref": "110f0e00ba5c72dfa6482bbbb9eb5c9c4fddbd32",
+      "sha256": "dcbe2e69008415d6f51a960e7ff0dad069be6f469476d25d0ecb1aad717a68ce"
+    },
+    {
+      "blob": "ea6676ba8eb5b22f24c238e1592d138e0fee7706",
+      "bytes": 9840,
+      "path": "portable_lattice/l06/paired-outcome-denominators/denominators.py",
+      "ref": "110f0e00ba5c72dfa6482bbbb9eb5c9c4fddbd32",
+      "sha256": "24214f5ad3ade0d9e2bb47b94821972c8a998bc5e1c07af6722f44a6812c2497"
+    },
+    {
+      "blob": "db7b645fc02e96255430aa8c78886ea1f21dc716",
+      "bytes": 1060,
+      "path": "portable_lattice/l06/paired-outcome-denominators/example-common.json",
+      "ref": "110f0e00ba5c72dfa6482bbbb9eb5c9c4fddbd32",
+      "sha256": "0b062a29f16cf62e994af3aeef396594d0d0baf14aaf634a110e74905780469d"
+    },
+    {
+      "blob": "e70709f854d36187a76ae362a60d649f1f3a9fca",
+      "bytes": 1890,
+      "path": "portable_lattice/l06/paired-outcome-denominators/example-common.expected.json",
+      "ref": "110f0e00ba5c72dfa6482bbbb9eb5c9c4fddbd32",
+      "sha256": "4cebb8373abc9b2f1314ca378acdf720e8121bfa4b252b3d31bec8bfcce5623d"
+    },
+    {
+      "blob": "33ee51fae62c0aef6df9da523faa505715d8c8f4",
+      "bytes": 933,
+      "path": "portable_lattice/l06/paired-outcome-denominators/example-disjoint.json",
+      "ref": "110f0e00ba5c72dfa6482bbbb9eb5c9c4fddbd32",
+      "sha256": "7990b46c26a565fc6f89c36215483c730c6ac7f8518fb2c61510ed4632dbdcad"
+    },
+    {
+      "blob": "24b037e6f7ead39a52b04c0d83051d1064c9960b",
+      "bytes": 1896,
+      "path": "portable_lattice/l06/paired-outcome-denominators/example-disjoint.expected.json",
+      "ref": "110f0e00ba5c72dfa6482bbbb9eb5c9c4fddbd32",
+      "sha256": "fbf29be47a98346345eaf608ffb3ad9f8b03299161d791bf0cc2da6b84ade8c1"
+    }
+  ],
+  "preregistration": {
+    "expected": {
+      "distinct_full_snapshot_digests": true,
+      "first_common_difference": "-1",
+      "frontier_receipts_byte_identical": true,
+      "membership": {
+        "both": 1,
+        "left_only": 1,
+        "neither": 0,
+        "right_only": 1
+      },
+      "own_difference": "0",
+      "own_left": "1/2",
+      "own_right": "1/2",
+      "second_common_difference": "1",
+      "wrong_frontier_pin_exit": 2,
+      "wrong_frontier_pin_stdout_bytes": 0
+    },
+    "falsifier": "Actual upstream A SHA can be byte-identical for distinct outcome data because A measures presence, not values. H recomputes actual values and binds full snapshot separately; not a source-authentication claim.",
+    "oracle": "Explicit same-snapshot membership intersections over rows satisfying both required Boolean outcomes plus each independently nominated field. Flip all Boolean outcomes; absence/null pattern and own rates preserved, common comparison reverses. Direct Fraction counts independent of frontier receipt.",
+    "purpose": "Exact three-file paired outcome denominator source-only admission; presence-only A receipt cannot bind actual Boolean outcomes."
+  },
+  "receipt": {
+    "controls": {
+      "first": {
+        "actual_common_difference": "-1",
+        "actual_denominator_stdout_sha256": "4cebb8373abc9b2f1314ca378acdf720e8121bfa4b252b3d31bec8bfcce5623d",
+        "actual_membership": {
+          "both": 1,
+          "left_only": 1,
+          "neither": 0,
+          "right_only": 1
+        },
+        "actual_own_difference": "0",
+        "common_direction": "left_higher",
+        "frontier_stdout_sha256": "108e2e0bf4d0e6684a1011d16c25cfd9f0b90b0e122ab7355ac92eb53b4b2984",
+        "independent_common_rates": [
+          "1",
+          "0"
+        ],
+        "independent_own_rates": [
+          "1/2",
+          "1/2"
+        ],
+        "snapshot_sha256": "0d1bfcbb6f5dbcceb6501c14ef3fc6e643f75b5994377040c5cebe227959c0e3"
+      },
+      "second": {
+        "actual_common_difference": "1",
+        "actual_denominator_stdout_sha256": "2a9c8b8ec06626db4abe30e26e1e2a8e2253d9f17d990c20bf5d763b3c02a7cc",
+        "actual_membership": {
+          "both": 1,
+          "left_only": 1,
+          "neither": 0,
+          "right_only": 1
+        },
+        "actual_own_difference": "0",
+        "common_direction": "right_higher",
+        "frontier_stdout_sha256": "108e2e0bf4d0e6684a1011d16c25cfd9f0b90b0e122ab7355ac92eb53b4b2984",
+        "independent_common_rates": [
+          "0",
+          "1"
+        ],
+        "independent_own_rates": [
+          "1/2",
+          "1/2"
+        ],
+        "snapshot_sha256": "391baf4259c10b03b6c447cd71dd6b87d6ae27a9b1694180bae7ab700624104a"
+      }
+    },
+    "different_actual_full_snapshot_digests": true,
+    "new_functional_credit": 0,
+    "original_exact_clis": {
+      "common": {
+        "input_sha256": "0b062a29f16cf62e994af3aeef396594d0d0baf14aaf634a110e74905780469d",
+        "stdout_bytes": 1890,
+        "stdout_sha256": "4cebb8373abc9b2f1314ca378acdf720e8121bfa4b252b3d31bec8bfcce5623d"
+      },
+      "disjoint": {
+        "input_sha256": "7990b46c26a565fc6f89c36215483c730c6ac7f8518fb2c61510ed4632dbdcad",
+        "stdout_bytes": 1896,
+        "stdout_sha256": "fbf29be47a98346345eaf608ffb3ad9f8b03299161d791bf0cc2da6b84ade8c1"
+      }
+    },
+    "pre_post_source_exact": true,
+    "same_actual_frontier_receipt": true,
+    "wrong_frontier_pin": {
+      "exit": 2,
+      "stderr": "{\"error\":\"INVALID_OUTCOME_DENOMINATORS\"}\n",
+      "stdout_bytes": 0
+    }
+  },
+  "reproduction": "Fetch three exact runtime paths and two original fixture pairs at pinned origin. Run fixed H CLI python -I -B portable_lattice/l06/paired-outcome-denominators/denominators.py on original fixtures in isolated root. For each literal frontier request run exact A via fixed CLI, compare actual stdout SHA; pass that hash and unchanged request with literal analysis nominations to H; direct raw same-row set/Fraction oracle. Actual A stdout identical under all outcome flips; own rates1/2 each, common sign -1\u2192+1, exact full H snapshot digest changes. Wrong A pin refuses exit2/no stdout. No new product method/fixture credit.",
+  "runtime_bytes": 25141,
+  "runtime_paths": 3,
+  "schema": "lattice.l06.three-file-paired-outcome-admission.v1",
+  "scope": "Exact source-only synthetic same-snapshot own/common denominators. A presence receipt does not bind actual Boolean values. No inferred population, pooling, causal comparison, selection or deployment.",
+  "verification_script_sha256": "d5155796bee74d03f237f627e5954d9bcca9bc438f61bd764619777ba80629a3"
+}
