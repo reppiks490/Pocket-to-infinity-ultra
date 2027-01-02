@@ -9,7 +9,7 @@ def call(a,m,bad=False):
   assert r.returncode==0,r.stderr;return json.loads(r.stdout)
  q=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}},{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":name,"arguments":a}}]
  r=subprocess.run(base+["mcp"],input="".join(json.dumps(x)+"\n" for x in q),capture_output=True,text=True,timeout=30,check=True)
- i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="84.0.0"
+ i,z=map(json.loads,r.stdout.splitlines());assert i["result"]["serverInfo"]["version"]=="85.0.0"
  if bad:assert z["error"]["code"]==-32602;return
  return json.loads(z["result"]["content"][0]["text"])
 
@@ -26,4 +26,4 @@ for mode in ("cli","stdio"):
  for args in bad:call(args,mode,True);neg+=1
  outs.append(out)
 assert outs[0]==outs[1]
-print(json.dumps(dict(fixed_methods=150,new_methods=1,positive_transport_calls=pos,refusals=neg,exact_cli_stdio_parity=True,encoded_result_cap=524288)))
+print(json.dumps(dict(fixed_methods=151,new_methods=1,positive_transport_calls=pos,refusals=neg,exact_cli_stdio_parity=True,encoded_result_cap=524288)))
