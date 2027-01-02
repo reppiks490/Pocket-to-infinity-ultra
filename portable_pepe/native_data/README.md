@@ -225,3 +225,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v70
 136 fixed local methods. Observed typed within-table dependency audit preserving explicit null, missing, boolean, integer and Unicode distinctions. Original #1571, independent #1574; 323 reviewed cases, 2,261 checks, eight refusals, three source tests. All 135 prior descriptors preserved; 70 suites, 1,046 successes, 1,201 refusals, 252 tests. No inferred dependency, external action, installed host or deployment.
+
+## Native v71
+137 fixed local methods. Exact bounded abstract rational convex hull, dimension and area; original #1573, independent #1577. 303 independent cases, 1,515 checks, eight refusals, two source tests. All 136 prior descriptors preserved; 71 suites, 1,058 successes, 1,217 refusals, 254 source tests. No installed host activation or deployment.
