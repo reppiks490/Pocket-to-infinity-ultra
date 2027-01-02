@@ -207,3 +207,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v64
 130 fixed local methods. Adds static civil Gregorian date recurrence preview with bounded weekly pattern, explicit inclusion/exclusion and editable CSV. Original #1383 and independent review #1481; pure source derivative removes standalone CLI and unused sys/json. All 129 prior descriptors identical; 64 transport suites, 972 successes, 1,103 expected refusals, 235 source tests. 260 independent ordinal cases, 32,980 checks. Five older verifier display counts corrected and rerun; no changed workload. No live calendar, alarms, automatic dispatch, external providers, host activation or public deployment.
+
+## Native v65
+131 fixed local methods. Adds reversible literal typed rectangular grid/coordinate interchange with explicit dimensions, complete positional records and preservation of null, false, zero and literal Unicode. Original #1384 and independent review #1496. Pure source derivative removes standalone CLI and unused imports. All 130 previous descriptors identical; all 65 suite discovery totals agree, 984 successes, 1,121 expected refusals, 237 source tests. Independent 135 grids, 130,191 cells and 521,439 exact checks. Native encoded-result cap 512 KiB, no formula execution, external files, host activation or public deployment.
