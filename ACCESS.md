@@ -1,10 +1,10 @@
 # ACCESS — Pocket entirety archive
 
-Updated 2027-01-02T02:24:32.995976+00:00  Snapshot entirety-20261231T010528Z, 18 segments, supersedes Dec29/full-delta/fresh-delta (expired/superseded).
+Updated 2027-01-02T02:35:45.825410+00:00  Snapshot entirety-20261231T010528Z, 18 segments, supersedes Dec29/full-delta/fresh-delta (expired/superseded).
 Links expire ~48h, anyone with link can download. T-001: move to GitHub Releases before expiry; Muse connector cannot create releases.
 Cycle rule: delete local chunk/download bytes ONLY after segment fully linked here + hash below; never sole copy.
 
-Built chunks linked: 319/1030. Segments complete-linked: [0, 1, 5, 6]. Built: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]. Pending build: [16, 17].
+Built chunks linked: 319/1146. Segments complete-linked: [0, 1, 5, 6]. Built: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]. Pending build: [].
 
 ## Segment 0: 59/59 chunks linked
 Whole sha256 `90d281ed0834d65c4e115a66ebff9d305a16c3f3b00ad29537d80f751139656b` compressed 3074775623 zstd OK
@@ -388,3 +388,9 @@ Whole sha256 `f24c0c640e10e4f6c42538db107a28809afd55f47acf78254019831e5be94ef8` 
 
 ## Segment 15: 0/69 chunks linked
 Whole sha256 `15747f7dd4887a06e415a6f80ba67a3c112a1a90435722b57431f84a407fca99` compressed 3596652775 zstd OK
+
+## Segment 16: 0/65 chunks linked
+Whole sha256 `bffd0d5994e45bd8132603b6c4fc8232825f0c704aeaf75ab8f7c2cbe138bda4` compressed 3396067786 zstd OK
+
+## Segment 17: 0/51 chunks linked
+Whole sha256 `070704dd5cf801cbe0241e0589eb34cfdb283e4b81ba8250e1473325860a00cf` compressed 2653950004 zstd OK
