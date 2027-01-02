@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_crossing_two_common_vectors (__main__.Common.test_crossing_two_common_vectors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "portable_lattice/l08/common-mass/test_common.py", line 66, in test_crossing_two_common_vectors
+    x=self.check(sample());self.assertEqual(x['common_feasible_vector_count'],2);self.assertEqual(x['versions']['before']['feasible_vector_count'],4)
+      ^^^^^^^^^^^^^^^^^^^^
+  File "portable_lattice/l08/common-mass/test_common.py", line 50, in check
+    x=run(CLI,q);self.assertEqual((x.returncode,x.stderr),(0,b''),x.stderr);self.assertTrue(x.stdout,'missing simultaneous mass receipt')
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'' is not true : missing simultaneous mass receipt
+
+----------------------------------------------------------------------
+Ran 1 test in 0.223s
+
+FAILED (failures=1)

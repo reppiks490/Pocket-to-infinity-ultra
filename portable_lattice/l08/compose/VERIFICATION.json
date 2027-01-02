@@ -1,0 +1,55 @@
+{
+  "base_sha": "b5a2ec877391b710e84a3487b6f91e3673b2d107",
+  "claim": "https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8244695900",
+  "commands": [
+    {
+      "command": "python3 -B -m unittest -v portable_lattice.l08.compose.test_crosswalk_compose",
+      "exit_code": 1,
+      "observed": "ModuleNotFoundError: No module named portable_lattice.l08.compose.crosswalk_compose",
+      "phase": "red"
+    },
+    {
+      "command": "python3 -B -m unittest -v portable_lattice.l08.compose.test_crosswalk_compose",
+      "exit_code": 0,
+      "phase": "green",
+      "tests": 15,
+      "transcript": "test-transcript.txt"
+    },
+    {
+      "command": "python3 -B -m portable_lattice.l08.compose.crosswalk_compose < portable_lattice/l08/compose/example.json > portable_lattice/l08/compose/example.expected.json",
+      "exit_code": 0
+    }
+  ],
+  "example_category_reductions": {
+    "a_to_b": 2,
+    "a_to_c": 3,
+    "b_to_c": 1
+  },
+  "example_counts": {
+    "a_categories": 4,
+    "b_categories": 2,
+    "c_categories": 1,
+    "final_mappings": 4,
+    "witnesses": 4
+  },
+  "example_output": {
+    "path": "portable_lattice/l08/compose/example.expected.json",
+    "sha256": "1cb1d2ff9334d4c94d84913bf45ac5690014a4e7f2b8fdb0c83888464ab56577",
+    "size": 3145
+  },
+  "independent_exhaustive_small_composition_cases": 22,
+  "limitations": [
+    "declared category mappings only",
+    "no entity identity or external source completeness",
+    "no registry/deployment"
+  ],
+  "manifest": {
+    "path": "portable_lattice/l08/compose/MANIFEST.json",
+    "sha256": "91437a08098be2c3e1340cb7c5b92fc449209ed8393448052509cbda48383215",
+    "size": 1688
+  },
+  "mission": "L08-B",
+  "python": "3.12.16",
+  "schema": "pocket.lattice.verification.v1",
+  "scope": "standalone two selected typed crosswalk stages, exact reviewed L08 audit"
+}

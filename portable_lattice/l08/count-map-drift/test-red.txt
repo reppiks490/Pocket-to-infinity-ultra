@@ -1,0 +1,30 @@
+F
+======================================================================
+FAIL: test_endpoint_cancel (test_drift.Test.test_endpoint_cancel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-source-root>/portable_lattice/l08/count-map-drift/test_drift.py", line 33, in test_endpoint_cancel
+    r=self.check(['hidden-source-A','hidden-source-B'],['hidden-target-X','hidden-target-Y'],[0,1],[1,0],[1,0],[0,1]);self.assertEqual([x['net_endpoint_change'] for x in r['targets']],[0,0]);self.assertEqual([x['interaction'] for x in r['targets']],[2,-2])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-source-root>/portable_lattice/l08/count-map-drift/test_drift.py", line 31, in check
+    q=make(src,dst,m0,m1,c0,c1);r=self.good(q);self.assertEqual(r['targets'],oracle(dst,m0,m1,c0,c1));return r
+                                  ^^^^^^^^^^^^
+  File "<isolated-source-root>/portable_lattice/l08/count-map-drift/test_drift.py", line 27, in good
+    p=call(CLI,q);self.assertEqual((p.returncode,p.stderr),(0,b''));self.assertNotIn(b'hidden-target',p.stdout);self.assertNotIn(b'hidden-source',p.stdout);return json.loads(p.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"<interpreter>[212 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'<interpreter>: ca'
+-  b"n't open file '<isolated-source-root>/portable_lattice/l08/count-map-drift/count_map_drift.py': [Errno 2] No s"
+-  b'uch file or directory\n')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.098s
+
+FAILED (failures=1)
