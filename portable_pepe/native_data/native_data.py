@@ -162,6 +162,7 @@ from linear_contrast import evaluate as linear_contrast_evaluate
 from sparse_run_length import sparse as sparse_rational_runs_evaluate
 from decimal_representation import evaluate as decimal_representation_evaluate
 from pair_tolerance import evaluate as pair_tolerance_evaluate
+from contingency import evaluate as count_table_reference_evaluate
 from rank_agreement import evaluate as rank_agreement_evaluate
 from table_window import evaluate as table_window_evaluate
 from recurrence import evaluate as recurrence_evaluate
@@ -172,6 +173,7 @@ from sparse_labels import evaluate as sparse_labels_evaluate
 from compatibility import evaluate as compatibility_evaluate
 from preimage import evaluate as preimage_evaluate
 def abstract_interval_sum(a):return bounded_coverage_result(interval_sum_evaluate(a))
+def abstract_count_table_reference(a):return bounded_coverage_result(count_table_reference_evaluate(a))
 def abstract_reference_pair_tolerance(a):return bounded_coverage_result(pair_tolerance_evaluate(a))
 def abstract_decimal_representability(a):return bounded_coverage_result(decimal_representation_evaluate(a))
 def abstract_sparse_rational_runs(a):
@@ -696,6 +698,7 @@ OPS={
  "math.abstract_sparse_rational_runs":(abstract_sparse_rational_runs,"Exact contiguous runs and known adjacent transitions in supplied ordered rational observations; missing states stay unknown; no inference or prediction.",obj({"positions":array({"type":"object","properties":{"value":{"type":["string","integer","boolean","null"],"maxLength":64,"minimum":-9007199254740991,"maximum":9007199254740991}},"additionalProperties":False},1,256)})),
  "math.abstract_decimal_representability":(abstract_decimal_representability,"Exact finite decimal representability of supplied abstract rational strings with minimal scale and declared place fit; repeating values remain unavailable; no inferred precision.",obj({"values":array({"type":"string","maxLength":26},1,128),"places":{"type":"integer","minimum":0,"maximum":40}})),
  "math.abstract_reference_pair_tolerance":(abstract_reference_pair_tolerance,"Exact descriptive directional tolerance for supplied abstract reference and candidate rational strings; no inferred tolerance, units or consequential decisions.",obj({"pairs":array(obj({"reference":{"type":"string","maxLength":26},"candidate":{"type":"string","maxLength":26}}),1,128),"absolute":{"type":"string","maxLength":26},"relative":{"type":"string","maxLength":26}})),
+ "math.abstract_count_table_reference":(abstract_count_table_reference,"Exact descriptive product-of-margins reference for bounded abstract integer tables; residuals and descriptive contributions only, no significance or inference.",obj({"counts":array(array({"type":"integer","minimum":0,"maximum":999999999999},2,16),2,16)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -728,7 +731,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"61.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"62.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
