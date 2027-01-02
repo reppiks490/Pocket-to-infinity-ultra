@@ -27,6 +27,7 @@ def evaluate(a):
    else:
     tl,th,_=data[target]
     if lo is None or tl is None:status="unknown_interval"
+    elif source==target:status="not_later_for_all"
     elif th<=lo:status="not_later_for_all"
     elif tl>hi:status="later_for_all"
     else:status="ambiguous"
