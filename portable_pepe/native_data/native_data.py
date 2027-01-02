@@ -8,6 +8,7 @@ PINS = {
  "reference_coverage.py": "fe4b1bffc48b4317f174ce2ad15ce3d06c78fa82f38a53670d3ab8987d33ba37",
  "retail_calendar.py": "43df2922e1950827181ba2094c8e5c5740e495c9212f958ec8192c03bc8bdc1a",
  "characteristic_polynomial.py": "65db6759301c2dadca531de4371f7bf665f9bad67281462202faf81a73b80b02",
+ "typed_unpivot.py": "2474fa72fefb9bf92cfcb0b85aa97238073f4176ab346010c5a02d7d9313e1a0",
  "typed_pivot.py": "8b7a40a5c0c18b32bc425ddae3356fce6348e84eb7372ca7e824516fec013e7a",
  "rational_least_squares.py": "75aeaf1a6835e6e48ad15b2ec095bbdb5ef9ae1ed931bbf15e90e77e77f249c7",
  "typed_group.py": "76c0f6a335e77568a4852ce3b1cfc16fab3796cbdb5138e8acef74e9cb85040f",
@@ -192,6 +193,7 @@ from convex_hull import evaluate as convex_hull_evaluate
 from typed_row_sort import evaluate as typed_row_sort_evaluate
 from rational_least_squares import evaluate as rational_least_squares_evaluate
 from typed_pivot import evaluate as typed_pivot_evaluate
+from typed_unpivot import evaluate as typed_unpivot_evaluate
 from characteristic_polynomial import evaluate as characteristic_polynomial_evaluate
 from retail_calendar import evaluate as retail_calendar_evaluate
 from reference_coverage import evaluate as reference_coverage_evaluate
@@ -216,6 +218,7 @@ def observed_functional_dependency(a):return bounded_coverage_result(functional_
 def abstract_rational_convex_hull(a):return bounded_coverage_result(convex_hull_evaluate(a))
 def literal_typed_row_sort(a):return bounded_coverage_result(typed_row_sort_evaluate(a))
 def abstract_rational_least_squares(a):return bounded_coverage_result(rational_least_squares_evaluate(a))
+def literal_typed_sparse_unpivot(a):return bounded_coverage_result(typed_unpivot_evaluate(a))
 def literal_typed_sparse_pivot(a):return bounded_coverage_result(typed_pivot_evaluate(a))
 def abstract_rational_characteristic_polynomial(a):return bounded_coverage_result(characteristic_polynomial_evaluate(a))
 def explicit_445_reporting_preview(a):return bounded_coverage_result(retail_calendar_evaluate(a))
@@ -776,6 +779,7 @@ OPS={
  "calendar.explicit_445_reporting_preview":(explicit_445_reporting_preview,"Explicit bounded 4-4-5 reporting calendar and day mappings, 52 or 53 weeks; no inferred company calendar or external write.",obj({"year_start":{"type":"string","maxLength":10},"weeks":{"type":"integer","minimum":52,"maximum":53},"dates":array({"type":"string","maxLength":10},0,366)})),
  "research.literal_bibliography_reference_coverage":(literal_bibliography_reference_coverage,"Bounded literal supplied bibliography reference coverage, missing identifiers and cycle membership; no external fetching or authority claim.",obj({"records":array(obj({"id":{"type":"string","maxLength":128},"references":array({"type":"string","maxLength":128},0,64)}),0,128),"roots":array({"type":"string","maxLength":128},1,16)})),
  "science.literal_daily_precipitation_spells":(literal_daily_precipitation_spells,"Bounded literal daily precipitation measurements and contiguous wet/dry/missing spells, exact totals; no forecast.",obj({"start":{"type":"string","maxLength":10},"end":{"type":"string","maxLength":10},"threshold_mm":{"type":"string","maxLength":20},"records":array(obj({"date":{"type":"string","maxLength":10},"mm":{"type":["string","null"],"maxLength":20}}),0,366)})),
+ "data.literal_typed_sparse_unpivot":(literal_typed_sparse_unpivot,"Restore selected literal row, column and value fields from a supplied sparse pivot; preserve source order and types; no external writes.",obj({"row_axis":array(obj({"state":{"type":"string","enum":["missing","null","value"]},"value":{"type":["null","boolean","integer","string"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991}}),0,64),"column_axis":array(obj({"state":{"type":"string","enum":["missing","null","value"]},"value":{"type":["null","boolean","integer","string"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991}}),0,64),"cells":array(obj({"row":{"type":"integer","minimum":0,"maximum":63},"column":{"type":"integer","minimum":0,"maximum":63},"status":{"type":"string","enum":["unique","collision"]},"observations":array(obj({"source_index":{"type":"integer","minimum":0,"maximum":255},"state":{"type":"string","enum":["missing","null","value"]},"value":{"type":["null","boolean","integer","string"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991}}),1,256)}),0,256),"source_rows":{"type":"integer","minimum":0,"maximum":256},"row_field":{"type":"string","maxLength":128},"column_field":{"type":"string","maxLength":128},"value_field":{"type":"string","maxLength":128}})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -808,7 +812,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"82.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"83.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":

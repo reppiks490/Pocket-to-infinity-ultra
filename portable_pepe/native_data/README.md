@@ -261,3 +261,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v82
 148 fixed local methods. Literal daily precipitation spells and exact observed totals. Original #1608, independent #1625: 384 calendars, 69,971 days, 43,674 spells, eight refusals and three tests. All 147 prior descriptors preserved; 82 suites, 1,190 successes, 1,393 expected refusals, 282 tests. No installed host or deployment.
+
+## Native v83
+149 fixed local methods. Literal typed sparse unpivot preserves projected row order and exact types. Original #1612, independent #1629: 384 pivots, 50,449 projected rows, 33,524 cells, nine refusals and two source tests. All 148 prior descriptors preserved; 83 suites, 1,202 successes, 1,411 expected refusals, 284 tests. No installed host or deployment.

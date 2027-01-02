@@ -9,7 +9,7 @@ def call(name,args,mode,refused=False):
   return json.loads(r.stdout)
  q=[{'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-11-25'}},{'jsonrpc':'2.0','id':2,'method':'tools/call','params':{'name':name,'arguments':args}}]
  r=subprocess.run(BASE+['mcp'],input=''.join(json.dumps(x)+'\n' for x in q),text=True,capture_output=True,timeout=10,check=True)
- i,z=map(json.loads,r.stdout.splitlines());assert i['result']['serverInfo']['version']=='82.0.0'
+ i,z=map(json.loads,r.stdout.splitlines());assert i['result']['serverInfo']['version']=='83.0.0'
  if refused:assert z['error']['code']==-32602;return
  return json.loads(z['result']['content'][0]['text'])
 def enc(*p):return [[str(x),'1'] for x in p]
@@ -43,4 +43,4 @@ for mode in ('cli','stdio'):
  use('doc.logical_pages_html',{'title':'Original','receipt':receipt},lambda x:x['page_count']==2 and x['line_count']==6 and '&lt;tag&gt;' in x['html'] and hashlib.sha256(x['html'].encode()).hexdigest()==x['html_sha256'],{'title':'Original','receipt':dict(receipt,text='wrong')})
  if reference is not None:assert json.dumps(observed,sort_keys=True)==json.dumps(reference,sort_keys=True)
  reference=observed
-print(json.dumps({'fixed_methods':148,'new_methods':9,'positive_transport_calls':positive,'refusals':negative}))
+print(json.dumps({'fixed_methods':149,'new_methods':9,'positive_transport_calls':positive,'refusals':negative}))
