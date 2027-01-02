@@ -1,0 +1,3 @@
+Twelve direct immutable #148 source ref byte/blob/size/SHA comparisons confirmed. Test-first preregistered cut falsifier red→green. Final exact deterministic ZIP, CRC/byte match and fresh checksums before/after actual test suite and five exact CLI fixtures; final test totals in review handoff. No public claims or writes, no native/main adoption.
+
+R2 test/docs only: initial exact 79,785B SHA256 0e9065df84655a82a692ac1389712f45367299514047d29a17e288eb51956ff6 archive was preserved unchanged after fresh six-method suite (106.703s), five exact CLI fixtures and checksum31 pre/post. R2 adds one max permuted-injection method and missing-pin regression; all production and expected/input fixture bytes unchanged. Seven final methods; exact final replay results in review handoff.

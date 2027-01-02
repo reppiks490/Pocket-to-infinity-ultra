@@ -1,0 +1,20 @@
+# L18-B · Exact closed measurement bounds compatibility audit
+
+Original offline geometric consistency check over supplied closed decimal intervals for exact measurement/window/unit context. No probability model, propagated uncertainty, covariance, confidence, ranking, averaging, true value inference, latest revision selection, unit conversion, provider access, registry, deployment or arbitrary execution. Synthetic values only.
+
+From standalone source ZIP root (Python 3.10+ standard library):
+
+```sh
+python3 -B -m portable_lattice.l18.intervals.bounds_audit < portable_lattice/l18/intervals/example.json
+python3 -B -m unittest -v portable_lattice.l18.intervals.test_bounds_audit
+```
+
+API `bounds_audit.audit(claims)`, CLI exact envelope `{"claims":[...]}`. Claim fields measurement_id, window_start, window_end, unit, source_id, revision_id, lower, upper. Both endpoints plain bounded exact decimal strings under original L18 (± optional sign, 1–32 integer digits, optional 1–32 fractional). Context labels/window exact L18 restrictions including valid UTC second timestamps and strict window start<end. Closed **measurement value** bounds lower≤upper; the context time window is inherited half-open metadata. Endpoint claim arrays (lower and upper separately substituted as L18 value) independently validated by actual pinned L18 audit at zero tolerance; their input/output hashes retained only as validation evidence, not ranking. Floats/nonfinite/scientific notation/numeric JSON values, inverted bounds, malformed/duplicate keys refuse. Max 2,000 rows, 2 MiB CLI input, 16 MiB output; original label and decimal bounds retained. Invalid exit2 with fixed sanitized JSON stderr and no stdout. Valid diagnostic exit0 even when comparison withheld.
+
+Exact context = measurement ID, window start/end and unit; no cross-context comparison. Revision identity = measurement ID, source ID and revision ID. Deduplicate numerical-equivalent repeated intervals only within same identity and context; retain exact occurrence count/extra count. Decimal spellings normalize using pinned L18 semantics (0.10 and 0.1 equivalent). Conflicting same revision identity across context or interval variants preserved globally; all affected groups withheld. Multiple distinct revision claims under one source (even identical bounds with different revisions) are ambiguous and block comparison. One source alone cannot qualify; only ≥2 sources, one unambiguous interval per source and no conflicting revision identities qualify.
+
+For qualified groups intersection is [maximum lower endpoint, minimum upper endpoint], inclusive, when lower≤upper; otherwise null and exact positive gap lower−upper. All tied source IDs attaining both extrema and their exact values returned. Gap zero for qualified intersection, null for withheld. Pairwise counts over distinct source pairs: strict positive-length overlap, touching/singleton overlap if max lower = min upper (including identical singleton intervals), disjoint if max lower exceeds min upper. All three partition total n(n−1)/2; bounded at 1,999,000 pairs. Withheld groups have null intersection, gap, extrema and pair results, explicit blocker codes, normalized source/revision variants and conflict evidence. No claim a common intersection is statistically meaningful or a disjoint interval invalid in the real world.
+
+Exact arithmetic uses fixed precision enough for bounded decimal subtraction, and plain decimal report strings. Fixture includes overlapping, disjoint/touching and withheld ambiguous groups; tests include 100 independent Fraction pairwise/maximum-gap oracle cases, huge decimal gap, exact max 2,000 source pairs, numerical duplicate/conflit, same revision differing context, and actual pinned endpoint audit invocation. CLI request SHA includes exact transport bytes.
+
+Main b5a2ec877391b710e84a3487b6f91e3673b2d107; #148 parent d53fe0614065754cc36cbdc557c87f16997320fd; claim 8244859348. Pinned original L18 source ZIP b56101a5f0fba34775e445df06214a658ec9238d29eb6b8a5ce94cd188fbe647, unchanged reconcile.py d8cf3106af25f4ac0679811b8f1dc6e27e1823c78f5030e81cb1f6d5439886c8 vendored only for standalone replay.

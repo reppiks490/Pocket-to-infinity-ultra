@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_pairwise_not_triple (test_coexistence.Tests.test_pairwise_not_triple)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SOURCE_ROOT>/portable_lattice/l18/named-query-coexistence/test_coexistence.py", line 60, in test_pairwise_not_triple
+    q=fixture();y=run(q);oracle(q,y)
+                  ^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l18/named-query-coexistence/test_coexistence.py", line 27, in run
+    if ok:assert r.returncode==0,r.stderr;return json.loads(r.stdout)
+                 ^^^^^^^^^^^^^^^
+AssertionError: b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '<SOURCE_ROOT>/portable_lattice/l18/named-query-coexistence/coexistence.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.040s
+
+FAILED (failures=1)

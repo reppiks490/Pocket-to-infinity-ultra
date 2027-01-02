@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_stable_max_loses_region (__main__.Test.test_stable_max_loses_region)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l18/group-omission-sensitivity/test_omissions.py", line 47, in test_stable_max_loses_region
+    x=self.check([("A",0,0),("B",0,0),("C",2,2),("D",2,2)],["A"],2)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l18/group-omission-sensitivity/test_omissions.py", line 33, in check
+    r=bind(items,noms,k);q=call(r);self.assertEqual(q.returncode,0,q.stderr);x=json.loads(q.stdout)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"python: can't open file '<extracted-root>/portable_lattice/l18/group-omission-sensitivity/group_omission_sensitivity.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.131s
+
+FAILED (failures=1)

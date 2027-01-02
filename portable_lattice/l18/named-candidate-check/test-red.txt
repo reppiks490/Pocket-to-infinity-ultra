@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_named_not_cardinality (__main__.Tests.test_named_not_cardinality)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-root>/portable_lattice/l18/named-candidate-check/test_candidate.py", line 20, in test_named_not_cardinality
+    a,b=self.ok(make('0')),self.ok(make('1'));self.assertEqual(a['paired_support_count'],b['paired_support_count']);self.assertEqual(a['paired_support_count'],2)
+        ^^^^^^^^^^^^^^^^^^
+  File "<isolated-root>/portable_lattice/l18/named-candidate-check/test_candidate.py", line 16, in ok
+    p=call(OWN,q);self.assertEqual(p.returncode,0,p.stderr);return json.loads(p.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '<isolated-root>/portable_lattice/l18/named-candidate-check/candidate.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.088s
+
+FAILED (failures=1)
