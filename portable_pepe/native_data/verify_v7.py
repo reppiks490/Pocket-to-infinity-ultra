@@ -12,7 +12,7 @@ def call(name,args,mode,refused=False):
  q=[{'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-11-25'}},{'jsonrpc':'2.0','id':2,'method':'tools/call','params':{'name':name,'arguments':args}}]
  r=subprocess.run(BASE+['mcp'],input=''.join(json.dumps(x)+'\n' for x in q),text=True,capture_output=True,timeout=10,check=True)
  x,y=map(json.loads,r.stdout.splitlines())
- assert x['result']['serverInfo']['version']=='76.0.0'
+ assert x['result']['serverInfo']['version']=='77.0.0'
  if refused:
   assert y['error']['code']==-32602
   return
@@ -59,4 +59,4 @@ for mode in ('cli','stdio'):
  call('data.utc_grid_coverage',dict(g,step_seconds=0),mode,True)
  call('data.interval_coverage_ledger',dict(i,intervals=[i['intervals'][0]]*2),mode,True)
  negative+=2
-print(json.dumps({'fixed_methods':142,'new_methods':3,'positive_transport_calls':positive,'refusals':negative,'independent_cases':12}))
+print(json.dumps({'fixed_methods':143,'new_methods':3,'positive_transport_calls':positive,'refusals':negative,'independent_cases':12}))
