@@ -1,0 +1,47 @@
+{
+  "base_sha": "b5a2ec877391b710e84a3487b6f91e3673b2d107",
+  "claim": "https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8244823736",
+  "commands": [
+    {
+      "command": "python3 -B -m unittest -v portable_lattice.l15.wildcard.test_wildcard_shape",
+      "exit_code": 1,
+      "observed": "ModuleNotFoundError: No module named portable_lattice.l15.wildcard.wildcard_shape",
+      "phase": "red"
+    },
+    {
+      "command": "python3 -B -m unittest -v portable_lattice.l15.wildcard.test_wildcard_shape",
+      "exit_code": 0,
+      "phase": "green",
+      "tests": 16,
+      "transcript": "test-transcript.txt"
+    },
+    {
+      "command": "python3 -B -m portable_lattice.l15.wildcard.wildcard_shape < portable_lattice/l15/wildcard/example.json > portable_lattice/l15/wildcard/example.expected.json",
+      "exit_code": 0
+    }
+  ],
+  "example_nodes_after": 12,
+  "example_nodes_before": 19,
+  "example_output": {
+    "path": "portable_lattice/l15/wildcard/example.expected.json",
+    "sha256": "da21bc933541f53011e9359584fc03825741ec92c5dff87c5766a5042fdc35d3",
+    "size": 5692
+  },
+  "example_wildcard_paths": 9,
+  "independent_recursive_case_pairs": 36,
+  "limitations": [
+    "no scalar values emitted",
+    "no item identity or order-change inference",
+    "no schema requiredness or completeness inference",
+    "no registry/deployment"
+  ],
+  "manifest": {
+    "path": "portable_lattice/l15/wildcard/MANIFEST.json",
+    "sha256": "ff60336cfbdfde3ea6ab18e135ba2fb90532669ba8cae94551b2368cca21260f",
+    "size": 1691
+  },
+  "mission": "L15-C",
+  "python": "3.12.16",
+  "schema": "pocket.lattice.verification.v1",
+  "scope": "wildcard path occurrence and document counts; exact pinned original L15 positional aggregate crosscheck"
+}

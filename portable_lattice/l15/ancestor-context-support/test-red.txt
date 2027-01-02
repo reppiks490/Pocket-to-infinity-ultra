@@ -1,0 +1,15 @@
+test_equal_document_totals_different_ancestor_partition (__main__.Tests.test_equal_document_totals_different_ancestor_partition) ... FAIL
+
+======================================================================
+FAIL: test_equal_document_totals_different_ancestor_partition (__main__.Tests.test_equal_document_totals_different_ancestor_partition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l15/ancestor-context-support/test_ancestor.py", line 85, in test_equal_document_totals_different_ancestor_partition
+    r=self.good(example(),(b,a));self.assertEqual(r['sides']['before']['ancestor_any_qualifying'],1);self.assertEqual(r['sides']['after']['ancestor_any_qualifying'],2)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l15/ancestor-context-support/test_ancestor.py", line 56, in good
+    p=call(P/'ancestor.py',q);self.assertEqual((p.returncode,p.stderr),(0,b''));r=json.loads(p.stdout)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[214 chars]y\n") != (0, b'')
+
+Expected success; actual exit2 (entrypoint absent).

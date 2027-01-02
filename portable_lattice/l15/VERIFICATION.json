@@ -1,0 +1,68 @@
+{
+  "base_sha": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "claim": "https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8243738935",
+  "commands": [
+    {
+      "command": "python3 -B test_nested_shape.py",
+      "exit_code": 1,
+      "observed": "ModuleNotFoundError: No module named 'nested_shape'",
+      "phase": "red"
+    },
+    {
+      "command": "python3 -B -m unittest -v test_nested_shape",
+      "exit_code": 0,
+      "phase": "green",
+      "tests": 19,
+      "transcript": "test-transcript.txt"
+    },
+    {
+      "command": "python3 -I -B nested_shape.py < example.json > example.expected.json",
+      "exit_code": 0
+    }
+  ],
+  "files": [
+    {
+      "path": "nested_shape.py",
+      "sha256": "04ce1ba4d5ec6043aa5c82aa81e2fced4d2171c93873438e58ebe828b9dd125d",
+      "size": 7604
+    },
+    {
+      "path": "test_nested_shape.py",
+      "sha256": "292bd19bc81f8f84a228f35d866f60d1791cca90029894c726108cf77d758045",
+      "size": 8429
+    },
+    {
+      "path": "example.json",
+      "sha256": "3c2c13154bc64b598e4a084e4586b9fa0b1365883a065a0102ad0d5ee2970b7e",
+      "size": 280
+    },
+    {
+      "path": "example.expected.json",
+      "sha256": "48305f196b181cd29c6a1487518e5ddc32bfaf766c9c55976f2b052452916e1e",
+      "size": 4569
+    },
+    {
+      "path": "README.md",
+      "sha256": "35d3addf97535ab5b000ffc7e6bc0efef687c5f04bea029300524daa39b5cef7",
+      "size": 5404
+    },
+    {
+      "path": "test-transcript.txt",
+      "sha256": "bb87c187618aecbab79d9eec82ff0aa743c3279923e8d8f04a15a5981dd6528e",
+      "size": 2379
+    }
+  ],
+  "inputs": "synthetic",
+  "limitations": [
+    "no scalar value comparison or schema inference",
+    "array index literal, no element matching",
+    "no claims about source coverage",
+    "no registry integration or deployment"
+  ],
+  "mission": "L15",
+  "python": "3.12.16",
+  "schema": "pocket.lattice.verification.v1",
+  "scope": "standalone offline CLI and direct API only",
+  "source_origin": "original project-specific implementation; no external code or dependency",
+  "team": "Lattice"
+}

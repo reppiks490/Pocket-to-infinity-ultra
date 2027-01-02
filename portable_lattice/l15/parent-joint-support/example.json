@@ -1,0 +1,72 @@
+{
+  "after": [
+    {
+      "rows": [
+        {
+          "a": 1
+        },
+        {
+          "b": 1
+        },
+        {
+          "c": 1
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "c": 1
+        }
+      ]
+    }
+  ],
+  "before": [
+    {
+      "rows": [
+        {},
+        {
+          "a": 1,
+          "b": 1
+        },
+        {
+          "a": 1,
+          "c": 1
+        },
+        {
+          "b": 1,
+          "c": 1
+        }
+      ]
+    }
+  ],
+  "child_contracts": [
+    {
+      "allowed_kind": "integer",
+      "cardinality": null,
+      "key": "a",
+      "nullable": false,
+      "required": true
+    },
+    {
+      "allowed_kind": "integer",
+      "cardinality": null,
+      "key": "b",
+      "nullable": false,
+      "required": true
+    },
+    {
+      "allowed_kind": "integer",
+      "cardinality": null,
+      "key": "c",
+      "nullable": false,
+      "required": true
+    }
+  ],
+  "parent_path": [
+    {
+      "key": "rows"
+    },
+    {
+      "any_index": true
+    }
+  ]
+}

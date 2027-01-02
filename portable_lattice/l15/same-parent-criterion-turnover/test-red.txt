@@ -1,0 +1,15 @@
+test_same_marginals_different_parent_intersection (__main__.Tests.test_same_marginals_different_parent_intersection) ... FAIL
+
+======================================================================
+FAIL: test_same_marginals_different_parent_intersection (__main__.Tests.test_same_marginals_different_parent_intersection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l15/same-parent-criterion-turnover/test_turnover.py", line 62, in test_same_marginals_different_parent_intersection
+    r=self.run_ok(q,(b,a));self.assertEqual(r['sides']['before']['parents']['both'],0);self.assertEqual(r['sides']['after']['parents']['both'],1)
+      ^^^^^^^^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l15/same-parent-criterion-turnover/test_turnover.py", line 47, in run_ok
+    r=call(P/'turnover.py',q);self.assertEqual((r.returncode,r.stderr),(0,b''));o=json.loads(r.stdout)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[220 chars]y\n") != (0, b'')
+
+Expected success; actual exit2 (entrypoint absent).

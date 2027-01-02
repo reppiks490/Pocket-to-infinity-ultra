@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_equal_marginals_different_intersection (__main__.Test.test_equal_marginals_different_intersection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l15/cross-parent-document-support/test_cross_parent.py", line 46, in test_equal_marginals_different_intersection
+    r=bind(enc(b[0],b"\r\n")+b"\n"+enc(b[1],b""),enc(a[0])+b'{"doc":{}}\n'+enc(a[1],b""));x=self.check(r,b,a)
+                                                                                            ^^^^^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l15/cross-parent-document-support/test_cross_parent.py", line 37, in check
+    p=call(P/"cross_parent_support.py",r);self.assertEqual(p.returncode,0,p.stderr);o=json.loads(p.stdout)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"python: can't open file '<extracted-root>/portable_lattice/l15/cross-parent-document-support/cross_parent_support.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 2.627s
+
+FAILED (failures=1)
