@@ -1,0 +1,30 @@
+# L11-C · independent JavaScript deterministic group partition stability
+
+Pure ES module, async Web Crypto SHA-256, standard BigInt weighted threshold arithmetic; a separate fixed Node stdin CLI. Independently implements the exact observed group assignment and fixed-config stability contract of the reviewed L11-B Python tool. No Python subprocess or imported Python is required by the JS module/CLI. The exact Python files accompany this standalone source ZIP solely for independent cross-language regression. No source-level authenticity, randomness, statistical independence, leakage prevention beyond specified group lock, partition tuning, training, browser/OS compatibility or deployment claim.
+
+## Run
+
+Verified with preinstalled Node v24.24.0 and Python 3.12.16 on Linux. From the SHA-verified source ZIP's clean extraction root:
+
+```sh
+sha256sum -c portable_lattice/l11/js-stability/SHA256SUMS
+node --test portable_lattice/l11/js-stability/test_stability.mjs
+node portable_lattice/l11/js-stability/cli.mjs < portable_lattice/l11/js-stability/example.json | cmp - portable_lattice/l11/js-stability/example.expected.json
+python3 -I -B portable_lattice/l11/js-stability/parity_witness.py | cmp - portable_lattice/l11/js-stability/parity.expected.json
+```
+
+No installs or network. The Node CLI accepts no command arguments or dynamically selected commands. It reads exactly one bounded input JSON and emits deterministic sorted compact ASCII JSON + LF, or no stdout and generic error on stderr, exit 2. The reusable ES module exports async `audit({before,after,salt,partitions})`, `decode(Uint8Array)`, `canonical(value, ascii=false)`, and `compareCodePoints`. The ES module has no Node-specific imports and requires a host implementing standard TextEncoder/TextDecoder, Web Crypto SHA-256 and BigInt; browser behavior is not exercised or claimed.
+
+Input shape is fixed: the two ordered arrays contain only `{record_id,group_id}` string rows; unique record IDs per snapshot, bounded nonblank Unicode identifiers/salt, 1–32 partitions of `{partition,weight}` with unique nonblank labels and integer weights 1..1,000,000. Same salt/partition configuration for both snapshots. Invalid Unicode surrogate code units, duplicate decoded JSON keys, fractional/exponent/overlong integer lexemes, invalid UTF-8, malformed JSON, extraneous fields, sparse or accessor rows, and out-of-contract values are refused. Raw and Python-compatible ASCII-canonical input ≤4 MiB; max 10,000 records on each side; max 256 Unicode codepoints per identifier/salt. Strict parser depth/token caps safely exceed the supported schema. API expects ordinary plain JSON data, not arbitrary runtime objects; JavaScript numeric API values cannot retain original JSON lexical spellings, so lexeme refusal is enforced by byte decoder/CLI.
+
+## Exact algorithm and result
+
+The independently implemented domain hashes use UTF-8 of `"pocket-lattice-l11-" + domain + "-v1" + NUL + compact ensure_ascii=False sorted JSON`, matching reviewed Python's Unicode codepoint sorting, non-normalized Unicode and escaping. SHA-256 is actual Web Crypto. The weighted bucket is `floor(unsigned_256bit_digest * total_weight / 2^256)` using BigInt, compared to cumulative weights in Unicode codepoint-sorted partition order, avoiding binary64 truncation. Domain hash inputs are explicit group [salt, group], canonical sorted row set, configuration and assignments. Secondary plain SHA-256 manifest and partition witness hashes match original Python's compact sorted ensure_ascii=True JSON. Output includes full group/record assignment manifests, exact assignment/config hashes, shared-group stability, added/removed IDs, stable membership, moves within the same partition, and moves changing partition. Same-group partition changes would be recorded explicitly; under fixed configuration the exact deterministic algorithm keeps shared groups stable. Membership and partition count conservation checked. The original Python schema/pin metadata in the result is retained for exact compatibility: it identifies the reference algorithm, not execution of Python by the JS CLI.
+
+This is deterministic assignment of the supplied group identifiers; it does not establish authentic identity, independence, dataset completeness, randomization quality or split appropriateness.
+
+## Actual verification
+
+Nine actual Node test methods. Independent parity harness verifies the two exact reviewed Python dependency files (SHA-256 and Git blob SHA-1) before importing the original, then runs the **actual Node CLI** on 128 generated snapshot pairs and 11 fixed positive pairs, including Unicode astral vs BMP sorting, control and DEL escapes, Python whitespace distinctions, 32 partitions and extreme weights, maximum 10,000 rows, 256-codepoint identifier and exact 4 MiB raw input. All 139 positive outputs matched the full original Python report byte-for-byte. Independent Python oracle re-computes domain hashing and determines partition by division-free strict inequality against cumulative boundaries (not the implementation quotient); 1,813 before/after group instance checks, plus exact group and record assignment, manifest witnesses and conservation checks. Twenty-one negative inputs refused by both actual Node and reviewed Python fixed CLIs, including duplicate escaped keys, lexical numeric alternatives, invalid UTF-8/BOM, out-of-bounds labels/weights/rows/partitions, and overflow raw bytes. Node negative output empty and refusal on stderr. 160 actual Node CLI invocations in the parity receipt, not unittest methods. The independently copied original L11-B example also exactly matches Node stdout. No count inflation on repeated clean replay.
+
+Base a95d82db1019157b0c17f49c13caba6b03be8b21, parent L11-B #137 head 6c22ff23d63590588cd814f65f933d15a226498f, claim issue #1 comment 8245268519. Reviewed exact L11-B source ZIP SHA-256 6495a34a32b1977756a420a435c12c1bf50a33b0849df0a3d69cabcedf4b8127. Both Python files' exact remote immutable Git blob identities independently rechecked; original source unchanged. See MANIFEST and parity receipt for exact evidence.
