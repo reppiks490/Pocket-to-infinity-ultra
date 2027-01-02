@@ -1,0 +1,30 @@
+{
+  "hypothesis": "Same supplied survey rows and same marginal envelopes can support different delta classifications solely through an explicit model assumption; actual graph delta must distinguish changed declared model and receipt from unchanged measured supplied rows and graph ancestry.",
+  "expected": {
+    "linked": {
+      "interval": [
+        "1/6",
+        "1/6"
+      ],
+      "assignments": 2,
+      "classification": "guaranteed_greater"
+    },
+    "independent": {
+      "interval": [
+        "0",
+        "1/3"
+      ],
+      "assignments": 4,
+      "classification": "overlap_or_touch"
+    },
+    "changed_dataset_ids": [
+      "bound-receipt",
+      "model-assumption"
+    ],
+    "same_data": true,
+    "same_ancestry": true,
+    "invalid_shared_known_exit": 2,
+    "undeclared_model_exit": 2
+  },
+  "falsifier": "A changed data digest, unchanged actual receipt, changed ancestor membership, wrong exact interval, or accepted invalid model invalidates the proof. No observed eligibility or causal attribution."
+}
