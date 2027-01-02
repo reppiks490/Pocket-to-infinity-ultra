@@ -204,3 +204,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v63
 129 fixed local methods. Adds exact formal Bernstein basis conversion and midpoint convex-hull enclosure of supplied rational polynomials on abstract [0,1], degree 0–12 and up to 64 queries. Original #1442, independent #1446 and #1465; pure derivative strips CLI block and sys import. All previous 128 descriptors identical; 63 transport suites, 960 successes, 1,087 expected refusals, 232 source tests. Independent 204 polynomials, 84,732 checks, 10 refusal controls. Enclosure not generally exact extrema; no external provider, installed host activation, prediction or public deployment.
+
+## Native v64
+130 fixed local methods. Adds static civil Gregorian date recurrence preview with bounded weekly pattern, explicit inclusion/exclusion and editable CSV. Original #1383 and independent review #1481; pure source derivative removes standalone CLI and unused sys/json. All 129 prior descriptors identical; 64 transport suites, 972 successes, 1,103 expected refusals, 235 source tests. 260 independent ordinal cases, 32,980 checks. Five older verifier display counts corrected and rerun; no changed workload. No live calendar, alarms, automatic dispatch, external providers, host activation or public deployment.
