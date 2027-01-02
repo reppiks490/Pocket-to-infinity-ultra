@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_equal_axes_distinct_joint (__main__.Test.test_equal_axes_distinct_joint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<extracted-root>/portable_lattice/l06/joint-availability-stress/test_stress.py", line 47, in test_equal_axes_distinct_joint
+    a=self.check(bind(s,[gain(0,"b")],[loss(0,"a")]));b=self.check(bind(s,[gain(0,"b")],[loss(2,"a")]))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<extracted-root>/portable_lattice/l06/joint-availability-stress/test_stress.py", line 39, in check
+    p=call(P/"joint_availability_stress.py",r);self.assertEqual(p.returncode,0,p.stderr);x=json.loads(p.stdout);o=oracle(r)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"python: can't open file '<extracted-root>/portable_lattice/l06/joint-availability-stress/joint_availability_stress.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.645s
+
+FAILED (failures=1)

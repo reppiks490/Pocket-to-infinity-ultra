@@ -1,0 +1,20 @@
+F
+======================================================================
+FAIL: test_same_pooled_weighted_different (__main__.Tests.test_same_pooled_weighted_different)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-root>/portable_lattice/l06/paired-reference-sensitivity/test_reference.py", line 60, in test_same_pooled_weighted_different
+    a=self.check(groups('a'),{'a':1,'b':3});b=self.check(groups('b'),{'a':1,'b':3})
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-root>/portable_lattice/l06/paired-reference-sensitivity/test_reference.py", line 55, in check
+    o=self.ok(make(g,w));expected=oracle(g,w)
+      ^^^^^^^^^^^^^^^^^^
+  File "<isolated-root>/portable_lattice/l06/paired-reference-sensitivity/test_reference.py", line 51, in ok
+    p=call(OWN,q);self.assertEqual(p.returncode,0,p.stderr);return json.loads(p.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : b"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '<isolated-root>/portable_lattice/l06/paired-reference-sensitivity/reference.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 1.202s
+
+FAILED (failures=1)

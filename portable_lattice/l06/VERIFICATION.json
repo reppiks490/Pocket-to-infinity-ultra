@@ -1,0 +1,67 @@
+{
+  "base_sha": "69ca61a43e267439fd10e0c803a3908a2ca6eb5f",
+  "claim": "https://github.com/reppiks490/Pocket-to-infinity-ultra/issues/1#issuecomment-8243568414",
+  "commands": [
+    {
+      "command": "python3 -B test_missingness.py",
+      "exit_code": 1,
+      "observed": "ModuleNotFoundError: No module named 'missingness'",
+      "phase": "red"
+    },
+    {
+      "command": "python3 -B -m unittest -v test_missingness",
+      "exit_code": 0,
+      "phase": "green",
+      "tests": 15,
+      "transcript": "test-transcript.txt"
+    },
+    {
+      "command": "python3 -I -B missingness.py < example.json > example.expected.json",
+      "exit_code": 0
+    }
+  ],
+  "files": [
+    {
+      "path": "missingness.py",
+      "sha256": "ab767b1a0ea1605628f94c576a640d07e498dcffb30c07e2f020a4b934b936a7",
+      "size": 6459
+    },
+    {
+      "path": "test_missingness.py",
+      "sha256": "1f80cdb80fce4d5b0749fb0d16fae5b82e79d8b163384dcaecea78830343082e",
+      "size": 7892
+    },
+    {
+      "path": "example.json",
+      "sha256": "0b25dab9afa5c5c45b70fde40318545784a20286db0f9d614600ebe4d9cc8032",
+      "size": 422
+    },
+    {
+      "path": "example.expected.json",
+      "sha256": "557acdb54ad94d6c8b70e0083f467be15c2623eb8c58b3176865edaf3c4c966e",
+      "size": 2064
+    },
+    {
+      "path": "README.md",
+      "sha256": "e80193fc2d21feb03793d303e9580a03c50f2e5a4c03e12d4e0071343522e70a",
+      "size": 4082
+    },
+    {
+      "path": "test-transcript.txt",
+      "sha256": "d4c6680617b4b5e67701cd1a012572612066063a82fd1da9b8a7cafd234f189c",
+      "size": 1864
+    }
+  ],
+  "inputs": "synthetic",
+  "limitations": [
+    "no imputation or missingness causal inference",
+    "flat scalar records only",
+    "no registry integration or deployment"
+  ],
+  "mission": "L06",
+  "python": "3.12.16",
+  "schema": "pocket.lattice.verification.v1",
+  "scope": "standalone offline CLI and direct API only",
+  "source_origin": "original project-specific implementation; no external code or dependency",
+  "team": "Lattice"
+}

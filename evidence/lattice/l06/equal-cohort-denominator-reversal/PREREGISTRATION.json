@@ -1,0 +1,27 @@
+{
+  "expected": {
+    "early": {
+      "selected": [
+        "a",
+        "b"
+      ],
+      "delta": "-1/2",
+      "direction": "left_higher"
+    },
+    "late": {
+      "selected": [
+        "b",
+        "c"
+      ],
+      "delta": "1/2",
+      "direction": "right_higher"
+    },
+    "balanced_count": 2,
+    "common_count": 2,
+    "same_full_audit": true,
+    "same_frontier_receipt": true,
+    "actual_outcome_snapshot_different": true,
+    "wrong_frontier_pin_exit": 2
+  },
+  "falsifier": "Equal complete-case denominator, full-panel audit and identical missingness frontier can hide different membership and opposite Boolean outcome difference. Actual selected ID projection must match direct intersection; actual H output must independently match Fraction arithmetic. Never infer eligibility or causal trend."
+}

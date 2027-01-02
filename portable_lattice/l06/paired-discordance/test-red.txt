@@ -1,0 +1,18 @@
+F
+======================================================================
+FAIL: test_same_marginals_opposite_agreement (__main__.Test.test_same_marginals_opposite_agreement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SOURCE_ROOT>/portable_lattice/l06/paired-discordance/test_discordance.py", line 25, in test_same_marginals_opposite_agreement
+    r=self.good(make([('s',[row(True,True),row(False,False)])]))['strata'][0]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l06/paired-discordance/test_discordance.py", line 21, in good
+    p=call(CLI,q);self.assertEqual(p.returncode,0,p.stderr.decode());self.assertEqual(p.stderr,b'');return json.loads(p.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '<SOURCE_ROOT>/portable_lattice/l06/paired-discordance/discordance.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.205s
+
+FAILED (failures=1)
