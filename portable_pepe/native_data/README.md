@@ -231,3 +231,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v72
 138 fixed local methods. Stable reversible typed row sorting with explicit missing/null state order and Unicode literal preservation. Original #1580, independent #1582; 323 cases, 1,292 checks, eight refusals, two source tests. All 137 prior descriptors preserved; 72 suites, 1,070 successes and 1,233 refusals, 256 tests. No installed host or deployment.
+
+## Native v73
+139 fixed local methods. Exact abstract rational Sturm root count between supplied non-root endpoints. Original #1581, independent #1585: 320 cases, 960 interval queries, 3,200 checks, eight refusals and two tests. All 138 prior descriptors preserved; 73 suites, 1,082 successes and 1,249 expected refusals, 258 tests. No installed host or deployment.
