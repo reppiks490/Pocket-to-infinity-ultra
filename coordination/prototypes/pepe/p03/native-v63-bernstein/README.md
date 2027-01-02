@@ -1,0 +1,2 @@
+# P03 native v63 independent formal polynomial workload
+Pinned 95dab6735b530e6b02bce351c31e3288c222b6bd; SHA256SUMS verified. Six 64-query degree-12 synthetic workloads, exact inverse basis expansion and independent affine midpoint composition, Horner evaluation, 12 fresh process successes and 12 expected refusals, 5,172 exact checks. CLI and stdio identical. Run `python -I -B benchmark.py /path/to/native_data.py`. Abstract mathematical enclosures only, not exact extrema, installed host activation, prediction or deployment.
