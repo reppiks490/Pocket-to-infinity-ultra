@@ -1,13 +1,16 @@
-# ACCESS — Pocket entirety archive (entirety-20261231T010528Z)
+# ACCESS — Pocket entirety archive
 
-18 segments, 107.7GB raw. Links expire ~48h from upload; anyone with a link can download. No secrets in archive.
-Restore: download ALL chunks of a segment, `cat pocket-entirety-segN.tar.zst.part* > segN.tar.zst`, verify whole_sha256 in segment result.json / ENTIRETY-STATUS.json, then unpack. T-001: move to GitHub Releases before expiry (Muse connector cannot create releases).
+Updated 2027-01-02T06:19:11.417998+00:00  Snapshot entirety-20261231T010528Z, 18 segments, supersedes Dec29/full-delta/fresh-delta (expired/superseded).
+Links expire ~48h, anyone with link can download. T-001: move to GitHub Releases before expiry; Muse connector cannot create releases.
+Cycle rule: delete local chunk/download bytes ONLY after segment fully linked here + hash below; never sole copy.
 
-**Linked: 540/1146 chunks. Complete-linked segments: [0, 1, 5, 6, 7, 8, 9, 11].** Updated 2027-01-02T04:50:40.683441+00:00.
+Built chunks linked: 599/1146. Segments complete-linked: [0, 1, 5, 6, 7, 8, 9, 11].
 
-## Segment 0 — 59/59 chunks linked COMPLETE (whole_sha256 `90d281ed0834d65c4e115a66ebff9d305a16c3f3b00ad29537d80f751139656b`)
+## Segment 0: 59/59 chunks linked
+Whole sha256 `90d281ed0834d65c4e115a66ebff9d305a16c3f3b00ad29537d80f751139656b` compressed 3074775623 zstd OK
 - SHA256SUMS (expires 2027-01-03T01:29:42+00:00): https://muse.ai/files/1411454692051886/1015200664645130/vursdwdodzyx98au22hsusbd/SHA256SUMS
 - SNAPSHOT.md (expires 2027-01-03T01:29:42+00:00): https://muse.ai/files/1411454692051886/1817452539369900/gcak884olquwx4liy4z3kj3i/SNAPSHOT.md
+- result.json (expires 2027-01-03T01:29:42+00:00): https://muse.ai/files/1411454692051886/1303940389049668/tm4uigcw9ey5b3d2eqmdgbf9/result.json
 - catalog-snapshot.sqlite (expires 2027-01-03T01:29:43+00:00): https://muse.ai/files/1411454692051886/4166971706944522/6q51qk6sw24xs6p9dvjq73zs/catalog-snapshot.sqlite
 - pocket-entirety-seg0.tar.zst.part0000 (expires 2027-01-03T01:29:45+00:00): https://muse.ai/files/1411454692051886/2420399648773354/gekpcle53ztkir7ovf7kw6b5/pocket-entirety-seg0.tar.zst.part0000
 - pocket-entirety-seg0.tar.zst.part0001 (expires 2027-01-03T01:29:47+00:00): https://muse.ai/files/1411454692051886/1162549603073318/ahmkfbuihav9e6odx7p5s59v/pocket-entirety-seg0.tar.zst.part0001
@@ -68,11 +71,12 @@ Restore: download ALL chunks of a segment, `cat pocket-entirety-segN.tar.zst.par
 - pocket-entirety-seg0.tar.zst.part0056 (expires 2027-01-03T03:33:50+00:00): https://muse.ai/files/1411454692051886/1193613320226763/hd56vxbuumh3bzst4aovdeol/pocket-entirety-seg0.tar.zst.part0056
 - pocket-entirety-seg0.tar.zst.part0057 (expires 2027-01-03T03:33:54+00:00): https://muse.ai/files/1411454692051886/1012730294925977/c59a5q33r74r8bucyrkeb67y/pocket-entirety-seg0.tar.zst.part0057
 - pocket-entirety-seg0.tar.zst.part0058 (expires 2027-01-03T03:33:56+00:00): https://muse.ai/files/1411454692051886/4658510207732684/xzkw0wd25vqz8s8ec6269wja/pocket-entirety-seg0.tar.zst.part0058
-- result.json (expires 2027-01-03T01:29:42+00:00): https://muse.ai/files/1411454692051886/1303940389049668/tm4uigcw9ey5b3d2eqmdgbf9/result.json
 
-## Segment 1 — 37/37 chunks linked COMPLETE (whole_sha256 `230ec5af1f3fd2f435f43631abbbeea0fb7e6ebc68b0360911501d81ff818188`)
+## Segment 1: 37/37 chunks linked
+Whole sha256 `230ec5af1f3fd2f435f43631abbbeea0fb7e6ebc68b0360911501d81ff818188` compressed 1923603477 zstd OK
 - SHA256SUMS (expires 2027-01-03T03:33:58+00:00): https://muse.ai/files/1411454692051886/1900283324331784/oongfzocevc4nw7ypr3mf3u9/SHA256SUMS
 - SNAPSHOT.md (expires 2027-01-03T16:19:25+00:00): https://muse.ai/files/1411454692051886/1757290295814962/tn56k4jd2toda5g7zvxiom32/SNAPSHOT.md
+- result.json (expires 2027-01-03T16:19:26+00:00): https://muse.ai/files/1411454692051886/1040917231841550/lom24xeh150fbvbvposruoxn/result.json
 - pocket-entirety-seg1.tar.zst.part0000 (expires 2027-01-03T16:19:27+00:00): https://muse.ai/files/1411454692051886/1791611462306475/75fz3ncb4nq962l2tm8wjnxh/pocket-entirety-seg1.tar.zst.part0000
 - pocket-entirety-seg1.tar.zst.part0001 (expires 2027-01-03T16:19:30+00:00): https://muse.ai/files/1411454692051886/1901633141253506/ope68a6hfe5u1q52pbymfic7/pocket-entirety-seg1.tar.zst.part0001
 - pocket-entirety-seg1.tar.zst.part0002 (expires 2027-01-03T16:19:33+00:00): https://muse.ai/files/1411454692051886/1698490828396846/nldst976wpom12of9mpxu71h/pocket-entirety-seg1.tar.zst.part0002
@@ -110,20 +114,83 @@ Restore: download ALL chunks of a segment, `cat pocket-entirety-segN.tar.zst.par
 - pocket-entirety-seg1.tar.zst.part0034 (expires 2027-01-03T16:49:31+00:00): https://muse.ai/files/1411454692051886/2543020019525256/uaaeqhpmuasf3e3owxmbxbu9/pocket-entirety-seg1.tar.zst.part0034
 - pocket-entirety-seg1.tar.zst.part0035 (expires 2027-01-03T16:49:34+00:00): https://muse.ai/files/1411454692051886/1180636384550812/uti84t6k7v18mk5g9uibjbi2/pocket-entirety-seg1.tar.zst.part0035
 - pocket-entirety-seg1.tar.zst.part0036 (expires 2027-01-03T16:49:37+00:00): https://muse.ai/files/1411454692051886/1910026956676100/5dkaknf0tkieh4gk50j8qb57/pocket-entirety-seg1.tar.zst.part0036
-- result.json (expires 2027-01-03T16:19:26+00:00): https://muse.ai/files/1411454692051886/1040917231841550/lom24xeh150fbvbvposruoxn/result.json
 
-## Segment 2 — 0/71 chunks linked (whole_sha256 `9cb3bf19304902bdc21001e975a43b906f40e0373ea02f3780ff22d4e433d5c3`)
-Missing unlinked parts locally: 18 (rebuild from retained source before upload; not linked, do not rely).
+## Segment 2: 59/71 chunks linked
+Whole sha256 `9cb3bf19304902bdc21001e975a43b906f40e0373ea02f3780ff22d4e433d5c3` compressed 3699416171 zstd OK
+- SHA256SUMS (expires 2027-01-04T05:45:45+00:00): https://muse.ai/files/1411454692051886/1144907595246730/xkosgbxdew7bf8n2m4dv6wj7/SHA256SUMS
+- SNAPSHOT.md (expires 2027-01-04T05:45:45+00:00): https://muse.ai/files/1411454692051886/2186787025313270/y6sgx74h5lc5go0p1aihmuzp/SNAPSHOT.md
+- result.json (expires 2027-01-04T05:45:45+00:00): https://muse.ai/files/1411454692051886/2188720308416919/k5ecusu2v6m8xhd46aawt75q/result.json
+- pocket-entirety-seg2.tar.zst.part0000 (expires 2027-01-04T05:45:47+00:00): https://muse.ai/files/1411454692051886/1927875331707209/0aak80nk11qxkr2owv7klo31/pocket-entirety-seg2.tar.zst.part0000
+- pocket-entirety-seg2.tar.zst.part0001 (expires 2027-01-04T05:45:48+00:00): https://muse.ai/files/1411454692051886/1165224272968883/5zc79j6s2qiik5u7q64a68x1/pocket-entirety-seg2.tar.zst.part0001
+- pocket-entirety-seg2.tar.zst.part0002 (expires 2027-01-04T05:45:50+00:00): https://muse.ai/files/1411454692051886/2306893826709321/ubbk8trnfudbz5yw3acy11q3/pocket-entirety-seg2.tar.zst.part0002
+- pocket-entirety-seg2.tar.zst.part0003 (expires 2027-01-04T05:45:52+00:00): https://muse.ai/files/1411454692051886/29740070775613888/pfoeafebfwv8rqncwjpwfnhk/pocket-entirety-seg2.tar.zst.part0003
+- pocket-entirety-seg2.tar.zst.part0004 (expires 2027-01-04T05:45:54+00:00): https://muse.ai/files/1411454692051886/1627668149110450/w3gkd20h2uxktttwal3jmmwj/pocket-entirety-seg2.tar.zst.part0004
+- pocket-entirety-seg2.tar.zst.part0005 (expires 2027-01-04T05:45:56+00:00): https://muse.ai/files/1411454692051886/2112587236111133/a0mfukrojgvadpx8quy29o0j/pocket-entirety-seg2.tar.zst.part0005
+- pocket-entirety-seg2.tar.zst.part0006 (expires 2027-01-04T05:45:57+00:00): https://muse.ai/files/1411454692051886/1223859893557048/eb12epuqtw94uk6ntktghhca/pocket-entirety-seg2.tar.zst.part0006
+- pocket-entirety-seg2.tar.zst.part0007 (expires 2027-01-04T05:45:59+00:00): https://muse.ai/files/1411454692051886/1924945042266779/68rwkyfrm9750ttjkrc64kf7/pocket-entirety-seg2.tar.zst.part0007
+- pocket-entirety-seg2.tar.zst.part0008 (expires 2027-01-04T05:46:01+00:00): https://muse.ai/files/1411454692051886/1481318170303003/03cxwckppogyzj2fbeqkqycc/pocket-entirety-seg2.tar.zst.part0008
+- pocket-entirety-seg2.tar.zst.part0009 (expires 2027-01-04T05:46:03+00:00): https://muse.ai/files/1411454692051886/29977360948580278/d745ir0rd0y36uor57yumq0d/pocket-entirety-seg2.tar.zst.part0009
+- pocket-entirety-seg2.tar.zst.part0010 (expires 2027-01-04T05:46:05+00:00): https://muse.ai/files/1411454692051886/2157595639002078/5le5xx3srjy8783754vfdmyu/pocket-entirety-seg2.tar.zst.part0010
+- pocket-entirety-seg2.tar.zst.part0011 (expires 2027-01-04T05:46:07+00:00): https://muse.ai/files/1411454692051886/2327037757867131/el3dgipcdu1tx7yno0pxjk4s/pocket-entirety-seg2.tar.zst.part0011
+- pocket-entirety-seg2.tar.zst.part0012 (expires 2027-01-04T05:46:08+00:00): https://muse.ai/files/1411454692051886/1899010901102709/qzdrhsrf71z4m0rwp3erau7f/pocket-entirety-seg2.tar.zst.part0012
+- pocket-entirety-seg2.tar.zst.part0013 (expires 2027-01-04T05:46:10+00:00): https://muse.ai/files/1411454692051886/1495860626082447/rtpdzs4n0imulmi5lsdx0vt3/pocket-entirety-seg2.tar.zst.part0013
+- pocket-entirety-seg2.tar.zst.part0014 (expires 2027-01-04T05:46:12+00:00): https://muse.ai/files/1411454692051886/30656525017281763/qijnt0nup3dmojilqy5np030/pocket-entirety-seg2.tar.zst.part0014
+- pocket-entirety-seg2.tar.zst.part0015 (expires 2027-01-04T05:46:14+00:00): https://muse.ai/files/1411454692051886/2660489357787792/0kk6wqcus4yxqmpp6bi8fq1d/pocket-entirety-seg2.tar.zst.part0015
+- pocket-entirety-seg2.tar.zst.part0016 (expires 2027-01-04T05:46:15+00:00): https://muse.ai/files/1411454692051886/1005421869072264/9qtx5grvq1mltv4s0jfwn92c/pocket-entirety-seg2.tar.zst.part0016
+- pocket-entirety-seg2.tar.zst.part0017 (expires 2027-01-04T05:46:17+00:00): https://muse.ai/files/1411454692051886/1182280427781998/82rtv0ll9e4y1bxcinmbpox6/pocket-entirety-seg2.tar.zst.part0017
+- pocket-entirety-seg2.tar.zst.part0018 (expires 2027-01-04T05:46:19+00:00): https://muse.ai/files/1411454692051886/1804435710659883/876abn7sowa46yihl3vk9mc5/pocket-entirety-seg2.tar.zst.part0018
+- pocket-entirety-seg2.tar.zst.part0019 (expires 2027-01-04T05:46:21+00:00): https://muse.ai/files/1411454692051886/1188778790441191/5pg74zarqo3j19a3r1itlsmt/pocket-entirety-seg2.tar.zst.part0019
+- pocket-entirety-seg2.tar.zst.part0020 (expires 2027-01-04T05:46:23+00:00): https://muse.ai/files/1411454692051886/2624774544665794/6zglbegr2z5xsm4ptwe38frt/pocket-entirety-seg2.tar.zst.part0020
+- pocket-entirety-seg2.tar.zst.part0021 (expires 2027-01-04T05:46:24+00:00): https://muse.ai/files/1411454692051886/1169895382324529/w43yhmbqitlh060eqf1gy32f/pocket-entirety-seg2.tar.zst.part0021
+- pocket-entirety-seg2.tar.zst.part0022 (expires 2027-01-04T05:46:26+00:00): https://muse.ai/files/1411454692051886/1146111661720947/1vpgkysclbblepzh13zmjcm4/pocket-entirety-seg2.tar.zst.part0022
+- pocket-entirety-seg2.tar.zst.part0023 (expires 2027-01-04T05:46:28+00:00): https://muse.ai/files/1411454692051886/1911673656678638/7zu2necefxrlip5qk1jbggim/pocket-entirety-seg2.tar.zst.part0023
+- pocket-entirety-seg2.tar.zst.part0024 (expires 2027-01-04T05:46:30+00:00): https://muse.ai/files/1411454692051886/2088502418478079/jpa8mlh03fmd6x2pzfua1vt2/pocket-entirety-seg2.tar.zst.part0024
+- pocket-entirety-seg2.tar.zst.part0025 (expires 2027-01-04T05:46:32+00:00): https://muse.ai/files/1411454692051886/1185417477720212/89014bq2kmlqmnbvye2lswi7/pocket-entirety-seg2.tar.zst.part0025
+- pocket-entirety-seg2.tar.zst.part0026 (expires 2027-01-04T05:46:34+00:00): https://muse.ai/files/1411454692051886/29563725273289080/y397ursoo0wyq0toifduripn/pocket-entirety-seg2.tar.zst.part0026
+- pocket-entirety-seg2.tar.zst.part0027 (expires 2027-01-04T05:46:36+00:00): https://muse.ai/files/1411454692051886/1083726581410161/t5njcdo3difrhe32qo6rek4s/pocket-entirety-seg2.tar.zst.part0027
+- pocket-entirety-seg2.tar.zst.part0028 (expires 2027-01-04T05:46:37+00:00): https://muse.ai/files/1411454692051886/1504040439463789/d4hlayjjj2h3owd2cy4cehz5/pocket-entirety-seg2.tar.zst.part0028
+- pocket-entirety-seg2.tar.zst.part0029 (expires 2027-01-04T05:47:18+00:00): https://muse.ai/files/1411454692051886/1720627403096190/7j5zzk3dsfs9z1j8kxiugth5/pocket-entirety-seg2.tar.zst.part0029
+- pocket-entirety-seg2.tar.zst.part0030 (expires 2027-01-04T05:47:20+00:00): https://muse.ai/files/1411454692051886/1720895526090969/0rar8sxh6e02khlku6l4nyj5/pocket-entirety-seg2.tar.zst.part0030
+- pocket-entirety-seg2.tar.zst.part0031 (expires 2027-01-04T05:47:22+00:00): https://muse.ai/files/1411454692051886/1044513351451096/zc2jsyfrhjsd4adfg0w9tt2p/pocket-entirety-seg2.tar.zst.part0031
+- pocket-entirety-seg2.tar.zst.part0032 (expires 2027-01-04T05:47:23+00:00): https://muse.ai/files/1411454692051886/3224899194382712/gome1her3ghtlgpxzyn1h0f0/pocket-entirety-seg2.tar.zst.part0032
+- pocket-entirety-seg2.tar.zst.part0033 (expires 2027-01-04T05:47:25+00:00): https://muse.ai/files/1411454692051886/1645199867293436/eshnjn17plqfsj89v4x7b72p/pocket-entirety-seg2.tar.zst.part0033
+- pocket-entirety-seg2.tar.zst.part0034 (expires 2027-01-04T05:47:26+00:00): https://muse.ai/files/1411454692051886/1231105586248450/8gafunwm8ivgo7zvj7uh28e7/pocket-entirety-seg2.tar.zst.part0034
+- pocket-entirety-seg2.tar.zst.part0035 (expires 2027-01-04T05:47:28+00:00): https://muse.ai/files/1411454692051886/1684463572578376/1bj37g6bzwaw07vx5lroolfc/pocket-entirety-seg2.tar.zst.part0035
+- pocket-entirety-seg2.tar.zst.part0036 (expires 2027-01-04T05:47:30+00:00): https://muse.ai/files/1411454692051886/2168811720435610/ld1yn3r3zkbnjxh0xhdc34k4/pocket-entirety-seg2.tar.zst.part0036
+- pocket-entirety-seg2.tar.zst.part0037 (expires 2027-01-04T05:47:32+00:00): https://muse.ai/files/1411454692051886/1719014192996950/hnhxsnoxmx7pe1n1qrjbfkqm/pocket-entirety-seg2.tar.zst.part0037
+- pocket-entirety-seg2.tar.zst.part0038 (expires 2027-01-04T05:47:33+00:00): https://muse.ai/files/1411454692051886/1500225261505381/22xkrfn87z62csa8zbmpdpup/pocket-entirety-seg2.tar.zst.part0038
+- pocket-entirety-seg2.tar.zst.part0039 (expires 2027-01-04T05:47:35+00:00): https://muse.ai/files/1411454692051886/1602908008265125/1r32e94tk8qnx7oqz1dseatl/pocket-entirety-seg2.tar.zst.part0039
+- pocket-entirety-seg2.tar.zst.part0040 (expires 2027-01-04T05:47:37+00:00): https://muse.ai/files/1411454692051886/1173769708713129/5lvi3ftdakj1tsoopfhfo4t0/pocket-entirety-seg2.tar.zst.part0040
+- pocket-entirety-seg2.tar.zst.part0041 (expires 2027-01-04T05:47:39+00:00): https://muse.ai/files/1411454692051886/2399487083925186/y74vshcsnjw8d44t569r7w1l/pocket-entirety-seg2.tar.zst.part0041
+- pocket-entirety-seg2.tar.zst.part0042 (expires 2027-01-04T05:47:41+00:00): https://muse.ai/files/1411454692051886/959668500469951/9etdfmmu75c8qq0rk6gy8fq6/pocket-entirety-seg2.tar.zst.part0042
+- pocket-entirety-seg2.tar.zst.part0043 (expires 2027-01-04T05:47:42+00:00): https://muse.ai/files/1411454692051886/3098220873859298/4eg96wxi3udvcpzb0iy0e1uy/pocket-entirety-seg2.tar.zst.part0043
+- pocket-entirety-seg2.tar.zst.part0044 (expires 2027-01-04T05:47:45+00:00): https://muse.ai/files/1411454692051886/1657429682355449/zz2ivpuvurgn6nevhau9u3sv/pocket-entirety-seg2.tar.zst.part0044
+- pocket-entirety-seg2.tar.zst.part0045 (expires 2027-01-04T05:47:47+00:00): https://muse.ai/files/1411454692051886/1890784282162236/2bmuq70n4b13jb5in13m4zp8/pocket-entirety-seg2.tar.zst.part0045
+- pocket-entirety-seg2.tar.zst.part0046 (expires 2027-01-04T05:47:48+00:00): https://muse.ai/files/1411454692051886/1915638426270817/7zvctkjyx5xabxh64bbgqljh/pocket-entirety-seg2.tar.zst.part0046
+- pocket-entirety-seg2.tar.zst.part0047 (expires 2027-01-04T05:47:50+00:00): https://muse.ai/files/1411454692051886/2054070085263505/p0qhift2nhrsfsm6rz43f7oz/pocket-entirety-seg2.tar.zst.part0047
+- pocket-entirety-seg2.tar.zst.part0048 (expires 2027-01-04T05:47:52+00:00): https://muse.ai/files/1411454692051886/1900752381107805/0m651ub79q7zzeb4jcg7z4s6/pocket-entirety-seg2.tar.zst.part0048
+- pocket-entirety-seg2.tar.zst.part0049 (expires 2027-01-04T05:47:54+00:00): https://muse.ai/files/1411454692051886/1188313920600325/jzz1ht8q9q2uq2yoi0jdmyw0/pocket-entirety-seg2.tar.zst.part0049
+- pocket-entirety-seg2.tar.zst.part0050 (expires 2027-01-04T05:47:56+00:00): https://muse.ai/files/1411454692051886/1705742627850428/44cel2zdja4s0g8btmtov1kp/pocket-entirety-seg2.tar.zst.part0050
+- pocket-entirety-seg2.tar.zst.part0051 (expires 2027-01-04T05:47:58+00:00): https://muse.ai/files/1411454692051886/1661179635152161/4waz8pv29wv28x9dfkt5a4wr/pocket-entirety-seg2.tar.zst.part0051
+- pocket-entirety-seg2.tar.zst.part0052 (expires 2027-01-04T05:48:00+00:00): https://muse.ai/files/1411454692051886/2223566114861607/rdwj04qfz5rkxeqj51ujf4xa/pocket-entirety-seg2.tar.zst.part0052
+- pocket-entirety-seg2.tar.zst.part0053 (expires 2027-01-04T05:48:01+00:00): https://muse.ai/files/1411454692051886/1766776954810738/typk7chr64gefgshlc0ex1vi/pocket-entirety-seg2.tar.zst.part0053
+- pocket-entirety-seg2.tar.zst.part0054 (expires 2027-01-04T05:48:03+00:00): https://muse.ai/files/1411454692051886/1594803772572535/cnvgeijo1bkpgrqn5x9ecj15/pocket-entirety-seg2.tar.zst.part0054
+- pocket-entirety-seg2.tar.zst.part0055 (expires 2027-01-04T05:48:05+00:00): https://muse.ai/files/1411454692051886/1534881398531161/w0xb0pjcm4n07wck7zld2etw/pocket-entirety-seg2.tar.zst.part0055
+- pocket-entirety-seg2.tar.zst.part0056 (expires 2027-01-04T05:48:07+00:00): https://muse.ai/files/1411454692051886/1878604759958793/zyzrv3hcocu2nxq889koj8ew/pocket-entirety-seg2.tar.zst.part0056
+- pocket-entirety-seg2.tar.zst.part0057 (expires 2027-01-04T05:48:09+00:00): https://muse.ai/files/1411454692051886/2741823169581144/flxa87bgzgegox4fc03rqzxi/pocket-entirety-seg2.tar.zst.part0057
+- pocket-entirety-seg2.tar.zst.part0058 (expires 2027-01-04T05:48:10+00:00): https://muse.ai/files/1411454692051886/1190446493392197/8xrrqxd7o2makrrz1buckhx7/pocket-entirety-seg2.tar.zst.part0058
 
-## Segment 3 — 0/50 chunks linked (whole_sha256 `284bee4d703131b7480ab8524ea6375937183ff819de1ef7aa97a80028158ab1`)
-Missing unlinked parts locally: 42 (rebuild from retained source before upload; not linked, do not rely).
+## Segment 3: 0/50 chunks linked
+Whole sha256 `284bee4d703131b7480ab8524ea6375937183ff819de1ef7aa97a80028158ab1` compressed 2592333579 zstd OK
 
-## Segment 4 — 0/59 chunks linked (whole_sha256 `23c1a75b5f6e6636f97c2a24a068284cc8478e7efbc2204ead62bcaf24576890`)
-Missing unlinked parts locally: 39 (rebuild from retained source before upload; not linked, do not rely).
+## Segment 4: 0/59 chunks linked
+Whole sha256 `23c1a75b5f6e6636f97c2a24a068284cc8478e7efbc2204ead62bcaf24576890` compressed 3083537249 zstd OK
 
-## Segment 5 — 79/79 chunks linked COMPLETE (whole_sha256 `83b1873cd91a9c0bd874c4d12ec8ebb61a0c1fd794f6aa8af45d76ada25240ee`)
+## Segment 5: 79/79 chunks linked
+Whole sha256 `83b1873cd91a9c0bd874c4d12ec8ebb61a0c1fd794f6aa8af45d76ada25240ee` compressed 4094778635 zstd OK
 - SHA256SUMS (expires 2027-01-03T16:49:38+00:00): https://muse.ai/files/1411454692051886/1763135362050229/vru01dot7cnk8hs35m29vc1e/SHA256SUMS
 - SNAPSHOT.md (expires 2027-01-03T16:49:39+00:00): https://muse.ai/files/1411454692051886/1209242018238126/2uwmq9cy3ze0ktt3y69xx90r/SNAPSHOT.md
+- result.json (expires 2027-01-03T16:49:39+00:00): https://muse.ai/files/1411454692051886/1742176373910367/17g5ax1qzugdp0yqtohaecsn/result.json
 - pocket-entirety-seg5.tar.zst.part0000 (expires 2027-01-03T16:49:40+00:00): https://muse.ai/files/1411454692051886/1522429516519378/yet76e36gobj757l3jcbwn5r/pocket-entirety-seg5.tar.zst.part0000
 - pocket-entirety-seg5.tar.zst.part0001 (expires 2027-01-03T16:49:43+00:00): https://muse.ai/files/1411454692051886/2104719273572803/nis4wkxdi4h1ykf5vrhokdyo/pocket-entirety-seg5.tar.zst.part0001
 - pocket-entirety-seg5.tar.zst.part0002 (expires 2027-01-03T16:49:46+00:00): https://muse.ai/files/1411454692051886/1574808754705351/34o6snh9bao213uhzw8pok5f/pocket-entirety-seg5.tar.zst.part0002
@@ -203,11 +270,12 @@ Missing unlinked parts locally: 39 (rebuild from retained source before upload; 
 - pocket-entirety-seg5.tar.zst.part0076 (expires 2027-01-04T01:01:12+00:00): https://muse.ai/files/1411454692051886/1216339787566740/w8g40gsyjlhop5pfltd4mojx/pocket-entirety-seg5.tar.zst.part0076
 - pocket-entirety-seg5.tar.zst.part0077 (expires 2027-01-04T01:01:14+00:00): https://muse.ai/files/1411454692051886/1650777010154259/y45twjon6bkshfdfamaoed8w/pocket-entirety-seg5.tar.zst.part0077
 - pocket-entirety-seg5.tar.zst.part0078 (expires 2027-01-04T01:01:17+00:00): https://muse.ai/files/1411454692051886/1541962597843847/46dlp91iy2jqzwwezuswdkdr/pocket-entirety-seg5.tar.zst.part0078
-- result.json (expires 2027-01-03T16:49:39+00:00): https://muse.ai/files/1411454692051886/1742176373910367/17g5ax1qzugdp0yqtohaecsn/result.json
 
-## Segment 6 — 81/81 chunks linked COMPLETE (whole_sha256 `dddf4cd3b7a9aa4efb687bcbaeabe30ef99d34ed04d220b1a4e5cdaa2aa23488`)
+## Segment 6: 81/81 chunks linked
+Whole sha256 `dddf4cd3b7a9aa4efb687bcbaeabe30ef99d34ed04d220b1a4e5cdaa2aa23488` compressed 4242722606 zstd OK
 - SHA256SUMS (expires 2027-01-04T01:01:18+00:00): https://muse.ai/files/1411454692051886/1208613644938364/d0jmg05k4ccrap11o2web8no/SHA256SUMS
 - SNAPSHOT.md (expires 2027-01-04T01:01:18+00:00): https://muse.ai/files/1411454692051886/1499020782411686/cvuggsdm3h6djnx96xg2gn26/SNAPSHOT.md
+- result.json (expires 2027-01-04T01:01:19+00:00): https://muse.ai/files/1411454692051886/2257208071567439/4mizkppxuxz1hggkh7ms0gmu/result.json
 - pocket-entirety-seg6.tar.zst.part0000 (expires 2027-01-04T01:01:20+00:00): https://muse.ai/files/1411454692051886/1335185645466640/n55choogccang21fjv37ylkb/pocket-entirety-seg6.tar.zst.part0000
 - pocket-entirety-seg6.tar.zst.part0001 (expires 2027-01-04T01:01:22+00:00): https://muse.ai/files/1411454692051886/1503099638462849/5xs7nfmudip7q4zvr0c5j1jn/pocket-entirety-seg6.tar.zst.part0001
 - pocket-entirety-seg6.tar.zst.part0002 (expires 2027-01-04T01:01:26+00:00): https://muse.ai/files/1411454692051886/2497401114001187/bq0nnqyy3mz8knt2hynjuwvw/pocket-entirety-seg6.tar.zst.part0002
@@ -289,11 +357,12 @@ Missing unlinked parts locally: 39 (rebuild from retained source before upload; 
 - pocket-entirety-seg6.tar.zst.part0078 (expires 2027-01-04T01:40:06+00:00): https://muse.ai/files/1411454692051886/3739457419564627/qgli359k0wypdkfodaq2ok2m/pocket-entirety-seg6.tar.zst.part0078
 - pocket-entirety-seg6.tar.zst.part0079 (expires 2027-01-04T01:40:09+00:00): https://muse.ai/files/1411454692051886/1480252997161858/ge3ylqgijhr3ggz7xellj39q/pocket-entirety-seg6.tar.zst.part0079
 - pocket-entirety-seg6.tar.zst.part0080 (expires 2027-01-04T01:40:12+00:00): https://muse.ai/files/1411454692051886/30235614116124815/x70nqutz1rjcnymhcvvqpy6b/pocket-entirety-seg6.tar.zst.part0080
-- result.json (expires 2027-01-04T01:01:19+00:00): https://muse.ai/files/1411454692051886/2257208071567439/4mizkppxuxz1hggkh7ms0gmu/result.json
 
-## Segment 7 — 65/65 chunks linked COMPLETE (whole_sha256 `5267e279b4b3984371721121c4014d5324af08b541a7ce8bc29294d04afe31c1`)
+## Segment 7: 65/65 chunks linked
+Whole sha256 `5267e279b4b3984371721121c4014d5324af08b541a7ce8bc29294d04afe31c1` compressed 3393382559 zstd OK
 - SHA256SUMS (expires 2027-01-04T01:40:14+00:00): https://muse.ai/files/1411454692051886/1514284747293452/fnvmljscebgbvzbdp6hxm8vr/SHA256SUMS
 - SNAPSHOT.md (expires 2027-01-04T01:40:14+00:00): https://muse.ai/files/1411454692051886/1733766181579043/xxc5zlq0yn7th95lts0c1dar/SNAPSHOT.md
+- result.json (expires 2027-01-04T01:40:15+00:00): https://muse.ai/files/1411454692051886/1175854021851897/zya3p439kvmxewvkn401xwn1/result.json
 - pocket-entirety-seg7.tar.zst.part0000 (expires 2027-01-04T01:40:16+00:00): https://muse.ai/files/1411454692051886/2898546857193543/qcdn27o2i7i0k29hr0v3loto/pocket-entirety-seg7.tar.zst.part0000
 - pocket-entirety-seg7.tar.zst.part0001 (expires 2027-01-04T01:40:19+00:00): https://muse.ai/files/1411454692051886/1666454718495730/dp3w6py7y2etfeu2pb2592od/pocket-entirety-seg7.tar.zst.part0001
 - pocket-entirety-seg7.tar.zst.part0002 (expires 2027-01-04T01:40:21+00:00): https://muse.ai/files/1411454692051886/1658527005496808/g8n6jdoa9vwtprxv7rdv5zr9/pocket-entirety-seg7.tar.zst.part0002
@@ -359,11 +428,12 @@ Missing unlinked parts locally: 39 (rebuild from retained source before upload; 
 - pocket-entirety-seg7.tar.zst.part0062 (expires 2027-01-04T01:53:44+00:00): https://muse.ai/files/1411454692051886/2347510909158357/85iadvqdr0tzxmqm6f85i3e0/pocket-entirety-seg7.tar.zst.part0062
 - pocket-entirety-seg7.tar.zst.part0063 (expires 2027-01-04T02:51:39+00:00): https://muse.ai/files/1411454692051886/1846852566585451/afriifsikteek2eku1u89bxc/pocket-entirety-seg7.tar.zst.part0063
 - pocket-entirety-seg7.tar.zst.part0064 (expires 2027-01-04T02:51:40+00:00): https://muse.ai/files/1411454692051886/1122957134138741/6bcdvmneau4a5jxrx7xamzw3/pocket-entirety-seg7.tar.zst.part0064
-- result.json (expires 2027-01-04T01:40:15+00:00): https://muse.ai/files/1411454692051886/1175854021851897/zya3p439kvmxewvkn401xwn1/result.json
 
-## Segment 8 — 69/69 chunks linked COMPLETE (whole_sha256 `f0f7d90b4e5e17769bc49e6084c4a621f50a45f02dfe26786ddd872b3641d77a`)
+## Segment 8: 69/69 chunks linked
+Whole sha256 `f0f7d90b4e5e17769bc49e6084c4a621f50a45f02dfe26786ddd872b3641d77a` compressed 3606814455 zstd OK
 - SHA256SUMS (expires 2027-01-04T02:51:41+00:00): https://muse.ai/files/1411454692051886/30395166423502716/nkq9mc1vo3uv120nlnkot9dk/SHA256SUMS
 - SNAPSHOT.md (expires 2027-01-04T02:51:41+00:00): https://muse.ai/files/1411454692051886/1138359182583458/tol7pjonyod8lse93w2yihzo/SNAPSHOT.md
+- result.json (expires 2027-01-04T02:51:42+00:00): https://muse.ai/files/1411454692051886/4705333889698062/zyf6slwkyl2ddcm32ppmq4s6/result.json
 - pocket-entirety-seg8.tar.zst.part0000 (expires 2027-01-04T02:51:42+00:00): https://muse.ai/files/1411454692051886/29790775983874642/clgu6bljid0z30ehbh7m01yi/pocket-entirety-seg8.tar.zst.part0000
 - pocket-entirety-seg8.tar.zst.part0001 (expires 2027-01-04T02:51:44+00:00): https://muse.ai/files/1411454692051886/1093238320454364/428qh17o7oukrsm5ijynpnog/pocket-entirety-seg8.tar.zst.part0001
 - pocket-entirety-seg8.tar.zst.part0002 (expires 2027-01-04T02:51:46+00:00): https://muse.ai/files/1411454692051886/1746577787078042/3m58xu0ynkx962m4tc8odh20/pocket-entirety-seg8.tar.zst.part0002
@@ -433,11 +503,12 @@ Missing unlinked parts locally: 39 (rebuild from retained source before upload; 
 - pocket-entirety-seg8.tar.zst.part0066 (expires 2027-01-04T03:40:01+00:00): https://muse.ai/files/1411454692051886/1662828768480363/3mey65nynpopg4ihovqh8wip/pocket-entirety-seg8.tar.zst.part0066
 - pocket-entirety-seg8.tar.zst.part0067 (expires 2027-01-04T03:40:04+00:00): https://muse.ai/files/1411454692051886/29678919051759754/uudhfvfz2h0oi7onm8qauicy/pocket-entirety-seg8.tar.zst.part0067
 - pocket-entirety-seg8.tar.zst.part0068 (expires 2027-01-04T03:40:07+00:00): https://muse.ai/files/1411454692051886/4860939627483380/ut416x7xrdhzuj9blyzbdpvu/pocket-entirety-seg8.tar.zst.part0068
-- result.json (expires 2027-01-04T02:51:42+00:00): https://muse.ai/files/1411454692051886/4705333889698062/zyf6slwkyl2ddcm32ppmq4s6/result.json
 
-## Segment 9 — 72/72 chunks linked COMPLETE (whole_sha256 `73207aa2a3187956eaa74469b4c43982c0a179dfa89b7ccfa2f0a8d4af3a0c9d`)
+## Segment 9: 72/72 chunks linked
+Whole sha256 `73207aa2a3187956eaa74469b4c43982c0a179dfa89b7ccfa2f0a8d4af3a0c9d` compressed 3735025141 zstd OK
 - SHA256SUMS (expires 2027-01-04T03:40:08+00:00): https://muse.ai/files/1411454692051886/1722352139368077/myj91m15d57jh5n6091kib99/SHA256SUMS
 - SNAPSHOT.md (expires 2027-01-04T03:40:09+00:00): https://muse.ai/files/1411454692051886/1483653753749647/d8pu0bc8m4zt3i2lzs5fs1r5/SNAPSHOT.md
+- result.json (expires 2027-01-04T03:40:09+00:00): https://muse.ai/files/1411454692051886/2690072961491799/vdra8l0d6d3wfgmptv2clpe0/result.json
 - pocket-entirety-seg9.tar.zst.part0000 (expires 2027-01-04T03:40:10+00:00): https://muse.ai/files/1411454692051886/2649727915539070/k1o0nbu5llurf4dwiz0f4e8x/pocket-entirety-seg9.tar.zst.part0000
 - pocket-entirety-seg9.tar.zst.part0001 (expires 2027-01-04T03:40:13+00:00): https://muse.ai/files/1411454692051886/2237287320190244/cj494as2v22iquuer7jnadf5/pocket-entirety-seg9.tar.zst.part0001
 - pocket-entirety-seg9.tar.zst.part0002 (expires 2027-01-04T03:40:16+00:00): https://muse.ai/files/1411454692051886/4898609613706200/3q2wzmhbmid3qfqfjilnl26d/pocket-entirety-seg9.tar.zst.part0002
@@ -510,14 +581,15 @@ Missing unlinked parts locally: 39 (rebuild from retained source before upload; 
 - pocket-entirety-seg9.tar.zst.part0069 (expires 2027-01-04T03:58:38+00:00): https://muse.ai/files/1411454692051886/1201745162505087/oq3mya1pliubn05ikgagikcf/pocket-entirety-seg9.tar.zst.part0069
 - pocket-entirety-seg9.tar.zst.part0070 (expires 2027-01-04T03:58:41+00:00): https://muse.ai/files/1411454692051886/1507861014038949/2r8fxs1moki0pctxyndlvkyo/pocket-entirety-seg9.tar.zst.part0070
 - pocket-entirety-seg9.tar.zst.part0071 (expires 2027-01-04T03:58:43+00:00): https://muse.ai/files/1411454692051886/4475205802730697/ex9n1tbfcpv46762jevf3pyc/pocket-entirety-seg9.tar.zst.part0071
-- result.json (expires 2027-01-04T03:40:09+00:00): https://muse.ai/files/1411454692051886/2690072961491799/vdra8l0d6d3wfgmptv2clpe0/result.json
 
-## Segment 10 — 0/65 chunks linked (whole_sha256 `73553ecee13360c482d61c7c5f5da7b62f10e7ea9891adf35ff948dba239d861`)
-Missing unlinked parts locally: 14 (rebuild from retained source before upload; not linked, do not rely).
+## Segment 10: 0/65 chunks linked
+Whole sha256 `73553ecee13360c482d61c7c5f5da7b62f10e7ea9891adf35ff948dba239d861` compressed 3363704192 zstd OK
 
-## Segment 11 — 73/73 chunks linked COMPLETE (whole_sha256 `7b6cda8ab31cde8ce3e9401304ef98917aeecd8b0ff4daada557ed33f7ecf20f`)
+## Segment 11: 73/73 chunks linked
+Whole sha256 `7b6cda8ab31cde8ce3e9401304ef98917aeecd8b0ff4daada557ed33f7ecf20f` compressed 3791179588 zstd OK
 - SHA256SUMS (expires 2027-01-04T03:58:44+00:00): https://muse.ai/files/1411454692051886/2736463423488789/lix7nn5z9o77oej94xaw3szt/SHA256SUMS
 - SNAPSHOT.md (expires 2027-01-04T03:58:45+00:00): https://muse.ai/files/1411454692051886/1534016212181572/dr0lrn7x3xxo9r23ma6c0uzf/SNAPSHOT.md
+- result.json (expires 2027-01-04T03:58:45+00:00): https://muse.ai/files/1411454692051886/1679277263510411/08yoat46qjd44gl9dxksmokn/result.json
 - pocket-entirety-seg11.tar.zst.part0000 (expires 2027-01-04T03:58:46+00:00): https://muse.ai/files/1411454692051886/1888728665658762/r6krih1vekhmz1gm9894kzqn/pocket-entirety-seg11.tar.zst.part0000
 - pocket-entirety-seg11.tar.zst.part0001 (expires 2027-01-04T03:58:49+00:00): https://muse.ai/files/1411454692051886/1881019313197541/nophxzjatxkyt6twgcy5tptq/pocket-entirety-seg11.tar.zst.part0001
 - pocket-entirety-seg11.tar.zst.part0002 (expires 2027-01-04T03:58:52+00:00): https://muse.ai/files/1411454692051886/1845369793192577/a1r1llceev9pn3u2tht2igbt/pocket-entirety-seg11.tar.zst.part0002
@@ -591,27 +663,30 @@ Missing unlinked parts locally: 14 (rebuild from retained source before upload; 
 - pocket-entirety-seg11.tar.zst.part0070 (expires 2027-01-04T04:19:10+00:00): https://muse.ai/files/1411454692051886/1207874168442262/yu3x0oy3iijkt0gh2i57rjt0/pocket-entirety-seg11.tar.zst.part0070
 - pocket-entirety-seg11.tar.zst.part0071 (expires 2027-01-04T04:19:12+00:00): https://muse.ai/files/1411454692051886/4276275462669969/xfxuoltviotvr6q5shmxqum8/pocket-entirety-seg11.tar.zst.part0071
 - pocket-entirety-seg11.tar.zst.part0072 (expires 2027-01-04T04:19:14+00:00): https://muse.ai/files/1411454692051886/3028460647523143/edddfnzfzhl5bsoe1pu76vrj/pocket-entirety-seg11.tar.zst.part0072
-- result.json (expires 2027-01-04T03:58:45+00:00): https://muse.ai/files/1411454692051886/1679277263510411/08yoat46qjd44gl9dxksmokn/result.json
 
-## Segment 12 — 5/46 chunks linked (whole_sha256 `15e0f1bed82f5d024b86c88882ab0882e75518e2c3ffb714c41bc640e1eef01d`)
+## Segment 12: 5/46 chunks linked
+Whole sha256 `15e0f1bed82f5d024b86c88882ab0882e75518e2c3ffb714c41bc640e1eef01d` compressed 2404706545 zstd OK
 - SHA256SUMS (expires 2027-01-04T04:19:14+00:00): https://muse.ai/files/1411454692051886/30400193259665218/d8oxdk3k9v6pauv5fycs05tv/SHA256SUMS
 - SNAPSHOT.md (expires 2027-01-04T04:19:14+00:00): https://muse.ai/files/1411454692051886/4510354189214726/j3hi9bavco4al9alglv5xqrt/SNAPSHOT.md
+- result.json (expires 2027-01-04T04:19:15+00:00): https://muse.ai/files/1411454692051886/1394931499307812/3jp1x4e5j82vuy7906v0ym3m/result.json
 - pocket-entirety-seg12.tar.zst.part0000 (expires 2027-01-04T04:19:16+00:00): https://muse.ai/files/1411454692051886/2401140590647429/0pna11vytc62ojyw6zehtupw/pocket-entirety-seg12.tar.zst.part0000
 - pocket-entirety-seg12.tar.zst.part0001 (expires 2027-01-04T04:19:17+00:00): https://muse.ai/files/1411454692051886/1989357498695896/mm1wiirfzhsqw4z886stiu49/pocket-entirety-seg12.tar.zst.part0001
 - pocket-entirety-seg12.tar.zst.part0002 (expires 2027-01-04T04:19:19+00:00): https://muse.ai/files/1411454692051886/1487970616787440/b3rbvc4m3lqbujrfhvbeygr3/pocket-entirety-seg12.tar.zst.part0002
 - pocket-entirety-seg12.tar.zst.part0003 (expires 2027-01-04T04:19:22+00:00): https://muse.ai/files/1411454692051886/1484638109983690/v9wkorr6s29unl3grx140pwm/pocket-entirety-seg12.tar.zst.part0003
 - pocket-entirety-seg12.tar.zst.part0004 (expires 2027-01-04T04:19:24+00:00): https://muse.ai/files/1411454692051886/1214371814458218/oq10el3720bnqasegrd8wrq6/pocket-entirety-seg12.tar.zst.part0004
-- result.json (expires 2027-01-04T04:19:15+00:00): https://muse.ai/files/1411454692051886/1394931499307812/3jp1x4e5j82vuy7906v0ym3m/result.json
 
-## Segment 13 — 0/73 chunks linked (whole_sha256 `efd7c017a964ea983915900d42401a3904a8e1dccc862b7205c168063a787cd8`)
-Missing unlinked parts locally: 59 (rebuild from retained source before upload; not linked, do not rely).
+## Segment 13: 0/73 chunks linked
+Whole sha256 `efd7c017a964ea983915900d42401a3904a8e1dccc862b7205c168063a787cd8` compressed 3820195961 zstd OK
 
-## Segment 14 — 0/62 chunks linked (whole_sha256 `f24c0c640e10e4f6c42538db107a28809afd55f47acf78254019831e5be94ef8`)
-Missing unlinked parts locally: 61 (rebuild from retained source before upload; not linked, do not rely).
+## Segment 14: 0/62 chunks linked
+Whole sha256 `f24c0c640e10e4f6c42538db107a28809afd55f47acf78254019831e5be94ef8` compressed 3200443106 zstd OK
 
-## Segment 15 — 0/69 chunks linked (whole_sha256 `15747f7dd4887a06e415a6f80ba67a3c112a1a90435722b57431f84a407fca99`)
-Missing unlinked parts locally: 21 (rebuild from retained source before upload; not linked, do not rely).
+## Segment 15: 0/69 chunks linked
+Whole sha256 `15747f7dd4887a06e415a6f80ba67a3c112a1a90435722b57431f84a407fca99` compressed 3596652775 zstd OK
+NOTE: chunks absent locally (rebuild from retained source before upload).
 
-## Segment 16 — 0/65 chunks linked (whole_sha256 `bffd0d5994e45bd8132603b6c4fc8232825f0c704aeaf75ab8f7c2cbe138bda4`)
+## Segment 16: 0/65 chunks linked
+Whole sha256 `bffd0d5994e45bd8132603b6c4fc8232825f0c704aeaf75ab8f7c2cbe138bda4` compressed 3396067786 zstd OK
 
-## Segment 17 — 0/51 chunks linked (whole_sha256 `070704dd5cf801cbe0241e0589eb34cfdb283e4b81ba8250e1473325860a00cf`)
+## Segment 17: 0/51 chunks linked
+Whole sha256 `070704dd5cf801cbe0241e0589eb34cfdb283e4b81ba8250e1473325860a00cf` compressed 2653950004 zstd OK
