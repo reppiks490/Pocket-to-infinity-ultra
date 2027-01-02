@@ -216,3 +216,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v67
 133 fixed local methods. Exact descriptive mean, median and unscaled absolute deviations for 1–128 supplied abstract rational values. Original #1474 and independent #1531. 197 independent cases, 52,791 fields, eight refusals; six source tests. All 132 previous descriptors identical; 67 transport suites, 1,008 successes, 1,153 refusals, 245 source tests. Native encoded-result cap 512 KiB. No physical/financial interpretation, anomaly classification, inference, prediction or public deployment.
+
+## Native v68
+134 fixed local methods. Exact formal rational polynomial resultant via bounded Sylvester determinant, degrees 0–8, nonzero polynomials; low-to-high coefficients. Original #1547 and independent #1549, 304 Euclidean reference cases and 1,216 checks, eight expected refusals. Candidate local digest corrected for trailing blank line. All 133 previous descriptors preserved; 68 transport suites, 1,022 successes, 1,169 refusals, 247 source tests. No physical, predictive or financial interpretation, no installed host activation or public deployment.
