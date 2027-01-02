@@ -243,3 +243,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v76
 142 fixed local methods. Typed composite grouping with exact field-presence counts and stable row membership. Original #1593, independent #1598: 385 cases, 11,396 rows, eight refusals and two tests. All 141 prior descriptors preserved; 76 suites, 1,118 successes and 1,297 expected refusals, 265 tests. No installed host or deployment.
+
+## Native v77
+143 fixed local methods. Exact rational least-squares projection, residual, rank and canonical coefficients. Original #1597, independent #1602: 384 cases, eight refusals and three tests. All 142 prior descriptors preserved; 77 suites, 1,130 successes, 1,313 expected refusals, 268 tests. No installed host or deployment.
