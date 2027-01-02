@@ -4,6 +4,7 @@ MCP stdio for authorized local clients; no capability installation or host acces
 import argparse, base64, hashlib, json, pathlib, sys, math
 HERE = pathlib.Path(__file__).resolve().parent
 PINS = {
+ "characteristic_polynomial.py": "65db6759301c2dadca531de4371f7bf665f9bad67281462202faf81a73b80b02",
  "typed_pivot.py": "8b7a40a5c0c18b32bc425ddae3356fce6348e84eb7372ca7e824516fec013e7a",
  "rational_least_squares.py": "75aeaf1a6835e6e48ad15b2ec095bbdb5ef9ae1ed931bbf15e90e77e77f249c7",
  "typed_group.py": "76c0f6a335e77568a4852ce3b1cfc16fab3796cbdb5138e8acef74e9cb85040f",
@@ -188,6 +189,7 @@ from convex_hull import evaluate as convex_hull_evaluate
 from typed_row_sort import evaluate as typed_row_sort_evaluate
 from rational_least_squares import evaluate as rational_least_squares_evaluate
 from typed_pivot import evaluate as typed_pivot_evaluate
+from characteristic_polynomial import evaluate as characteristic_polynomial_evaluate
 from typed_group import evaluate as typed_group_evaluate
 from symmetric_inertia import evaluate as symmetric_inertia_evaluate
 from typed_lookup import evaluate as typed_lookup_evaluate
@@ -209,6 +211,7 @@ def abstract_rational_convex_hull(a):return bounded_coverage_result(convex_hull_
 def literal_typed_row_sort(a):return bounded_coverage_result(typed_row_sort_evaluate(a))
 def abstract_rational_least_squares(a):return bounded_coverage_result(rational_least_squares_evaluate(a))
 def literal_typed_sparse_pivot(a):return bounded_coverage_result(typed_pivot_evaluate(a))
+def abstract_rational_characteristic_polynomial(a):return bounded_coverage_result(characteristic_polynomial_evaluate(a))
 def literal_typed_group_partition(a):return bounded_coverage_result(typed_group_evaluate(a))
 def abstract_symmetric_rational_inertia(a):return bounded_coverage_result(symmetric_inertia_evaluate(a))
 def literal_typed_lookup_preview(a):return bounded_coverage_result(typed_lookup_evaluate(a))
@@ -760,6 +763,7 @@ OPS={
  "data.literal_typed_group_partition":(literal_typed_group_partition,"Exact literal typed composite grouping with stable row membership and field-presence counts; missing/null distinct; no external write.",obj({"records":array({"type":"object","maxProperties":32,"additionalProperties":{"type":["string","integer","boolean","null"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991}},0,256),"keys":array({"type":"string","maxLength":128},1,8),"summarize":array({"type":"string","maxLength":128},1,8)})),
  "math.abstract_rational_least_squares":(abstract_rational_least_squares,"Exact bounded formal rational least-squares projection, residual, rank and canonical solution; no statistical or predictive interpretation.",obj({"matrix":array(array({"type":"string","maxLength":20},1,8),1,8),"target":array({"type":"string","maxLength":20},1,8)})),
  "data.literal_typed_sparse_pivot":(literal_typed_sparse_pivot,"Exact sparse literal typed labeled pivot; collisions retained, no filling or aggregation.",obj({"records":array({"type":"object","maxProperties":32,"additionalProperties":{"type":["string","integer","boolean","null"],"maxLength":256,"minimum":-9007199254740991,"maximum":9007199254740991}},0,256),"row_field":{"type":"string","maxLength":128},"column_field":{"type":"string","maxLength":128},"value_field":{"type":"string","maxLength":128}})),
+ "math.abstract_rational_characteristic_polynomial":(abstract_rational_characteristic_polynomial,"Exact formal characteristic polynomial, trace and determinant of bounded rational square matrix; no numerical eigenvalue or predictive inference.",obj({"matrix":array(array({"type":"string","maxLength":20},1,6),1,6)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -792,7 +796,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"78.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"79.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":

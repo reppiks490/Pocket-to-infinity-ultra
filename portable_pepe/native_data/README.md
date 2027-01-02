@@ -249,3 +249,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v78
 144 fixed local methods. Sparse literal typed pivot preserving missing, null, typed value and collisions. Original #1601, independent #1609: 384 cases, 18,920 rows, 2,985 collision cells, eight refusals and two tests. All 143 prior descriptors preserved; 78 suites, 1,142 successes, 1,329 expected refusals, 270 tests. No installed host or deployment.
+
+## Native v79
+145 fixed local methods. Exact rational characteristic polynomial, trace and determinant. Original #1605, independent #1613: 384 matrices, 7,932 principal minors, 102 singular cases, eight refusals, three tests. Candidate receipt-only newline correction verified. All 144 prior descriptors preserved; 79 suites, 1,154 successes, 1,345 expected refusals, 273 tests. No installed host or deployment.
