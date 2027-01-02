@@ -11,6 +11,18 @@
 
 # Pocket to Infinity — ULTRA
 
+## Pocket Foundry
+
+The public branch `model/foundry/T-820` includes Pocket Foundry, an integrated local web app, CLI and MCP workspace. You can browse and download the repository and application ZIP without a GitHub account.
+
+- [Get the complete application and source ZIP](foundry_delivery/Pocket-Foundry-d98aa8094045.zip)
+- [Run Foundry](FOUNDRY.md)
+- [Delivery and verification notes](foundry_delivery/Pocket-Native-Handoff.md)
+- [Public package directory and historical design files](foundry_delivery/README.md)
+- [Open pull request #750](https://github.com/reppiks490/Pocket-to-infinity-ultra/pull/750)
+
+The old standalone mockup is labeled in [the historical archive](foundry_delivery/archive/). Follow the setup guide above for the integrated app.
+
 **Start with [HANDOFF.md](HANDOFF.md).** Pocket combines a local tool registry, typed computations and an offline MCP server. The large artifact library and the catalog database are separate from this Git checkout. Their availability depends on the owner's current release snapshot.
 
 ## Use a fresh clone

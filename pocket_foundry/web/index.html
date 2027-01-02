@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pocket to Infinity · Foundry</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="bar wrap">
+    <div class="brand">
+      <svg width="49" height="36" viewBox="0 0 54 38" aria-hidden="true">
+        <path d="M29 21C37 30 40 32 46 28C54 20 49 8 41 8C32 8 23 30 13 30C1 30 0 8 13 8C17 8 20 11 23 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="27" cy="6" r="3" fill="#f4a26d"/>
+      </svg>
+      Pocket to Infinity
+    </div>
+    <nav aria-label="Workspace">
+      <button data-page="tools" aria-current="page">Foundry</button>
+      <button data-page="workflows">Workflows</button>
+      <button data-page="history">History</button>
+      <button data-page="memory">Memory</button>
+    </nav>
+    <span id="connection">Connecting…</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <div><h1 id="title">Run a tool</h1><p id="subtitle">Choose a tool, review its inputs and run it locally.</p></div>
+    <div class="actions">
+      <button id="import">Import a tool</button>
+      <input type="file" id="pack" accept=".json,application/json" hidden>
+      <button id="refresh">Refresh</button>
+    </div>
+  </div>
+  <div id="status" role="status" aria-live="polite" hidden></div>
+  <div class="workspace">
+    <aside class="panel">
+      <div class="search">
+        <label for="query" id="query-label">Tool library</label>
+        <input id="query" type="search" placeholder="Find a tool" autocomplete="off">
+        <button id="match">Find tools for this goal</button>
+        <details id="advisors">
+          <summary>Local AI planners</summary>
+          <p class="small">Optional. Two planners and a reviewer use one installed Ollama model. Only the goal and built-in catalog go to the local service.</p>
+          <button id="list-models">Check installed models</button>
+          <label id="use-model" hidden>Choose a local model<select id="model"></select></label>
+          <button id="council" hidden>Propose a workflow</button>
+        </details>
+        <div id="filter" class="filters" aria-label="Filter tools">
+          <button data-kind="all" aria-pressed="true">All</button>
+          <button data-kind="native" aria-pressed="false">Built-in</button>
+          <button data-kind="saved" aria-pressed="false">Saved</button>
+          <button data-kind="gateway" aria-pressed="false">Gateway</button>
+        </div>
+        <div id="count"></div>
+      </div>
+      <div id="items"></div>
+    </aside>
+    <div class="content">
+      <section id="editor" class="panel"></section>
+      <section id="results" class="panel" tabindex="-1" hidden></section>
+    </div>
+  </div>
+</main>
+<footer class="wrap">Local workspace · Runs and notes stay on this device. Exported packs include example inputs. Review them before sharing.</footer>
+<noscript>Enable JavaScript to use the local Pocket command center.</noscript>
+</body>
+</html>

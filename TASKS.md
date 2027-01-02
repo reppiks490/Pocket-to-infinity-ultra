@@ -6,6 +6,7 @@ expiry, DONE template mandatory. Counts at seeding (2026-12-29):
 
 | ID | Task | Lane | Pri | Depends | Status | Owner | Issue |
 |---|---|---|---|---|---|---|---|
+| T-820 | [Native Pocket Foundry, ZIP and verification](lanes/foundry.md) | foundry | P1 | pinned local sources | done | Foundry / Codex | #1 |
 | T-001 | Upload verified archive snapshot to Releases (re-split ≤1.4GiB parts + storage links in flight; final home = Releases) | infra-vault | P0 | repo private flip | claimed | Astra 6.3 models | #5 |
 | T-002 | ACCESS.md currency: all download links + expiry + verify/restore steps | infra-vault | P0 | T-001 links | claimed | Muse (worker) | #5 |
 | T-003 | Frontier wave 3+4 downloads | frontier-downloads | P1 | — | done | Muse | wave3 idx9377-9406, wave4 idx9422-9446 (2026-12-30) |
