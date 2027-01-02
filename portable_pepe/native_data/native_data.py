@@ -164,6 +164,7 @@ from decimal_representation import evaluate as decimal_representation_evaluate
 from pair_tolerance import evaluate as pair_tolerance_evaluate
 from contingency import evaluate as count_table_reference_evaluate
 from bernstein import evaluate as bernstein_midpoint_evaluate
+from civil_recurrence_preview import evaluate as civil_recurrence_preview_evaluate
 from rank_agreement import evaluate as rank_agreement_evaluate
 from table_window import evaluate as table_window_evaluate
 from recurrence import evaluate as recurrence_evaluate
@@ -174,6 +175,7 @@ from sparse_labels import evaluate as sparse_labels_evaluate
 from compatibility import evaluate as compatibility_evaluate
 from preimage import evaluate as preimage_evaluate
 def abstract_interval_sum(a):return bounded_coverage_result(interval_sum_evaluate(a))
+def static_civil_recurrence_preview(a):return bounded_coverage_result(civil_recurrence_preview_evaluate(a))
 def abstract_bernstein_midpoint_enclosure(a):return bounded_coverage_result(bernstein_midpoint_evaluate(a))
 def abstract_count_table_reference(a):return bounded_coverage_result(count_table_reference_evaluate(a))
 def abstract_reference_pair_tolerance(a):return bounded_coverage_result(pair_tolerance_evaluate(a))
@@ -702,6 +704,7 @@ OPS={
  "math.abstract_reference_pair_tolerance":(abstract_reference_pair_tolerance,"Exact descriptive directional tolerance for supplied abstract reference and candidate rational strings; no inferred tolerance, units or consequential decisions.",obj({"pairs":array(obj({"reference":{"type":"string","maxLength":26},"candidate":{"type":"string","maxLength":26}}),1,128),"absolute":{"type":"string","maxLength":26},"relative":{"type":"string","maxLength":26}})),
  "math.abstract_count_table_reference":(abstract_count_table_reference,"Exact descriptive product-of-margins reference for bounded abstract integer tables; residuals and descriptive contributions only, no significance or inference.",obj({"counts":array(array({"type":"integer","minimum":0,"maximum":999999999999},2,16),2,16)})),
  "math.abstract_bernstein_midpoint_enclosure":(abstract_bernstein_midpoint_enclosure,"Exact formal rational Bernstein basis conversion and midpoint convex-hull enclosure on [0,1], not exact extrema or prediction.",obj({"power":array({"type":"string","maxLength":26},1,13),"degree":{"type":"integer","minimum":0,"maximum":12},"queries":array({"type":"string","maxLength":26},1,64)})),
+ "calendar.static_civil_recurrence_preview":(static_civil_recurrence_preview,"Static bounded weekly Gregorian civil-date occurrence preview with explicit inclusion/exclusion and editable CSV; no alarms, calendar writes or dispatch.",obj({"anchor":{"type":"string","maxLength":10},"start":{"type":"string","maxLength":10},"end":{"type":"string","maxLength":10},"interval_weeks":{"type":"integer","minimum":1,"maximum":52},"weekdays":array({"type":"integer","minimum":1,"maximum":7},1,7),"exclude":array({"type":"string","maxLength":10},0,256),"include":array({"type":"string","maxLength":10},0,256)})),
 }
 def descriptors():
  return [{"name":n,"description":d,"inputSchema":s} for n,(_,d,s) in OPS.items()]
@@ -734,7 +737,7 @@ def reply(q):
   if method=="initialize":
    version=p.get("protocolVersion")
    if version not in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25"):version="2025-11-25"
-   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"63.0.0"}}
+   result={"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"pocket-native-data","version":"64.0.0"}}
   elif method=="ping":result={}
   elif method=="tools/list":result={"tools":descriptors()}
   elif method=="tools/call":
