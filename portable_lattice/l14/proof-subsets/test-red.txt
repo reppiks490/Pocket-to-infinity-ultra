@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_odd_tree_overlap_duplicate_positions (__main__.Subsets.test_odd_tree_overlap_duplicate_positions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "portable_lattice/l14/proof-subsets/test_subsets.py", line 73, in test_odd_tree_overlap_duplicate_positions
+    r=self.check(table(9),[0,1,2,6,7],[1,2,3,4,7,8]);self.assertEqual(r['intersection']['membership_rows'],3);self.assertEqual(r['left_minus_right']['membership_rows'],2)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "portable_lattice/l14/proof-subsets/test_subsets.py", line 56, in check
+    q,b,rows=bound(t,l,r);p=run(CLI,q);self.assertEqual((p.returncode,p.stderr),(0,b''),p.stderr);self.assertTrue(p.stdout,'missing proof subset receipt')
+                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'' is not true : missing proof subset receipt
+
+----------------------------------------------------------------------
+Ran 1 test in 0.620s
+
+FAILED (failures=1)

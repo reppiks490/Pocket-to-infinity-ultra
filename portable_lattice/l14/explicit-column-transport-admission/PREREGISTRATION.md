@@ -1,0 +1,2 @@
+# L14-L preregistration
+Verify one actual K receipt and its actual J coverage gate on same received canonical inert table. Caller explicit full original column permutation, no inferred mapping. Valid reordered headers/cells with fixed ordered selected rows can satisfy explicit interchange although K strict comparison fails; signed zero, bool/int, distinct wrong row order and wrong header fail. Header/count mismatch withholds row/cell comparison. No raw tokens/rows/headers/permutation or output table, repair, actual sharing, identity or hidden recovery.
