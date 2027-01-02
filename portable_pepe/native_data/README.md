@@ -210,3 +210,6 @@ Run all 18 verification suites. Public v72 retains 60 local kit methods and nine
 
 ## Native v65
 131 fixed local methods. Adds reversible literal typed rectangular grid/coordinate interchange with explicit dimensions, complete positional records and preservation of null, false, zero and literal Unicode. Original #1384 and independent review #1496. Pure source derivative removes standalone CLI and unused imports. All 130 previous descriptors identical; all 65 suite discovery totals agree, 984 successes, 1,121 expected refusals, 237 source tests. Independent 135 grids, 130,191 cells and 521,439 exact checks. Native encoded-result cap 512 KiB, no formula execution, external files, host activation or public deployment.
+
+## Native v66
+132 fixed local methods. Exact first and second signature levels and signed area for supplied abstract rational polygonal paths. Original #1385 and independent #1514. 194 independent cases, 193 concatenations, 5,038 field checks, eight refusals; two source tests include 256 shoelace comparisons. All 131 previous descriptors identical; 66 transport suites, 996 successes, 1,137 refusals and 239 source tests. No physical, time, prediction or external provider inference; no installed host activation or public deployment.
