@@ -1,0 +1,70 @@
+{
+  "compatibility": {
+    "mode": "fully_reported_selected_panel_to_two_boolean_outcomes"
+  },
+  "denominator_request": null,
+  "denominator_stdout_sha256": null,
+  "panel_request": {
+    "joint_request": {
+      "coupled_request": {
+        "equality_groups": [],
+        "panel": {
+          "baseline_roster": [
+            "secret-0",
+            "secret-1"
+          ],
+          "later_waves": [
+            "w0",
+            "w1"
+          ],
+          "records": [
+            {
+              "eligible": true,
+              "id": "secret-0",
+              "observed": true,
+              "wave": "w0"
+            },
+            {
+              "eligible": false,
+              "id": "secret-1",
+              "observed": false,
+              "wave": "w0"
+            },
+            {
+              "eligible": true,
+              "id": "secret-1",
+              "observed": true,
+              "wave": "w1"
+            }
+          ],
+          "selected_waves": [
+            "w0",
+            "w1"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "measure": "observed_count",
+          "mode": "repeat",
+          "op": ">=",
+          "value": "0",
+          "wave": "w0"
+        },
+        {
+          "measure": "eligible_count",
+          "mode": "repeat",
+          "op": ">=",
+          "value": "0",
+          "wave": "w1"
+        }
+      ]
+    },
+    "joint_stdout_sha256": "7d5ee0076d2706653c9da852fd15598e3aebfb81e427c51279c3ad702585491f",
+    "target_indices": [
+      0,
+      1
+    ]
+  },
+  "panel_stdout_sha256": "d1952b53c1c0bb713e82304998e0ffc5767c62a07d43beba28a3a62c1dd30560"
+}

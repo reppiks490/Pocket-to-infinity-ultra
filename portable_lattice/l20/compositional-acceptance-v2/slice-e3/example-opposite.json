@@ -1,0 +1,171 @@
+{
+  "common_request": {
+    "compatibility": {
+      "mode": "eligible_recorded_response_as_panel_observed"
+    },
+    "panel_request": {
+      "coupled_request": {
+        "equality_groups": [
+          {
+            "cells": [
+              {
+                "id": "secret-partial",
+                "wave": "w1"
+              },
+              {
+                "id": "secret-partial",
+                "wave": "w2"
+              }
+            ],
+            "group_id": "g0"
+          }
+        ],
+        "panel": {
+          "baseline_roster": [
+            "secret-complete",
+            "secret-none",
+            "secret-partial"
+          ],
+          "later_waves": [
+            "w1",
+            "w2"
+          ],
+          "records": [
+            {
+              "eligible": true,
+              "id": "secret-complete",
+              "observed": true,
+              "wave": "w1"
+            },
+            {
+              "eligible": true,
+              "id": "secret-none",
+              "observed": false,
+              "wave": "w1"
+            },
+            {
+              "eligible": true,
+              "id": "secret-complete",
+              "observed": true,
+              "wave": "w2"
+            },
+            {
+              "eligible": true,
+              "id": "secret-none",
+              "observed": false,
+              "wave": "w2"
+            }
+          ],
+          "selected_waves": [
+            "w1",
+            "w2"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "measure": "observed_count",
+          "mode": "repeat",
+          "op": "==",
+          "value": "1",
+          "wave": "w1"
+        },
+        {
+          "measure": "eligible_count",
+          "mode": "repeat",
+          "op": "==",
+          "value": "2",
+          "wave": "w2"
+        }
+      ]
+    },
+    "panel_stdout_sha256": "438ed3b515642d4eccbc13e16d17d7f6ea9dd63f0b8510b3f8a2132129cfb439",
+    "survey_request": {
+      "coupled_request": {
+        "roster_ids": [
+          "secret-complete",
+          "secret-none",
+          "secret-partial"
+        ],
+        "shared_unknown_ids": [
+          "secret-partial"
+        ],
+        "waves": [
+          {
+            "records": [
+              {
+                "eligibility": "eligible",
+                "id": "secret-complete",
+                "invited": true,
+                "response_status": "complete"
+              },
+              {
+                "eligibility": "eligible",
+                "id": "secret-none",
+                "invited": true,
+                "response_status": "none"
+              },
+              {
+                "eligibility": "unknown",
+                "id": "secret-partial",
+                "invited": true,
+                "response_status": "partial"
+              }
+            ],
+            "wave_id": "w1"
+          },
+          {
+            "records": [
+              {
+                "eligibility": "eligible",
+                "id": "secret-complete",
+                "invited": true,
+                "response_status": "complete"
+              },
+              {
+                "eligibility": "eligible",
+                "id": "secret-none",
+                "invited": true,
+                "response_status": "none"
+              },
+              {
+                "eligibility": "unknown",
+                "id": "secret-partial",
+                "invited": true,
+                "response_status": "partial"
+              }
+            ],
+            "wave_id": "w2"
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "constraints": [
+            {
+              "op": "==",
+              "target": "before_rate",
+              "value": "1/3"
+            }
+          ],
+          "metric": "eligible_complete",
+          "receipt_sha256": "b7cae9d92b246268c1a619c24e9ccfd05bc9fc96d3a646e02845895be05f7bdd"
+        },
+        {
+          "constraints": [
+            {
+              "op": "==",
+              "target": "after_rate",
+              "value": "2/3"
+            }
+          ],
+          "metric": "eligible_nonexcluded_recorded_response",
+          "receipt_sha256": "6483e2a8556bb425ac943804ac928e0460ad2d9a05e0a139438714897bc0a52f"
+        }
+      ]
+    },
+    "survey_stdout_sha256": "29226793c989f2a188ba22aca895131bf4ba645791c8da4220b73dd723116031"
+  },
+  "common_stdout_sha256": "41e3f4d96bc86404526d850814763a5daa6e707281e81175f71c7a1336c2111c",
+  "sensitivity_stdout_sha256": "1fb2fb5f96db050f446bfe6fb39c2fc1ee99350dd40613055e0219c3a52db8bf"
+}

@@ -1,0 +1,81 @@
+FEEE
+======================================================================
+ERROR: test_no_selection (__main__.Test.test_no_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-c-20261231/portable_lattice/l20/compositional-acceptance-v1/slice-c/test_slice_c.py", line 56, in test_no_selection
+    r=fixture();r["known_at"]=stamp(1);self.refuse(r,"SELECTION_GATE")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-c-20261231/portable_lattice/l20/compositional-acceptance-v1/slice-c/test_slice_c.py", line 34, in refuse
+    q=call(r);self.assertEqual(q.returncode,2,q.stderr.decode());self.assertEqual(q.stdout,b"");self.assertEqual(json.loads(q.stderr)["error"],code)
+                                                                                                                 ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_chain_unanchored (__main__.Test.test_chain_unanchored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-c-20261231/portable_lattice/l20/compositional-acceptance-v1/slice-c/test_slice_c.py", line 60, in test_chain_unanchored
+    r=fixture();r["chains"][0]["anchor"]["entry_sha256"]="f"*64;self.refuse(r,"CHAIN_GATE")
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-c-20261231/portable_lattice/l20/compositional-acceptance-v1/slice-c/test_slice_c.py", line 34, in refuse
+    q=call(r);self.assertEqual(q.returncode,2,q.stderr.decode());self.assertEqual(q.stdout,b"");self.assertEqual(json.loads(q.stderr)["error"],code)
+                                                                                                                 ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_graph_invalid (__main__.Test.test_graph_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-c-20261231/portable_lattice/l20/compositional-acceptance-v1/slice-c/test_slice_c.py", line 68, in test_graph_invalid
+    r=fixture();r["after_graph"]["steps"][0]["inputs"]=["notfound"];self.refuse(r,"LINEAGE_GATE")
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-c-20261231/portable_lattice/l20/compositional-acceptance-v1/slice-c/test_slice_c.py", line 34, in refuse
+    q=call(r);self.assertEqual(q.returncode,2,q.stderr.decode());self.assertEqual(q.stdout,b"");self.assertEqual(json.loads(q.stderr)["error"],code)
+                                                                                                                 ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_tied_frontier (__main__.Test.test_tied_frontier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-c-20261231/portable_lattice/l20/compositional-acceptance-v1/slice-c/test_slice_c.py", line 52, in test_tied_frontier
+    def test_tied_frontier(self):self.check((("0","1"),("1","2"),("2","3")))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-c-20261231/portable_lattice/l20/compositional-acceptance-v1/slice-c/test_slice_c.py", line 36, in check
+    r=fixture(intervals);x=self.ok(r)
+                           ^^^^^^^^^^
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-c-20261231/portable_lattice/l20/compositional-acceptance-v1/slice-c/test_slice_c.py", line 32, in ok
+    q=call(r);self.assertEqual(q.returncode,0,q.stderr.decode());return json.loads(q.stdout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-c-20261231/portable_lattice/l20/compositional-acceptance-v1/slice-c/slice_c.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.169s
+
+FAILED (failures=1, errors=3)

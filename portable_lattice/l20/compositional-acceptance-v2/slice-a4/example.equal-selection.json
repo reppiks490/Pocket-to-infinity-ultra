@@ -1,0 +1,117 @@
+{
+  "left": {
+    "diagnosis": {
+      "accepted_sha256": "455cdfc020139eeaabce7db118c9acc063795a6f6cbadd48e889a93fead00a87",
+      "contract": {
+        "fields": [
+          {
+            "name": "a",
+            "nullable": false,
+            "required": true,
+            "types": [
+              "integer"
+            ]
+          },
+          {
+            "name": "b",
+            "nullable": false,
+            "required": true,
+            "types": [
+              "string"
+            ]
+          }
+        ],
+        "unknown_fields": "reject"
+      },
+      "receipt_sha256": "139b9c578331e8b9ba7baf63c232ee425b6dde95d608f75745c5a372fac15e29",
+      "rules": [
+        {
+          "field": "a",
+          "name": "a_required",
+          "observed_kind": "absent",
+          "reason": "missing_required"
+        },
+        {
+          "field": "b",
+          "name": "b_null",
+          "observed_kind": "null",
+          "reason": "null_disallowed"
+        }
+      ],
+      "source_base64": "eyJiIjoieCJ9CnsiYiI6bnVsbH0KeyJhIjoxLCJiIjoiYmVmb3JlIn0K",
+      "source_sha256": "3e9169c59ae201d0a5d19a3028e12591f7e343a9cbc9eef148a27429d6468eb7"
+    },
+    "diagnosis_sha256": "218106bea318354c00bf046cee50f37634b2543afa59e4ac5dd3ce282af81c73",
+    "expected_root": "8ae19583bc8599cf9bb19fb963d1acd8e7f77462c5692f800d5b11c29240333e",
+    "ranges": [
+      {
+        "end": 2,
+        "start": 0
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "left_index": 0,
+      "right_index": 0
+    },
+    {
+      "left_index": 1,
+      "right_index": 1
+    }
+  ],
+  "right": {
+    "diagnosis": {
+      "accepted_sha256": "4b864b915a36b5703c3f599b2c9b0d365b1197efe7418d74232de772a752784e",
+      "contract": {
+        "fields": [
+          {
+            "name": "a",
+            "nullable": false,
+            "required": true,
+            "types": [
+              "integer"
+            ]
+          },
+          {
+            "name": "b",
+            "nullable": false,
+            "required": true,
+            "types": [
+              "string"
+            ]
+          }
+        ],
+        "unknown_fields": "reject"
+      },
+      "receipt_sha256": "75a11ba22e7b7b4e51733a89c36afb1d22d4f23a130d90f4defe4fe48e84e4ee",
+      "rules": [
+        {
+          "field": "a",
+          "name": "a_required",
+          "observed_kind": "absent",
+          "reason": "missing_required"
+        },
+        {
+          "field": "b",
+          "name": "b_null",
+          "observed_kind": "null",
+          "reason": "null_disallowed"
+        }
+      ],
+      "source_base64": "eyJiIjoieCJ9CnsiYiI6bnVsbH0KeyJhIjoxLCJiIjoiYWZ0ZXIifQo=",
+      "source_sha256": "8efc7d8b898500247c0b7b4b87026b8baaa81fb9088364fd8eab6220e022b6ea"
+    },
+    "diagnosis_sha256": "8d4d262281e3621ab1f567fb94c4edba08932c912c62e45e3bc30740896dd693",
+    "expected_root": "b47a6d85c57a6ca5a22704712ebbc6c4100d629b709761eb590e1cad6facd268",
+    "ranges": [
+      {
+        "end": 2,
+        "start": 0
+      }
+    ]
+  },
+  "rule_names": [
+    "a_required"
+  ]
+}

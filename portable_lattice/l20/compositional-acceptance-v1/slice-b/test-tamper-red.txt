@@ -1,0 +1,14 @@
+....F..........
+======================================================================
+FAIL: test_dependency_tamper_refusal (__main__.Test.test_dependency_tamper_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-b-20261231/portable_lattice/l20/compositional-acceptance-v1/slice-b/test_slice_b.py", line 59, in test_dependency_tamper_refusal
+    self.assertEqual(out.returncode,2);self.assertEqual(out.stdout,b"");self.assertEqual(json.loads(out.stderr)["error"],"DEPENDENCY_MISMATCH")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.706s
+
+FAILED (failures=1)

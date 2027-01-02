@@ -1,0 +1,31 @@
+F
+======================================================================
+FAIL: test_ternary_to_conditional_boolean (__main__.Test.test_ternary_to_conditional_boolean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SOURCE_ROOT>/portable_lattice/l20/compositional-acceptance-v2/slice-e6/test_slice_e6.py", line 54, in test_ternary_to_conditional_boolean
+    r=self.check(['UO']);self.assertEqual(r['original_ternary_completion_count'],3);self.assertEqual(r['conditional_boolean_completion_count'],2);self.assertEqual(r['conditional_support']['signed_difference_bounds'],['0','1'])
+      ^^^^^^^^^^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l20/compositional-acceptance-v2/slice-e6/test_slice_e6.py", line 49, in check
+    r=self.good(make(tr,idx));self.assertEqual(r['actual_families'],['L12','L06']);u=sum(v.count('U') for v in tr)
+      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SOURCE_ROOT>/portable_lattice/l20/compositional-acceptance-v2/slice-e6/test_slice_e6.py", line 45, in good
+    r=call(CLI,q);self.assertEqual((r.returncode,r.stderr),(0,b''));self.assertNotIn(b'synthetic-secret-',r.stdout);return json.loads(r.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"/opt/codex/runtimes/codex-primary-ru[228 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: c'
+-  b"an't open file '/workspace/scratch/f42f4026bc55/pocket-lattice-l20-v3-e6-202"
+-  b"70101/portable_lattice/l20/compositional-acceptance-v2/slice-e6/slice_e6.py'"
+-  b': [Errno 2] No such file or directory\n')
+
+----------------------------------------------------------------------
+Ran 1 test in 1.355s
+
+FAILED (failures=1)

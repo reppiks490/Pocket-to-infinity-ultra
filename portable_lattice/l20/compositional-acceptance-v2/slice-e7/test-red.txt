@@ -1,0 +1,30 @@
+F
+======================================================================
+FAIL: test_pairwise_not_triple (test_slice_e7.Tests.test_pairwise_not_triple)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-source-root>/portable_lattice/l20/compositional-acceptance-v2/slice-e7/test_slice_e7.py", line 41, in test_pairwise_not_triple
+    a=self.check(['III','IOO','OIO','OOI']);b=self.check(['OOO','OII','IOI','IIO']);self.assertEqual(a['pairwise_eligible_counts'],b['pairwise_eligible_counts']);self.assertEqual((a['common_eligible_count'],b['common_eligible_count']),(0,1))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-source-root>/portable_lattice/l20/compositional-acceptance-v2/slice-e7/test_slice_e7.py", line 33, in check
+    r=self.good(make(tr));common=[v for v in tr if 'I' not in v]
+      ^^^^^^^^^^^^^^^^^^^
+  File "<isolated-source-root>/portable_lattice/l20/compositional-acceptance-v2/slice-e7/test_slice_e7.py", line 29, in good
+    p=call(CLI,q);self.assertEqual((p.returncode,p.stderr),(0,b''));self.assertNotIn(b'hidden-synthetic-',p.stdout);return json.loads(p.stdout)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, b"<interpreter>[227 chars]y\n") != (0, b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'')
+- (2,
+-  b'<interpreter>: ca'
+-  b"n't open file '<isolated-source-root>/portable_lattice/l20/compositional-acceptance-v2/slice-e7/slice_e7.py':"
+-  b' [Errno 2] No such file or directory\n')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.523s
+
+FAILED (failures=1)

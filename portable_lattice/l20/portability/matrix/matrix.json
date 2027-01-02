@@ -1,0 +1,3394 @@
+{
+  "cells": [
+    {
+      "cell": "py312-c-utc",
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "original": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6",
+        "parsed_receipt": {
+          "fixtures": 21,
+          "original_zip_count": 20,
+          "pinned_manifest_sha256": "35b68f9d3e8b4824b9f90f3eaf317dd25534d53953c2138e124929de345f279e",
+          "status": "PASS",
+          "suites": [
+            {
+              "fixtures": 1,
+              "mission": "L01",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L02",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L03",
+              "tests": 16
+            },
+            {
+              "fixtures": 1,
+              "mission": "L04",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L05",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L06",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L07",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L08",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L09",
+              "tests": 5
+            },
+            {
+              "fixtures": 1,
+              "mission": "L10",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L11",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L12",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L13",
+              "tests": 5
+            },
+            {
+              "fixtures": 2,
+              "mission": "L14",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L15",
+              "tests": 19
+            },
+            {
+              "fixtures": 1,
+              "mission": "L16",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L17",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L18",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L19",
+              "tests": 4
+            },
+            {
+              "fixtures": 1,
+              "mission": "E01",
+              "tests": 3
+            },
+            {
+              "fixtures": 0,
+              "mission": "L20",
+              "tests": 6
+            }
+          ],
+          "tests": 230
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 1790,
+        "stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6"
+      },
+      "runtime_inherited_child_probe": {
+        "ctype_initial": "C",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "UTC"
+        },
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2025-01-01T00:00:00",
+        "july_utc_epoch_local": "2025-07-01T00:00:00",
+        "locale_from_environment": "C",
+        "locale_initial": "C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "UTC",
+          "UTC"
+        ],
+        "utf8_mode": 1,
+        "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+      },
+      "runtime_outer_probe": {
+        "ctype_initial": "C",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "UTC"
+        },
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2025-01-01T00:00:00",
+        "july_utc_epoch_local": "2025-07-01T00:00:00",
+        "locale_from_environment": "C",
+        "locale_initial": "C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "UTC",
+          "UTC"
+        ],
+        "utf8_mode": 1,
+        "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+      },
+      "supplement": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6",
+        "parsed_receipt": {
+          "exact_cli_matches": 6,
+          "network_or_live_validation_claimed": false,
+          "original_l20": {
+            "included": false,
+            "pr": 150,
+            "sha256": "795ad8e306314420bcdf122aa1f988ca008cf1360b34a767742daad5c772ba4f"
+          },
+          "packs": {
+            "E02": {
+              "cli_matches": 1,
+              "cli_output_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+              "pr": 162,
+              "source_head": "43f945535dd97e478bd4f4fbadc0cf170d3c1d1a",
+              "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+              "test_methods": 11
+            },
+            "E03": {
+              "cli_matches": 1,
+              "cli_output_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+              "pr": 167,
+              "source_head": "b4dd1f062a4e57436f85ee564382e6db9fef75e1",
+              "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+              "test_methods": 9
+            },
+            "E04": {
+              "cli_matches": 1,
+              "cli_output_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+              "pr": 168,
+              "source_head": "d2c876c5f19bb18c39bbe95386833780bca481a8",
+              "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+              "test_methods": 9
+            },
+            "E05": {
+              "cli_matches": 1,
+              "cli_output_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+              "pr": 175,
+              "source_head": "d1fb3f82bcbd8554fff9dd264c873ae92e3f2860",
+              "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+              "test_methods": 6
+            },
+            "E06": {
+              "cli_matches": 1,
+              "cli_output_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+              "pr": 181,
+              "source_head": "4c52ab479d9c1048838ad2e3d3ce79b80e29aa59",
+              "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+              "test_methods": 14
+            },
+            "L15-B": {
+              "cli_matches": 1,
+              "cli_output_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+              "pr": 147,
+              "source_head": "467df46168762d2f7ef99bdb37aae0bcafea928a",
+              "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+              "test_methods": 9
+            }
+          },
+          "schema": "pocket.lattice.l20-b.replay_receipt.v1",
+          "scope": "six fixed reviewed synthetic source archives only",
+          "test_methods": 58
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 2014,
+        "stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6"
+      },
+      "supplement_direct_matrix_replay": [
+        {
+          "cli": {
+            "actual_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "stderr": ""
+          },
+          "pack": "E02",
+          "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 11,
+            "observed_methods": 11,
+            "passed": true,
+            "stderr_sha256": "60f23234c9328abb27dba05c9523026ea151657de54454b15c066dfa065f2a8f",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_cli_success_determinism_and_static_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_actual_cli_success_determinism_and_static_refusal) ... ok\ntest_downstream_invariant_mismatch_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_downstream_invariant_mismatch_refused) ... ok\ntest_empty_and_all_rejected_separate (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_empty_and_all_rejected_separate) ... ok\ntest_html_safe_and_inert_table_exact (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_html_safe_and_inert_table_exact) ... ok\ntest_invalid_contract_or_envelope_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_invalid_contract_or_envelope_refused) ... ok\ntest_maximum_contract_columns (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_maximum_contract_columns) ... ok\ntest_pins_verified_and_mismatch_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pins_verified_and_mismatch_refusal) ... ok\ntest_pipeline_partial_counts_and_no_value_echo (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pipeline_partial_counts_and_no_value_echo) ... ok\ntest_rejected_l01_input_fails_closed (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_rejected_l01_input_fails_closed) ... ok\ntest_requiredness_is_observation_not_contract_validation (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_requiredness_is_observation_not_contract_validation) ... ok\ntest_stage_hashes_actual_full_outputs (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_stage_hashes_actual_full_outputs) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.135s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "stderr": ""
+          },
+          "pack": "E03",
+          "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "7e8c144bd87e73abc49c0594ff5d7c61c64c33c150d77ebb83e2d5f40f948ee5",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_bad_cli) ... ok\ntest_empty (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_empty) ... ok\ntest_exact_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_exact_cli) ... ok\ntest_hashes (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_hashes) ... ok\ntest_html_static_accessible (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_html_static_accessible) ... ok\ntest_invalid (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_invalid) ... ok\ntest_late_known_only_changes_later_query (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_late_known_only_changes_later_query) ... ok\ntest_minimized_projection_and_invalid_ambiguity (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_minimized_projection_and_invalid_ambiguity) ... ok\ntest_temporal_conservation (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_temporal_conservation) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.208s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "stderr": ""
+          },
+          "pack": "E04",
+          "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "4f945f0d67d1226214684c4b824cff74aa7c3231d78ce825095c08d2616ca7c5",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_category_key_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_category_key_refusal) ... ok\ntest_cli (portable_lattice.l02.e04.test_pipeline.E04Tests.test_cli) ... ok\ntest_crosswalk_invalid_no_downstream (portable_lattice.l02.e04.test_pipeline.E04Tests.test_crosswalk_invalid_no_downstream) ... ok\ntest_fixed_typed_projection_and_duplicate_residual (portable_lattice.l02.e04.test_pipeline.E04Tests.test_fixed_typed_projection_and_duplicate_residual) ... ok\ntest_many_to_one_and_unobserved (portable_lattice.l02.e04.test_pipeline.E04Tests.test_many_to_one_and_unobserved) ... ok\ntest_missing_or_null_category_refused (portable_lattice.l02.e04.test_pipeline.E04Tests.test_missing_or_null_category_refused) ... ok\ntest_receipt_hashes (portable_lattice.l02.e04.test_pipeline.E04Tests.test_receipt_hashes) ... ok\ntest_signed_zero_and_unsafe_integer_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_signed_zero_and_unsafe_integer_refusal) ... ok\ntest_unknown_category_no_delta (portable_lattice.l02.e04.test_pipeline.E04Tests.test_unknown_category_no_delta) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.202s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "stderr": ""
+          },
+          "pack": "E05",
+          "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 6,
+            "observed_methods": 6,
+            "passed": true,
+            "stderr_sha256": "4f7eccfec273a46208e9018444513f1cba9dbb6fc2707af305abf3e14bc52dd1",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_component_inputs_are_exact (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_component_inputs_are_exact) ... ok\ntest_group_lock_independent_of_observation_order (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_group_lock_independent_of_observation_order) ... ok\ntest_projection_unknown_vs_no_row (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_projection_unknown_vs_no_row) ... ok\ntest_reject_invalid (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_reject_invalid) ... ok\ntest_sample (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_sample) ... ok\ntest_unknown_only_and_empty (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_unknown_only_and_empty) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.704s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "stderr": ""
+          },
+          "pack": "E06",
+          "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 14,
+            "observed_methods": 14,
+            "passed": true,
+            "stderr_sha256": "646e4c0c86224d446d4ae7e38ade66ea78b8ec493b00517c1d17971bd0241df7",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_bad_cli) ... ok\ntest_context_mismatch (portable_lattice.l17.e06.test_provenance_claims.Tests.test_context_mismatch) ... ok\ntest_cycle (portable_lattice.l17.e06.test_provenance_claims.Tests.test_cycle) ... ok\ntest_derived_bounds_and_explicit_absent_stream (portable_lattice.l17.e06.test_provenance_claims.Tests.test_derived_bounds_and_explicit_absent_stream) ... ok\ntest_digest (portable_lattice.l17.e06.test_provenance_claims.Tests.test_digest) ... ok\ntest_exact_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_exact_cli) ... ok\ntest_explicit_trailing_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_explicit_trailing_gap) ... ok\ntest_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_gap) ... ok\ntest_invalid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_invalid) ... ok\ntest_order_and_multiplicity (portable_lattice.l17.e06.test_provenance_claims.Tests.test_order_and_multiplicity) ... ok\ntest_revision_conflict (portable_lattice.l17.e06.test_provenance_claims.Tests.test_revision_conflict) ... ok\ntest_stage_receipts (portable_lattice.l17.e06.test_provenance_claims.Tests.test_stage_receipts) ... ok\ntest_unknown_dataset (portable_lattice.l17.e06.test_provenance_claims.Tests.test_unknown_dataset) ... ok\ntest_valid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_valid) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.264s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "stderr": ""
+          },
+          "pack": "L15-B",
+          "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "4b2bd1e6b2d5c10caf0cb015aa1d5da38112dcb0c3856fd2c89c0bc80c8ef2fa",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_component_cli_matches_analytic_results (evidence.lattice.l15.test_parity.ParityTests.test_actual_component_cli_matches_analytic_results) ... ok\ntest_adversarial_literal_keys_and_scalar_types (evidence.lattice.l15.test_parity.ParityTests.test_adversarial_literal_keys_and_scalar_types) ... ok\ntest_empty_and_ratio_edges (evidence.lattice.l15.test_parity.ParityTests.test_empty_and_ratio_edges) ... ok\ntest_maximum_common_domain (evidence.lattice.l15.test_parity.ParityTests.test_maximum_common_domain) ... ok\ntest_oracle_detects_discrepancy_in_either_tool (evidence.lattice.l15.test_parity.ParityTests.test_oracle_detects_discrepancy_in_either_tool) ... ok\ntest_permutation_independent_and_distinct_input_identity (evidence.lattice.l15.test_parity.ParityTests.test_permutation_independent_and_distinct_input_identity) ... ok\ntest_pinned_sources (evidence.lattice.l15.test_parity.ParityTests.test_pinned_sources) ... ok\ntest_seeded_analytic_witness (evidence.lattice.l15.test_parity.ParityTests.test_seeded_analytic_witness) ... ok\ntest_witness_cli_deterministic (evidence.lattice.l15.test_parity.ParityTests.test_witness_cli_deterministic) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.147s\n\nOK\n"
+          }
+        }
+      ],
+      "supplement_regression": {
+        "exit_code": 0,
+        "expected_methods": 4,
+        "observed_methods": 4,
+        "passed": true,
+        "stderr_sha256": "d96df84ef4a1ab5c55f709f4bfa2399ad5c85cadfcdf108febe63987e7f42a84",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transcript": "test_crc_corruption_even_when_hash_is_adjusted (test_followup.VerifyTests.test_crc_corruption_even_when_hash_is_adjusted) ... ok\ntest_hostile_members_refused (test_followup.VerifyTests.test_hostile_members_refused) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/zipfile/__init__.py:1650: UserWarning: Duplicate name: 'good.py'\n  return self._open_to_write(zinfo, force_zip64=force_zip64)\nok\ntest_missing_tampered_and_extra_archives_refused_before_run (test_followup.VerifyTests.test_missing_tampered_and_extra_archives_refused_before_run) ... ok\ntest_preflight_real_index_and_hashes (test_followup.VerifyTests.test_preflight_real_index_and_hashes) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.016s\n\nOK\n"
+      },
+      "supplement_stripped_child_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": null,
+          "LC_ALL": null,
+          "PATH": "/usr/bin:/bin",
+          "TZ": null
+        },
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 1,
+        "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+      }
+    },
+    {
+      "cell": "py312-c-chicago",
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "America/Chicago"
+      },
+      "original": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6",
+        "parsed_receipt": {
+          "fixtures": 21,
+          "original_zip_count": 20,
+          "pinned_manifest_sha256": "35b68f9d3e8b4824b9f90f3eaf317dd25534d53953c2138e124929de345f279e",
+          "status": "PASS",
+          "suites": [
+            {
+              "fixtures": 1,
+              "mission": "L01",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L02",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L03",
+              "tests": 16
+            },
+            {
+              "fixtures": 1,
+              "mission": "L04",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L05",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L06",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L07",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L08",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L09",
+              "tests": 5
+            },
+            {
+              "fixtures": 1,
+              "mission": "L10",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L11",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L12",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L13",
+              "tests": 5
+            },
+            {
+              "fixtures": 2,
+              "mission": "L14",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L15",
+              "tests": 19
+            },
+            {
+              "fixtures": 1,
+              "mission": "L16",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L17",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L18",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L19",
+              "tests": 4
+            },
+            {
+              "fixtures": 1,
+              "mission": "E01",
+              "tests": 3
+            },
+            {
+              "fixtures": 0,
+              "mission": "L20",
+              "tests": 6
+            }
+          ],
+          "tests": 230
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 1790,
+        "stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6"
+      },
+      "runtime_inherited_child_probe": {
+        "ctype_initial": "C",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "America/Chicago"
+        },
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "C",
+        "locale_initial": "C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 1,
+        "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+      },
+      "runtime_outer_probe": {
+        "ctype_initial": "C",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "America/Chicago"
+        },
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "C",
+        "locale_initial": "C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 1,
+        "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+      },
+      "supplement": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6",
+        "parsed_receipt": {
+          "exact_cli_matches": 6,
+          "network_or_live_validation_claimed": false,
+          "original_l20": {
+            "included": false,
+            "pr": 150,
+            "sha256": "795ad8e306314420bcdf122aa1f988ca008cf1360b34a767742daad5c772ba4f"
+          },
+          "packs": {
+            "E02": {
+              "cli_matches": 1,
+              "cli_output_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+              "pr": 162,
+              "source_head": "43f945535dd97e478bd4f4fbadc0cf170d3c1d1a",
+              "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+              "test_methods": 11
+            },
+            "E03": {
+              "cli_matches": 1,
+              "cli_output_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+              "pr": 167,
+              "source_head": "b4dd1f062a4e57436f85ee564382e6db9fef75e1",
+              "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+              "test_methods": 9
+            },
+            "E04": {
+              "cli_matches": 1,
+              "cli_output_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+              "pr": 168,
+              "source_head": "d2c876c5f19bb18c39bbe95386833780bca481a8",
+              "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+              "test_methods": 9
+            },
+            "E05": {
+              "cli_matches": 1,
+              "cli_output_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+              "pr": 175,
+              "source_head": "d1fb3f82bcbd8554fff9dd264c873ae92e3f2860",
+              "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+              "test_methods": 6
+            },
+            "E06": {
+              "cli_matches": 1,
+              "cli_output_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+              "pr": 181,
+              "source_head": "4c52ab479d9c1048838ad2e3d3ce79b80e29aa59",
+              "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+              "test_methods": 14
+            },
+            "L15-B": {
+              "cli_matches": 1,
+              "cli_output_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+              "pr": 147,
+              "source_head": "467df46168762d2f7ef99bdb37aae0bcafea928a",
+              "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+              "test_methods": 9
+            }
+          },
+          "schema": "pocket.lattice.l20-b.replay_receipt.v1",
+          "scope": "six fixed reviewed synthetic source archives only",
+          "test_methods": 58
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 2014,
+        "stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6"
+      },
+      "supplement_direct_matrix_replay": [
+        {
+          "cli": {
+            "actual_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "stderr": ""
+          },
+          "pack": "E02",
+          "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 11,
+            "observed_methods": 11,
+            "passed": true,
+            "stderr_sha256": "6a8db65aec17322f2aa817396da0e51e4cc6f45ddd9c09790e2b5f8f6161b8da",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_cli_success_determinism_and_static_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_actual_cli_success_determinism_and_static_refusal) ... ok\ntest_downstream_invariant_mismatch_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_downstream_invariant_mismatch_refused) ... ok\ntest_empty_and_all_rejected_separate (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_empty_and_all_rejected_separate) ... ok\ntest_html_safe_and_inert_table_exact (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_html_safe_and_inert_table_exact) ... ok\ntest_invalid_contract_or_envelope_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_invalid_contract_or_envelope_refused) ... ok\ntest_maximum_contract_columns (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_maximum_contract_columns) ... ok\ntest_pins_verified_and_mismatch_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pins_verified_and_mismatch_refusal) ... ok\ntest_pipeline_partial_counts_and_no_value_echo (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pipeline_partial_counts_and_no_value_echo) ... ok\ntest_rejected_l01_input_fails_closed (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_rejected_l01_input_fails_closed) ... ok\ntest_requiredness_is_observation_not_contract_validation (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_requiredness_is_observation_not_contract_validation) ... ok\ntest_stage_hashes_actual_full_outputs (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_stage_hashes_actual_full_outputs) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.113s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "stderr": ""
+          },
+          "pack": "E03",
+          "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "6ac560ae1577b908c7cd46bad028a8295ee531b654982e61b38dd21616a59b3a",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_bad_cli) ... ok\ntest_empty (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_empty) ... ok\ntest_exact_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_exact_cli) ... ok\ntest_hashes (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_hashes) ... ok\ntest_html_static_accessible (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_html_static_accessible) ... ok\ntest_invalid (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_invalid) ... ok\ntest_late_known_only_changes_later_query (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_late_known_only_changes_later_query) ... ok\ntest_minimized_projection_and_invalid_ambiguity (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_minimized_projection_and_invalid_ambiguity) ... ok\ntest_temporal_conservation (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_temporal_conservation) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.252s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "stderr": ""
+          },
+          "pack": "E04",
+          "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "ad38a907bf4e2569c7d5b5913e7bd3b92975ef68afbdb14cbaa9ddace260fe80",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_category_key_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_category_key_refusal) ... ok\ntest_cli (portable_lattice.l02.e04.test_pipeline.E04Tests.test_cli) ... ok\ntest_crosswalk_invalid_no_downstream (portable_lattice.l02.e04.test_pipeline.E04Tests.test_crosswalk_invalid_no_downstream) ... ok\ntest_fixed_typed_projection_and_duplicate_residual (portable_lattice.l02.e04.test_pipeline.E04Tests.test_fixed_typed_projection_and_duplicate_residual) ... ok\ntest_many_to_one_and_unobserved (portable_lattice.l02.e04.test_pipeline.E04Tests.test_many_to_one_and_unobserved) ... ok\ntest_missing_or_null_category_refused (portable_lattice.l02.e04.test_pipeline.E04Tests.test_missing_or_null_category_refused) ... ok\ntest_receipt_hashes (portable_lattice.l02.e04.test_pipeline.E04Tests.test_receipt_hashes) ... ok\ntest_signed_zero_and_unsafe_integer_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_signed_zero_and_unsafe_integer_refusal) ... ok\ntest_unknown_category_no_delta (portable_lattice.l02.e04.test_pipeline.E04Tests.test_unknown_category_no_delta) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.218s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "stderr": ""
+          },
+          "pack": "E05",
+          "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 6,
+            "observed_methods": 6,
+            "passed": true,
+            "stderr_sha256": "73085d54d9fde6e277a50e4c8d249219db2b93fbcc50090e7070805af59341ba",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_component_inputs_are_exact (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_component_inputs_are_exact) ... ok\ntest_group_lock_independent_of_observation_order (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_group_lock_independent_of_observation_order) ... ok\ntest_projection_unknown_vs_no_row (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_projection_unknown_vs_no_row) ... ok\ntest_reject_invalid (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_reject_invalid) ... ok\ntest_sample (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_sample) ... ok\ntest_unknown_only_and_empty (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_unknown_only_and_empty) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.755s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "stderr": ""
+          },
+          "pack": "E06",
+          "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 14,
+            "observed_methods": 14,
+            "passed": true,
+            "stderr_sha256": "7ad2707eeeb8a018fd4da9ac0dd600fb935b5467f87b6e86869d5ff8206136d5",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_bad_cli) ... ok\ntest_context_mismatch (portable_lattice.l17.e06.test_provenance_claims.Tests.test_context_mismatch) ... ok\ntest_cycle (portable_lattice.l17.e06.test_provenance_claims.Tests.test_cycle) ... ok\ntest_derived_bounds_and_explicit_absent_stream (portable_lattice.l17.e06.test_provenance_claims.Tests.test_derived_bounds_and_explicit_absent_stream) ... ok\ntest_digest (portable_lattice.l17.e06.test_provenance_claims.Tests.test_digest) ... ok\ntest_exact_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_exact_cli) ... ok\ntest_explicit_trailing_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_explicit_trailing_gap) ... ok\ntest_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_gap) ... ok\ntest_invalid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_invalid) ... ok\ntest_order_and_multiplicity (portable_lattice.l17.e06.test_provenance_claims.Tests.test_order_and_multiplicity) ... ok\ntest_revision_conflict (portable_lattice.l17.e06.test_provenance_claims.Tests.test_revision_conflict) ... ok\ntest_stage_receipts (portable_lattice.l17.e06.test_provenance_claims.Tests.test_stage_receipts) ... ok\ntest_unknown_dataset (portable_lattice.l17.e06.test_provenance_claims.Tests.test_unknown_dataset) ... ok\ntest_valid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_valid) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.269s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "stderr": ""
+          },
+          "pack": "L15-B",
+          "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "1778bf91e48e818800ff791f45f0d1ad7351a3a67ed81b28a0473fda944b78e5",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_component_cli_matches_analytic_results (evidence.lattice.l15.test_parity.ParityTests.test_actual_component_cli_matches_analytic_results) ... ok\ntest_adversarial_literal_keys_and_scalar_types (evidence.lattice.l15.test_parity.ParityTests.test_adversarial_literal_keys_and_scalar_types) ... ok\ntest_empty_and_ratio_edges (evidence.lattice.l15.test_parity.ParityTests.test_empty_and_ratio_edges) ... ok\ntest_maximum_common_domain (evidence.lattice.l15.test_parity.ParityTests.test_maximum_common_domain) ... ok\ntest_oracle_detects_discrepancy_in_either_tool (evidence.lattice.l15.test_parity.ParityTests.test_oracle_detects_discrepancy_in_either_tool) ... ok\ntest_permutation_independent_and_distinct_input_identity (evidence.lattice.l15.test_parity.ParityTests.test_permutation_independent_and_distinct_input_identity) ... ok\ntest_pinned_sources (evidence.lattice.l15.test_parity.ParityTests.test_pinned_sources) ... ok\ntest_seeded_analytic_witness (evidence.lattice.l15.test_parity.ParityTests.test_seeded_analytic_witness) ... ok\ntest_witness_cli_deterministic (evidence.lattice.l15.test_parity.ParityTests.test_witness_cli_deterministic) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.140s\n\nOK\n"
+          }
+        }
+      ],
+      "supplement_regression": {
+        "exit_code": 0,
+        "expected_methods": 4,
+        "observed_methods": 4,
+        "passed": true,
+        "stderr_sha256": "dbde85611bc28a63cf51da472afa495bce3878c38777b3de0647257c618848c8",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transcript": "test_crc_corruption_even_when_hash_is_adjusted (test_followup.VerifyTests.test_crc_corruption_even_when_hash_is_adjusted) ... ok\ntest_hostile_members_refused (test_followup.VerifyTests.test_hostile_members_refused) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/zipfile/__init__.py:1650: UserWarning: Duplicate name: 'good.py'\n  return self._open_to_write(zinfo, force_zip64=force_zip64)\nok\ntest_missing_tampered_and_extra_archives_refused_before_run (test_followup.VerifyTests.test_missing_tampered_and_extra_archives_refused_before_run) ... ok\ntest_preflight_real_index_and_hashes (test_followup.VerifyTests.test_preflight_real_index_and_hashes) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.010s\n\nOK\n"
+      },
+      "supplement_stripped_child_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": null,
+          "LC_ALL": null,
+          "PATH": "/usr/bin:/bin",
+          "TZ": null
+        },
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 1,
+        "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+      }
+    },
+    {
+      "cell": "py312-utf8-utc",
+      "environment": {
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "original": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6",
+        "parsed_receipt": {
+          "fixtures": 21,
+          "original_zip_count": 20,
+          "pinned_manifest_sha256": "35b68f9d3e8b4824b9f90f3eaf317dd25534d53953c2138e124929de345f279e",
+          "status": "PASS",
+          "suites": [
+            {
+              "fixtures": 1,
+              "mission": "L01",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L02",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L03",
+              "tests": 16
+            },
+            {
+              "fixtures": 1,
+              "mission": "L04",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L05",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L06",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L07",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L08",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L09",
+              "tests": 5
+            },
+            {
+              "fixtures": 1,
+              "mission": "L10",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L11",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L12",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L13",
+              "tests": 5
+            },
+            {
+              "fixtures": 2,
+              "mission": "L14",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L15",
+              "tests": 19
+            },
+            {
+              "fixtures": 1,
+              "mission": "L16",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L17",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L18",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L19",
+              "tests": 4
+            },
+            {
+              "fixtures": 1,
+              "mission": "E01",
+              "tests": 3
+            },
+            {
+              "fixtures": 0,
+              "mission": "L20",
+              "tests": 6
+            }
+          ],
+          "tests": 230
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 1790,
+        "stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6"
+      },
+      "runtime_inherited_child_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "UTC"
+        },
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2025-01-01T00:00:00",
+        "july_utc_epoch_local": "2025-07-01T00:00:00",
+        "locale_from_environment": "C.UTF-8",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "UTF-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "UTC",
+          "UTC"
+        ],
+        "utf8_mode": 0,
+        "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+      },
+      "runtime_outer_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "UTC"
+        },
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2025-01-01T00:00:00",
+        "july_utc_epoch_local": "2025-07-01T00:00:00",
+        "locale_from_environment": "C.UTF-8",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "UTF-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "UTC",
+          "UTC"
+        ],
+        "utf8_mode": 0,
+        "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+      },
+      "supplement": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6",
+        "parsed_receipt": {
+          "exact_cli_matches": 6,
+          "network_or_live_validation_claimed": false,
+          "original_l20": {
+            "included": false,
+            "pr": 150,
+            "sha256": "795ad8e306314420bcdf122aa1f988ca008cf1360b34a767742daad5c772ba4f"
+          },
+          "packs": {
+            "E02": {
+              "cli_matches": 1,
+              "cli_output_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+              "pr": 162,
+              "source_head": "43f945535dd97e478bd4f4fbadc0cf170d3c1d1a",
+              "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+              "test_methods": 11
+            },
+            "E03": {
+              "cli_matches": 1,
+              "cli_output_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+              "pr": 167,
+              "source_head": "b4dd1f062a4e57436f85ee564382e6db9fef75e1",
+              "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+              "test_methods": 9
+            },
+            "E04": {
+              "cli_matches": 1,
+              "cli_output_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+              "pr": 168,
+              "source_head": "d2c876c5f19bb18c39bbe95386833780bca481a8",
+              "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+              "test_methods": 9
+            },
+            "E05": {
+              "cli_matches": 1,
+              "cli_output_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+              "pr": 175,
+              "source_head": "d1fb3f82bcbd8554fff9dd264c873ae92e3f2860",
+              "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+              "test_methods": 6
+            },
+            "E06": {
+              "cli_matches": 1,
+              "cli_output_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+              "pr": 181,
+              "source_head": "4c52ab479d9c1048838ad2e3d3ce79b80e29aa59",
+              "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+              "test_methods": 14
+            },
+            "L15-B": {
+              "cli_matches": 1,
+              "cli_output_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+              "pr": 147,
+              "source_head": "467df46168762d2f7ef99bdb37aae0bcafea928a",
+              "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+              "test_methods": 9
+            }
+          },
+          "schema": "pocket.lattice.l20-b.replay_receipt.v1",
+          "scope": "six fixed reviewed synthetic source archives only",
+          "test_methods": 58
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 2014,
+        "stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6"
+      },
+      "supplement_direct_matrix_replay": [
+        {
+          "cli": {
+            "actual_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "stderr": ""
+          },
+          "pack": "E02",
+          "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 11,
+            "observed_methods": 11,
+            "passed": true,
+            "stderr_sha256": "91f432c97b0931cfa0916241db58d49e4f68efb08b0d7684a7364a40cd0629ab",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_cli_success_determinism_and_static_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_actual_cli_success_determinism_and_static_refusal) ... ok\ntest_downstream_invariant_mismatch_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_downstream_invariant_mismatch_refused) ... ok\ntest_empty_and_all_rejected_separate (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_empty_and_all_rejected_separate) ... ok\ntest_html_safe_and_inert_table_exact (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_html_safe_and_inert_table_exact) ... ok\ntest_invalid_contract_or_envelope_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_invalid_contract_or_envelope_refused) ... ok\ntest_maximum_contract_columns (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_maximum_contract_columns) ... ok\ntest_pins_verified_and_mismatch_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pins_verified_and_mismatch_refusal) ... ok\ntest_pipeline_partial_counts_and_no_value_echo (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pipeline_partial_counts_and_no_value_echo) ... ok\ntest_rejected_l01_input_fails_closed (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_rejected_l01_input_fails_closed) ... ok\ntest_requiredness_is_observation_not_contract_validation (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_requiredness_is_observation_not_contract_validation) ... ok\ntest_stage_hashes_actual_full_outputs (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_stage_hashes_actual_full_outputs) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.108s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "stderr": ""
+          },
+          "pack": "E03",
+          "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "9be57ec9122c2fbfc8b27140d3c6d61dbcf81da153c0044c99293a5af5e77958",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_bad_cli) ... ok\ntest_empty (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_empty) ... ok\ntest_exact_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_exact_cli) ... ok\ntest_hashes (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_hashes) ... ok\ntest_html_static_accessible (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_html_static_accessible) ... ok\ntest_invalid (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_invalid) ... ok\ntest_late_known_only_changes_later_query (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_late_known_only_changes_later_query) ... ok\ntest_minimized_projection_and_invalid_ambiguity (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_minimized_projection_and_invalid_ambiguity) ... ok\ntest_temporal_conservation (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_temporal_conservation) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.209s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "stderr": ""
+          },
+          "pack": "E04",
+          "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "34f30e7272c47c9df4027435980ab489c66fdcea4fb4af593d6b1a0d1f8a5f92",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_category_key_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_category_key_refusal) ... ok\ntest_cli (portable_lattice.l02.e04.test_pipeline.E04Tests.test_cli) ... ok\ntest_crosswalk_invalid_no_downstream (portable_lattice.l02.e04.test_pipeline.E04Tests.test_crosswalk_invalid_no_downstream) ... ok\ntest_fixed_typed_projection_and_duplicate_residual (portable_lattice.l02.e04.test_pipeline.E04Tests.test_fixed_typed_projection_and_duplicate_residual) ... ok\ntest_many_to_one_and_unobserved (portable_lattice.l02.e04.test_pipeline.E04Tests.test_many_to_one_and_unobserved) ... ok\ntest_missing_or_null_category_refused (portable_lattice.l02.e04.test_pipeline.E04Tests.test_missing_or_null_category_refused) ... ok\ntest_receipt_hashes (portable_lattice.l02.e04.test_pipeline.E04Tests.test_receipt_hashes) ... ok\ntest_signed_zero_and_unsafe_integer_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_signed_zero_and_unsafe_integer_refusal) ... ok\ntest_unknown_category_no_delta (portable_lattice.l02.e04.test_pipeline.E04Tests.test_unknown_category_no_delta) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.181s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "stderr": ""
+          },
+          "pack": "E05",
+          "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 6,
+            "observed_methods": 6,
+            "passed": true,
+            "stderr_sha256": "863396cf22cda4d777f46e92a7ba265a80e0822062503d0bcab9015bd538d292",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_component_inputs_are_exact (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_component_inputs_are_exact) ... ok\ntest_group_lock_independent_of_observation_order (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_group_lock_independent_of_observation_order) ... ok\ntest_projection_unknown_vs_no_row (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_projection_unknown_vs_no_row) ... ok\ntest_reject_invalid (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_reject_invalid) ... ok\ntest_sample (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_sample) ... ok\ntest_unknown_only_and_empty (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_unknown_only_and_empty) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.712s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "stderr": ""
+          },
+          "pack": "E06",
+          "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 14,
+            "observed_methods": 14,
+            "passed": true,
+            "stderr_sha256": "2ee09c02cc84dbb2ce3eee0069b6a33fec42391f7dea02db99f45be981903ecd",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_bad_cli) ... ok\ntest_context_mismatch (portable_lattice.l17.e06.test_provenance_claims.Tests.test_context_mismatch) ... ok\ntest_cycle (portable_lattice.l17.e06.test_provenance_claims.Tests.test_cycle) ... ok\ntest_derived_bounds_and_explicit_absent_stream (portable_lattice.l17.e06.test_provenance_claims.Tests.test_derived_bounds_and_explicit_absent_stream) ... ok\ntest_digest (portable_lattice.l17.e06.test_provenance_claims.Tests.test_digest) ... ok\ntest_exact_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_exact_cli) ... ok\ntest_explicit_trailing_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_explicit_trailing_gap) ... ok\ntest_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_gap) ... ok\ntest_invalid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_invalid) ... ok\ntest_order_and_multiplicity (portable_lattice.l17.e06.test_provenance_claims.Tests.test_order_and_multiplicity) ... ok\ntest_revision_conflict (portable_lattice.l17.e06.test_provenance_claims.Tests.test_revision_conflict) ... ok\ntest_stage_receipts (portable_lattice.l17.e06.test_provenance_claims.Tests.test_stage_receipts) ... ok\ntest_unknown_dataset (portable_lattice.l17.e06.test_provenance_claims.Tests.test_unknown_dataset) ... ok\ntest_valid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_valid) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.254s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "stderr": ""
+          },
+          "pack": "L15-B",
+          "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "95f95a9a6115edcc369c7bab44a658ef42e8cf5efedb26f18db8438d54f21fa8",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_component_cli_matches_analytic_results (evidence.lattice.l15.test_parity.ParityTests.test_actual_component_cli_matches_analytic_results) ... ok\ntest_adversarial_literal_keys_and_scalar_types (evidence.lattice.l15.test_parity.ParityTests.test_adversarial_literal_keys_and_scalar_types) ... ok\ntest_empty_and_ratio_edges (evidence.lattice.l15.test_parity.ParityTests.test_empty_and_ratio_edges) ... ok\ntest_maximum_common_domain (evidence.lattice.l15.test_parity.ParityTests.test_maximum_common_domain) ... ok\ntest_oracle_detects_discrepancy_in_either_tool (evidence.lattice.l15.test_parity.ParityTests.test_oracle_detects_discrepancy_in_either_tool) ... ok\ntest_permutation_independent_and_distinct_input_identity (evidence.lattice.l15.test_parity.ParityTests.test_permutation_independent_and_distinct_input_identity) ... ok\ntest_pinned_sources (evidence.lattice.l15.test_parity.ParityTests.test_pinned_sources) ... ok\ntest_seeded_analytic_witness (evidence.lattice.l15.test_parity.ParityTests.test_seeded_analytic_witness) ... ok\ntest_witness_cli_deterministic (evidence.lattice.l15.test_parity.ParityTests.test_witness_cli_deterministic) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.170s\n\nOK\n"
+          }
+        }
+      ],
+      "supplement_regression": {
+        "exit_code": 0,
+        "expected_methods": 4,
+        "observed_methods": 4,
+        "passed": true,
+        "stderr_sha256": "8067506b90383ff24931950b6234e8478b23ebeceb704e677d27e0f5265044db",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transcript": "test_crc_corruption_even_when_hash_is_adjusted (test_followup.VerifyTests.test_crc_corruption_even_when_hash_is_adjusted) ... ok\ntest_hostile_members_refused (test_followup.VerifyTests.test_hostile_members_refused) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/zipfile/__init__.py:1650: UserWarning: Duplicate name: 'good.py'\n  return self._open_to_write(zinfo, force_zip64=force_zip64)\nok\ntest_missing_tampered_and_extra_archives_refused_before_run (test_followup.VerifyTests.test_missing_tampered_and_extra_archives_refused_before_run) ... ok\ntest_preflight_real_index_and_hashes (test_followup.VerifyTests.test_preflight_real_index_and_hashes) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.011s\n\nOK\n"
+      },
+      "supplement_stripped_child_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": null,
+          "LC_ALL": null,
+          "PATH": "/usr/bin:/bin",
+          "TZ": null
+        },
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 1,
+        "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+      }
+    },
+    {
+      "cell": "py312-utf8-chicago",
+      "environment": {
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "America/Chicago"
+      },
+      "original": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6",
+        "parsed_receipt": {
+          "fixtures": 21,
+          "original_zip_count": 20,
+          "pinned_manifest_sha256": "35b68f9d3e8b4824b9f90f3eaf317dd25534d53953c2138e124929de345f279e",
+          "status": "PASS",
+          "suites": [
+            {
+              "fixtures": 1,
+              "mission": "L01",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L02",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L03",
+              "tests": 16
+            },
+            {
+              "fixtures": 1,
+              "mission": "L04",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L05",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L06",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L07",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L08",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L09",
+              "tests": 5
+            },
+            {
+              "fixtures": 1,
+              "mission": "L10",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L11",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L12",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L13",
+              "tests": 5
+            },
+            {
+              "fixtures": 2,
+              "mission": "L14",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L15",
+              "tests": 19
+            },
+            {
+              "fixtures": 1,
+              "mission": "L16",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L17",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L18",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L19",
+              "tests": 4
+            },
+            {
+              "fixtures": 1,
+              "mission": "E01",
+              "tests": 3
+            },
+            {
+              "fixtures": 0,
+              "mission": "L20",
+              "tests": 6
+            }
+          ],
+          "tests": 230
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 1790,
+        "stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6"
+      },
+      "runtime_inherited_child_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "America/Chicago"
+        },
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "C.UTF-8",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "UTF-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 0,
+        "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+      },
+      "runtime_outer_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "America/Chicago"
+        },
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "C.UTF-8",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "UTF-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 0,
+        "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+      },
+      "supplement": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6",
+        "parsed_receipt": {
+          "exact_cli_matches": 6,
+          "network_or_live_validation_claimed": false,
+          "original_l20": {
+            "included": false,
+            "pr": 150,
+            "sha256": "795ad8e306314420bcdf122aa1f988ca008cf1360b34a767742daad5c772ba4f"
+          },
+          "packs": {
+            "E02": {
+              "cli_matches": 1,
+              "cli_output_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+              "pr": 162,
+              "source_head": "43f945535dd97e478bd4f4fbadc0cf170d3c1d1a",
+              "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+              "test_methods": 11
+            },
+            "E03": {
+              "cli_matches": 1,
+              "cli_output_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+              "pr": 167,
+              "source_head": "b4dd1f062a4e57436f85ee564382e6db9fef75e1",
+              "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+              "test_methods": 9
+            },
+            "E04": {
+              "cli_matches": 1,
+              "cli_output_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+              "pr": 168,
+              "source_head": "d2c876c5f19bb18c39bbe95386833780bca481a8",
+              "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+              "test_methods": 9
+            },
+            "E05": {
+              "cli_matches": 1,
+              "cli_output_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+              "pr": 175,
+              "source_head": "d1fb3f82bcbd8554fff9dd264c873ae92e3f2860",
+              "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+              "test_methods": 6
+            },
+            "E06": {
+              "cli_matches": 1,
+              "cli_output_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+              "pr": 181,
+              "source_head": "4c52ab479d9c1048838ad2e3d3ce79b80e29aa59",
+              "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+              "test_methods": 14
+            },
+            "L15-B": {
+              "cli_matches": 1,
+              "cli_output_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+              "pr": 147,
+              "source_head": "467df46168762d2f7ef99bdb37aae0bcafea928a",
+              "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+              "test_methods": 9
+            }
+          },
+          "schema": "pocket.lattice.l20-b.replay_receipt.v1",
+          "scope": "six fixed reviewed synthetic source archives only",
+          "test_methods": 58
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 2014,
+        "stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6"
+      },
+      "supplement_direct_matrix_replay": [
+        {
+          "cli": {
+            "actual_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "stderr": ""
+          },
+          "pack": "E02",
+          "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 11,
+            "observed_methods": 11,
+            "passed": true,
+            "stderr_sha256": "bd22afee69d629224808d2b391ff70d2f1c582e0b716446892c01e767ba2b615",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_cli_success_determinism_and_static_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_actual_cli_success_determinism_and_static_refusal) ... ok\ntest_downstream_invariant_mismatch_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_downstream_invariant_mismatch_refused) ... ok\ntest_empty_and_all_rejected_separate (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_empty_and_all_rejected_separate) ... ok\ntest_html_safe_and_inert_table_exact (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_html_safe_and_inert_table_exact) ... ok\ntest_invalid_contract_or_envelope_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_invalid_contract_or_envelope_refused) ... ok\ntest_maximum_contract_columns (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_maximum_contract_columns) ... ok\ntest_pins_verified_and_mismatch_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pins_verified_and_mismatch_refusal) ... ok\ntest_pipeline_partial_counts_and_no_value_echo (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pipeline_partial_counts_and_no_value_echo) ... ok\ntest_rejected_l01_input_fails_closed (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_rejected_l01_input_fails_closed) ... ok\ntest_requiredness_is_observation_not_contract_validation (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_requiredness_is_observation_not_contract_validation) ... ok\ntest_stage_hashes_actual_full_outputs (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_stage_hashes_actual_full_outputs) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.107s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "stderr": ""
+          },
+          "pack": "E03",
+          "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "b1da2b2eb2602130a6a0bf7b4a05290278e27467be5b6f13aa6914fa3e99315b",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_bad_cli) ... ok\ntest_empty (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_empty) ... ok\ntest_exact_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_exact_cli) ... ok\ntest_hashes (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_hashes) ... ok\ntest_html_static_accessible (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_html_static_accessible) ... ok\ntest_invalid (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_invalid) ... ok\ntest_late_known_only_changes_later_query (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_late_known_only_changes_later_query) ... ok\ntest_minimized_projection_and_invalid_ambiguity (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_minimized_projection_and_invalid_ambiguity) ... ok\ntest_temporal_conservation (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_temporal_conservation) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.202s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "stderr": ""
+          },
+          "pack": "E04",
+          "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "110bc73c04927038c06a5ebb4d502a2d82209c6805d6af393a25daa862f03c6d",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_category_key_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_category_key_refusal) ... ok\ntest_cli (portable_lattice.l02.e04.test_pipeline.E04Tests.test_cli) ... ok\ntest_crosswalk_invalid_no_downstream (portable_lattice.l02.e04.test_pipeline.E04Tests.test_crosswalk_invalid_no_downstream) ... ok\ntest_fixed_typed_projection_and_duplicate_residual (portable_lattice.l02.e04.test_pipeline.E04Tests.test_fixed_typed_projection_and_duplicate_residual) ... ok\ntest_many_to_one_and_unobserved (portable_lattice.l02.e04.test_pipeline.E04Tests.test_many_to_one_and_unobserved) ... ok\ntest_missing_or_null_category_refused (portable_lattice.l02.e04.test_pipeline.E04Tests.test_missing_or_null_category_refused) ... ok\ntest_receipt_hashes (portable_lattice.l02.e04.test_pipeline.E04Tests.test_receipt_hashes) ... ok\ntest_signed_zero_and_unsafe_integer_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_signed_zero_and_unsafe_integer_refusal) ... ok\ntest_unknown_category_no_delta (portable_lattice.l02.e04.test_pipeline.E04Tests.test_unknown_category_no_delta) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.177s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "stderr": ""
+          },
+          "pack": "E05",
+          "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 6,
+            "observed_methods": 6,
+            "passed": true,
+            "stderr_sha256": "6a7cf2b2b7d704ae7c0984ce6d853f057ea2eb431a6263129e697e72b87a3705",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_component_inputs_are_exact (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_component_inputs_are_exact) ... ok\ntest_group_lock_independent_of_observation_order (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_group_lock_independent_of_observation_order) ... ok\ntest_projection_unknown_vs_no_row (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_projection_unknown_vs_no_row) ... ok\ntest_reject_invalid (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_reject_invalid) ... ok\ntest_sample (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_sample) ... ok\ntest_unknown_only_and_empty (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_unknown_only_and_empty) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.687s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "stderr": ""
+          },
+          "pack": "E06",
+          "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 14,
+            "observed_methods": 14,
+            "passed": true,
+            "stderr_sha256": "28cc71a169a93d6da5044ee537f30610f363d53b6a4f4f59940754589a642c76",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_bad_cli) ... ok\ntest_context_mismatch (portable_lattice.l17.e06.test_provenance_claims.Tests.test_context_mismatch) ... ok\ntest_cycle (portable_lattice.l17.e06.test_provenance_claims.Tests.test_cycle) ... ok\ntest_derived_bounds_and_explicit_absent_stream (portable_lattice.l17.e06.test_provenance_claims.Tests.test_derived_bounds_and_explicit_absent_stream) ... ok\ntest_digest (portable_lattice.l17.e06.test_provenance_claims.Tests.test_digest) ... ok\ntest_exact_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_exact_cli) ... ok\ntest_explicit_trailing_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_explicit_trailing_gap) ... ok\ntest_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_gap) ... ok\ntest_invalid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_invalid) ... ok\ntest_order_and_multiplicity (portable_lattice.l17.e06.test_provenance_claims.Tests.test_order_and_multiplicity) ... ok\ntest_revision_conflict (portable_lattice.l17.e06.test_provenance_claims.Tests.test_revision_conflict) ... ok\ntest_stage_receipts (portable_lattice.l17.e06.test_provenance_claims.Tests.test_stage_receipts) ... ok\ntest_unknown_dataset (portable_lattice.l17.e06.test_provenance_claims.Tests.test_unknown_dataset) ... ok\ntest_valid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_valid) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.248s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "stderr": ""
+          },
+          "pack": "L15-B",
+          "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "7b94af4f4fdb43e0cc472838119a041331f6ff9bd9c4cc9ed11424380426bdde",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_component_cli_matches_analytic_results (evidence.lattice.l15.test_parity.ParityTests.test_actual_component_cli_matches_analytic_results) ... ok\ntest_adversarial_literal_keys_and_scalar_types (evidence.lattice.l15.test_parity.ParityTests.test_adversarial_literal_keys_and_scalar_types) ... ok\ntest_empty_and_ratio_edges (evidence.lattice.l15.test_parity.ParityTests.test_empty_and_ratio_edges) ... ok\ntest_maximum_common_domain (evidence.lattice.l15.test_parity.ParityTests.test_maximum_common_domain) ... ok\ntest_oracle_detects_discrepancy_in_either_tool (evidence.lattice.l15.test_parity.ParityTests.test_oracle_detects_discrepancy_in_either_tool) ... ok\ntest_permutation_independent_and_distinct_input_identity (evidence.lattice.l15.test_parity.ParityTests.test_permutation_independent_and_distinct_input_identity) ... ok\ntest_pinned_sources (evidence.lattice.l15.test_parity.ParityTests.test_pinned_sources) ... ok\ntest_seeded_analytic_witness (evidence.lattice.l15.test_parity.ParityTests.test_seeded_analytic_witness) ... ok\ntest_witness_cli_deterministic (evidence.lattice.l15.test_parity.ParityTests.test_witness_cli_deterministic) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.214s\n\nOK\n"
+          }
+        }
+      ],
+      "supplement_regression": {
+        "exit_code": 0,
+        "expected_methods": 4,
+        "observed_methods": 4,
+        "passed": true,
+        "stderr_sha256": "dbde85611bc28a63cf51da472afa495bce3878c38777b3de0647257c618848c8",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transcript": "test_crc_corruption_even_when_hash_is_adjusted (test_followup.VerifyTests.test_crc_corruption_even_when_hash_is_adjusted) ... ok\ntest_hostile_members_refused (test_followup.VerifyTests.test_hostile_members_refused) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/zipfile/__init__.py:1650: UserWarning: Duplicate name: 'good.py'\n  return self._open_to_write(zinfo, force_zip64=force_zip64)\nok\ntest_missing_tampered_and_extra_archives_refused_before_run (test_followup.VerifyTests.test_missing_tampered_and_extra_archives_refused_before_run) ... ok\ntest_preflight_real_index_and_hashes (test_followup.VerifyTests.test_preflight_real_index_and_hashes) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.010s\n\nOK\n"
+      },
+      "supplement_stripped_child_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": null,
+          "LC_ALL": null,
+          "PATH": "/usr/bin:/bin",
+          "TZ": null
+        },
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 1,
+        "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+      }
+    },
+    {
+      "cell": "py313-c-utc",
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "original": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6",
+        "parsed_receipt": {
+          "fixtures": 21,
+          "original_zip_count": 20,
+          "pinned_manifest_sha256": "35b68f9d3e8b4824b9f90f3eaf317dd25534d53953c2138e124929de345f279e",
+          "status": "PASS",
+          "suites": [
+            {
+              "fixtures": 1,
+              "mission": "L01",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L02",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L03",
+              "tests": 16
+            },
+            {
+              "fixtures": 1,
+              "mission": "L04",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L05",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L06",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L07",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L08",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L09",
+              "tests": 5
+            },
+            {
+              "fixtures": 1,
+              "mission": "L10",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L11",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L12",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L13",
+              "tests": 5
+            },
+            {
+              "fixtures": 2,
+              "mission": "L14",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L15",
+              "tests": 19
+            },
+            {
+              "fixtures": 1,
+              "mission": "L16",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L17",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L18",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L19",
+              "tests": 4
+            },
+            {
+              "fixtures": 1,
+              "mission": "E01",
+              "tests": 3
+            },
+            {
+              "fixtures": 0,
+              "mission": "L20",
+              "tests": 6
+            }
+          ],
+          "tests": 230
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 1790,
+        "stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6"
+      },
+      "runtime_inherited_child_probe": {
+        "ctype_initial": "C",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "UTC"
+        },
+        "executable": "/usr/bin/python3.13",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2025-01-01T00:00:00",
+        "july_utc_epoch_local": "2025-07-01T00:00:00",
+        "locale_from_environment": "C",
+        "locale_initial": "C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "UTC",
+          "UTC"
+        ],
+        "utf8_mode": 1,
+        "version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]"
+      },
+      "runtime_outer_probe": {
+        "ctype_initial": "C",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "UTC"
+        },
+        "executable": "/usr/bin/python3.13",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2025-01-01T00:00:00",
+        "july_utc_epoch_local": "2025-07-01T00:00:00",
+        "locale_from_environment": "C",
+        "locale_initial": "C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "UTC",
+          "UTC"
+        ],
+        "utf8_mode": 1,
+        "version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]"
+      },
+      "supplement": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6",
+        "parsed_receipt": {
+          "exact_cli_matches": 6,
+          "network_or_live_validation_claimed": false,
+          "original_l20": {
+            "included": false,
+            "pr": 150,
+            "sha256": "795ad8e306314420bcdf122aa1f988ca008cf1360b34a767742daad5c772ba4f"
+          },
+          "packs": {
+            "E02": {
+              "cli_matches": 1,
+              "cli_output_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+              "pr": 162,
+              "source_head": "43f945535dd97e478bd4f4fbadc0cf170d3c1d1a",
+              "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+              "test_methods": 11
+            },
+            "E03": {
+              "cli_matches": 1,
+              "cli_output_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+              "pr": 167,
+              "source_head": "b4dd1f062a4e57436f85ee564382e6db9fef75e1",
+              "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+              "test_methods": 9
+            },
+            "E04": {
+              "cli_matches": 1,
+              "cli_output_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+              "pr": 168,
+              "source_head": "d2c876c5f19bb18c39bbe95386833780bca481a8",
+              "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+              "test_methods": 9
+            },
+            "E05": {
+              "cli_matches": 1,
+              "cli_output_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+              "pr": 175,
+              "source_head": "d1fb3f82bcbd8554fff9dd264c873ae92e3f2860",
+              "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+              "test_methods": 6
+            },
+            "E06": {
+              "cli_matches": 1,
+              "cli_output_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+              "pr": 181,
+              "source_head": "4c52ab479d9c1048838ad2e3d3ce79b80e29aa59",
+              "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+              "test_methods": 14
+            },
+            "L15-B": {
+              "cli_matches": 1,
+              "cli_output_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+              "pr": 147,
+              "source_head": "467df46168762d2f7ef99bdb37aae0bcafea928a",
+              "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+              "test_methods": 9
+            }
+          },
+          "schema": "pocket.lattice.l20-b.replay_receipt.v1",
+          "scope": "six fixed reviewed synthetic source archives only",
+          "test_methods": 58
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 2014,
+        "stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6"
+      },
+      "supplement_direct_matrix_replay": [
+        {
+          "cli": {
+            "actual_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "stderr": ""
+          },
+          "pack": "E02",
+          "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 11,
+            "observed_methods": 11,
+            "passed": true,
+            "stderr_sha256": "111413076571c6de0094f66ee7d0641e016cec1496905b0a0330f574e1e93616",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_cli_success_determinism_and_static_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_actual_cli_success_determinism_and_static_refusal) ... ok\ntest_downstream_invariant_mismatch_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_downstream_invariant_mismatch_refused) ... ok\ntest_empty_and_all_rejected_separate (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_empty_and_all_rejected_separate) ... ok\ntest_html_safe_and_inert_table_exact (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_html_safe_and_inert_table_exact) ... ok\ntest_invalid_contract_or_envelope_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_invalid_contract_or_envelope_refused) ... ok\ntest_maximum_contract_columns (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_maximum_contract_columns) ... ok\ntest_pins_verified_and_mismatch_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pins_verified_and_mismatch_refusal) ... ok\ntest_pipeline_partial_counts_and_no_value_echo (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pipeline_partial_counts_and_no_value_echo) ... ok\ntest_rejected_l01_input_fails_closed (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_rejected_l01_input_fails_closed) ... ok\ntest_requiredness_is_observation_not_contract_validation (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_requiredness_is_observation_not_contract_validation) ... ok\ntest_stage_hashes_actual_full_outputs (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_stage_hashes_actual_full_outputs) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.110s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "stderr": ""
+          },
+          "pack": "E03",
+          "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "1cc6af462f8c4ee4ba1d242e77e3455e1b3465db073c0c5e768676d2d1a609ab",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_bad_cli) ... ok\ntest_empty (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_empty) ... ok\ntest_exact_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_exact_cli) ... ok\ntest_hashes (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_hashes) ... ok\ntest_html_static_accessible (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_html_static_accessible) ... ok\ntest_invalid (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_invalid) ... ok\ntest_late_known_only_changes_later_query (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_late_known_only_changes_later_query) ... ok\ntest_minimized_projection_and_invalid_ambiguity (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_minimized_projection_and_invalid_ambiguity) ... ok\ntest_temporal_conservation (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_temporal_conservation) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.207s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "stderr": ""
+          },
+          "pack": "E04",
+          "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "a7444aa93cd1bb78037319b2e4661b6f8252d6ae53c521025ca86894fef98d3c",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_category_key_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_category_key_refusal) ... ok\ntest_cli (portable_lattice.l02.e04.test_pipeline.E04Tests.test_cli) ... ok\ntest_crosswalk_invalid_no_downstream (portable_lattice.l02.e04.test_pipeline.E04Tests.test_crosswalk_invalid_no_downstream) ... ok\ntest_fixed_typed_projection_and_duplicate_residual (portable_lattice.l02.e04.test_pipeline.E04Tests.test_fixed_typed_projection_and_duplicate_residual) ... ok\ntest_many_to_one_and_unobserved (portable_lattice.l02.e04.test_pipeline.E04Tests.test_many_to_one_and_unobserved) ... ok\ntest_missing_or_null_category_refused (portable_lattice.l02.e04.test_pipeline.E04Tests.test_missing_or_null_category_refused) ... ok\ntest_receipt_hashes (portable_lattice.l02.e04.test_pipeline.E04Tests.test_receipt_hashes) ... ok\ntest_signed_zero_and_unsafe_integer_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_signed_zero_and_unsafe_integer_refusal) ... ok\ntest_unknown_category_no_delta (portable_lattice.l02.e04.test_pipeline.E04Tests.test_unknown_category_no_delta) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.184s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "stderr": ""
+          },
+          "pack": "E05",
+          "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 6,
+            "observed_methods": 6,
+            "passed": true,
+            "stderr_sha256": "6b4d8533f6a7c4d6930bb250e3f2879f50e4ed8618093b8affaff24b8fc45f06",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_component_inputs_are_exact (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_component_inputs_are_exact) ... ok\ntest_group_lock_independent_of_observation_order (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_group_lock_independent_of_observation_order) ... ok\ntest_projection_unknown_vs_no_row (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_projection_unknown_vs_no_row) ... ok\ntest_reject_invalid (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_reject_invalid) ... ok\ntest_sample (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_sample) ... ok\ntest_unknown_only_and_empty (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_unknown_only_and_empty) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.719s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "stderr": ""
+          },
+          "pack": "E06",
+          "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 14,
+            "observed_methods": 14,
+            "passed": true,
+            "stderr_sha256": "d8ec72dea9b2840e676cfe84abfd7ad06693b501f663279df2f59fd1a67a20b9",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_bad_cli) ... ok\ntest_context_mismatch (portable_lattice.l17.e06.test_provenance_claims.Tests.test_context_mismatch) ... ok\ntest_cycle (portable_lattice.l17.e06.test_provenance_claims.Tests.test_cycle) ... ok\ntest_derived_bounds_and_explicit_absent_stream (portable_lattice.l17.e06.test_provenance_claims.Tests.test_derived_bounds_and_explicit_absent_stream) ... ok\ntest_digest (portable_lattice.l17.e06.test_provenance_claims.Tests.test_digest) ... ok\ntest_exact_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_exact_cli) ... ok\ntest_explicit_trailing_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_explicit_trailing_gap) ... ok\ntest_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_gap) ... ok\ntest_invalid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_invalid) ... ok\ntest_order_and_multiplicity (portable_lattice.l17.e06.test_provenance_claims.Tests.test_order_and_multiplicity) ... ok\ntest_revision_conflict (portable_lattice.l17.e06.test_provenance_claims.Tests.test_revision_conflict) ... ok\ntest_stage_receipts (portable_lattice.l17.e06.test_provenance_claims.Tests.test_stage_receipts) ... ok\ntest_unknown_dataset (portable_lattice.l17.e06.test_provenance_claims.Tests.test_unknown_dataset) ... ok\ntest_valid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_valid) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.257s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "stderr": ""
+          },
+          "pack": "L15-B",
+          "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "25e6f682031396aa311ebab44b10c1c1b85ae21f64245de2869eefe414ef03d1",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_component_cli_matches_analytic_results (evidence.lattice.l15.test_parity.ParityTests.test_actual_component_cli_matches_analytic_results) ... ok\ntest_adversarial_literal_keys_and_scalar_types (evidence.lattice.l15.test_parity.ParityTests.test_adversarial_literal_keys_and_scalar_types) ... ok\ntest_empty_and_ratio_edges (evidence.lattice.l15.test_parity.ParityTests.test_empty_and_ratio_edges) ... ok\ntest_maximum_common_domain (evidence.lattice.l15.test_parity.ParityTests.test_maximum_common_domain) ... ok\ntest_oracle_detects_discrepancy_in_either_tool (evidence.lattice.l15.test_parity.ParityTests.test_oracle_detects_discrepancy_in_either_tool) ... ok\ntest_permutation_independent_and_distinct_input_identity (evidence.lattice.l15.test_parity.ParityTests.test_permutation_independent_and_distinct_input_identity) ... ok\ntest_pinned_sources (evidence.lattice.l15.test_parity.ParityTests.test_pinned_sources) ... ok\ntest_seeded_analytic_witness (evidence.lattice.l15.test_parity.ParityTests.test_seeded_analytic_witness) ... ok\ntest_witness_cli_deterministic (evidence.lattice.l15.test_parity.ParityTests.test_witness_cli_deterministic) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.244s\n\nOK\n"
+          }
+        }
+      ],
+      "supplement_regression": {
+        "exit_code": 0,
+        "expected_methods": 4,
+        "observed_methods": 4,
+        "passed": true,
+        "stderr_sha256": "1bedec9fd51930c60ebfbf46a550dbd5a39b8f386a63fc8293111c300e225c03",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transcript": "test_crc_corruption_even_when_hash_is_adjusted (test_followup.VerifyTests.test_crc_corruption_even_when_hash_is_adjusted) ... ok\ntest_hostile_members_refused (test_followup.VerifyTests.test_hostile_members_refused) ... /usr/lib/python3.13/zipfile/__init__.py:1655: UserWarning: Duplicate name: 'good.py'\n  return self._open_to_write(zinfo, force_zip64=force_zip64)\nok\ntest_missing_tampered_and_extra_archives_refused_before_run (test_followup.VerifyTests.test_missing_tampered_and_extra_archives_refused_before_run) ... ok\ntest_preflight_real_index_and_hashes (test_followup.VerifyTests.test_preflight_real_index_and_hashes) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.016s\n\nOK\n"
+      },
+      "supplement_stripped_child_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": null,
+          "LC_ALL": null,
+          "PATH": "/usr/bin:/bin",
+          "TZ": null
+        },
+        "executable": "/usr/bin/python3.13",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 1,
+        "version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]"
+      }
+    },
+    {
+      "cell": "py313-c-chicago",
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "America/Chicago"
+      },
+      "original": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6",
+        "parsed_receipt": {
+          "fixtures": 21,
+          "original_zip_count": 20,
+          "pinned_manifest_sha256": "35b68f9d3e8b4824b9f90f3eaf317dd25534d53953c2138e124929de345f279e",
+          "status": "PASS",
+          "suites": [
+            {
+              "fixtures": 1,
+              "mission": "L01",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L02",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L03",
+              "tests": 16
+            },
+            {
+              "fixtures": 1,
+              "mission": "L04",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L05",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L06",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L07",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L08",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L09",
+              "tests": 5
+            },
+            {
+              "fixtures": 1,
+              "mission": "L10",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L11",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L12",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L13",
+              "tests": 5
+            },
+            {
+              "fixtures": 2,
+              "mission": "L14",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L15",
+              "tests": 19
+            },
+            {
+              "fixtures": 1,
+              "mission": "L16",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L17",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L18",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L19",
+              "tests": 4
+            },
+            {
+              "fixtures": 1,
+              "mission": "E01",
+              "tests": 3
+            },
+            {
+              "fixtures": 0,
+              "mission": "L20",
+              "tests": 6
+            }
+          ],
+          "tests": 230
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 1790,
+        "stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6"
+      },
+      "runtime_inherited_child_probe": {
+        "ctype_initial": "C",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "America/Chicago"
+        },
+        "executable": "/usr/bin/python3.13",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "C",
+        "locale_initial": "C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 1,
+        "version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]"
+      },
+      "runtime_outer_probe": {
+        "ctype_initial": "C",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "America/Chicago"
+        },
+        "executable": "/usr/bin/python3.13",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "C",
+        "locale_initial": "C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 1,
+        "version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]"
+      },
+      "supplement": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6",
+        "parsed_receipt": {
+          "exact_cli_matches": 6,
+          "network_or_live_validation_claimed": false,
+          "original_l20": {
+            "included": false,
+            "pr": 150,
+            "sha256": "795ad8e306314420bcdf122aa1f988ca008cf1360b34a767742daad5c772ba4f"
+          },
+          "packs": {
+            "E02": {
+              "cli_matches": 1,
+              "cli_output_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+              "pr": 162,
+              "source_head": "43f945535dd97e478bd4f4fbadc0cf170d3c1d1a",
+              "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+              "test_methods": 11
+            },
+            "E03": {
+              "cli_matches": 1,
+              "cli_output_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+              "pr": 167,
+              "source_head": "b4dd1f062a4e57436f85ee564382e6db9fef75e1",
+              "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+              "test_methods": 9
+            },
+            "E04": {
+              "cli_matches": 1,
+              "cli_output_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+              "pr": 168,
+              "source_head": "d2c876c5f19bb18c39bbe95386833780bca481a8",
+              "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+              "test_methods": 9
+            },
+            "E05": {
+              "cli_matches": 1,
+              "cli_output_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+              "pr": 175,
+              "source_head": "d1fb3f82bcbd8554fff9dd264c873ae92e3f2860",
+              "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+              "test_methods": 6
+            },
+            "E06": {
+              "cli_matches": 1,
+              "cli_output_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+              "pr": 181,
+              "source_head": "4c52ab479d9c1048838ad2e3d3ce79b80e29aa59",
+              "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+              "test_methods": 14
+            },
+            "L15-B": {
+              "cli_matches": 1,
+              "cli_output_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+              "pr": 147,
+              "source_head": "467df46168762d2f7ef99bdb37aae0bcafea928a",
+              "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+              "test_methods": 9
+            }
+          },
+          "schema": "pocket.lattice.l20-b.replay_receipt.v1",
+          "scope": "six fixed reviewed synthetic source archives only",
+          "test_methods": 58
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 2014,
+        "stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6"
+      },
+      "supplement_direct_matrix_replay": [
+        {
+          "cli": {
+            "actual_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "stderr": ""
+          },
+          "pack": "E02",
+          "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 11,
+            "observed_methods": 11,
+            "passed": true,
+            "stderr_sha256": "91f432c97b0931cfa0916241db58d49e4f68efb08b0d7684a7364a40cd0629ab",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_cli_success_determinism_and_static_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_actual_cli_success_determinism_and_static_refusal) ... ok\ntest_downstream_invariant_mismatch_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_downstream_invariant_mismatch_refused) ... ok\ntest_empty_and_all_rejected_separate (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_empty_and_all_rejected_separate) ... ok\ntest_html_safe_and_inert_table_exact (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_html_safe_and_inert_table_exact) ... ok\ntest_invalid_contract_or_envelope_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_invalid_contract_or_envelope_refused) ... ok\ntest_maximum_contract_columns (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_maximum_contract_columns) ... ok\ntest_pins_verified_and_mismatch_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pins_verified_and_mismatch_refusal) ... ok\ntest_pipeline_partial_counts_and_no_value_echo (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pipeline_partial_counts_and_no_value_echo) ... ok\ntest_rejected_l01_input_fails_closed (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_rejected_l01_input_fails_closed) ... ok\ntest_requiredness_is_observation_not_contract_validation (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_requiredness_is_observation_not_contract_validation) ... ok\ntest_stage_hashes_actual_full_outputs (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_stage_hashes_actual_full_outputs) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.108s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "stderr": ""
+          },
+          "pack": "E03",
+          "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "f85ad713dbc92b61ed6c07a6f208dddd3cd36a3b91087ee3e70912410b2d2266",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_bad_cli) ... ok\ntest_empty (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_empty) ... ok\ntest_exact_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_exact_cli) ... ok\ntest_hashes (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_hashes) ... ok\ntest_html_static_accessible (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_html_static_accessible) ... ok\ntest_invalid (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_invalid) ... ok\ntest_late_known_only_changes_later_query (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_late_known_only_changes_later_query) ... ok\ntest_minimized_projection_and_invalid_ambiguity (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_minimized_projection_and_invalid_ambiguity) ... ok\ntest_temporal_conservation (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_temporal_conservation) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.220s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "stderr": ""
+          },
+          "pack": "E04",
+          "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "d22174ac14779df07d27cbb512e539a54cf829a954c792de5f92ee10a944a2ed",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_category_key_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_category_key_refusal) ... ok\ntest_cli (portable_lattice.l02.e04.test_pipeline.E04Tests.test_cli) ... ok\ntest_crosswalk_invalid_no_downstream (portable_lattice.l02.e04.test_pipeline.E04Tests.test_crosswalk_invalid_no_downstream) ... ok\ntest_fixed_typed_projection_and_duplicate_residual (portable_lattice.l02.e04.test_pipeline.E04Tests.test_fixed_typed_projection_and_duplicate_residual) ... ok\ntest_many_to_one_and_unobserved (portable_lattice.l02.e04.test_pipeline.E04Tests.test_many_to_one_and_unobserved) ... ok\ntest_missing_or_null_category_refused (portable_lattice.l02.e04.test_pipeline.E04Tests.test_missing_or_null_category_refused) ... ok\ntest_receipt_hashes (portable_lattice.l02.e04.test_pipeline.E04Tests.test_receipt_hashes) ... ok\ntest_signed_zero_and_unsafe_integer_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_signed_zero_and_unsafe_integer_refusal) ... ok\ntest_unknown_category_no_delta (portable_lattice.l02.e04.test_pipeline.E04Tests.test_unknown_category_no_delta) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.166s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "stderr": ""
+          },
+          "pack": "E05",
+          "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 6,
+            "observed_methods": 6,
+            "passed": true,
+            "stderr_sha256": "7f4fb4f48007e942dd1e87d6c3dd35d56d39aeb76c5e890133e6999bd8de1a45",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_component_inputs_are_exact (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_component_inputs_are_exact) ... ok\ntest_group_lock_independent_of_observation_order (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_group_lock_independent_of_observation_order) ... ok\ntest_projection_unknown_vs_no_row (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_projection_unknown_vs_no_row) ... ok\ntest_reject_invalid (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_reject_invalid) ... ok\ntest_sample (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_sample) ... ok\ntest_unknown_only_and_empty (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_unknown_only_and_empty) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.725s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "stderr": ""
+          },
+          "pack": "E06",
+          "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 14,
+            "observed_methods": 14,
+            "passed": true,
+            "stderr_sha256": "bf5272b1e703a3e57b2a241ba581417f6b8f5fe20826bdacae6569d92bd0d71a",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_bad_cli) ... ok\ntest_context_mismatch (portable_lattice.l17.e06.test_provenance_claims.Tests.test_context_mismatch) ... ok\ntest_cycle (portable_lattice.l17.e06.test_provenance_claims.Tests.test_cycle) ... ok\ntest_derived_bounds_and_explicit_absent_stream (portable_lattice.l17.e06.test_provenance_claims.Tests.test_derived_bounds_and_explicit_absent_stream) ... ok\ntest_digest (portable_lattice.l17.e06.test_provenance_claims.Tests.test_digest) ... ok\ntest_exact_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_exact_cli) ... ok\ntest_explicit_trailing_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_explicit_trailing_gap) ... ok\ntest_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_gap) ... ok\ntest_invalid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_invalid) ... ok\ntest_order_and_multiplicity (portable_lattice.l17.e06.test_provenance_claims.Tests.test_order_and_multiplicity) ... ok\ntest_revision_conflict (portable_lattice.l17.e06.test_provenance_claims.Tests.test_revision_conflict) ... ok\ntest_stage_receipts (portable_lattice.l17.e06.test_provenance_claims.Tests.test_stage_receipts) ... ok\ntest_unknown_dataset (portable_lattice.l17.e06.test_provenance_claims.Tests.test_unknown_dataset) ... ok\ntest_valid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_valid) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.251s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "stderr": ""
+          },
+          "pack": "L15-B",
+          "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "8a79a387f6ce15cecbe9b313fa27500f3337c98c17561e22e04a1b9af3c18dba",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_component_cli_matches_analytic_results (evidence.lattice.l15.test_parity.ParityTests.test_actual_component_cli_matches_analytic_results) ... ok\ntest_adversarial_literal_keys_and_scalar_types (evidence.lattice.l15.test_parity.ParityTests.test_adversarial_literal_keys_and_scalar_types) ... ok\ntest_empty_and_ratio_edges (evidence.lattice.l15.test_parity.ParityTests.test_empty_and_ratio_edges) ... ok\ntest_maximum_common_domain (evidence.lattice.l15.test_parity.ParityTests.test_maximum_common_domain) ... ok\ntest_oracle_detects_discrepancy_in_either_tool (evidence.lattice.l15.test_parity.ParityTests.test_oracle_detects_discrepancy_in_either_tool) ... ok\ntest_permutation_independent_and_distinct_input_identity (evidence.lattice.l15.test_parity.ParityTests.test_permutation_independent_and_distinct_input_identity) ... ok\ntest_pinned_sources (evidence.lattice.l15.test_parity.ParityTests.test_pinned_sources) ... ok\ntest_seeded_analytic_witness (evidence.lattice.l15.test_parity.ParityTests.test_seeded_analytic_witness) ... ok\ntest_witness_cli_deterministic (evidence.lattice.l15.test_parity.ParityTests.test_witness_cli_deterministic) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.256s\n\nOK\n"
+          }
+        }
+      ],
+      "supplement_regression": {
+        "exit_code": 0,
+        "expected_methods": 4,
+        "observed_methods": 4,
+        "passed": true,
+        "stderr_sha256": "9bcf2ffbdff3779cdde380e5f9ae0619ba224020a6a33241143f1518aba4e403",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transcript": "test_crc_corruption_even_when_hash_is_adjusted (test_followup.VerifyTests.test_crc_corruption_even_when_hash_is_adjusted) ... ok\ntest_hostile_members_refused (test_followup.VerifyTests.test_hostile_members_refused) ... /usr/lib/python3.13/zipfile/__init__.py:1655: UserWarning: Duplicate name: 'good.py'\n  return self._open_to_write(zinfo, force_zip64=force_zip64)\nok\ntest_missing_tampered_and_extra_archives_refused_before_run (test_followup.VerifyTests.test_missing_tampered_and_extra_archives_refused_before_run) ... ok\ntest_preflight_real_index_and_hashes (test_followup.VerifyTests.test_preflight_real_index_and_hashes) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.012s\n\nOK\n"
+      },
+      "supplement_stripped_child_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": null,
+          "LC_ALL": null,
+          "PATH": "/usr/bin:/bin",
+          "TZ": null
+        },
+        "executable": "/usr/bin/python3.13",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 1,
+        "version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]"
+      }
+    },
+    {
+      "cell": "py313-utf8-utc",
+      "environment": {
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "original": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6",
+        "parsed_receipt": {
+          "fixtures": 21,
+          "original_zip_count": 20,
+          "pinned_manifest_sha256": "35b68f9d3e8b4824b9f90f3eaf317dd25534d53953c2138e124929de345f279e",
+          "status": "PASS",
+          "suites": [
+            {
+              "fixtures": 1,
+              "mission": "L01",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L02",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L03",
+              "tests": 16
+            },
+            {
+              "fixtures": 1,
+              "mission": "L04",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L05",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L06",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L07",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L08",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L09",
+              "tests": 5
+            },
+            {
+              "fixtures": 1,
+              "mission": "L10",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L11",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L12",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L13",
+              "tests": 5
+            },
+            {
+              "fixtures": 2,
+              "mission": "L14",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L15",
+              "tests": 19
+            },
+            {
+              "fixtures": 1,
+              "mission": "L16",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L17",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L18",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L19",
+              "tests": 4
+            },
+            {
+              "fixtures": 1,
+              "mission": "E01",
+              "tests": 3
+            },
+            {
+              "fixtures": 0,
+              "mission": "L20",
+              "tests": 6
+            }
+          ],
+          "tests": 230
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 1790,
+        "stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6"
+      },
+      "runtime_inherited_child_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "UTC"
+        },
+        "executable": "/usr/bin/python3.13",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2025-01-01T00:00:00",
+        "july_utc_epoch_local": "2025-07-01T00:00:00",
+        "locale_from_environment": "C.UTF-8",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "UTF-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "UTC",
+          "UTC"
+        ],
+        "utf8_mode": 0,
+        "version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]"
+      },
+      "runtime_outer_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "UTC"
+        },
+        "executable": "/usr/bin/python3.13",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2025-01-01T00:00:00",
+        "july_utc_epoch_local": "2025-07-01T00:00:00",
+        "locale_from_environment": "C.UTF-8",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "UTF-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "UTC",
+          "UTC"
+        ],
+        "utf8_mode": 0,
+        "version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]"
+      },
+      "supplement": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6",
+        "parsed_receipt": {
+          "exact_cli_matches": 6,
+          "network_or_live_validation_claimed": false,
+          "original_l20": {
+            "included": false,
+            "pr": 150,
+            "sha256": "795ad8e306314420bcdf122aa1f988ca008cf1360b34a767742daad5c772ba4f"
+          },
+          "packs": {
+            "E02": {
+              "cli_matches": 1,
+              "cli_output_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+              "pr": 162,
+              "source_head": "43f945535dd97e478bd4f4fbadc0cf170d3c1d1a",
+              "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+              "test_methods": 11
+            },
+            "E03": {
+              "cli_matches": 1,
+              "cli_output_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+              "pr": 167,
+              "source_head": "b4dd1f062a4e57436f85ee564382e6db9fef75e1",
+              "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+              "test_methods": 9
+            },
+            "E04": {
+              "cli_matches": 1,
+              "cli_output_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+              "pr": 168,
+              "source_head": "d2c876c5f19bb18c39bbe95386833780bca481a8",
+              "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+              "test_methods": 9
+            },
+            "E05": {
+              "cli_matches": 1,
+              "cli_output_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+              "pr": 175,
+              "source_head": "d1fb3f82bcbd8554fff9dd264c873ae92e3f2860",
+              "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+              "test_methods": 6
+            },
+            "E06": {
+              "cli_matches": 1,
+              "cli_output_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+              "pr": 181,
+              "source_head": "4c52ab479d9c1048838ad2e3d3ce79b80e29aa59",
+              "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+              "test_methods": 14
+            },
+            "L15-B": {
+              "cli_matches": 1,
+              "cli_output_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+              "pr": 147,
+              "source_head": "467df46168762d2f7ef99bdb37aae0bcafea928a",
+              "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+              "test_methods": 9
+            }
+          },
+          "schema": "pocket.lattice.l20-b.replay_receipt.v1",
+          "scope": "six fixed reviewed synthetic source archives only",
+          "test_methods": 58
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 2014,
+        "stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6"
+      },
+      "supplement_direct_matrix_replay": [
+        {
+          "cli": {
+            "actual_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "stderr": ""
+          },
+          "pack": "E02",
+          "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 11,
+            "observed_methods": 11,
+            "passed": true,
+            "stderr_sha256": "6a8db65aec17322f2aa817396da0e51e4cc6f45ddd9c09790e2b5f8f6161b8da",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_cli_success_determinism_and_static_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_actual_cli_success_determinism_and_static_refusal) ... ok\ntest_downstream_invariant_mismatch_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_downstream_invariant_mismatch_refused) ... ok\ntest_empty_and_all_rejected_separate (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_empty_and_all_rejected_separate) ... ok\ntest_html_safe_and_inert_table_exact (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_html_safe_and_inert_table_exact) ... ok\ntest_invalid_contract_or_envelope_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_invalid_contract_or_envelope_refused) ... ok\ntest_maximum_contract_columns (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_maximum_contract_columns) ... ok\ntest_pins_verified_and_mismatch_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pins_verified_and_mismatch_refusal) ... ok\ntest_pipeline_partial_counts_and_no_value_echo (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pipeline_partial_counts_and_no_value_echo) ... ok\ntest_rejected_l01_input_fails_closed (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_rejected_l01_input_fails_closed) ... ok\ntest_requiredness_is_observation_not_contract_validation (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_requiredness_is_observation_not_contract_validation) ... ok\ntest_stage_hashes_actual_full_outputs (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_stage_hashes_actual_full_outputs) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.113s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "stderr": ""
+          },
+          "pack": "E03",
+          "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "ee69d76b56e6382cc6c5c2a7d25286632b18023531d791ca0811267acb3804cf",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_bad_cli) ... ok\ntest_empty (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_empty) ... ok\ntest_exact_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_exact_cli) ... ok\ntest_hashes (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_hashes) ... ok\ntest_html_static_accessible (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_html_static_accessible) ... ok\ntest_invalid (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_invalid) ... ok\ntest_late_known_only_changes_later_query (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_late_known_only_changes_later_query) ... ok\ntest_minimized_projection_and_invalid_ambiguity (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_minimized_projection_and_invalid_ambiguity) ... ok\ntest_temporal_conservation (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_temporal_conservation) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.215s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "stderr": ""
+          },
+          "pack": "E04",
+          "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "795c30d9cc006c312cbe68370e0048924848421adec0effe01edd7f61add74ca",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_category_key_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_category_key_refusal) ... ok\ntest_cli (portable_lattice.l02.e04.test_pipeline.E04Tests.test_cli) ... ok\ntest_crosswalk_invalid_no_downstream (portable_lattice.l02.e04.test_pipeline.E04Tests.test_crosswalk_invalid_no_downstream) ... ok\ntest_fixed_typed_projection_and_duplicate_residual (portable_lattice.l02.e04.test_pipeline.E04Tests.test_fixed_typed_projection_and_duplicate_residual) ... ok\ntest_many_to_one_and_unobserved (portable_lattice.l02.e04.test_pipeline.E04Tests.test_many_to_one_and_unobserved) ... ok\ntest_missing_or_null_category_refused (portable_lattice.l02.e04.test_pipeline.E04Tests.test_missing_or_null_category_refused) ... ok\ntest_receipt_hashes (portable_lattice.l02.e04.test_pipeline.E04Tests.test_receipt_hashes) ... ok\ntest_signed_zero_and_unsafe_integer_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_signed_zero_and_unsafe_integer_refusal) ... ok\ntest_unknown_category_no_delta (portable_lattice.l02.e04.test_pipeline.E04Tests.test_unknown_category_no_delta) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.173s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "stderr": ""
+          },
+          "pack": "E05",
+          "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 6,
+            "observed_methods": 6,
+            "passed": true,
+            "stderr_sha256": "143f9be22c4bc976b51159c377324bbc86438c3cb90474adb7bcfd4abd3997ce",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_component_inputs_are_exact (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_component_inputs_are_exact) ... ok\ntest_group_lock_independent_of_observation_order (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_group_lock_independent_of_observation_order) ... ok\ntest_projection_unknown_vs_no_row (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_projection_unknown_vs_no_row) ... ok\ntest_reject_invalid (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_reject_invalid) ... ok\ntest_sample (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_sample) ... ok\ntest_unknown_only_and_empty (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_unknown_only_and_empty) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.709s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "stderr": ""
+          },
+          "pack": "E06",
+          "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 14,
+            "observed_methods": 14,
+            "passed": true,
+            "stderr_sha256": "9557c710fc292f63af30a7e4e9c1e96599b85ccd0fa624f5e59d1b65533323d2",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_bad_cli) ... ok\ntest_context_mismatch (portable_lattice.l17.e06.test_provenance_claims.Tests.test_context_mismatch) ... ok\ntest_cycle (portable_lattice.l17.e06.test_provenance_claims.Tests.test_cycle) ... ok\ntest_derived_bounds_and_explicit_absent_stream (portable_lattice.l17.e06.test_provenance_claims.Tests.test_derived_bounds_and_explicit_absent_stream) ... ok\ntest_digest (portable_lattice.l17.e06.test_provenance_claims.Tests.test_digest) ... ok\ntest_exact_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_exact_cli) ... ok\ntest_explicit_trailing_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_explicit_trailing_gap) ... ok\ntest_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_gap) ... ok\ntest_invalid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_invalid) ... ok\ntest_order_and_multiplicity (portable_lattice.l17.e06.test_provenance_claims.Tests.test_order_and_multiplicity) ... ok\ntest_revision_conflict (portable_lattice.l17.e06.test_provenance_claims.Tests.test_revision_conflict) ... ok\ntest_stage_receipts (portable_lattice.l17.e06.test_provenance_claims.Tests.test_stage_receipts) ... ok\ntest_unknown_dataset (portable_lattice.l17.e06.test_provenance_claims.Tests.test_unknown_dataset) ... ok\ntest_valid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_valid) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.255s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "stderr": ""
+          },
+          "pack": "L15-B",
+          "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "ec58046f16f7434a9408fcec90bd0d8d5802cbecb32d072c5831a6c5d86d6327",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_component_cli_matches_analytic_results (evidence.lattice.l15.test_parity.ParityTests.test_actual_component_cli_matches_analytic_results) ... ok\ntest_adversarial_literal_keys_and_scalar_types (evidence.lattice.l15.test_parity.ParityTests.test_adversarial_literal_keys_and_scalar_types) ... ok\ntest_empty_and_ratio_edges (evidence.lattice.l15.test_parity.ParityTests.test_empty_and_ratio_edges) ... ok\ntest_maximum_common_domain (evidence.lattice.l15.test_parity.ParityTests.test_maximum_common_domain) ... ok\ntest_oracle_detects_discrepancy_in_either_tool (evidence.lattice.l15.test_parity.ParityTests.test_oracle_detects_discrepancy_in_either_tool) ... ok\ntest_permutation_independent_and_distinct_input_identity (evidence.lattice.l15.test_parity.ParityTests.test_permutation_independent_and_distinct_input_identity) ... ok\ntest_pinned_sources (evidence.lattice.l15.test_parity.ParityTests.test_pinned_sources) ... ok\ntest_seeded_analytic_witness (evidence.lattice.l15.test_parity.ParityTests.test_seeded_analytic_witness) ... ok\ntest_witness_cli_deterministic (evidence.lattice.l15.test_parity.ParityTests.test_witness_cli_deterministic) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.198s\n\nOK\n"
+          }
+        }
+      ],
+      "supplement_regression": {
+        "exit_code": 0,
+        "expected_methods": 4,
+        "observed_methods": 4,
+        "passed": true,
+        "stderr_sha256": "f5d86d8db42dbe47e4c7a1465ae19a4940762ef936fc50904c8c2a3aa656a043",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transcript": "test_crc_corruption_even_when_hash_is_adjusted (test_followup.VerifyTests.test_crc_corruption_even_when_hash_is_adjusted) ... ok\ntest_hostile_members_refused (test_followup.VerifyTests.test_hostile_members_refused) ... /usr/lib/python3.13/zipfile/__init__.py:1655: UserWarning: Duplicate name: 'good.py'\n  return self._open_to_write(zinfo, force_zip64=force_zip64)\nok\ntest_missing_tampered_and_extra_archives_refused_before_run (test_followup.VerifyTests.test_missing_tampered_and_extra_archives_refused_before_run) ... ok\ntest_preflight_real_index_and_hashes (test_followup.VerifyTests.test_preflight_real_index_and_hashes) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.017s\n\nOK\n"
+      },
+      "supplement_stripped_child_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": null,
+          "LC_ALL": null,
+          "PATH": "/usr/bin:/bin",
+          "TZ": null
+        },
+        "executable": "/usr/bin/python3.13",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 1,
+        "version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]"
+      }
+    },
+    {
+      "cell": "py313-utf8-chicago",
+      "environment": {
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "America/Chicago"
+      },
+      "original": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6",
+        "parsed_receipt": {
+          "fixtures": 21,
+          "original_zip_count": 20,
+          "pinned_manifest_sha256": "35b68f9d3e8b4824b9f90f3eaf317dd25534d53953c2138e124929de345f279e",
+          "status": "PASS",
+          "suites": [
+            {
+              "fixtures": 1,
+              "mission": "L01",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L02",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L03",
+              "tests": 16
+            },
+            {
+              "fixtures": 1,
+              "mission": "L04",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L05",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L06",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L07",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L08",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L09",
+              "tests": 5
+            },
+            {
+              "fixtures": 1,
+              "mission": "L10",
+              "tests": 15
+            },
+            {
+              "fixtures": 1,
+              "mission": "L11",
+              "tests": 10
+            },
+            {
+              "fixtures": 1,
+              "mission": "L12",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L13",
+              "tests": 5
+            },
+            {
+              "fixtures": 2,
+              "mission": "L14",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L15",
+              "tests": 19
+            },
+            {
+              "fixtures": 1,
+              "mission": "L16",
+              "tests": 13
+            },
+            {
+              "fixtures": 1,
+              "mission": "L17",
+              "tests": 11
+            },
+            {
+              "fixtures": 1,
+              "mission": "L18",
+              "tests": 12
+            },
+            {
+              "fixtures": 1,
+              "mission": "L19",
+              "tests": 4
+            },
+            {
+              "fixtures": 1,
+              "mission": "E01",
+              "tests": 3
+            },
+            {
+              "fixtures": 0,
+              "mission": "L20",
+              "tests": 6
+            }
+          ],
+          "tests": 230
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 1790,
+        "stdout_sha256": "ff31299a401ee8ca867353b73065a0e7290f31081525f908ff15c9d3d53799f6"
+      },
+      "runtime_inherited_child_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "America/Chicago"
+        },
+        "executable": "/usr/bin/python3.13",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "C.UTF-8",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "UTF-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 0,
+        "version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]"
+      },
+      "runtime_outer_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "America/Chicago"
+        },
+        "executable": "/usr/bin/python3.13",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "C.UTF-8",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "UTF-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 0,
+        "version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]"
+      },
+      "supplement": {
+        "exact_receipt": true,
+        "exit_code": 0,
+        "expected_stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6",
+        "parsed_receipt": {
+          "exact_cli_matches": 6,
+          "network_or_live_validation_claimed": false,
+          "original_l20": {
+            "included": false,
+            "pr": 150,
+            "sha256": "795ad8e306314420bcdf122aa1f988ca008cf1360b34a767742daad5c772ba4f"
+          },
+          "packs": {
+            "E02": {
+              "cli_matches": 1,
+              "cli_output_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+              "pr": 162,
+              "source_head": "43f945535dd97e478bd4f4fbadc0cf170d3c1d1a",
+              "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+              "test_methods": 11
+            },
+            "E03": {
+              "cli_matches": 1,
+              "cli_output_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+              "pr": 167,
+              "source_head": "b4dd1f062a4e57436f85ee564382e6db9fef75e1",
+              "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+              "test_methods": 9
+            },
+            "E04": {
+              "cli_matches": 1,
+              "cli_output_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+              "pr": 168,
+              "source_head": "d2c876c5f19bb18c39bbe95386833780bca481a8",
+              "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+              "test_methods": 9
+            },
+            "E05": {
+              "cli_matches": 1,
+              "cli_output_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+              "pr": 175,
+              "source_head": "d1fb3f82bcbd8554fff9dd264c873ae92e3f2860",
+              "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+              "test_methods": 6
+            },
+            "E06": {
+              "cli_matches": 1,
+              "cli_output_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+              "pr": 181,
+              "source_head": "4c52ab479d9c1048838ad2e3d3ce79b80e29aa59",
+              "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+              "test_methods": 14
+            },
+            "L15-B": {
+              "cli_matches": 1,
+              "cli_output_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+              "pr": 147,
+              "source_head": "467df46168762d2f7ef99bdb37aae0bcafea928a",
+              "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+              "test_methods": 9
+            }
+          },
+          "schema": "pocket.lattice.l20-b.replay_receipt.v1",
+          "scope": "six fixed reviewed synthetic source archives only",
+          "test_methods": 58
+        },
+        "semantic_receipt_equal": true,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 2014,
+        "stdout_sha256": "99d9d96e5d4cf82ff072817172b9161c965c7d1fb0aacb1c6218d725b7b682c6"
+      },
+      "supplement_direct_matrix_replay": [
+        {
+          "cli": {
+            "actual_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "ec865b4773aab6e9f2d1dad0897fc9d76d0807485fbc768e24fd140705e1be3a",
+            "stderr": ""
+          },
+          "pack": "E02",
+          "source_zip_sha256": "8bb62715d75ef2327ab2d6149545036e426fac139d4a2765a96cf6a5e873006f",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 11,
+            "observed_methods": 11,
+            "passed": true,
+            "stderr_sha256": "232034151afd6843b72748899b6a3d5bc4a4e72df25fe05882c7f6af57c3a559",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_cli_success_determinism_and_static_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_actual_cli_success_determinism_and_static_refusal) ... ok\ntest_downstream_invariant_mismatch_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_downstream_invariant_mismatch_refused) ... ok\ntest_empty_and_all_rejected_separate (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_empty_and_all_rejected_separate) ... ok\ntest_html_safe_and_inert_table_exact (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_html_safe_and_inert_table_exact) ... ok\ntest_invalid_contract_or_envelope_refused (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_invalid_contract_or_envelope_refused) ... ok\ntest_maximum_contract_columns (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_maximum_contract_columns) ... ok\ntest_pins_verified_and_mismatch_refusal (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pins_verified_and_mismatch_refusal) ... ok\ntest_pipeline_partial_counts_and_no_value_echo (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_pipeline_partial_counts_and_no_value_echo) ... ok\ntest_rejected_l01_input_fails_closed (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_rejected_l01_input_fails_closed) ... ok\ntest_requiredness_is_observation_not_contract_validation (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_requiredness_is_observation_not_contract_validation) ... ok\ntest_stage_hashes_actual_full_outputs (portable_lattice.l01.e02.test_quality_handoff.HandoffTests.test_stage_hashes_actual_full_outputs) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.109s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "f9d57129ac94f5806052c837c9d5f082ea6ca4f1d0535f09e14805387289b597",
+            "stderr": ""
+          },
+          "pack": "E03",
+          "source_zip_sha256": "009260b5b3bc06aa3375edf675f69fa7da97f88d7660ccce891b92ab1fc7896a",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "875c2903e45619d22ce3e36cff61c71dff9eb313877e0347afbe349db9fde8de",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_bad_cli) ... ok\ntest_empty (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_empty) ... ok\ntest_exact_cli (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_exact_cli) ... ok\ntest_hashes (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_hashes) ... ok\ntest_html_static_accessible (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_html_static_accessible) ... ok\ntest_invalid (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_invalid) ... ok\ntest_late_known_only_changes_later_query (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_late_known_only_changes_later_query) ... ok\ntest_minimized_projection_and_invalid_ambiguity (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_minimized_projection_and_invalid_ambiguity) ... ok\ntest_temporal_conservation (portable_lattice.l03.e03.test_temporal_coverage.Tests.test_temporal_conservation) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.227s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "12a2cf7f67efc801eca10b0dca9549f2ab95d7ddf11d4c6fcc76903e2aa3da0b",
+            "stderr": ""
+          },
+          "pack": "E04",
+          "source_zip_sha256": "15c35e98138ef5f42c8cf2f3011f974e0e25cda3e8e46c6f1b76ee7e59e9283e",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "10b9eaa2f7e5b4452c4df7489f6462ad7b7791392515743dcb4dd98e882ec7b5",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_category_key_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_category_key_refusal) ... ok\ntest_cli (portable_lattice.l02.e04.test_pipeline.E04Tests.test_cli) ... ok\ntest_crosswalk_invalid_no_downstream (portable_lattice.l02.e04.test_pipeline.E04Tests.test_crosswalk_invalid_no_downstream) ... ok\ntest_fixed_typed_projection_and_duplicate_residual (portable_lattice.l02.e04.test_pipeline.E04Tests.test_fixed_typed_projection_and_duplicate_residual) ... ok\ntest_many_to_one_and_unobserved (portable_lattice.l02.e04.test_pipeline.E04Tests.test_many_to_one_and_unobserved) ... ok\ntest_missing_or_null_category_refused (portable_lattice.l02.e04.test_pipeline.E04Tests.test_missing_or_null_category_refused) ... ok\ntest_receipt_hashes (portable_lattice.l02.e04.test_pipeline.E04Tests.test_receipt_hashes) ... ok\ntest_signed_zero_and_unsafe_integer_refusal (portable_lattice.l02.e04.test_pipeline.E04Tests.test_signed_zero_and_unsafe_integer_refusal) ... ok\ntest_unknown_category_no_delta (portable_lattice.l02.e04.test_pipeline.E04Tests.test_unknown_category_no_delta) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.172s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "27de43e942b9ee27758ae907c695e9dce8ace80ea70fa1cd6cc6158348a91de9",
+            "stderr": ""
+          },
+          "pack": "E05",
+          "source_zip_sha256": "9434ff17627d147445f5641fcda49ac01eb76ef753d943e37607c5e0620fc062",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 6,
+            "observed_methods": 6,
+            "passed": true,
+            "stderr_sha256": "99a141528c92a0d722568458bf1537599613dded571cd3cd20b421cad38250ad",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_component_inputs_are_exact (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_component_inputs_are_exact) ... ok\ntest_group_lock_independent_of_observation_order (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_group_lock_independent_of_observation_order) ... ok\ntest_projection_unknown_vs_no_row (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_projection_unknown_vs_no_row) ... ok\ntest_reject_invalid (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_reject_invalid) ... ok\ntest_sample (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_sample) ... ok\ntest_unknown_only_and_empty (portable_lattice.l11.e05.test_workflow.WorkflowTest.test_unknown_only_and_empty) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.708s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "0932b601d80c4fc2ac8328a29e202a68954d06204f2b57e2774981e87d103bee",
+            "stderr": ""
+          },
+          "pack": "E06",
+          "source_zip_sha256": "f7a3865e9fc71b4b0346362d46c8727c55e8954735fd76b35d9d78ab3a8a49d0",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 14,
+            "observed_methods": 14,
+            "passed": true,
+            "stderr_sha256": "c685e0014ae4131cd97852f83adcbf5f130669f5cd750d2b0d9b5faa589e5737",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_bad_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_bad_cli) ... ok\ntest_context_mismatch (portable_lattice.l17.e06.test_provenance_claims.Tests.test_context_mismatch) ... ok\ntest_cycle (portable_lattice.l17.e06.test_provenance_claims.Tests.test_cycle) ... ok\ntest_derived_bounds_and_explicit_absent_stream (portable_lattice.l17.e06.test_provenance_claims.Tests.test_derived_bounds_and_explicit_absent_stream) ... ok\ntest_digest (portable_lattice.l17.e06.test_provenance_claims.Tests.test_digest) ... ok\ntest_exact_cli (portable_lattice.l17.e06.test_provenance_claims.Tests.test_exact_cli) ... ok\ntest_explicit_trailing_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_explicit_trailing_gap) ... ok\ntest_gap (portable_lattice.l17.e06.test_provenance_claims.Tests.test_gap) ... ok\ntest_invalid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_invalid) ... ok\ntest_order_and_multiplicity (portable_lattice.l17.e06.test_provenance_claims.Tests.test_order_and_multiplicity) ... ok\ntest_revision_conflict (portable_lattice.l17.e06.test_provenance_claims.Tests.test_revision_conflict) ... ok\ntest_stage_receipts (portable_lattice.l17.e06.test_provenance_claims.Tests.test_stage_receipts) ... ok\ntest_unknown_dataset (portable_lattice.l17.e06.test_provenance_claims.Tests.test_unknown_dataset) ... ok\ntest_valid (portable_lattice.l17.e06.test_provenance_claims.Tests.test_valid) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.262s\n\nOK\n"
+          }
+        },
+        {
+          "cli": {
+            "actual_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "exact_match": true,
+            "exit_code": 0,
+            "expected_sha256": "5be6cea30a3b83b69c629c0985ce75c0c0310ec50bb7883c94d96674b64c3b89",
+            "stderr": ""
+          },
+          "pack": "L15-B",
+          "source_zip_sha256": "54bb1c567ea1f241d5b9755b532cbcb297596ed814fea7f363c13b6caf3b0040",
+          "tests": {
+            "exit_code": 0,
+            "expected_methods": 9,
+            "observed_methods": 9,
+            "passed": true,
+            "stderr_sha256": "6a4f60e717882b4809e062b7ff7cb930d0d6e8638d0b2a87adc9549cd8440766",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "transcript": "test_actual_component_cli_matches_analytic_results (evidence.lattice.l15.test_parity.ParityTests.test_actual_component_cli_matches_analytic_results) ... ok\ntest_adversarial_literal_keys_and_scalar_types (evidence.lattice.l15.test_parity.ParityTests.test_adversarial_literal_keys_and_scalar_types) ... ok\ntest_empty_and_ratio_edges (evidence.lattice.l15.test_parity.ParityTests.test_empty_and_ratio_edges) ... ok\ntest_maximum_common_domain (evidence.lattice.l15.test_parity.ParityTests.test_maximum_common_domain) ... ok\ntest_oracle_detects_discrepancy_in_either_tool (evidence.lattice.l15.test_parity.ParityTests.test_oracle_detects_discrepancy_in_either_tool) ... ok\ntest_permutation_independent_and_distinct_input_identity (evidence.lattice.l15.test_parity.ParityTests.test_permutation_independent_and_distinct_input_identity) ... ok\ntest_pinned_sources (evidence.lattice.l15.test_parity.ParityTests.test_pinned_sources) ... ok\ntest_seeded_analytic_witness (evidence.lattice.l15.test_parity.ParityTests.test_seeded_analytic_witness) ... ok\ntest_witness_cli_deterministic (evidence.lattice.l15.test_parity.ParityTests.test_witness_cli_deterministic) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.211s\n\nOK\n"
+          }
+        }
+      ],
+      "supplement_regression": {
+        "exit_code": 0,
+        "expected_methods": 4,
+        "observed_methods": 4,
+        "passed": true,
+        "stderr_sha256": "c943d39060af86204e0f2532d61c2cb6b750550a24add69358baf9a385cd56b7",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "transcript": "test_crc_corruption_even_when_hash_is_adjusted (test_followup.VerifyTests.test_crc_corruption_even_when_hash_is_adjusted) ... ok\ntest_hostile_members_refused (test_followup.VerifyTests.test_hostile_members_refused) ... /usr/lib/python3.13/zipfile/__init__.py:1655: UserWarning: Duplicate name: 'good.py'\n  return self._open_to_write(zinfo, force_zip64=force_zip64)\nok\ntest_missing_tampered_and_extra_archives_refused_before_run (test_followup.VerifyTests.test_missing_tampered_and_extra_archives_refused_before_run) ... ok\ntest_preflight_real_index_and_hashes (test_followup.VerifyTests.test_preflight_real_index_and_hashes) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.011s\n\nOK\n"
+      },
+      "supplement_stripped_child_probe": {
+        "ctype_initial": "C.UTF-8",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "environment": {
+          "LANG": null,
+          "LC_ALL": null,
+          "PATH": "/usr/bin:/bin",
+          "TZ": null
+        },
+        "executable": "/usr/bin/python3.13",
+        "filesystem_encoding": "utf-8",
+        "implementation": "CPython",
+        "january_utc_epoch_local": "2024-12-31T18:00:00",
+        "july_utc_epoch_local": "2025-06-30T19:00:00",
+        "locale_from_environment": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "locale_initial": "LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C",
+        "machine": "x86_64",
+        "preferred_encoding": "utf-8",
+        "release": "6.18.64",
+        "stdout_encoding": "utf-8",
+        "system": "Linux",
+        "tzname": [
+          "CST",
+          "CDT"
+        ],
+        "utf8_mode": 1,
+        "version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]"
+      }
+    }
+  ],
+  "claim_comment": 8244551223,
+  "counts": {
+    "cells": 8,
+    "direct_component_fixture_matches": 48,
+    "direct_component_suite_passed": 48,
+    "original_exact": 8,
+    "original_semantic": 8,
+    "original_successful_fixture_executions": 168,
+    "original_successful_method_executions": 1840,
+    "regression_passed": 8,
+    "supplement_direct_successful_method_executions": 464,
+    "supplement_exact": 8,
+    "supplement_regression_successful_method_executions": 32,
+    "supplement_stripped_env_successful_fixture_executions": 48,
+    "supplement_stripped_env_successful_method_executions": 464
+  },
+  "schema": "pocket.lattice.l20-d.portability_matrix.v1",
+  "scope": "Linux preinstalled Python 3.12/3.13 \u00d7 C/C.UTF-8 \u00d7 UTC/America/Chicago; fixed synthetic source archives only",
+  "sources": {
+    "original": {
+      "bytes": 193596,
+      "members": 163,
+      "sha256": "795ad8e306314420bcdf122aa1f988ca008cf1360b34a767742daad5c772ba4f"
+    },
+    "supplement": {
+      "bytes": 261427,
+      "members": 15,
+      "sha256": "619051d20f1b7eb000e5ce7b5c3ae72f425b484eec9ac409e112eeae0745148c"
+    }
+  }
+}
