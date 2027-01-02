@@ -1,0 +1,117 @@
+{
+  "complete": false,
+  "coverage": {
+    "absent": 2,
+    "blank": 1,
+    "invalid": 1,
+    "null": 1,
+    "observed": 3
+  },
+  "declared_rows": 8,
+  "full_plan": null,
+  "known_data_units": 9,
+  "known_infeasible_rows": [],
+  "observed_runs": [
+    {
+      "end_exclusive": 6,
+      "infeasible_rows": [],
+      "plan": {
+        "declared_rows": 2,
+        "header_units": 1,
+        "part_count": 1,
+        "parts": [
+          {
+            "data_rows": 2,
+            "data_units": 7,
+            "end_exclusive": 2,
+            "literal_units": 8,
+            "part": 1,
+            "reason": "end",
+            "row_slack": 0,
+            "start": 0,
+            "unit_slack": 2
+          }
+        ],
+        "repeated_header_units": 1,
+        "row_limit": 2,
+        "scope": "Exact ordered contiguous partition of supplied literal UTF-16 row-unit totals. Budgets no greater than 127 data rows and 250000 units including repeated header. Minimum part count under these nonnegative fixed-order constraints; no cell content validation or actual Office claim.",
+        "total_data_units": 7,
+        "total_literal_units": 8,
+        "unit_limit": 10
+      },
+      "start": 4
+    },
+    {
+      "end_exclusive": 8,
+      "infeasible_rows": [],
+      "plan": {
+        "declared_rows": 1,
+        "header_units": 1,
+        "part_count": 1,
+        "parts": [
+          {
+            "data_rows": 1,
+            "data_units": 2,
+            "end_exclusive": 1,
+            "literal_units": 3,
+            "part": 1,
+            "reason": "end",
+            "row_slack": 1,
+            "start": 0,
+            "unit_slack": 7
+          }
+        ],
+        "repeated_header_units": 1,
+        "row_limit": 2,
+        "scope": "Exact ordered contiguous partition of supplied literal UTF-16 row-unit totals. Budgets no greater than 127 data rows and 250000 units including repeated header. Minimum part count under these nonnegative fixed-order constraints; no cell content validation or actual Office claim.",
+        "total_data_units": 2,
+        "total_literal_units": 3,
+        "unit_limit": 10
+      },
+      "start": 7
+    }
+  ],
+  "rows": [
+    {
+      "index": 0,
+      "state": "absent",
+      "units": null
+    },
+    {
+      "index": 1,
+      "state": "null",
+      "units": null
+    },
+    {
+      "index": 2,
+      "state": "blank",
+      "units": null
+    },
+    {
+      "index": 3,
+      "state": "invalid",
+      "units": null
+    },
+    {
+      "index": 4,
+      "state": "observed",
+      "units": 0
+    },
+    {
+      "index": 5,
+      "state": "observed",
+      "units": 7
+    },
+    {
+      "index": 6,
+      "state": "absent",
+      "units": null
+    },
+    {
+      "index": 7,
+      "state": "observed",
+      "units": 2
+    }
+  ],
+  "scope": "Observed runs are independent hypothetical contiguous plans, not a full feasible schedule; no imputed costs, no bridging gaps. Run plan offsets relative to its start. Known individually infeasible rows explicitly listed."
+}
